@@ -1,0 +1,157 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\LT}{\operatorname{LT}}
+\title{Two Monotonicity Conjectures for Latin Tableaux}
+\author{Zhen Wang\\\small School of Mathematics, China University of Mining and Technology\\\small Xuzhou, China}
+\date{December 4, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A Latin tableau of partition shape has each row of length $m$ filled by a permutation of $1,\ldots,m$, with distinct entries in each column. The wide partitions $(6,6,4,3,2,1)$ and $(6,6,4,3,3,1)$ have 88 and 64 Latin tableaux, respectively, disproving a conjecture of Daugherty et al.\ on the addition of a cell to a nonfinal row. We extend this example to an infinite family. We also prove their conjecture that increasing every row length by one, with or without a new bottom singleton row, never decreases the number of Latin tableaux. For a shape with positive count and row lengths $m_1\leq\cdots\leq m_r$, the respective lower-bound factors are $\prod_{i=1}^r(m_i-i+2)$ and $\prod_{i=1}^r(m_i-i+1)$. The proof uses a reversible two-colour interchange and extends to prescribed row symbol sets.
+\end{abstract}
+
+\section{Introduction}
+Let $\mu=(\mu_1,\ldots,\mu_r)$ be a partition, with $\mu_1\geq\cdots\geq\mu_r>0$, and let $\mu'$ denote its conjugate. A Latin tableau of shape $\mu$ and type $\mu'$ is a filling of the Young diagram of $\mu$ with positive integers in which symbol $j$ occurs $\mu'_j$ times and no symbol is repeated in a row or column. Equivalently, each row of length $m$ is a permutation of $[m]=\{1,\ldots,m\}$ and the entries in each column are distinct. Indeed, the prescribed number of entries at most $t$ is $\sum_i\min(t,\mu_i)$, and each summand is the maximum possible contribution from its row. Equality of the sums forces equality in every row, for every $t$. The converse follows by counting occurrences of each symbol. We write $\LT(\mu)$ for the number of such labelled fillings, not the number of isotopy classes. Set $[0]=\varnothing$ and $\LT(\varnothing)=1$.
+
+A partition is \emph{wide} if every partition obtained by selecting a subset of its rows dominates its conjugate. As observed by Victor Reiner (see \cite{chow}), a partition with positive Latin tableau count is wide. To see this, restrict a tableau to any subset of rows of shape $\nu$. Counting entries at most $t$ gives
+\[
+ \sum_{j=1}^t\nu'_j=\sum_i\min(t,\nu_i)
+ \leq\sum_j\min(t,\nu'_j)=\sum_{i=1}^t\nu_i,
+\]
+where the inequality follows by counting column by column. Parts beyond the length of a partition are taken to be zero. Hence $\nu$ dominates $\nu'$. The conjectured converse is the free-matroid case of the wide partition conjecture \cite{chow}. For the more general existence problem with prescribed type, see \cite{chowtief}; further existence results appear in \cite{allsop}.
+
+Daugherty et al.\ \cite{daugherty} considered how $\LT(\mu)$ changes under operations on partitions. Their Conjecture 6.1 asserts that $\LT(\lambda)\geq\LT(\mu)$ if $\lambda,\mu$ are wide partitions of the same length $r$, differing only by $\lambda_i=\mu_i+1$ for some $i<r$. They had already noted failures of monotonicity for other operations, including extension of the bottom row. We show that the proposed restriction to nonfinal rows does not suffice.
+
+\begin{theorem}\label{thm:counter}
+Let $\mu=(6,6,4,3,2,1)$ and $\lambda=(6,6,4,3,3,1)$. Both partitions are wide, and
+\[
+ \LT(\mu)=88>64=\LT(\lambda).
+\]
+For every integer $N\geq7$, the partitions $(N,\mu)$ and $(N,\lambda)$ are wide and satisfy $\LT((N,\mu))>\LT((N,\lambda))>0$.
+\end{theorem}
+
+Conjecture 6.2 of \cite{daugherty}, on the other hand, asserts that $\LT((1)^k+\mu)\geq\LT(\mu)$ for $k\in\{r,r+1\}$, where $(1)^k$ consists of $k$ parts equal to 1 and addition is componentwise after padding by zeros. We prove a quantitative version.
+
+\begin{theorem}\label{thm:growth}
+Let $\mu$ be a partition with $r$ rows, and write $m_i=\mu_{r+1-i}$ for $1\leq i\leq r$. If $\LT(\mu)>0$, then
+\begin{align}
+ \LT((1)^r+\mu)&\geq\LT(\mu)\prod_{i=1}^r(m_i-i+2),\label{eq:q0}\\
+ \LT((1)^{r+1}+\mu)&\geq\LT(\mu)\prod_{i=1}^r(m_i-i+1).\label{eq:q1}
+\end{align}
+In particular, Conjecture 6.2 holds. For $r>0$ and $\LT(\mu)>0$, one has $\LT((1)^r+\mu)>\LT(\mu)$. For positive $\LT(\mu)$, equality $\LT((1)^{r+1}+\mu)=\LT(\mu)$ holds precisely for staircases $\mu=(r,r-1,\ldots,1)$, including the empty partition.
+\end{theorem}
+
+The preservation of wideness under the column operation was established in \cite[Proposition 4]{chow}. Theorem 1 of that paper shows that Latin partitions are strongly Latin (they admit fillings for arbitrary prescribed row symbol sets of the given sizes), and Proposition 8 shows that the sum of two Latin partitions is Latin. The latter result does not apply directly to the addition of a column of height at least two, since such a column is not itself Latin. Our proof instead uses a one-sided sequential edge-colouring (cf.\ \cite{asratian,petrosyan}), a special case of one-sided interval colouring \cite{casselgrentoft,casselgren}. The degree domination hypothesis of the sequential-colouring existence theorem in \cite[Theorem 1]{petrosyan} is not required here. The point of the interchange argument is that all insertion choices can be recovered from the enlarged array, giving the product bounds.
+
+\section{A single-cell counterexample}
+\subsection{The two counts}
+In $\mu$, the bottom four rows are forced to be $(4,3,2,1)$, $(3,2,1)$, $(2,1)$ and $(1)$, respectively. Indeed, if the shorter rows of a staircase have their entries in decreasing order, then column $c$ of a row of length $m$ already contains the symbols $1,\ldots,m-c$ below that row. Filling the row from left to right forces the entry $m-c+1$ in column $c$. Induction from the singleton row proves the assertion. Replace each symbol $z$ in the remaining two rows by $7-z$. The allowed symbols in column $c$ are then $[\min(6,c+1)]$.
+
+After filling $c\leq5$ columns, each of these two rows leaves one unused symbol in $[c+1]$. Let $D_c$ and $E_c$ count partial fillings with different and equal unused symbols, respectively. The first column gives $(D_1,E_1)=(2,0)$. At the next column (for $c<5$) a new symbol becomes available. When the unused symbols differ, using both of them leaves equal unused symbols, and using the new symbol in one row gives two fillings with different unused symbols. When the unused symbols agree, there are two fillings, both with different unused symbols. Consequently,
+\[
+ D_{c+1}=2D_c+2E_c,\qquad E_{c+1}=D_c.
+\]
+In particular $(D_1,\ldots,D_5)=(2,4,12,32,88)$. The sixth column can be filled if and only if the remaining symbols differ. Thus $\LT(\mu)=88$.
+
+For $\lambda$, the bottom row is $(1)$. The two rows of length three have first entries 2 and 3 in some order; requiring distinct entries in each column leaves the following four ordered pairs:
+\[
+\begin{array}{cc}
+ (3,2,1)&(2,1,3)\\
+ (3,1,2)&(2,3,1)\\
+ (2,3,1)&(3,1,2)\\
+ (2,1,3)&(3,2,1).
+\end{array}
+\]
+In each case the row of length four is uniquely determined: it starts with 4, uses the missing symbols from $\{2,3\}$ in columns two and three, and ends with 1. The allowed sets in the top two rows are therefore
+\[
+ \{5,6\},\ \{4,5,6\},\ \{4,5,6\},\ \{2,3,4,5,6\},\ [6],\ [6].
+\]
+Exchanging the top two rows if necessary, suppose that their first entries are 5 and 6. The second and third entries must use $4,6$ in the first row and $4,5$ in the second, with the 4s in different columns. There are two such choices. Each row now uses $1,2,3$ in its last three columns, with 1 forbidden in the fourth column. There are four choices for the first row. Its two derangements have different fourth entries, one of which is 1, so exactly one is admissible for the second row. Including the two orders of the first entries and the four lower configurations gives $\LT(\lambda)=4\cdot2\cdot2\cdot4=64$.
+
+Both counts are positive, so both shapes are wide. Since the added cell is in row five of six, this disproves Conjecture 6.1. We do not assert minimality of the example.
+
+\subsection{Persistence under top-row insertion}
+Lemma 5.4 of \cite{daugherty} expresses the number of row extensions in terms of the permanent of an availability matrix. For a long top row, an elementary estimate suffices.
+\begin{lemma}\label{lem:padding}
+Let $p$ be a nonempty partition of size $s$. If $N\geq p_1$, then
+\[
+ (1-s/N)N!\LT(p)\leq\LT((N,p))\leq N!\LT(p).
+\]
+\end{lemma}
+\begin{proof}
+Fix a Latin tableau of shape $p$. Each of its $s$ cells forbids one position--symbol pair in the new row, excluding $(N-1)!$ of the $N!$ permutations. The number of admissible permutations is at least $N!-s(N-1)!$ and at most $N!$. Deleting the new row recovers the original tableau, so summing over all tableaux of shape $p$ gives the bounds.
+\end{proof}
+Thus a strict inequality between positive counts persists upon adjoining a sufficiently long common top row. Here $|\mu|=22$ and $|\lambda|=23$; for $N\geq81$ we have $88(1-22/N)>64$ and $64(1-23/N)>0$. Appendix~\ref{app:rook} gives the sharper threshold $N\geq7$.
+
+\section{A reversible insertion of a new symbol}
+Let $S_1,\ldots,S_r$ be finite sets with $|S_i|=m_i$ and $m_1\leq\cdots\leq m_r$. Let $F$ be the number of left-aligned arrays whose $i$th row is a permutation of $S_i$ and whose columns have no repeated entry. Rows are labelled and may be empty. Choose a symbol $x\notin\bigcup_i S_i$. Write $F_q^+$ for the corresponding count when each row set is replaced by $S_i\cup\{x\}$, and a fixed extra singleton row $(x)$ is appended if $q=1$.
+
+\begin{theorem}\label{thm:palettes}
+For the row sets defined above, suppose that $q\in\{0,1\}$ and $m_i+1\geq i+q$ for $1\leq i\leq r$. Then
+\[
+ F_q^+\geq F\prod_{i=1}^r(m_i+2-i-q).
+\]
+\end{theorem}
+\begin{proof}
+Form the bipartite graph whose vertices are the rows and the symbols, with edge $iz$ when $z\in S_i$. Colour $iz$ by the column of $z$ in row $i$. The arrays counted by $F$ correspond bijectively to proper edge-colourings with colour set $[m_i]$ at row $i$.
+
+Adjoin the symbol vertex $x$ and, if $q=1$, a singleton row vertex joined to $x$ by an edge of colour 1. Insert the edges $ix$ in order $i=1,\ldots,r$. At the start of step $i$, the colour sets of the original rows are $[m_j+1]$ for $j<i$ and $[m_j]$ for $j\geq i$. Put $a=m_i+1$. The $q+i-1$ colours at $x$ all lie in $[a]$, since the rows are processed in nondecreasing order of length. Thus exactly $m_i+2-i-q$ colours in $[a]$ are missing at $x$. Choose any such colour $b$.
+
+If $b=a$, assign colour $a$ to $ix$. Otherwise row $i$ has colour $b$ but not $a$. Since the colouring is proper, the subgraph of colours $a,b$ has maximum degree two, and the component of $i$ is a path beginning with colour $b$. Its other endpoint cannot be a row vertex: the path would have even length and end in colour $a$, at a row missing colour $b<a$. This contradicts the fact that every row has an initial interval of colours. The path also avoids $x$: it reaches each symbol vertex by a $b$-edge, and $b$ is absent at $x$. Interchange the two colours on this entire path; the colouring remains proper. Every other row on the path is internal and hence retains its colour set. The set at $i$ becomes $[a]\setminus\{b\}$, so inserting $ix$ with colour $b$ leaves row $i$ with colour set $[a]$.
+
+The construction is reversible on its image. Undo the insertions in reverse order. At step $i$ read the colour $b$ of $ix$ and delete this edge. If $b<a$, interchange $a,b$ on the component of $i$; if $b=a$, there is nothing to interchange. Indeed, exchanging the colours does not change the underlying two-colour subgraph, so the component after deletion is exactly the one used in the forward step. Thus the previous colouring and the choice $b$ are uniquely determined. The final colouring determines both the original array and the entire choice sequence. Multiplying the number of choices at each step proves the inequality.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}]
+If $\LT(\mu)>0$, the first column in the $i$ shortest rows contains $i$ distinct symbols from $[m_i]$. Hence $m_i\geq i$. Apply Theorem~\ref{thm:palettes} with $S_i=[m_i]$ and $x=0$, and then increase every symbol by one. The two values of $q$ give \eqref{eq:q0} and \eqref{eq:q1}. The unweighted inequalities follow since all factors are at least one; they are immediate if $\LT(\mu)=0$ as well. We use the convention that an empty product is one.
+
+Assume $\LT(\mu)>0$. For $r>0$, the factors in \eqref{eq:q0} are at least two. In \eqref{eq:q1} at least one factor is greater than one unless $m_i=i$ for every $i$. In the latter case both $\mu$ and $(1)^{r+1}+\mu$ are staircases and each has exactly one tableau, by the forced decreasing-row filling. This proves the assertions about unweighted equality.
+\end{proof}
+The weighted bounds may themselves be attained even outside the staircase case: for $\mu=(2)$ the counts of $(2)$, $(3)$ and $(3,1)$ are $2,6,4$, respectively.
+
+\section*{Computational and formal certificates}
+The Lean 4.34.1 files \texttt{R04\_Conjecture61.lean} and \texttt{R28\_QuantitativeGlobal.lean} certify, respectively, the finite counterexample in a list representation and the column-growth inequalities with their multiplicative strengthenings. The latter includes the equivalence with the prescribed conjugate-type definition and a complete duplicate-free enumeration. The correspondence between the executable lists and the original tableau definition, including wideness, is not fully formalized in the first file. The general arbitrary-palette counting theorem beyond its insertion mechanism, the equality assertions and the infinite family are not claimed to be fully formalized. The sources were checked with Lean 4.34.1, without admitted proofs, custom axioms or \texttt{native\_decide}; the final general theorems use only the standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}. The supplementary Python script \texttt{R02\_verify\_padding.py} reproduces the coefficient table in the appendix. A separate script, \texttt{verify\_62.py}, tests the insertion construction on finite instances. These tests are not needed for the proof of Theorem~\ref{thm:palettes}.
+
+\section*{AI Declaration}
+ChatGPT assisted with mathematical exploration, proof development, computational experiments, Lean formalization, and the drafting, review and revision of the manuscript. The author takes full responsibility for the correctness and integrity of all mathematical results, proofs, and text.
+
+\appendix
+\section{Exact coefficients for the infinite family}\label{app:rook}
+Let $\mu$ and $\lambda$ be as in Theorem~\ref{thm:counter}. For a tableau $T$ of shape $p\in\{\mu,\lambda\}$, let $C_c(T)$ be its set of symbols in column $c$. Let $r_j(T)$ count sets of $j$ forbidden column--symbol pairs, no two sharing a column or symbol, and put $R_j(p)=\sum_T r_j(T)$. By rook inclusion--exclusion \cite{rooks}, for $N\geq6$,
+\[
+ \LT((N,p))=\sum_{j=0}^6(-1)^jR_j(p)(N-j)!.
+\]
+The coefficients can be obtained by enumerating the row permutations from bottom to top, rejecting a row if any of its entries repeats a symbol already present in the same column. For each resulting tableau, let $d_c(S)$ count matchings of forbidden pairs in the first $c$ columns with symbol set $S\subseteq[6]$. Set $d_0(\varnothing)=1$ and $d_0(S)=0$ for $S\ne\varnothing$. For $1\leq c\leq6$,
+\[
+ d_c(S)=d_{c-1}(S)+\sum_{z\in S\cap C_c(T)}d_{c-1}(S\setminus\{z\}).
+\]
+The two terms distinguish whether column $c$ is unused or matched. Then $r_j(T)=\sum_{|S|=j}d_6(S)$. Summation gives the following integer coefficients.
+\begin{center}
+\begin{tabular}{@{}crr@{}}\toprule
+$j$ & $R_j(\mu)$ & $R_j(\lambda)$\\\midrule
+0&88&64\\1&1936&1472\\2&13992&11072\\3&40296&32768\\4&44920&36416\\5&15904&11968\\6&992&576\\\bottomrule
+\end{tabular}
+\end{center}
+Substituting into the inclusion--exclusion formula and setting $u=N-7$ yields
+\begin{multline*}
+ \frac{\LT((N,\mu))-\LT((N,\lambda))}{(N-6)!}\\
+ =24u^6+184u^5+720u^4+1392u^3+1448u^2+792u+176.
+\end{multline*}
+All coefficients are positive, so the difference is positive for every $N\geq7$. At $N=7$ the counts are 240 and 64. Appending the largest symbol to the end of the first row, as in \cite[Proposition 5.5]{daugherty}, preserves positivity for all larger $N$. This completes the proof of Theorem~\ref{thm:counter}. The exact finite coefficient calculation is used only for the sharper threshold; Lemma~\ref{lem:padding} already proves infinitude.
+
+\begin{thebibliography}{9}
+\bibitem{chow} T. Y. Chow, C. K. Fan, M. X. Goemans and J. Vondr\'ak, Wide partitions, Latin tableaux, and Rota's basis conjecture, \emph{Adv. Appl. Math.} \textbf{31} (2003), 334--358. \href{https://doi.org/10.1016/S0196-8858(03)00015-0}{doi:10.1016/S0196-8858(03)00015-0}.
+\bibitem{daugherty} S. Daugherty, M. Fahnestock, S. Huxtable, M. Larson, N. Al Munayes and S. Peacock, Counting and constructing Latin tableaux, preprint, \href{https://arxiv.org/abs/2610.29291v1}{arXiv:2610.29291v1}, 21 October 2026.
+\bibitem{chowtief} T. Y. Chow and M. G. Tiefenbruck, The Latin Tableau Conjecture, \emph{Electron. J. Combin.} \textbf{32}(2) (2025), P2.48. \href{https://doi.org/10.37236/13248}{doi:10.37236/13248}.
+\bibitem{allsop} J. Allsop, D. Kotlar and I. Wanless, Outline Rectangles, Allocations, and Latin Young Diagrams, \href{https://arxiv.org/abs/2511.10548}{arXiv:2511.10548} (2025).
+\bibitem{asratian} A. S. Asratian, T. M. J. Denley and R. H\"aggkvist, \emph{Bipartite Graphs and their Applications}, Cambridge University Press, 1998.
+\bibitem{petrosyan} P. A. Petrosyan, Sequential edge-coloring on the subset of vertices of almost regular graphs, \href{https://arxiv.org/abs/1401.0836}{arXiv:1401.0836} (2014).
+\bibitem{casselgrentoft} C. J. Casselgren and B. Toft, One-sided interval edge-colorings of bipartite graphs, \emph{Discrete Math.} \textbf{339} (2016), 2628--2639. \href{https://doi.org/10.1016/j.disc.2016.05.003}{doi:10.1016/j.disc.2016.05.003}.
+\bibitem{casselgren} C. J. Casselgren, A note on one-sided interval edge colorings of bipartite graphs, \emph{Discrete Math.} \textbf{345} (2022), 112690. \href{https://arxiv.org/abs/2106.13985}{arXiv:2106.13985}.
+\bibitem{rooks} I. Kaplansky and J. Riordan, The problem of the rooks and its applications, \emph{Duke Math. J.} \textbf{13} (1946), 259--268.
+\end{thebibliography}
+\end{document}
