@@ -18,8 +18,8 @@ No `sorry`, `admit`, `native_decide`, or custom axiom declarations were found. T
 d5edba4e4b8faad9c1baeadb265716d20d03be4d1a2647dc5e35b0c0325bea7b  LTC/lean/lean-toolchain
 617c45b98d25975ae82d090908f81a6925c36dd4b6a76736e8306d3eb5528f58  LTC/verification/R04_Conjecture61.strict.log
 1b583b44dc28f7451a7e4a683af265e69465302dded699111dd5ed9529e2fe41  LTC/verification/R28_QuantitativeGlobal.strict.log
-0179107b94e41b2dbbe6f7ba63a26a2310869adb89ad2686fc3b492a60a160bb  LTC/paper/latin_tableaux.tex
+d78639f6620c2c828f57c0805034a98643bb159dcbab4ce112f448e427a4f71a  LTC/paper/latin_tableaux.tex
 6253023730c30621fc87f8d0523e4915b1e9274e713562d0c59ec8dc67f2c9da  LTC/scripts/R02_verify_padding.py
 2993a482a8e38a29b839e7de9ae9b1df02ee48523d9aca53b416a8847baa5e35  LTC/scripts/verify_62.py
-21ff60687667cf900648db60d2eb75d8f04dad478e9adaf3e6aca6b94e28f6c3  LTC/paper/latin_tableaux.pdf
+288cd444d1f0fd96e0dc701bd46a664d1a2e9acad2fbac0f077997ff3f42a0d4  LTC/paper/latin_tableaux.pdf
 ```
