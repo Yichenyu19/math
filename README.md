@@ -6,7 +6,7 @@ A curated index of mathematical results with explicit Lean 4 proof endpoints and
 
 | Result | Formal proof | Verification |
 | --- | --- | --- |
-| **Vizing average degree conjecture, maximum degree 7:** every finite simple connected 7-critical graph satisfies $\\lvert E(G)\\rvert \\ge 3\\lvert V(G)\\rvert+2$. | [Certified endpoint](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/blob/main/Main7A2/Lean1R143FinalCertified.lean) | [Independent GitHub Actions replay](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/actions/runs/47845982944) |
+| **Vizing average degree conjecture, maximum degree 7:** every finite simple connected 7-critical graph satisfies **e(G) ≥ 3v(G) + 2**. | [Certified endpoint](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/blob/main/Main7A2/Lean1R143FinalCertified.lean) | [Independent GitHub Actions replay](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/actions/runs/47845982944) |
 | **Latin tableaux, Conjecture 6.2:** monotonicity under both full-column extensions, with quantitative multiplicative lower bounds. | [Lean proof: original-type endpoints](LTC/lean/R28_QuantitativeGlobal.lean) | [Local strict compilation record](LTC/verification/README.md) |
 
 ## Read the papers
