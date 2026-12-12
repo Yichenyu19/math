@@ -2,6 +2,19 @@
 
 Zhen Wang — School of Mathematics, China University of Mining and Technology, Xuzhou, China.
 
+## Lean-verified main result
+
+Conjecture 6.2 (original-type monotonicity and quantitative bounds):
+
+- `Latin62.conjecture62_original_type`
+- `Latin62.conjecture62_product_original_type`
+
+Both endpoints are in [R28_QuantitativeGlobal.lean](lean/R28_QuantitativeGlobal.lean). See the [strict compilation record](verification/README.md) for axioms and verification scope. This was a local verification, not an independent external replay.
+
+## Supporting results and formalization limits
+
+The finite Conjecture 6.1 counterexample has Lean-checked counts (88 and 64) and a refutation theorem in an executable list model, in [R04_Conjecture61.lean](lean/R04_Conjecture61.lean). The full correspondence to the original relational definition has not been formalized. The infinite family, equality classification and standalone arbitrary-palette counting theorem are not fully formalized. These results are retained as companion material rather than advertised as fully formalized original-type theorems.
+
 ## Manuscript and supplementary material
 
 - [Manuscript (PDF)](paper/latin_tableaux.pdf)
