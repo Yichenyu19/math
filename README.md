@@ -1,17 +1,23 @@
 # Mathematics — Zhen Wang
 
-Mathematical research, proofs, and formal verification by Zhen Wang.
+A curated index of mathematical results with explicit Lean 4 proof endpoints and recorded verification.
 
-## Public research
+## Lean-verified main results
 
-| Project | Manuscript | Proof and verification |
+| Result | Formal proof | Verification |
 | --- | --- | --- |
-| Two Monotonicity Conjectures for Latin Tableaux | [PDF](LTC/paper/latin_tableaux.pdf) | [Project overview](LTC/README.md) · [Lean sources](LTC/lean/) · [Verification details](LTC/verification/README.md) |
-| The Vizing Average Degree Conjecture for Maximum Degree 7 | [R208 preprint PDF](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/blob/main/paper/MAIN7_R208_preprint.pdf) | [Dedicated repository](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7) · [Verification record](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/blob/main/VERIFICATION.md) |
+| **Vizing average degree conjecture, maximum degree 7:** every finite simple connected 7-critical graph satisfies $\\lvert E(G)\\rvert \\ge 3\\lvert V(G)\\rvert+2$. | [Certified endpoint](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/blob/main/Main7A2/Lean1R143FinalCertified.lean) | [Independent GitHub Actions replay](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/actions/runs/47845982944) |
+| **Latin tableaux, Conjecture 6.2:** monotonicity under both full-column extensions, with quantitative multiplicative lower bounds. | [Lean proof: original-type endpoints](LTC/lean/R28_QuantitativeGlobal.lean) | [Local strict compilation record](LTC/verification/README.md) |
 
-## Repository guide
+## Read the papers
 
-- [LTC/](LTC/): manuscript, Lean sources, computational scripts and reproducibility records for the Latin tableaux project.
-- The maximum-degree-7 project is maintained in its own repository; this index links to it rather than duplicating its sources.
+- [Vizing average degree conjecture for maximum degree 7 — R208 preprint](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/blob/main/paper/MAIN7_R208_preprint.pdf). The [dedicated repository](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7) retains its frozen proof layout and verification history.
+- [Two Monotonicity Conjectures for Latin Tableaux](LTC/paper/latin_tableaux.pdf) — [project overview and exact verification scope](LTC/README.md). This manuscript also includes a Lean-checked finite counterexample in a list model for Conjecture 6.1 and additional results not fully formalized. Those are not listed above as fully formalized original-type results.
 
-Consult each project's documentation for the precise mathematical claims, verification scope, limitations and publication status.
+## Inclusion and verification policy
+
+- The main-results index lists only results with an explicit Lean theorem and recorded successful verification, without unresolved mathematical assumptions beyond the stated theorem hypotheses.
+- Model-specific checks, incomplete formalizations and analytical extensions are distinguished from fully formalized results. They may be retained as supporting material, but are not promoted to the main-results index.
+- Verification records distinguish local compilation from independent replay and disclose axiom dependencies and limitations. Formal verification is not a claim of external peer review or priority.
+
+The only research directory hosted here is [LTC/](LTC/), containing the manuscript, Lean sources, scripts and verification records. MAIN7 is linked rather than copied or moved, preserving its existing paths, frozen source hashes and CI evidence.
