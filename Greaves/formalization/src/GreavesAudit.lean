@@ -1,0 +1,2583 @@
+import GreavesFinite
+import GreavesData
+import GreavesCap
+import GreavesRepair
+import GreavesRepairSupply
+import GreavesRepairSizedSupply
+import GreavesPrimeSupply
+import GreavesFactorList
+import GreavesSupplyData
+import GreavesInterval
+import GreavesRoughInterval
+import GreavesAssembly
+import GreavesIntervalIndex
+import GreavesRawFromPackets
+import GreavesClassSplit
+import GreavesClassPartition
+import GreavesRetained
+import GreavesClassRaw
+import GreavesClassCounts
+import DyadicPrime
+import GreavesReconstruction
+import GreavesLongDivisors
+import GreavesRoughGeometry
+import GreavesLabels
+import GreavesCodegree
+import GreavesClassAssembly
+import GreavesReserves
+import GreavesCanonicalBases
+import GreavesActualClass
+import GreavesClassTests
+import GreavesClassWall
+import GreavesClassCoefficients
+import GreavesRetainedExceptional
+import GreavesRoughSquareTail
+import GreavesClassCenters
+import GreavesConcentrationBridge
+import GreavesClassSelection
+import GreavesClassTotal
+import GreavesClassSupport
+import GreavesPrimeSquareTail
+import GreavesMertensFirst
+import GreavesMertensReciprocal
+import GreavesPrimeBands
+import GreavesMertensProduct
+import GreavesClassScales
+import GreavesRoughWindows
+import GreavesTopCofactors
+import GreavesRationalDiagonal
+import GreavesResidueCount
+import GreavesDyadicDiagonalCount
+import GreavesDyadicTwoOrder
+import GreavesDyadicWeighted
+import GreavesDenominatorGrouping
+import GreavesDivisorSubpower
+import GreavesDiagonalMomentBound
+import GreavesActualDyadicBands
+import GreavesFourierMomentExpansion
+import GreavesFourierPeriod
+import GreavesFourierMomentSplit
+import GreavesFourierCoefficient
+import GreavesFourierShortProgression
+import GreavesFourierGrouping
+import GreavesRationalFourierMoment
+import GreavesActualShortTestMoment
+import GreavesFourierBoundary
+import GreavesFourierMomentAsymptotic
+import GreavesActualR37Concentration
+import GreavesActualTestSelection
+import GreavesR37ManyGoodTranslations
+import GreavesR37ManyGoodIoc
+import GreavesBonferroni
+import GreavesBandBracket
+import GreavesBracketCoeffs
+import GreavesBracketArithmetic
+import GreavesBracketSupport
+import GreavesPrimeBandConvergence
+import GreavesDyadicSieve
+import GreavesR37Bracket
+import GreavesFourierClassBridge
+import GreavesSelectClassTests
+import GreavesUniformTop
+import GreavesClassIocSelector
+import GreavesTrueClassInterval
+import GreavesUniformTrueClassInterval
+import GreavesCanonicalGeometry
+import GreavesRounding
+import GreavesBulkCore
+import GreavesBandCharge
+import GreavesActualBandCharge
+import GreavesCanonicalScaleBounds
+import GreavesCanonicalLabelPlans
+import GreavesLabelsScale
+import GreavesGlobalDegree
+import GreavesReserveDegree
+import GreavesActualLabelAssignment
+import GreavesBottomReciprocal
+import GreavesWithhold
+import GreavesReciprocalMix
+import GreavesResampling
+import GreavesWideFreeBand
+import GreavesBulkToReserves
+import GreavesActualBulkLabels
+import GreavesDampedVolterra
+import GreavesPacketPartition
+import GreavesDampedMobiusSupport
+import GreavesSecondOrder
+import GreavesPacketMobius
+import GreavesQuadraticIID
+import GreavesWindowAC
+import GreavesIIDSubsets
+import GreavesSortedPackets
+import GreavesGroupedMobiusSupport
+import GreavesMobiusSeries
+import GreavesMobiusFiniteWindow
+import GreavesMobiusBothSigns
+import GreavesActualDampedWindow
+import GreavesPrimeFrequency
+import GreavesPrimeDeletedBands
+import GreavesPrimeBandProduct
+import GreavesAtomWeakConvergence
+import GreavesPrimeWeakConvergence
+import GreavesSingletonTightness
+import GreavesPrimeSingletonTightness
+import GreavesStrictSplitTightness
+import GreavesDiscreteSignCore
+import GreavesRealTail
+import GreavesRealDifference
+import GreavesRealPowerset
+import GreavesRealMobius
+import GreavesActualSignSplit
+import GreavesMultiPositive
+import GreavesSignBudgets
+import GreavesRealProfile
+import GreavesRealEnvelope
+import GreavesRealCutoff
+import GreavesRealPrimeTail
+import GreavesPrimeSignInputs
+import GreavesSignPrimeWindows
+import GreavesSignLimits
+import GreavesNontrivialSign
+import GreavesSingletonDomination
+import GreavesSingletonInterior
+import GreavesWeakMassRetention
+import GreavesWeakPositiveDomination
+import GreavesPacketDensityProjection
+import GreavesSignRetention
+import GreavesPacketCompactExtraction
+import GreavesOrderedPacketMeasure
+import GreavesActualOrderedLimits
+import GreavesActualOrderedBudget
+import GreavesLocalSignedOrder
+import GreavesFiniteWeakProducts
+import GreavesLocalPacketLift
+import GreavesOrderedSymmetry
+import GreavesAtomicPacketProduct
+import GreavesSubsetCoordinateLift
+import GreavesDiscreteMobiusLift
+import GreavesSubsetMobiusComparison
+import GreavesWindowSubsetComparison
+import GreavesFreeCoordinateCollision
+import GreavesWindowCollisionMass
+import GreavesCommonReferenceProducts
+import GreavesPrimeAtomWindow
+import GreavesWindowDensityCompatibility
+import GreavesR36References
+import GreavesSignMean
+import GreavesSeparation
+import GreavesPacketLaw
+import GreavesPacketProjection
+import GreavesR37ClippedLaw
+import GreavesMarginTransport
+import GreavesMarginNormalize
+import GreavesMarginSequence
+import GreavesDefectLimits
+import GreavesR36Mark
+import GreavesMarkedBudget
+import GreavesExponentialTest
+import GreavesKernelWindow
+import GreavesPositiveKernelWindow
+import GreavesAffineSlice
+import GreavesMarkedLower
+import GreavesMarkedCoarea
+import GreavesMarkedReal
+import GreavesMarkedSpectrum
+import GreavesDampedLoss
+import GreavesR36Analysis
+import GreavesCopositive
+import GreavesShear
+import GreavesMicroWeight
+import GreavesTranslate
+import GreavesMicroMean
+import GreavesTrace
+import GreavesSlice
+import GreavesWall
+import GreavesEventualMean
+import GreavesCardinalMean
+import GreavesMarkAlgebra
+import GreavesMarkIntegral
+import GreavesTriangle
+import GreavesParabola
+import GreavesBandLower
+import GreavesMarkLevel
+import GreavesThirdSlice
+import GreavesMarkDegree
+import GreavesMarkSlice
+import GreavesMarkRealBridge
+import GreavesOddSpectrum
+import GreavesOddCubic
+import GreavesOddRightLoss
+import GreavesPalmBudget
+import GreavesPalmGlobal
+import GreavesPalmFinite
+import GreavesPalmBlock
+import GreavesPalmPositive
+import GreavesUpperExclusion
+import GreavesRelaxedMean
+import GreavesRelaxedUpper
+import GreavesTailReduction
+import GreavesPalmLevel
+import GreavesPalmLocalFinite
+import GreavesDampedSpectrumBridge
+import GreavesCutoffSplit
+import GreavesCutoffLaplace
+import GreavesPoissonConstant
+import GreavesPalmShrink
+import GreavesPalmDummy
+import GreavesPalmIgnore
+import GreavesPalmZero
+import GreavesPalmAssembly
+import GreavesRadialKernel
+import GreavesRadialLimits
+import GreavesCostNormalization
+import GreavesSingleScale
+import GreavesDilation
+import GreavesScaledCost
+import GreavesSingleScaleExclusion
+import GreavesMajorantMark
+import GreavesCutoffIgnore
+import GreavesMajorantIgnore
+import GreavesSpectrumMonotone
+import GreavesOrdinarySpectrumConstants
+import GreavesLaplaceUniqueness
+import GreavesDampedLaplace
+import GreavesSeedTransforms
+import GreavesSeedIdentities
+import GreavesSeedConvolutionDensity
+import GreavesTailProfiles
+import GreavesTailDifference
+import GreavesTailRenewal
+import GreavesRenewalProfiles
+import GreavesSeedSupportToRenewal
+import GreavesGeneralSpectrumConstants
+import GreavesRadialDampedBridge
+import GreavesRadialConv
+import GreavesActualTailRules
+import GreavesConvSupportPositive
+import GreavesVerifiedTailRules
+import GreavesSignedComparison
+import GreavesMajorantDominates
+import GreavesMarkerCost
+import GreavesThinBandCardinality
+import GreavesThinBandMajorants
+import GreavesThinBandPairBound
+import GreavesThinBandPositiveBound
+import GreavesBalance
+import GreavesThinBandCostBalance
+import GreavesPreBalanceToScale
+import GreavesMajorantCost
+import GreavesSignedExclusion
+import GreavesSmallExtension
+import GreavesSmallSigned
+import GreavesSignedParts
+import GreavesSmallCostMeasured
+import GreavesJointCorrection
+import GreavesActualLimitBudget
+import GreavesWindowMobiusLimit
+import GreavesMarkedSubsetLift
+import GreavesMarkedMobiusLimit
+import GreavesActualTupleEnumeration
+import GreavesActualSelectedLaw
+import GreavesActualWindowInputs
+import GreavesActualMarkedLaw
+import GreavesActualMarkedMobiusLimit
+import GreavesPowerState
+import GreavesStateDivisorBox
+import GreavesPowerStateProbability
+import GreavesPowerStateCutoff
+import GreavesPowerStateEncode
+import GreavesPowerStateSupport
+import GreavesPowerStateMixedMoments
+import GreavesMixedDivisorArithmetic
+import GreavesMixedConditionalPacket
+import GreavesActualMixedMoment
+import GreavesActualPacketRelabel
+import GreavesJointCorrectionFubini
+import GreavesJointCorrectionMeasure
+import GreavesOrderedPositiveMass
+import GreavesActualRetainedBudget
+import GreavesActualSmallMobiusLimit
+import GreavesBinMoments
+import GreavesSmoothedLaw
+import GreavesRelativeError
+import GreavesProfileReserve
+import GreavesProfileGeometry
+import GreavesSmoothedBounds
+import GreavesActualSmoothingBins
+import GreavesPacketNumerals
+import GreavesClippedSmoothing
+import GreavesRepairReservoir
+import GreavesReservoirBridge
+import GreavesRawToFinite
+import GreavesBridge
+import GreavesR03Interface
+import GreavesR37Consequences
+import GreavesRawBridge
+import GreavesCanonicalLabelHeight
+import GreavesBulkRows
+import GreavesMargin
+import GreavesRetainedMargin
+import GreavesClassBridge
+import GreavesSerializeReplacements
+import GreavesSerializeActualThreshold
+import GreavesIndependentClassWall
+import GreavesCanonicalClassInterval
+import GreavesIndependentCanonicalClasses
+import GreavesR37FromPacketLaws
+import GreavesReservePacketShape
+import GreavesActualSmoothedPacketLaw
+import GreavesOrderedLargeSign
+import GreavesAtomicAxisProducts
+import GreavesAxisRadon
+import GreavesAtomicMarks
+import GreavesResamplingBounds
+import GreavesBinGeometry
+import GreavesOrderedVanishing
+import GreavesReferenceOrder
+import GreavesManyNontrivial
+import GreavesTransferExclusion
+import GreavesOrderedPositiveAC
+import GreavesOrderedRNSurvival
+import GreavesOrderedAtomicComparison
+import GreavesOneParameterLimit
+import GreavesOpenParameterTransfer
+import GreavesWholeWindowCover
+import GreavesWholeSmallMobius
+import GreavesSelectedMarkedDensity
+import GreavesMarkDiagonal
+import GreavesWholeMarkedMobius
+import GreavesTwoInequalities
+import GreavesR37AnalyticAssembly
+import GreavesMarginTerminal
+import GreavesEmptyMarkAxis
+import GreavesEmptyManyLimit
+import GreavesManyParameterDiscrete
+import GreavesManyParameterLimit
+import GreavesMainTheorem
+import GreavesGuardMobius
+import GreavesSquarefullTail
+import GreavesCollapsedColumn
+import GreavesPowerRepair
+import GreavesFiniteChernoff
+import GreavesR36PreSampling
+import GreavesV2GuardGrid
+import GreavesV2GuardSupply
+import GreavesV2GuardSchedule
+import GreavesV2PaddingScale
+import GreavesV2Padding
+import GreavesV2Law
+import GreavesStatewisePackets
+import GreavesMixedSupport
+import GreavesPowerPacketSupport
+import GreavesPowerGuardSupport
+import GreavesJointStateAtoms
+import GreavesGuardMassAlgebra
+import GreavesGuardSchedule
+import GreavesGuardParents
+import GreavesGuardReserve
+import GreavesGuardNumeric
+import GreavesGuardRepairList
+import GreavesV2Finalize
+import GreavesV2RepairWindows
+import GreavesV2Main
+import GreavesR36Exact
+import GreavesGeneralDimension
+import GreavesGeneralBridge
+import GreavesBothTheorems
+import GreavesClassBad
+import GreavesClassListLabels
+import GreavesDampedTailLimit
+import GreavesJointCorrectionReference
+import GreavesOrderedNormBudget
+import GreavesOrderedBudgetVerified
+import GreavesPacketCollision
+import GreavesPacketMultiplier
+import GreavesResampledSupport
+import GreavesSmoothedReserve
+
+#print axioms GreavesDyadic.centralBinom_le_with_dyadic_card
+#print axioms GreavesDyadic.dyadic_count_log_lower
+#print axioms GreavesDyadic.real_interval_prime_list_of_budget
+#print axioms GreavesDyadic.real_interval_prime_list_of_exponent
+#print axioms GreavesDyadic.polynomial_scale_prime_list
+#print axioms GreavesDyadic.log_sq_scale_prime_list
+#print axioms GreavesDyadic.polynomial_prefix_product_bound
+#print axioms GreavesDyadic.final_endpoint_ge_of_polynomial_prefix
+#print axioms GreavesFinite.quotient_band_from_real_window
+#print axioms GreavesFinite.actual_rough_card_divisors
+#print axioms GreavesFinite.uniform_actual_lcm_charge
+#print axioms GreavesFinite.R37_bulk_labels_from_actual_packet_law
+#print axioms GreavesFinite.mem_quotientInterval_iff
+#print axioms GreavesFinite.r05_mem_before_iff_full
+#print axioms GreavesFinite.r05_before_nodup_full
+#print axioms GreavesFinite.actualClassM_mul_eq_card
+#print axioms GreavesFinite.actualClassM_eq_card
+#print axioms GreavesSupport.dampedWindow_bound
+#print axioms GreavesSupport.dampedWindow_mass_le
+#print axioms GreavesSupport.dampedWindow_ae_pos
+#print axioms GreavesSupport.tupleMeasure_absolutelyContinuous
+#print axioms GreavesSupport.dampedWindow_level_from_positiveVolume
+#print axioms GreavesSupport.actual_dampedWindow_both_support
+#print axioms GreavesFinite.mem_rationalMomentTuples
+#print axioms GreavesFinite.mem_rationalMomentDyadicBand
+#print axioms GreavesFinite.rational_frequency_one_band_even_moment
+#print axioms GreavesFinite.rational_frequency_all_bands_even_moment
+#print axioms GreavesFinite.actual_base_hits_le
+#print axioms GreavesFinite.R37_assign_actual_reserves
+#print axioms GreavesMertens.normalizedOrderedMassENN_eq_ofReal
+#print axioms GreavesMertens.normalizedOrderedMass_tendsto
+#print axioms GreavesMertens.orderedDefectLimits_variation_prefix_le
+#print axioms GreavesMertens.orderedDefectLimits_variation_le
+#print axioms GreavesMertens.orderedSmallReference_eq_density
+#print axioms GreavesMertens.orderedCorrectionReference_eq_density
+#print axioms GreavesMertens.integral_u_eq_reference_rn
+#print axioms GreavesMertens.integral_v_eq_reference_rn
+#print axioms GreavesMertens.orderedDefectLimits_rn_budget
+#print axioms GreavesMertens.orderedDefectLimits_rn_budget_of_retention
+#print axioms GreavesMertens.selectedMarkedAtoms_as_sum
+#print axioms GreavesMertens.actualCorrectionSelected_reindex
+#print axioms GreavesMertens.markedOversizeWindow_open
+#print axioms GreavesMertens.actual_marked_mobius_window_limit
+#print axioms GreavesPowerState.repaired_mixed_test_moment
+#print axioms GreavesPowerState.actual_repaired_mixed_divisibility
+#print axioms GreavesMertens.normalizedOrderedMass_nonneg
+#print axioms GreavesMertens.normalized_orderedPacket_mass
+#print axioms GreavesMertens.signedWeight_add_false
+#print axioms GreavesMertens.normalized_actualSmallOrdered_mass_add
+#print axioms GreavesMertens.normalized_actualCorrectionOrdered_mass
+#print axioms GreavesMertens.sum_packet_card_prefix_le
+#print axioms GreavesMertens.actual_ordered_variation_prefix_le
+#print axioms GreavesMertens.signedWeight_bounds
+#print axioms GreavesMertens.closedPacketCube_compact
+#print axioms GreavesMertens.closedPacketCube_measurable
+#print axioms GreavesMertens.actual_ordered_small_bounds
+#print axioms GreavesMertens.actual_ordered_correction_bounds
+#print axioms GreavesMertens.actual_all_signed_packet_limits
+#print axioms GreavesPacketLaw.physicalPacketEmbedding_subset
+#print axioms GreavesPacketLaw.physicalLift_right
+#print axioms GreavesPacketLaw.physicalLift_left
+#print axioms GreavesPacketLaw.physicalLaw_map
+#print axioms GreavesPacketLaw.physicalPowerset_map
+#print axioms GreavesPacketLaw.physicalLift_subset_iff
+#print axioms GreavesPacketLaw.physical_packetLogSize
+#print axioms GreavesPacketLaw.physical_logSize_eq_log_prod
+#print axioms GreavesPacketLaw.physical_short
+#print axioms GreavesPacketLaw.physicalLaw_moment
+#print axioms GreavesPacketLaw.physical_bernoulli_absence
+#print axioms GreavesPacketLaw.physical_bernoulli_reserve
+#print axioms GreavesPacketLaw.physicalLaw_of_PacketLaw
+#print axioms GreavesFinite.short_divisor_test_value_le_divisor_card
+#print axioms GreavesFinite.short_divisor_test_mean_le_harmonic
+#print axioms GreavesFinite.R37_one_point_and_mean_subpower
+#print axioms GreavesFinite.R37_actual_divisor_moment_initial_window
+#print axioms GreavesMertens.orderedDefectLimits_low_mass_half
+#print axioms GreavesMertens.orderedDefectLimits_u_order_eq_of_ac
+#print axioms GreavesMertens.orderedDefectLimits_retention_from_low_order_ac
+#print axioms GreavesMertens.orderedDefectLimits_rn_budget_from_low_order_ac
+#print axioms GreavesMertens.orderedPacket_as_all_tuples
+#print axioms GreavesMertens.orderedPacket_coordinate_reindex
+#print axioms GreavesFinite.activeFourierFreq_size_facts
+#print axioms GreavesFinite.activeFourierFrequencies_card_le
+#print axioms GreavesFinite.actual_short_divisor_test_even_moment
+#print axioms GreavesMertens.coefficientKernel_mobius
+#print axioms GreavesMertens.correction_mobius
+#print axioms GreavesMertens.first_difference_ignores_set
+#print axioms GreavesMertens.coefficient_kernel_large_split
+#print axioms GreavesMertens.packetSize_union_of_disjoint
+#print axioms GreavesMertens.packetSize_le_card_mul
+#print axioms GreavesMertens.card_sub_packetSize_eq
+#print axioms GreavesMertens.split_sign_four
+#print axioms GreavesMertens.split_sign_many
+#print axioms GreavesMertens.smallOversizeWindow_open
+#print axioms GreavesMertens.actual_small_mobius_window_limit
+#print axioms GreavesResampling.certified_from_clipped_redraw
+#print axioms GreavesResampling.binEdge_zero
+#print axioms GreavesResampling.binEdge_last
+#print axioms GreavesResampling.binEdge_mono
+#print axioms GreavesResampling.binEdge_step
+#print axioms GreavesResampling.actualBin_mem
+#print axioms GreavesResampling.sourceAlphabet_posprime
+#print axioms GreavesResampling.actualBin_disjoint
+#print axioms GreavesResampling.actualBins_union
+#print axioms GreavesResampling.actualBin_x_width
+#print axioms GreavesResampling.actualBin_measure
+#print axioms GreavesResampling.eventually_actualBin_mass_lower
+#print axioms GreavesQuadratic.radialParity_damped_nonnegative
+#print axioms GreavesQuadratic.bandOrder_damped_le_undamped
+#print axioms GreavesQuadratic.radialParity_damped_locallyFinite
+#print axioms GreavesQuadratic.sumDiffProfile_shift_left_minus
+#print axioms GreavesQuadratic.actualDampedProfiles_of_seedSupportRule
+#print axioms GreavesQuadratic.commonTailRule_of_actualDampedSeedSupportRule
+#print axioms GreavesQuadratic.exponentialTailRule_of_actualDampedSeedSupportRule
+#print axioms GreavesFinite.R37_actual_tests_one_translate
+#print axioms GreavesMertens.orderedPacket_as_injective_tuples
+#print axioms GreavesMertens.actualSmallWindow_oneAtomLaw
+#print axioms GreavesMertens.actualSmallWindow_atom_cap
+#print axioms GreavesMertens.actualSmallWindow_inputs
+#print axioms GreavesSecondOrder.tripleTuple_volume_preserving
+#print axioms GreavesSecondOrder.addWindowHeight_volume_preserving
+#print axioms GreavesSecondOrder.affineSliceInput_volume_preserving
+#print axioms GreavesSecondOrder.kernelTriple_three_identity
+#print axioms GreavesSecondOrder.tripleCoordinates_complete
+#print axioms GreavesSecondOrder.cardinal_kernel_ae_affine_slice
+#print axioms GreavesFinite.natProduct_pos_of_primes
+#print axioms GreavesFinite.natProduct_le_pow_of_le
+#print axioms GreavesFinite.sq_not_dvd_natProduct
+#print axioms GreavesFinite.repeated_power_iff_append
+#print axioms GreavesFinite.distinctPrimeCount_append
+#print axioms GreavesFinite.repairedRow_support
+#print axioms GreavesFinite.repairedRow_size
+#print axioms GreavesFinite.nodup_map_of_inj_on_list
+#print axioms GreavesFinite.divisorCount_map
+#print axioms GreavesFinite.finiteR37_from_reconstruction
+#print axioms GreavesFinite.finiteR37_from_pools
+#print axioms GreavesMertens.atomBand_test_tendsto
+#print axioms GreavesMertens.finiteMeasure_pi_normalize_of_nonzero
+#print axioms GreavesMertens.finiteMeasure_pi_tendsto_general
+#print axioms GreavesMertens.finiteAtoms_indexed_pi
+#print axioms GreavesMertens.singleton_marked_weight_identity
+#print axioms GreavesMertens.markReflection_preserves_volume
+#print axioms GreavesMertens.markAxisLimit_toMeasure
+#print axioms GreavesMertens.actualMarkAxis_tendsto
+#print axioms GreavesMertens.ordered_singleton_atoms
+#print axioms GreavesMertens.finiteAtoms_map
+#print axioms GreavesMertens.finiteAtoms_binary_product
+#print axioms GreavesMertens.finiteAtoms_lift_exact
+#print axioms GreavesMertens.finite_axis_rnDeriv
+#print axioms GreavesMarkedBudget.level_gives_singleton_equal_empty
+#print axioms GreavesMarkedBudget.singleton_band_positive_axis
+#print axioms GreavesMarkedBudget.singleton_c_over_b_le_common_density
+#print axioms GreavesMarkedBudget.singleton_half_cost_lower
+#print axioms GreavesMarkedBudget.balance_of_upper_lower
+#print axioms GreavesBracket.correction_insert
+#print axioms GreavesBracket.production_bounds
+#print axioms GreavesBracket.relative_bracket
+#print axioms GreavesBracket.bracket_with_band_truncations
+#print axioms GreavesBulk.reciprocal_lcm_band_charge
+#print axioms GreavesQuadratic.parabola_short_lower
+#print axioms GreavesQuadratic.J_band_lower
+#print axioms GreavesQuadratic.edgeIncome_markedSingleton
+#print axioms GreavesQuadratic.edgeIncome_le
+#print axioms GreavesResampling.merge_inter_bin
+#print axioms GreavesResampling.packetSize_merge
+#print axioms GreavesResampling.profile_packet_size_upper
+#print axioms GreavesResampling.profiles_short_after_rescale
+#print axioms GreavesResampling.merge_subset_iff
+#print axioms GreavesResampling.incidence_merge_eq_prod
+#print axioms GreavesResampling.incidence_bin_sum
+#print axioms GreavesResampling.joint_binomial_moment
+#print axioms GreavesResampling.joint_binomial_moment_of_packetLaw
+#print axioms GreavesBracket.elem_zero
+#print axioms GreavesBracket.elem_empty_succ
+#print axioms GreavesBracket.elem_nonneg
+#print axioms GreavesBracket.elem_insert_succ
+#print axioms GreavesBracket.trunc_zero
+#print axioms GreavesBracket.trunc_one
+#print axioms GreavesBracket.trunc_succ
+#print axioms GreavesBracket.trunc_empty_succ
+#print axioms GreavesBracket.trunc_insert
+#print axioms GreavesBracket.sign_sq
+#print axioms GreavesBracket.trunc_signed_error_nonneg
+#print axioms GreavesBracket.upper_lower_avoidance
+#print axioms GreavesBracket.binomial_first_two
+#print axioms GreavesBracket.elem_factorial_bound
+#print axioms GreavesMertens.packet_law_uniform_in_larger_cutoff
+#print axioms GreavesMertens.all_real_counterfamily
+#print axioms GreavesFinite.reciprocal_rough_subset_le
+#print axioms GreavesFinite.reciprocal_rough_multiples
+#print axioms GreavesFinite.eventually_bottom_reciprocal
+#print axioms GreavesBracket.prod_avoidance_partition
+#print axioms GreavesBracket.avoidance_point
+#print axioms GreavesBracket.bracket_pointwise
+#print axioms GreavesBracket.one_sub_ge_exp_neg_two
+#print axioms GreavesBracket.reciprocal_avoidance_nonzero
+#print axioms GreavesBracket.band_relative_gap_bound
+#print axioms GreavesBracket.bracket_reciprocal_mean
+#print axioms GreavesBracket.choose_uniform_floor
+#print axioms GreavesBracket.through_sub
+#print axioms GreavesBracket.through_card
+#print axioms GreavesBracket.trunc_through
+#print axioms GreavesBracket.pack_pairwise
+#print axioms GreavesBracket.packMod_eq_union
+#print axioms GreavesBracket.packUnion_mem
+#print axioms GreavesBracket.pack_modulus_primeFactors
+#print axioms GreavesBracket.pack_restrict
+#print axioms GreavesBracket.packMod_injOn
+#print axioms GreavesBracket.pack_coeffs_form
+#print axioms GreavesBracket.prod_dvd_iff
+#print axioms GreavesBracket.point_score
+#print axioms GreavesBracket.mean_score
+#print axioms GreavesBracket.upper_expansion
+#print axioms GreavesBracket.gap_expansion
+#print axioms GreavesBracket.lower_expansion
+#print axioms GreavesBracket.base_subset
+#print axioms GreavesBracket.base_card
+#print axioms GreavesBracket.gap_sub_base
+#print axioms GreavesBracket.support_packCoeffs_subset
+#print axioms GreavesBracket.packCoeffs_abs_bound
+#print axioms GreavesBracket.bracketCoeffs_abs_bound
+#print axioms GreavesBracket.bracketCoeffs_support
+#print axioms GreavesBracket.bracketCoeffs_location
+#print axioms GreavesBracket.bracketCoeffs_primeFactors
+#print axioms GreavesBracket.plonk_support_self
+#print axioms GreavesBridge.R37MainClaim.basic
+#print axioms GreavesBridge.eventually_size_bridge
+#print axioms GreavesBridge.tendsto_level_atTop
+#print axioms GreavesBridge.averaged_remainder_at_scaled_level
+#print axioms GreavesBridge.counterfamily_of_R37BasicClaim
+#print axioms GreavesBridge.zeroDefectNat_of_zeroDefect
+#print axioms GreavesBridge.zeroDefect_of_zeroDefectShort
+#print axioms GreavesBridge.not_zeroDefectNat_of_R37BasicClaim
+#print axioms GreavesBridge.not_zeroDefect_of_R37MainClaim
+#print axioms GreavesBridge.not_zeroDefectShort_of_R37MainClaim
+#print axioms GreavesBulk.keep_drop_moment
+#print axioms GreavesBulk.bulk_moment_ledger
+#print axioms GreavesBulk.top_loss_lcm
+#print axioms GreavesBulk.rounded_retained_bulk
+#print axioms GreavesBulk.top_loss_from_reciprocals
+#print axioms GreavesBulk.residual_error_of_ledger
+#print axioms GreavesBulk.bottom_error_from_bulk
+#print axioms GreavesBulk.free_error_from_bulk
+#print axioms GreavesBulk.bulkRows_mem
+#print axioms GreavesBulk.bulkRows_count
+#print axioms GreavesBulk.allBulkRows_count
+#print axioms GreavesBulk.bulk_and_reserve_plans
+#print axioms GreavesReserves.mem_alphabetLift
+#print axioms GreavesReserves.alphabetLift_map
+#print axioms GreavesReserves.canonicalBase_product
+#print axioms GreavesReserves.canonicalBase_card
+#print axioms GreavesReserves.canonicalBase_mem_dvd
+#print axioms GreavesReserves.canonicalBase_disjoint
+#print axioms GreavesReserves.canonical_base_shape
+#print axioms GreavesReserves.canonical_base_global_degree
+#print axioms GreavesFinite.genuineClassWall_eq_mass
+#print axioms GreavesFinite.R37_canonical_true_classes
+#print axioms GreavesFinite.mem_actualRoughPrimes
+#print axioms GreavesFinite.actualRough_packet_iff
+#print axioms GreavesFinite.actualRoughShort_props
+#print axioms GreavesFinite.actualRoughTop_props
+#print axioms GreavesFinite.selected_lower_mem_actual
+#print axioms GreavesFinite.selected_free_mem_actual
+#print axioms GreavesFinite.one_mem_actualRoughShort
+#print axioms GreavesFinite.actualDst_over_T_uniform
+#print axioms GreavesFinite.actual_label_product_shape
+#print axioms GreavesFinite.new_row_height_from_free_band
+#print axioms GreavesFinite.originalK_height_margin
+#print axioms GreavesReserves.label_canonical_reserve_plans
+#print axioms GreavesFinite.actualRoughPrime_gt_pow
+#print axioms GreavesFinite.eventual_actual_rough_geometry
+#print axioms GreavesFinite.canonical_row_card_bound
+#print axioms GreavesFinite.rangeLcm_pos
+#print axioms GreavesFinite.dvd_rangeLcm
+#print axioms GreavesFinite.capRow_dvd
+#print axioms GreavesFinite.capRow_pos
+#print axioms GreavesFinite.dvd_capRow_iff
+#print axioms GreavesFinite.prime_pow_dvd_lcm_iff
+#print axioms GreavesFinite.prime_pow_dvd_rangeLcm_iff
+#print axioms GreavesFinite.prime_pow_dvd_capRow_iff
+#print axioms GreavesFinite.capRow_short_counts
+#print axioms GreavesFinite.capRow_all_counts
+#print axioms GreavesQuadratic.pair_nonnegative
+#print axioms GreavesQuadratic.pair_gap_measurable
+#print axioms GreavesQuadratic.level_three_slices
+#print axioms GreavesQuadratic.tests_of_cardinal_kernel
+#print axioms GreavesQuadratic.cardinal_kernel_mean
+#print axioms GreavesLabels.assigned_labels_codegree_one
+#print axioms GreavesLabels.labeled_rough_rows_counts
+#print axioms GreavesLabels.rowProduct_shape
+#print axioms GreavesFinite.r05_retained_two_primes_of_test
+#print axioms GreavesFinite.r05_retained_two_natPrimes_of_test
+#print axioms GreavesBridge.ClassReplacements.new_row
+#print axioms GreavesBridge.ClassReplacements.combined
+#print axioms GreavesBridge.interval_window_height
+#print axioms GreavesBridge.R37ReplacementClaim.raw
+#print axioms GreavesBridge.R37ReplacementClaim.main
+#print axioms GreavesBridge.not_zeroDefect_of_replacements
+#print axioms GreavesBridge.not_zeroDefectShort_of_replacements
+#print axioms GreavesFinite.stepScale_mul
+#print axioms GreavesFinite.squareTestMean_le
+#print axioms GreavesFinite.actualClass_centers_from_tests
+#print axioms GreavesFinite.weightEval_plonk
+#print axioms GreavesFinite.weightEval_add
+#print axioms GreavesFinite.plonk_apply_injOn
+#print axioms GreavesFinite.plonk_support
+#print axioms GreavesFinite.divisorTest_squareCoeffs
+#print axioms GreavesFinite.testMean_squareCoeffs
+#print axioms GreavesFinite.wall_index_injOn
+#print axioms GreavesFinite.divisorTest_wallCoeffs
+#print axioms GreavesFinite.testMean_wallCoeffs
+#print axioms GreavesFinite.wallCoeffs_bound
+#print axioms GreavesFinite.r05_retained_original
+#print axioms GreavesFinite.r05_retained_nodup
+#print axioms GreavesFinite.r05_class_label_range
+#print axioms GreavesFinite.r05_combined_counts
+#print axioms GreavesFinite.R37_class_tests_many_Ioc
+#print axioms GreavesFinite.r05_finset_values_count
+#print axioms GreavesFinite.r05_class_index_rows_eq
+#print axioms GreavesFinite.r05_labeled_values_joint_count
+#print axioms GreavesFinite.r05_packet_of_labeled_product
+#print axioms GreavesFinite.r05_after_with_bulk_counts
+#print axioms GreavesFinite.r05_labeled_after_with_bulk_exists
+#print axioms GreavesFinite.r05_combined_after_of_local
+#print axioms GreavesFinite.r05_mem_tauLabels
+#print axioms GreavesFinite.r05_classify_spec
+#print axioms GreavesFinite.r05_classify_tau_iff
+#print axioms GreavesFinite.r05_classify_beta_iff
+#print axioms GreavesFinite.r05_mem_bucket
+#print axioms GreavesFinite.r05_reconstruct_bucket
+#print axioms GreavesFinite.r05_before_rough
+#print axioms GreavesFinite.r05_original_interval_perm
+#print axioms GreavesFinite.r05_class_label_small
+#print axioms GreavesFinite.r05_cut_distinct_count
+#print axioms GreavesFinite.r05_class_size_transfer
+#print axioms GreavesFinite.r05_rawTable_from_classes
+#print axioms GreavesFinite.rough_card_bound
+#print axioms GreavesFinite.stepScale_lower
+#print axioms GreavesFinite.eventual_squareMean_and_tolerance
+#print axioms GreavesFinite.mem_classTestKeys
+#print axioms GreavesFinite.card_classTestKeys_le
+#print axioms GreavesFinite.classLabel_positive
+#print axioms GreavesFinite.R37_actual_classes_one_translate
+#print axioms GreavesFinite.r05_cut_split_unique
+#print axioms GreavesFinite.r05_cut_support_lists
+#print axioms GreavesFinite.r05_tau_label_positive
+#print axioms GreavesFinite.r05_tau_label_small
+#print axioms GreavesFinite.r05_beta_tau_disjoint
+#print axioms GreavesFinite.r05_tau_label_unique
+#print axioms GreavesFinite.r05_tau_quotient
+#print axioms GreavesFinite.plonk_pos_bound
+#print axioms GreavesFinite.plonk_abs_bound
+#print axioms GreavesFinite.squareCoeffs_pos_bound
+#print axioms GreavesFinite.squareCoeffs_abs_bound
+#print axioms GreavesFinite.wallCoeffs_pos_bound
+#print axioms GreavesFinite.oneIf_of_true
+#print axioms GreavesFinite.oneIf_of_false
+#print axioms GreavesFinite.oneIf_nonneg
+#print axioms GreavesFinite.oneIf_le_one
+#print axioms GreavesFinite.mem_primeBand
+#print axioms GreavesFinite.native_prime_iff
+#print axioms GreavesFinite.roughPrimes_mul_iff
+#print axioms GreavesFinite.squareTest_nonneg
+#print axioms GreavesFinite.one_le_squareTest_of_bad
+#print axioms GreavesFinite.admissible_sandwich
+#print axioms GreavesFinite.natCast_card_filter_eq_sum_oneIf
+#print axioms GreavesFinite.actualClassM_le_ge_tests
+#print axioms GreavesFinite.r05Classes_nodup
+#print axioms GreavesFinite.actualClassM_one_le
+#print axioms GreavesFinite.actual_classScale_sum_bound
+#print axioms GreavesFinite.top_quotient_injOn
+#print axioms GreavesFinite.mem_topCofactors
+#print axioms GreavesFinite.actualWall_eq_cofactor_sum
+#print axioms GreavesFinite.actualWall_le_test
+#print axioms GreavesResampling.merge_profile_subset
+#print axioms GreavesResampling.markedWeight_components
+#print axioms GreavesResampling.actualPacketSize_eq
+#print axioms GreavesResampling.actualPacketSize_ge_card
+#print axioms GreavesResampling.actualAtoms_product_recip
+#print axioms GreavesResampling.resampled_nonneg_of
+#print axioms GreavesResampling.actual_resampling_from_clipped
+#print axioms GreavesLabels.codegree_switch_candidate
+#print axioms GreavesLabels.maximum_codegree_one
+#print axioms GreavesPowerState.collapsedColumn_abs_le
+#print axioms GreavesPowerState.collapsedColumn_zero
+#print axioms GreavesPowerState.collapsedColumn_moment
+#print axioms GreavesMertens.finiteMeasure_pi_const_normalize
+#print axioms GreavesMertens.finiteMeasure_pi_const_tendsto
+#print axioms GreavesMertens.freeTupleAtoms_eq_pi
+#print axioms GreavesMertens.subsetMerge_continuous
+#print axioms GreavesMertens.reference_subsetMerge_eq
+#print axioms GreavesFinite.mem_momentGood
+#print axioms GreavesFinite.moment_assertions_union_bound
+#print axioms GreavesFinite.half_good_of_moment_budget
+#print axioms GreavesFinite.R37_moment_scale_bound
+#print axioms GreavesFinite.R37_half_good_of_uniform_moment
+#print axioms GreavesFinite.R37_select_translate_of_uniform_moment
+#print axioms GreavesMarkedBudget.neg_one_pow_mod_two
+#print axioms GreavesMarkedBudget.signed_eq_paritySum
+#print axioms GreavesMarkedBudget.labelConvParity_eq
+#print axioms GreavesMarkedBudget.convPiece_eq_factorials
+#print axioms GreavesMarkedBudget.labelConvParity_eq_degree
+#print axioms GreavesMarkedBudget.tsum_ennreal_pair_eq_diagonal
+#print axioms GreavesMarkedBudget.conv_sum_apply
+#print axioms GreavesMarkedBudget.parityConv_apply
+#print axioms GreavesMarkedBudget.nonnegative_radial_reverse_convolution_support
+#print axioms GreavesMarkedBudget.actual_damped_radial_reverse_convolution_support
+#print axioms GreavesQuadratic.leading_coefficient_nonneg
+#print axioms GreavesQuadratic.weight_mixture
+#print axioms GreavesQuadratic.signed_mixture_nonneg
+#print axioms GreavesQuadratic.eventual_small_tail
+#print axioms GreavesQuadratic.mean_of_square_estimates
+#print axioms GreavesQuadratic.compact_density
+#print axioms GreavesQuadratic.compact_ordinary_tail
+#print axioms GreavesQuadratic.compact_density_unique
+#print axioms GreavesQuadratic.positiveLevel.mono
+#print axioms GreavesQuadratic.common_density_normalization
+#print axioms GreavesQuadratic.critical_ceiling
+#print axioms GreavesQuadratic.upper_obstruction_of_support
+#print axioms GreavesMarkedBudget.ignoresLargeAE_of_level
+#print axioms GreavesMarkedBudget.weighted_lintegral_piece_of_ignores
+#print axioms GreavesMarkedBudget.weightedOrder_cutoff_split_of_ignores
+#print axioms GreavesMarkedBudget.weightedSpectrum_cutoff_split_of_ignores
+#print axioms GreavesMarkedBudget.allLaplace_eq_cutoff_exp_of_ignores
+#print axioms GreavesMarkedBudget.locally_finite_of_cutoffCost_and_ignores
+#print axioms GreavesMarkedBudget.measurable_laplaceWeight
+#print axioms GreavesMarkedBudget.cutoffCost_as_packet_integrals
+#print axioms GreavesMarkedBudget.largeAtom_integrable
+#print axioms GreavesMarkedBudget.largeAtom_ofReal
+#print axioms GreavesMarkedBudget.largeAtom_nonneg
+#print axioms GreavesMarkedBudget.lintegral_tupleDensity_const
+#print axioms GreavesMarkedBudget.poisson_enn_eq_exp
+#print axioms GreavesMarkedBudget.allLaplace_eq_cutoff_exp
+#print axioms GreavesMarkedBudget.tupleDensity_laplace
+#print axioms GreavesMarkedBudget.cutoffLaplace_le_cost
+#print axioms GreavesMarkedBudget.allBandMass_le_exponential_laplace
+#print axioms GreavesMarkedBudget.locally_finite_of_cutoffCost
+#print axioms GreavesMarkedBudget.level_ignores_large_coordinates
+#print axioms GreavesMarkedBudget.measurableSet_cutoffTuple
+#print axioms GreavesMarkedBudget.measurableSet_largeTuple
+#print axioms GreavesMarkedBudget.restrict_cutoffTuple
+#print axioms GreavesMarkedBudget.restrict_largeTuple
+#print axioms GreavesMarkedBudget.smallLabels_eq_iff_partition
+#print axioms GreavesMarkedBudget.tupleDensity_partition
+#print axioms GreavesMarkedBudget.weighted_lintegral_piece
+#print axioms GreavesMarkedBudget.measurableSet_labelPiece
+#print axioms GreavesMarkedBudget.lintegral_split_labelPieces
+#print axioms GreavesMarkedBudget.sum_powerset_group_card_enn
+#print axioms GreavesMarkedBudget.factorial_choose_normalization_enn
+#print axioms GreavesMarkedBudget.weightedOrder_cutoff_split
+#print axioms GreavesMarkedBudget.weightedSpectrum_cutoff_split
+#print axioms GreavesSupport.damp_div_eq_integral
+#print axioms GreavesSupport.damp_density_laplace
+#print axioms GreavesMarkedBudget.right_closed_le_of_ae
+#print axioms GreavesMarkedBudget.oddRemainder_continuous
+#print axioms GreavesMarkedBudget.remainder_upper_continuous
+#print axioms GreavesMarkedBudget.oddRemainder_hasDerivAt
+#print axioms GreavesMarkedBudget.oddRemainder_boundary
+#print axioms GreavesMarkedBudget.oddRemainder_right_deriv
+#print axioms GreavesMarkedBudget.r36_loss_envelope_above_one
+#print axioms GreavesMarkedBudget.r36_loss_envelope_from_ae_tails
+#print axioms GreavesMarkedBudget.r36_loss_envelope_on_band_from_ae_tails
+#print axioms GreavesSupport.integral_packetDifference
+#print axioms GreavesSupport.damped_reverse_convolution_order_support
+#print axioms GreavesMarkedBudget.measurePreserving_withDensity_comp
+#print axioms GreavesMarkedBudget.measurable_tupleDensity
+#print axioms GreavesMarkedBudget.cons_preserving_const
+#print axioms GreavesMarkedBudget.tupleMeasure_withDensity_const
+#print axioms GreavesMarkedBudget.boundedPositiveBox_restrict_radial_eq
+#print axioms GreavesMarkedBudget.dampedWindow_tuple_linIntegral_radial
+#print axioms GreavesSupport.exp_tail_window_bound
+#print axioms GreavesSupport.exp_tail_window_vanish
+#print axioms GreavesSupport.constant_windows_limit
+#print axioms GreavesSupport.common_even_odd_windows
+#print axioms GreavesSupport.damp_nonneg
+#print axioms GreavesSupport.damp_le
+#print axioms GreavesSupport.deriv_linear
+#print axioms GreavesSupport.deriv_exp_linear
+#print axioms GreavesSupport.deriv_damp_affine
+#print axioms GreavesSupport.abs_zero_of_primitive_bound
+#print axioms GreavesSupport.damp_mul_continuous
+#print axioms GreavesSupport.signed_damped_volterra_unique
+#print axioms GreavesSupport.damp_integral_constant
+#print axioms GreavesSupport.damp_integral_negative_exp
+#print axioms GreavesSupport.positive_exponential_density
+#print axioms GreavesSupport.negative_exponential_density
+#print axioms GreavesMertens.orderedDefectLimits_nonempty
+#print axioms GreavesMertens.OrderedDefectLimits.u_nonneg
+#print axioms GreavesMertens.OrderedDefectLimits.v_nonneg
+#print axioms GreavesMertens.OrderedDefectLimits.u_measurable
+#print axioms GreavesMertens.OrderedDefectLimits.v_measurable
+#print axioms GreavesMertens.OrderedDefectLimits.u_symmetric
+#print axioms GreavesMertens.OrderedDefectLimits.v_symmetric
+#print axioms GreavesFinite.denominatorTupleLCM_pos
+#print axioms GreavesFinite.denominatorTupleLCM_le
+#print axioms GreavesFinite.denominatorTuple_fibre_card_le
+#print axioms GreavesFinite.denominatorTuple_grouped_sum_bound
+#print axioms GreavesFinite.total_dyadic_diagonal_coefficient_sum_bound
+#print axioms GreavesFinite.dyadic_even_moment_diagonal_subpower
+#print axioms GreavesQuadratic.dilate_measurable
+#print axioms GreavesQuadratic.scale_axis
+#print axioms GreavesQuadratic.scale_pi
+#print axioms GreavesQuadratic.scale_pi_qmp
+#print axioms GreavesQuadratic.scale_positive_qmp
+#print axioms GreavesQuadratic.scale_openAxis_qmp
+#print axioms GreavesQuadratic.scaled_mobius
+#print axioms GreavesQuadratic.scaled_level
+#print axioms GreavesQuadratic.scaled_nonneg
+#print axioms GreavesQuadratic.scaled_measurable
+#print axioms GreavesQuadratic.scaled_symm
+#print axioms GreavesMertens.tuple_mobius_coeff_exact
+#print axioms GreavesMertens.actual_tuple_small_mobius_zero
+#print axioms GreavesMertens.actual_tuple_correction_mobius_zero
+#print axioms GreavesMertens.finiteAtoms_restrict_mono
+#print axioms GreavesMertens.atomic_mobius_local_error
+#print axioms GreavesMertens.four_low_correction_choices
+#print axioms GreavesMertens.negative_correction_mass_bound
+#print axioms GreavesFinite.divisor_card_subpower
+#print axioms GreavesFinite.recip_nat_harmonic_le_log
+#print axioms GreavesFinite.divisor_power_harmonic_subpower
+#print axioms GreavesFinite.mem_dyadicDiagonal
+#print axioms GreavesFinite.laterLCM_pos
+#print axioms GreavesFinite.laterGrowth_pos
+#print axioms GreavesFinite.mem_diagonalPrefixLevel
+#print axioms GreavesFinite.numeratorPrefix_zero
+#print axioms GreavesFinite.numeratorPrefix_full
+#print axioms GreavesFinite.numeratorPrefix_step
+#print axioms GreavesFinite.next_numerator_prefix_injective
+#print axioms GreavesFinite.dyadic_diagonal_next_residue
+#print axioms GreavesFinite.dyadicDiagonal_card_forward
+#print axioms GreavesBracket.dExponent_anti
+#print axioms GreavesBracket.dEndpoint_anti
+#print axioms GreavesBracket.dEndpoint_succ_sq
+#print axioms GreavesBracket.dBands_mem
+#print axioms GreavesBracket.dBands_disjoint
+#print axioms GreavesBracket.dBands_union
+#print axioms GreavesBracket.dyadicC_pos
+#print axioms GreavesBracket.dBands_reciprocal_bound
+#print axioms GreavesBracket.dNum_covers
+#print axioms GreavesFinite.dyadicDiagonal_card_reverse
+#print axioms GreavesFinite.earlierLCM_pos
+#print axioms GreavesFinite.earlierGrowth_pos
+#print axioms GreavesFinite.laterLCM_reverse_eq_earlier
+#print axioms GreavesFinite.laterGrowth_reverse_eq_earlier
+#print axioms GreavesFinite.dyadicDiagonal_card_forward_fin
+#print axioms GreavesFinite.dyadicDiagonal_card_backward_fin
+#print axioms GreavesFinite.laterGrowth_prod_eq_total_lcm
+#print axioms GreavesFinite.earlierGrowth_prod_eq_total_lcm
+#print axioms GreavesFinite.actual_diagonal_growth_pair_dvd
+#print axioms GreavesFinite.dyadic_weighted_count_bound
+#print axioms GreavesFinite.dyadic_weighted_coefficient_sum_bound
+#print axioms GreavesMertens.tuple_injective_open
+#print axioms GreavesMertens.emptyManyWindow_open
+#print axioms GreavesMertens.finiteAtoms_univ_subtype
+#print axioms GreavesMertens.finiteAtoms_smul_weight
+#print axioms GreavesMertens.actual_empty_many_order
+#print axioms GreavesMertens.finite_axis_sum_rnDeriv
+#print axioms GreavesMertens.OrderedDefectLimits.empty_many_slack
+#print axioms GreavesMertens.OrderedDefectLimits.empty_many
+#print axioms GreavesMertens.zero_tuple_support
+#print axioms GreavesMertens.zero_tuple_no_support
+#print axioms GreavesMertens.zero_tuple_law_mass
+#print axioms GreavesMertens.zero_tuple_reference_univ
+#print axioms GreavesMertens.zeroMark_reference
+#print axioms GreavesMertens.actualEmptyMarkAxis_eq
+#print axioms GreavesMertens.OrderedDefectLimits.actualEmptyMarkAxis_tendsto
+#print axioms GreavesMertens.OrderedDefectLimits.emptyMark_axis_density
+#print axioms GreavesMertens.OrderedDefectLimits.emptySmall_mass_density
+#print axioms GreavesQuadratic.eventually_width
+#print axioms GreavesQuadratic.eventually_lower
+#print axioms GreavesQuadratic.eventually_edge_mean
+#print axioms GreavesSecondOrder.expWindow_probability
+#print axioms GreavesSecondOrder.iid_expWindow_absolutelyContinuous_restrict
+#print axioms GreavesSecondOrder.iid_expWindow_absolutelyContinuous
+#print axioms GreavesSecondOrder.exponential_square_test_nonnegative_on_box
+#print axioms GreavesSecondOrder.exponential_square_test_nonnegative
+#print axioms GreavesFinite.primeTest_eq_true_iff
+#print axioms GreavesFinite.primeDivisorList_nodup
+#print axioms GreavesFinite.mem_primeDivisorList_iff
+#print axioms GreavesFinite.distinctPrimeCount_eq_of_list
+#print axioms GreavesFinite.manyPrimeFactors_iff_distinctPrimeCount
+#print axioms GreavesFinite.tally_zero
+#print axioms GreavesFinite.tally_le_one
+#print axioms GreavesFinite.tally_split
+#print axioms GreavesFinite.tally_padding_bound
+#print axioms GreavesFinite.padding_all_moduli
+#print axioms GreavesFinite.one_mark_numerator
+#print axioms GreavesFinite.one_mark_strict
+#print axioms GreavesFinite.coprime_of_right_multiple
+#print axioms GreavesFinite.fresh_padding_unique
+#print axioms GreavesFinite.fresh_padding_all_moduli
+#print axioms GreavesFinite.fresh_padding_injective
+#print axioms GreavesFinite.short_divisor_iff
+#print axioms GreavesFinite.tally_congr_on_list
+#print axioms GreavesFinite.fresh_padding_short_counts
+#print axioms GreavesFinite.interval_discrepancy
+#print axioms GreavesFinite.discrepancy_add_one
+#print axioms GreavesFinite.fresh_padding_discrepancy
+#print axioms GreavesFinite.discrepancy_weaken
+#print axioms GreavesFinite.large_modulus_discrepancy
+#print axioms GreavesFinite.interval_modified_discrepancy
+#print axioms GreavesFinite.final_assembly
+#print axioms GreavesFinite.coprime_symm
+#print axioms GreavesFinite.prime_coprime_of_not_dvd
+#print axioms GreavesFinite.prime_dvd_mul
+#print axioms GreavesFinite.prime_dvd_prime
+#print axioms GreavesFinite.mem_dvd_product
+#print axioms GreavesFinite.prime_dvd_product_iff
+#print axioms GreavesFinite.coprime_product
+#print axioms GreavesFinite.product_gt_one
+#print axioms GreavesFinite.product_large_divisors
+#print axioms GreavesFinite.prime_lists_cross_coprime
+#print axioms GreavesFinite.nodup_append_disjoint
+#print axioms GreavesFinite.padding_factor_count
+#print axioms GreavesFinite.padding_length_budget
+#print axioms GreavesFinite.final_assembly_prime_lists
+#print axioms GreavesSampling.sampleMass_nonneg
+#print axioms GreavesSampling.sum_sample_product
+#print axioms GreavesSampling.sample_norm
+#print axioms GreavesSampling.hits_cast
+#print axioms GreavesSampling.finite_mgf
+#print axioms GreavesSampling.finite_centered_mgf_le
+#print axioms GreavesSampling.finite_signed_tail
+#print axioms GreavesSampling.eventMass_union_le
+#print axioms GreavesSampling.eventMass_biUnion_le
+#print axioms GreavesSampling.exists_positive_sample_outside
+#print axioms GreavesSampling.finite_signed_gaussian_window
+#print axioms GreavesSampling.finite_halfmean_lower_tail
+#print axioms GreavesMertens.finite_positive_products_tendsto
+#print axioms GreavesFinite.real_quotient_floor_error_lt_one
+#print axioms GreavesFinite.floor_quotient_interval_top
+#print axioms GreavesFinite.actual_quotient_test_boundary_le
+#print axioms GreavesFinite.actual_quotient_test_moment_boundary
+#print axioms GreavesFinite.actual_quotient_short_test_even_moment
+#print axioms GreavesFinite.fourierTest_eq_divisorTest
+#print axioms GreavesFinite.fourierMean_eq_testMean
+#print axioms GreavesFinite.actualQuotient_eq_actualTestErr
+#print axioms GreavesFinite.rationalFourierPhase_eq_one_iff
+#print axioms GreavesFinite.Fourier_divisibility_indicator
+#print axioms GreavesFinite.centered_frequency_phase_distance
+#print axioms GreavesFinite.centered_frequency_geom_bound
+#print axioms GreavesFinite.dyadic_frequency_geom_bound
+#print axioms GreavesFinite.centeredRawFrequency_range
+#print axioms GreavesFinite.centeredRawFrequency_phase
+#print axioms GreavesFinite.centeredRawFrequency_den_dvd
+#print axioms GreavesFinite.centeredRawFrequency_inj_at_denominator
+#print axioms GreavesFinite.short_fourier_test_grouped_expansion
+#print axioms GreavesFinite.actualFourierFibre_quot_inj
+#print axioms GreavesFinite.groupedFourierWeight_harmonic_bound
+#print axioms GreavesFinite.groupedFourierCoefficient_majorant
+#print axioms GreavesFinite.R37_quotient_moment_subpower
+#print axioms GreavesFinite.complex_even_moment_expansion
+#print axioms GreavesFinite.complex_even_moment_triangle
+#print axioms GreavesFinite.moment_signed_tuple_norm_sum
+#print axioms GreavesFinite.tupleFourierPhase_unit
+#print axioms GreavesFinite.Fourier_even_moment_split
+#print axioms GreavesFinite.sampled_root_of_unity_window_bound
+#print axioms GreavesFinite.rationalFourierPhase_unit
+#print axioms GreavesFinite.rationalFourierPhase_root
+#print axioms GreavesFinite.rationalFourierPhase_ne_one
+#print axioms GreavesFinite.rational_off_diagonal_phase_window_bound
+#print axioms GreavesFinite.rationalFourierPhase_pow
+#print axioms GreavesFinite.rationalFourierPhase_add
+#print axioms GreavesFinite.short_modulus_Fourier
+#print axioms GreavesFinite.short_fourier_test_actual_expansion
+#print axioms GreavesMertens.sum_tupleProductWeight
+#print axioms GreavesMertens.tupleProductWeight_splitAt
+#print axioms GreavesMertens.free_coordinate_hyperplane_mass
+#print axioms GreavesMertens.dependent_free_collision_union_bound
+#print axioms GreavesGeneral.tendsto_scaledLevel_atTop
+#print axioms GreavesGeneral.eventually_size_bridge_scaled
+#print axioms GreavesGeneral.fixed_general_counterfamily
+#print axioms GreavesGeneral.mem_primesBefore
+#print axioms GreavesGeneral.primeSumBefore_estimate
+#print axioms GreavesGeneral.dimensionOne_strict
+#print axioms GreavesGeneral.dimensionOne_strict_from_one
+#print axioms GreavesQuadratic.general_exponential_spectra_ordinary_limit
+#print axioms GreavesQuadratic.continuous_at_tail_start_nonneg
+#print axioms GreavesQuadratic.baseExp_params_bound
+#print axioms GreavesQuadratic.baseExp_total_mass
+#print axioms GreavesQuadratic.general_ordinary_spectrum_constants
+#print axioms GreavesQuadratic.sumDiffProfile_shift_left
+#print axioms GreavesFinite.actualClassM_sum_le_interval
+#print axioms GreavesFinite.actualClassM_sum_le_density
+#print axioms GreavesFinite.original_class_degree_cap
+#print axioms GreavesFinite.total_free_degree_from_bottom_unit
+#print axioms GreavesFinite.class_degree_lower_at_scale
+#print axioms GreavesFinite.R37_original_class_switch_budget
+#print axioms GreavesSupport.dividedKernel_eq_kernelOnPacket
+#print axioms GreavesSupport.packetDifference_eq_packetMobius
+#print axioms GreavesSupport.splitTest_eq_convolution
+#print axioms GreavesSupport.sum_powerset_group_card
+#print axioms GreavesSupport.grouped_reverse_convolution_order_support
+#print axioms GreavesPowerState.jointGuardConstant_pos
+#print axioms GreavesPowerState.joint_guard_mass_of_bounds
+#print axioms GreavesPowerState.legal_guard_joint_atom_lower
+#print axioms GreavesGuard.allowed_ok
+#print axioms GreavesGuard.rowSum_add
+#print axioms GreavesGuard.rowSum_mul
+#print axioms GreavesGuard.rowSum_sum
+#print axioms GreavesGuard.mobius_divisor_indicator
+#print axioms GreavesGuard.dvd_mul_coprime_tail_iff
+#print axioms GreavesGuard.primitive_part_eq_iff
+#print axioms GreavesGuard.divided_move_row
+#print axioms GreavesGuard.prime_pair_divisors
+#print axioms GreavesGuard.exact_hit_iff
+#print axioms GreavesGuard.move_row
+#print axioms GreavesGuard.move_row_allowed
+#print axioms GreavesGuard.move_zero_of_no_rep
+#print axioms GreavesGuard.move_abs_le_one
+#print axioms GreavesGuard.amplitude_nonneg
+#print axioms GreavesGuard.two_pow_primeFactors_card_le
+#print axioms GreavesGuard.amplitude_ge_of_index_le
+#print axioms GreavesGuard.amplitude_divisor
+#print axioms GreavesGuard.twoParents_prod_dvd
+#print axioms GreavesGuard.card_twoParents_le
+#print axioms GreavesGuard.parentBudget_sqrt_upper
+#print axioms GreavesGuard.residual_sqrt_bound
+#print axioms GreavesGuard.inverse_sqrt_le_difference
+#print axioms GreavesGuard.sum_inverse_sqrt_le
+#print axioms GreavesGuard.multiples_range_image
+#print axioms GreavesGuard.sum_amplitude_multiples_le
+#print axioms GreavesGuard.oneParents_spec
+#print axioms GreavesGuard.twoParents_spec
+#print axioms GreavesGuard.mk_oneParents
+#print axioms GreavesGuard.mk_twoParents
+#print axioms GreavesGuard.abs_int_sign_le_one
+#print axioms GreavesGuard.abs_cast_int_sign_le_one
+#print axioms GreavesGuard.only_matching_parent_sums
+#print axioms GreavesGuard.sum_parentStep_le
+#print axioms GreavesGuard.early_hit_indicator_le
+#print axioms GreavesGuard.batch_early_bound
+#print axioms GreavesGuard.residual_bound_of_parentBudget
+#print axioms GreavesGuard.admitted_representation_factor_four
+#print axioms GreavesGuard.reserveBudget_sqrt_upper
+#print axioms GreavesGuard.divisorCount_countP
+#print axioms GreavesGuard.rowSum_seedOf
+#print axioms GreavesGuard.materialize_mem
+#print axioms GreavesGuard.materialize_count
+#print axioms GreavesGuard.countP_div_one
+#print axioms GreavesGuard.repair_sample_exact
+#print axioms GreavesGuard.representation_positive
+#print axioms GreavesGuard.move_representation
+#print axioms GreavesGuard.batch_abs_le_count
+#print axioms GreavesGuard.batch_abs_bound_reserve
+#print axioms GreavesGuard.schedule_abs_shift_le_reserveBudget
+#print axioms GreavesGuard.schedule_untouched
+#print axioms GreavesGuard.schedule_end_nonneg_and_supported
+#print axioms GreavesGuard.allowed_size_bound
+#print axioms GreavesGuard.rowSum_batch
+#print axioms GreavesGuard.rowSum_batch_self
+#print axioms GreavesGuard.rowSum_batch_lower
+#print axioms GreavesGuard.schedule_succ
+#print axioms GreavesGuard.schedule_as_sum
+#print axioms GreavesGuard.schedule_correct
+#print axioms GreavesGuard.rowSum_schedule_as_sum
+#print axioms GreavesGuard.residual_one_zero
+#print axioms GreavesGuard.schedule_unused_unchanged
+#print axioms GreavesSecondOrder.iid_map_labelled_subset
+#print axioms GreavesSecondOrder.iid_ae_all_labelled_subsets
+#print axioms GreavesFinite.R37_canonical_true_classes_independent
+#print axioms GreavesFinite.classWallConstant_pos
+#print axioms GreavesFinite.R37_true_class_interval_independent
+#print axioms GreavesFinite.interval_tally_append
+#print axioms GreavesFinite.interval_divisorCount_append
+#print axioms GreavesFinite.interval_divisorCount_perm
+#print axioms GreavesFinite.translatedInterval_length
+#print axioms GreavesFinite.translatedInterval_nodup
+#print axioms GreavesFinite.translatedInterval_mem
+#print axioms GreavesFinite.translatedInterval_modulus
+#print axioms GreavesFinite.translatedInterval_long_le_one
+#print axioms GreavesFinite.interval_divisorCount_one
+#print axioms GreavesFinite.interval_cardinality_from_short
+#print axioms GreavesFinite.interval_flatMap_count_eq
+#print axioms GreavesFinite.interval_flatMap_count_le
+#print axioms GreavesFinite.interval_reconstruct_partition
+#print axioms GreavesFinite.interval_reconstruct_grouped
+#print axioms GreavesFinite.interval_class_divisibility
+#print axioms GreavesFinite.interval_class_count
+#print axioms GreavesFinite.interval_class_matched
+#print axioms GreavesFinite.interval_threshold_full_count_le_rough
+#print axioms GreavesFinite.interval_range_index_values
+#print axioms GreavesFinite.interval_tally_map
+#print axioms GreavesFinite.interval_divisorCount_indexed
+#print axioms GreavesFinite.interval_index_value_mem
+#print axioms GreavesFinite.interval_reconstruct_indexed
+#print axioms GreavesMarkedBudget.measurable_correctionScaleWeight
+#print axioms GreavesMarkedBudget.measurable_correctionEmpty
+#print axioms GreavesMarkedBudget.measurable_correctionSpectrum
+#print axioms GreavesMarkedBudget.measurable_correctionIntegrand
+#print axioms GreavesMarkedBudget.jointCorrectionCost_fubini
+#print axioms GreavesMarkedBudget.correctionSpectrum_ae_finite
+#print axioms GreavesMarkedBudget.integral_correctionRealCost
+#print axioms GreavesMarkedBudget.preBalanceCorrection_ae
+#print axioms GreavesMarkedBudget.preBalanceCorrection_bundle
+#print axioms GreavesMarkedBudget.jointCorrection_first_fubini
+#print axioms GreavesMarkedBudget.jointCorrection_symmetric_fubini
+#print axioms GreavesMarkedBudget.jointCorrection_nonneg_fubini
+#print axioms GreavesMarkedBudget.jointCorrection_level_fubini
+#print axioms GreavesMarkedBudget.preBalanceCorrection_of_joint
+#print axioms GreavesMarkedBudget.measurable_correctionAtomWeight
+#print axioms GreavesMarkedBudget.correctionWeightedJoint_withDensity
+#print axioms GreavesMarkedBudget.correction_joint_absolutelyContinuous
+#print axioms GreavesMarkedBudget.correction_weighted_absolutelyContinuous
+#print axioms GreavesMarkedBudget.jointCorrectionCost_weighted_measure
+#print axioms GreavesMertens.smallPrimeReference_eq_correctionWeightedAtom
+#print axioms GreavesMertens.markPrimeReference_eq_correctionWeightedBase
+#print axioms GreavesMertens.orderedCorrectionReference_eq_correctionWeightedJoint
+#print axioms GreavesMertens.jointCorrectionCost_orderedReference
+#print axioms GreavesMertens.correction_ae_of_orderedReference
+#print axioms GreavesMertens.orderedReference_ae_of_correction
+#print axioms GreavesPowerState.jointMass_divisor_filter
+#print axioms GreavesPowerState.jointMass_total
+#print axioms GreavesPowerState.jointMass_nonneg
+#print axioms GreavesPowerState.jointMass_support
+#print axioms GreavesPowerState.jointMass_atom_le
+#print axioms GreavesSecondOrder.map_halfReflect_openWindow
+#print axioms GreavesSecondOrder.half_window_integrability_from_division
+#print axioms GreavesSecondOrder.exponential_square_test_from_cardinal_kernel
+#print axioms GreavesLabels.multigraph_of_equal_totals
+#print axioms GreavesLabels.simple_of_equal_totals
+#print axioms GreavesLabels.simple_labels_in_classes
+#print axioms GreavesLabels.eventual_power_lt_div_log
+#print axioms GreavesLabels.eventual_label_switch_budget
+#print axioms GreavesSupport.unitInterval_eq_of_moments
+#print axioms GreavesSupport.measurable_expClamp
+#print axioms GreavesSupport.positive_finite_eq_of_exponential_moments
+#print axioms GreavesSupport.laplace_of_tilt
+#print axioms GreavesSupport.positive_eq_of_laplace_integer
+#print axioms GreavesMertens.packetLift_tendsto
+#print axioms GreavesMertens.packetLift_toMeasure
+#print axioms GreavesMertens.packetLift_rnDeriv_reference
+#print axioms GreavesMertens.packetLift_signed_reference_density
+#print axioms GreavesMertens.rnDeriv_signed_alternating_sum
+#print axioms GreavesMertens.local_alternating_density_vanishes
+#print axioms GreavesMertens.open_has_window_cutoff
+#print axioms GreavesMertens.windowLocalize_tendsto
+#print axioms GreavesMertens.windowLocalize_order_of_restrict_order
+#print axioms GreavesMertens.windowLocalize_projection
+#print axioms GreavesMertens.signed_weak_local_density_order
+#print axioms GreavesLabels.long_divisor_uses_free_pair
+#print axioms GreavesLabels.long_divisor_at_most_one
+#print axioms GreavesLabels.short_divisor_hit_iff
+#print axioms GreavesMertens.no_actual_defect_sequence
+#print axioms GreavesMertens.r36_general_margin
+#print axioms GreavesMertens.r36_general_finite_law
+#print axioms GreavesMertens.r36_reciprocal_margin
+#print axioms GreavesMertens.r37_all_moduli
+#print axioms GreavesMertens.fixed_counterfamily
+#print axioms GreavesMertens.greaves_zero_defect_negated
+#print axioms GreavesMertens.greaves_zero_defect_nat_negated
+#print axioms GreavesMertens.greaves_zero_defect_short_negated
+#print axioms GreavesQuadratic.cutIntegral_singleton
+#print axioms GreavesQuadratic.positiveHead_finite
+#print axioms GreavesQuadratic.linearKernel_cost_le
+#print axioms GreavesQuadratic.majorant_finite
+#print axioms GreavesQuadratic.subtract_finite
+#print axioms GreavesQuadratic.majorant_packet
+#print axioms GreavesQuadratic.majorant_dominates
+#print axioms GreavesQuadratic.subtract_level
+#print axioms GreavesQuadratic.subtract_ignores
+#print axioms GreavesQuadratic.marker_ignores
+#print axioms GreavesQuadratic.linearKernel_measurable
+#print axioms GreavesQuadratic.linearKernel_ignores
+#print axioms GreavesQuadratic.linearKernel_level
+#print axioms GreavesQuadratic.positiveHead_gt
+#print axioms GreavesQuadratic.positiveHead_nonneg
+#print axioms GreavesQuadratic.positiveHead_measurable
+#print axioms GreavesQuadratic.majorant_ignores
+#print axioms GreavesQuadratic.majorant_level
+#print axioms GreavesQuadratic.majorant_measurable
+#print axioms GreavesQuadratic.majorant_nonneg
+#print axioms GreavesQuadratic.single_marker_mobius
+#print axioms GreavesQuadratic.marker_mobius
+#print axioms GreavesQuadratic.marker_packet
+#print axioms GreavesQuadratic.marker_level
+#print axioms GreavesQuadratic.marker_measurable
+#print axioms GreavesQuadratic.marker_nonnegative
+#print axioms GreavesQuadratic.ae_positive_left_intersections
+#print axioms GreavesQuadratic.small_g_positive_near_zero
+#print axioms GreavesQuadratic.many_two_iterated
+#print axioms GreavesQuadratic.ae_le_of_manyInequality
+#print axioms GreavesQuadratic.empty_mass_nonpos_of_ae_nonpos
+#print axioms GreavesQuadratic.correction_nontrivial_of_many
+#print axioms GreavesMertens.singletonAxis_eq
+#print axioms GreavesMertens.manyWindow_open
+#print axioms GreavesMertens.finiteAtoms_extend_subtype
+#print axioms GreavesMertens.atomic_axisInsertion_general
+#print axioms GreavesMertens.actual_many_order
+#print axioms GreavesMertens.optionPair_apply
+#print axioms GreavesMertens.optionPair_reference
+#print axioms GreavesMertens.reference_small_axis_half
+#print axioms GreavesMertens.OrderedDefectLimits.singletonAxis_tendsto
+#print axioms GreavesMertens.OrderedDefectLimits.singletonAxis_density
+#print axioms GreavesMertens.OrderedDefectLimits.many_parameter_local
+#print axioms GreavesMertens.OrderedDefectLimits.many_parameter
+#print axioms GreavesBridge.rowHeight_le_of_le_rpow
+#print axioms GreavesBridge.height_surplus_eq_sum
+#print axioms GreavesBridge.capped_margin_of_savings
+#print axioms GreavesBridge.retained_margin_of_two_primary_parts
+#print axioms GreavesBridge.margin_of_free_labels
+#print axioms GreavesMertens.reciprocalNat_pos
+#print axioms GreavesMertens.reciprocalNat_lt_one
+#print axioms GreavesMertens.odds_reciprocalNat_pos
+#print axioms GreavesMertens.packetWeight_pos_of
+#print axioms GreavesMertens.positive_split_norm_of_violation
+#print axioms GreavesMertens.coefficientKernel_div
+#print axioms GreavesMertens.correctionNorm_div
+#print axioms GreavesMertens.packetNorm_kernel_div
+#print axioms GreavesMertens.smallKernelMean_div
+#print axioms GreavesMertens.normalize_failed_reciprocal_margin
+#print axioms GreavesMertens.positive_general_split_norm_of_violation
+#print axioms GreavesMertens.normalize_failed_general_margin
+#print axioms GreavesMertens.defectVanishing_bounds
+#print axioms GreavesMertens.tendsto_defectCutoff
+#print axioms GreavesMertens.tendsto_defectVanishing
+#print axioms GreavesMertens.choose_failed_margin_at_least
+#print axioms GreavesMertens.choose_failed_general_margin_at_least
+#print axioms GreavesMertens.assemble_actual_defect_sequence
+#print axioms GreavesMertens.actual_defect_sequence_of_not_R36_general_margin
+#print axioms GreavesMertens.actual_defect_sequence_of_not_R36_margin
+#print axioms GreavesMertens.ActualR36DefectSequence.singleton_nontrivial
+#print axioms GreavesMertens.R36GeneralMarginClaim.to_finite_law
+#print axioms GreavesMertens.r37_of_no_actual_defect_sequence
+#print axioms GreavesMertens.alphabet_map_range
+#print axioms GreavesMertens.alphabet_lift_map
+#print axioms GreavesMertens.powerset_map_exact
+#print axioms GreavesMertens.nativePacketSize_map
+#print axioms GreavesMertens.native_margin_kernel_map
+#print axioms GreavesMertens.bernoulli_eq_norm_odds
+#print axioms GreavesMertens.native_signed_margin_counterexample
+#print axioms GreavesMertens.native_signed_general_counterexample
+#print axioms GreavesQuadratic.packet_card_eq
+#print axioms GreavesQuadratic.packet_succ
+#print axioms GreavesQuadratic.packet_head
+#print axioms GreavesQuadratic.packetMobius_succ
+#print axioms GreavesQuadratic.packetMobius_withHead
+#print axioms GreavesQuadratic.box_one_preserving
+#print axioms GreavesQuadratic.box_two_preserving
+#print axioms GreavesQuadratic.pair_box_integrable
+#print axioms GreavesQuadratic.single_box_integrable
+#print axioms GreavesQuadratic.packet_singleton
+#print axioms GreavesQuadratic.packet_pair
+#print axioms GreavesQuadratic.marked_degree_two
+#print axioms GreavesQuadratic.kernel_degree_three
+#print axioms GreavesQuadratic.marked_low_of_box
+#print axioms GreavesMertens.nonatomic_pi_diagonal
+#print axioms GreavesMertens.nonatomic_pi_injective
+#print axioms GreavesQuadratic.packetBox_mem
+#print axioms GreavesQuadratic.cons_preserving
+#print axioms GreavesQuadratic.window_mono
+#print axioms GreavesQuadratic.packetBox_mono
+#print axioms GreavesQuadratic.mark_integrand_integrable
+#print axioms GreavesQuadratic.marked_integrable
+#print axioms GreavesQuadratic.marked_nonneg
+#print axioms GreavesQuadratic.marked_packetMobius_integral
+#print axioms GreavesQuadratic.marked_level
+#print axioms GreavesQuadratic.marked_zero
+#print axioms GreavesQuadratic.marked_one
+#print axioms GreavesQuadratic.weighted_single
+#print axioms GreavesQuadratic.weighted_pair
+#print axioms GreavesQuadratic.marked_half
+#print axioms GreavesQuadratic.marked_depleted_ae
+#print axioms GreavesQuadratic.marked_depleted_one
+#print axioms GreavesQuadratic.slice_level_of_box
+#print axioms GreavesQuadratic.slice_band_cost
+#print axioms GreavesMarkedBudget.measurable_total
+#print axioms GreavesMarkedBudget.measurable_markWeight
+#print axioms GreavesMarkedBudget.measurable_packetMass
+#print axioms GreavesMarkedBudget.measurable_markIntegrand
+#print axioms GreavesMarkedBudget.keep_nonneg
+#print axioms GreavesMarkedBudget.keep_le_one
+#print axioms GreavesMarkedBudget.prod_succAbove_eq_erase
+#print axioms GreavesMarkedBudget.sum_markIntegrand_le_loss
+#print axioms GreavesMarkedBudget.box_ae_mem
+#print axioms GreavesMarkedBudget.symmetric_insertNth
+#print axioms GreavesMarkedBudget.mark_integral_split
+#print axioms GreavesMarkedBudget.retained_le_orderLoss
+#print axioms GreavesMarkedBudget.marked_budget_of_even_loss
+#print axioms GreavesMarkedBudget.marked_budget_of_total_loss
+#print axioms GreavesMarkedBudget.measurable_coords
+#print axioms GreavesMarkedBudget.coords_volume_preserving
+#print axioms GreavesMarkedBudget.total_coords
+#print axioms GreavesMarkedBudget.pullback_volume_preserving
+#print axioms GreavesMarkedBudget.measurableSet_slab
+#print axioms GreavesMarkedBudget.simplexMass_as_indicator
+#print axioms GreavesMarkedBudget.measurableSet_triangle
+#print axioms GreavesMarkedBudget.simplexMass_eq_lintegral_slice
+#print axioms GreavesMarkedBudget.keptKernel_ge_third
+#print axioms GreavesMarkedBudget.measurable_depletedKernel
+#print axioms GreavesMarkedBudget.third_budget_lower
+#print axioms GreavesMarkedBudget.lintegral_inv_on_band
+#print axioms GreavesMarkedBudget.first_budget_lower
+#print axioms GreavesMertens.window_marked_mobius_signed_limit
+#print axioms GreavesMarkedBudget.sliceInput_mem_slab
+#print axioms GreavesMarkedBudget.simplexMass_congr
+#print axioms GreavesMarkedBudget.integral_comp_ae
+#print axioms GreavesMarkedBudget.simplexMass_eq_ofReal_integral_slice
+#print axioms GreavesMarkedBudget.marked_budget_real_of_ae
+#print axioms GreavesMarkedBudget.box_le_positiveBox
+#print axioms GreavesMarkedBudget.positiveBox_ae
+#print axioms GreavesMarkedBudget.measurable_bandOrderIntegrand
+#print axioms GreavesMarkedBudget.evenOrderLoss_le_spectrum
+#print axioms GreavesMarkedBudget.evenBandMass_decomposition
+#print axioms GreavesMarkedBudget.evenOrderLoss_le_damped_difference
+#print axioms GreavesMarkedBudget.integral_exp_tail_le
+#print axioms GreavesMarkedBudget.even_loss_from_density_envelope
+#print axioms GreavesMarkedBudget.r36_marked_budget_from_spectrum
+#print axioms GreavesMertens.markedSubsetMerge_continuous
+#print axioms GreavesMertens.window_marked_lift_as_atoms
+#print axioms GreavesMertens.marked_subset_signed_reference
+#print axioms GreavesMertens.marked_actual_local_mobius_comparison
+#print axioms GreavesQuadratic.erase_coordinate
+#print axioms GreavesQuadratic.markPiece_measurable
+#print axioms GreavesQuadratic.markPiece_integral
+#print axioms GreavesQuadratic.marker_cutIntegral
+#print axioms GreavesQuadratic.marker_cost
+#print axioms GreavesMertens.log_factorial_eq_sum_primes
+#print axioms GreavesMertens.log_factorial_simple_bounds
+#print axioms GreavesMertens.log_prime_pred_sub_le
+#print axioms GreavesMertens.mertens_first_nat
+#print axioms GreavesMertens.mertens_first
+#print axioms GreavesMertens.primeProduct_pos
+#print axioms GreavesMertens.prime_product_rough_bounds
+#print axioms GreavesMertens.primeProduct_log_error
+#print axioms GreavesMertens.smallPrimeProduct_mertens
+#print axioms GreavesMertens.smallPrimeProduct_power
+#print axioms GreavesMertens.roughBand_product_lower
+#print axioms GreavesMertens.reciprocalPrimeSum_abel
+#print axioms GreavesMertens.mertens_reciprocal_centered
+#print axioms GreavesMertens.mertens_reciprocal
+#print axioms GreavesQuadratic.dMass_lower
+#print axioms GreavesQuadratic.square_cost
+#print axioms GreavesQuadratic.W_nonneg
+#print axioms GreavesQuadratic.Wone_integrable
+#print axioms GreavesQuadratic.Wpair_integrable
+#print axioms GreavesQuadratic.strip_unit
+#print axioms GreavesQuadratic.window_unit
+#print axioms GreavesQuadratic.Wone_tail
+#print axioms GreavesQuadratic.Wone_strip_integrable
+#print axioms GreavesQuadratic.Wone_strip_bound
+#print axioms GreavesPowerState.packet_integer_dvd_iff
+#print axioms GreavesPowerState.simpleNeeded_available
+#print axioms GreavesPowerState.simpleNeeded_product_le
+#print axioms GreavesPowerState.square_hit_iff_primeFactor
+#print axioms GreavesPowerState.square_hit_le_sqrt
+#print axioms GreavesPowerState.conditionalTheta_needed_product
+#print axioms GreavesPowerState.mem_simplePrimes
+#print axioms GreavesPowerState.simple_primes_prime
+#print axioms GreavesPowerState.higherPart_ne_zero
+#print axioms GreavesPowerState.higherPart_factorization
+#print axioms GreavesPowerState.simpleProduct_ne_zero
+#print axioms GreavesPowerState.simpleProduct_factorization
+#print axioms GreavesPowerState.d_eq_higher_mul_simple
+#print axioms GreavesPowerState.mixedTest_ne_zero
+#print axioms GreavesPowerState.mixedTest_factorization
+#print axioms GreavesPowerState.mixedTest_squarefull
+#print axioms GreavesPowerState.mixedTest_dvd_d_sq
+#print axioms GreavesPowerState.mixedTest_prime_powers_cap
+#print axioms GreavesPowerState.mixedTest_dvd_iff
+#print axioms GreavesPowerState.simpleProduct_primeFactors
+#print axioms GreavesPowerState.packetInteger_primeFactors
+#print axioms GreavesPowerState.packetInteger_omega
+#print axioms GreavesPowerState.packetInteger_preserves_margin
+#print axioms GreavesSupport.reverseConvolutionMinusTerm_eq
+#print axioms GreavesSupport.finite_window_reverse_convolution_minus_support
+#print axioms GreavesSupport.locally_bounded_reverse_integral
+#print axioms GreavesSupport.finite_window_reverse_convolution_support
+#print axioms GreavesSupport.tsum_prod_eq_tsum_group_degree
+#print axioms GreavesSupport.reverse_convolution_series_support
+#print axioms GreavesMertens.pair_packet_weight_le_square
+#print axioms GreavesMertens.small_multi_positive_bound
+#print axioms GreavesMertens.normalized_singleton_positive_lower
+#print axioms GreavesMertens.greaves_prelimit_positive_nontrivial
+#print axioms GreavesMarkedBudget.weightedTriple_nonneg
+#print axioms GreavesMarkedBudget.cube_measure
+#print axioms GreavesMarkedBudget.testedCube_measure
+#print axioms GreavesMarkedBudget.measurableSet_testedCube
+#print axioms GreavesMarkedBudget.pulledTriple_eq
+#print axioms GreavesMarkedBudget.pulledTriple_integrable
+#print axioms GreavesMarkedBudget.pulledTriple_nonneg
+#print axioms GreavesMarkedBudget.rawRealSlice_integrable_window
+#print axioms GreavesMarkedBudget.rawRealSlice_fiber_ae
+#print axioms GreavesMarkedBudget.integral_testedCube_eq_slice
+#print axioms GreavesMarkedBudget.cubicBandOrder_eq_slice
+#print axioms GreavesMarkedBudget.rawRealSlice_nonneg_ae
+#print axioms GreavesMarkedBudget.weightedTriple_eq_triWeight
+#print axioms GreavesMarkedBudget.cubic_slice_bound_from_odd_density
+#print axioms GreavesMarkedBudget.oddSlice_ae_from_odd_spectrum
+#print axioms GreavesMarkedBudget.closed_unit_tail_le_of_ae
+#print axioms GreavesMarkedBudget.oddRemainder_local_boundary
+#print axioms GreavesMarkedBudget.oddRemainder_local_right_deriv
+#print axioms GreavesMarkedBudget.r36_loss_envelope_from_local_ae_tails
+#print axioms GreavesMarkedBudget.loss_envelope_on_small_band
+#print axioms GreavesMarkedBudget.loss_envelope_on_small_band_from_odd_spectrum
+#print axioms GreavesMarkedBudget.measurableSet_oddWindow
+#print axioms GreavesMarkedBudget.oddWindow_restrict
+#print axioms GreavesMarkedBudget.setIntegral_on_oddWindow
+#print axioms GreavesMarkedBudget.coordinate_le_total
+#print axioms GreavesMarkedBudget.positiveBox_restrict_band_eq_box
+#print axioms GreavesMarkedBudget.bandOrder_as_box
+#print axioms GreavesMarkedBudget.level_one_singleton
+#print axioms GreavesMarkedBudget.singletonBandOrder
+#print axioms GreavesMarkedBudget.oddBandMass_decompose
+#print axioms GreavesMarkedBudget.oddSingletonBand_undamped
+#print axioms GreavesMarkedBudget.oddSingletonBand_damped
+#print axioms GreavesMarkedBudget.oddOtherBandMass_damped_le
+#print axioms GreavesMarkedBudget.bandOrder_three_le_oddOther
+#print axioms GreavesMarkedBudget.setLIntegral_on_oddWindow
+#print axioms GreavesMarkedBudget.setLIntegral_one_on_oddWindow
+#print axioms GreavesMarkedBudget.oddSingleton_nonneg_on_window
+#print axioms GreavesMarkedBudget.odd_density_ae_squeeze
+#print axioms GreavesMertens.oneParameterWindow_open
+#print axioms GreavesMertens.actual_correction_one_as_atoms
+#print axioms GreavesMertens.actual_one_parameter_order
+#print axioms GreavesMertens.OrderedDefectLimits.one_parameter_slack
+#print axioms GreavesMertens.OrderedDefectLimits.one_parameter
+#print axioms GreavesMertens.OrderedDefectLimits.first_open
+#print axioms GreavesMertens.OrderedDefectLimits.many_open
+#print axioms GreavesMertens.OrderedDefectLimits.empty_open
+#print axioms GreavesMertens.OrderedDefectLimits.exclude_via_four_transfers
+#print axioms GreavesMertens.atoms_sum_weights
+#print axioms GreavesMertens.atoms_add_weights
+#print axioms GreavesMertens.axisInsertion_empty_zero
+#print axioms GreavesMertens.axisInsertion_tendsto
+#print axioms GreavesMertens.atomic_axisInsertion
+#print axioms GreavesMertens.atomic_axis_cross_order
+#print axioms GreavesMertens.orderedDefectLimits_rn_budget_verified
+#print axioms GreavesMertens.large_tuple_packet_checks
+#print axioms GreavesMertens.ordered_empty_correction_bound
+#print axioms GreavesMertens.ordered_singleton_correction_forgets
+#print axioms GreavesMertens.ordered_many_singleton_bound
+#print axioms GreavesMertens.ordered_one_singleton_bound
+#print axioms GreavesMertens.posPart_le_sum_posPart_of
+#print axioms GreavesMertens.posPart_le_posPart_of
+#print axioms GreavesMertens.low_order_mass_le_smallPacketMass
+#print axioms GreavesMertens.orderedDefectLimits_rn_budget_of_low_order
+#print axioms GreavesMertens.finiteAtoms_apply
+#print axioms GreavesMertens.finiteAtoms_mass
+#print axioms GreavesMertens.finiteAtoms_supported
+#print axioms GreavesMertens.orderedLabels_injective
+#print axioms GreavesMertens.orderedLabels_range
+#print axioms GreavesMertens.finiteMeasure_mass_sum
+#print axioms GreavesMertens.orderedPacketPositiveMeasure_mass
+#print axioms GreavesMertens.orderedPacketPositiveMeasure_supported
+#print axioms GreavesMertens.localized_weak_domination_ac
+#print axioms GreavesMertens.finiteMeasure_const_scale_tendsto
+#print axioms GreavesMertens.singletonEmbed_continuous
+#print axioms GreavesMertens.singletonEmbed_preserving
+#print axioms GreavesMertens.singletonOpenWindow_open
+#print axioms GreavesMertens.actual_small_one_window_domination
+#print axioms GreavesMertens.actual_small_one_window_limit_ac
+#print axioms GreavesMertens.orderedPacket_one_apply
+#print axioms GreavesMertens.actualSmall_one_apply
+#print axioms GreavesMertens.actual_small_low_order_masses
+#print axioms GreavesMertens.measureableSet_positiveOpenTuple
+#print axioms GreavesMertens.positiveOpenTuple_zero
+#print axioms GreavesMertens.actual_small_one_neighborhood_budget
+#print axioms GreavesMertens.actual_small_one_null_of_endpoint_bounds
+#print axioms GreavesMertens.singletonCoverRadius_pos
+#print axioms GreavesMertens.singletonCoverRadius_lt
+#print axioms GreavesMertens.singletonOpenWindow_iUnion
+#print axioms GreavesMertens.ordered_positive_one_ac_of_local
+#print axioms GreavesMertens.ordered_zero_ac
+#print axioms GreavesMertens.orderedSmallReference_withDensity
+#print axioms GreavesMertens.rn_small_mass_integral
+#print axioms GreavesMertens.OrderedDefectLimits.positive_one_ac
+#print axioms GreavesMertens.OrderedDefectLimits.low_order_positive_mass
+#print axioms GreavesMertens.OrderedDefectLimits.low_order_positive_rn
+#print axioms GreavesMertens.OrderedDefectLimits.positive_smallPacketMass
+#print axioms GreavesMertens.reference_permutation
+#print axioms GreavesMertens.ordered_preimage_eq
+#print axioms GreavesMertens.actualSmall_permute
+#print axioms GreavesMertens.actualCorrection_permute
+#print axioms GreavesMertens.invariant_density_of_tendsto
+#print axioms GreavesMertens.smallLimit_symmetry
+#print axioms GreavesMertens.correctionLimit_symmetry
+#print axioms GreavesMertens.positive_order_bound
+#print axioms GreavesMertens.negative_order_bound
+#print axioms GreavesMertens.negative_correction_order_bound
+#print axioms GreavesMertens.vanishing_measure_of_real_upper_bound
+#print axioms GreavesMertens.OrderedDefectLimits.losses
+#print axioms GreavesQuadratic.continuous_at_left_nonneg_of_odd_ae
+#print axioms GreavesQuadratic.damped_exponential_parameters_bound
+#print axioms GreavesQuadratic.damped_exponential_total_mass
+#print axioms GreavesQuadratic.exponential_spectra_ordinary_limit
+#print axioms GreavesQuadratic.ordinary_spectrum_constants_of_dampedTails
+#print axioms GreavesMertens.unmarked_collision_mass_le
+#print axioms GreavesMertens.unmarked_collision_mass_tendsto_zero
+#print axioms GreavesMertens.finite_measure_limit_on_compact
+#print axioms GreavesMertens.simultaneous_positive_packet_limits
+#print axioms GreavesMertens.packet_product_rnDeriv
+#print axioms GreavesMertens.projected_signed_density_order
+#print axioms GreavesPacketLaw.bernoulliMass_nonneg
+#print axioms GreavesPacketLaw.bernoulliMass_pos
+#print axioms GreavesPacketLaw.bernoulli_moment
+#print axioms GreavesPacketLaw.bernoulli_norm
+#print axioms GreavesPacketLaw.packetLaw_of_signed_margin
+#print axioms GreavesPacketLaw.PacketLaw.pos_of_mem
+#print axioms GreavesPacketLaw.prime_packet_size
+#print axioms GreavesPacketLaw.actual_prime_packet_law
+#print axioms GreavesPacketLaw.reciprocal_moment
+#print axioms GreavesPacketLaw.SignedPacketMargin.mono_size
+#print axioms GreavesPacketLaw.R37_prime_packet_law
+#print axioms GreavesPacketLaw.packetTest_eq_powerset_sum
+#print axioms GreavesPacketLaw.extendTest_zero
+#print axioms GreavesPacketLaw.packetTest_as_full_kernel
+#print axioms GreavesPacketLaw.signedMargin_iff_full_kernel
+#print axioms GreavesSecondOrder.packetMobius_insert
+#print axioms GreavesSecondOrder.packetMobius_inversion
+#print axioms GreavesSecondOrder.labelled_quadratic_expansion_mobius
+#print axioms GreavesSupport.lintegral_total_size_multiplier
+#print axioms GreavesResampling.packetNumeral_shape
+#print axioms GreavesResampling.packetNumeral_injective
+#print axioms GreavesResampling.packetWeight_at_numeral
+#print axioms GreavesResampling.packetWeight_support_zero
+#print axioms GreavesResampling.packetNumeral_mem_support
+#print axioms GreavesResampling.packetNumeral_dvd_iff
+#print axioms GreavesResampling.packetWeight_moment_eq
+#print axioms GreavesResampling.packetWeight_moment_of_packet
+#print axioms GreavesResampling.packetWeight_support_rough
+#print axioms GreavesResampling.packetWeight_moment_off_rough_zero
+#print axioms GreavesResampling.packet_for_rough_divisor
+#print axioms GreavesSupport.packetPartition_first
+#print axioms GreavesSupport.packetPartition_second
+#print axioms GreavesSupport.packetPartition_add
+#print axioms GreavesSupport.packetPartition_preserves
+#print axioms GreavesSupport.lintegral_packetPartition
+#print axioms GreavesSupport.integral_packetPartition
+#print axioms GreavesSupport.card_split_normalization
+#print axioms GreavesPacketLaw.projectedLaw_nonneg
+#print axioms GreavesPacketLaw.projectedLaw_sum_test
+#print axioms GreavesPacketLaw.projectedLaw_norm
+#print axioms GreavesPacketLaw.projectedLaw_moment
+#print axioms GreavesPacketLaw.projectedLaw_self_le
+#print axioms GreavesPacketLaw.projectedLaw_nonzero_source
+#print axioms GreavesPacketLaw.bernoulliMass_factor_kept
+#print axioms GreavesPacketLaw.projectedLaw_pointwise_reserve
+#print axioms GreavesPacketLaw.packetSize_scale
+#print axioms GreavesPacketLaw.kept_gain_ge
+#print axioms GreavesPacketLaw.projectedLaw_scaled_support
+#print axioms GreavesQuadratic.LocalPositive.kernelCore
+#print axioms GreavesQuadratic.LocalPositive.increment_ae
+#print axioms GreavesQuadratic.proportional_of_ordinary_tail
+#print axioms GreavesQuadratic.singleton_forces_one
+#print axioms GreavesQuadratic.impossible_critical_spectra
+#print axioms GreavesQuadratic.front_lt_back
+#print axioms GreavesQuadratic.blocks_disjoint
+#print axioms GreavesQuadratic.blocks_union
+#print axioms GreavesQuadratic.kernel_back
+#print axioms GreavesQuadratic.kernel_front_insert
+#print axioms GreavesQuadratic.high_append_formula
+#print axioms GreavesMarkedBudget.measurable_palmMass
+#print axioms GreavesMarkedBudget.measurable_palmMark
+#print axioms GreavesMarkedBudget.measurable_markedHead_joint
+#print axioms GreavesMarkedBudget.measurable_palmIntegrand
+#print axioms GreavesMarkedBudget.palmBandOrder_as_inner
+#print axioms GreavesMarkedBudget.measurable_palmBandOrder
+#print axioms GreavesMarkedBudget.palmBandOrder_zero
+#print axioms GreavesMarkedBudget.palm_singleMark_split
+#print axioms GreavesMarkedBudget.sum_palmMark_le_total
+#print axioms GreavesMarkedBudget.palmOrderCost_le_bandOrder
+#print axioms GreavesMarkedBudget.palmOddSingleton_lower
+#print axioms GreavesMarkedBudget.palmOtherBand_le
+#print axioms GreavesMarkedBudget.palm_even_budget_from_odd_spectrum
+#print axioms GreavesQuadratic.order_two_le_even
+#print axioms GreavesQuadratic.order_zero_ae
+#print axioms GreavesQuadratic.box_pair_dummy
+#print axioms GreavesQuadratic.dummy_suppresses_increment
+#print axioms GreavesQuadratic.marginal_expansion
+#print axioms GreavesQuadratic.high_pair_zero
+#print axioms GreavesQuadratic.marginal_high_stable
+#print axioms GreavesQuadratic.high_block_linear
+#print axioms GreavesMarkedBudget.measurable_globalPalmMark
+#print axioms GreavesMarkedBudget.measurable_globalPalmIntegrand
+#print axioms GreavesMarkedBudget.globalPalmBandOrder_as_inner
+#print axioms GreavesMarkedBudget.measurable_globalPalmBandOrder
+#print axioms GreavesMarkedBudget.globalPalm_singleMark_split
+#print axioms GreavesMarkedBudget.sum_globalPalmMark_le_total
+#print axioms GreavesMarkedBudget.globalPalmOrderCost_le_bandOrder
+#print axioms GreavesMarkedBudget.allBandMass_eq_even_add_odd
+#print axioms GreavesMarkedBudget.palm_global_budget
+#print axioms GreavesMarkedBudget.palm_global_even_odd_budget
+#print axioms GreavesQuadratic.incremental_single
+#print axioms GreavesQuadratic.pair_swap
+#print axioms GreavesQuadratic.increment_single_zero
+#print axioms GreavesQuadratic.palm_ignores_big_pairs
+#print axioms GreavesQuadratic.positive_cons
+#print axioms GreavesQuadratic.positive_box_restrict
+#print axioms GreavesQuadratic.positiveLevel.box_of_le
+#print axioms GreavesQuadratic.largeAxis_le
+#print axioms GreavesQuadratic.measurable_increment_joint
+#print axioms GreavesQuadratic.increment_mobius
+#print axioms GreavesQuadratic.increment_level
+#print axioms GreavesQuadratic.large_append_nonnegative
+#print axioms GreavesQuadratic.increment_nonnegative
+#print axioms GreavesMarkedBudget.bandOrder_mono_set
+#print axioms GreavesMarkedBudget.allBandMass_mono_set
+#print axioms GreavesMarkedBudget.measurable_allBandMass_withHead
+#print axioms GreavesMarkedBudget.palm_locally_finite_ae
+#print axioms GreavesMarkedBudget.palm_increment_locally_finite_ae
+#print axioms GreavesMarkedBudget.weightedBoxIntegrable_of_locally_finite
+#print axioms GreavesQuadratic.append_preserving
+#print axioms GreavesQuadratic.ae_nonnegative_of_iid_sums
+#print axioms GreavesQuadratic.high_append_nonnegative
+#print axioms GreavesQuadratic.palm_increment_nonnegative
+#print axioms GreavesQuadratic.measurable_shiftedEven
+#print axioms GreavesQuadratic.mass_mono_of_ae
+#print axioms GreavesQuadratic.even_mono_of_ae
+#print axioms GreavesQuadratic.shift_budget
+#print axioms GreavesQuadratic.vanishes_of_linear_estimate
+#print axioms GreavesQuadratic.increment_tail_zero
+#print axioms GreavesQuadratic.shifted_piece_measurable
+#print axioms GreavesQuadratic.single_window_length
+#print axioms GreavesQuadratic.single_window_lower
+#print axioms GreavesQuadratic.order_shift_lower
+#print axioms GreavesQuadratic.pair_lower_band_zero
+#print axioms GreavesQuadratic.palm_zero_half_pair
+#print axioms GreavesQuadratic.tri_constant_integrable
+#print axioms GreavesQuadratic.residual_integrable
+#print axioms GreavesQuadratic.residual_mass_stable
+#print axioms GreavesQuadratic.J_eq_parabola
+#print axioms GreavesQuadratic.parabola_nonnegative
+#print axioms GreavesQuadratic.poissonConstant_pos
+#print axioms GreavesQuadratic.expRemainder_le_one
+#print axioms GreavesQuadratic.integrable_expRemainder
+#print axioms GreavesQuadratic.scale_large_atom
+#print axioms GreavesQuadratic.log_normalization
+#print axioms GreavesQuadratic.log_normalization_limit
+#print axioms GreavesQuadratic.large_atom_limit
+#print axioms GreavesSecondOrder.sortedPacket_quasiMeasurePreserving_measure
+#print axioms GreavesSecondOrder.cardinal_kernel_ae_packets_measure
+#print axioms GreavesSecondOrder.exponential_square_test_from_positive_cardinal_kernel
+#print axioms GreavesV2.eventually_guardScale_subpower
+#print axioms GreavesV2.higherPart_dvd_the_number
+#print axioms GreavesV2.simpleProduct_dvd_the_number
+#print axioms GreavesV2.higherPart_squarefull
+#print axioms GreavesV2.actual_factorization_power_dvd
+#print axioms GreavesV2.guard_has_legal_state
+#print axioms GreavesV2.eventually_guard_has_legal_state
+#print axioms GreavesV2.distinctPrimeCount_eq_primeFactors_card_support
+#print axioms GreavesV2.primePacketHeight
+#print axioms GreavesV2.baseHeight_mul_of_pos
+#print axioms GreavesV2.primePowerPacket_support
+#print axioms GreavesPowerState.correction_moment
+#print axioms GreavesPowerState.repairedWeight_moment
+#print axioms GreavesPowerState.repairedWeight_total
+#print axioms GreavesPowerState.correction_zero
+#print axioms GreavesPowerState.repairedWeight_zero
+#print axioms GreavesPowerState.correction_uniform
+#print axioms GreavesPowerState.eventually_correction_small
+#print axioms GreavesPowerState.eventually_repaired_reserve
+#print axioms GreavesPowerState.h_ne_zero
+#print axioms GreavesPowerState.h_pos
+#print axioms GreavesPowerState.factorization_prime_power_product
+#print axioms GreavesPowerState.factorization_h
+#print axioms GreavesPowerState.liftedExponent_le_iff
+#print axioms GreavesPowerState.h_dvd_h_iff
+#print axioms GreavesPowerState.h_injective_of_ne_zero
+#print axioms GreavesPowerState.h_as_prime_power_product
+#print axioms GreavesPowerState.Q_ne_zero
+#print axioms GreavesPowerState.Q_factorization
+#print axioms GreavesPowerState.Q_primeFactors_subset
+#print axioms GreavesPowerState.state_exponent_cap_of_dvd_Q
+#print axioms GreavesPowerState.state_prime_power_cap
+#print axioms GreavesPowerState.dvd_Q_of_state_exponent_cap
+#print axioms GreavesPowerState.reserveConstant_pos
+#print axioms GreavesPowerState.euler_reserve_lower
+#print axioms GreavesPowerState.state_probability_uniform_reserve
+#print axioms GreavesPowerState.encodeSquarefull_ne_zero
+#print axioms GreavesPowerState.squarefull_h
+#print axioms GreavesPowerState.h_encodeSquarefull
+#print axioms GreavesPowerState.squarefull_cap_state_exists
+#print axioms GreavesPowerState.squarefull_test_moment
+#print axioms GreavesPowerState.theta_times_missing_square_factor
+#print axioms GreavesPowerState.expand_conditional_square_hits
+#print axioms GreavesPowerState.mixed_squarefull_squarefree_moment
+#print axioms GreavesPowerState.tail_zero
+#print axioms GreavesPowerState.tail_nonneg
+#print axioms GreavesPowerState.tail_step_le
+#print axioms GreavesPowerState.atom_le_tail
+#print axioms GreavesPowerState.atom_lower
+#print axioms GreavesPowerState.atom_nonneg
+#print axioms GreavesPowerState.sum_atom_tail
+#print axioms GreavesPowerState.product_tail_eq_reciprocal
+#print axioms GreavesPowerState.prob_nonneg
+#print axioms GreavesPowerState.prob_lower
+#print axioms GreavesPowerState.prob_upper
+#print axioms GreavesPowerState.prob_divisibility_moment
+#print axioms GreavesPowerState.prob_normalization
+#print axioms GreavesPowerState.h_primeFactors
+#print axioms GreavesPowerState.primeRad_h_sq_dvd
+#print axioms GreavesPowerState.exception_product_cap
+#print axioms GreavesPowerState.state_primeFactors_le
+#print axioms GreavesPowerState.state_le_D_pow_omega
+#print axioms GreavesQuadratic.positiveNonneg_empty
+#print axioms GreavesQuadratic.positiveNonneg_singleton
+#print axioms GreavesQuadratic.preBalance_empty_nonnegative_over_scale
+#print axioms GreavesQuadratic.preBalance_g_over_scale_le
+#print axioms GreavesQuadratic.criticalCorrection_ae_of_balance
+#print axioms GreavesQuadratic.exclusion_of_preBalanceCorrection_and_balance
+#print axioms GreavesQuadratic.exclusion_of_preBalanceCorrection_and_positive_comparison
+#print axioms GreavesMertens.finiteAtoms_integral_real
+#print axioms GreavesMertens.primeReferenceWindow_integral
+#print axioms GreavesMertens.actualPrimeAtomWindow_weak
+#print axioms GreavesMertens.reciprocalPrimeSum_sub_eq_band
+#print axioms GreavesMertens.reciprocal_band_loglog_error
+#print axioms GreavesMertens.reciprocal_power_band_error
+#print axioms GreavesMertens.reciprocal_power_band_uniform
+#print axioms GreavesMertens.localOddsProduct_log_error
+#print axioms GreavesMertens.localOddsProduct_eventually
+#print axioms GreavesMertens.mem_primeBand
+#print axioms GreavesMertens.logPrimeSum_sub_eq_band
+#print axioms GreavesMertens.reciprocal_band_bounds
+#print axioms GreavesMertens.reciprocal_band_from_log_width
+#print axioms GreavesMertens.reciprocal_power_band
+#print axioms GreavesMertens.reciprocal_power_band_eventually
+#print axioms GreavesMertens.deleted_band_card_le
+#print axioms GreavesMertens.reciprocal_weight_perturbation
+#print axioms GreavesMertens.deleted_power_band_error
+#print axioms GreavesMertens.deleted_actual_band_eventually
+#print axioms GreavesMertens.logPrimePred_upper
+#print axioms GreavesMertens.frequency_prefix
+#print axioms GreavesMertens.frequency_excess_sum
+#print axioms GreavesMertens.frequency_suffix_product
+#print axioms GreavesMertens.frequency_odds_nonnegative
+#print axioms GreavesMertens.frequency_odds_majorized
+#print axioms GreavesMertens.frequency_odds_bounds
+#print axioms GreavesMertens.split_primes_disjoint
+#print axioms GreavesMertens.split_primes_union
+#print axioms GreavesMertens.position_retained_bounds
+#print axioms GreavesMertens.odds_nonneg_retained
+#print axioms GreavesMertens.retained_large_atom_cap
+#print axioms GreavesMertens.prime_sign_absolute_tails
+#print axioms GreavesMertens.largeSingletonAverage_tendsto
+#print axioms GreavesMertens.singleton_mass_tight_of_budget
+#print axioms GreavesMertens.prime_log_sq_tail
+#print axioms GreavesFinite.exists_candidate_not_forbidden
+#print axioms GreavesFinite.assign_last_labels
+#print axioms GreavesFinite.allocate_label_prefixes
+#print axioms GreavesFinite.padding_labels_from_supply
+#print axioms GreavesFinite.paddingLabelDemand_le
+#print axioms GreavesMertens.atomBand_retainedPrimes_eq
+#print axioms GreavesMertens.retained_prime_atoms_test_tendsto
+#print axioms GreavesResampling.resampled_support_witness
+#print axioms GreavesResampling.resampled_supported_within
+#print axioms GreavesResampling.component_size_formula
+#print axioms GreavesResampling.component_card_formula
+#print axioms GreavesResampling.profile_drift
+#print axioms GreavesResampling.resampled_support_margin
+#print axioms GreavesResampling.components_valid
+#print axioms GreavesResampling.components_merge
+#print axioms GreavesResampling.merge_components_inverse
+#print axioms GreavesResampling.merge_inj_profile
+#print axioms GreavesResampling.occupancy_merge_of_profile
+#print axioms GreavesResampling.merge_product_weights
+#print axioms GreavesResampling.profile_positive_elementary
+#print axioms GreavesResampling.resampled_profile_reserve
+#print axioms GreavesSecondOrder.iid_map_coordinate
+#print axioms GreavesSecondOrder.iid_map_pair
+#print axioms GreavesSecondOrder.iid_quadratic_expectation
+#print axioms GreavesSecondOrder.iid_quadratic_nonnegative
+#print axioms GreavesSecondOrder.iid_packet_quadratic_nonnegative
+#print axioms GreavesSecondOrder.pair_coefficient_nonnegative
+#print axioms GreavesSecondOrder.half_window_iid_polynomial
+#print axioms GreavesBridge.prime_iff_R03
+#print axioms GreavesBridge.manyPrimeFactors_R03_iff
+#print axioms GreavesBridge.tally_eq_countP
+#print axioms GreavesBridge.R03_divisorCount_eq_multiples
+#print axioms GreavesBridge.R03_discrepancy_iff
+#print axioms GreavesBridge.floor_half_interval_iff
+#print axioms GreavesBridge.R03_assembly_as_finset
+#print axioms GreavesBridge.R03_list_data_as_finset
+#print axioms GreavesBridge.sparse_from_repair_label_bound
+#print axioms GreavesR36Mark.third_density_lower_parabola
+#print axioms GreavesR36Mark.third_density_uniform_on_short_band
+#print axioms GreavesR36Mark.integrate_third_density
+#print axioms GreavesR36Mark.incompatible_marked_budget
+#print axioms GreavesR36Mark.impossible_third_density_package
+#print axioms GreavesMertens.r36_exact_probability
+#print axioms GreavesMertens.r36_exact_floor_counterfamily
+#print axioms GreavesR36Mark.single_mark_le_loss
+#print axioms GreavesR36Mark.microscopic_mark_le_loss
+#print axioms GreavesR36Mark.contradict_marked_density
+#print axioms GreavesSampling.short_sample_mean_room
+#print axioms GreavesSampling.reserve_sample_mean_room
+#print axioms GreavesSampling.short_floor_window
+#print axioms GreavesSampling.eventual_R36_union_budget
+#print axioms GreavesSampling.R36_presample_finite_law
+#print axioms GreavesMertens.smallPrimeReference_restrict_eq
+#print axioms GreavesMertens.smallPrimeReference_absolute
+#print axioms GreavesMertens.markPrimeReference_absolute
+#print axioms GreavesResampling.R37_analytic_laws_of_R36_finite_packet
+#print axioms GreavesResampling.R37_main_of_R36_finite_packet
+#print axioms GreavesResampling.R37_not_zero_defect_of_R36_finite_packet
+#print axioms GreavesResampling.margin_mono_cutoff_and_threshold
+#print axioms GreavesResampling.R37_from_R36_signed_margin
+#print axioms GreavesBracket.dExponent_budget
+#print axioms GreavesBracket.coeffs_squarefree
+#print axioms GreavesBracket.not_divisible_by_small_primes_iff
+#print axioms GreavesBracket.dNum_add_one_subpolynomial
+#print axioms GreavesBracket.R37_explicit_rough_bracket
+#print axioms GreavesPacketLaw.initialRoughAlphabet_prime
+#print axioms GreavesPacketLaw.mem_keptRoughAlphabet
+#print axioms GreavesPacketLaw.logSize_change_base
+#print axioms GreavesPacketLaw.packet_exponents_from_actual_cut
+#print axioms GreavesPacketLaw.initialRoughAlphabet_keep_map
+#print axioms GreavesPacketLaw.eventual_rough_absence_product
+#print axioms GreavesPacketLaw.clip_actual_prime_law
+#print axioms GreavesPacketLaw.eventually_clipped_R37_law
+#print axioms GreavesPacketLaw.ClippedRoughLaw.moment_of_X_size
+#print axioms GreavesPacketLaw.UniformDeletedReciprocalMarginNat.to_law
+#print axioms GreavesPacketLaw.eventually_clipped_R37_law_nat_of_law
+#print axioms GreavesPacketLaw.eventually_clipped_R37_law_nat
+#print axioms GreavesBridge.prime_log_sq_tail
+#print axioms GreavesBridge.weighted_square_tail
+#print axioms GreavesBridge.R37FiniteClaim.main
+#print axioms GreavesBridge.not_zeroDefect_of_R37FiniteClaim
+#print axioms GreavesFinite.ActualThresholdReplacementInput.mono
+#print axioms GreavesFinite.R37_replacements_of_analytic_packet_laws
+#print axioms GreavesFinite.R37_main_of_analytic_packet_laws
+#print axioms GreavesFinite.R37_not_zero_defect_of_analytic_packet_laws
+#print axioms GreavesFinite.translatedInterval_power_window_Ioc
+#print axioms GreavesFinite.R37_actual_divisor_moment_Ioc_window
+#print axioms GreavesFinite.R37_actual_tests_many_good_Ioc
+#print axioms GreavesFinite.R37_uniform_moment_bad_budget
+#print axioms GreavesFinite.R37_actual_tests_many_good_translations
+#print axioms GreavesMarkedBudget.radialOrder_lintegral
+#print axioms GreavesMarkedBudget.radialOrder_conv_apply
+#print axioms GreavesMarkedBudget.measurable_convPiece
+#print axioms GreavesMarkedBudget.radialOrder_conv_seedDegree_of_labels
+#print axioms GreavesMarkedBudget.radialOrder_seedDegree
+#print axioms GreavesMarkedBudget.dampedDensityTuple_eq
+#print axioms GreavesMarkedBudget.radialOrder_dampedAxis_apply
+#print axioms GreavesMarkedBudget.radialParity_dampedAxis_even_apply
+#print axioms GreavesMarkedBudget.radialParity_dampedAxis_odd_apply
+#print axioms GreavesMarkedBudget.dampedWindow_as_restrict
+#print axioms GreavesMarkedBudget.dampedWindow_tuple_restrict_total
+#print axioms GreavesMarkedBudget.radialOrder_dampedWindow_eq_on_bounded
+#print axioms GreavesMarkedBudget.radialParity_dampedWindow_eq_on_bounded
+#print axioms GreavesMarkedBudget.radialWeightedOrder_apply
+#print axioms GreavesMarkedBudget.radialOrder_apply
+#print axioms GreavesMarkedBudget.radialWeightedOrder_inverse_eq_bandOrder
+#print axioms GreavesMarkedBudget.originalRadial_apply
+#print axioms GreavesMarkedBudget.radialWeighted_lintegral
+#print axioms GreavesMarkedBudget.radialWeighted_laplace
+#print axioms GreavesMarkedBudget.radialWeighted_nonneg
+#print axioms GreavesMarkedBudget.radialWeighted_univ
+#print axioms GreavesMarkedBudget.cutoffRadial_mass
+#print axioms GreavesMarkedBudget.measure_above_eq_density_from_bounded
+#print axioms GreavesMarkedBudget.originalRadial_restrict_tail
+#print axioms GreavesMarkedBudget.cutoffRadial_nonneg
+#print axioms GreavesMarkedBudget.originalRadial_nonneg
+#print axioms GreavesMarkedBudget.tendsto_radialLaplace_zero_of_finite
+#print axioms GreavesMarkedBudget.cutoffLaplace_tendsto_cost
+#print axioms GreavesMarkedBudget.tendsto_prefix_scaled_laplace_zero
+#print axioms GreavesMarkedBudget.scaled_laplace_exponential_density
+#print axioms GreavesMarkedBudget.allLaplace_scaled_tendsto_common_tail
+#print axioms GreavesFinite.denominatorGrowth_mul
+#print axioms GreavesFinite.denominatorGrowth_dvd_int
+#print axioms GreavesFinite.denominatorGrowth_factorization
+#print axioms GreavesFinite.denominatorGrowth_pair_dvd
+#print axioms GreavesFinite.suffixGrowth_prod
+#print axioms GreavesFinite.denominatorLCM_append
+#print axioms GreavesFinite.denominatorLCM_reverse
+#print axioms GreavesFinite.forward_backward_growth_prod
+#print axioms GreavesFinite.cleared_diagonal_no_single_max
+#print axioms GreavesFinite.rational_diagonal_clears
+#print axioms GreavesFinite.rational_diagonal_no_single_max
+#print axioms GreavesFinite.rational_completion_same_residue
+#print axioms GreavesFinite.two_order_local_sqrt_bound
+#print axioms GreavesFinite.two_order_geometric_balance
+#print axioms GreavesFinite.rational_fourier_even_moment_bound
+#print axioms GreavesBridge.omega_eq_count
+#print axioms GreavesBridge.rowHeight_cast_power
+#print axioms GreavesBridge.rowHeight_bounds
+#print axioms GreavesBridge.raw_height_certificate
+#print axioms GreavesBridge.indexed_filter_length
+#print axioms GreavesBridge.R37RawClaim.finite
+#print axioms GreavesBridge.R37RawClaim.main
+#print axioms GreavesBridge.not_zeroDefect_of_raw
+#print axioms GreavesBridge.not_zeroDefectShort_of_raw
+#print axioms GreavesFinite.rawTable_of_interval_counts
+#print axioms GreavesFinite.rawTable_from_packet_counts
+#print axioms GreavesFinite.finiteR37_from_raw
+#print axioms GreavesFinite.integer_floor_interval_iff
+#print axioms GreavesFinite.short_support_polynomial_card_bound
+#print axioms GreavesRealTail.fixedCutoff_one
+#print axioms GreavesRealTail.fixedCutoff_zero
+#print axioms GreavesRealTail.fixedCutoff_contDiff
+#print axioms GreavesRealTail.fixedCutoff_deriv_support
+#print axioms GreavesRealTail.fixedCutoff_bounds
+#print axioms GreavesRealTail.hasDerivAt_stepDiff
+#print axioms GreavesRealTail.stepDiff_derivative_bound
+#print axioms GreavesRealTail.stepDiff_second_bound
+#print axioms GreavesRealTail.stepDiff_third_bound
+#print axioms GreavesRealTail.stepDiff_crude
+#print axioms GreavesRealTail.listDelta_crude
+#print axioms GreavesRealTail.map_double_prod
+#print axioms GreavesRealTail.prod_weights_nonneg
+#print axioms GreavesRealTail.weighted_difference
+#print axioms GreavesRealTail.difference_uniform_cost
+#print axioms GreavesRealTail.productWeight_nonneg
+#print axioms GreavesRealTail.finDiff_vanish_gt_two
+#print axioms GreavesRealTail.exponential_productWeight
+#print axioms GreavesRealTail.level_exponential_envelope
+#print axioms GreavesRealTail.level_uniform_tail
+#print axioms GreavesRealTail.filter_powerset_supersets
+#print axioms GreavesRealTail.sum_packet_triangle
+#print axioms GreavesRealTail.sum_coeff_with_test
+#print axioms GreavesRealTail.alternating_powerset
+#print axioms GreavesRealTail.sum_coeff_mobius
+#print axioms GreavesRealTail.level_mobius_real_difference
+#print axioms GreavesRealTail.sum_packets_powerset
+#print axioms GreavesRealTail.packets_sublist
+#print axioms GreavesRealTail.finDiff_insert
+#print axioms GreavesRealTail.listDelta_eq_finDiff
+#print axioms GreavesRealTail.sum_diff_finset
+#print axioms GreavesRealTail.finset_difference_uniform_cost
+#print axioms GreavesRealTail.prime_tail_no_fourier
+#print axioms GreavesRealTail.profile_of_sorted_filters
+#print axioms GreavesRealTail.choice_zero_nil
+#print axioms GreavesRealTail.choice_succ_nil
+#print axioms GreavesRealTail.sum_map_scale
+#print axioms GreavesRealTail.choice_zero_cons
+#print axioms GreavesRealTail.choice_succ_cons
+#print axioms GreavesRealTail.prefixWeight_take_drop
+#print axioms GreavesRealTail.choice_zero_prod
+#print axioms GreavesRealTail.choice_zero_nonneg
+#print axioms GreavesRealTail.tripleBudget_eq
+#print axioms GreavesRealTail.tripleBudget_bound
+#print axioms GreavesRealTail.three_smallest_cost
+#print axioms GreavesRealTail.choice_exact_zero
+#print axioms GreavesRealTail.choice_exact_one
+#print axioms GreavesRealTail.choice_exact_two
+#print axioms GreavesRealTail.sum_map_linear
+#print axioms GreavesRealTail.sum_map_mono
+#print axioms GreavesRealTail.total_packet_cost
+#print axioms GreavesRealTail.profile_of_cuts_aux
+#print axioms GreavesRealTail.profile_of_cuts
+#print axioms GreavesBulk.reciprocal_mix_normalization
+#print axioms GreavesBulk.reciprocal_mix_supported_and_dominated
+#print axioms GreavesRounding.multiples_coefficients
+#print axioms GreavesRounding.coefficients_multiples
+#print axioms GreavesRounding.coefficient_error_bound
+#print axioms GreavesRounding.nonnegative_integer_reconstruction
+#print axioms GreavesMertens.smallPrimeReference_ge_open
+#print axioms GreavesMertens.markPrimeReference_ge_open
+#print axioms GreavesMertens.tupleOrder_mono
+#print axioms GreavesMertens.orderedSmallReference_ge_open
+#print axioms GreavesMertens.orderedCorrectionReference_ge_open
+#print axioms GreavesMertens.OrderedDefectLimits.small_symmetric
+#print axioms GreavesMertens.OrderedDefectLimits.joint_symmetric
+#print axioms GreavesMertens.OrderedDefectLimits.small_multi
+#print axioms GreavesMertens.OrderedDefectLimits.marked_negative_vanishes
+#print axioms GreavesResampling.shrink_mem
+#print axioms GreavesResampling.elementary_relative
+#print axioms GreavesResampling.hitProbability_relative
+#print axioms GreavesResampling.GoodResampling.gamma_pos
+#print axioms GreavesResampling.resampled_hit_vs_leading
+#print axioms GreavesResampling.leading_expectation_eq
+#print axioms GreavesResampling.resampled_short_moment
+#print axioms GreavesQuadratic.incompatible_relaxed_budget
+#print axioms GreavesQuadratic.dMass_lower_relaxed
+#print axioms GreavesQuadratic.eventual_relaxed_tail
+#print axioms GreavesQuadratic.eventually_relaxed_lower
+#print axioms GreavesQuadratic.eventually_relaxed_edge_mean
+#print axioms GreavesQuadratic.cardinal_relaxed_mean
+#print axioms GreavesQuadratic.RelaxedUpper.marked_mean
+#print axioms GreavesQuadratic.RelaxedUpper.scalar_budget
+#print axioms GreavesQuadratic.impossible_relaxed_upper
+#print axioms GreavesSupport.measure_profile_nonneg_and_identify
+#print axioms GreavesSupport.integral_sumDiffProfile
+#print axioms GreavesSupport.nonnegative_spectra_from_renewals
+#print axioms GreavesFinite.repairAdds_iff
+#print axioms GreavesFinite.repair_count_split
+#print axioms GreavesFinite.repair_hit_has_label
+#print axioms GreavesFinite.repair_hit_injective
+#print axioms GreavesFinite.repair_hit_labels
+#print axioms GreavesFinite.repair_distinct_product_dvd
+#print axioms GreavesFinite.repair_product_pow_lower
+#print axioms GreavesFinite.repair_added_pow_le_modulus
+#print axioms GreavesFinite.repair_count_through_threshold
+#print axioms GreavesFinite.repair_short_gain_le_one
+#print axioms GreavesFinite.repair_gain_le_exponent
+#print axioms GreavesFinite.repair_pre_padding_counts
+#print axioms GreavesFinite.repair_support_cover
+#print axioms GreavesFinite.repair_short_changed_multiple
+#print axioms GreavesFinite.repair_short_support_bound
+#print axioms GreavesFinite.repair_not_global_add_one
+#print axioms GreavesFinite.repair_cross_example_conditions
+#print axioms GreavesFinite.repair_prime_pool_polynomial_slack
+#print axioms GreavesFinite.repair_pool_of_exceptional_bound
+#print axioms GreavesFinite.repair_pool_old_factors_bound
+#print axioms GreavesFinite.repair_product_pow_upper
+#print axioms GreavesFinite.repair_labels_from_sized_pool
+#print axioms GreavesFinite.repair_labels_from_polynomial_pool
+#print axioms GreavesFinite.repair_remove_forbidden_size
+#print axioms GreavesFinite.greedy_repair_allocate
+#print axioms GreavesFinite.repair_demand_length
+#print axioms GreavesFinite.repair_flatten_labels_nodup
+#print axioms GreavesFinite.repair_labels_from_pool
+#print axioms GreavesResampling.resampledLaw_nonzero_witness
+#print axioms GreavesResampling.merge_old_profile
+#print axioms GreavesResampling.card_merge_cast
+#print axioms GreavesResampling.resampledLaw_size_and_excess
+#print axioms GreavesResampling.hitMass_zero
+#print axioms GreavesResampling.hitMass_eq
+#print axioms GreavesResampling.hitProbability_eq
+#print axioms GreavesResampling.elementary_pos
+#print axioms GreavesResampling.elementary_succ_weighted
+#print axioms GreavesResampling.elementary_factorial_upper
+#print axioms GreavesResampling.elementary_factorial_lower
+#print axioms GreavesResampling.elementary_uniform_after_deletion
+#print axioms GreavesResampling.hitProbability_uniform_ratio
+#print axioms GreavesResampling.leading_uniform_upper
+#print axioms GreavesResampling.resampled_all_moment
+#print axioms GreavesResampling.uniform_relative_of_gamma_tendsto
+#print axioms GreavesResampling.gamma_tendsto_one
+#print axioms GreavesResampling.upperFactor_uniform
+#print axioms GreavesReserves.reserve_slot_total_lower
+#print axioms GreavesReserves.reserve_demand_total_lower
+#print axioms GreavesReserves.sigma_appear_eq_sum_base_hits
+#print axioms GreavesReserves.R37_dependent_label_budget
+#print axioms GreavesResampling.packet_divisor_card
+#print axioms GreavesResampling.packet_omega_eq_card
+#print axioms GreavesResampling.rowHeight_le_of_power
+#print axioms GreavesResampling.power_ge_of_rowHeight
+#print axioms GreavesResampling.reserve_packetColumn_shape
+#print axioms GreavesReserves.positive_bottom_reserves
+#print axioms GreavesReserves.bottom_mass_estimate
+#print axioms GreavesReserves.incidence_average_total
+#print axioms GreavesReserves.positive_free_demands
+#print axioms GreavesReserves.strict_slot_budget
+#print axioms GreavesReserves.choose_extra_slots
+#print axioms GreavesReserves.card_copies
+#print axioms GreavesReserves.base_rows_count
+#print axioms GreavesReserves.one_class_reserve_plan
+#print axioms GreavesReserves.top_base_count
+#print axioms GreavesReserves.free_base_count_zero
+#print axioms GreavesReserves.short_target_identity
+#print axioms GreavesReserves.reserve_mass_ge_base
+#print axioms GreavesReserves.fixed_smallness_gives_all_room
+#print axioms GreavesReserves.sigma_class_sum
+#print axioms GreavesReserves.sigma_class_count
+#print axioms GreavesReserves.label_reserve_plans
+#print axioms GreavesFinite.terminalSupply_of_polynomial_height
+#print axioms GreavesFinite.int_residue_card_Icc_bound
+#print axioms GreavesFinite.candidate_numerators_card_of_one_residue
+#print axioms GreavesFinite.prefix_tree_card_bound
+#print axioms GreavesFinite.prefix_tree_signed_residue_card_bound
+#print axioms GreavesFinite.r05_power_of_single_prime
+#print axioms GreavesFinite.r05_nonexceptional_prime_power_bound
+#print axioms GreavesFinite.r05_retained_good_two_primes
+#print axioms GreavesFinite.r05_cap_no_square_beyond_X
+#print axioms GreavesFinite.roughSquareExceptional_iff
+#print axioms GreavesFinite.smoothPowerExceptional_least_iff
+#print axioms GreavesFinite.smoothPowerExceptional_iff
+#print axioms GreavesFinite.retainedExceptional_iff
+#print axioms GreavesFinite.interval_card_filter_divisor_le
+#print axioms GreavesFinite.smooth_exceptional_card_bound
+#print axioms GreavesFinite.smooth_exceptional_power_bound
+#print axioms GreavesFinite.retained_exceptional_power_bound
+#print axioms GreavesBridge.good_cap_of_supported
+#print axioms GreavesBridge.small_label_nonnegative
+#print axioms GreavesBridge.rough_packet_with_label_margin
+#print axioms GreavesBridge.retained_lacksMargin_imp_exceptional
+#print axioms GreavesBridge.retained_low_margin_count
+#print axioms GreavesReserves.mem_lowerRough
+#print axioms GreavesReserves.mem_topRough
+#print axioms GreavesReserves.lower_geometry
+#print axioms GreavesReserves.rough_with_free_is_prime
+#print axioms GreavesReserves.top_antichain
+#print axioms GreavesReserves.rough_partition_geometry
+#print axioms GreavesFinite.interval_has_prime_divisor
+#print axioms GreavesFinite.interval_small_rough_factorization
+#print axioms GreavesFinite.interval_supports_coprime
+#print axioms GreavesFinite.interval_rough_packet_dvd
+#print axioms GreavesFinite.interval_old_short_packet_dvd
+#print axioms GreavesFinite.interval_divisorCount_zero
+#print axioms GreavesFinite.interval_reconstruct_from_packet_counts
+#print axioms GreavesFinite.interval_reciprocal_square_sum_le
+#print axioms GreavesFinite.rough_square_count_le_incidence
+#print axioms GreavesFinite.shift_incidence_sum_le
+#print axioms GreavesFinite.rough_square_translate_sum_bound
+#print axioms GreavesFinite.rough_square_large_translate_bound
+#print axioms GreavesFinite.rough_square_R37_bad_fraction
+#print axioms GreavesFinite.exists_square_clean_translate_of_good_count
+#print axioms GreavesFinite.exists_translate_bounded_retained_exceptionals
+#print axioms GreavesMertens.rough_packet_total
+#print axioms GreavesMertens.window_weight_le_of_one_atom
+#print axioms GreavesMertens.rough_packet_window
+#print axioms GreavesMertens.rough_packet_estimates_eventually
+#print axioms GreavesMertens.dimension_one_rough_bound
+#print axioms GreavesRounding.bounded_column_rounding
+#print axioms GreavesRounding.joint_divisor_rounding
+#print axioms GreavesQuadratic.scaled_weight
+#print axioms GreavesQuadratic.scaled_integral
+#print axioms GreavesQuadratic.scaled_cost
+#print axioms GreavesQuadratic.cutoffCost_mono
+#print axioms GreavesQuadratic.cost_ratio
+#print axioms GreavesQuadratic.scaled_cost_upper
+#print axioms GreavesSecondOrder.card_orderedPairs
+#print axioms GreavesSecondOrder.labelled_quadratic_expansion
+#print axioms GreavesSecondOrder.labelled_quadratic_expansion_values
+#print axioms GreavesSupport.measurable_shiftedExpDensity'
+#print axioms GreavesSupport.measurable_shiftedExpDensity
+#print axioms GreavesSupport.lintegral_expSeedTail_translate
+#print axioms GreavesSupport.conv_expSeedTail_density
+#print axioms GreavesSupport.seedDegree_nonnegative
+#print axioms GreavesSupport.seedParity_nonnegative
+#print axioms GreavesSupport.seedFull_nonnegative
+#print axioms GreavesSupport.expSeedTail_nonnegative
+#print axioms GreavesSupport.laplace_expSeedTail
+#print axioms GreavesSupport.laplace_add
+#print axioms GreavesSupport.laplace_dirac_zero
+#print axioms GreavesSupport.laplace_seedFull_ofReal
+#print axioms GreavesSupport.laplace_seedParity_ofReal
+#print axioms GreavesSupport.actual_damped_seed_positive
+#print axioms GreavesSupport.actual_damped_seed_negative
+#print axioms GreavesSupport.locallyFiniteBelow_of_laplace
+#print axioms GreavesSupport.seedParity_damped_locallyFinite
+#print axioms GreavesSupport.positive_conv_locallyFiniteBelow
+#print axioms GreavesSupport.plus_renewal_from_seed_support
+#print axioms GreavesSupport.minus_renewal_from_seed_support
+#print axioms GreavesSupport.nonnegative_spectra_from_damped_seed_support
+#print axioms GreavesSupport.dampedAxis_nonnegative
+#print axioms GreavesSupport.laplace_dampedAxis
+#print axioms GreavesSupport.laplace_seedDegree
+#print axioms GreavesSupport.laplace_seedParity
+#print axioms GreavesSupport.laplace_seedFull
+#print axioms GreavesFinite.classTestDirect_support_and_norm
+#print axioms GreavesFinite.R37_class_tests_one_translate
+#print axioms GreavesFinite.R37_class_tests_many_good
+#print axioms GreavesMertens.selectedMarkedLimit_density
+#print axioms GreavesMertens.restrictMarkedCoordinates_ae
+#print axioms GreavesMertens.rnDeriv_marked_reference_window
+#print axioms GreavesSeparation.dual_apply_eq_test
+#print axioms GreavesSeparation.mem_convexHull_of_testwise
+#print axioms GreavesSeparation.exactLaw_of_testwise
+#print axioms GreavesSeparation.exactLaw_with_reserve
+#print axioms GreavesSeparation.test_mean
+#print axioms GreavesSeparation.test_residualTarget
+#print axioms GreavesSeparation.test_shift
+#print axioms GreavesSeparation.exactLaw_with_reserve_of_signed_margin
+#print axioms GreavesFinite.R37_eventual_threshold_replacement_from_packet
+#print axioms GreavesSerialize.labeledRows_mem
+#print axioms GreavesSerialize.labeledRows_count
+#print axioms GreavesSerialize.classReplacementRows_count
+#print axioms GreavesSerialize.label_rows_count_sum
+#print axioms GreavesSerialize.concrete_threshold_rows
+#print axioms GreavesSerialize.classReplacementRows_support
+#print axioms GreavesSerialize.concrete_two_thresholds_class_replacements
+#print axioms GreavesQuadratic.shear_preserving
+#print axioms GreavesQuadratic.shear_image_strip
+#print axioms GreavesQuadratic.triangle_in_image
+#print axioms GreavesQuadratic.ae_off_half_line
+#print axioms GreavesQuadratic.boxIntegral_eq
+#print axioms GreavesQuadratic.boxIntegral_swap
+#print axioms GreavesQuadratic.boxIntegrable_of_strip
+#print axioms GreavesQuadratic.boxIntegral_upper
+#print axioms GreavesQuadratic.boxIntegral_lower
+#print axioms GreavesMertens.negative_correction_integrated_bound
+#print axioms GreavesMertens.positive_multipacket_integrated_bound
+#print axioms GreavesMertens.actual_greaves_sign_losses_tendsto_zero
+#print axioms GreavesMertens.independent_sign_mean
+#print axioms GreavesMertens.signBox_mem
+#print axioms GreavesMertens.signMedium_properties
+#print axioms GreavesMertens.signBox_large_eq
+#print axioms GreavesMertens.signThin_subset_box
+#print axioms GreavesMertens.signWindow_box_eventually
+#print axioms GreavesMertens.sign_windows_small_errors
+#print axioms GreavesMertens.sign_endpoint_small_weight
+#print axioms GreavesMertens.greaves_sign_and_singleton_retention
+#print axioms GreavesMertens.retained_positive_rn_mass
+#print axioms GreavesMarkedBudget.measurable_subtractKernel
+#print axioms GreavesMarkedBudget.cutoffBox_le_positiveBox
+#print axioms GreavesMarkedBudget.weightedSpectrum_ae_eq
+#print axioms GreavesMarkedBudget.weightedSpectrum_mono_ae
+#print axioms GreavesMarkedBudget.weightedSpectrum_add
+#print axioms GreavesMarkedBudget.evenBandMass_add
+#print axioms GreavesMarkedBudget.evenBandMass_mono_ennae
+#print axioms GreavesMarkedBudget.common_density_normalization_of_ignores
+#print axioms GreavesMarkedBudget.half_cost_tail_density
+#print axioms GreavesMarkedBudget.ofReal_signed_decompose
+#print axioms GreavesMarkedBudget.half_cost_difference_eq_signed_parts
+#print axioms GreavesMarkedBudget.signed_half_cost_lower_evenBand
+#print axioms GreavesQuadratic.signed_balance_of_corrections
+#print axioms GreavesQuadratic.exclude_signed_corrections
+#print axioms GreavesQuadratic.smallSymmetric_sub
+#print axioms GreavesQuadratic.extendSmallSym_subtract
+#print axioms GreavesQuadratic.smallSigned_cost
+#print axioms GreavesQuadratic.smallSigned_budget
+#print axioms GreavesQuadratic.many_pointwise
+#print axioms GreavesQuadratic.many_uniform_positive
+#print axioms GreavesQuadratic.select_single_good_scale
+#print axioms GreavesQuadratic.scaled_first
+#print axioms GreavesQuadratic.scaled_empty
+#print axioms GreavesQuadratic.single_scale_exclusion
+#print axioms GreavesMertens.actual_positive_singleton_domination
+#print axioms GreavesMertens.positive_singleton_no_right_escape
+#print axioms GreavesMertens.singleton_tightness_finite
+#print axioms GreavesMertens.singleton_tightness_integral_lower
+#print axioms GreavesMertens.singleton_tightness_integral_eventually
+#print axioms GreavesQuadratic.reflect_preserving
+#print axioms GreavesQuadratic.frequently_of_ae_pos
+#print axioms GreavesQuadratic.triple_square_bound
+#print axioms GreavesMarkedBudget.measurable_cutoffCost_joint
+#print axioms GreavesMarkedBudget.measurable_signedCutoff_extendSmallSym_joint
+#print axioms GreavesMarkedBudget.smallRealDensity_integrable_of_finiteAbsCost
+#print axioms GreavesMarkedBudget.real_abs_series_summable_of_finiteAbsCost
+#print axioms GreavesMarkedBudget.signedCost_extendSmallSym_series_of_finiteAbsCost
+#print axioms GreavesMarkedBudget.mem_strictLabels
+#print axioms GreavesMarkedBudget.strictLabels_sortedPacket
+#print axioms GreavesMarkedBudget.extendSmall_onPacket
+#print axioms GreavesMarkedBudget.extendSmall_eq
+#print axioms GreavesMarkedBudget.extendSmall_empty
+#print axioms GreavesMarkedBudget.extendSmall_singleton
+#print axioms GreavesMarkedBudget.measurableSet_strictLabels
+#print axioms GreavesMarkedBudget.measurable_extendSmall
+#print axioms GreavesMarkedBudget.openWindow_eq_cutoffAxis
+#print axioms GreavesMarkedBudget.measurableSet_strictTuple
+#print axioms GreavesMarkedBudget.restrict_strictTuple
+#print axioms GreavesMarkedBudget.strictTuple_ae
+#print axioms GreavesMarkedBudget.extendSmall_ignore
+#print axioms GreavesMarkedBudget.extendSmall_nonneg
+#print axioms GreavesMarkedBudget.extendSmall_level
+#print axioms GreavesMarkedBudget.cutoffCost_extendSmall
+#print axioms GreavesMarkedBudget.symmetric_reindex
+#print axioms GreavesMarkedBudget.symmetric_extendSmall
+#print axioms GreavesMarkedBudget.symmetrizeSmall_symmetric
+#print axioms GreavesMarkedBudget.measurable_symmetrizeSmall
+#print axioms GreavesMarkedBudget.symmetrizeSmall_ae
+#print axioms GreavesMarkedBudget.symmetrizeSmall_empty
+#print axioms GreavesMarkedBudget.symmetrizeSmall_singleton
+#print axioms GreavesMarkedBudget.smallLevel_congr
+#print axioms GreavesMarkedBudget.measurable_extendSmallSym
+#print axioms GreavesMarkedBudget.symmetric_extendSmallSym
+#print axioms GreavesMarkedBudget.extendSmallSym_ae
+#print axioms GreavesMarkedBudget.extendSmallSym_level
+#print axioms GreavesMarkedBudget.extendSmallSym_nonneg
+#print axioms GreavesMarkedBudget.extendSmallSym_ignore
+#print axioms GreavesMarkedBudget.extendSmallSym_empty
+#print axioms GreavesMarkedBudget.extendSmallSym_singleton
+#print axioms GreavesMarkedBudget.cutoffCost_extendSmallSym
+#print axioms GreavesMarkedBudget.strictLabels_ae_eq_smallLabels
+#print axioms GreavesMarkedBudget.extendSmallSym_multi_nonpositive
+#print axioms GreavesMarkedBudget.extendSmallSym_smallMultiNonpositive
+#print axioms GreavesMarkedBudget.extendSmallSym_parameter_smallMultiNonpositive
+#print axioms GreavesMarkedBudget.cutoffCost_neg_extendSmallSym
+#print axioms GreavesMarkedBudget.measurable_extendSmall_joint
+#print axioms GreavesMarkedBudget.measurable_symmetrizeSmall_joint
+#print axioms GreavesMarkedBudget.measurable_extendSmallSym_joint
+#print axioms GreavesMarkedBudget.small_positive_order_integrand
+#print axioms GreavesMarkedBudget.cutoffCost_extendSmallSym_eq_smallPositiveOrders
+#print axioms GreavesMarkedBudget.cutoffCost_neg_extendSmallSym_eq_smallPositiveOrders
+#print axioms GreavesMarkedBudget.signedCost_extendSmallSym_series
+#print axioms GreavesResampling.gamma_numerical_lower
+#print axioms GreavesResampling.uniform_gamma_good
+#print axioms GreavesResampling.leading_high_bound
+#print axioms GreavesResampling.resampled_any_moment_upper
+#print axioms GreavesResampling.drawWeight_sum
+#print axioms GreavesResampling.drawWeight_hit_sum
+#print axioms GreavesResampling.resampledLaw_expectation
+#print axioms GreavesResampling.resampledLaw_nonneg
+#print axioms GreavesResampling.resampledLaw_total
+#print axioms GreavesResampling.merge_subset_iff_component
+#print axioms GreavesResampling.resampledLaw_profile_hit
+#print axioms GreavesResampling.occupancy_merge_choice
+#print axioms GreavesResampling.merge_injOn_choices
+#print axioms GreavesResampling.resampledLaw_profile_reserve
+#print axioms GreavesSecondOrder.kernelOnPacket_empty
+#print axioms GreavesSecondOrder.kernelOnPacket_univ
+#print axioms GreavesSecondOrder.kernelOnPacket_singleton
+#print axioms GreavesSecondOrder.kernelOnPacket_pair
+#print axioms GreavesSecondOrder.sortedPacket_ordered_image
+#print axioms GreavesSecondOrder.kernelMobius_sortedPacket
+#print axioms GreavesSecondOrder.sortedPacket_sum
+#print axioms GreavesSecondOrder.sortedPacket_quasiMeasurePreserving
+#print axioms GreavesSecondOrder.cardinal_kernel_ae_packets
+#print axioms GreavesSecondOrder.halfShift_volume_preserving
+#print axioms GreavesSecondOrder.cardinal_kernel_ae_half_shift
+#print axioms GreavesMarkedBudget.dampedWeight_mono_positive
+#print axioms GreavesMarkedBudget.keep_tendsto_one
+#print axioms GreavesMarkedBudget.dampedWeight_tendsto_one_positive
+#print axioms GreavesMarkedBudget.bandOrder_damped_mono
+#print axioms GreavesMarkedBudget.bandOrder_damped_tendsto
+#print axioms GreavesMarkedBudget.parityBandMass_damped_tendsto
+#print axioms GreavesMarkedBudget.evenBandMass_damped_tendsto
+#print axioms GreavesMarkedBudget.oddBandMass_damped_tendsto
+#print axioms GreavesPowerState.h_ge_self
+#print axioms GreavesPowerState.squarefree_bound
+#print axioms GreavesPowerState.squarefull_power_sum_uniform
+#print axioms GreavesPowerState.squarefull_divisor_tail
+#print axioms GreavesPowerState.stateOf_ne_zero
+#print axioms GreavesPowerState.stateOf_factorization
+#print axioms GreavesPowerState.stateOf_injective
+#print axioms GreavesPowerState.stateOf_self_of_dvd
+#print axioms GreavesPowerState.mem_divisorExponentBox
+#print axioms GreavesPowerState.divisorBox_image
+#print axioms GreavesPowerState.conditionalTheta_range
+#print axioms GreavesPowerState.eventual_statewise_packets
+#print axioms GreavesPowerState.StatewisePackets.moments
+#print axioms GreavesPowerState.StatewisePackets.divisibility
+#print axioms GreavesMertens.levelOne_first_difference_ignores
+#print axioms GreavesMertens.actual_singleton_tightness_budget
+#print axioms GreavesMertens.actual_positive_singleton_tightness
+#print axioms GreavesMertens.selectedTuple_set_eq_image
+#print axioms GreavesMertens.selectedTuple_injective_iff
+#print axioms GreavesMertens.selected_lift_as_full_atoms
+#print axioms GreavesMertens.fullLiftWeight_of_injective
+#print axioms GreavesMertens.signedWeight_toNNReal_diff
+#print axioms GreavesMertens.subsetMobiusParity_to_real
+#print axioms GreavesMertens.actual_local_subset_mobius_comparison
+#print axioms GreavesSupport.conv_expSeedTail_local_bound
+#print axioms GreavesSupport.conv_expSeedTail_locallyFiniteBelow
+#print axioms GreavesSupport.conv_expSeedTail_difference
+#print axioms GreavesSupport.expMomentBelow_finite
+#print axioms GreavesSupport.shiftedExpDensity_integral_lower
+#print axioms GreavesSupport.shiftedExpDensity_integral_cut
+#print axioms GreavesSupport.restrict_Iic_split
+#print axioms GreavesSupport.conv_expSeedTail_density_split
+#print axioms GreavesSupport.laplace_conv
+#print axioms GreavesSupport.positive_conv_of_positive
+#print axioms GreavesSupport.expSeedTail_inverse
+#print axioms GreavesQuadratic.KernelCore.toRelaxedUpper
+#print axioms GreavesQuadratic.window_from_ordinary_spectra
+#print axioms GreavesQuadratic.impossible_regular_spectra
+#print axioms GreavesSupport.localBelow_add
+#print axioms GreavesSupport.localBelow_on
+#print axioms GreavesSupport.conv_expSeedTail_resolvent_left
+#print axioms GreavesSupport.conv_expSeedTail_resolvent_right
+#print axioms GreavesSupport.restrict_eq_apply_of_subset
+#print axioms GreavesSupport.expProfileMass_zero
+#print axioms GreavesSupport.expProfileMass_real
+#print axioms GreavesSupport.plus_tail_from_renewal
+#print axioms GreavesSupport.minus_tail_from_renewal
+#print axioms GreavesQuadratic.two_small_of_thinBand_large_order
+#print axioms GreavesQuadratic.thinBand_order_eq_zero_of_ge_four
+#print axioms GreavesQuadratic.thinBand_order_zero
+#print axioms GreavesQuadratic.thinBand_even_only_order_two
+#print axioms GreavesQuadratic.singletonThinRealCost_ae_nonneg
+#print axioms GreavesQuadratic.singletonThinRealCost_integrable_of_upper
+#print axioms GreavesQuadratic.signed_half_cost_le_singletonThinRealCost
+#print axioms GreavesQuadratic.balance_from_positive_thin_band
+#print axioms GreavesQuadratic.measurable_thinMixedSet
+#print axioms GreavesQuadratic.measurable_singletonThinCost
+#print axioms GreavesQuadratic.measurable_thinMixedMajorant
+#print axioms GreavesQuadratic.measurable_thinBigMajorant
+#print axioms GreavesQuadratic.lintegral_thinMixedMajorant
+#print axioms GreavesQuadratic.lintegral_thinBigMajorant
+#print axioms GreavesQuadratic.lintegral_thinMixedMajorant_swap
+#print axioms GreavesQuadratic.measurable_thinPairTuple
+#print axioms GreavesQuadratic.thinPairTuple_zero
+#print axioms GreavesQuadratic.thinPairTuple_one
+#print axioms GreavesQuadratic.total_thinPairTuple
+#print axioms GreavesQuadratic.thinPairTuple_preserving
+#print axioms GreavesQuadratic.thinBand_order_two_as_pair
+#print axioms GreavesQuadratic.thinPair_ae_coordinates
+#print axioms GreavesQuadratic.thinPair_smallLabels_empty
+#print axioms GreavesQuadratic.thinPair_smallLabels_left
+#print axioms GreavesQuadratic.thinPair_smallLabels_right
+#print axioms GreavesQuadratic.pairThinIntegrand_majorized
+#print axioms GreavesQuadratic.evenBandMass_positive_thin_le
+#print axioms GreavesQuadratic.ennKernel_positivePart_eq
+#print axioms GreavesQuadratic.evenBandMass_explicit_positivePart_thin_le
+#print axioms GreavesQuadratic.triangleFlip_preserving
+#print axioms GreavesQuadratic.triangleFlip_image
+#print axioms GreavesQuadratic.tri_swap_image
+#print axioms GreavesQuadratic.tri_flip_integral
+#print axioms GreavesQuadratic.tri_swap_integral
+#print axioms GreavesQuadratic.tri_flip_integrable
+#print axioms GreavesQuadratic.tri_swap_integrable
+#print axioms GreavesQuadratic.sliceJ_eq_J
+#print axioms GreavesFinite.cofactor_window
+#print axioms GreavesFinite.eventually_topCofactors_mass
+#print axioms GreavesQuadratic.trace_via_slices
+#print axioms GreavesMertens.integrated_correction_empty
+#print axioms GreavesMertens.OrderedDefectLimits.exclusion_of_transfer
+#print axioms GreavesQuadratic.move_preserving
+#print axioms GreavesQuadratic.translate_error_tendsto
+#print axioms GreavesQuadratic.box_translate_integrable
+#print axioms GreavesQuadratic.box_translate_error
+#print axioms GreavesQuadratic.tri_measurable
+#print axioms GreavesQuadratic.tri_subset_box
+#print axioms GreavesQuadratic.tri_mono
+#print axioms GreavesQuadratic.tri_integrable_snd
+#print axioms GreavesQuadratic.tri_integral_snd
+#print axioms GreavesQuadratic.tri_integral_const
+#print axioms GreavesQuadratic.thin_triangle_formula
+#print axioms GreavesFinite.concreteCut_eq
+#print axioms GreavesFinite.label_value_bound
+#print axioms GreavesFinite.finite_test_card_cubic
+#print axioms GreavesFinite.R37_true_class_interval
+#print axioms GreavesMertens.OrderedDefectLimits.exclude_via_two_inequalities
+#print axioms GreavesFinite.uniformly_topCofactors_mass
+#print axioms GreavesFinite.R37_true_class_interval_uniform
+#print axioms GreavesQuadratic.UpperData.marked_mean
+#print axioms GreavesQuadratic.UpperData.scalar_budget
+#print axioms GreavesQuadratic.impossible_upper_data
+#print axioms GreavesV2.GuardSchedule.balanced
+#print axioms GreavesV2.goodGuard_of_allowed
+#print axioms GreavesV2.distinctPrimeCount_eq_primeFactors_card
+#print axioms GreavesV2.countP_eq_divisorCount
+#print axioms GreavesV2.filter_toFinset_card_eq
+#print axioms GreavesV2.list_to_padding_indices
+#print axioms GreavesV2.eventually_r36_of_law_and_repairWindows
+#print axioms GreavesV2.guardGrid_left_inj_on_block
+#print axioms GreavesV2.guardGrid_right_inj_on_block
+#print axioms GreavesV2.guardGrid_pair_inj_on_superblock
+#print axioms GreavesV2.card_fiber_le_of_block
+#print axioms GreavesV2.guardGrid_left_load
+#print axioms GreavesV2.guardGrid_right_load
+#print axioms GreavesV2.guardGrid_pair_load
+#print axioms GreavesV2.assignGuard_vertex_load
+#print axioms GreavesV2.prime_disjoint_product_injective
+#print axioms GreavesV2.assignGuard_product_load
+#print axioms GreavesV2.GuardBanks.coprime_pair
+#print axioms GreavesV2.exists_guardSchedule_of_banks
+#print axioms GreavesV2.eventually_guardSchedule
+#print axioms GreavesV2.real_log_two_lower
+#print axioms GreavesV2.primeFactors_card_le_log
+#print axioms GreavesV2.guard_log_budget
+#print axioms GreavesV2.exists_guardBanks_of_card
+#print axioms GreavesV2.eventually_guardBanks
+#print axioms GreavesV2.r36_of_actual_finite_law
+#print axioms GreavesV2.eventually_padding
+#print axioms GreavesV2.eventually_padding_exact_floor
+#print axioms GreavesV2.eventually_roundingX_between
+#print axioms GreavesV2.eventually_roundingX_strict
+#print axioms GreavesV2.rpow_baseHeight
+#print axioms GreavesV2.baseHeight_mono_base
+#print axioms GreavesV2.baseHeight_le_of_le_rpow
+#print axioms GreavesV2.eventually_true_repairWindows
+#print axioms GreavesV2.eventually_true_repairWindows_ceiling
+#print axioms GreavesQuadratic.radialKernel_eq_parities
+#print axioms GreavesQuadratic.actualDampedSeedSupportRule_verified
+#print axioms GreavesQuadratic.commonTailRule_verified
+#print axioms GreavesQuadratic.exponentialTailRule_verified
+#print axioms GreavesQuadratic.verified_relaxed_upper_obstruction
+#print axioms GreavesQuadratic.verified_single_scale_exclusion
+#print axioms GreavesQuadratic.first_integrable
+#print axioms GreavesQuadratic.second_integrable
+#print axioms GreavesQuadratic.wall_of_odd_slices
+#print axioms GreavesMertens.weak_limit_null_of_neighborhood_budgets
+#print axioms GreavesMertens.weak_limit_mass_retained
+#print axioms GreavesMertens.weakly_dominated_positive_measure_limit
+#print axioms GreavesMertens.weakly_dominated_positive_measure_ac
+#print axioms GreavesMertens.whole_marked_mobius_off_diagonal
+#print axioms GreavesMertens.OrderedDefectLimits.marked_mobius_off_diagonal
+#print axioms GreavesMertens.OrderedDefectLimits.marked_mobius
+#print axioms GreavesMertens.restrictCoordinates_ae
+#print axioms GreavesMertens.selectedSmallLimit_density
+#print axioms GreavesMertens.whole_small_mobius_limit
+#print axioms GreavesMertens.OrderedDefectLimits.small_mobius
+#print axioms GreavesMertens.windowLower_pos
+#print axioms GreavesMertens.windowUpper_lt
+#print axioms GreavesMertens.windowLower_le_upper
+#print axioms GreavesMertens.windowLower_tendsto
+#print axioms GreavesMertens.smallPrimeReference_ae_open
+#print axioms GreavesMertens.pi_smallPrimeReference_ae_open
+#print axioms GreavesMertens.exists_actual_open_window
+#print axioms GreavesMertens.ae_small_from_all_windows
+#print axioms GreavesMertens.ae_marked_from_all_windows
+#print axioms GreavesBulk.mem_wideFreeBand
+#print axioms GreavesBulk.normalizer_powersetCard_eq_elementary
+#print axioms GreavesBulk.wide_free_reserve_budget
+#print axioms GreavesBulk.wide_free_constant_withdrawal
+#print axioms GreavesSecondOrder.normalizedWindow_isProbability
+#print axioms GreavesSecondOrder.normalizedWindow_ae_mem
+#print axioms GreavesSecondOrder.iid_normalizedWindow_formula
+#print axioms GreavesSecondOrder.iid_normalizedWindow_absolutelyContinuous
+#print axioms GreavesSecondOrder.iid_normalizedWindow_ae_of_volume
+#print axioms GreavesMertens.window_single_subset_collision_le
+#print axioms GreavesMertens.window_total_collision_mass_le
+#print axioms GreavesMertens.rnDeriv_reference_window
+#print axioms GreavesMertens.rnDeriv_product_reference_window
+#print axioms GreavesMertens.window_mobius_signed_limit
+#print axioms GreavesMertens.window_subset_lift_as_atoms
+#print axioms GreavesMertens.windowLiftWeight_eq_on
+#print axioms GreavesMertens.window_actual_local_mobius_comparison
+#print axioms GreavesBulk.packetColumn_injective
+#print axioms GreavesBulk.reserve_short_hits
+#print axioms GreavesBulk.reserved_column_good
+#print axioms GreavesBulk.reserve_column_bounds
+#print axioms GreavesBulk.reserve_short_moments

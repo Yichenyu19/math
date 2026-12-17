@@ -1,0 +1,51 @@
+name: Greaves Lean verification
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'Greaves/formalization/**'
+      - '.github/workflows/greaves.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    defaults:
+      run:
+        working-directory: Greaves/formalization
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check frozen inputs
+        run: |
+          sha256sum --quiet -c SHA256SUMS
+          test "$(find src -name '*.lean' | wc -l)" = 397
+      - name: Install the pinned Lean and Mathlib
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          git clone --depth 1 --branch v4.34.1 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib4"
+          test "$(git -C "$RUNNER_TEMP/mathlib4" rev-parse HEAD)" = d13f23b723b8a846827a245b89c10fc7d3f11612
+      - name: Compile project, check endpoints at trust zero and replay the endpoint module
+        env:
+          BUILD_JOBS: '3'
+          FRESH_REPLAY: '1'
+        run: |
+          export MATHLIB_DIR="$RUNNER_TEMP/mathlib4"
+          bash build.sh --cache 2>&1 | tee "$RUNNER_TEMP/greaves.log"
+      - name: Verify every axiom report requested by Verify.lean
+        run: |
+          python3 - "$RUNNER_TEMP/greaves.log" <<'PY'
+          import pathlib, re, sys
+          names = re.findall(r'^#print axioms (\S+)', pathlib.Path('Verify.lean').read_text(), re.M)
+          log = pathlib.Path(sys.argv[1]).read_text()
+          assert len(names) == 16 and 'Fresh replay successful.' in log
+          for name in names:
+              reports = re.findall("'" + re.escape(name) + r"' depends on axioms: \[([^\]]*)\]", log)
+              assert reports and all(set(x.split(', ')) == {'propext', 'Classical.choice', 'Quot.sound'} for x in reports), name
+              print('PASS', name)
+          PY
