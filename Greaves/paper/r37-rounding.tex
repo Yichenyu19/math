@@ -1,0 +1,186 @@
+\section{Rounding across classes}\label{sec:round}
+Fix one threshold $t$. Rounding each class separately would allow
+the errors for a single long divisor to accumulate over the classes.
+Instead we use one matrix. A short divisor gives one constraint per
+class, whereas a long divisor gives just one constraint in total.
+The key point is that the error depends on the number of constraints
+met by a \emph{column}, which is bounded independently of the number
+of classes.
+
+We use an elementary form of the Beck--Fiala rounding principle~\cite{BeckFiala}. In a finite zero-one
+matrix with at most $L$ ones in each column, any nonnegative real
+column multiplicities can be rounded to nonnegative integers with
+an error at most $L$ in every row sum. Subtract the integer parts and
+work inside the unit cube of fractional coordinates. A coordinate is
+active if it is strictly between $0$ and $1$. Keep as equations the
+rows with more than $L$ active incidences. Counting the incidences in
+the active columns shows that there are strictly fewer such equations
+than active variables, whenever any variable is active. A nonzero
+null direction supported on the active variables is therefore available.
+Move along it to the first boundary of the cube and freeze the coordinate
+or coordinates reached there. The active set only decreases. Until a
+row first has at most $L$ active incidences its sum stays fixed; thereafter
+only those at most $L$ coordinates can alter its sum, by at most $1$
+each in total. Thus at termination every error is at most $L$; restoring
+the integer parts gives the assertion. The bound is independent of the
+number of rows of the matrix.
+
+Work with one threshold $t$ and all its classes together. Write
+$K=K_t$, $\pi=\pi_t$ and
+\[
+ \calS=\{\ell\in\calR:\ell\le D_*,\ \ell\text{ has no free prime}\},
+ \qquad S_*:=\sum_{\ell\in\calS}1/\ell\asymp_t1.
+\]
+Indeed $1\in\calS$ and the upper bound follows from \eqref{e:total}.
+In the following estimates the implied constants are independent of
+$\epsilon$ and $u$; for fixed $\epsilon$, $X$ is taken sufficiently
+large. In particular the uniform $o(1)$ in \eqref{e:low} and the one
+in \eqref{e:band} can be bounded by $\epsilon$.
+
+\subsection{Withholding columns}
+Discard from $\pi$ all products divisible by any $r\in\calH$.
+For $d\in\calR$, $d\le D_*$, the lost probability satisfies
+\[
+ \text{lost mass at }d\ll_t\sum_{r\in\calH}\frac1{\operatorname{lcm}(r,d)}
+   \le \frac{1}{d}\sum_{g\mid d}
+       \sum_{\substack{v\in\calR,\ v>1\\D_*/g<v\le X/g}}\frac1v
+   \ll_t\frac{\epsilon}{d}.
+\]
+More precisely the first inequality is a union bound and
+\eqref{e:high}. In the second write $g=(d,r)$, $v=r/g$;
+then $\operatorname{lcm}(r,d)=dv$, $v>1$ since $r>D_*\ge g$,
+and $g$ together with $v$ determines $r$. In the last inequality
+apply \eqref{e:band} with $U=X/g$; there are at most $2^{1/t}$
+divisors $g$ of $d$.
+
+From the remaining columns withhold the masses
+\begin{equation}\label{e:held}
+ \frac{\rho}{2\ell Z_j v}\quad
+  \left(\ell\in\calS,\quad v\in\calG^{(j)}_t,\quad j=K,K+1\right).
+\end{equation}
+Here $\rho>0$ is chosen once depending only on $t$ and the law constants,
+using the positive limits of the $Z_j$ and the uniform lower bound
+\eqref{e:reserve}. In particular $\rho$ can be chosen before $\epsilon$.
+None of these columns was discarded: its only rough divisors through
+$X$ are divisors of $\ell$ and individual free primes, all at most
+$D_*$. The factorization $\ell v$ is unique by separation of free and
+nonfree primes. Thus the remaining masses are nonnegative. Denote
+this subprobability by the bulk; do not renormalize it.
+
+\subsection{Rounding the bulk}
+Give each bulk column in class $u$ the real multiplicity $T$ times its
+bulk mass. Round across all classes at this threshold in one application
+of the rounding principle, using these two types of rows in the matrix:
+\begin{itemize}
+\item $(u,d)$ separately for each class, for every $d\in\calR$ with $d\le X$;
+\item $d\in\calR$, $d>X$, jointly across all classes.
+\end{itemize}
+The matrix entry indicates divisibility of the rough product by $d$,
+and is zero for the wrong class in the first type. All index sets are
+finite (equations which meet no column can also be omitted).
+By the support bound $s\ll_t 1$ each column uses $O_t(1)$ primes,
+since each exceeds $X^t$. In particular it meets only $O_t(1)$
+matrix rows: each divisor is entered once, under its appropriate type.
+The rounding error in every equation is $O_t(1)$.
+By \eqref{e:high} and \eqref{e:Tsum}, the unrounded bulk mass at
+any one long divisor $d>X$ is at most $O_t(\sum_u T/d)=O_t(1)$.
+Consequently the rounded bulk satisfies the long bound jointly across
+all classes, rather than an $O_t(1)$ bound per class.
+Write $B_d$ for the integer bulk count at $d\le X$ in one class.
+It is zero for $d\in\calH$, since the matrix has no such incident
+bulk column.
+
+\subsection{M\"obius inversion below the top band}
+For every $r\in\calH$ introduce $M_r$ distinguishable new rows of
+base $r$, each later receiving $K$ distinct free primes. The top band is
+an antichain; moreover, adjoining free primes to a base cannot create
+a new top-band divisor through $X$. For $d\in\calS$ put
+\[
+ L_d=M_d-B_d-\sum_{\substack{r\in\calH\\d\mid r}}M_r
+     =\rho T\sum_{\substack{\ell\in\calS\\d\mid\ell}}\frac1\ell
+       +O_t(\epsilon T/d+1).
+\]
+The difference on the left is a signed integer. To check the estimate,
+subtract the rounded bulk moment from the original count. The
+difference of the original count and the full $\pi$-moment scaled by
+$T$ is $O_t(\epsilon T/d)$ by \eqref{e:interval} and \eqref{e:low}.
+The discarded law costs $O_t(\epsilon T/d)$ as above, and the top
+rows subtract $O_t(\epsilon T/d)$ by \eqref{e:wall}. The withheld
+columns contribute the displayed main term: divisibility by $d$
+depends only on $\ell$, and the sum of $1/(Z_j v)$ over each of the
+two free-product families equals $1$. The rounding contributes
+$O_t(1)$.
+
+Define the signed integer
+\[
+ \xi_\ell=\sum_{\substack{d\in\calS\\\ell\mid d}}
+         \mu(d/\ell)L_d\qquad(\ell\in\calS).
+\]
+Since $\calS$ is closed under divisors, every divisor-chain interval
+between two of its elements is present. The identity
+$\sum_{d\mid m}\mu(d)=\1_{m=1}$ therefore gives exactly
+$\sum_{\ell\in\calS,\,d\mid\ell}\xi_\ell=L_d$.
+It also inverts the main term. The reciprocal sum over $d/\ell$
+is bounded by \eqref{e:total}, and the number of positive multiples
+of $\ell$ through $D_*$ is at most $D_*/\ell$. Hence
+\begin{equation}\label{e:xi}
+ \xi_\ell=\frac{\rho T}{\ell}
+       +O_t\left(\frac{\epsilon T}{\ell}+\frac{D_*}{\ell}\right).
+\end{equation}
+For $\epsilon$ sufficiently small relative to the fixed $\rho$,
+and then all sufficiently large $X$, every $\xi_\ell$ is positive
+by $D_*/T=o(1)$ uniformly. Introduce $\xi_\ell$ distinguishable new
+rows of base $\ell$, each later receiving $K$ or $K+1$ free primes.
+Taking $d=1$ shows the total number of rows, including bulk and
+both kinds of new rows, is exactly $M_1$.
+
+\subsection{Total demand for the missing labels}
+For each $p\in\calG$ prescribe $m_p=M_p-B_p$ as a signed
+integer initially. The same subtraction of moments gives
+\[
+ m_p=\rho T S_* b_p+O_t(\epsilon T/p+1),
+ \qquad b_p=\frac12\sum_{j=K}^{K+1}\frac1{Z_j}
+       \sum_{\substack{v\in\calG_t^{(j)}\\p\mid v}}\frac1v .
+\]
+Indeed $p\le D_*$, $p$ divides no top base, and the withheld masses
+containing $p$ give the displayed main term exactly. For each $j$,
+the inner sum equals $p^{-1}e_{j-1}(\calG\setminus\{p\})$ in reciprocal
+weights. The estimates for elementary symmetric sums and $Z_j$
+show $b_p\asymp_t1/p$ uniformly; summing over $p$ counts each $v$
+exactly $j$ times, so $\sum_p b_p=K+1/2$. Since $p\le D_*$,
+the unit error is uniformly negligible relative to $T/p$.
+Taking $\epsilon$ small relative to the fixed reserve constants makes
+every $m_p$ positive.
+
+Write $U=\sum_{\ell\in\calS}\xi_\ell$, $W=\sum_{r\in\calH}M_r$ and
+$Q=\sum_{p\in\calG}m_p$. Using the exact $d=1$ inversion for $U$,
+the wall bound for $W$, and \eqref{e:total} for summing the errors at
+$p$, gives
+\[
+ U=\rho T S_*+O_t(\epsilon T),\qquad
+ W\ll_t\epsilon T,\qquad
+ Q=(K+1/2)\rho T S_*+O_t(\epsilon T).
+\]
+In the last estimate there are at most $D_*$ unit errors, and
+$D_*\le\epsilon T$ eventually. Both $Q-K(U+W)$ and
+$K(U+W)+U-Q$ have leading term $\rho T S_*/2\ge\rho T/2$
+and error $O_t((K+1)\epsilon T)$. We can therefore impose the strict
+budget
+\[
+        K(U+W)<Q<K(U+W)+U
+\]
+by a choice of $\epsilon$ depending only on $t$ and the fixed law and
+reserve constants. This choice is compatible with the parameter order
+preceding Lemma~\ref{l:interval}. Give each new row $K$ label slots
+and one extra slot to exactly $Q-K(U+W)$ bottom rows. This is possible
+by the strict budget and integrality.
+
+Every base is at most $X$ and contributes nonnegatively to $H$.
+Each added free prime contributes at least $t/3$, so the increase
+is at least $Kt/3>3$. For any simple assignment of the labels to
+these slots with the prescribed per-prime totals, all short rough
+counts in the class are exact: nonfree divisors in $\calS$ are
+accounted for by inversion and the $\calH$ rows, those in $\calH$
+by their own base rows, and a short rough divisor containing a free
+prime is that single prime. These three cases exhaust the rough
+divisors through $X$.

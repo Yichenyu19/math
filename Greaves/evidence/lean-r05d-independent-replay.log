@@ -1,0 +1,263 @@
+$ elan run leanprover/lean4:v4.34.1 lean --trust=0 review/ProofReceipt.lean 
+GreavesMertens.no_actual_defect_sequence : ¬Nonempty GreavesMertens.ActualR36DefectSequence
+GreavesMertens.r36_reciprocal_margin : GreavesMertens.R36ReciprocalMarginClaim
+GreavesMertens.r37_all_moduli : GreavesBridge.R37MainClaim
+GreavesMertens.fixed_counterfamily :
+  ∃ R g C,
+    2 ≤ R ∧
+      0 < g ∧
+        g < ↑R ∧
+          0 ≤ C ∧
+            ∀ᶠ (X : ℕ) in atTop,
+              ∃ A,
+                A.card = X ∧
+                  (∀ (d : ℕ), 0 < d → |↑{a ∈ A | d ∣ a}.card - ↑X / ↑d| ≤ C) ∧
+                    ∀ a ∈ A, 0 < a ∧ ↑a < (↑X / Real.log ↑X ^ 2) ^ g ∧ R < a.primeFactors.card
+GreavesMertens.greaves_zero_defect_negated : ¬GreavesBridge.ZeroDefect
+GreavesMertens.greaves_zero_defect_nat_negated : ¬GreavesBridge.ZeroDefectNat
+GreavesMertens.greaves_zero_defect_short_negated : ¬GreavesBridge.ZeroDefectShort
+def GreavesBridge.multiples : Finset ℕ → ℕ → ℕ :=
+fun A d => {a ∈ A | d ∣ a}.card
+def GreavesBridge.omega : ℕ → ℕ :=
+fun n => n.primeFactors.card
+def GreavesBridge.level : ℝ → ℝ :=
+fun x => x / Real.log x ^ 2
+def GreavesBridge.UniformDiscrepancy : ℝ → ℝ → Finset ℕ → Prop :=
+fun C x A => ∀ (d : ℕ), 0 < d → |↑(GreavesBridge.multiples A d) - x / ↑d| ≤ C
+def GreavesBridge.R37MainClaim : Prop :=
+∃ δ κ C K₁ K₂ R₀ H,
+  0 < δ ∧
+    0 < κ ∧
+      0 ≤ C ∧
+        0 ≤ K₁ ∧
+          0 ≤ K₂ ∧
+            ∀ (R : ℕ),
+              R₀ ≤ R →
+                ∀ᶠ (X : ℕ) in atTop,
+                  ∃ A,
+                    A.card = X ∧
+                      GreavesBridge.UniformDiscrepancy C (↑X) A ∧
+                        (∀ a ∈ A, 0 < a ∧ ↑X ^ (↑R - δ) / 2 < ↑a ∧ ↑a ≤ ↑X ^ (↑R - δ) ∧ R < GreavesBridge.omega a) ∧
+                          (∃ Y e,
+                              Y ≤ X ^ H ∧
+                                (∀ (d : ℕ),
+                                    0 < d → d ≤ X → e d ≤ 1 ∧ GreavesBridge.multiples A d = (Y + X) / d - Y / d + e d) ∧
+                                  ↑{d ∈ Finset.Icc 1 X | e d ≠ 0}.card ≤ K₁ * ↑X ^ (1 - 4 * κ) ∧
+                                    ∀ (d : ℕ), 0 < d → d ≤ X → ↑d ≤ ↑X ^ (1 - κ) → e d = 0) ∧
+                            (∀ a ∈ A, ∀ (p j : ℕ), Nat.Prime p → 2 ≤ j → p ^ j ∣ a → p ^ j ≤ X) ∧
+                              ∀ (w : ℝ),
+                                2 ≤ w →
+                                  ∑ p ∈ Finset.range (X + 1) with Nat.Prime p ∧ w ≤ ↑p,
+                                      Real.log ↑p * ↑(GreavesBridge.multiples A (p ^ 2)) ≤
+                                    K₂ * ↑X / w
+def GreavesBridge.ZeroDefect : Prop :=
+∀ (R : ℕ),
+  2 ≤ R →
+    ∀ (g C : ℝ),
+      0 < g →
+        g < ↑R →
+          0 ≤ C →
+            ∀ᶠ (x : ℝ) in atTop,
+              ∀ (A : Finset ℕ),
+                (∀ a ∈ A, 0 < a ∧ ↑a < GreavesBridge.level x ^ g) →
+                  GreavesBridge.UniformDiscrepancy C x A → ∃ a ∈ A, GreavesBridge.omega a ≤ R
+def GreavesBridge.ZeroDefectNat : Prop :=
+∀ (R : ℕ),
+  2 ≤ R →
+    ∀ (g C : ℝ),
+      0 < g →
+        g < ↑R →
+          0 ≤ C →
+            ∀ᶠ (x : ℕ) in atTop,
+              ∀ (A : Finset ℕ),
+                (∀ a ∈ A, 0 < a ∧ ↑a < GreavesBridge.level ↑x ^ g) →
+                  GreavesBridge.UniformDiscrepancy C (↑x) A → ∃ a ∈ A, GreavesBridge.omega a ≤ R
+def GreavesBridge.ZeroDefectShort : Prop :=
+∀ (R : ℕ),
+  2 ≤ R →
+    ∀ (g C : ℝ),
+      0 < g →
+        g < ↑R →
+          0 ≤ C →
+            ∀ᶠ (x : ℝ) in atTop,
+              ∀ (A : Finset ℕ),
+                (∀ a ∈ A, 0 < a ∧ ↑a < GreavesBridge.level x ^ g) →
+                  (∀ (d : ℕ), 0 < d → ↑d ≤ GreavesBridge.level x → |↑(GreavesBridge.multiples A d) - x / ↑d| ≤ C) →
+                    ∃ a ∈ A, GreavesBridge.omega a ≤ R
+def GreavesMertens.R36ReciprocalMarginClaim : Prop :=
+∃ h B δ α, 0 < h ∧ 0 < δ ∧ δ < 1 / 20 ∧ 0 < α ∧ α < 1 ∧ GreavesPacketLaw.UniformDeletedReciprocalMarginNat h B δ α
+def GreavesPacketLaw.UniformDeletedReciprocalMarginNat : ℝ → ℝ → ℝ → ℝ → Prop :=
+fun h B δ α =>
+  ∀ᶠ (D : ℕ) in atTop,
+    ∀ E ⊆ ⌊↑D ^ h⌋₊.primesLE,
+      GreavesPacketLaw.SignedPacketMargin (GreavesPacketLaw.logSize ↑D) GreavesPacketLaw.recipAtom B δ α
+audited_greaves_family :
+  ∃ r g C,
+    2 ≤ r ∧
+      0 < g ∧
+        g < ↑r ∧
+          0 ≤ C ∧
+            ∀ᶠ (n : ℕ) in atTop,
+              ∃ S,
+                S.card = n ∧
+                  (∀ (d : ℕ), 0 < d → |↑{m ∈ S | d ∣ m}.card - ↑n / ↑d| ≤ C) ∧
+                    ∀ m ∈ S, 0 < m ∧ ↑m < (↑n / Real.log ↑n ^ 2) ^ g ∧ r < m.primeFactors.card
+'audited_greaves_family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreavesMertens.no_actual_defect_sequence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreavesMertens.r36_reciprocal_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreavesMertens.r37_all_moduli' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreavesMertens.fixed_counterfamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreavesMertens.greaves_zero_defect_negated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreavesMertens.greaves_zero_defect_nat_negated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreavesMertens.greaves_zero_defect_short_negated' depends on axioms: [propext, Classical.choice, Quot.sound]
+GreavesMertens.r36_general_margin : GreavesMertens.R36GeneralMarginClaim
+GreavesMertens.r36_general_finite_law : GreavesMertens.R36GeneralFiniteLawClaim
+GreavesMertens.packet_law_uniform_in_larger_cutoff :
+  ∃ h B δ α,
+    0 < h ∧
+      0 < δ ∧
+        δ < 1 / 20 ∧
+          0 < α ∧
+            α < 1 ∧
+              ∀ᶠ (D : ℕ) in atTop,
+                ∀ (B' : ℝ),
+                  B ≤ B' →
+                    ∀ (S E : Finset ℕ),
+                      S ⊆ ⌊↑D ^ h⌋₊.primesLE →
+                        E ⊆ D.primesLE →
+                          ∏ p ∈ E, ↑p ≤ ↑D ^ 4 →
+                            ∀ (θ : ℕ → ℝ),
+                              (∀ p ∈ D.primesLE \ (S ∪ E), 1 / (↑p + 1) ≤ θ p ∧ θ p ≤ 1 / ↑p) →
+                                ∃ q, GreavesPacketLaw.PacketLaw (GreavesPacketLaw.logSize ↑D) (fun p => θ ↑p) B' δ α q
+GreavesMertens.r36_exact_probability : GreavesV2.EventuallyFiniteR36Law
+GreavesMertens.r36_exact_floor_counterfamily :
+  ∃ c,
+    0 < c ∧
+      ∃ R₀,
+        ∀ (R : ℕ),
+          R₀ ≤ R →
+            ∀ᶠ (D : ℕ) in atTop,
+              ∃ A,
+                A.card = ⌈↑D * Real.log ↑D ^ 50⌉₊ ∧
+                  (∀ (d : ℕ), 0 < d → d ≤ D → {n ∈ A | d ∣ n}.card = ⌈↑D * Real.log ↑D ^ 50⌉₊ / d) ∧
+                    ∀ n ∈ A, 0 < n ∧ R < n.primeFactors.card ∧ ↑n < ↑D ^ (↑R - c)
+GreavesMertens.all_real_counterfamily :
+  ∃ R g η C,
+    2 ≤ R ∧
+      0 < g ∧
+        0 < η ∧
+          g < ↑R - η ∧
+            0 ≤ C ∧
+              ∀ᶠ (X : ℝ) in atTop,
+                ∃ A,
+                  A.card = ⌊X⌋₊ ∧
+                    (∀ (d : ℕ), 0 < d → |↑{a ∈ A | d ∣ a}.card - X / ↑d| ≤ C) ∧
+                      ∀ a ∈ A, 0 < a ∧ ↑a < (X / Real.log X ^ 2) ^ g ∧ R < a.primeFactors.card
+GreavesGeneral.fixed_general_counterfamily :
+  ∃ R g η C,
+    2 ≤ R ∧
+      0 < g ∧
+        0 < η ∧
+          g < ↑R - η ∧
+            0 ≤ C ∧
+              (∀ (w z : ℝ),
+                  1 ≤ w →
+                    w ≤ z →
+                      -GreavesGeneral.dimensionBoundFromOne <
+                          ∑ p ∈ GreavesGeneral.primesBefore z with w ≤ ↑p, GreavesGeneral.primeLogWeight p -
+                            Real.log (z / w) ∧
+                        ∑ p ∈ GreavesGeneral.primesBefore z with w ≤ ↑p, GreavesGeneral.primeLogWeight p -
+                            Real.log (z / w) <
+                          GreavesGeneral.dimensionBoundFromOne) ∧
+                ∀ᶠ (X : ℕ) in atTop,
+                  ∃ A remainder,
+                    A.card = X ∧
+                      (∀ (d : ℕ), 0 < d → ↑(GreavesBridge.multiples A d) = ↑X / ↑d + remainder d) ∧
+                        ∑ d ∈ Finset.Icc 1 ⌊GreavesGeneral.scaledLevel C ↑X⌋₊, |remainder d| < ↑X / Real.log ↑X ^ 2 ∧
+                          ∀ a ∈ A, 0 < a ∧ ↑a < GreavesGeneral.scaledLevel C ↑X ^ g ∧ R < a.primeFactors.card
+def GreavesGeneral.scaledLevel : ℝ → ℝ → ℝ :=
+fun C x => x / (2 * (C + 1) * Real.log x ^ 2)
+def GreavesGeneral.primesBefore : ℝ → Finset ℕ :=
+fun x => (⌈x⌉₊ - 1).primesLE
+def GreavesGeneral.primeLogWeight : ℕ → ℝ :=
+fun p => Real.log ↑p / (↑p - 1)
+def GreavesPacketLaw.PacketLaw.{u_1} : {P : Type u_1} →
+  [Fintype P] → [DecidableEq P] → (P → ℝ) → (P → ℝ) → ℝ → ℝ → ℝ → (Finset P → ℝ) → Prop :=
+fun {P} [Fintype P] [DecidableEq P] x θ B δ α q =>
+  (∀ (T : Finset P), 0 ≤ q T) ∧
+    ∑ T, q T = 1 ∧
+      (∀ T ∉ GreavesPacketLaw.allowed x B δ, q T = 0) ∧
+        (∀ T ∈ GreavesPacketLaw.allowed x B δ, α * GreavesPacketLaw.bernoulliMass θ T ≤ q T) ∧
+          ∀ (A : Finset P),
+            GreavesPacketLaw.packetSize x A ≤ 1 → ∑ T, q T * GreavesPacketLaw.incidence A T = ∏ p ∈ A, θ p
+def GreavesPacketLaw.allowed.{u_1} : {P : Type u_1} → [Fintype P] → (P → ℝ) → ℝ → ℝ → Finset (Finset P) :=
+fun {P} [Fintype P] x B δ =>
+  {T | GreavesPacketLaw.packetSize x T < B ∧ 1 + δ < ↑T.card - GreavesPacketLaw.packetSize x T}
+def GreavesMertens.R36GeneralMarginClaim : Prop :=
+∃ h B δ α, 0 < h ∧ 0 < δ ∧ δ < 1 / 20 ∧ 0 < α ∧ α < 1 ∧ GreavesMertens.UniformGeneralMarginNat h B δ α
+def GreavesMertens.UniformGeneralMarginNat : ℝ → ℝ → ℝ → ℝ → Prop :=
+fun h B δ α =>
+  ∀ᶠ (D : ℕ) in atTop,
+    ∀ (S E : Finset ℕ),
+      S ⊆ ⌊↑D ^ h⌋₊.primesLE →
+        E ⊆ D.primesLE →
+          ∏ p ∈ E, ↑p ≤ ↑D ^ 4 →
+            ∀ (θ : ℕ → ℝ),
+              (∀ p ∈ D.primesLE \ (S ∪ E), 1 / (↑p + 1) ≤ θ p ∧ θ p ≤ 1 / ↑p) →
+                GreavesPacketLaw.SignedPacketMargin (GreavesPacketLaw.logSize ↑D) (fun p => θ ↑p) B δ α
+def GreavesV2.EventuallyFiniteR36Law : Prop :=
+∃ B δ c, 0 < δ ∧ δ < 1 / 20 ∧ 0 < c ∧ ∀ᶠ (D : ℕ) in atTop, ∃ Ω x q a, GreavesV2.FiniteR36Law D B δ c q a
+structure GreavesV2.FiniteR36Law (D : ℕ) (B δ c : ℝ) {Ω : Type} [Fintype Ω] (q : Ω → ℝ) (a : Ω → ℕ) : Prop
+number of parameters: 8
+fields:
+  GreavesV2.FiniteR36Law.nonneg : ∀ (w : Ω), 0 ≤ q w
+  GreavesV2.FiniteR36Law.mass : ∑ w, q w = 1
+  GreavesV2.FiniteR36Law.short : ∀ (d : ℕ), 0 < d → d ≤ D → ∑ w with d ∣ a w, q w = 1 / ↑d
+  GreavesV2.FiniteR36Law.guard : ∀ (l u v : ℕ),
+      GreavesSampling.GoodGuard D (GreavesV2.guardScale D) l u v →
+        c / ↑(l * u * v) / Real.log ↑D ^ 2 ≤ ∑ w with a w = l * u * v, q w
+  GreavesV2.FiniteR36Law.support : ∀ (w : Ω),
+      0 < q w →
+        0 < a w ∧
+          ↑(a w) ≤ ↑D ^ B ∧
+            1 + δ < ↑(GreavesFinite.distinctPrimeCount (a w)) - GreavesV2.baseHeight D (a w) ∧
+              ∀ (p : ℕ), Nat.Prime p → p ∣ a w → p ≤ D
+constructor:
+  GreavesV2.FiniteR36Law.mk {D : ℕ} {B δ c : ℝ} {Ω : Type} [Fintype Ω] {q : Ω → ℝ} {a : Ω → ℕ}
+    (nonneg : ∀ (w : Ω), 0 ≤ q w) (mass : ∑ w, q w = 1)
+    (short : ∀ (d : ℕ), 0 < d → d ≤ D → ∑ w with d ∣ a w, q w = 1 / ↑d)
+    (guard :
+      ∀ (l u v : ℕ),
+        GreavesSampling.GoodGuard D (GreavesV2.guardScale D) l u v →
+          c / ↑(l * u * v) / Real.log ↑D ^ 2 ≤ ∑ w with a w = l * u * v, q w)
+    (support :
+      ∀ (w : Ω),
+        0 < q w →
+          0 < a w ∧
+            ↑(a w) ≤ ↑D ^ B ∧
+              1 + δ < ↑(GreavesFinite.distinctPrimeCount (a w)) - GreavesV2.baseHeight D (a w) ∧
+                ∀ (p : ℕ), Nat.Prime p → p ∣ a w → p ≤ D) :
+    GreavesV2.FiniteR36Law D B δ c q a
+audited_exact :
+  ∃ c,
+    0 < c ∧
+      ∃ R₀,
+        ∀ (R : ℕ),
+          R₀ ≤ R →
+            ∀ᶠ (D : ℕ) in atTop,
+              ∃ A,
+                A.card = ⌈↑D * Real.log ↑D ^ 50⌉₊ ∧
+                  (∀ (d : ℕ), 0 < d → d ≤ D → {n ∈ A | d ∣ n}.card = ⌈↑D * Real.log ↑D ^ 50⌉₊ / d) ∧
+                    ∀ n ∈ A, 0 < n ∧ R < n.primeFactors.card ∧ ↑n < ↑D ^ (↑R - c)
+'audited_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreavesMertens.r36_general_margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreavesMertens.r36_general_finite_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreavesMertens.packet_law_uniform_in_larger_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreavesMertens.r36_exact_probability' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreavesMertens.r36_exact_floor_counterfamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreavesMertens.all_real_counterfamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GreavesGeneral.fixed_general_counterfamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+exit code = 0
+$ elan run leanprover/lean4:v4.34.1 leanchecker --fresh --verbose GreavesBothTheorems 
+replaying GreavesBothTheorems with --fresh
+exit code = 0

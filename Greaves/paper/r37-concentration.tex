@@ -1,0 +1,191 @@
+\section{Choosing a translate}\label{sec:translates}
+The replacement procedure must respect several divisor counts in each
+class. Choosing a different translate for each count would destroy the
+common reference interval in Theorem~\ref{thm:main}. The following lemma
+allows us to specify all tests in advance and then choose a single $Y$.
+Here $H=X/b$ denotes the length of a rescaled interval.
+
+\begin{lemma}\label{l:concentration}
+Fix $L\ge1$, $0<\zeta<1$ and $J\ge1$. For each integer $X$, prescribe at
+most $X^J$ tests, each with a positive integer $b\le X^{1-\zeta}$
+and coefficients $\lambda_r$ supported on $1\le r\le X^L$.
+Suppose that $|\lambda_r|\le X^{o(1)}$ uniformly over these tests.
+Choose $Y$ uniformly from the integers in $(X^A,2X^A]$, where $A$
+is a sufficiently large fixed integer depending only on
+$L,\zeta,J$. With probability $1-o(1)$, every test satisfies
+\[
+ \sum_{Y/b<m\le(Y+X)/b}\ \sum_{r\mid m}\lambda_r
+   =H\sum_r\frac{\lambda_r}{r}+O(H^{3/4}),
+ \qquad H=\frac{X}{b}.
+\]
+\end{lemma}
+
+\begin{proof}
+Write $M=\lfloor X^L\rfloor$, $h=\lfloor H\rfloor$,
+$m_0=\lfloor Y/b\rfloor$, and let $\Lambda$ be the larger of
+$1$ and the maximum coefficient magnitude in the family. The upper
+integer endpoint of the progression is either $m_0+h$ or
+$m_0+h+1$. Replacing the progression by $m_0+1,\ldots,m_0+h$
+and $H$ in the main term by $h$ changes the centered sum by at
+most
+\[
+ \Lambda\bigl(\tau(m_0+h+1)+1+\log M\bigr)=X^{o(1)}.
+\]
+Here $\tau(n)$ denotes the divisor function, $m_0+h+1\ll X^{A+1}$,
+and $A$ is fixed before the
+divisor bound is applied. Since $H\ge X^\zeta$, the error is
+$o(H^{3/4})$ uniformly. We estimate the moment of the centered
+sum for the fixed length $h$.
+
+Write $e(x)=\exp(2\pi i x)$. Expand each divisibility indicator
+by additive characters, removing the constant term
+$h\sum_r\lambda_r/r$. After grouping equal frequencies modulo
+$1$, the remaining sum is
+\[
+  F(m_0)=\sum_x c_x e(xm_0),
+\]
+where $x=a/v$ is in lowest terms, $2\le v\le M$, and one chooses
+a single representative in $(-1/2,1/2]$. The grouped coefficient
+satisfies
+\[
+ |c_{a/v}|\ll \frac{\Lambda(1+\log M)}{v}
+                   \min\left(h,\frac{v}{|a|}\right).
+\]
+Indeed a contributing modulus is a multiple $r=jv$, with at most
+one contributing residue for each $j$. The sum of the reciprocal
+moduli is at most $(1+\log M)/v$; the other factor is the bound
+for a geometric progression with ratio $e(a/v)$. In particular
+there are $O(M^2)$ frequencies, each of magnitude
+$O(\Lambda(1+\log M))$.
+
+Fix an integer $k\ge1$ and expand the absolute $2k$-th moment.
+Absorb the conjugations into the numerators; the new signed
+numerators are still coprime to the respective denominators.
+For a tuple whose signed frequency sum is not integral, put
+$Q=\operatorname{lcm}(v_1,\ldots,v_{2k})$. The phase as a
+function of $Y$ is periodic of period $bQ$ and has sum zero over
+each such period: every residue of $\lfloor Y/b\rfloor$
+modulo $Q$ occurs $b$ times. The leftover part of the
+$X^A$-point interval therefore costs at most $bQ/X^A$ in the
+average, uniformly in its initial point. As $Q\le M^{2k}$, the
+total absolute contribution of these tuples is at most
+\[
+ \frac{b M^{2k}}{X^A}\Bigl(\sum_x|c_x|\Bigr)^{2k}
+     \ll X^{1+6kL-A+o(1)}.
+\]
+We may, for instance, take $A\ge 1+(3L+2)2k$ after increasing
+$L$ to an integer.
+
+For the remaining tuples, fix the denominators and a dyadic
+numerator profile $U_i\le |a_i|<2U_i$, with $U_i$ a power of $2$.
+Write $n=2k$ and put
+\[
+ e_i=\frac{\operatorname{lcm}_{j\ge i}v_j}
+           {\operatorname{lcm}_{j>i}v_j},
+ \qquad
+ e'_i=\frac{\operatorname{lcm}_{j\le i}v_j}
+           {\operatorname{lcm}_{j<i}v_j},
+\]
+where an empty least common multiple is $1$. For a fixed earlier
+numerator prefix, compare any two completions of the integrality
+condition. Multiplication by $\operatorname{lcm}_{j>i}v_j$ then
+gives
+$v_i\mid\operatorname{lcm}_{j>i}v_j(a_i-a_i')$. Thus there
+are at most $O(1+U_i/e_i)$ possible next numerators in the
+two signed intervals, regardless of the earlier choices.
+The reverse order gives the corresponding bound with $e'_i$.
+
+If any diagonal tuple exists, each maximal prime-power exponent
+in $Q$ is attained at least twice. Otherwise, multiplying
+$\sum_i a_i/v_i\in\Z$ by $Q$ leaves exactly one term nonzero
+modulo that prime, since its numerator is coprime to its
+denominator. For a prime with exponent $f$ in $v_i$, the two
+growth exponents are
+$\max(0,f-f_+)$ and $\max(0,f-f_-)$, with $f_+$ and $f_-$
+the maxima on the two sides. Both could be positive only for
+a unique maximum. Their sum is therefore at most $f$, so
+$e_i e'_i\mid v_i$. Also $\prod_i e_i=\prod_i e'_i=Q$ by
+telescoping. Taking the geometric mean of the forward and
+backward counts, the number of tuples in this fixed profile is
+at most
+\[
+ \frac{O_k(1)}{Q}\prod_i\sqrt{(e_i+U_i)(e'_i+U_i)}
+   \ll_k \frac1Q\prod_i\sqrt{v_iU_i}.
+\]
+For the last bound expand each product, using $e_i e'_i\le v_i$,
+$e_i,e'_i\le v_i$ and $1\le U_i\le v_i$. If the diagonal is
+empty its contribution is zero.
+
+Combining this count with the coefficient bound costs no more
+than $O_k(1)\Lambda^{2k}(1+\log M)^{2k} H^k/Q$, since
+\[
+ \sqrt{v_iU_i}\,\frac{\min(H,v_i/U_i)}{v_i}\le\sqrt H.
+\]
+For fixed $Q$, there are at most $\tau(Q)^{2k}$ denominator
+lists, all its entries being divisors of $Q$. Thus the sum of
+their $1/Q$ weights is at most
+$\sum_{Q\le M^{2k}}\tau(Q)^{2k}/Q=M^{o(1)}$, by the divisor
+bound and the harmonic sum. Finally there are at most
+$(1+\lfloor\log_2 M\rfloor)^{2k}$ numerator profiles. This
+gives $\E|F(m_0)|^{2k}\le X^{o(1)}H^k$, including the
+off-diagonal terms. In particular, for every $\nu>0$ the
+bound $X^\nu H^k$ holds for sufficiently large $X$ if the
+coefficients are bounded by $X^\eta$ for a sufficiently small
+fixed $\eta>0$. This formulation makes explicit that all the
+bounds are uniform over the family.
+
+Choose $k>2(J+1)/\zeta$ and choose $A$ as above. Markov's
+inequality for the cutoff $H^{3/4}$ gives an exceptional
+probability at most $X^{o(1)}H^{-k/2}$. The union bound over
+the prescribed tests tends to zero. Restoring the endpoint
+and the real main term proves the lemma.
+\end{proof}
+
+We also need explicit upper and lower tests for $P^-(m)>X^t$,
+where $P^-(m)$ is the least prime factor and $P^-(1)=+\infty$.
+For each fixed $t>0$ and prescribed $\eta>0$ there are divisor
+sums $U^\pm(m)=\sum_{a\mid m}\lambda_a^\pm$, supported on
+squarefree $a$ built from primes at most $X^t$, such that
+\begin{gather}
+ U^-\le\1_{P^-(m)>X^t}\le U^+,\qquad
+ a\le X^L,\quad |\lambda_a^\pm|\le X^{o(1)},\notag\\
+ \sum_a\lambda_a^\pm/a=(1+O(\eta))V_t,\qquad
+ V_t=\prod_{p\le X^t}(1-1/p)\asymp_t1/\log X .\label{e:bracket}
+\end{gather}
+Here $L=L(t,\eta)$ is fixed. To obtain the tests, partition
+the small primes into the consecutive half-open bands
+$(X^{t2^{-j-1}},X^{t2^{-j}}]$, continuing until the last
+lower endpoint is below $2$. The reciprocal-prime masses
+are uniformly bounded by Mertens' estimate; the last band,
+if its lower endpoint is below $2$, has upper endpoint
+less than $4$. In band $j$ use the even and odd Bonferroni
+truncations $U_j,L_j$ of orders $2(m_0+j)$ and
+$2(m_0+j)-1$. The upper factors are nonnegative. Write
+$U^+=\prod_j U_j$ and
+\[
+ U^-=\prod_j U_j-\sum_j(U_j-L_j)\prod_{i\ne j}U_i .
+\]
+This is a lower bound by telescoping the difference between
+the upper product and the true avoidance product. The
+support follows from $\sum_j 2t(m_0+j)2^{-j}<\infty$.
+A squarefree modulus specifies its unique prime subset in
+each band; hence the upper coefficient has magnitude at
+most $1$ and the lower coefficient at most one plus the
+number of bands. In particular the coefficients are
+subpolynomial.
+
+For the reciprocal means, interpret division by $a$ as the
+expectation of its inclusion indicator under independent
+probabilities $1/p$. The avoidance mean in each band is
+bounded below by a fixed positive constant: $1/p\le1/2$,
+$-\log(1-1/p)\le 2/p$, and the reciprocal-prime mass is
+bounded. The mean of $U_j-L_j$ is the elementary symmetric
+sum of order $2(m_0+j)$ of the reciprocal primes, at most
+$C^{2(m_0+j)}/(2(m_0+j))!$ for a fixed $C$. The sum of
+these errors relative to the band avoidance means is
+$O(\eta)$ for sufficiently large $m_0$. Since different
+bands involve disjoint prime sets, their expectations
+multiply. This bounds both the excess of the upper
+product over $V_t$ and its difference from the lower
+mean by $O(\eta)V_t$. Mertens' product estimate then gives
+\eqref{e:bracket}.

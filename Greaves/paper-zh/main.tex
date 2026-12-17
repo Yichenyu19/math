@@ -1,0 +1,319 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[textwidth=6.0in,textheight=8.7in,centering]{geometry}
+\usepackage[no-math]{fontspec}
+\setmainfont[ItalicFont={Noto Serif CJK SC},ItalicFeatures={FakeSlant=0.18},
+  BoldItalicFont={Noto Serif CJK SC Bold},BoldItalicFeatures={FakeSlant=0.18}]{Noto Serif CJK SC}
+\DeclareFontShape{TU}{NotoSerifCJKSC(0)}{m}{sc}{<->ssub*NotoSerifCJKSC(0)/m/n}{}
+\setsansfont{Noto Sans CJK SC}
+\setmonofont{DejaVu Sans Mono}
+\XeTeXlinebreaklocale "zh"
+\XeTeXlinebreakskip=0pt plus 1pt
+\renewcommand{\abstractname}{摘要}
+\renewcommand{\keywordsname}{关键词}
+\makeatletter
+\@namedef{subjclassname@2020}{2020 年数学学科分类}
+\makeatother
+\renewcommand{\proofname}{证明}
+\renewcommand{\refname}{参考文献}
+\renewcommand{\appendixname}{附录}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{定理}
+\newtheorem{corollary}[theorem]{推论}
+\newtheorem{proposition}{命题}[section]
+\newtheorem{lemma}[proposition]{引理}
+\newtheorem{prop}[proposition]{命题}
+\newtheorem{cor}[proposition]{推论}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calS}{\mathcal S}
+
+\hypersetup{pdftitle={整除计数与加权筛法的零亏损猜想},pdfauthor={王震},pdfsubject={Preprint, MSC 11N35, 11N36},
+pdfkeywords={weighted sieve, almost primes, divisor counts, discrepancy}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title[加权筛法的零亏损猜想]{整除计数与加权筛法的零亏损猜想}
+\author{王震}
+\address{中国矿业大学数学学院，徐州}
+\email{w1957474816@gmail.com}
+\date{预印本，2026 年 12 月 17 日}
+
+\subjclass[2020]{主分类 11N35；次分类 11N36}
+\keywords{加权筛法，殆素数，整除计数，差异度，Lean}
+\begin{document}
+\begin{abstract}
+本文给出 Greaves 所述加权线性筛零亏损猜想的反例。
+存在绝对常数 $\delta>0$，使得对每个充分大的固定整数 $R$ 和所有充分大的整数 $X$，
+可从 $(X^{R-\delta}/2,X^{R-\delta}]$ 中选出 $X$ 个互异整数，每个整数都有超过
+$R$ 个不同素因子，而对任意 $d\ge1$，其中 $d$ 的倍数有 $X/d+O(1)$ 个，
+误差由绝对常数控制。我们先构造素数集上的概率分布，使乘积较小的素数集
+具有指定的包含概率，再对各类整数同时舍入，限制每个 $d>X$ 的倍数个数。
+另一种构造在指定筛水平以内精确复现 $[1,X]$ 的整除计数。
+两个存在性定理均已用 Lean 形式化。
+
+\end{abstract}
+\maketitle
+
+\section{引言}\label{sec:intro}
+设 $\calA$ 是正整数的有限集，记 $\calA_d=\{a\in\calA:d\mid a\}$，
+以 $\omega(a)$ 表示 $a$ 的\emph{不同}素因子数。假设对所有正整数 $d$
+一致地有 $\#\calA_d=X/d+O(1)$。给集合中的元素加上怎样的大小限制，
+才能保证 $\min_{a\in\calA}\omega(a)\le R$？
+
+取筛水平 $D=X/(\log X)^2$。按 Greaves~\cite{Greaves} 讨论的零亏损猜想，
+只要对某个固定的 $g<R$ 有 $\max\calA<D^g$，就应当能找到这样的元素。
+下面的构造表明，即使指数与 $R$ 之间相差一个固定的正常数，
+集合中的每个元素仍可能有超过 $R$ 个不同素因子。未注明底数的对数均为自然对数。
+
+\begin{theorem}\label{thm:main}
+存在绝对常数 $\delta,\kappa>0$、$C<\infty$ 和 $R_0$，使得对每个固定的
+整数 $R\ge R_0$ 和每个充分大的整数 $X$，都存在含 $X$ 个元素的集合
+$\calA$，满足
+\[
+ \sup_{d\ge1}\left|\#\calA_d-\frac{X}{d}\right|\le C,\qquad
+ \tfrac12 X^{R-\delta}<a\le X^{R-\delta},\quad \omega(a)>R\quad(a\in\calA).
+\]
+更精确地，可以选取一个大小不超过 $X$ 的某个固定幂的整数 $Y$，
+使得对所有 $1\le d\le X$ 同时成立
+\[
+ \#\calA_d=\Big\lfloor\frac{Y+X}{d}\Big\rfloor-
+            \Big\lfloor\frac Yd\Big\rfloor+e_d,
+ \qquad e_d\in\{0,1\}.
+\]
+其中非零的 $e_d$ 至多有 $O(X^{1-4\kappa})$ 个；当 $d\le X^{1-\kappa}$ 时
+全部为零。对每个素数 $p$ 和整数 $j\ge2$，若 $p^j$ 整除某个 $a\in\calA$，
+则 $p^j\le X$。结合一致差异界得
+$\sum_{p\ge w}(\log p)\#\calA_{p^2}\ll X/w$，其中 $w\ge2$。
+\end{theorem}
+
+允许 $X$ 的下界依赖于 $R$，但 $\delta$ 和 $C$ 均与 $R$ 无关。
+对 $d\le X$，我们用同一个平移区间给出计数基准。对 $d>X$，
+则要一致限制集合中能被 $d$ 整除的元素个数。
+
+后一项要求为何需要单独论证？取素数 $q>X$，将 $1,\ldots,X$ 各乘以 $q$。
+所有 $d\le X$ 的整除计数都原封不动，所得的 $X$ 个数却全是 $q$ 的倍数。
+分开修改许多类整数时，也会遇到同一大约数在各类中反复出现的问题。
+
+\subsection{加权筛法中的预测}
+Greaves 在 Orsay 会议论文~\cite[p.~44]{GreavesOrsay} 中已将零亏损称为
+通常的猜想。这里采用 \cite[第 143--146 页]{Greaves} 所述形式。
+特殊假设 (1) 是 \(\#\calA_d=X/d+O(1)\)；第 144 页给出筛水平
+\(D=X/(\log X)^2\) 的取法。大小假设 (8) 是所有 \(a\in\calA\) 都满足
+\(a<D^g\)。结论 (9) 要求存在 \(\omega(a)\le R\) 的元素。
+加权筛法在 (10) 给出的门槛是 \(g<\Lambda_R=R-\delta_R\)。
+零亏损意味着亏损可以取任意小的正数，因而在这一表述中适用于每个固定的 \(g<R\)。
+
+\begin{corollary}\label{cor:zero}
+存在固定整数 $R\ge2$ 和固定正数 $g,\eta,C$，且 $g<R-\eta$，
+使得对所有充分大的实数 $X$，存在含 $\lfloor X\rfloor$ 个正整数的集合
+$\calA$，满足
+\[
+ |\#\calA_d-X/d|\le C\quad(d\ge1),\qquad
+ a<\big(X/(\log X)^2\big)^g,\quad \omega(a)>R\quad(a\in\calA).
+\]
+当 $X$ 为整数时，对筛水平乘一个常数后，在
+\cite[第 146 页]{Greaves} 的一维假设 (2)、(3)、(8) 与严格余项和界下，
+也能构造违背 (9) 的集合。
+\end{corollary}
+
+\begin{proof}
+在定理~\ref{thm:main} 中取 $R\ge\max(2,R_0)$ 且 $R>\delta$。
+置 $g=R-\delta/2$ 及 $\eta=\delta/4$。令 $D=X/(\log X)^2$，则
+\[
+ \log\frac{D^g}{X^{R-\delta}}
+       =\tfrac{\delta}{2}\log X-2g\log\log X\longrightarrow+\infty .
+\]
+将定理用于 $\lfloor X\rfloor$，对每个 $d$ 误差至多增加一，大小上界只会下降。
+于是第一项断言有一个一致的常数 $C$。特别地，(1) 要求在全模数成立还是仅在
+筛水平内成立，不影响反例。
+
+第二项断言取乘性函数 $\varrho(d)=1$，并记 $r_d=\#\calA_d-X/d$。
+所需估计 (3) 写成
+\[
+ \sum_{w\le p<z}\frac{\log p}{p-1}=\log(z/w)+O(1)
+                                      \qquad(1\le w\le z).
+\]
+由 Mertens 第一估计及 $\sum_p(\log p)/(p(p-1))$ 收敛即得。
+取筛水平 $D'=X/[2(C+1)(\log X)^2]$，则
+\[
+ \sum_{1\le d\le D'}|r_d|\le CD'<X/(\log X)^2.
+\]
+用 $D'$ 代替 $D$ 后严格大小界仍成立：上述对数之差仅改变一个固定常数。
+缩放不可省略，因为在原水平 $D$ 上仅有 $CD$ 的界，不一定能得到
+所需的严格不等式。
+\end{proof}
+
+\subsection{背景与证明结构}
+Greaves 的正亏损定理 \cite{GreavesBrun,Greaves,GreavesSelberg} 使用的是不同门槛。
+\cite{GreavesSelberg} 增强的余项条件，以及它对素因子重数的约定，
+不能替换 (1) 和 (9)。本文没有断言任何指定的小 \(R\)、最优亏损、
+或某个指定多项式值集上的结论。
+
+Ford 与 Maynard~\cite{FordMaynard} 从 I 型和 II 型估计研究素数项的权重和。
+本文的整除表不含因子与余因子的双线性估计。
+Matom\"aki 与 Z\'u\~niga Alterman~\cite{MZA} 的换元论证使用两个方向上的分布信息。
+Gorodetsky~\cite{Gorodetsky} 研究小素数指数的联合分布。
+本文要构造实际有限集，并且连大模数的计数也要控制。
+
+\subsection{构造的思路}
+\emph{添入一个素数的代价。}
+给整数 $m$ 乘上一个未用过的素数 $p>X$，不会改变任何 $d\le X$ 的整除关系。
+此时 $\omega(m)$ 增加一，$\log_X m$ 却增加 $\log_X p>1$。
+因而我们跟踪两者之差
+\[
+ H(m)=\omega(m)-\log_X m.
+\]
+最终的整数 $a$ 要满足 $\omega(a)\ge R+1$ 和 $a\le X^{R-\delta}$，
+故必须有 $H(a)\ge1+\delta$。每添入一个大于 $X$ 的新素数，$H$ 就减少
+$\log_X p-1$。因此，在添入最后几个素数之前，$H$ 就必须比一大出一段固定的余量。
+
+\emph{如何取得余量。}
+命题~\ref{p:law} 构造一个随机素数集，称为素数包，使其乘积具有所需余量。
+当被检验的素数之积不超过筛水平时，它们同时入包的概率与独立模型相同。
+例如，取筛水平 $X$ 和 $\theta_p=1/p$，对两个不同的可用素数 $p,q$，
+若 $pq\le X$，则二者同时入包的概率为 $1/(pq)$。若 $pq>X$，则不要求这一等式。
+我们利用这种自由度限制分布的支撑，同时给每个允许的素数包保留足够的概率，
+以便随后修正舍入误差。
+
+\emph{从概率到整数。}
+第~\ref{sec:law} 至 \ref{sec:classes} 节先平滑分布，再选取平移区间，
+按小素因子将区间内的整数分类。把列表中的一个位置称为一行。
+对小约数，要在每一类中恢复原计数；对大约数，要控制所有类别的计数总和。
+第~\ref{sec:round} 节将两类要求放入同一个舍入矩阵。
+第~\ref{sec:labels} 节通过二分图换边分配余下的素数。
+第~\ref{sec:finish} 节修正例外行，再给各行添入互不相同的新素数。
+
+\emph{两种构造共用的论证。}
+第~\ref{sec:upper} 至 \ref{sec:downstream} 节独立证明命题~\ref{p:law}。
+若所需分布不存在，就能找到一个分离线性泛函。取极限后将得到一个
+被命题~\ref{p:upper} 排除的非负核。关心概率分布的读者可由
+第~\ref{sec:inputs} 节直接读第~\ref{sec:upper} 节。
+附录~\ref{app:exact} 至 \ref{sec:exact-pad} 用同一分布另造一个集合，
+精确匹配 $D$ 以内的计数，对更大模数则不作断言。
+
+\section{素数包定律与素数供给}\label{sec:inputs}
+记 \(s(m)=\log_X m\)，\(H(m)=\omega(m)-s(m)\)。
+先寻找长为 \(X\) 的列表，暂许重复。各项只用不超过 \(X\) 的素数，有界的 \(s\)，
+且 \(H\) 一致地严格大于一。末端加入不同的、大于 \(X\) 的素数，使各项互异，
+并位于共同的大小区间。只有选定固定参数后才令 \(X\) 充分大。
+下述定律在一般尺度 \(D\) 陈述；全模数证明中取 \(D=X\)。
+
+\input{packet-law}
+
+当 \(s(A)\le1\) 时，该包含概率即为包乘积被 \(A\) 中各素数之积整除的概率。
+这是一条待证定理，不是对最终集合所作的分布假设。
+
+\input{dyadic-primes}
+
+\input{r37-law}
+\input{r37-concentration}
+\input{r37-classes}
+\input{r37-rounding}
+\input{r37-labels}
+\input{r37-end}
+
+\input{r36-upper}
+\input{r36-marked}
+\input{r36-prime}
+\input{r36-downstream}
+
+\appendix
+\section{有限水平的精确反例}\label{app:exact}
+第二种构造给定整数筛水平 \(D\)，精确匹配初始区间 \([1,X]\) 在
+\(d\le D\) 的整除表。与定理~\ref{thm:main} 不同，它不对更大的模数
+主张一致误差界。
+
+\begin{theorem}\label{t:main}
+存在绝对常数 $c>0$ 和 $R_0$，使得对每个固定的整数 $R\ge R_0$，
+以及每个充分大的整数 $D$，若 $X=\lceil D(\log D)^{50}\rceil$，
+则存在含 $X$ 个互异正整数的集合 $\mathcal A$，满足
+\begin{gather}
+ \#\{n\in\mathcal A:d\mid n\}=\lfloor X/d\rfloor
+                           \qquad(1\le d\le D),\label{e:floor}\\
+ n<D^{R-c},\qquad\omega(n)>R\qquad(n\in\mathcal A).
+ \label{e:actual}
+\end{gather}
+\end{theorem}
+
+取 \(\varrho=1\)，由 \eqref{e:floor} 可知绝对余项和至多为
+\(D=o(X/(\log X)^2)\)。因此该定理在自己的筛水平上也给出了满足
+一般余项和条件的反例。
+
+\input{r36-power}
+\input{r36-rounding}
+
+\section*{形式化验证与研究披露}
+随附的 Lean~4.34.1 工程证明定理~\ref{thm:main} 和 \ref{t:main}，
+未将素数包定律或解析估计当作外部前提。核验入口如下：
+\begin{description}\raggedright
+\item[全模数。]
+\texttt{GreavesMertens.}\allowbreak\texttt{r37\_all\_moduli}；
+包括平移计数、例外模数与素数幂尾部。
+\item[对应 Greaves 的推论。]
+\texttt{GreavesMertens.}\allowbreak\texttt{all\_real\_counterfamily}
+\par\noindent 和
+\texttt{GreavesGeneral.}\allowbreak\texttt{fixed\_general\_counterfamily}
+分别给出推论~\ref{cor:zero} 的两项断言。
+\item[精确有限水平。]
+\texttt{GreavesMertens.}\allowbreak\texttt{r36\_exact\_floor\_counterfamily}；
+短模数计数为有限集的基数，目标值使用自然数除法。
+\end{description}
+随附的对照表将正文与形式化证明联系起来。Lean 检查相应命题及其形式化依赖，
+不检查文章措辞，也不判断历史优先权。
+
+\paragraph{生成式人工智能的使用。}
+ChatGPT 参与了数学论证的探索与核查、Lean 形式化证明，
+以及论文的起草、翻译和修订。
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{BeckFiala}
+J.~Beck and T.~Fiala, \emph{Integer-making theorems},
+Discrete Appl. Math. \textbf{3} (1981), 1--8.
+\href{https://doi.org/10.1016/0166-218X(81)90022-6}{doi:10.1016/0166-218X(81)90022-6}.
+
+\raggedright
+\bibitem{FordMaynard} K.~Ford and J.~Maynard,
+\emph{On the theory of prime producing sieves}, 预印本（2024）,
+\href{https://arxiv.org/abs/2407.14368}{arXiv:2407.14368}.
+
+\bibitem{Gorodetsky} O.~Gorodetsky,
+\emph{A Kubilius model for sieve-theoretic sequences},
+Anal. Math. \textbf{52} (2026), 999--1022.
+\href{https://doi.org/10.1007/s10476-026-00178-w}{doi:10.1007/s10476-026-00178-w}.
+
+\bibitem{GreavesOrsay} G.~Greaves, \emph{Weighted sieves},
+in \emph{Journ\'ees de th\'eorie analytique et \'el\'ementaire des nombres},
+Orsay, 2--3 June 1980, Publications Math\'ematiques d'Orsay 81.01,
+42--48. \href{https://bibliotheque.imo.universite-paris-saclay.fr/media/filer_public/d0/32/d0326eb6-71ce-4e3c-afbf-4f2d310230ef/journees-de-theorie-analytique-et-elementaire-des-nombres_1980.pdf\#page=49}{\text{\normalfont 扫描件，第 44 页}}.
+
+\bibitem{GreavesBrun} G.~Greaves, \emph{A weighted sieve of Brun's type},
+Acta Arith. \textbf{40} (1982), 297--332.
+\href{https://doi.org/10.4064/aa-40-3-297-332}{\mbox{doi:10.4064/aa-40-3-297-332}}.
+
+\bibitem{Greaves} G.~Greaves, \emph{A comparison of some weighted sieves},
+Banach Center Publ. \textbf{17} (1985), 143--153.
+\href{https://doi.org/10.4064/-17-1-143-153}{doi:10.4064/-17-1-143-153}.
+
+\bibitem{GreavesSelberg} G.~Greaves,
+\emph{The weighted linear sieve and Selberg's $\lambda^2$-method},
+Acta Arith. \textbf{47} (1986), 71--96.
+\href{https://doi.org/10.4064/aa-47-1-71-96}{doi:10.4064/aa-47-1-71-96}.
+
+\bibitem{MZA} K.~Matom\"aki and S.~Z\'u\~niga Alterman,
+\emph{Weighted sieves with switching},
+Math. Proc. Cambridge Philos. Soc. \textbf{179} (2025), 351--372.
+\href{https://doi.org/10.1017/S0305004125000258}{doi:10.1017/S0305004125000258}.
+\end{thebibliography}
+\end{document}

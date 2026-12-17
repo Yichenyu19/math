@@ -1,0 +1,345 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[textwidth=6.0in,textheight=8.7in,centering]{geometry}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{prop}[proposition]{Proposition}
+\newtheorem{cor}[proposition]{Corollary}
+\numberwithin{equation}{section}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\calG}{\mathcal G}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\calS}{\mathcal S}
+\hypersetup{pdftitle={Divisor counts and the zero-defect conjecture for the weighted sieve},pdfauthor={Zhen Wang},pdfsubject={Preprint, MSC 11N35, 11N36},
+pdfkeywords={weighted sieve, almost primes, divisor counts, discrepancy}}
+\allowdisplaybreaks[2]
+\setlength{\emergencystretch}{2em}
+\title[The zero-defect conjecture for the weighted sieve]{Divisor counts and the zero-defect conjecture for the weighted sieve}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{Preprint, 17 December 2026}
+
+\subjclass[2020]{Primary 11N35; Secondary 11N36}
+\keywords{weighted sieve, almost primes, divisor counts, discrepancy, Lean}
+\begin{document}
+\begin{abstract}
+We disprove the zero-defect conjecture discussed by Greaves for the
+weighted linear sieve. For some absolute $\delta>0$, each sufficiently
+large fixed integer $R$ and every sufficiently large integer $X$ admit
+a set of $X$ integers in $(X^{R-\delta}/2,X^{R-\delta}]$ with more
+than $R$ distinct prime factors apiece. For every $d\ge1$ the set
+contains $X/d+O(1)$ multiples of $d$, with an absolute error bound.
+We first construct a distribution on sets of primes that preserves
+prescribed inclusion probabilities for small products. Simultaneous
+rounding across classes of integers then bounds the number of multiples
+of each $d>X$. A second construction matches the divisor counts of
+$[1,X]$ exactly up to a prescribed sieve level. Both constructions
+have been formalized in Lean.
+
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+For a finite set $\calA$ of positive integers, write
+$\calA_d=\{a\in\calA:d\mid a\}$ and let $\omega(a)$ denote the
+number of \emph{distinct} prime factors of $a$. Suppose that
+$\#\calA_d=X/d+O(1)$ uniformly for all positive integers $d$.
+How small must the elements of $\calA$ be to force
+$\min_{a\in\calA}\omega(a)\le R$?
+
+At the sieve level $D=X/(\log X)^2$, the zero-defect prediction
+discussed by Greaves~\cite{Greaves} asserts that the bound
+$a<D^g$ suffices for any fixed $g<R$. We construct sets with no such almost
+prime, even with a fixed saving in the exponent. All logarithms are
+natural unless a base is indicated.
+
+\begin{theorem}\label{thm:main}
+There are absolute constants $\delta,\kappa>0$, $C<\infty$ and $R_0$
+such that for each fixed integer $R\ge R_0$ and all sufficiently
+large integers $X$, some set $\calA$ of size $X$ satisfies
+\[
+ \sup_{d\ge1}\left|\#\calA_d-\frac{X}{d}\right|\le C,\qquad
+ \tfrac12 X^{R-\delta}<a\le X^{R-\delta},\quad \omega(a)>R\quad(a\in\calA).
+\]
+More precisely, for an integer $Y$ of size at most a fixed power
+of $X$, simultaneously for every $1\le d\le X$,
+\[
+ \#\calA_d=\Big\lfloor\frac{Y+X}{d}\Big\rfloor-
+            \Big\lfloor\frac Yd\Big\rfloor+e_d,
+ \qquad e_d\in\{0,1\}.
+\]
+Only $O(X^{1-4\kappa})$ of these $e_d$ are nonzero, and none for
+$d\le X^{1-\kappa}$.
+For every prime $p$ and every integer $j\ge2$, if $p^j\mid a$
+for some $a\in\calA$, then $p^j\le X$. Together with the discrepancy
+bound this gives
+$\sum_{p\ge w}(\log p)\#\calA_{p^2}\ll X/w$ for $w\ge2$.
+\end{theorem}
+
+The threshold for $X$ may depend on $R$. The constants $\delta$ and
+$C$ do not. For $d\le X$, the reference counts come from a single
+translated interval. For $d>X$, the theorem requires a uniform bound
+on the number of elements sharing the divisor $d$.
+
+To see why the latter requirement needs a separate argument, take a
+prime $q>X$ and multiply every integer in $[1,X]$ by $q$. The counts
+for $d\le X$ are unchanged, yet all $X$ integers are divisible by $q$.
+In our construction the same difficulty arises when several classes
+of integers are modified separately.
+
+\subsection{The prediction in the weighted sieve}
+Greaves called the zero-defect prediction a standard conjecture in
+his Orsay contribution~\cite[p.~44]{GreavesOrsay}. We use the formulation
+on pp.~143--146 of~\cite{Greaves}. Its special hypothesis (1) is
+\(\#\calA_d=X/d+O(1)\); p.~144 gives the choice \(D=X/(\log X)^2\).
+The size hypothesis (8) is \(a<D^g\) for every \(a\in\calA\).
+The conclusion (9) asks for some \(a\) with \(\omega(a)\le R\).
+The weighted-sieve threshold in (10) is \(g<\Lambda_R=R-\delta_R\).
+Zero defect would allow arbitrarily small positive defect, hence
+every fixed \(g<R\) in this formulation.
+\begin{corollary}\label{cor:zero}
+There exist a fixed integer $R\ge2$ and fixed positive $g,\eta,C$
+with $g<R-\eta$ such that, for every sufficiently large real $X$,
+some set $\calA$ of $\lfloor X\rfloor$ positive integers satisfies
+\[
+ |\#\calA_d-X/d|\le C\quad(d\ge1),\qquad
+ a<\big(X/(\log X)^2\big)^g,\quad \omega(a)>R\quad(a\in\calA).
+\]
+For integer $X$ the conclusion excluding (9) also holds under the
+dimension-one hypotheses (2), (3), (8) and the strict summed
+remainder bound of~\cite[p.~146]{Greaves}, with a constant
+rescaling of the level.
+\end{corollary}
+
+\begin{proof}
+Take $R\ge\max(2,R_0)$ with $R>\delta$ in
+Theorem~\ref{thm:main}. Set $g=R-\delta/2$ and $\eta=\delta/4$.
+With $D=X/(\log X)^2$ we have
+\[
+ \log\frac{D^g}{X^{R-\delta}}
+       =\tfrac{\delta}{2}\log X-2g\log\log X\longrightarrow+\infty .
+\]
+Use the theorem at $\lfloor X\rfloor$; the error increases by at
+most one for every $d$, and the upper size bound only decreases.
+This proves the first assertion with a single constant $C$.
+In particular it is immaterial whether one asks for (1) at all
+moduli or only through the sieve level.
+
+For the second assertion take the multiplicative function
+$\varrho(d)=1$ and $r_d=\#\calA_d-X/d$. The required estimate (3)
+takes the form
+\[
+ \sum_{w\le p<z}\frac{\log p}{p-1}=\log(z/w)+O(1)
+                                      \qquad(1\le w\le z).
+\]
+It follows from Mertens' first estimate since
+$\sum_p(\log p)/(p(p-1))$ converges. At the level
+$D'=X/[2(C+1)(\log X)^2]$,
+\[
+ \sum_{1\le d\le D'}|r_d|\le CD'<X/(\log X)^2.
+\]
+The same strict size comparison holds with $D'$ in place of $D$:
+the logarithmic difference changes by a fixed constant.
+The rescaling matters, since a bound by $CD$ alone need not give
+the required strict inequality at $D$.
+\end{proof}
+
+\subsection{Context and proof structure}
+The positive-defect theorems of Greaves
+\cite{GreavesBrun,Greaves,GreavesSelberg} concern different thresholds.
+The strengthened remainder estimates and conventions on multiplicity in
+\cite{GreavesSelberg} should not be substituted for (1) and (9).
+The present result makes no assertion about a prescribed small \(R\),
+the optimal defect, or values of a specified polynomial.
+
+Ford and Maynard~\cite{FordMaynard} study prime mass given both Type~I
+and Type~II estimates. The divisor table here contains no bilinear
+factor--cofactor estimates. Matom\"aki and Z\'u\~niga Alterman~\cite{MZA}
+use distribution on both sides of a switching argument.
+Gorodetsky~\cite{Gorodetsky} studies the joint law of small prime exponents.
+Our task is to construct an actual finite set while controlling even
+its large-modulus counts.
+
+\subsection{How the construction works}
+\emph{The cost of a new prime.}
+Multiplying an integer $m$ by a fresh prime $p>X$ preserves every
+divisibility test up to $X$. It raises $\omega(m)$ by one and
+$\log_X m$ by slightly more than one if $p$ is just above $X$.
+Thus the useful quantity is
+\[
+ H(m)=\omega(m)-\log_X m.
+\]
+Indeed, a final element $a$ with $\omega(a)\ge R+1$ and
+$a\le X^{R-\delta}$ must have $H(a)\ge1+\delta$. A fresh prime above
+$X$ decreases $H$ by $\log_X p-1$. We therefore need a surplus over
+one \emph{before} adjoining the final primes.
+
+\emph{Obtaining the surplus.}
+Proposition~\ref{p:law} gives a random set of primes, called a packet,
+whose product has this surplus. It reproduces the inclusion probabilities
+of the independent model whenever the primes tested have product at most
+the level. For example, at level $X$ with $\theta_p=1/p$, the inclusion
+probability for two distinct available primes $p,q$ is $1/(pq)$ if
+$pq\le X$. No such equality is required when $pq>X$. This freedom is
+what allows us to restrict the support. A lower bound for the probability
+of each allowed packet leaves room to correct rounding errors.
+
+\emph{Passing to integers.}
+Sections~\ref{sec:law}--\ref{sec:classes} smooth the distribution and
+select a translated interval whose elements we group by their small
+prime factors. We call each position in the resulting list a row.
+For short divisors we must recover the counts within each class.
+For a long divisor we must bound a single sum over all classes.
+Section~\ref{sec:round} puts both requirements into one rounding matrix.
+Section~\ref{sec:labels} distributes the remaining primes by switches
+in a bipartite graph. Section~\ref{sec:finish} repairs exceptional
+rows and gives each row its own final primes.
+
+\emph{Where the two proofs meet.}
+Sections~\ref{sec:upper}--\ref{sec:downstream} prove
+Proposition~\ref{p:law} independently of the integer construction.
+An obstruction to the desired probabilities would give a separating
+linear functional. In the limit it would yield a nonnegative kernel
+excluded by Proposition~\ref{p:upper}. Readers interested in the
+probability law can go directly from Section~\ref{sec:inputs} to
+Section~\ref{sec:upper}. Appendices~\ref{app:exact}--\ref{sec:exact-pad}
+use the same law for a different set. There the counts through $D$
+are exact, with no assertion for larger moduli.
+
+\section{The packet law and a prime reservoir}\label{sec:inputs}
+Write \(s(m)=\log_X m\) and \(H(m)=\omega(m)-s(m)\).
+We first seek a list of \(X\) integers, allowing repetitions, built from
+primes at most \(X\), with bounded \(s\) and \(H>1\) by a uniform margin.
+At the end, distinct primes above \(X\) make the rows distinct and put
+them in a common size interval. All thresholds for \(X\) are taken after
+the fixed parameters. We state the law at a general scale \(D\);
+the all-moduli proof takes \(D=X\).
+
+\input{packet-law}
+
+For \(s(A)\le1\), the incidence probability is the divisibility
+probability for the product of the primes in \(A\). The proposition
+is a theorem, not a distributional hypothesis on the eventual set.
+
+\input{dyadic-primes}
+
+\input{r37-law}
+\input{r37-concentration}
+\input{r37-classes}
+\input{r37-rounding}
+\input{r37-labels}
+\input{r37-end}
+
+\input{r36-upper}
+\input{r36-marked}
+\input{r36-prime}
+\input{r36-downstream}
+
+\appendix
+\section{The exact finite-level counterexample}\label{app:exact}
+This second construction has a prescribed integer sieve level \(D\)
+and matches the divisor table of \([1,X]\) exactly through \(D\).
+Unlike Theorem~\ref{thm:main}, it does not assert a uniform estimate
+for larger moduli.
+\begin{theorem}\label{t:main}
+There are absolute constants $c>0$ and $R_0$ such that for each
+fixed integer $R\ge R_0$ and every sufficiently large integer $D$,
+with $X=\lceil D(\log D)^{50}\rceil$, there is a set $\mathcal A$
+of $X$ distinct positive integers satisfying
+\begin{gather}
+ \#\{n\in\mathcal A:d\mid n\}=\lfloor X/d\rfloor
+                           \qquad(1\le d\le D),\label{e:floor}\\
+ n<D^{R-c},\qquad\omega(n)>R\qquad(n\in\mathcal A).
+ \label{e:actual}
+\end{gather}
+\end{theorem}
+
+With \(\varrho=1\), \eqref{e:floor} gives total absolute remainder at
+most \(D=o(X/(\log X)^2)\). Thus the companion theorem also gives a
+counterexample for the general summed remainder at its own sieve level.
+
+\input{r36-power}
+\input{r36-rounding}
+
+\section*{Formal verification and provenance}
+The companion Lean~4.34.1 development proves Theorems~\ref{thm:main}
+and~\ref{t:main} without a packet-law or analytic estimate as a hypothesis.
+The entry points are:
+\begin{description}
+\item[All moduli.]
+\texttt{GreavesMertens.}\allowbreak\texttt{r37\_all\_moduli},
+including the translated counts, exceptions, and prime-power tail.
+\item[Greaves consequence.]
+\texttt{GreavesMertens.}\allowbreak\texttt{all\_real\_counterfamily},
+\par\noindent and
+\texttt{GreavesGeneral.}\allowbreak\texttt{fixed\_general\_counterfamily}
+give the two parts of Corollary~\ref{cor:zero}.
+\item[Exact finite level.]
+\texttt{GreavesMertens.}\allowbreak\texttt{r36\_exact\_floor\_counterfamily}.
+The short counts are finite-set cardinalities and their target uses
+natural-number division.
+\end{description}
+The companion concordance relates the formal proofs to this exposition.
+Lean checks the named propositions and their formal dependencies, not
+the wording of the article or questions of historical priority.
+
+\paragraph{Use of generative AI.}
+ChatGPT contributed to the development and checking of mathematical
+arguments, the Lean formalization, and the drafting, translation and
+revision of the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{BeckFiala}
+J.~Beck and T.~Fiala, \emph{Integer-making theorems},
+Discrete Appl. Math. \textbf{3} (1981), 1--8.
+\href{https://doi.org/10.1016/0166-218X(81)90022-6}{doi:10.1016/0166-218X(81)90022-6}.
+
+\raggedright
+\bibitem{FordMaynard} K.~Ford and J.~Maynard,
+\emph{On the theory of prime producing sieves}, preprint (2024),
+\href{https://arxiv.org/abs/2407.14368}{arXiv:2407.14368}.
+
+\bibitem{Gorodetsky} O.~Gorodetsky,
+\emph{A Kubilius model for sieve-theoretic sequences},
+Anal. Math. \textbf{52} (2026), 999--1022.
+\href{https://doi.org/10.1007/s10476-026-00178-w}{doi:10.1007/s10476-026-00178-w}.
+
+\bibitem{GreavesOrsay} G.~Greaves, \emph{Weighted sieves},
+in \emph{Journ\'ees de th\'eorie analytique et \'el\'ementaire des nombres},
+Orsay, 2--3 June 1980, Publications Math\'ematiques d'Orsay 81.01,
+42--48. \href{https://bibliotheque.imo.universite-paris-saclay.fr/media/filer_public/d0/32/d0326eb6-71ce-4e3c-afbf-4f2d310230ef/journees-de-theorie-analytique-et-elementaire-des-nombres_1980.pdf\#page=49}{\mbox{Scan, p.~44}}.
+
+\bibitem{GreavesBrun} G.~Greaves, \emph{A weighted sieve of Brun's type},
+Acta Arith. \textbf{40} (1982), 297--332.
+\href{https://doi.org/10.4064/aa-40-3-297-332}{\mbox{doi:10.4064/aa-40-3-297-332}}.
+
+\bibitem{Greaves} G.~Greaves, \emph{A comparison of some weighted sieves},
+Banach Center Publ. \textbf{17} (1985), 143--153.
+\href{https://doi.org/10.4064/-17-1-143-153}{doi:10.4064/-17-1-143-153}.
+
+\bibitem{GreavesSelberg} G.~Greaves,
+\emph{The weighted linear sieve and Selberg's $\lambda^2$-method},
+Acta Arith. \textbf{47} (1986), 71--96.
+\href{https://doi.org/10.4064/aa-47-1-71-96}{doi:10.4064/aa-47-1-71-96}.
+
+\bibitem{MZA} K.~Matom\"aki and S.~Z\'u\~niga Alterman,
+\emph{Weighted sieves with switching},
+Math. Proc. Cambridge Philos. Soc. \textbf{179} (2025), 351--372.
+\href{https://doi.org/10.1017/S0305004125000258}{doi:10.1017/S0305004125000258}.
+\end{thebibliography}
+\end{document}

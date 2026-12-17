@@ -1,0 +1,134 @@
+\section{跨类舍入}\label{sec:round}
+固定阈值 $t$。若逐类舍入，同一个大约数的误差会随类别数累积。
+为此只用一个矩阵。小约数在每一类中各给出一个约束，大约数在所有类中
+合计只给出一个约束。关键在于，误差由\emph{每列}涉及的约束数控制，
+而这个数有与类别数无关的上界。
+
+这里使用 Beck--Fiala 舍入原理的初等形式~\cite{BeckFiala}。
+对有限的零一矩阵，若每列至多含 $L$ 个 $1$，则可将非负的实列重数舍入为非负整数，
+同时使每个矩阵行总和误差至多为 $L$。先减去重数的整数部分，转而在小数坐标的单位立方体内操作。
+位于 $0$ 和 $1$ 之间的坐标称为活跃；只将含超过 $L$ 个活跃关联的矩阵行保留为方程。
+对活跃列的关联计数可知，只要仍有活跃变量，保留方程就严格少于活跃变量，
+故存在一条支撑于活跃变量的非零零空间方向。沿该方向移动至首次到达立方体边界，
+将所碰到的坐标冻结。活跃集只会缩小。一个矩阵行第一次只剩至多 $L$ 个活跃关联之前，
+其总和不变；之后也只有这至多 $L$ 个坐标会改变它，每个对它的总改变量至多为 $1$。
+故终止时每个误差均不超过 $L$，加回整数部分即得结论。该界与矩阵行数无关。
+
+以下固定同一阈值 $t$ 并同时处理该阈值的所有类。记 $K=K_t$、$\pi=\pi_t$，并令
+\[
+ \calS=\{\ell\in\calR:\ell\le D_*,\ \ell\text{\normalfont  不含自由素数}\},
+ \qquad S_*:=\sum_{\ell\in\calS}1/\ell\asymp_t1.
+\]
+下界由 $1\in\calS$ 得到，上界由~\eqref{e:total} 得到。
+以下估计中的常数不依赖 $\epsilon,u$；固定 $\epsilon$ 后取 $X$ 充分大。
+特别地，可把~\eqref{e:low}、\eqref{e:band} 中一致的 $o(1)$ 均控制在 $\epsilon$ 之内。
+
+\subsection{预留列}
+从 $\pi$ 中丢弃被任一 $r\in\calH$ 整除的所有乘积。对 $d\in\calR$、$d\le D_*$，
+所损失的概率满足
+\[
+ \text{\normalfont 模数 }d\text{\normalfont  上损失的质量}\ll_t\sum_{r\in\calH}\frac1{\operatorname{lcm}(r,d)}
+   \le \frac{1}{d}\sum_{g\mid d}
+       \sum_{\substack{v\in\calR,\ v>1\\D_*/g<v\le X/g}}\frac1v
+   \ll_t\frac{\epsilon}{d}.
+\]
+第一步使用并集上界和~\eqref{e:high}。第二步令 $g=(d,r)$、$v=r/g$；
+此时 $\operatorname{lcm}(r,d)=dv$，由 $r>D_*\ge g$ 知 $v>1$，且 $g,v$ 确定 $r$。
+最后以 $U=X/g$ 应用~\eqref{e:band}，并注意 $d$ 至多有 $2^{1/t}$ 个因子 $g$。
+
+从余下各列中预留以下质量：
+\begin{equation}\label{e:held}
+ \frac{\rho}{2\ell Z_j v}\quad
+  \left(\ell\in\calS,\quad v\in\calG^{(j)}_t,\quad j=K,K+1\right).
+\end{equation}
+其中 $\rho>0$ 由 $Z_j$ 的正极限及一致下界~\eqref{e:reserve} 固定选定，
+只依赖 $t$ 及定律的常数，尤其可以在 $\epsilon$ 之前选取。
+没有任何预留列被丢弃，因为它在 $X$ 以内的粗糙因子只有 $\ell$ 的因子和单个自由素数，
+均不超过 $D_*$。自由素数与非自由素数分开，使分解 $\ell v$ 唯一。
+因此余下的质量均非负。称所得次概率分布为主体，不作重新归一化。
+
+\subsection{主体的舍入}
+在类 $u$ 中，给每个主体列赋予实重数 $T$ 乘以该列的主体质量。
+以一次舍入同时处理该阈值的各类，矩阵有两种行：
+\begin{itemize}
+\item 对每个类分别设置 $(u,d)$ 行，其中 $d\in\calR$ 且 $d\le X$；
+\item 所有类合用 $d\in\calR$、$d>X$ 的行。
+\end{itemize}
+矩阵项表示粗数乘积能否被 $d$ 整除；第一类方程对其他的类取零。
+所有指标集均有限，也可以删去没有关联列的方程。
+由支撑条件 $s\ll_t1$，每列用到 $O_t(1)$ 个素数，因为每个都大于 $X^t$。
+因此每列只关联 $O_t(1)$ 个矩阵行：每个因子只按其相应类型列入一次。
+每个方程的舍入误差为 $O_t(1)$。由~\eqref{e:high} 和~\eqref{e:Tsum}，
+舍入前主体在任一长模数 $d>X$ 上的质量至多为 $O_t(\sum_uT/d)=O_t(1)$。
+故舍入后的主体满足跨所有类的共同长模数界，而不是每类各有一个 $O_t(1)$ 的界。
+记 $B_d$ 为单个类在 $d\le X$ 处的整数主体计数。对于 $d\in\calH$，因没有相应的关联主体列，$B_d=0$。
+
+\subsection{最高带以下的 Möbius 反演}
+对每个 $r\in\calH$，增加 $M_r$ 个可区分的新行，以 $r$ 为基底，以后每行加上 $K$ 个不同的自由素数。
+最高带是反链；此外，向基底加入自由素数也不会在 $X$ 以内生成新的最高带因子。
+对 $d\in\calS$，置
+\[
+ L_d=M_d-B_d-\sum_{\substack{r\in\calH\\d\mid r}}M_r
+     =\rho T\sum_{\substack{\ell\in\calS\\d\mid\ell}}\frac1\ell
+       +O_t(\epsilon T/d+1).
+\]
+左边是有号整数。核查该估计时，从原计数中减去舍入后主体的矩。
+由~\eqref{e:interval} 和~\eqref{e:low}，原计数与完整 $\pi$ 矩乘以 $T$ 之差为
+$O_t(\epsilon T/d)$。如上，丢弃分布的损失为 $O_t(\epsilon T/d)$，最高带行则依
+\eqref{e:wall} 扣除 $O_t(\epsilon T/d)$。预留列给出所列主项：能否被 $d$ 整除只由 $\ell$ 决定，
+且对两个自由乘积族分别求和时，$1/(Z_j v)$ 的和均为 $1$。舍入另产生 $O_t(1)$ 的误差。
+
+定义有号整数
+\[
+ \xi_\ell=\sum_{\substack{d\in\calS\\\ell\mid d}}
+         \mu(d/\ell)L_d\qquad(\ell\in\calS).
+\]
+由于 $\calS$ 对取因子封闭，其任意两个元素之间整除链上的所有元素都在集合中。
+因此恒等式 $\sum_{d\mid m}\mu(d)=\1_{m=1}$ 精确地给出
+$\sum_{\ell\in\calS,\,d\mid\ell}\xi_\ell=L_d$，也可反演其主项。
+对 $d/\ell$ 的倒数和可用~\eqref{e:total} 控制，而不超过 $D_*$ 的 $\ell$ 的正倍数至多有 $D_*/\ell$ 个。故
+\begin{equation}\label{e:xi}
+ \xi_\ell=\frac{\rho T}{\ell}
+       +O_t\left(\frac{\epsilon T}{\ell}+\frac{D_*}{\ell}\right).
+\end{equation}
+相对于固定的 $\rho$ 将 $\epsilon$ 取充分小，再取 $X$ 充分大，由 $D_*/T=o(1)$ 一致知各 $\xi_\ell$ 均正。
+引入 $\xi_\ell$ 个以 $\ell$ 为基底、可区分的新行，以后每行分配 $K$ 或 $K+1$ 个自由素数。
+取 $d=1$ 可见主体与两类新行的总行数恰为 $M_1$。
+
+\subsection{所缺标签的总需求}
+对每个 $p\in\calG$，先将 $m_p=M_p-B_p$ 视为有号整数。同样的矩相减给出
+\[
+ m_p=\rho T S_* b_p+O_t(\epsilon T/p+1),
+ \qquad b_p=\frac12\sum_{j=K}^{K+1}\frac1{Z_j}
+       \sum_{\substack{v\in\calG_t^{(j)}\\p\mid v}}\frac1v .
+\]
+事实上 $p\le D_*$ 且 $p$ 不整除任何最高带基底；含 $p$ 的预留质量恰好给出所列主项。
+每个 $j$ 的内和等于以倒数为权的 $p^{-1}e_{j-1}(\calG\setminus\{p\})$。
+基本对称和与 $Z_j$ 的估计一致地给出 $b_p\asymp_t1/p$。
+对 $p$ 求和时，每个 $v$ 恰被计 $j$ 次，所以 $\sum_p b_p=K+1/2$。
+由于 $p\le D_*$，单位误差相对于 $T/p$ 一致可忽略。
+因此相对于固定的预留常数取 $\epsilon$ 充分小，可使各 $m_p$ 都为正。
+
+记 $U=\sum_{\ell\in\calS}\xi_\ell$、$W=\sum_{r\in\calH}M_r$、$Q=\sum_{p\in\calG}m_p$。
+用 $d=1$ 的精确反演控制 $U$，用最高带上界控制 $W$，并用~\eqref{e:total} 合计各 $p$ 处的误差，得
+\[
+ U=\rho T S_*+O_t(\epsilon T),\qquad
+ W\ll_t\epsilon T,\qquad
+ Q=(K+1/2)\rho T S_*+O_t(\epsilon T).
+\]
+最后一项中至多有 $D_*$ 个单位误差，而最终有 $D_*\le\epsilon T$。
+$Q-K(U+W)$ 和 $K(U+W)+U-Q$ 的主项均为 $\rho T S_*/2\ge\rho T/2$，
+误差均为 $O_t((K+1)\epsilon T)$。因此只要 $\epsilon$ 依 $t$ 及固定定律和预留常数选取，
+即可满足严格配额
+\[
+        K(U+W)<Q<K(U+W)+U.
+\]
+这与引理~\ref{l:interval} 前所规定的参数选取次序相容。
+给每个新行 $K$ 个标签槽，再恰给 $Q-K(U+W)$ 个低位行各一个额外槽。
+由严格配额和整数性，这样分配是可行的。
+
+每个基底都不超过 $X$，对 $H$ 的贡献为非负。每个加入的自由素数至少贡献 $t/3$，
+故所增加的 $H$ 至少为 $Kt/3>3$。对槽位作任何满足逐素数配额的简单分配，
+该类的全部短粗糙计数均精确：$\calS$ 内的非自由模数由反演和 $\calH$ 的行处理，
+$\calH$ 内的模数由各自基底行处理，而含自由素数的短粗糙模数只能等于该素数。
+这三类穷尽直到 $X$ 的粗糙模数。

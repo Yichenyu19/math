@@ -1,0 +1,249 @@
+\section{Integer rounding with exact initial divisor counts}
+\label{sec:guard-rounding}
+
+Put $L=\log D$, $Y=L^8$ and $X=\lceil D L^{50}\rceil$. By
+Proposition~\ref{p:powers}, there is an absolute constant $\lambda>0$ such that, for all
+sufficiently large $D$, a finite probability law exists on positive integers $A$ such that
+\begin{equation}\label{round:law}
+ \PP(d\mid A)=\frac1d\quad(1\le d\le D),\qquad
+ \PP(A=\ell uv)\ge\frac{\lambda}{\ell uv L^2}
+\end{equation}
+for every integer $1\le\ell\le D$ and every pair of distinct primes
+$Y<u,v\le 2Y$ with $\gcd(\ell,uv)=1$. The constant $\lambda$
+does not depend on $D$ or on the triple. We first construct a list
+of length $X$ using only values in the support of this law, with
+exactly $\lfloor X/d\rfloor$ entries divisible by $d$ for
+$1\le d\le D$. Repeated values are allowed at this stage.
+
+The correction is triangular in the divisor index. For each $d$
+we will change its count by one while leaving all smaller indices
+untouched. The only possible additional changes occur at $du,dv,duv$
+for two auxiliary primes $u,v$. Thus we may work in increasing order
+of $d$. The issue is to ensure that whenever a move calls for the
+removal of an integer, a copy is still available.
+
+\paragraph{A sample with reserves.}
+Take $X$ independent draws. We claim that a sample can be chosen with
+both of the following properties:
+\begin{align}
+ \left|\#\{\text{entries divisible by }d\}-\lfloor X/d\rfloor\right|
+    &\le L\sqrt{X/d} && (1\le d\le D),
+       \label{round:sample}\\
+ \#\{\text{entries equal to }\ell uv\}
+    &\ge\frac{\lambda X}{8\ell Y^2L^2}
+       &&(\ell,u,v\text{ as in }\eqref{round:law}).
+       \label{round:reserve}
+\end{align}
+Indeed, if $Z$ is a binomial count of mean $\mu>0$, then, for
+$0\le s\le1$, both $\E e^{s(Z-\mu)}$ and $\E e^{-s(Z-\mu)}$
+are at most $e^{\mu s^2}$. This follows from independence,
+$1+x\le e^x$, and $e^{\pm s}-1\mp s\le s^2$. Taking
+$s=t/(2\mu)$ bounds either one-sided deviation of size $t\le2\mu$
+by $e^{-t^2/(4\mu)}$. In the divisor count take $\mu=X/d$
+and $t=L\sqrt{\mu}/2$. Since $\mu\ge L^{50}$, the other half
+of the tolerance absorbs the change from $\mu$ to $\lfloor\mu\rfloor$.
+For the number of copies of $\ell uv$, the mean satisfies
+\[
+ \mu\ge\frac{\lambda X}{4\ell Y^2L^2}
+      \ge\frac{\lambda}{4}L^{32}.
+\]
+A deviation below half this mean has probability at most
+$e^{-\mu/16}$. In particular, once $D$ is large enough that
+$\mu\ge L^2$, each of the two tails for a divisor and each reserve
+failure has probability at most $e^{-L^2/16}$. The sum of these
+probabilities is at most
+\[
+ \bigl(2D+D(\lfloor 2Y\rfloor+1)^2\bigr)e^{-L^2/16}=o(1).
+\]
+A successful sample can therefore be taken from the support of the law.
+
+\paragraph{The correction columns.}
+Let $\mathbf v(n)=(\mathbf 1_{m\mid n})_{1\le m\le D}$. For
+$1\le d\le D$ and distinct primes $Y<u,v\le2Y$ with
+$\gcd(d,uv)=1$, the signed integer move adds $\mu(d/\ell)$ copies
+of $\ell uv$ for each $\ell\mid d$, where $\mu$ is the ordinary
+M\"obius function. Its change in the divisor counts is the column
+\begin{equation}\label{round:move}
+ B(d;u,v)=\sum_{\ell\mid d}\mu(d/\ell)\,\mathbf v(\ell uv).
+\end{equation}
+This column has a $1$ in each of rows $d,du,dv,duv$ that is
+at most $D$, and vanishes elsewhere. To see this, put
+$g=\gcd(m,uv)$ and $a=m/g$. Since $\gcd(\ell,uv)=1$ for
+every $\ell\mid d$, the condition $m\mid\ell uv$ is equivalent
+to $a\mid\ell$. If $a\nmid d$ the row is zero. Otherwise its value is
+\[
+ \sum_{a\mid\ell\mid d}\mu(d/\ell)
+   =\sum_{j\mid d/a}\mu(j)=\mathbf 1_{a=d}.
+\]
+The equality $a=d$ is equivalent to $m=dq$ for some $q\mid uv$:
+in the reverse implication, $\gcd(dq,uv)=q$ because $d$ is
+coprime to $uv$. This proves the claim about the four rows.
+
+The correction pairs will be selected using Lemma~\ref{lem:dyadic-primes}.
+
+\paragraph{Choice of pairs.}
+Set $N=\lceil Y/(100\log Y)\rceil$. Uniformly for every $d\le D$,
+there are two disjoint sets of $N$ eligible primes. In fact the
+preceding estimate gives at least $Y/(10\log Y)$ primes in
+$(Y,2Y]$, and at most $\omega(d)\le L/\log2$ are excluded by
+divisibility by $d$. Since $L=o(Y/\log Y)$, at least $2N$
+eligible primes remain for all sufficiently large $D$.
+Label the two sets $u_0,\ldots,u_{N-1}$ and $v_0,\ldots,v_{N-1}$.
+
+To distribute $M$ moves, for $0\le i<M$ write $i=aN+b$ with
+$0\le b<N$ and use $(u_b,v_{(b+a)\bmod N})$. In each block
+of $N$ consecutive indices starting at a multiple of $N$,
+each prime occurs at most once, even in a final incomplete block.
+In each block of $N^2$ indices starting at a multiple of $N^2$,
+each pair occurs at most once: the left index determines $b$,
+and the right index then determines $a\bmod N$. By unique factorization
+and disjointness of the two sets, the product $uv$ also determines
+the pair. Hence every prime and every product occur at most
+\begin{equation}\label{round:loads}
+ \lfloor M/N\rfloor+1\qquad\text{and}\qquad
+ \lfloor M/N^2\rfloor+1
+\end{equation}
+times, respectively.
+
+\paragraph{Correcting the rows.}
+Process $d=1,\ldots,D$ in increasing order. Let $m_d$ be the
+required count $\lfloor X/d\rfloor$ minus the current signed count
+at row $d$. Apply $|m_d|$ moves of sign $\operatorname{sgn}(m_d)$
+using the preceding rule. Each move changes row $d$ by one
+before its sign is applied, and changes no smaller row. In
+particular $m_1=0$, since the initial list has length $X$.
+Intermediate multiplicities are treated as signed integers; their
+final nonnegativity is checked below.
+
+For the estimate, set
+\[
+ F(t)=2L\sqrt{X/t}\quad(t>0),\qquad J=\lceil6L\rceil .
+\]
+For large $D$, $\lceil2Y\rceil\le D$. Thus every positive integer
+at most $D\lceil2Y\rceil^2$ has at most $J$ distinct prime
+divisors: it is at most $D^3$, and $2^{\omega(n)}\le n$ and
+$\log 2\ge1/2$ give the bound. We show inductively that
+\begin{equation}\label{round:ind}
+ |m_d|\le F(d)\qquad(1\le d\le D).
+\end{equation}
+An earlier row contributing to row $d$ must be $d/p$ for a guard
+prime $p\mid d$, or $d/(pq)$ for distinct guard primes
+$p,q\mid d$. For a fixed $p$ or product $pq$ the parent row is
+unique. Summing over at most $J$ primes and $J^2$ ordered pairs
+therefore overcounts all earlier contributions. Since
+$F(d/p)=F(d)\sqrt p$ and $F(d/(pq))=F(d)\sqrt{pq}$,
+\eqref{round:loads} and the induction hypothesis bound their
+combined absolute contribution by
+\begin{equation}\label{round:parent-budget}
+ F(d)\left(\frac{J\sqrt{2Y}}{N}
+             +\frac{J^2(2Y)}{N^2}\right)+J+J^2.
+\end{equation}
+For sufficiently large $L$, $J\le7L$ and $N\ge L^7/800$,
+using $\log Y=8\log L\le8L$. The first ratio in parentheses is
+at most $11200/L^2\le1/8$ when $L\ge300$, and the second is its
+square. Thus the parentheses are at most $1/4$. Also
+$J+J^2\le50L^2\le F(D)/4\le F(d)/4$ for such $L$, since
+$X/D\ge L^{50}$. Consequently \eqref{round:parent-budget} is
+at most $F(d)/2$. Adding the initial discrepancy from
+\eqref{round:sample}, which is at most $F(d)/2$, gives
+\eqref{round:ind}.
+
+\paragraph{Nonnegative multiplicities.}
+Consider any integer value $n$ touched by a move, and fix one of
+its representations $n=\ell_0 u_0v_0$ from that move.
+It satisfies $1\le\ell_0\le D$ and the guard conditions in
+\eqref{round:law}, so \eqref{round:reserve} applies.
+For any representation $n=\ell uv$ contributing to the
+corrections, only steps $d=j\ell$ can use the column
+$\mathbf v(n)$ through this representation, and each such move
+uses it with coefficient of absolute value at most one.
+By \eqref{round:ind}, the total absolute usage through that
+representation is at most
+\[
+ \sum_{1\le j\le D/\ell} F(j\ell)
+ \le 2L\sqrt{X/\ell}\,2\sqrt{D/\ell}
+ =\frac{4L\sqrt{XD}}{\ell}.
+\]
+Here $\sum_{j=1}^k j^{-1/2}\le 2\sqrt{k}$, by summing
+$j^{-1/2}\le 2(\sqrt j-\sqrt{j-1})$.
+There are at most $J^2$ possible ordered pairs of guard primes
+dividing $n$, since $n\le4DY^2$. The corresponding $\ell$ is
+determined by the pair. Moreover $\ell_0\le4\ell$ for every
+such representation: both guard products lie in $(Y^2,4Y^2]$.
+Thus the absolute usage of $n$, even counting positive additions
+as well as removals, is at most
+\begin{equation}\label{round:stock-budget}
+ \frac{16J^2L\sqrt{XD}}{\ell_0}
+   \le\frac{\lambda X}{8\ell_0Y^2L^2}
+\end{equation}
+for sufficiently large $D$. After canceling $\ell_0$, the last
+inequality follows from
+\[
+ 128J^2LY^2L^2\sqrt{D/X}
+ \le 6272L^{21}L^{-25}=6272L^{-4}\le\lambda .
+\]
+In particular the sample already contains every touched value,
+and the accumulated signed changes leave its multiplicity
+nonnegative. Untouched values retain their original multiplicities.
+Reading these multiplicities as a list gives the required
+exact counts and the original length $X$, the latter also being
+the corrected count at $d=1$. No assertion has been made about
+counts at $d>D$.
+
+\section{Distinct integers and the size condition}\label{sec:exact-pad}
+\label{sec:r36-padding}
+
+Let $B$ and $\delta$ be the constants in the support assertion
+of Proposition~\ref{p:powers}. Fix an integer $R\ge2$ with
+$B+4\le R$. Every occurrence $m_i$ in the repaired list is still
+a support value of that law. Thus $m_i\le D^B$,
+$\omega(m_i)-\log_D m_i>1+\delta$, and all its prime factors
+are at most $D\le X$. Index the entries by $1\le i\le X$,
+so occurrences of a repeated value are treated separately.
+
+Set $\epsilon=\delta/4$, $\eta=\epsilon/(8(R+1))$ and
+$U=\lfloor X^{R-\epsilon}\rfloor$. Choose a pool of $RX$ distinct
+primes in $(X^{1+\eta},2X^{1+\eta}]$. The reservoir estimate
+supplies this many for all sufficiently large $X$, since $R$
+and $\eta>0$ are fixed. To entry $i$ assign $j_i$ unused primes
+from this pool, where $j_i=\max(1,R-\omega(m_i))$. This is
+possible since $1\le j_i\le R$. Write $M_i$ for $m_i$
+times the product of these $j_i$ primes.
+
+Write $s_i=\log_X m_i$, so $s_i\le B$ and
+$\omega(m_i)\ge s_i+1+2\epsilon$.
+Each pool prime is at most $X^{1+2\eta}$ for large $X$,
+and $2\eta j_i\le\epsilon/4$. If $R-\omega(m_i)\ge1$,
+then $s_i+j_i\le R-1-2\epsilon$. In the remaining case
+$j_i=1$ and $s_i+j_i\le R-3\le R-1-2\epsilon$, using
+$\epsilon<1$. It follows that
+\[
+ M_i\le X^{R-1-7\epsilon/4}.
+\]
+We choose one additional prime $q_i$ in the interval
+\[
+ \left(\frac{U}{2M_i},\frac{U}{M_i}\right].
+\]
+Since $U\ge X^{R-\epsilon}/2$ for large $X$, its lower endpoint
+is at least $X^{1+3\epsilon/4}/4\ge X^{1+\epsilon/2}$.
+Its upper endpoint is at most $X^R$. The dyadic estimate
+now supplies more than $(R+1)X$ choices for
+each row, uniformly in $i$: writing $y=U/(2M_i)$, the lower
+bound of order $y/\log y$ is uniform for all sufficiently
+large $y$, and here $y\ge X^{1+\epsilon/2}$ while
+$\log y\le R\log X$. Choose the $q_i$ successively, avoiding the
+entire pool and the previously used $q_i$. Fewer than $(R+1)X$
+primes have been forbidden at any step.
+
+The resulting integers $a_i=M_iq_i$ are positive and pairwise
+distinct, since the prime $q_i$ divides no other $a_j$. All
+new primes exceed $X\ge D$, so $d\mid a_i$ if and only if
+$d\mid m_i$ for every $1\le d\le D$. Also
+$\omega(a_i)=\omega(m_i)+j_i+1\ge R+1$ and
+$a_i\le U\le X^{R-\delta/4}$. Finally,
+$\log X/\log D\to1$. For this fixed $R$ it follows that
+\[
+ X^{R-\delta/4}<D^{R-\delta/8}
+\]
+for all sufficiently large $D$. Taking $c=\delta/8$ and
+$R_0=\max(2,\lceil B+4\rceil)$ proves Theorem~\ref{t:main}.

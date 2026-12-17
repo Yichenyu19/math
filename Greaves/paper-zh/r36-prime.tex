@@ -1,0 +1,293 @@
+
+\section{从有限分离到极限}\label{sec:finite}
+现在证明命题~\ref{p:law}。先把凸分离加强为定量符号检验，由此确保
+每个允许包均有伯努利质量下界。再说明若有一列反例违反该检验，
+它们在连续极限中必满足哪些约束。
+
+记独立模型和期望分别为 $\mathbb P_0$、$\mathbb E_0$。若实值核
+$W(T)=\sum_{A\subseteq T}\lambda(A)$ 的系数在 $s(A)>1$ 时为零，
+则称其水平为一。我们证明存在如命题所述的 $B_0,\delta,\alpha$，使
+下列蕴含一致成立：
+\begin{equation}\label{eq:margin}
+ W\le0\ \text{\normalfont  在允许包上}\quad\Longrightarrow\quad
+ \mathbb E_0 W\le-\alpha\,\mathbb E_0|W|.
+\end{equation}
+其中 $0<\alpha<1$ 的选取不依赖于所选素数、删去的素数和检验核。
+增加 $B_0$ 只会收紧蕴含式左端对检验核的约束。
+
+说明如何推出命题。令 $v_T$ 为 $s(A)\le1$ 时的关联指示量
+$\1_{A\subseteq T}$ 构成的向量，含空包坐标。先给每个允许的 $T$
+分配质量 $\alpha\mathbb P_0(T)$，剩余矩向量为
+\[
+ r=\mathbb E_0 v_T-\alpha\mathbb E_0(v_T\1_{\rm allowed}),
+ \qquad r_\varnothing\ge1-\alpha>0.
+\]
+取 $W=1$ 检验可见，允许集非空。若 $z=r/r_\varnothing$ 在允许向量的
+紧凸包之外，令 $y$ 是凸包中距它最近的点。沿 $[y,v_T]$ 对距离平方求导，
+得在允许集上 $W(T)=\langle z-y,v_T-y\rangle\le0$。
+常数由空包坐标提供，故这是水平为一的检验。它与 $r$ 的配对值为
+$r_\varnothing\|z-y\|^2>0$；另一方面 \eqref{eq:margin} 给出
+\[
+ \mathbb E_0 W-\alpha\mathbb E_0(W\1_{\rm allowed})
+ \le-\alpha\mathbb E_0|W|+\alpha\mathbb E_0(|W|\1_{\rm allowed})\le0.
+\]
+故 $r/r_\varnothing$ 在凸包中。相应凸组合乘回 $r_\varnothing$，
+便补足所求概率分布。
+
+注意 \eqref{eq:margin} 中绝对值项的作用。仅有 $\mathbb E_0W\le0$
+可以检验分布是否存在。多出的这一项使我们能先为每个允许包保留独立模型下
+固定比例的概率，再求解余下的包含概率方程。舍入时用到的正是这部分余量。
+
+\subsection{素数与一致尾部估计}
+令 $w_p=\theta_p/(1-\theta_p)$，并定义
+$\mu_D(T)=\prod_{p\in T} w_p$，允许把包限制在可用素数的任意子族内。
+此测度不归一化。沿反证序列 $h_0\to0$，在每个固定区间 $[a,1]$（$a>0$）上，
+单原子测度 $\sum_p w_p\delta_{x_p}$ 与 $\sum_p\theta_p\delta_{x_p}$
+趋于 $dx/x$。来自 $D^{h_0}$ 以下的删除最终不触及 $[a,1]$；
+有界乘积的删除在此至多去掉 $4/a$ 个点，总权为 $O_a(D^{-a})$。
+在该区间将 $w_p$ 或 $\theta_p$ 替换为 $1/p$ 的误差也是 $O_a(D^{-a})$，
+再应用 Mertens 的素数倒数和估计即得结论。
+
+为估计尾部，令 $\eta_p=e^{x_p}w_p$。存在绝对常数 $K_0,K_1$，
+对任意 $0<u\le1$ 和任意子族都有
+\begin{equation}\label{eq:real-tail-bands}
+ \sum_{x_p\le u}\eta_p x_p\le K_0 u,\qquad
+ \prod_{x_p>u}(1+2\eta_p)\le K_1u^{-2}.
+\end{equation}
+对第一式，因 $w_p\le1/(p-1)\le2/p$ 且 $x_p\le1$，该和至多为
+\[
+ \frac{2e}{\log D}\sum_{p\le D^u}\frac{\log p}{p}\ll u.
+\]
+当 $D^u<2$ 时这是空和。对于第二式，利用
+$0\le w_p-1/p\le 1/[p(p-1)]$ 及
+$0\le e^{x_p}-1\le(e-1)x_p$，得
+\[
+ 0\le \sum_p(\eta_p-1/p)
+  \le \sum_{n\ge2}\frac1{n(n-1)}
+       +(e-1)\sum_p w_px_p
+ \le 1+(e-1)K_0 .
+\]
+若 $D^u\ge2$，Mertens 估计一致给出
+$\sum_{D^u<p\le D}1/p\le\log(1/u)+O(1)$。
+若 $D^u<2$，则用全部素数的和及
+$\log\log D\le\log(1/u)+\log\log2$ 得同样界。
+再以 $\exp(2\sum_{x_p>u}\eta_p)$ 控制乘积。
+这两项估计在删去任意素数后仍成立。
+
+取函数 $\psi\in C^3$，在 $(-\infty,1]$ 上为 $1$、在 $[2,\infty)$ 上为 $0$，
+且前三阶导数有界。例如在 $0\le z\le1$ 时取
+\[
+ \psi(1+z)=1-35z^4+84z^5-70z^6+20z^7 .
+\]
+此多项式的导数为 $-140z^3(1-z)^3$，故函数值与前三阶导数均在接点吻合。
+记 $M_k=\|\psi^{(k)}\|_\infty$（$0\le k\le3$），
+$\Delta_x\psi(t)=\psi(t)-\psi(t+x)$。差分算子两两交换。
+若包 $P$ 少于三个原子，逐变量迭代微积分基本定理，得
+\[
+ |\Delta_P\psi(t)|\le M_{|P|}\prod_{p\in P}x_p .
+\]
+若至少有三个原子，按 $x_p$ 递增排列，只对最小三个变量应用该定理，
+其余差分算子在上确界范数下的算子范数至多为 $2$。
+若最小三原子的大小为 $x_1<x_2<x_3$，则
+\[
+ |\Delta_P\psi(t)|\le M_3x_1x_2x_3\,2^{|P|-3}.
+\]
+估计对 $t$ 一致。
+
+把第一式乘权 $\prod_{p\in P}\eta_p$，再对 $|P|\le2$ 求和，
+至多为 $M_0+M_1K_0+M_2K_0^2/2$。这里互异无序对的非负乘积和
+至多为各项之和的平方的一半。对第二式，按第三小原子 $q$ 分组，
+记 $u=x_q$。较小两个原子的贡献为
+\[
+ \sum_{x_{p_1}<x_{p_2}<u}
+      (\eta_{p_1}x_{p_1})(\eta_{p_2}x_{p_2})
+ \le \tfrac12(K_0u)^2;
+\]
+较大原子恰给出 \eqref{eq:real-tail-bands} 中的乘积。
+于是 $q$ 的总贡献至多为 $(M_3K_0^2K_1/2)\eta_qx_q$，从而
+\[
+ \sup_{t\in\mathbb R}\sum_P |\Delta_P\psi(t)|
+             \prod_{p\in P}\eta_p
+ \le M_0+M_1K_0+\tfrac12 M_2K_0^2+\tfrac12 M_3K_0^3K_1.
+\]
+该估计遍及所选子族的所有包。
+
+现取任意水平不超过一的有号包函数 $F$，即 \eqref{eq:short} 所定义的
+莫比乌斯系数 $\lambda_F(B)$ 在 $s(B)>1$ 时为零。于是
+\[
+ F(T)=\sum_{B\subseteq T}\psi(s(B))\lambda_F(B)
+     =\sum_{A\subseteq T} F(A)\,\Delta_{T\setminus A}\psi(s(A)).
+\]
+第一个等号使用 $\lambda_F$ 支撑上 $\psi(s(B))=1$，
+第二个只交换两个有限和的次序。$s(A)\ge2$ 时，该差分所求的
+$\psi$ 值全为零。乘 $e^{s(T)}\mu_D(T)$ 后取绝对值，令 $P=T\setminus A$，
+并用 $e^{s(A)}\le e^2$。由于所得界非负，可放弃 $P$ 与 $A$ 不相交的要求。
+由上述估计得到
+\begin{equation}\label{eq:tail}
+ \sum_{s(T)>L}|F(T)|\mu_D(T)
+ \le e^{-L}\sum_T e^{s(T)}|F(T)|\mu_D(T)
+ \ll e^{-L}\sum_{s(A)\le2}|F(A)|\mu_D(A).
+\end{equation}
+隐含常数为绝对常数，适用于水平 $b\le1$ 的核及子族中的任意删除。
+整个论证不涉及截断函数的积分变换。
+
+\subsection{拆分、符号与紧性}
+假设无论怎样选常数，\eqref{eq:margin} 都不最终成立。
+对 $j\ge1$ 取 $B_0=j+20$ 及 $\delta=\alpha=h_0=1/(j+100)$。
+可在任意大的 $D$ 找到反例，选 $D_j\ge\exp(B_{0,j})$。
+以下省略序列指标。称 $x_p\le1/2$ 的原子为小原子，记小原子包为 $S$。
+对大素数 $q$ 置 $b=1-x_q\in[0,1/2)$，并用 $\nu_D$ 给它分配质量
+$\theta_q$。记
+\[
+ U(S)=W(S),\qquad C_b(S)=U(S)-W(S\cup\{q\}),\qquad
+ d(x_p)=U(\{p\}),\quad g(b)=C_b(\varnothing).
+\]
+有支撑的系数不含两个大原子。故对任意包 $T$，其小原子部分为 $S$ 时，
+$W(T)=U(S)-\sum_{q\in T\setminus S} C_{1-x_q}(S)$。
+$U$ 的水平为一，$C_b$ 的水平为 $b$，且后者忽略大小 $>b$ 的小原子。
+本小节将 $\mu_D$ 限制在小包上。归一化为
+\[
+ \int |U|\,d\mu_D+\int |C_b|\,d\mu_D\,d\nu_D(b)=1.
+\]
+若此量为零，核将恒为零。利用独立性及 \eqref{eq:margin} 的失败，有
+\begin{equation}\label{eq:mean}
+ \int U\,d\mu_D-\int C_b\,d\mu_D\,d\nu_D(b)\ge-\alpha .
+\end{equation}
+事实上，小包的归一化因子抵消，对 $|W|$ 的相应积分由三角不等式至多为一。
+
+断言 $\int(C_b)_-\,d\mu_D\,d\nu_D=o(1)$，其中
+$r_-=\max(0,-r)$，$r_+=\max(0,r)$。
+由 \eqref{eq:tail} 去掉 $s(S)>B_0/2$ 的部分。
+对其余 $S$ 和任意 $b$，添加对应的大素数，再添加四个参数落在
+$J=(7/20,2/5)$ 的互异大素数，即成允许包。
+用权 $\theta_q$ 对四个额外选择独立取平均，并剔除碰撞，得
+\[
+ (C_b(S))_-\le U(S)_-+O(1)\int_J(C_v(S))_+\,d\nu_D(v)=:A(S),
+\]
+此处可用一个充分大的固定正数作常数，因为 $\nu_D(J)$ 有正下界，
+且最大点质量不超过 $D^{-1/2}$。特别地，$\int A\,d\mu_D\ll1$。
+取 $m=\lfloor B_0/4\rfloor$ 时，还可添入任意 $m$ 个 $b>2/m$ 的互异大素数。
+所以固定 $S$，满足 $C_b(S)<-U(S)_-/m$ 的这类参数不足 $m$ 个，
+其 $\nu_D$ 总质量为 $O(mD^{-1/2})$；$b\le2/m$ 的范围的质量为 $o(1)$。
+事实上，对每个固定 $\epsilon>0$，后者的上极限不超过闭区间
+$[0,\epsilon]$ 的极限测度，再令 $\epsilon\downarrow0$。
+在这两部分上用包络 $A(S)$：外部积分至多为
+$\nu_D([0,1/2))\int U_-\,d\mu_D/m=o(1)$，内部积分为
+$O((mD^{-1/2}+\nu_D([0,2/m]))\int A\,d\mu_D)=o(1)$，断言成立。
+
+除空包和单原子外，$U_+$ 的质量为 $o(1)$。
+再次排除总量过大的尾部。至少三个小原子时 $H\ge3/2$。
+可能出现例外的二元包须满足 $x,y\ge1/2-\delta$。
+添加一个参数在 $J$ 的大素数，则 $b<x,y$，故
+$U(\{x,y\})\le g(b)$。取平均可把正部控制在 $O(1)$，
+而缩到端点的区间的单原子质量趋于零。由归一化和 \eqref{eq:mean} 得
+\begin{equation}\label{eq:nontrivial}
+ U(\varnothing)_++\sum_{x_p\le1/2} w_p\,d(x_p)_+\ge1/2-o(1).
+\end{equation}
+固定 $0<u<1/16$，取充分大的指标。若 $x_p<u$ 且 $b>\sqrt u$，
+单个大素数的约束给出 $C_b(\{p\})\ge d(x_p)$。
+再添加大小在 $b$ 以上的小原子不改变此值。固定 $b$ 后所得包恰有
+一个小于 $u$ 的原子，不会重复计数。因此
+\[
+ \sum_{x_p<u}w_p\,d(x_p)_+
+ \int_{\sqrt u<b<1/2}\prod_{b<x_r\le1/2}(1+w_r)\,d\nu_D(b)\le1 .
+\]
+这个积分趋于 $\int_{\sqrt u}^{1/2}db/[2b(1-b)]$：
+乘积的对数为 $\sum_{b<x_r\le1/2}w_r+O(\sum_{x_r\ge\sqrt u}w_r^2)$。
+固定 $u$ 时，最后一和是 $o(1)$；由 Mertens 估计和删除界，
+第一和在该紧区间上一致趋于 $\log(1/(2b))$。
+先在固定 $u$ 时沿序列取上极限，再令 $u\downarrow0$，
+极限积分发散，因此正的单原子质量在这一两步极限中不会在零点积聚。
+固定 $v>0$，对 $v\le x_p\le1/2$，取
+$b_1\in(x_p-v/8,x_p-v/16)$，$b_2\in(v/4,v/3)$。
+两者小于 $x_p$，但和大于 $x_p+v/8$。
+故指标充分大时 $d(x_p)_+\le g(b_1)_++g(b_2)_+$。
+取平均得一致 $O_v(1)$ 界：由弱收敛到无原子的正密度，
+两区间质量均有正下界，且对区间中心一致。
+这样也排除了在 $1/2$ 端点的质量积聚。
+
+\subsection{所有阶数与正负两部的共同极限}
+对 $k\ge0$，在 $[0,1/2]^k$ 上定义测度：遍历小素数的所有互异有序
+$k$ 元组，每组取权 $U_+(S)\mu_D(S)$。
+用 $U_-$ 定义负部对应测度；再在 $[0,1/2]^{k+1}$ 上取
+$(C_b(S))_\pm\mu_D(S)\theta_q$ 定义两种带标记的测度，把 $b$ 放在首坐标。
+这些定义均不除以阶乘。四种测度对各阶的质量除以 $k!$ 后求和恰为一。
+逐阶应用紧性并作对角选择，可让所有阶数及正负部同时取弱极限；
+亦可用一个共同的更细超滤子。无标记的零阶测度只是标量质量。
+
+记 $\mu=\mu_{(0,1/2)}$，$d\nu(b)=db/(1-b)$（$0<b<1/2$）。
+将各极限分别对照 $\prod_i dx_i/x_i$ 和
+$d\nu(b)\prod_i dx_i/x_i$ 取其绝对连续部分的密度。
+无标记密度记为 $P,N$，有标记的正部密度记为 $C_b$。
+由两条质量损失估计，有标记的负部测度消失，且 $|S|\ge2$ 时 $P(S)=0$。
+在有限置换群上平均后取对称代表。特别地，
+\[
+       V=P-N,\qquad p(x)=P(\{x\}),\quad d(x)=V(\{x\}),\quad
+       g(b)=C_b(\varnothing).
+\]
+一般并不能把 $p$ 当成 $d_+$。下文须保留这一区别。
+
+上述单原子估计说明，无标记正部的一阶极限全部绝对连续。
+对固定 $v>0$，$d(x_p)_+$ 的界给出 $[v,1/2]$ 上的一阶测度受单原子素数测度
+的固定倍数支配。用支撑在 $(v,1/2]$ 中的非负连续函数测试，并令素数测度趋向
+$dx/x$，可得该区间内绝对连续，且 $1/2$ 处无原子。
+又可用零点处的连续截断和两步尾部估计排除零点的原子。
+因此 \eqref{eq:nontrivial} 给出
+\begin{equation}\label{eq:retained}
+        P(\varnothing)+\int_0^{1/2}p(x)\,\frac{dx}{x}\ \ge\ \tfrac12 .
+\end{equation}
+在另一方向，先截取四个质量级数的任意固定有限前缀，
+在紧立方体上取弱极限并舍掉奇异部分，再对前缀取上确界。
+得到
+\[
+ \int(P+N)\,d\mu+\int C_b\,d\mu\,d\nu(b)\le1.
+\]
+结合 \eqref{eq:retained}，从 $\int P\,d\mu$ 中扣除 $\int N\,d\mu$，
+得到下列第一项不等式：
+\begin{equation}\label{eq:limit-budget}
+        \int V\,d\mu\ \ge\ \int C_b\,d\mu\,d\nu(b),\qquad
+        \int|V|\,d\mu+\int C_b\,d\mu\,d\nu(b)<\infty .
+\end{equation}
+不曾交换无穷有号和与弱极限，也不要求 $P,N$ 的支撑不交。
+
+\subsection{把水平条件和阶数约束传给极限}
+只在乘积盒内部的开集使用这些等式与不等式。先用该开集内紧支撑的
+连续函数测试；检验不等式时选非负测试函数。一项若定义在子包上，
+则把相应有序测度与各缺失坐标上的单原子测度相乘，再把坐标恢复到原顺序。
+附加的小坐标取权 $w_p$，附加标记取权 $\theta_q$。在测试支撑投影上，
+这些测度质量有界，并趋于相应参考测度。可用在投影上为一的连续截断，
+并将连续函数逼近为有限个积函数的和，得到乘积测度的收敛。
+
+这种写法可能引入有限模型原先排除的碰撞。每个新增碰撞至少涉及一个
+附加坐标；在所考察的紧集上，其最大点质量趋于零。
+先在该坐标求和，再利用其他坐标测度的有界质量，每个坐标对的误差为 $o(1)$；
+坐标对只有有限个。等价地，也可先在开集强制互异，再在极限中剔除对角线，
+因为对角线对参考测度为零。一个奇异测度与附加坐标上的参考测度作张量积后仍奇异。
+相对于固定参考测度取绝对连续部分，是线性且保正的操作；
+若要传递不等式，对两有号侧的局部非负差应用它，便得到相应的密度关系。
+该论证为局部的，可经可数穷尽去除各紧截断。若严格不等式中有变化的
+$\delta$，先固定正余量，再沿序列让余量趋零。
+
+对 $s(S)>1$ 和 $s(S)>b$ 上的子包交错和应用此程序，得 $V$ 的水平为一，
+并得几乎处处的 $b$ 对应的 $C_b$ 有水平 $b$。
+由 Fubini 定理和可数性，后者可以对所有阶数同时成立。
+按第~\ref{sec:upper} 节的方式，忽略较大原子，把核延拓到正半轴。
+对 $C_b$，水平恒等式还说明忽略大于 $b$ 的原子：含此原子的子包的
+莫比乌斯系数均为零。在 $\sigma$-有限乘积中沿坐标投影拉回各例外零测集，
+再反演有限和即可得出结论。以下关系在各自所示区域上几乎处处成立：
+\begin{align}
+ C_b(\{x\})&\ge d(x) &&(0<x<b<1/2),\label{down:one}\\
+ P(\varnothing)&\le\sum_{i=1}^k g(b_i)
+       &&\left(\sum_{i=1}^k b_i>1\right),\label{down:empty}\\
+ p(x)&\le\sum_{i=1}^k g(b_i)
+       &&\left(b_i<x\ \text{\normalfont  对所有 }i,\quad \sum_{i=1}^k b_i>x\right).
+       \label{down:many}
+\end{align}
+这里 $k$ 为任意固定正整数。对于 \eqref{down:one}，给单原子包添加一个
+大素数，所得余量为 $1-x+b$。对于 \eqref{down:empty} 和
+\eqref{down:many}，分别给空包或单原子包添加 $k$ 个互异大素数。
+后一情形每个修正核忽略单原子，因为 $b_i<x$。
+严格不等式保证在每个固定的紧子区域上，序列指标充分大时，包均允许。
+有限阶段，后两项检验给出 $U_+(S)\le\sum_i(C_{b_i}(\varnothing))_+$，
+第一项则保留有号的单原子值 $U(\{x\})$。因此后两项左侧出现 $P$，
+而不是 $V_+$。这些关系已足以导出矛盾。

@@ -1,0 +1,104 @@
+\section{Assigning the prime labels}\label{sec:labels}
+The remaining task is to assign primes to rows. Regard a row and
+a free prime as vertices on opposite sides of a bipartite graph.
+Their degrees are prescribed within each class. Two different rows
+carrying the same pair of primes could both contribute to the count
+of a long divisor. We first remove multiple edges within each class,
+then use Lemma~\ref{l:graph} to prevent repeated pairs involving a
+free prime across classes.
+
+Work simultaneously with all classes at one threshold $t$, keeping
+the rounded bulk and all bases fixed. Each new row $i$ has prescribed
+free degree $k_i\in\{K,K+1\}$, and the free prime $p$ must have degree
+$m_p$ within each separate class (here $m_p$ is for that class).
+Write
+\[
+ N_u=\sum_{i\text{ in class }u}k_i
+      =\sum_{p\in\calG}m_p\asymp_t XV_t/u.
+\]
+A finite bipartite multigraph with these degrees can be formed by
+matching the $N_u$ stubs on each side. Suppose an edge $(i,p)$ has
+multiplicity at least two. Exclude all edges $(j,r)$ with $j$ already
+adjacent to $p$ or $r$ already adjacent to $i$. Counting multiplicities,
+the first exclusion costs at most $m_p(K+1)$ and the second at most
+$(K+1)\max_r m_r$. Their sum is $o(N_u)$ uniformly in the class:
+$m_r=O_t(T/r)$, $N_u\asymp_t T$ and $r>X^{1-t/2}$.
+For a nonexcluded edge $(j,r)$, remove one copy of $(i,p)$ and
+one of $(j,r)$, and insert $(i,r),(j,p)$, which were absent. This
+preserves all degrees and decreases the sum of $(m-1)_+$ over
+edge multiplicities $m$. Iteration terminates with a simple graph.
+
+\begin{lemma}\label{l:graph}
+The simple realizations can be chosen so that each pair of distinct
+primes at least one of which is free occurs together in at most one
+new rough row across all classes at this threshold.
+\end{lemma}
+
+\begin{proof}
+Write $F_i$ for the set of the base primes of row $i$ together with
+its assigned free primes. These two sets are disjoint, and $|F_i|\le B$
+for a fixed $B=O_t(1)$: the base is at most $X$ with primes exceeding
+$X^t$ and at most $K+1$ labels are adjoined. In this argument $B$
+is a row-size bound, not the parameter of the input packet law.
+
+Let $D$ be the largest number of new rows containing any one free
+prime, and $M$ the largest number containing any one prime. Both
+numbers are fixed by the demands and bases, regardless of the simple
+realization. For each prime $X^t<p\le X$ the number of new rows containing it
+in class $u$ is at most $M_p$: for a free prime it is $M_p-B_p$ by
+construction, and for a nonfree prime it is $M_p-B_p$ by the exact
+base equations of Section~\ref{sec:round}. Thus the total number
+of new rows containing $p$ is at most $X/p+1$. Indeed the original
+classes were disjoint subsets of a single interval and their
+counts $M_p$ count only rows divisible by $p$. We obtain
+\[
+ D\ll_t X^{t/2},\qquad M\ll_t X^{1-t},\qquad
+ \frac{2B^2DM}{N_u}\ll_t uX^{-t/2}\log X=o(1),
+\]
+uniformly in $u$ (if $t=\beta$, $u=1$; if $t=\tau$,
+$u\le X^\alpha$ with $\alpha<\tau/2$).
+
+Among all simple realizations with the specified degrees, minimize
+the number of choices of two distinct new row indices and an
+unordered pair of distinct primes they share, at least one free.
+Suppose a repeated pair $\{p,q\}$ occurs in row $i$, with $p$ free.
+For each prime $s$ put
+$\mathcal N(s)=\bigcup_{a:s\in F_a}F_a$, the closed neighborhood
+taken across \emph{all} classes of the threshold. Consider the
+$N_u$ free incidences $(j,r)$ in the class of $i$. Exclude those
+satisfying either
+\[
+ F_j\cap\mathcal N(p)\ne\varnothing
+ \quad\text{or}\quad r\in\bigcup_{s\in F_i}\mathcal N(s).
+\]
+The first condition concerns at most $BD$ primes of
+$\mathcal N(p)$; each appears in at most $M$ rows and each row
+has at most $B$ free incidences. It excludes at most $B^2DM$
+incidences. For the second condition, the indicated union contains
+at most $B^2M$ primes, of which a free one appears in at most
+$D$ incidences. This excludes at most $B^2DM$ more. For large $X$
+the union cannot exhaust the class, by the uniform bound just proved.
+
+Take a remaining edge and exchange labels $p$ and $r$, so that
+$F_i$ loses $p$ and gains $r$, while $F_j$ loses $r$ and gains $p$.
+The closed neighborhoods guarantee $i\ne j$, $p\notin F_j$,
+and $r\notin F_i$. The switch uses free labels only and preserves
+row degrees, bases and all class totals. A new pair in row $i$ must
+involve $r$ and an old prime of $F_i$, and a new pair in row $j$
+must involve $p$ and an old prime of $F_j$. The exclusions ensure
+that neither pair existed in \emph{any} old row. Furthermore no
+pair newly formed in one switched row is also in the other switched
+row: after the switch the moved prime occurs only in its new row
+among $i,j$. Thus no duplicate is created. The old duplicated pair
+involving $p$ in row $i$ is removed from that row, so the objective
+strictly decreases, a contradiction.
+\end{proof}
+
+Any divisor greater than $X$ of a new rough product contains a free
+prime and a second distinct prime: the base and every individual prime
+are at most $X$, and the row is squarefree. By Lemma~\ref{l:graph}
+each such divisor occurs in at most one new rough row at this threshold.
+The joint bulk bound of Section~\ref{sec:round} therefore gives
+$O_t(1)$ over all classes of this threshold, and the short counts
+remain exact. The two threshold realizations are independent even
+if their sets of free primes overlap.

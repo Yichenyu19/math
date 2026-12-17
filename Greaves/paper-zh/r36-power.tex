@@ -1,0 +1,177 @@
+\section{允许素数幂的整数概率定律}\label{sec:powers}
+为构造精确计数，先用一个概率分布实现短模数整除表，包括非平方自由模数。
+该分布还须在随后用于修补整数计数的行上保留足够的质量。
+
+\begin{proposition}\label{p:powers}
+存在绝对常数 $B<\infty$、$0<\delta<1/20$ 和 $c_*>0$，
+使得对每个充分大的整数 $D$，存在正整数 $A$ 上的概率定律，满足
+\begin{equation}\label{eq:powerlaw}
+ P^+(A)\le D,\qquad A\le D^B,\qquad
+ \omega(A)-\log_D A>1+\delta,\qquad
+ \Pr(d\mid A)=\frac1d\quad(1\le d\le D).
+\end{equation}
+前三项在整个支撑上成立。这里 $P^+$ 表示最大素因子，约定 $P^+(1)=1$；
+$\omega$ 计数不同的素因子。此外，令 $Y=(\log D)^8$，则只要
+$1\le\ell\le D$ 且 $u,v$ 是满足 $Y<u,v\le2Y$ 和 $(uv,\ell)=1$ 的不同素数，就有
+\begin{equation}\label{eq:reserve}
+ \Pr(A=\ell uv)\ge \frac{c_*}{\ell uv(\log D)^2}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\textit{平方满部分的初始定律。}
+记 $\operatorname{rad}(t)=\prod_{p\mid t}p$，并置
+\[
+ h(t)=t\operatorname{rad}(t),\qquad
+ m_p=\lfloor\log_p D\rfloor-1\quad(p\le\sqrt D),\qquad
+ Q_D=\prod_{p\le\sqrt D}p^{m_p},
+\]
+其中以 $p$ 为指标的乘积均遍历素数。取 $Q_D$ 的正因子 $t$ 并令 $H=h(t)$。
+在素数 $p$ 处，此映射将 $t$ 中的指数 $0$ 变为 $0$，将指数 $e\ge1$ 变为 $e+1$。
+因此 $h(u)\mid h(t)$ 当且仅当 $u\mid t$。映射 $h$ 给出 $Q_D$ 的因子与
+每个素数幂因子均至多为 $D$ 的平方满整数（包括 $1$）之间的双射。
+事实上，这类整数中指数 $j\ge2$ 必意味着 $p\le\sqrt D$，并对应于 $j-1\le m_p$。
+
+独立选取 $t$ 的指数 $E_p$。对 $0\le e\le m_p$，规定 $\Pr(E_p\ge e)=f_p(e)$，
+其中 $f_p(0)=1$，$e\ge1$ 时 $f_p(e)=p^{-(e+1)}$。
+指数 $e<m_p$ 的概率为 $f_p(e)-f_p(e+1)$，而 $m_p$ 的质量为 $f_p(m_p)$。
+这些质量均非负，且望远镜求和为一。记所得 $t$ 的概率为 $W_D(t)$，则每个 $u\mid Q_D$ 都满足
+\[
+ \sum_{\substack{t\mid Q_D\\u\mid t}}W_D(t)
+    =\prod_{p\le\sqrt D} f_p(v_p(u))=\frac1{h(u)}.
+\]
+在每个可取指数处，局部原子质量都介于 $(1-1/p)f_p(e)$ 与 $f_p(e)$ 之间：
+未达最大指数时，相邻尾概率之比在 $e\ge1$ 时为 $1/p$，在 $e=0$ 时为 $1/p^2$。
+令 $c_M>0$ 为初等 Mertens 下界 $\prod_{p\le D}(1-1/p)\ge c_M/\log D$ 中的绝对常数，则
+\begin{equation}\label{eq:initial-power-weight}
+ \frac{c_M}{h(t)\log D}\le W_D(t)\le\frac1{h(t)}
+ \qquad(t\mid Q_D).
+\end{equation}
+
+\medskip
+\noindent\textit{截断并同时修补各矩。}
+删除满足 $h(b)>D^8$ 的状态 $b\mid Q_D$。对每个被删状态 $b$ 和每个 $t\mid Q_D$，
+定义有号修补列
+\[
+ K_D(b,t)=\sum_{\substack{a\mid b, h(a)\le D^2\\t\mid a}}
+                     \mu(a/t),
+\]
+其中 $\mu$ 是通常的整数 Möbius 函数。由于 $t\mid a$ 蕴含 $h(t)\mid h(a)$，
+当 $h(t)>D^2$ 时此列为零，且 $|K_D(b,t)|\le\tau(b)$，其中 $\tau(b)$ 是 $b$ 的因子数。
+对 $u\mid Q_D$ 且 $h(u)\le D^2$，有
+\[
+ \sum_{\substack{t\mid Q_D\\u\mid t}} K_D(b,t)
+ =\sum_{\substack{a\mid b, h(a)\le D^2}}
+      \ \sum_{u\mid t\mid a}\mu(a/t)
+ =\mathbf 1_{u\mid b}.
+\]
+在内和中，若 $u\mid a$，作代换 $r=a/t$ 得 $\sum_{r\mid a/u}\mu(r)$，
+它在 $a=u$ 时为一，其他情形为零；若 $u\nmid a$，内和为空。
+因此修补后的权重
+\[
+ F_D(t)=\mathbf 1_{h(t)\le D^8}W_D(t)
+       +\sum_{\substack{b\mid Q_D\\h(b)>D^8}} W_D(b)K_D(b,t)
+       \qquad(t\mid Q_D)
+\]
+恢复了各被删状态的矩贡献，从而保持较小范围内的全部原矩：
+\begin{equation}\label{eq:statemom}
+ \sum_{\substack{t\mid Q_D\\u\mid t}} F_D(t)=\frac1{h(u)}
+ \qquad(u\mid Q_D,\ h(u)\le D^2).
+\end{equation}
+
+下面估计尾部，以保证这些有号修补不破坏非负性。每个正整数 $t$ 都能唯一地分解为
+$t=a^2b$，其中 $b$ 平方自由。由 $b\mid\operatorname{rad}(t)$ 知 $(ab)^2=tb\le h(t)$，
+特别地，
+\[
+ \sum_{t\ge1} h(t)^{-5/8}
+ \le \sum_{a,b\ge1} a^{-5/4} b^{-5/4}<\infty.
+\]
+使用初等因子上界 $\tau(t)\ll_\varepsilon t^\varepsilon$。
+其证明是：对素数 $p\ge2^{1/\varepsilon}$，每个指数 $e$ 都满足
+$e+1\le2^e\le p^{\varepsilon e}$；剩余有限个小素数只贡献有界乘积，
+各因子可取 $\sup_{e\ge0}(e+1)/p^{\varepsilon e}$。
+令 $\varepsilon=1/24$，使用 $t\le h(t)$ 和 $W_D(t)\le1/h(t)$，得到
+\begin{equation}\label{eq:power-repair-tail}
+ \sum_{\substack{t\mid Q_D\\h(t)>D^8}}\tau(t)W_D(t)
+ \ll
+ D^{-8/3}\sum_{t\ge1} h(t)^{-5/8}
+ \ll D^{-8/3}.
+\end{equation}
+这是因为被删状态满足 $D^{8/3}<h(t)^{1/3}$，且 $1/24-1+1/3=-5/8$。
+此估计不需要对任何单个整除事件条件化。
+
+各状态的绝对修补量均由~\eqref{eq:power-repair-tail} 控制；在 $h(t)\le D^2$ 以外为零，
+在该范围内则因 $W_D(t)\ge c_M/(D^2\log D)$ 且
+$D^{-8/3}=o(1/(D^2\log D))$，对充分大的 $D$ 一致地至多为 $W_D(t)/2$。
+故 $F_D$ 非负，支撑于 $h(t)\le D^8$，并满足
+\begin{equation}\label{eq:power-state-reserve}
+ F_D(t)\ge \frac{c_M}{2h(t)\log D}
+ \qquad(t\mid Q_D,\ h(t)\le D^8).
+\end{equation}
+由~\eqref{eq:statemom} 的 $u=1$ 情形知总质量为一。
+等价地，对每个 $s\le D^2$ 且各素数幂因子均至多为 $D$ 的平方满测试数，
+所得 $H$ 满足 $\Pr(s\mid H)=1/s$。
+
+\medskip
+\noindent\textit{条件素数组与精确混合矩。}
+给定支撑中的 $H=h(t)$，从不超过 $D$ 的素数中删去其素因子。
+被删素数的乘积满足命题~\ref{p:law} 的条件：由于 $H$ 平方满，
+$\operatorname{rad}(H)^2\mid H$，且 $\operatorname{rad}(H)\le D^4$。
+在剩余素数上取
+\[
+ \theta_p=\begin{cases}
+ (p+1)^{-1},&p\le\sqrt D,\\
+ p^{-1},&p>\sqrt D.
+ \end{cases}
+\]
+利用命题~\ref{p:law} 对删除集合及概率参数的一致性，在这些素数中选取一个素数组 $T$。
+可假设 $B_0\ge3$。置 $A=H\prod_{p\in T}p$。
+此乘积与 $H$ 互素，故两部分的素数个数和对数大小分别相加。
+$H$ 的各素数幂因子至多为 $D$，所以 $\log_DH\le\omega(H)$。
+结合 $H\le D^8$ 和素数组的严格上界，即得~\eqref{eq:powerlaw} 的各项支撑结论，
+其中取 $B=B_0+8$。
+
+为计算整除矩，写 $d=sr$，其中 $s$ 是 $d$ 的平方满部分，$r$ 是恰以一次幂出现的素数的乘积。
+则 $(s,r)=1$。记 $r_0=\prod_{p\mid r,\ p\le\sqrt D}p$。
+若 $d\mid A$，必有 $s\mid H$，因为平方自由的素数组不含 $H$ 的素因子。
+整除 $r$ 但不在 $H$ 中的素数必须出现在 $T$ 中；所需这些素数的乘积至多为 $d\le D$，
+可用命题~\ref{p:law} 精确计算其包含矩。对于 $p\mid r_0$，
+若 $H$ 中已有 $p$，便不再要求从素数组中选中 $p$，条件矩因此乘以 $1/\theta_p=1+p$。
+在状态空间中，$p$ 出现在 $H$ 中恰当 $p^2\mid H$。大于 $\sqrt D$ 的素数不会出现在 $H$ 中。
+于是
+\begin{align*}
+ \Pr(d\mid A)
+ &=\Bigl(\prod_{p\mid r}\theta_p\Bigr)
+   \mathbb E\!\left[\mathbf 1_{s\mid H}
+          \prod_{p\mid r_0}(1+p\mathbf 1_{p^2\mid H})\right]\\
+ &=\Bigl(\prod_{p\mid r}\theta_p\Bigr)
+      \sum_{a\mid r_0}\frac{a}{s a^2}
+ =\frac1s\Bigl(\prod_{p\mid r}\theta_p\Bigr)
+      \prod_{p\mid r_0}(1+1/p)
+ =\frac1d .
+\end{align*}
+在展开的每项中，$sa^2$ 平方满，且 $sa^2\le d^2\le D^2$。
+它的各素数幂因子至多为 $D$：来自 $s$ 的因子整除 $d$，来自 $a$ 的因子是不超过 $\sqrt D$
+的素数的平方，而 $(s,a)=1$。所以第二行只使用了~\eqref{eq:statemom} 实际保留的矩。
+
+\medskip
+\noindent\textit{修补用整数的两重预留。}
+按同样方式写 $\ell=sr$，其中 $s$ 平方满、$r$ 由恰出现一次的素数组成。
+取状态 $H=s\le D$，素数组则由 $r$ 的素因子及 $u,v$ 组成。
+新加入的两个素数不同，且均与 $\ell$ 互素，故该组不含 $H$ 的素因子，乘积为 $ruv$。
+$D$ 充分大时，$2Y\le D^{1/8}$。$r$ 的素数的总对数大小至多为一，且对余量的贡献各自非负。
+加入 $u,v$ 后，对数大小至多 $1+1/4<B_0$，余量至少为 $2-1/4>1+\delta$，所以该组是允许的。
+
+在任一保留下来的素数集 $P$ 上，素数组 $T$ 的独立模型质量为
+\[
+ \prod_{p\in P}(1-\theta_p)
+ \prod_{p\in T}\frac{\theta_p}{1-\theta_p}
+ \ge \frac{c_M}{(\log D)\prod_{p\in T}p}.
+\]
+第一个乘积不小于完整的 Mertens 乘积，而第二个乘积的各优势比至少为 $1/p$。
+素数包定律提供的质量至少是这个质量的 $\alpha$ 倍。
+再乘状态预留~\eqref{eq:power-state-reserve}，知联合选择
+$H=s$、$\prod_{p\in T}p=ruv$ 的质量至少为 $\alpha c_M^2/(2\ell uv(\log D)^2)$。
+$A$ 的分布是非负联合定律的推前，因此它在 $\ell uv$ 处的质量至少为该次联合选择的质量。
+取 $c_*=\alpha c_M^2/2$ 即证~\eqref{eq:reserve}。
+\end{proof}

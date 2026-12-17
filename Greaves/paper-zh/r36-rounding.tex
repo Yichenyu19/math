@@ -1,0 +1,198 @@
+\section{通过整数修补取得精确的有限整除表}
+\label{sec:guard-rounding}
+
+置 $L=\log D$、$Y=L^8$ 及 $X=\lceil D L^{50}\rceil$。
+由命题~\ref{p:powers}，存在绝对常数 $\lambda>0$，使得对所有充分大的 $D$，
+正整数 $A$ 上有一有限概率定律，满足
+\begin{equation}\label{round:law}
+ \PP(d\mid A)=\frac1d\quad(1\le d\le D),\qquad
+ \PP(A=\ell uv)\ge\frac{\lambda}{\ell uv L^2}
+\end{equation}
+其中第二式适用于任意整数 $1\le\ell\le D$ 以及满足 $Y<u,v\le2Y$、
+$\gcd(\ell,uv)=1$ 的任意两个不同素数 $u,v$；$\lambda$ 不依赖 $D$ 或这三个数。
+先只使用该定律的支撑值构造长度为 $X$ 的列表，使每个 $1\le d\le D$
+恰整除 $\lfloor X/d\rfloor$ 项。这个阶段允许数值重复。
+
+修正按约数的大小呈三角形结构。每次将 $d$ 处的计数调高或调低一，
+只可能同时影响 $du,dv,duv$ 三处，其中 $u,v$ 是辅助素数。
+比 $d$ 小的计数不变，因此可以按从小到大的次序依次修正。
+困难在于，每当需要删去某个整数时，都要保证列表里还有足够的副本。
+
+\paragraph{带预留的样本。}
+独立抽取 $X$ 次。我们断言，可选择同时满足以下两项的样本：
+\begin{align}
+ \left|\#\{\text{\normalfont 能被 }d\text{\normalfont  整除的项}\}-\lfloor X/d\rfloor\right|
+    &\le L\sqrt{X/d} && (1\le d\le D),
+       \label{round:sample}\\
+ \#\{\text{\normalfont 等于 }\ell uv\text{\normalfont  的项}\}
+    &\ge\frac{\lambda X}{8\ell Y^2L^2}
+       &&(\ell,u,v\text{\normalfont  如 }\eqref{round:law}\text{\normalfont  所述}).
+       \label{round:reserve}
+\end{align}
+事实上，设 $Z$ 是均值为 $\mu>0$ 的二项计数，则在 $0\le s\le1$ 时，
+$\E e^{s(Z-\mu)}$ 与 $\E e^{-s(Z-\mu)}$ 都至多为 $e^{\mu s^2}$。
+这是由独立性、$1+x\le e^x$ 及 $e^{\pm s}-1\mp s\le s^2$ 得到的。
+令 $s=t/(2\mu)$，便知对 $t\le2\mu$，任一方向上至少为 $t$ 的偏差，其概率不超过
+$e^{-t^2/(4\mu)}$。对整除计数取 $\mu=X/d$、$t=L\sqrt{\mu}/2$。
+由于 $\mu\ge L^{50}$，剩余一半容许误差足以吸收从 $\mu$ 改为 $\lfloor\mu\rfloor$ 的差。
+等于 $\ell uv$ 的项数的期望满足
+\[
+ \mu\ge\frac{\lambda X}{4\ell Y^2L^2}
+      \ge\frac{\lambda}{4}L^{32}.
+\]
+该计数低于其均值一半的概率至多为 $e^{-\mu/16}$。
+特别地，$D$ 充分大使 $\mu\ge L^2$ 后，每个模数的两侧尾概率及每个预留失败的概率均至多为 $e^{-L^2/16}$。
+这些概率的总和至多为
+\[
+ \bigl(2D+D(\lfloor 2Y\rfloor+1)^2\bigr)e^{-L^2/16}=o(1).
+\]
+故可从定律的支撑中取得所需样本。
+
+\paragraph{修补列。}
+令 $\mathbf v(n)=(\mathbf 1_{m\mid n})_{1\le m\le D}$。
+对 $1\le d\le D$ 和满足 $Y<u,v\le2Y$、$\gcd(d,uv)=1$ 的不同素数 $u,v$，
+定义一个有号整数操作：对每个 $\ell\mid d$，加入 $\mu(d/\ell)$ 份 $\ell uv$，
+其中 $\mu$ 是通常的 Möbius 函数，负数表示删除。它对整除计数的改变量为列向量
+\begin{equation}\label{round:move}
+ B(d;u,v)=\sum_{\ell\mid d}\mu(d/\ell)\,\mathbf v(\ell uv).
+\end{equation}
+此列在 $d,du,dv,duv$ 中不超过 $D$ 的位置取值为 $1$，在其余位置为零。
+为证明这一点，置 $g=\gcd(m,uv)$、$a=m/g$。由于对每个 $\ell\mid d$ 均有
+$\gcd(\ell,uv)=1$，条件 $m\mid\ell uv$ 等价于 $a\mid\ell$。
+若 $a\nmid d$，该行取值为零；否则取值为
+\[
+ \sum_{a\mid\ell\mid d}\mu(d/\ell)
+   =\sum_{j\mid d/a}\mu(j)=\mathbf 1_{a=d}.
+\]
+$a=d$ 等价于对某个 $q\mid uv$ 有 $m=dq$：
+反向蕴涵中，由 $d$ 与 $uv$ 互素，得到 $\gcd(dq,uv)=q$。
+这证明了有关四个位置的断言。
+
+可借助引理~\ref{lem:dyadic-primes} 选取修补素数对。
+
+\paragraph{选取素数对。}
+令 $N=\lceil Y/(100\log Y)\rceil$。对每个 $d\le D$，都能找到两个互不相交的、各含 $N$
+个合格素数的集合，且关于 $d$ 一致。
+事实上，以上估计在 $(Y,2Y]$ 中给出至少 $Y/(10\log Y)$ 个素数；
+由于不能使用整除 $d$ 的素数，排除的素数至多为 $\omega(d)\le L/\log2$ 个。
+由 $L=o(Y/\log Y)$，当 $D$ 充分大时至少还剩 $2N$ 个合格素数。
+将两组分别标记为 $u_0,\ldots,u_{N-1}$ 和 $v_0,\ldots,v_{N-1}$。
+
+若要分配 $M$ 次操作，对 $0\le i<M$ 写 $i=aN+b$，其中 $0\le b<N$，
+第 $i$ 次使用 $(u_b,v_{(b+a)\bmod N})$。
+在任何从 $N$ 的倍数起始、长度为 $N$ 的连续指标块内，每个素数至多出现一次，
+末尾不完整的块亦如此。在任何从 $N^2$ 的倍数起始、长度为 $N^2$ 的块内，每个素数对至多出现一次：
+左下标确定 $b$，再由右下标确定 $a\bmod N$。
+由唯一分解及两组不交，乘积 $uv$ 也唯一确定这个素数对。
+故每个素数和每个乘积的出现次数分别至多为
+\begin{equation}\label{round:loads}
+ \lfloor M/N\rfloor+1\qquad\text{\normalfont 和}\qquad
+ \lfloor M/N^2\rfloor+1.
+\end{equation}
+
+\paragraph{逐行修补。}
+按 $d=1,\ldots,D$ 的次序处理。令 $m_d$ 等于目标计数 $\lfloor X/d\rfloor$ 减去
+第 $d$ 行当前的有号计数。按上述规则执行 $|m_d|$ 次符号为 $\operatorname{sgn}(m_d)$
+的修补操作。每次操作在乘上符号以前使第 $d$ 行增加一，并且不改变任何更靠前的行。
+特别地，由于初始列表长度为 $X$，有 $m_1=0$。
+中间重数暂视为有号整数，最后再核查其非负性。
+
+为估计改变量，置
+\[
+ F(t)=2L\sqrt{X/t}\quad(t>0),\qquad J=\lceil6L\rceil .
+\]
+$D$ 充分大时，$\lceil2Y\rceil\le D$。故每个至多为 $D\lceil2Y\rceil^2$ 的正整数都至多有
+$J$ 个不同的素因子，因为它至多为 $D^3$，且 $2^{\omega(n)}\le n$、$\log2\ge1/2$。
+我们归纳证明
+\begin{equation}\label{round:ind}
+ |m_d|\le F(d)\qquad(1\le d\le D).
+\end{equation}
+影响第 $d$ 行的更早一行必为 $d/p$，其中 $p\mid d$ 为修补素数；
+或为 $d/(pq)$，其中 $p,q\mid d$ 为不同的修补素数。
+固定 $p$ 或乘积 $pq$ 后，相应的前驱行唯一。
+故在至多 $J$ 个素数和 $J^2$ 个有序对上求和可覆盖全部更早贡献。
+由于 $F(d/p)=F(d)\sqrt p$、$F(d/(pq))=F(d)\sqrt{pq}$，
+由~\eqref{round:loads} 与归纳假设知，这些贡献的绝对值总和至多为
+\begin{equation}\label{round:parent-budget}
+ F(d)\left(\frac{J\sqrt{2Y}}{N}
+             +\frac{J^2(2Y)}{N^2}\right)+J+J^2.
+\end{equation}
+当 $L$ 充分大时，$J\le7L$，且由 $\log Y=8\log L\le8L$ 得 $N\ge L^7/800$。
+括号内第一项至多为 $11200/L^2$，当 $L\ge300$ 时不超过 $1/8$；第二项为第一项的平方。
+因此括号内总和至多为 $1/4$。又由 $X/D\ge L^{50}$ 得
+$J+J^2\le50L^2\le F(D)/4\le F(d)/4$。
+于是~\eqref{round:parent-budget} 至多为 $F(d)/2$，
+再加上~\eqref{round:sample} 中至多为 $F(d)/2$ 的初始差额，得到~\eqref{round:ind}。
+
+\paragraph{重数非负。}
+设某个整数值 $n$ 被操作改变，并固定一次操作给出的表示 $n=\ell_0u_0v_0$。
+它满足 $1\le\ell_0\le D$ 及~\eqref{round:law} 中的修补素数条件，
+因此可用~\eqref{round:reserve}。对任何参与修补的表示 $n=\ell uv$，
+仅在步骤 $d=j\ell$ 才会通过该表示使用列 $\mathbf v(n)$，且每次操作使用系数的绝对值至多为一。
+由~\eqref{round:ind}，通过该表示的绝对使用量之和至多为
+\[
+ \sum_{1\le j\le D/\ell} F(j\ell)
+ \le 2L\sqrt{X/\ell}\,2\sqrt{D/\ell}
+ =\frac{4L\sqrt{XD}}{\ell}.
+\]
+这里用了 $\sum_{j=1}^k j^{-1/2}\le2\sqrt{k}$，它可由
+$j^{-1/2}\le2(\sqrt j-\sqrt{j-1})$ 求和得到。
+由于 $n\le4DY^2$，整除 $n$ 的修补素数至多形成 $J^2$ 个有序对。
+相应的 $\ell$ 由这一对确定，而且每个此类表示都满足 $\ell_0\le4\ell$，
+因为两个修补素数的乘积均在 $(Y^2,4Y^2]$ 中。
+因此即使把增加与删除都按绝对值计算，$n$ 的总使用量也至多为
+\begin{equation}\label{round:stock-budget}
+ \frac{16J^2L\sqrt{XD}}{\ell_0}
+   \le\frac{\lambda X}{8\ell_0Y^2L^2},
+\end{equation}
+右端不等式对充分大的 $D$ 成立。约去 $\ell_0$ 后，该式来自
+\[
+ 128J^2LY^2L^2\sqrt{D/X}
+ \le 6272L^{21}L^{-25}=6272L^{-4}\le\lambda .
+\]
+故每个被操作改变的值在初始样本中已经出现，累积的有号改变量仍使其重数非负。
+其他值的重数保持不变。按这些重数写成列表，即得所需精确计数和原长度 $X$，
+后者也就是修正后 $d=1$ 处的计数。这里没有对 $d>D$ 的计数作出断言。
+
+\section{整数互异与尺寸条件}\label{sec:exact-pad}
+\label{sec:r36-padding}
+
+取命题~\ref{p:powers} 的支撑结论中的常数 $B,\delta$。固定整数 $R\ge2$ 且 $B+4\le R$。
+修补后列表中的每一项 $m_i$ 仍在该定律的支撑中，故 $m_i\le D^B$，
+$\omega(m_i)-\log_Dm_i>1+\delta$，且全部素因子不超过 $D\le X$。
+以 $1\le i\le X$ 标记各项，使相同数值的不同出现位置也分别处理。
+
+置 $\epsilon=\delta/4$、$\eta=\epsilon/(8(R+1))$ 和 $U=\lfloor X^{R-\epsilon}\rfloor$。
+从 $(X^{1+\eta},2X^{1+\eta}]$ 中取 $RX$ 个不同素数作为公共池。
+由于 $R$ 和 $\eta>0$ 固定，供给估计保证 $X$ 充分大时可取到这么多素数。
+给第 $i$ 项分配池中尚未用过的 $j_i$ 个素数，其中 $j_i=\max(1,R-\omega(m_i))$；
+由 $1\le j_i\le R$ 可知此分配可行。记 $M_i$ 为 $m_i$ 与这 $j_i$ 个素数的乘积。
+
+记 $s_i=\log_Xm_i$，则 $s_i\le B$ 且 $\omega(m_i)\ge s_i+1+2\epsilon$。
+$X$ 充分大时，池中素数均不超过 $X^{1+2\eta}$，且 $2\eta j_i\le\epsilon/4$。
+若 $R-\omega(m_i)\ge1$，则 $s_i+j_i\le R-1-2\epsilon$；
+否则 $j_i=1$，故 $s_i+j_i\le R-3\le R-1-2\epsilon$，其中用了 $\epsilon<1$。
+因此
+\[
+ M_i\le X^{R-1-7\epsilon/4}.
+\]
+再从区间
+\[
+ \left(\frac{U}{2M_i},\frac{U}{M_i}\right]
+\]
+中为每行选一个素数 $q_i$。
+充分大的 $X$ 满足 $U\ge X^{R-\epsilon}/2$，故左端点至少为
+$X^{1+3\epsilon/4}/4\ge X^{1+\epsilon/2}$，上端点至多为 $X^R$。
+二进区间的素数估计现在对每行一致提供超过 $(R+1)X$ 个选择：
+令 $y=U/(2M_i)$，下界为 $y/\log y$ 的常数倍且对充分大的 $y$ 一致；
+这里 $y\ge X^{1+\epsilon/2}$ 和 $\log y\le R\log X$。
+逐行选取 $q_i$，避开整个池及先前选取的 $q_i$；每一步所排除的素数均少于 $(R+1)X$ 个。
+
+所得 $a_i=M_iq_i$ 为正且两两不同，因为 $q_i$ 不整除任何其他 $a_j$。
+新素数都大于 $X\ge D$，故对每个 $1\le d\le D$，$d\mid a_i$ 当且仅当 $d\mid m_i$。
+此外 $\omega(a_i)=\omega(m_i)+j_i+1\ge R+1$，且 $a_i\le U\le X^{R-\delta/4}$。
+最后，由 $\log X/\log D\to1$，对固定的 $R$ 和充分大的 $D$ 有
+\[
+ X^{R-\delta/4}<D^{R-\delta/8}.
+\]
+取 $c=\delta/8$ 和 $R_0=\max(2,\lceil B+4\rceil)$，定理~\ref{t:main} 得证。

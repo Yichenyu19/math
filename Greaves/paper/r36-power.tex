@@ -1,0 +1,217 @@
+\section{A law on integers with prime powers}\label{sec:powers}
+The exact-count construction first realizes the short divisor table
+as a probability distribution, including nonsquarefree moduli.
+The distribution must also put enough mass on the rows used to correct
+the subsequent integer counts.
+
+\begin{proposition}\label{p:powers}
+There are absolute constants $B<\infty$, $0<\delta<1/20$, and $c_*>0$
+such that, for every sufficiently large integer $D$, there is a
+probability law on positive integers $A$ with
+\begin{equation}\label{eq:powerlaw}
+ P^+(A)\le D,\qquad A\le D^B,\qquad
+ \omega(A)-\log_D A>1+\delta,\qquad
+ \Pr(d\mid A)=\frac1d\quad(1\le d\le D).
+\end{equation}
+The first three assertions hold throughout the support. Here $P^+$
+is the largest prime factor, with $P^+(1)=1$, and $\omega$ counts
+distinct prime divisors. In addition, with $Y=(\log D)^8$,
+\begin{equation}\label{eq:reserve}
+ \Pr(A=\ell uv)\ge \frac{c_*}{\ell uv(\log D)^2}
+\end{equation}
+whenever $1\le\ell\le D$ and $u,v$ are distinct primes with
+$Y<u,v\le 2Y$ and $(uv,\ell)=1$.
+\end{proposition}
+
+\begin{proof}
+\textit{The initial law for the squarefull part.} 
+Write $\operatorname{rad}(t)=\prod_{p\mid t}p$ and put
+\[
+ h(t)=t\operatorname{rad}(t),\qquad
+ m_p=\lfloor\log_p D\rfloor-1\quad(p\le\sqrt D),\qquad
+ Q_D=\prod_{p\le\sqrt D}p^{m_p},
+\]
+where products indexed by $p$ run over primes. We work with positive
+divisors $t$ of $Q_D$ and take $H=h(t)$. At a prime $p$, the map from the
+exponent in $t$ to that in $H$ sends $0$ to $0$ and $e\ge1$ to $e+1$.
+Consequently $h(u)\mid h(t)$ if and only if $u\mid t$. The map $h$
+identifies the divisors of $Q_D$ with the squarefull integers all of
+whose individual prime-power factors are at most $D$, including $1$.
+Indeed, an exponent $j\ge2$ in such an integer implies
+$p\le\sqrt D$ and corresponds to $j-1\le m_p$.
+
+Choose the exponents $E_p$ of $t$ independently. For $0\le e\le m_p$
+prescribe $\Pr(E_p\ge e)=f_p(e)$, where $f_p(0)=1$ and
+$f_p(e)=p^{-(e+1)}$ for $e\ge1$. The probability of an exponent
+$e<m_p$ is $f_p(e)-f_p(e+1)$, and the mass at $m_p$ is $f_p(m_p)$.
+These masses are nonnegative, and their sum telescopes to one.
+Writing $W_D(t)$ for the resulting probability of $t$, for every
+$u\mid Q_D$ we have
+\[
+ \sum_{\substack{t\mid Q_D\\u\mid t}}W_D(t)
+    =\prod_{p\le\sqrt D} f_p(v_p(u))=\frac1{h(u)}.
+\]
+For every possible exponent, the local atom mass lies between
+$(1-1/p)f_p(e)$ and $f_p(e)$: below the top, the ratio of successive
+tails is $1/p$ for $e\ge1$ and $1/p^2$ for $e=0$.
+Let $c_M>0$ be an absolute constant in the elementary Mertens lower
+bound $\prod_{p\le D}(1-1/p)\ge c_M/\log D$. It follows that
+\begin{equation}\label{eq:initial-power-weight}
+ \frac{c_M}{h(t)\log D}\le W_D(t)\le\frac1{h(t)}
+ \qquad(t\mid Q_D).
+\end{equation}
+
+\medskip
+\noindent\textit{Truncation and simultaneous moment repair.} 
+We delete the states $b\mid Q_D$ with $h(b)>D^8$. For each deleted
+state $b$ and each $t\mid Q_D$, define the signed correction column
+\[
+ K_D(b,t)=\sum_{\substack{a\mid b, h(a)\le D^2\\t\mid a}}
+                     \mu(a/t),
+\]
+where $\mu$ is the ordinary integer M\"obius function. Since
+$h(t)\mid h(a)$ whenever $t\mid a$, the column is zero if $h(t)>D^2$.
+Also $|K_D(b,t)|\le\tau(b)$, where $\tau(b)$ counts the divisors of $b$.
+For $u\mid Q_D$ with $h(u)\le D^2$,
+\[
+ \sum_{\substack{t\mid Q_D\\u\mid t}} K_D(b,t)
+ =\sum_{\substack{a\mid b, h(a)\le D^2}}
+      \ \sum_{u\mid t\mid a}\mu(a/t)
+ =\mathbf 1_{u\mid b}.
+\]
+In the inner sum, if $u\mid a$, the change of variable $r=a/t$
+gives $\sum_{r\mid a/u}\mu(r)$, which is one at $a=u$ and zero
+otherwise; if $u\nmid a$ the sum is empty. Thus the corrected weights
+\[
+ F_D(t)=\mathbf 1_{h(t)\le D^8}W_D(t)
+       +\sum_{\substack{b\mid Q_D\\h(b)>D^8}} W_D(b)K_D(b,t)
+       \qquad(t\mid Q_D)
+\]
+recover the lost moment of each deleted state, with no change of
+moments on the lower set:
+\begin{equation}\label{eq:statemom}
+ \sum_{\substack{t\mid Q_D\\u\mid t}} F_D(t)=\frac1{h(u)}
+ \qquad(u\mid Q_D,\ h(u)\le D^2).
+\end{equation}
+
+We give the tail estimate needed to make these signed corrections
+harmless. Every positive integer $t$ has a unique decomposition
+$t=a^2 b$ with $b$ squarefree. Because $b\mid\operatorname{rad}(t)$,
+we have $(ab)^2=t b\le h(t)$. In particular
+\[
+ \sum_{t\ge1} h(t)^{-5/8}
+ \le \sum_{a,b\ge1} a^{-5/4} b^{-5/4}<\infty.
+\]
+We use the elementary divisor bound $\tau(t)\ll_\varepsilon t^\varepsilon$.
+For completeness, for primes $p\ge 2^{1/\varepsilon}$ the bound
+$e+1\le 2^e\le p^{\varepsilon e}$ applies to every exponent $e$; the
+finitely many smaller primes contribute a bounded product of
+$\sup_{e\ge0}(e+1)/p^{\varepsilon e}$. Taking $\varepsilon=1/24$ and
+using $t\le h(t)$, $W_D(t)\le 1/h(t)$, we obtain
+\begin{equation}\label{eq:power-repair-tail}
+ \sum_{\substack{t\mid Q_D\\h(t)>D^8}}\tau(t)W_D(t)
+ \ll
+ D^{-8/3}\sum_{t\ge1} h(t)^{-5/8}
+ \ll D^{-8/3}.
+\end{equation}
+Indeed, for the deleted states, $D^{8/3}<h(t)^{1/3}$ and
+$1/24-1+1/3=-5/8$. The estimate is unconditional: no probability
+conditioned on an individual divisibility event is needed.
+
+The absolute correction at each state is bounded by
+\eqref{eq:power-repair-tail}. It is zero off $h(t)\le D^2$, and on
+that lower set it is at most $W_D(t)/2$ for all sufficiently large
+$D$, uniformly in $t$. This follows from
+$W_D(t)\ge c_M/(D^2\log D)$ and
+$D^{-8/3}=o(1/(D^2\log D))$. Hence $F_D$ is nonnegative, has support
+in $h(t)\le D^8$, and satisfies
+\begin{equation}\label{eq:power-state-reserve}
+ F_D(t)\ge \frac{c_M}{2h(t)\log D}
+ \qquad(t\mid Q_D,\ h(t)\le D^8).
+\end{equation}
+The moment $u=1$ in \eqref{eq:statemom} gives total mass one.
+Equivalently, for any squarefull test $s\le D^2$ whose individual
+prime-power factors are at most $D$, the resulting $H$ satisfies
+$\Pr(s\mid H)=1/s$.
+
+\medskip
+\noindent\textit{The conditional packet and the exact mixed moments.} 
+Given $H=h(t)$ in the support, omit its prime factors from the
+primes at most $D$. The product of the omitted primes is allowable in
+Proposition~\ref{p:law}: since $H$ is squarefull,
+$\operatorname{rad}(H)^2\mid H$, and
+$\operatorname{rad}(H)\le D^4$. On the remaining primes use the parameters
+\[
+ \theta_p=\begin{cases}
+ (p+1)^{-1},&p\le\sqrt D,\\
+ p^{-1},&p>\sqrt D.
+ \end{cases}
+\]
+Apply the full finite-packet law of Proposition~\ref{p:law},
+including its deletion and probability-parameter uniformity,
+to choose a packet $T$ of these primes. We may take $B_0\ge3$.
+Set $A=H\prod_{p\in T}p$. The product is coprime to $H$,
+so the prime counts and the logarithmic sizes add. Each individual
+prime-power factor of $H$ is at most $D$, whence
+$\log_D H\le\omega(H)$. Together with $H\le D^8$ and the strict
+packet bounds, this gives all support assertions in
+\eqref{eq:powerlaw} with $B=B_0+8$.
+
+To compute a divisor moment, write $d=s r$, where $s$ is the
+squarefull part of $d$ and $r$ is the product of the primes occurring
+to exponent one. Then $(s,r)=1$. Write $r_0=\prod_{p\mid r,\ p\le\sqrt D}p$.
+For $d\mid A$ it is necessary that $s\mid H$, since the
+squarefree packet uses no prime of $H$. Among the primes dividing
+$r$, those not in $H$ must be in $T$; the product of these required
+primes is at most $d\le D$, so Proposition~\ref{p:law} gives their
+exact inclusion moment. For $p\mid r_0$, replacing a required
+packet hit by a hit already supplied by $H$ multiplies that
+conditional moment by $1/\theta_p=1+p$; in the state space,
+$p$ occurs in $H$ precisely when $p^2\mid H$. No prime above
+$\sqrt D$ occurs in $H$. We obtain
+\begin{align*}
+ \Pr(d\mid A)
+ &=\Bigl(\prod_{p\mid r}\theta_p\Bigr)
+   \mathbb E\!\left[\mathbf 1_{s\mid H}
+          \prod_{p\mid r_0}(1+p\mathbf 1_{p^2\mid H})\right]\\
+ &=\Bigl(\prod_{p\mid r}\theta_p\Bigr)
+      \sum_{a\mid r_0}\frac{a}{s a^2}
+ =\frac1s\Bigl(\prod_{p\mid r}\theta_p\Bigr)
+      \prod_{p\mid r_0}(1+1/p)
+ =\frac1d .
+\end{align*}
+For every term of the expansion, $s a^2$ is squarefull and
+$s a^2\le d^2\le D^2$. Its individual prime-power factors are at
+most $D$: the factors from $s$ divide $d$, those from $a$ are squares
+of primes at most $\sqrt D$, and $(s,a)=1$. Thus the second line uses
+only the moments actually preserved by \eqref{eq:statemom}.
+
+\medskip
+\noindent\textit{The two reserves at a guard integer.} 
+Write $\ell=s r$ with the same squarefull--squarefree decomposition.
+Use the state $H=s$ (which is at most $D$), and take the packet
+consisting of the primes of $r$ together with $u,v$. The two new
+primes are distinct and coprime to $\ell$, so this packet uses no
+prime of $H$ and its product is $r u v$. For sufficiently large $D$,
+$2Y\le D^{1/8}$. The primes of $r$ have total logarithmic size at
+most one and each contributes nonnegatively to the packet gain.
+Adding $u,v$ gives size at most $1+1/4<B_0$ and gain at least
+$2-1/4>1+\delta$. The packet is therefore allowed.
+
+On any retained set of primes $P$, the independent mass of a packet
+$T$ is
+\[
+ \prod_{p\in P}(1-\theta_p)
+ \prod_{p\in T}\frac{\theta_p}{1-\theta_p}
+ \ge \frac{c_M}{(\log D)\prod_{p\in T}p}.
+\]
+Indeed the first product is bounded below by the full Mertens
+product and the odds in the second are at least $1/p$. The packet
+law supplies at least $\alpha$ times this mass. Multiplying by the
+state reserve \eqref{eq:power-state-reserve}, the single joint choice
+$H=s$, $\prod_{p\in T}p=r u v$ has mass at least
+$\alpha c_M^2/(2\ell u v(\log D)^2)$. The distribution of $A$ is
+the pushforward of the nonnegative joint law; its mass at $\ell u v$
+is at least that of this single choice. This proves
+\eqref{eq:reserve} with $c_*=\alpha c_M^2/2$.
+\end{proof}
