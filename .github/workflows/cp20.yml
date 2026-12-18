@@ -1,0 +1,47 @@
+name: CP20 finite-field Lean verification
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'finite-field-prime-values/**'
+      - '.github/workflows/cp20.yml'
+  pull_request:
+    paths:
+      - 'finite-field-prime-values/**'
+      - '.github/workflows/cp20.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    defaults:
+      run:
+        working-directory: finite-field-prime-values/formalization
+        shell: bash
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Install pinned Lean
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+          elan toolchain install "$(cat lean-toolchain)"
+          elan default "$(cat lean-toolchain)"
+      - name: Check source hashes
+        run: sha256sum --quiet -c SHA256SUMS
+      - name: Replay the public Lean entrypoint
+        run: |
+          lake env lean CP20.lean 2>&1 | tee "$RUNNER_TEMP/cp20-entrypoint.log"
+      - name: Reject placeholders and undisclosed axioms
+        run: |
+          if grep -RInE '^[[:space:]]*(axiom|sorry|admit)\\b|:=[[:space:]]*by[[:space:]]*(sorry|admit)\\b' --include='*.lean' CP20.lean Audit.lean; then
+            echo 'Found a placeholder or custom axiom declaration.'
+            exit 1
+          fi
+          grep -q "CP20.cancel" "$RUNNER_TEMP/cp20-entrypoint.log"
+          grep -q "CP20.tripleExcluded" "$RUNNER_TEMP/cp20-entrypoint.log"
