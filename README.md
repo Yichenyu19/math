@@ -23,6 +23,10 @@ A curated index of mathematical results with explicit Lean 4 proof endpoints and
 - [Vizing average degree conjecture for maximum degree 7 — R208 preprint](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/blob/main/paper/MAIN7_R208_preprint.pdf). The [dedicated repository](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7) retains its frozen proof layout and verification history.
 - [Two Monotonicity Conjectures for Latin Tableaux](LTC/paper/latin_tableaux.pdf) — [project overview and exact verification scope](LTC/README.md). This manuscript also includes a Lean-checked finite counterexample in a list model for Conjecture 6.1 and additional results not fully formalized. Those are not listed above as fully formalized original-type results.
 
+## Finite-field research package
+
+- [Finite-field simultaneous prime values and joint parity obstructions](finite-field-prime-values/README.md) — CP20 internal release, with the manuscript, Lean development, and explicit open-proof status. It is not listed above as a completed main result.
+
 ## Inclusion and verification policy
 
 - The main-results index lists only results with an explicit Lean theorem and recorded successful verification, without unresolved mathematical assumptions beyond the stated theorem hypotheses.
