@@ -16,12 +16,12 @@ A curated index of mathematical results with explicit Lean 4 proof endpoints and
 
 - [Divisor counts and the zero-defect conjecture for the weighted sieve](Greaves/paper/main.pdf) · [中文论文](Greaves/paper-zh/main.pdf) · [Project and formal proofs](Greaves/README.md)
 
-- [Vizing average degree conjecture for maximum degree 7 — R208 preprint](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/blob/main/paper/MAIN7_R208_preprint.pdf). The [dedicated repository](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7) retains its frozen proof layout and verification history.
-- [Two Monotonicity Conjectures for Latin Tableaux](LTC/paper/latin_tableaux.pdf) — [project overview and exact verification scope](LTC/README.md). This manuscript also includes a Lean-checked finite counterexample in a list model for Conjecture 6.1 and additional results not fully formalized. Those are not listed above as fully formalized original-type results.
-
 - [Cohn's Lie algebra in prime characteristic](Cohn/paper/Cohn.pdf) — preprint, Lean endpoints, and verification records. The construction is presented as a proof of Cohn's original example. The repository does not claim priority for the underlying example.
 - [Convex position in planar point sets with bounded spread](Valtr/paper/Valtr.pdf) — preprint, Lean endpoints, and verification records for the ordinary planar spread statement.
 - [Interior dips in shifted Kronecker coefficients](Kronecker/paper/Kronecker.pdf) — preprint with finite Lean arithmetic and two exact computation programs. The representation-theoretic argument is identified separately from the machine-checked scope.
+
+- [Vizing average degree conjecture for maximum degree 7 — R208 preprint](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/blob/main/paper/MAIN7_R208_preprint.pdf). The [dedicated repository](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7) retains its frozen proof layout and verification history.
+- [Two Monotonicity Conjectures for Latin Tableaux](LTC/paper/latin_tableaux.pdf) — [project overview and exact verification scope](LTC/README.md). This manuscript also includes a Lean-checked finite counterexample in a list model for Conjecture 6.1 and additional results not fully formalized. Those are not listed above as fully formalized original-type results.
 
 ## Inclusion and verification policy
 
