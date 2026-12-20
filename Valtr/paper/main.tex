@@ -1,0 +1,305 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs,microtype}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Convex position in planar point sets with bounded spread},pdfauthor={Zhen Wang},
+ pdfsubject={Preprint. Discrete geometry. MSC 2020. Primary 52C10, Secondary 52A37, 52C15},
+ pdfkeywords={convex position, spread, planar point sets, extremal discrete geometry}}
+\allowdisplaybreaks[1]
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{thm}{Theorem}
+\newtheorem{lemma}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\spr}{\Delta}
+\newcommand{\area}{\operatorname{area}}
+\newcommand{\eps}{\varepsilon}
+\title[Convex position and spread]{Convex position in planar point sets with bounded spread}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,
+ Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{Preprint, 20 December 2026}
+\subjclass[2020]{Primary 52C10, Secondary 52A37, 52C15}
+\keywords{convex position, spread, planar point sets, extremal discrete geometry}
+
+\begin{document}
+\begin{abstract}
+How many points in convex position must a planar point set contain
+if its diameter is not too large compared with its minimum separation?
+For $n\ge2$ distinct points with distance ratio $D$, we prove the
+lower bound $(n/D)^{2/3}/1\,310\,720$ without assuming general position.
+Combined with Valtr's construction, this gives the sharp order
+$n^{2(1-\gamma)/3}$ when $D\le A n^\gamma$ for fixed $A>0$ and
+$1/2<\gamma<1$. The proof averages polygonal paths that turn upward
+whenever they pass close to a point.
+\end{abstract}
+\maketitle
+
+\section{The spread problem}
+For a finite set $P\subset\mathbb R^2$ of at least two points, write
+\[
+ \spr(P)=\frac{\max_{u,v\in P,\ u\ne v}\|u-v\|_2}
+                   {\min_{u,v\in P,\ u\ne v}\|u-v\|_2}
+\]
+for its spread. Write $c(P)$ for the largest cardinality of a subset
+in convex position. Each point of such a subset lies outside the convex
+hull of the others. Points of $P$ outside the subset may lie anywhere.
+
+\begin{thm}\label{t:main}
+Every $n$-point set $P$ in the Euclidean plane, $n\ge2$, satisfies
+\[
+ c(P)\ \ge\ \frac{1}{1\,310\,720}
+      \left(\frac{n}{\spr(P)}\right)^{2/3}.
+\]
+No assumption of general position is required.
+\end{thm}
+
+For example, at spread at most $n^{3/4}$ the theorem guarantees
+a convex subset of order at least $n^{1/6}$. The constant in the
+theorem is small. The assertion of sharpness concerns the exponent.
+
+Valtr~\cite{V} determined the order $n^{1/3}$ for dense planar sets.
+For spread of order $n^\gamma$, $1/2<\gamma<1$, his examples give
+the upper bound $O(n^{2(1-\gamma)/3})$. See also the explicit planar
+bound in \cite[Sec.~1 and the discussion before Theorem~10]{ABFGV}.
+Theorem~\ref{t:main} supplies the matching lower bound in the planar
+case of \cite[Problem~13]{ABFGV}.
+\begin{cor}\label{c:exponent}
+For $A>0$ and $1/2<\gamma<1$ fixed, as $n$ tends to infinity,
+\[
+ \min_{\substack{|P|=n\\\spr(P)\le A n^\gamma}} c(P)
+   =\Theta_{A,\gamma}\!\left(n^{2(1-\gamma)/3}\right).
+\]
+The same estimate holds if the minimum is restricted to sets in general
+position.
+\end{cor}
+
+\subsection*{Idea of the proof}
+The slopes along the lower boundary of a convex polygon increase
+from left to right. We make a path with this feature by turning it
+slightly upward each time it passes near an input point. We call
+these points sites.
+
+Varying the initial height and slope lets us count the encounters
+by area. Each site contributes equally to the count. We then
+discard close successive encounters, losing only a small fraction
+of the total. At every surviving site the turn is large enough
+to make the site a vertex of the convex hull.
+
+\section{A family of polygonal paths}
+Scale $P$ to minimum distance one, so that its diameter is $D=\spr(P)$.
+Rotate the coordinate axes to avoid the finitely many directions giving
+a tie between two abscissae. Translate the set into $[0,D]^2$ and write the
+sites as $(x_i,y_i)$ with $x_1<\dots<x_n$.
+
+Fix $0<\eps\le 1/8$ and $\lambda>0$. Start at $x=0$ with height $u$ and
+slope $v$, before processing any site on that line. Between successive
+abscissae the path is linear. Let $(Y_i,S_i)$ be its height and incoming
+slope at $x_i$. A \emph{hit} occurs when $|Y_i-y_i|<\eps$. On each hit the
+slope increases by $\lambda$, and the height stays continuous. No other
+change is made at the site.
+
+For every $i$, the map $(u,v)\mapsto(Y_i,S_i)$ is a measurable bijection
+of the plane preserving area. Indeed, a flight of length $t$ and the slope
+change at site $i$ have the respective forms
+\[
+ (Y,S)\mapsto(Y+tS,S),\qquad
+ (Y,S)\mapsto(Y,S+\lambda\mathbf{1}_{\{|Y-y_i|<\eps\}}).
+\]
+Each translates one coordinate by a measurable function of the other.
+Fubini's theorem gives area preservation, and the inverse subtracts the
+same function. Only finitely many maps are composed.
+
+We turn at every hit, regardless of slope, but count only the following
+hits.
+
+Call a hit \emph{counted} when $0\le S_i\le1$. Let $H(u,v)$ be the number of
+counted hits and put $E=\{H>0\}$. All counts used below are finite sums
+of indicators of measurable sets. Integrals are with respect to $du\,dv$.
+\begin{lemma}\label{l:mass}
+We have
+\[
+ \int H=2n\eps,\qquad
+ \area(E)\le 2D+2\eps+2n\eps\lambda .
+\]
+\end{lemma}
+\begin{proof}
+The rectangle $|Y_i-y_i|<\eps$, $0\le S_i\le 1$ has area $2\eps$.
+Its inverse image contributes that much to the integral for each $i$.
+
+Slopes are nondecreasing, so a path starting above slope $1$ contributes
+nothing. For $0\le v\le1$, the first hit is counted. Before it there has
+been no change of slope. Thus $|u+vx_i-y_i|<\eps$ gives
+$-D-\eps\le u\le D+\eps$. This part has area at most $2D+2\eps$.
+
+If $v<0$ and $H>0$, some hit first brings the slope to a nonnegative
+value. Its incoming slope belongs to $[-\lambda,0)$. For each possible
+site the corresponding rectangle has area $2\eps\lambda$, even if the
+path has already had other hits. Summing these bounds proves the claim.
+\end{proof}
+
+\newpage
+\section{Short successive hits}
+Let $h\ge1$. A pair of consecutive counted hits is \emph{short} if its
+abscissa gap is less than $h$. Let $B$ be the number of such pairs.
+The restriction to consecutive hits lets us compute a sufficiently small
+upper bound for each pair of sites.
+\begin{lemma}\label{l:short}
+We have $\displaystyle\int B\le 432n\eps^2 h$.
+\end{lemma}
+\begin{proof}
+Fix $i<j$ and write $a=x_j-x_i$, $b=y_j-y_i$. Suppose the two sites
+form a short pair. Any hit strictly between them would have incoming
+slope between $S_i$ and $S_j$, so it too would be counted. There is
+therefore no intermediate slope change. In the incoming coordinates
+$(Y,S)$ at $i$ we have
+\[
+ |Y-y_i|<\eps,\quad |Y+(S+\lambda)a-y_j|<\eps,\quad
+ 0\le S+\lambda\le1,\quad 0<a<h .
+\]
+The first two inequalities alone describe a set of area $4\eps^2/a$,
+since for each admissible $Y$ the allowed interval in $S$ has length
+$2\eps/a$. This bounds the area of initial states realizing the pair.
+The slope constraint additionally implies the necessary geometric condition
+\begin{equation}\label{eq:compatible}
+  |b|\le a+2\eps\le a+\tfrac14 .
+\end{equation}
+
+The reciprocal $1/a$ looks singular for nearly vertical pairs.
+Condition~\eqref{eq:compatible} excludes precisely the part of that
+range that would cause trouble. We now sum $1/a$ over possible second
+sites, keeping $i$ fixed.
+Unit separation gives $a^2+b^2\ge1$, so $a<1/4$ would give
+$a^2+b^2<1/16+1/4<1$ by \eqref{eq:compatible}. Hence $a\ge1/4$. Use columns $k=\lfloor 2a\rfloor$ and within a column use
+the row index $\lfloor 2b+k+3\rfloor$. Since $2|b|\le2a+1/2<k+3/2$,
+every row index is in $\{0,\dots,2k+5\}$. Two points in the same cell
+would differ by less than $1/2$ in each coordinate, violating unit
+separation. Moreover $k+1\le2a+1\le6a$, hence
+\[
+  \sum_{\text{column }k}\frac1a\le(2k+6)\frac6{k+1}\le36 .
+\]
+There are at most $\lfloor 2h\rfloor+1\le3h$ columns. The sum for a
+fixed first site is at most $108h$. Multiplying by $4\eps^2$ and summing
+over $i$ gives the claim. Possible overlaps of the sets of initial states
+are counted with their multiplicity in $B$.
+\end{proof}
+
+\newpage
+\section{Returning to the input points}
+On each path delete both endpoints of every short pair from the counted
+hits. Call the set of remaining indices $R$. We have $|R|\ge H-2B$.
+Any two surviving sites have abscissa gap at least $h$. Indeed, if two
+were closer, the next counted hit after the earlier one would also be
+closer than $h$, forcing deletion of the earlier site.
+
+\begin{lemma}\label{l:expose}
+If $\lambda>4\eps/h$, the sites indexed by $R$ are in convex position.
+\end{lemma}
+\begin{proof}
+Fix $i\in R$. The secant slope of the path from any earlier retained
+abscissa to $x_i$ is at most $S_i$, since the slope is nondecreasing.
+From $x_i$ to any later retained abscissa it is at least $S_i+\lambda$.
+Replacing the heights of the path by the ordinates of the sites changes
+each of these secant slopes by at most $2\eps/h$. If $m_{ij}$ is the
+slope between sites $i$ and $j$ in $R$, we obtain
+\[
+\begin{aligned}
+ m_{ji} &\le S_i+2\eps/h < S_i+\lambda/2 && (j<i),\\
+ m_{ij} &\ge S_i+\lambda-2\eps/h > S_i+\lambda/2 && (i<j).
+\end{aligned}
+\]
+The line of slope $S_i+\lambda/2$ through $(x_i,y_i)$ therefore has
+every other surviving site strictly above it. This also covers the
+first and last retained sites, where one comparison is vacuous. This exposes the site in the convex hull of the survivors.
+\end{proof}
+
+\subsection*{Choice of scale}
+Three constraints determine the powers in our parameters. To lose
+only a small fraction of hits we want $\eps h$ small. To expose the
+survivors, we need $\lambda$ slightly larger than $4\eps/h$.
+To keep the area in Lemma~\ref{l:mass} of order $D$, we also need
+$n\eps\lambda=O(D)$. Taking $h$ proportional to $1/\eps$ and
+$\lambda$ proportional to $\eps^2$ balances the last constraint at
+$\eps$ of order $(D/n)^{1/3}$. The average number left is then of
+order $n\eps/D=(n/D)^{2/3}$.
+
+\begin{proof}[Proof of Theorem~\ref{t:main}]
+If $D>n$, a singleton suffices. Otherwise let
+\[
+ t=(n/D)^{1/3},\qquad \eps=\frac{1}{2^{18}t},
+ \qquad h=8t,\qquad \lambda=\frac{1}{2^{18}t^2}.
+\]
+Then $t\ge1$, $\eps\le1/8$, $h\ge1$ and $\lambda=8\eps/h$. We have
+$n\eps\lambda=D/2^{36}$ and $\eps h=1/32768$. Since $D\ge1$,
+Lemmas~\ref{l:mass} and~\ref{l:short} yield $\area(E)\le5D$ and
+\[
+ \int_E |R| \ge 2n\eps-864 n\eps^2h
+       = n\eps(2-864/32768)\ge n\eps.
+\]
+Here $E$ has positive area since $\int H>0$, and both counts vanish
+off $E$. Since $|R|$ takes only finitely many
+values, some path attains at least this average. In particular,
+\[
+ |R|\ge \frac{n\eps}{5D}=\frac{(n/D)^{2/3}}{1\,310\,720}.
+\]
+Lemma~\ref{l:expose} applies to its surviving sites. Scaling, rotation
+and translation preserve convex position.
+\end{proof}
+
+\newpage
+\section{The matching order for fixed spread exponents}
+\begin{proof}[Proof of Corollary~\ref{c:exponent}]
+For the lower bound substitute $D\le A n^\gamma$ in
+Theorem~\ref{t:main}. This gives the factor $1/(1\,310\,720 A^{2/3})$.
+
+For completeness, the usual big-$O$ form of Valtr's examples suffices
+even for arbitrarily small fixed $A$. Write $\eta=2(1-\gamma)/3$.
+For all sufficiently large $m$, take an $m$-point example in general
+position of minimum distance one, diameter at most $C m^\gamma$,
+and largest convex subset at most $C' m^\eta$
+\cite{V,ABFGV}. We may increase $C$ so that $C\ge1$. Fix an integer $s\ge1$,
+independent of $n$, and put $m=\lceil n/s^2\rceil$.
+Take $s^2$ translates of this example, each contained in a square of
+side $L=C m^\gamma\ge1$. Arrange the squares on an $s$ by $s$ grid
+of mesh $4L$. Translating each square by less than $L/4$ keeps different copies at
+distance greater than one. The translations can also be chosen so that
+no collinear triple meets more than one copy. For a triple split between
+two copies, the third point must avoid a fixed line once the copy
+containing the pair is placed. For a triple split between three copies,
+the last point likewise has just one forbidden line once the first two
+are placed. Each of the finitely many collinearities thus describes a
+set of measure zero in the product of the translation disks.
+Keep any $n$ points of the union.
+
+The diameter is at most $8sL$ and the minimum distance is at least one.
+For $n\ge s^2$ the spread is at most $8 C 2^\gamma s^{1-2\gamma}n^\gamma$.
+Choose $s$ large enough to make the coefficient less than $A$,
+which is possible since $\gamma>1/2$. A convexly independent subset meets
+each copy in a convexly independent subset, so its cardinality is at most
+$s^2 C' m^\eta=O_{A,\gamma}(n^\eta)$. These examples work in either class.
+\end{proof}
+
+\section*{Formal proof and materials}
+
+The accompanying Lean~4 files prove Theorem~\ref{t:main} and the
+fixed-exponent lower bound. Two statements in the file
+\texttt{PlanarCheck.lean} spell out the Euclidean distance ratio and
+the convex hull condition. They are named \texttt{exposed\_subset}
+and \texttt{exponent}. The file \texttt{Verify.lean} displays both
+statements and their axiom dependencies. The upper examples are from
+the literature. The adjustment to arbitrary $A$ is a paper proof.
+
+\section*{Use of generative AI}
+AI tools, including OpenAI Codex (GPT-6), assisted in the mathematical
+work, the development and checking of the Lean formalization, and
+the drafting and revision of the text. The formal proof covers the
+lower bounds specified above.
+
+\bibliographystyle{amsplain}
+\bibliography{main}
+\end{document}
