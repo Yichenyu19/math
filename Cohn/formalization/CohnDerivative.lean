@@ -99,4 +99,3 @@ theorem derivative_prime (x : B[X]) (p : ℕ) [hp : Fact p.Prime] [CharP B p] :
   simpa only [mul_one] using he
 
 end Cohn
-

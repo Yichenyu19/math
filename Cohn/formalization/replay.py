@@ -17,8 +17,10 @@ if not program:
     raise SystemExit("Missing Lean. Run this file with lake env python3 replay.py")
 build = Path(tempfile.mkdtemp(prefix=cfg["name"] + "-"))
 env = os.environ.copy()
-upstream = [str(Path(p).resolve()) for p in env.get("LEAN_PATH","").split(os.pathsep)
-            if p and not Path(p).resolve().is_relative_to(root)]
+# Lake 默认把上游依赖放在项目目录内。只保留依赖目录，排除已有项目构建。
+packages = (root / ".lake" / "packages").resolve()
+paths = [Path(p).resolve() for p in env.get("LEAN_PATH", "").split(os.pathsep) if p]
+upstream = [str(p) for p in paths if p.is_relative_to(packages) or not p.is_relative_to(root)]
 env["LEAN_PATH"] = os.pathsep.join([str(build)] + upstream)
 sys.stdout.reconfigure(encoding="utf-8", errors="strict")
 expected = {"propext", "Classical.choice", "Quot.sound"}
@@ -80,4 +82,3 @@ for group in groups:
         f"PASS Lean.Environment.replay ({len(group)} local modules)" not in outcome):
         raise SystemExit("Kernel replay incomplete")
 print("PASS fresh build, endpoint audit and kernel replay.")
-

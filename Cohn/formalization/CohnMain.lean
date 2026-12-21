@@ -34,4 +34,3 @@ theorem conjecture (hp : p.Prime) :
   ⟨nonzero k p hp, all_maps_kill k p hp _, no_embedding k p hp _⟩
 
 end Cohn
-

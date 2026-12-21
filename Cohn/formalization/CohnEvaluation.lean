@@ -53,4 +53,3 @@ lemma model_jac (w : ℕ → K) (p : ℕ) (hp : 2 ≤ p) (hc : (p : K) = 0)
     rw [model_word, if_neg hi, smul_zero]
 
 end Cohn.W
-

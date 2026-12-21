@@ -1,0 +1,924 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1.0in,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tabularx,xcolor,microtype}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=accent,urlcolor=accent,hypertexnames=false]{hyperref}
+
+\definecolor{ink}{RGB}{18,54,88}
+\definecolor{accent}{RGB}{0,107,104}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\res}{\operatorname{res}}
+\newcommand{\Nm}{\operatorname{Nm}}
+\newcommand{\Frob}{\operatorname{Frob}}
+\newcommand{\berl}{\operatorname{berlekamp}}
+\newcommand{\pop}{\operatorname{popcount}}
+\newcommand{\1}{\mathbf{1}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\id}[1]{\nolinkurl{#1}}
+\expandafter\def\expandafter\UrlBreaks\expandafter{\UrlBreaks\do\_\do\.\do\/}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\pagestyle{myheadings}
+\hypersetup{pdftitle={Irreducible values of inseparable quadratics over fixed finite fields of characteristic two},
+ pdfauthor={Zhen Wang},pdfsubject={Preprint. Bateman-Horn for a single inseparable quadratic in characteristic two},
+ pdfkeywords={finite fields, irreducible values, Bateman-Horn, Lean 4}}
+\markright{\small\sffamily\color{accent}Zhen Wang\qquad\color{ink} Irreducible values of inseparable quadratics}
+
+\setlength{\parskip}{3pt}
+\setlength{\parindent}{1.2em}
+\setlength{\emergencystretch}{2em}
+
+\title{\color{ink}\bfseries Irreducible values of inseparable quadratics\\ over fixed finite fields of characteristic two}
+\author{Zhen Wang\\[3pt]
+\small School of Mathematics, China University of Mining and Technology, Xuzhou, China\\
+\small\href{mailto:w1957474816@gmail.com}{\texttt{w1957474816@gmail.com}}}
+\date{Preprint, 20 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $K=\F_q$ be any fixed finite field of characteristic two (including $K=\F_2$) and fix $\gamma\in K^\times$.
+We prove unconditionally that as $n\to\infty$, the number of polynomials $F\in K[T]$ of degree $n$ with leading coefficient $\gamma$ such that $F^2+T$ is irreducible over $K$ satisfies the Bateman--Horn asymptotic
+\[
+ \#\{F\in K[T] : \deg F = n,\ \lc(F)=\gamma,\ F^2+T \text{ irreducible}\}
+ = \frac{q^n}{2n}\left(1 + O_{q,\gamma}\!\left(n^{-1/3}(\log n)^3\right)\right),
+\]
+and more generally, for every coprime pair $A_0, B_0\in K[T]$ with $A_0\ne 0$ and $B_0/A_0$ not a square in $K(T)$,
+\begin{align*}
+ \#\{F\in K[T] : \deg F = n,\ &\lc(F)=\gamma,\ A_0 F^2 + B_0 \text{ irreducible}\} \\
+ &= \frac{q^n}{2n+\deg A_0}\prod_{P\mid A_0}\!\left(1-\frac{1}{|P|}\right)^{-1}\!\left(1 + O_{q,A_0,B_0,\gamma}\!\left(n^{-1/3}(\log n)^3\right)\right).
+\end{align*}
+The proof combines complementary divisor folding, large-divisor switching via characteristic-two coordinates $B=C^2+TD^2$ and complete Kloosterman sums, high-order additive differencing on long congruence classes, minimal crossing-prefix separation via cyclic Fourier expansion, a simultaneous two-colour orthogonal upper-bound sieve, and four-term second differencing of a $C^{1,1}$ weight.
+
+The accompanying Lean development proves the counting estimates and eventual existence statements for one quadratic at a time. The problem of simultaneous irreducibility for general tuples over a fixed finite field remains open here.
+\end{abstract}
+
+\noindent\textbf{MSC 2020:} 11T55, 11N32, 11L05, 68V20.\\
+\noindent\textbf{Keywords:} Bateman--Horn conjecture over finite fields, characteristic two, irreducible polynomials, Kloosterman sums, Berlekamp discriminant, formal verification, Lean~4.
+
+%======================================================================
+\section{Claim and exact reduction}
+%======================================================================
+
+In this paper a prime value is an irreducible polynomial. The field is fixed while the degree of the input grows. For background on prime specialization and on correlations over polynomial rings, see \cite{ConradConradGross2008,SawinShusterman2022}.
+
+Fix a finite field $K=\F_q$ of characteristic two ($q=2^f$, including $q=2$) and a leading coefficient $\gamma\in K^\times$. Average over the $q^n$ polynomials $F\in K[T]$ of degree $n$ with $\lc(F)=\gamma$. Put $Y=F^2+T$; since $Y'=1$, $Y$ is always squarefree of degree $2n$ and leading coefficient $\gamma^2$. Write $\mu$ for the polynomial M\"obius function ignoring units (so $\mu(G)=(-1)^{\omega(G)}$ for squarefree $G$ and $\mu(G)=0$ otherwise). All divisors and primes are taken to be monic. Set
+\[
+ B_j = \sum_{M\mid Y,\ \deg M = j} \mu(M),
+ \qquad
+ a_d = \E_F\!\big[\mu(Y) B_{n-d}\big] \quad (1\le d\le n).
+\]
+
+\begin{theorem}[Main Theorem]\label{thm:main}
+For every fixed finite field $K=\F_q$ of characteristic two, including $\F_2$, and every $\gamma\in K^\times$,
+\begin{equation}
+ \#\{F\in K[T] : \deg F = n,\ \lc(F)=\gamma,\ F^2+T\text{ irreducible}\}
+   = \frac{q^n}{2n}\left(1 + O_{q,\gamma}\!\left(n^{-1/3}(\log n)^3\right)\right).
+ \tag{1}
+\end{equation}
+In particular, for every sufficiently large $n$ there exists $F\in K[T]$ of degree $n$ and leading coefficient $\gamma$ such that $F^2+T$ is irreducible over $K$.
+\end{theorem}
+
+\subsection*{Exact symmetric folding}
+The starting point is the exact identity
+\begin{equation}
+ 2n\,\Pr(Y\text{ irreducible}) = 1 - \sum_{d=1}^n d\,a_d. \tag{2}
+\end{equation}
+Indeed, differentiating $\prod_{P\mid Y}(1-x^{\deg P}) = \sum_{j=0}^{2n} B_j x^j$ at $x=1$ gives $-\sum_{j=0}^{2n} j B_j = 2n\,\1_{Y\text{ irreducible}}$ because $Y$ is squarefree of degree $2n$. Adding $n\sum_{j=0}^{2n} B_j = 0$ and folding around the midpoint $n$ using the complementarity identity $B_{2n-j}=\mu(Y)B_j$ yields
+\[
+ 2n\,\1_{Y\text{ irreducible}} = \sum_{d=1}^n d\,(B_{n-d} - \mu(Y) B_{n-d}).
+\]
+For $0\le j\le n$, a fixed squarefree monic modulus $M$ of degree $j$ divides $Y=F^2+T$ if and only if $F$ equals the unique square root of $T$ modulo $M$, which occurs with exact probability $q^{-j}$ because $F$ has $n\ge j$ free lower coefficients. Summing $\mu(M)q^{-\deg M}$ over squarefree monics of degree $j$ gives $\E_F[B_j] = [x^j](1-x)$ by the polynomial zeta identity $\sum_{M\text{ monic}}\mu(M)x^{\deg M} = 1-qx$ and $\sum_{\deg M=j} 1 = q^j$, whence $\sum_{d=1}^n d\,\E_F[B_{n-d}] = 1$ (for $n\ge 2$; for $n=1$ the identity also holds directly). Taking expectations establishes (2).
+
+\subsection*{Outline and scope}
+Section~2 switches to the larger divisor $L=Y/M$ of degree $n+d$ and detects its modular square root by additive characters. Sections~3--4 establish correlation bounds via characteristic-two coordinates $B=C^2+TD^2$ and complete Kloosterman sums. Section~5 derives the explicit sign law and uses $k$-fold additive differencing along same-parity directions to eliminate the outer range $d\ge L_0$. In the remaining inner window $1\le d\le 2W$, Section~6 separates off a minimal crossing prefix of small prime factors whenever their total degree is at least $d+K_*$. For the surviving divisors, eligibility depends on the large-prime part $V$ alone. Section~7 constructs a simultaneous two-colour orthogonal upper-bound sieve controlling the second smallest prime degree. Section~8 removes the uniform zero-frequency term and extends the physical sum to nonpositive $d$, and Section~9 applies four-term second differencing of the smooth weight $g$ to close the proof of (1) at the natural scale of (2), with no spurious division by $n$.
+
+Section~10 extends the method to inseparable quadratics $A_0 F^2 + B_0$ with coprime $A_0,B_0\in K[T]$, $A_0\ne 0$, and $B_0/A_0$ non-square (Theorem~\ref{thm:general}), incorporating the explicit large-$n$ threshold, odd-$\deg A_0$ half-integer center, and affine-subspace top-coefficient compression. Appendix~A supplies an unconditional, purely characteristic-two proof of the general boundary sign law via the Berlekamp--Hasse residue identity, eliminating the $2$-adic lifting of the original draft. Section~11 describes the Lean statements for both estimates. We make no claim for arbitrary tuples or separable quadratics.
+
+%======================================================================
+\section{Switching and the correlation estimate}
+%======================================================================
+
+Throughout Sections~2--4 assume $1\le d\le n/10^6$ and set $l=n+d$. For any squarefree monic $L\in K[T]$ of degree $l$, let $R_L\in K[T]$ denote the unique representative of $\sqrt{T}\bmod L$ of degree strictly less than $l$ (unique since Frobenius is bijective on $K[T]/(L)$ for squarefree $L$). Define the indicator $I(L)=1$ if $\deg R_L=n$ and $\lc(R_L)=\gamma$, and $I(L)=0$ otherwise. Since $\deg L=l>n$, a squarefree monic $L$ of degree $l$ divides $F^2+T$ for at most one admissible input $F$ (namely $F=R_L$), which occurs precisely when $I(L)=1$. Using $\mu(Y)B_{n-d} = \sum_{L\mid Y,\ \deg L=l}\mu(L)$ gives
+\begin{equation}
+ a_d = q^{-n} \sum_{\deg L = l}^{*} \mu(L)\, I(L), \tag{3}
+\end{equation}
+where the asterisk restricts to squarefree monics.
+
+For any rational function $x\in K(T)$, let $[x]=[T^{-1}]_\infty x \in K$ denote the coefficient of $T^{-1}$ in its Laurent expansion at infinity, and put
+\[
+ \psi(z) = (-1)^{\Tr_{K/\F_2}(z)}\quad (z\in K), \qquad e(x) = \psi([x]).
+\]
+Character orthogonality gives
+\begin{equation}
+ q^d I(L) = \sum_{\deg h < d} c_h\, e\!\left(\frac{h R_L}{L}\right),
+ \qquad
+ c_h = \psi\!\left(\gamma [T^{d-1}] h\right). \tag{4}
+\end{equation}
+Indeed, for $\deg R_L < l$ and $\deg h < d = l-n$, the pairing $(h, R_L - \gamma T^n) \mapsto [h(R_L-\gamma T^n)/L]$ is a nondegenerate triangular $K$-bilinear pairing detecting precisely the vanishing of the coefficients of $R_L-\gamma T^n$ in degrees $n, n+1, \dots, l-1$. The sum includes $h=0$, for which $c_0=1$.
+
+\begin{lemma}[Correlation lemma]\label{lem:corr}
+Take one or two squarefree monics $A_i\in K[T]$ of the same degree $r\le n/1000$, allowing equality and $A_i=1$. Let $B$ run uniformly over all monics of degree $b=l-r$. Define
+\[
+ f_{A,h}(B) = \1_{AB\text{ squarefree}}\, e\!\left(\frac{h R_{AB}}{AB}\right),
+\]
+interpreted as $0$ when $AB$ is not squarefree. If $\deg h_i < d$ and $\sum_i h_i/A_i \ne 0$ in $K(T)$, then for all sufficiently large $n$,
+\begin{equation}
+ \left|\E_B \prod_i f_{A_i,h_i}(B)\right| \ll_q q^{-n/100}. \tag{5}
+\end{equation}
+The same bound holds with any factor complex conjugated, since the characters $e(\cdot)$ are real-valued. Here $\E_B$ denotes the average over all $q^b$ monics of degree $b$, without normalizing by the proportion of squarefree polynomials.
+\end{lemma}
+
+\subsection*{Characteristic-two coordinates}
+Every polynomial $B\in K[T]$ writes uniquely as $B = C^2 + T D^2$ with $C,D\in K[T]$, since $K$ is perfect of characteristic two. When $B$ runs uniformly over monics of degree $b$:
+\begin{itemize}
+ \item If $b=2u$ is even, $C$ runs uniformly over monics of degree $u$ and $D$ runs independently and uniformly over polynomials of degree $<u$.
+ \item If $b=2u+1$ is odd, $D$ runs uniformly over monics of degree $u$ and $C$ runs independently and uniformly over polynomials of degree $\le u$.
+\end{itemize}
+Because $B' = D^2$ in characteristic two, $B$ is squarefree if and only if $(C,D)=1$. In both parity cases $C$ has at least $u=\lfloor b/2\rfloor$ free coefficients.
+
+%======================================================================
+\section{Local reciprocal terms}
+%======================================================================
+
+Discard those $D$ with $\deg D < u - n/50$, and those divisible by $E^2$ for some monic $E$ of degree $\ge n/50$. The discarded proportion of $D$ is $O_q(q^{-n/50})$: low-degree $D$ contribute at most $q^{-n/50+1}$, and summing $q^j \cdot q^{-2j}$ over $j=\deg E \ge n/50$ gives at most $2 q^{-n/50}$ for every $q\ge 2$.
+
+Fix a surviving $D$. Consider first a single factor $A=A_i$ on the support of the indicator (so $AB$ is squarefree, hence $(A,B)=1$ and $(C,D)=1$; in particular $B$ is invertible modulo $AD$ even when $A$ and $D$ share prime factors). Modulo $B$, we have $(R_{AB}D)^2 \equiv T D^2 \equiv C^2 \pmod B$, and since $B$ is squarefree in characteristic two this forces $R_{AB} D \equiv C \pmod B$. Hence there exists a unique polynomial $W\in K[T]$ satisfying
+\begin{equation}
+ R_{AB} D - C = B W,
+ \qquad
+ W \equiv (R_A D - C) B^{-1} \pmod{AD}. \tag{6}
+\end{equation}
+Here we take $R_1=0$. Multiplying $R_{AB}-R_A \equiv 0 \pmod A$ by $D$ gives $AD \mid (R_{AB}-R_A)D = B W - (R_A D - C)$ unconditionally without assuming $(A,D)=1$. Moreover, reducing $C^2 + TD^2 = B$ modulo $D$ gives $B\equiv C^2\pmod D$, and multiplying $BW\equiv -C\pmod D$ by $C$ shows $D\mid C(CW-1)$; since $(C,D)=1$ on the support, $W \equiv C^{-1} \pmod D$ in characteristic two.
+
+Since $\deg h < d$, $\deg C \le u$, $\deg B = b$, and $\deg D \ge u - n/50$, the fraction $h C / (A B D)$ has degree at most $(d-1) + u - (r + b + u - n/50) = d - l + n/50 - 1 < -1$. Therefore
+\[
+ \left[\frac{h R_{AB}}{AB}\right]
+ = \left[\frac{h C}{ABD}\right] + \left[\frac{h W}{AD}\right]
+ = \left[\frac{h W}{AD}\right].
+\]
+Both the phase and the support condition (squarefreeness of $AB$, i.e., $(C,D)=1$ and $(A, C^2+TD^2)=1$) depend only on $C$ modulo $AD$ for fixed $D$.
+
+\subsection*{Good places}
+Set $A_* = \operatorname{lcm}_i A_i$, $J = D A_*$, and $H = \sum_i h_i (A_*/A_i) \ne 0$. The product character equals $e(Z/J)$ with $Z = \sum_i h_i (A_*/A_i) W_i$. Call a monic irreducible $P$ \emph{good} if $P \parallel D$ (i.e., $P\mid D$ and $P^2\nmid D$) and $P\nmid A_* H$. At every good prime $P$, $W_i \equiv C^{-1} \pmod P$ for each $i$, so $Z \equiv H/C \pmod P$, and the local support condition at $P$ is precisely $C \not\equiv 0 \pmod P$. All remaining support conditions and local phases are functions solely of their own prime-power residue coordinates modulo $J$, by (6) and the Chinese remainder theorem; no coprimality between $A_*$ and $D$ was assumed.
+
+For any prime power $P^j \parallel D$ with $j\ge 2$, we have $j \le 3\lfloor j/2\rfloor$. Since $D$ has no square divisor of degree $\ge n/50$, the total degree of all prime powers of multiplicity $\ge 2$ in $D$ is strictly less than $3n/50$. Furthermore, $\deg A_* \le 2r$ and $\deg H < d + 2r$. Hence the product $G$ of all good primes satisfies
+\begin{equation}
+ \deg G \ge \deg D - \frac{3n}{50} - \deg A_* - \deg H \ge u - \frac{4n}{50} - 4r - d \ge 0.40\,n \tag{7}
+\end{equation}
+for all sufficiently large $n$ (using $u \ge (n+d-r-1)/2$, $r\le n/1000$, and $d\le n/10^6$).
+
+%======================================================================
+\section{Completion of the correlation estimate}
+%======================================================================
+
+Expand the indicator-weighted product character on the additive group $K[T]/(J)$ in normalized additive Fourier coefficients. By the Chinese remainder theorem, the character $e(Z/J)$ and the local support indicators factor into prime-power components modulo $J$. At each good prime $P\mid G$, the normalized local Fourier coefficient at frequency $v\in K[T]/(P)$ has absolute value
+\[
+ \frac{1}{|P|}\left|\sum_{x\in (K[T]/(P))^\times} \psi_P\!\left(\frac{a}{x} + vx\right)\right|
+ \le 2\,|P|^{-1/2},
+ \qquad |P| = q^{\deg P},
+\]
+where $\psi_P(z) = e(z/P)$ is a nontrivial additive character of the residue field $K[T]/(P)\cong \F_{|P|}$ (since $z\mapsto [z/P]$ extracts the coefficient of $T^{\deg P - 1}$), $a\in (K[T]/(P))^\times$ is the nonzero residue of $H(J/P)^{-1} \bmod P$, and $v$ is arbitrary. For $v\ne 0$ this is the Weil / Carlitz--Uchiyama bound for Kloosterman sums over finite fields of characteristic two (proved unconditionally from first principles in Section~11); for $v=0$, the substitution $x\mapsto x^{-1}$ evaluates the sum directly as $-1$, whose magnitude is $1 \le 2|P|^{1/2}$. Every other prime-power factor of $J$ has normalized Fourier coefficients bounded by $1$ in absolute value.
+
+Consequently, every global normalized Fourier coefficient modulo $J$ is bounded in absolute value by $2^{\omega(G)} q^{-\deg G/2}$, where $\omega(G)$ counts distinct monic irreducible factors of $G$. Since $q$ is fixed, splitting primes at degree $20$ yields the elementary uniform bound $2^{\omega(G)} \le 2^{q^{20}} q^{\deg G / 20}$ (in particular $2^{\omega(G)} = q^{o(n)}$).
+
+The allowed polynomials $C$ reduce uniformly to an affine subspace of $K[T]/(J)$ of codimension at most $\max(0, \deg J - u) \le 2r$. Averaging the Fourier expansion over this affine subspace selects only frequencies in its annihilator, whose cardinality is at most $q^{2r}$. By (7), the retained contribution is bounded by
+\[
+ q^{2r}\cdot 2^{\omega(G)} q^{-\deg G / 2} \le q^{2r + o(n) - 0.20\,n} \ll_q q^{-0.19\,n}
+\]
+for large $n$. Adding the $O_q(q^{-n/50})$ proportion of discarded $D$ completes the proof of Lemma~\ref{lem:corr} (equation (5)).
+
+\subsection*{Uniformity and a single-factor consequence}
+We will apply (5) for $d$ up to $O(n^{2/3}\log n)$ and for $d$ shifted by at most $3n/10^7$, so $d\le n/10^6$ holds throughout for all sufficiently large $n$. No implied constant in (5) depends on the specific frequencies $h_i$. The global zero frequency $h=0$ in (4) drops out of (3) because $\sum_{\deg L = l}^* \mu(L) = 0$ for all $l\ge 2$.
+
+\begin{corollary}\label{cor:eq8}
+For any squarefree monic $U\in K[T]$ with $\deg U \le n/1000$, uniform sampling of $L$ over all $q^l$ monics of degree $l=n+d$ satisfies
+\begin{equation}
+ \left|\E_L\!\left[\1_{U\mid L}\,\1_{L\text{ squarefree}}\,(q^d I(L)-1)\right]\right|
+ \ll_q |U|^{-1} q^{d - n/100}. \tag{8}
+\end{equation}
+\end{corollary}
+\begin{proof}
+Write $L = U B$ where $B$ ranges uniformly over all $q^{l-\deg U}$ monics of degree $l-\deg U$, substitute (4) without the $h=0$ term, and apply (5) with a single factor $A_1 = U$ to each of the $q^d - 1$ nonzero frequencies $h$.
+\end{proof}
+
+%======================================================================
+\section{The outer range, the explicit sign, and high differences}
+%======================================================================
+
+\subsection{The explicit M\"obius sign law}
+For $F\in K[T]$ of degree $n\ge 1$, the required characteristic-two sign law is
+\begin{equation}
+ \mu(F^2 + T) = \sigma_n\,\psi(\Phi(F)),
+ \qquad
+ \Phi(F) = \left[\frac{T (F')^3}{F}\right],
+ \qquad
+ \sigma_n = (-1)^{f\lfloor n/2\rfloor}\in\{1,-1\}, \tag{9}
+\end{equation}
+where $q = 2^f$ and $F'$ denotes formal differentiation.
+
+\begin{remark}[Pure characteristic-two proof of (9)]
+In the original draft, (9) was derived via unramified $2$-adic lifting and Newton's identities modulo $8$. Setting $A_0=1$, $B_0=T$ (so $A_1=E=M=1$, $U_1=0$, $V_1=1$) in the purely characteristic-two Berlekamp--Hasse residue identity of Appendix~A (Theorem~\ref{thm:appA-berlekamp} and Proposition~\ref{prop:appA-PQ}) yields (9) directly in characteristic two without any $2$-adic lifting: since $Q=1$, $\mathcal{B}_{\mathrm{fin}}(F,1)=0$, and
+\[
+ \berl(F(t^2)+t) = \binom{n}{2} + \left[\frac{T(F')^3}{F}\right],
+\]
+whose absolute trace against $\Tr_{K/\F_2}(1) = f \bmod 2$ gives $\sigma_n = (-1)^{f\binom{n}{2}} = (-1)^{f\lfloor n/2\rfloor}$ and $\mu(F^2+T) = \sigma_n \psi([T(F')^3/F])$. This is formally verified in \id{BHQ4/SignLaw.lean} (\id{BHQ4.mobius_F_sq_add_X}).
+\end{remark}
+
+\subsection{High differences on long congruence classes}
+In Sections~5.2--5.3 we work with the general rational functional $\Phi(F) = [D (F')^2/F + T C (F')^3/F]$ where $C=1$, $D=0$, and top-truncation depth $J=0$ for $F^2+T$ (the same argument applies verbatim with general fixed $C=M^2/V_1^2$, $D=MU_1/V_1^2$, and fixed $J\ge 0$ in Section~10 and Appendix~A). Define
+\[
+ k = \left\lfloor \log_2\!\left(\frac{n^{1/3}}{\log n}\right)\right\rfloor,
+ \qquad
+ m = 2^k - 1,
+ \qquad
+ R_0 = 2n - 1 + \deg C,
+ \qquad
+ L_0 = \left\lceil \frac{12 n}{m} \right\rceil.
+\]
+Take $n$ large enough that $k\ge 3$.
+
+\begin{proposition}\label{prop:outer}
+For any monic modulus $M\in K[T]$ of degree $b \le n - L_0$, fix any residue class modulo $M$ and the leading coefficient $\gamma$ (and top $J$ coefficients below $\gamma$ when $J>0$). Averaging over $F$ in this affine space,
+\begin{equation}
+ |\E_F \psi(\Phi(F))| \le \exp\!\left(-c(\log n)^2\right), \tag{10}
+\end{equation}
+where $c>0$ is an explicit constant depending only on the fixed data (for $F^2+T$, $c=1/10$ suffices for all $n\ge 2^{36}$).
+\end{proposition}
+
+\subsection*{Same-parity directions}
+Call $s = n - \deg X$ the \emph{depth} of a perturbation $X$. Choose basis vectors
+\[
+ X_s = M T^{n-b-s}, \qquad s\text{ odd},
+\]
+with all depths $s$ lying between $J+1$ and $n-b$. Every $K$-linear combination $X$ of these vectors satisfies $X' = \rho X$ for the single common rational function
+\[
+ \rho = \frac{M'}{M} + \frac{(n-b-1)\bmod 2}{T}.
+\]
+In particular $\deg \rho \le -1$, and its $T^{-1}$-coefficient at infinity is $b + ((n-b-1)\bmod 2) \equiv n - 1 \pmod 2$ in $K$.
+
+Partition the odd integers in the open interval
+\begin{equation}
+ \frac{R_0}{m+1} < s < \frac{R_0}{m} \tag{11}
+\end{equation}
+into $k-1$ consecutive disjoint blocks of sizes as equal as possible, ordered from largest depth to smallest. Each block has cardinality at least $w \gg n/(k m^2)$. Let $V_i$ ($1\le i\le k-1$) be the $K$-span of $\{X_s\}$ over block $i$, and let $V_0$ be the $K$-span of $\{X_s\}$ over all odd depths in $[R_0/m,\, 2R_0/(m+1)]$. For large $n$, all these depths lie strictly in $(J,\, n-b]$ since $2R_0/(m+1) \le 5n/m < L_0 \le n-b$.
+
+Given arbitrary nonzero $H_i\in V_i$ ($1\le i\le k-1$) with depths $s_1 > s_2 > \dots > s_{k-1}$, define
+\begin{equation}
+ s_0 = R_0 - \sum_{i=1}^{k-1} 2^i s_i. \tag{12}
+\end{equation}
+Since $R_0$ is odd, $s_0$ is odd. Because $\sum_{i=1}^{k-1} 2^i = m-1$ and each $s_i$ satisfies (11), we have
+\[
+ \frac{R_0}{m} = R_0 - (m-1)\frac{R_0}{m} < s_0 < R_0 - (m-1)\frac{R_0}{m+1} = \frac{2R_0}{m+1},
+\]
+and $s_0 > R_0/m > s_1 > \dots > s_{k-1}$. Hence $X_{s_0}\in V_0$.
+
+\subsection{The surviving mixed coefficient and averaging}
+Fix any base polynomial $G$ in the affine class and expand $\Phi(G+X)$ in Laurent series at infinity for $X\in V_0+\dots+V_{k-1}$. Because $X'=\rho X$, writing $(G+X)^{-1} = G^{-1}\sum_{r\ge 0} (X/G)^r$ in characteristic two shows that every term of order $r\ge 3$ is exactly
+\begin{equation}
+ \left[\left(D\frac{(G'+\rho G)^2}{G} + T C \frac{(G'+\rho G)^3}{G}\right)\left(\frac{X}{G}\right)^r\right]. \tag{13}
+\end{equation}
+The leading term of $G'+\rho G$ is $(n+(n-1))\gamma T^{n-1} = \gamma T^{n-1}\ne 0$ in characteristic two. Hence the parenthesis in (13) has degree $2n - 2 + \deg C = R_0 - 1$ for large $n$ (the $D$ term has degree at most $n-2+\deg D < R_0 - 1$) with nonzero leading coefficient $\gamma^2\lc(C)$. Every order $r \ge m+1$ gives total degree at most $R_0 - 1 - (m+1)\cdot \min_i s_i < -1$ by (11) and $s_0 > R_0/m$, so its $T^{-1}$-residue vanishes identically.
+
+Take the $k$-fold additive difference $\Delta_{H_0,\dots,H_{k-1}}\Phi(G)$ with $H_i\in V_i$. By the binary expansion of $r$, $X^r$ is a product of $\pop(r)$ additive maps, so every order $r < m = 2^k - 1$ has $\pop(r) < k$ and is annihilated by the $k$-fold difference. At the unique critical order $r = m = 2^k - 1$, the surviving part of $(X/G)^m$ is the permanent
+\begin{equation}
+ \sum_{\pi\in S_k} \prod_{i=0}^{k-1} \left(\frac{H_{\pi(i)}}{G}\right)^{2^i}. \tag{14}
+\end{equation}
+Setting $H_0 = x X_{s_0}$ ($x\in K$) with fixed nonzero $H_1,\dots,H_{k-1}$ of depths $s_1 > \dots > s_{k-1}$, we have $s_0 > s_1 > \dots > s_{k-1}$. By the strict rearrangement inequality for the strictly decreasing weights $2^{k-1} > \dots > 2^0$, the unique permutation maximizing the degree $-\sum_{i=0}^{k-1} 2^i s_{\pi(i)}$ is the identity $\pi=\mathrm{id}$, which achieves degree $-\sum_{i=0}^{k-1} 2^i s_i = -R_0$ by (12); every non-identity permutation has strictly smaller degree $\le -R_0 - 1$. Multiplying by the degree-$(R_0-1)$ prefactor in (13) and taking $[T^{-1}]_\infty$ yields a nonzero scalar multiple of $x$. Thus the additive character $H_0 \mapsto \psi(\Delta_{H_0,\dots,H_{k-1}}\Phi(G))$ is nontrivial on $V_0$, so its average over $V_0$ vanishes identically whenever $H_1,\dots,H_{k-1}$ are all nonzero.
+
+\begin{proof}[Proof of Proposition~\ref{prop:outer}]
+Write $Z(F)=\psi(\Phi(F))$. Applying Cauchy--Schwarz $k$ times along the subspaces $V_1,\dots,V_{k-1},V_0$ bounds $|\E_F Z(F)|^{2^k}$ by the average over $G$ and independent uniform increments $H_i\in V_i$ of $\psi(\Delta_{H_0,\dots,H_{k-1}}\Phi(G))$. Since the $V_0$-average vanishes unless at least one $H_i$ ($1\le i\le k-1$) equals $0$,
+\[
+ |\E_F Z(F)|^{2^k} \le (k-1)\, q^{-w}.
+\]
+Because $w / 2^k \gg n / (k m^3) \gg (\log n)^2$, taking $2^k$-th roots proves (10).
+\end{proof}
+
+By (9) and Proposition~\ref{prop:outer}, on every such congruence class modulo $M$ of degree $\le n - L_0$,
+\begin{equation}
+ |\E_F \mu(Y)| \le \exp\!\left(-c(\log n)^2\right). \tag{15}
+\end{equation}
+For every $L_0 \le d \le n$, summing (15) over all squarefree monics $M$ of degree $n-d$ (each prescribing a unique congruence class for $F$ of probability $q^{-(n-d)}$) gives $|a_d| \le \exp(-c(\log n)^2)$.
+
+%======================================================================
+\section{A prefix of small prime factors}
+%======================================================================
+
+From now on fix the parameters
+\[
+ W = L_0 \asymp n^{2/3}\log n,
+ \qquad
+ K_* = \lceil 50\log_q n\rceil,
+ \qquad
+ Z = \lfloor n / 10^7 \rfloor.
+\]
+For sufficiently large $n$, $4W + 2K_* < Z$. Let $g(x) = W f(x/W)$, where $f:\R\to\R$ is an odd $C^1$ function with Lipschitz derivative, $f(x)=x$ for $|x|\le 1$, and $f(x)=0$ for $|x|\ge 2$; explicitly, on $1\le x\le 2$ take $f(x) = (2-x)^2(4-3(2-x))$, which satisfies $|g(x)|\le 2W$, $|g'(x)|\le 2$, and $|g'(x)-g'(y)| \le \frac{10}{W}|x-y|$. By (15), replacing $\sum_{d=1}^n d\,a_d$ in (2) by $\sum_{1\le d\le 2W} g(d)\,a_d$ incurs an error smaller than any negative power of $n$.
+
+Using (3) and $\sum_{\deg L=n+d}^* \mu(L) = 0$, we rewrite $a_d$ as
+\begin{equation}
+ a_d = \E_{\deg L = n+d}\!\left[\1_{L\text{ squarefree}}\,\mu(L)\,(q^d I(L) - 1)\right]. \tag{16}
+\end{equation}
+Fix a total order on all monic irreducibles of degree $\le Z$ that respects degree (smaller degree first, breaking ties arbitrarily). Given a squarefree monic $L$ of degree $l=n+d$, factor $L = U V$ where $U$ is the product of all prime factors of $L$ of degree $\le Z$ and $V$ is the product of all prime factors of degree $> Z$; set $s = \deg U$.
+
+If $s \ge d + K_*$, let $A$ be the shortest initial prefix of the ordered prime factors of $U$ whose product has degree $r = \deg A \ge d + K_*$, and put $B = L/A$. Necessarily,
+\[
+ d + K_* \le r < d + K_* + Z,
+ \qquad
+ r - \deg P_{\max}(A) < d + K_*,
+ \qquad
+ P_{\max}(A) < P_{\min}(B),
+\]
+where a terminal sentinel larger than all primes of degree $\le Z$ is assigned to $P_{\min}(B)$ when $B$ has no prime factor of degree $\le Z$. Conversely, these conditions (with $A$ supported on primes of degree $\le Z$) determine the crossing prefix $(A,B)$ uniquely. Every constraint separates cleanly into conditions on $A$ alone and $B$ alone except the strict order comparison $P_{\max}(A) < P_{\min}(B)$.
+
+\subsection*{Separating the comparison}
+Index the ordered primes of degree $\le Z$ together with the sentinel by $\{1,2,\dots,J_0\}$. On the cyclic group $\Z/(2J_0+1)\Z$, for $1\le x,y\le J_0$ we have $x < y$ if and only if $(y-x)\bmod(2J_0+1) \in \{1,\dots,J_0\}$. Expanding $\1_{1\le u\le J_0}$ in additive characters of $\Z/(2J_0+1)\Z$, the Fourier coefficient at frequency $j\ne 0$ satisfies $|\hat{c}_j| \le \frac{1}{2\min(j,\, 2J_0+1-j)}$ by the geometric sum formula and $|\sin(\pi t)|\ge 2t$ on $[0,1/2]$. Hence the $L^1$ norm of the Fourier coefficients is
+\[
+ \sum_{j=0}^{2J_0} |\hat{c}_j| \le \frac{1}{2} + \sum_{k=1}^{J_0} \frac{1}{k} = O(1 + \log J_0) = O_q(n).
+\]
+Replacing $\1_{P_{\max}(A) < P_{\min}(B)}$ by separated unimodular weights therefore costs only a multiplicative factor $O_q(n)$.
+
+\subsection*{Estimating the prefix contribution}
+Substitute (4) without its $h=0$ term into (16). For each fixed $r \in [d+K_*,\, d+K_*+Z)$, each separated Fourier slice has the form
+\[
+ q^{-r}\,\E_{\deg B = l - r} \beta_B \sum_{\deg A = r}^{*} \alpha_A \sum_{0\ne h,\ \deg h < d} c_h\, f_{A,h}(B),
+ \qquad |\alpha_A|,\ |\beta_B| \le 1,
+\]
+using multiplicativity of $\mu$ on the squarefree support, with overlaps $(A,B)\ne 1$ excluded by $f_{A,h}$. Apply Cauchy--Schwarz to the $B$-average. Off-diagonal pairs with $h/A \ne h'/A'$ satisfy $h A' - h' A \ne 0$ and contribute at most $q^{2r+2d}\cdot O_q(q^{-n/100})$ inside the second moment by Lemma~\ref{lem:corr} (equation (5)), since $r < 2W + K_* + Z < n/1000$.
+
+For diagonal pairs $h/A = h'/A'$, stratify by $j = \deg\gcd(h,A) \in \{0,1,\dots,d-1\}$. Writing $G=\gcd(h,A)$ (monic of degree $j$), there are at most $q^j$ choices of $G$ and at most $q^{(r-j)+(d-j)} = q^{r+d-2j}$ pairs $(A,h)$ divisible by $G$; once $(A,h)$ is fixed, the reduced fraction $h/A$ has denominator of degree $r-j$, leaving at most $q^j$ choices for the monic $A'$ of degree $r$ (which uniquely fixes $h'$). Summing over $0\le j < d$ bounds the diagonal count by $d\, q^{r+d}$. Taking square roots and normalizing by $q^{-r}$ gives per separated slice the bound
+\begin{equation}
+ O_{q,\gamma}\!\left(\sqrt{d}\, q^{(d-r)/2} + q^{d - n/200}\right). \tag{17}
+\end{equation}
+Since $r - d \ge K_* \ge 50\log_q n$, we have $q^{(d-r)/2} \le n^{-25}$. Summing over $r$, $1\le d\le 2W$, paying $O_q(n)$ for cyclic separation and $O(W)$ for the weight $g(d)$, bounds the total prefix contribution by $O_q(n^{-18})$.
+
+\subsection*{The key independence}
+In the remaining non-prefix range $s < d + K_*$, since $s + \deg V = \deg L = n + d$, we have the exact equivalence
+\begin{equation}
+ s < d + K_* \quad\Longleftrightarrow\quad e_V := \deg V - n > -K_*. \tag{18}
+\end{equation}
+Crucially, the right-hand side depends on $V$ alone: it is invariant under moving any subset of prime factors of degree $\le Z$ between the divisor $L$ and its complement $Y/L$.
+
+%======================================================================
+\section{A simultaneous two-colour sieve for both sides}
+%======================================================================
+
+For $1\le d\le 2W$, define the positive measure
+\[
+ \mathcal{M}_d(H) = \E_F \sum_{L\mid Y,\ \deg L = n+d} H(L, Y/L).
+\]
+
+\begin{lemma}[Two-colour divisor moments]\label{lem:moments}
+For any coprime squarefree monics $A,B\in K[T]$ with $\deg(AB) \le 3Z$,
+\begin{equation}
+ \mathcal{M}_d\!\left(\1_{A\mid L}\,\1_{B\mid Y/L}\right)
+ = \left(1 - \frac{1}{q}\right)\prod_{P\mid AB} \frac{1}{|P|+1} + O_{q,\gamma}\!\left(q^{-n/250}\right). \tag{19}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Since $Y$ is squarefree, the map $L \mapsto L' = L B$ (with inverse $L' \mapsto L'/B$) is a bijection between divisors $L\mid Y$ of degree $n+d$ with $A\mid L$ and $B\mid Y/L$ and divisors $L'\mid Y$ of degree $l' = n + d + \deg B$ with $AB\mid L'$. Because $l' > n$, each squarefree monic $L'$ of degree $l'$ occurs for at most one admissible $F$, detected by $I(L')$. Hence
+\[
+ \mathcal{M}_d\!\left(\1_{A\mid L}\,\1_{B\mid Y/L}\right)
+ = \E_{\deg L' = l'}\!\left[\1_{AB\mid L'}\,\1_{L'\text{ squarefree}}\, q^{d+\deg B} I(L')\right].
+\]
+Since $d + \deg B \le 2W + 3Z \le n/10^6$ and $\deg(AB) \le 3Z \le n/1000$, Corollary~\ref{cor:eq8} removes the root constraint $q^{d+\deg B}I(L')$ up to error $O_q(|AB|^{-1} q^{d+\deg B - n/100}) = O_q(q^{-n/250})$.
+
+For $R=AB$ squarefree, the generating series of squarefree monic multiples of $R$ is
+\[
+ \sum_{k\ge 0} \#\{L'\text{ sqf monic},\ \deg L'=k,\ R\mid L'\}\, x^k
+ = \frac{1-qx^2}{1-qx} \prod_{P\mid R} \frac{x^{\deg P}}{1 + x^{\deg P}}.
+\]
+Extracting the residue at the simple pole $x=1/q$ yields the main term $(1-1/q)\prod_{P\mid R}(|P|+1)^{-1}$ after dividing by $q^{l'}$. On the circle $|x|=q^{-1/2}$ (equivalently, via elementary inclusion--exclusion on square factors without contours), each local factor satisfies $|x^{\deg P}/(1+x^{\deg P})| \le (\sqrt{2}-1)^{-1} < 3$, giving normalized error $O_q(3^{3Z} q^{-l'/2}) = O_q(q^{-n/250})$.
+\end{proof}
+
+\subsection*{The colour model and bounding the second smallest degree}
+Up to the overall factor $1-1/q$, the main terms in (19) correspond to an independent product law over primes $P$, in which $P$ divides $L$ with probability $1/(|P|+1)$, divides $Y/L$ with probability $1/(|P|+1)$, and does not divide $Y$ otherwise. In particular, $\Pr_{\mathrm{mod}}(P\mid Y) = 2/(|P|+1)$ (at most $2/3$ even when $q=2$, $\deg P = 1$).
+
+Fix an integer $0\le j\le W$ and set $R_0' = \lfloor Z/20\rfloor$ (so $3W < R_0'$ for large $n$). Define the unwanted events
+\[
+ \text{low events: } P\mid Y \quad (\deg P \le j),
+ \qquad
+ \text{upper-band events: } P\mid L \quad (3W < \deg P \le R_0').
+\]
+(Note that when $j=0$, the set of low primes is empty and only upper-band events occur.) Let $p_P$ be the model probability ($2/(|P|+1)$ for low primes and $1/(|P|+1)$ for upper-band primes) and $X_P$ the event indicator.
+
+\begin{proposition}\label{prop:sieve20}
+Uniformly for $1\le d\le 2W$ and $0\le j\le W$,
+\begin{equation}
+ \mathcal{M}_d(\text{no upper-band event and at most one low event})
+ \ll_q \frac{W}{n}\,\frac{1 + \log(j+1)}{(j+1)^2}. \tag{20}
+\end{equation}
+\end{proposition}
+\begin{proof}
+To forbid all unwanted events, let $\mathcal{R}$ be the set of squarefree products $R$ of unwanted primes with $\deg R \le Z$, and set
+\[
+ Z_R = \prod_{P\mid R} (X_P - p_P),
+ \quad b_R = \prod_{P\mid R} (-p_P),
+ \quad v_R = \prod_{P\mid R} p_P(1-p_P),
+ \quad B_0 = \sum_{R\in\mathcal{R}} \frac{b_R^2}{v_R}.
+\]
+The nonnegative quadratic weight $\big(\sum_{R\in\mathcal{R}} b_R Z_R / v_R\big)^2 / B_0^2$ equals $1$ when no unwanted event occurs, and its model expectation is $1/B_0$ by orthogonality of $\{Z_R\}$. The unrestricted sum $\sum_R b_R^2/v_R$ equals $\prod (1-p_P)^{-1}$. Under the probability measure proportional to $b_R^2/v_R$, the expected degree is
+\[
+ \sum_P (\deg P)\, p_P \le \sum_{h=1}^j h \pi_q(h)\frac{2}{q^h+1} + \sum_{h=3W+1}^{R_0'} h\pi_q(h)\frac{1}{q^h+1}
+ \le 2j + R_0' \le \frac{Z}{2}
+\]
+by $h\pi_q(h)\le q^h$, so Markov's inequality guarantees that at least half the unrestricted mass lies in $\deg R \le Z$, giving $1/B_0 \le 2\prod(1-p_P)$. Using the prime polynomial count $h\pi_q(h) = q^h + O_q(q^{h/2})$, Mertens' product yields
+\[
+ \prod_{3W < \deg P \le R_0'} \left(1 - \frac{1}{|P|+1}\right) \ll_q \frac{W}{n},
+ \qquad
+ \prod_{\deg P \le j} \left(1 - \frac{2}{|P|+1}\right) \ll_q \frac{1}{(j+1)^2},
+\]
+where the second product equals $1$ when $j=0$.
+
+For the event of \emph{exactly one} low prime $P_0$ ($\deg P_0 \le j$, vacuous when $j=0$) and no upper-band event, omit $P_0$ from the square weight and multiply the square by $X_{P_0}$. In the model, this costs an extra factor $p_{P_0}/(1-p_{P_0})$ per low prime $P_0$, and summing over $\deg P_0 \le j$ gives $\sum_{\deg P_0 \le j} \frac{2}{|P_0|-1} \ll_q 1 + \log(j+1)$. Combining the zero-low-event and one-low-event cases proves (20) in the model.
+
+For the transfer error via Lemma~\ref{lem:moments}: there are at most $O_q(q^{2Z})$ ordered pairs $(R_1,R_2)\in\mathcal{R}^2$, each weight satisfies $|b_R|/v_R = \prod_{P\mid R}(1-p_P)^{-1} \le 3^{\deg R} \le 3^Z$ (since $p_P \le 2/3$ even for $q=2$), and expanding $X_P - p_P = \1_{P\mid L} + \1_{P\mid Y/L} - p_P$ (or $\1_{P\mid L} - p_P$) into left/right indicators has absolute coefficient sum $<3$ per prime, hence at most $3^{2Z}$ per pair. Summing over the optional low prime $P_0$ adds at most $O_q(q^Z)$ choices of total degree $\le 3Z$, and inconsistent colour assignments vanish identically. The total transfer error is therefore $O_q(q^{3Z} 3^{4Z} q^{-n/250}) = O_q(q^{-n/1000})$, which is exponentially small.
+\end{proof}
+
+%======================================================================
+\section{Removing the uniform term and extending the physical sum}
+%======================================================================
+
+By (16)--(18), it remains to estimate the weighted sum over the non-prefix region $s < d + K_*$. Consider first the uniform term (coefficient $-1$ in (16)). For $-K_* \le e \le 2W$, put
+\[
+ b_e = q^{-n-e} \sum_{\substack{\deg V = n+e \\ P\mid V \Rightarrow \deg P > Z}} \mu(V).
+\]
+Applying the orthogonal upper-bound sieve of Section~7 to ordinary divisibility by primes of degree $\le \lfloor Z/4\rfloor$ (with $p_P = 1/|P|$ and cutoff $Z$, where independence is exact for uniform monics of degree $n+e \ge 2Z$ and the expected degree is $\le Z/4 < Z/2$) yields uniformly
+\[
+ |b_e| \le q^{-n-e} \#\{V\text{ monic},\ \deg V=n+e,\ P\mid V\Rightarrow \deg P > Z\} \ll_q \frac{1}{Z} \ll_q \frac{1}{n}.
+\]
+
+Since $s < d + K_* < Z$, every monic $U$ of degree $s$ is automatically supported on primes of degree $\le Z$ and coprime to $V$. Summing $q^{-s}\mu(U)$ over all monics $U$ of degree $s$ gives $1, -1, 0, 0, \dots$ for $s=0,1,2,\dots$. Therefore the uniform term (before its minus sign) equals
+\[
+ \sum_{d=1}^{2W} g(d)\,(b_d - b_{d-1}) = -g(1)b_0 + \sum_{d=1}^{2W-1} (g(d)-g(d+1))\,b_d = O_{q,\gamma}\!\left(\frac{W}{n}\right),
+\]
+using summation by parts, $g(0)=g(2W)=0$, $|g(1)|\le 2$, and the uniform Lipschitz bound $|g(d)-g(d+1)|\le 2$.
+
+\subsection*{Extending the physical sum to nonpositive $d$}
+What remains of $\sum_{d=1}^{2W} g(d) a_d$ is the physical divisor sum
+\begin{equation}
+ \E_F \sum_{\substack{L\mid Y \\ e_V > -K_*,\ d > 0}} \mu(L)\, g(d),
+ \qquad d = \deg L - n. \tag{21}
+\end{equation}
+Temporarily extend (21) by including all terms with $d \le 0$ and $e_V > -K_*$. Any such term satisfies $-K_* < e_V \le e_V + s = d \le 0$, hence $-K_* < d \le 0$ and $0 \le s < K_*$. For each such pair $(d,s)$, there are at most $q^s$ monics $U$ of degree $s$, $O_q(q^{n+d-s}/n)$ rough monics $V$ of degree $n+d-s$ by the rough bound above, and exact probability $q^{-(n+d)}$ for a squarefree $UV$ of degree $n+d \le n$ to divide $Y$. Summing over $0\le s < K_*$ and $-K_* < d \le 0$ with $|g(d)| = |d| \le K_*$ bounds the expected absolute sum of all nonpositive-$d$ terms by
+\[
+ \E_F \sum_{\substack{L\mid Y \\ e_V > -K_*,\ d \le 0}} |g(d)| \ll_q \frac{K_*^3}{n} = O_{q,\gamma}\!\left(\frac{(\log n)^3}{n}\right).
+\]
+
+%======================================================================
+\section{Two finite differences, boundary cases, and conclusion}
+%======================================================================
+
+For each input $F$ (with $Y=F^2+T$) and each allowed rough divisor $V\mid Y$ with $e_V = \deg V - n > -K_*$, let $\mathcal{P}_{\le Z}(Y)$ denote the set of monic prime factors of $Y$ of degree $\le Z$. Because the condition (18) restricts $V$ alone and $g$ vanishes outside $(-2W,2W)$, the inner sum in the extended physical sum runs freely over all subsets $S \subseteq \mathcal{P}_{\le Z}(Y)$ (with $U = \prod_{P\in S} P$ and $L = UV$):
+\[
+ \Sigma(Y,V) := \mu(V)\sum_{S \subseteq \mathcal{P}_{\le Z}(Y)} (-1)^{|S|}\, g\!\left(e_V + \sum_{P\in S}\deg P\right).
+\]
+Define the capped second smallest prime degree $b = b(Y) \in \{1,\dots,W\}$ as follows: if $|\mathcal{P}_{\le Z}(Y)| \ge 2$, let $P_1 < P_2$ be the two smallest primes in $\mathcal{P}_{\le Z}(Y)$ (in the fixed degree-respecting order) with degrees $a = \deg P_1 \le \deg P_2$ and set $b(Y) = \min(\deg P_2, W)$; if $|\mathcal{P}_{\le Z}(Y)| \le 1$, set $b(Y) = W$.
+
+\subsection*{Pointwise group bound (both $|\mathcal{P}_{\le Z}(Y)| \ge 2$ and $|\mathcal{P}_{\le Z}(Y)| \le 1$)}
+\begin{itemize}
+ \item \emph{Case 1: $|\mathcal{P}_{\le Z}(Y)| \ge 2$.} Partition the subsets $S \subseteq \mathcal{P}_{\le Z}(Y)$ into groups of four according to $S \setminus \{P_1, P_2\}$. Holding $S_0 = S \setminus \{P_1, P_2\}$ fixed and writing $x = e_V + \sum_{P\in S_0} \deg P$, each group contributes up to sign
+ \[
+  \Delta_{a,b_0} g(x) := g(x) - g(x+a) - g(x+b_0) + g(x+a+b_0),
+ \]
+ where $b_0 = \deg P_2 \ge a$. Using $\|g\|_\infty \le 2W$, $\|g'\|_\infty \le 2$, and the Lipschitz constant $\frac{10}{W}$ of $g'$:
+ \begin{itemize}
+  \item if $b_0 \le W$, the double integral representation gives $|\Delta_{a,b_0} g(x)| \le \frac{10}{W} a b_0 \le \frac{10}{W} b(Y)^2$;
+  \item if $a \le W < b_0$, pairing two first differences gives $|\Delta_{a,b_0} g(x)| \le 4a \le 4W \le \frac{10}{W} b(Y)^2$;
+  \item if $W < a \le b_0$, the triangle inequality gives $|\Delta_{a,b_0} g(x)| \le 8W \le \frac{10}{W} b(Y)^2$.
+ \end{itemize}
+ Moreover, a four-term group vanishes identically unless at least one of its four divisors $L = U V$ lies in the active support $(-2W, 2W)$ of $g$.
+
+ \item \emph{Case 2: $|\mathcal{P}_{\le Z}(Y)| \le 1$.} Here the powerset of $\mathcal{P}_{\le Z}(Y)$ has cardinality $2^{|\mathcal{P}_{\le Z}(Y)|} \le 2$, so we treat the entire sum $\Sigma(Y,V)$ as a single group of at most $2$ terms. By the size bound $\|g\|_\infty \le 2W$,
+ \[
+  |\Sigma(Y,V)| \le 2 \cdot 2W = 4W < 10W = \frac{10}{W}\, b(Y)^2,
+ \]
+ matching the exact same pointwise bound as Case~1.
+\end{itemize}
+
+\subsection*{Unique charging and the $j=0$ boundary}
+For each group (a four-tuple in Case~1, or the whole $\Sigma(Y,V)$ in Case~2):
+\begin{itemize}
+ \item If the group has \emph{no} active positive endpoint $L$ with $1 \le \deg L - n \le 2W$, then every nonzero term in the group has $d = \deg L - n \le 0$, so its absolute value is bounded by the sum of $|g(d)|$ over its nonpositive endpoints; summing over all such groups is bounded by the nonpositive boundary total $O_q(K_*^3/n)$ of Section~8.
+ \item If the group has at least one active positive endpoint $L = UV$ with $1\le d = \deg L - n \le 2W$, charge the group's bound $\frac{10}{W} b(Y)^2$ to one chosen active positive endpoint $L$. No divisor $L\mid Y$ receives more than one charge, because $V$ (the product of primes of $L$ of degree $>Z$) and $S_0$ (the primes of $L$ of degree $\le Z$ other than $P_1, P_2$) are uniquely recovered from $(Y, L)$. Furthermore, every charged $L$ satisfies $s = \deg U = d - e_V < 2W + K_* < 3W$, so $L$ has \emph{no} prime factor in the upper band $(3W, R_0']$.
+\end{itemize}
+
+Averaging over $F$ therefore yields
+\[
+ \left|\E_F \sum_{\substack{L\mid Y \\ e_V > -K_*}} \mu(L)\,g(d)\right|
+ \le O_{q,\gamma}\!\left(\frac{K_*^3}{n}\right)
+ + \frac{10}{W} \sum_{d=1}^{2W} \mathcal{M}_d\!\left(\1_{\text{no upper-band event}}\, b(Y)^2\right).
+\]
+Expand $b(Y)^2$ via the exact identity $b(Y)^2 = \sum_{j=0}^{W-1} (2j+1)\,\1_{b(Y) > j}$. Observe that for every $0\le j < W$, the event $\{b(Y) > j\}$ implies that $Y$ has at most one prime factor of degree $\le j$: this holds when $|\mathcal{P}_{\le Z}(Y)| \ge 2$ because $\deg P_2 \ge b(Y) > j$, and holds automatically when $|\mathcal{P}_{\le Z}(Y)| \le 1$ because $Y$ has at most one prime factor of degree $\le Z$ in total (and $j < W < Z$).
+
+For $j=0$, there are no primes of degree $\le 0$, so Proposition~\ref{prop:sieve20} applies the upper-band sieve alone and gives
+\[
+ \mathcal{M}_d(\text{no upper-band event}) \ll_q \frac{W}{n}.
+\]
+For $1\le j < W$, Proposition~\ref{prop:sieve20} gives $\mathcal{M}_d(\text{no upper-band event and } b(Y)>j) \ll_q \frac{W}{n}\frac{1+\log(j+1)}{(j+1)^2}$. Summing against $(2j+1)$ over $0\le j < W$ and dividing by $W$ yields
+\[
+ \frac{1}{W}\,\mathcal{M}_d\!\left(\1_{\text{no upper-band event}}\, b(Y)^2\right)
+ \ll_q \frac{1}{n}\left(1 + \sum_{j=1}^{W-1} (2j+1)\frac{1+\log(j+1)}{(j+1)^2}\right)
+ \ll_q \frac{1 + (\log W)^2}{n}.
+\]
+Summing over $1\le d\le 2W$ bounds the extended physical sum by $O_q(W(1+(\log W)^2)/n)$. Combining this with the outer-range truncation (15), the prefix error (17) ($O_q(n^{-18})$), the uniform term $O_q(W/n)$, and the nonpositive extension $O_q(K_*^3/n)$ gives
+\[
+ \sum_{d=1}^n d\,a_d = O_{q,\gamma}\!\left(\frac{W (\log W)^2}{n}\right) = O_{q,\gamma}\!\left(n^{-1/3}(\log n)^3\right),
+\]
+since $W = L_0 \asymp n^{2/3}\log n$. Substituting into (2) completes the proof of Theorem~\ref{thm:main}. \hfill$\square$
+
+%======================================================================
+\section{Extension to general inseparable quadratics \texorpdfstring{$A_0 F^2 + B_0$}{A0 F2 + B0}}
+%======================================================================
+
+We now consider $Y = A_0 F^2 + B_0$ for arbitrary fixed coprime $A_0, B_0\in K[T]$ with $A_0\ne 0$ and $B_0/A_0$ not a square in $K(T)$. The proof uses the boundary sign law of Appendix~A (Theorem~\ref{thm:appA-final}).
+
+\begin{theorem}[General inseparable quadratics]\label{thm:general}
+Let $K=\F_q$ be any fixed finite field of characteristic two (including $\F_2$), let $A_0, B_0\in K[T]$ be coprime with $A_0\ne 0$ and $B_0/A_0$ not a square in $K(T)$ (equivalently, $A_0 B_0$ is not a square in $K[T]$), and fix $\gamma\in K^\times$. Then there exists a constant $C = C(q, A_0, B_0, \gamma) > 0$ such that for all $n\ge 2$,
+\begin{align*}
+ \#\{F\in K[T] : \deg F = n,\ &\lc(F)=\gamma,\ A_0 F^2 + B_0\text{ irreducible}\} \\
+ &= \frac{q^n}{2n+\deg A_0} \prod_{P\mid A_0}\left(1 - \frac{1}{|P|}\right)^{-1}
+ \left(1 + O_{q,A_0,B_0,\gamma}\!\left(n^{-1/3}(\log n)^3\right)\right).
+\end{align*}
+In particular, for every sufficiently large $n$ there exists $F\in K[T]$ of degree $n$ and leading coefficient $\gamma$ such that $A_0 F^2 + B_0$ is irreducible over $K$.
+The corresponding Lean statements are in \id{BHQ4/GeneralUnconditional.lean}. See Table~\ref{tab:lean-map}.
+\end{theorem}
+
+\subsection{Setup, large-\texorpdfstring{$n$}{n} threshold, and half-integer center}
+Factor $A_0 = A_1 E^2$ uniquely with $A_1$ monic squarefree and $E\ne 0$, set $M = A_1 E$, and write $A_1 B_0 = U_1^2 + T V_1^2$ uniquely in characteristic two; since $B_0/A_0$ is not a square, $V_1\ne 0$ (and $A_0 B_0' + A_0' B_0 = (E V_1)^2 \ne 0$). Assume $n$ is sufficiently large so that
+\[
+ 2n + \deg A_0 > \deg B_0
+ \qquad\text{and}\qquad
+ \max(\deg U_1,\ \deg V_1) < \deg M + n.
+\]
+Then $\deg Y = N := 2n + \deg A_0$ and $\lc(Y) = \lc(A_0)\gamma^2 \ne 0$ are fixed.
+
+By Theorem~\ref{thm:appA-final} in Appendix~A, fix the modulus $S$ to be a fixed monic multiple of $M V_1^2$ divisible by all primes dividing $A_0(A_0 B_0' + A_0' B_0)$, and fix an admissible residue class $F \equiv r \pmod S$ (meaning $(Y,S)=1$, which forces $Y$ to be squarefree since $A_0 Y' + A_0' Y = A_0 B_0' + A_0' B_0$) together with the top $J_{\mathrm{app}}+1$ coefficients of $F$, where $J_{\mathrm{app}} = \max(0,\, 2\deg U_1 - 2\deg V_1 - 1)$. Write
+\[
+ F = f_0 + S X, \qquad \deg f_0 = n, \qquad \deg X < m := n - \deg S - J_{\mathrm{app}} - 1,
+\]
+so $X$ ranges freely over all $q^m$ polynomials of degree $<m$. Put
+\[
+ c := \frac{N}{2} - m = \deg S + J_{\mathrm{app}} + 1 + \frac{\deg A_0}{2} = O(1), \qquad c \ge 0.
+\]
+\begin{remark}[Parity of $\deg A_0$ and active $d$-range]
+When $\deg A_0$ is even, $N/2\in\Z$ and $c\in\Z_{\ge 0}$. When $\deg A_0$ is \emph{odd}, $N/2 \in \Z + \frac{1}{2}$ is a half-integer, $c \in \Z + \frac{1}{2}$ is a positive half-integer, and $z_j = N/2 - j$ never vanishes for $j\in\Z$. In both parities, writing $d = \deg L - m \in \Z$, the shifted argument $c - d = N/2 - \deg L$ lies in the support $(-2W, 2W)$ of $g$ if and only if $c - 2W < d < 2W + c$. In particular, the active positive range is precisely
+\[
+ 1 \le d < 2W + c,
+\]
+and since $g:\R\to\R$ is $C^{1,1}$ on all of $\R$, the shifted weight $d\mapsto g(c-d)$ obeys the exact same uniform bounds $\|g\|_\infty\le 2W$, $\|g'\|_\infty\le 2$, and $\operatorname{Lip}(g')\le 10/W$ regardless of whether $c$ is an integer or a half-integer.
+\end{remark}
+
+Write $A_0 B_0 = u_0^2 + T v_0^2$ with $v_0 = E V_1 \ne 0$, and put $w = A_0 S$, $u = S u_0$, $v = S v_0$ (or divide out common factors supported on $S$). For any squarefree monic $L$ coprime to $S$, $L\mid Y$ if and only if
+\[
+ X \equiv \frac{u + v R_L}{w} - \frac{f_0}{S} \pmod L,
+\]
+which determines a unique residue class modulo $L$ (verified as \id{existsUnique_quadRootMod} in \id{BHQ4/GeneralQuadratic.lean}).
+
+\subsection{Folding and the modified completion}
+With $z_j = N/2 - j$, the exact identity $N\,\1_{Y\text{ irreducible}} = (1-\mu(Y))\sum_{0\le j < N/2} z_j B_j$ holds for both parities of $N$. Choose $W \ge 2 L_0$ with $W \asymp n^{2/3}\log n$ (where $L_0$ is the high-difference threshold of Section~5 applied to the Appendix~A phase $\Phi(F)$). Splitting $z_j = (z_j - g(z_j)) + g(z_j)$ on $z_j > 0$, the signed contribution of $z_j - g(z_j)$ is super-polynomially negligible by Theorem~\ref{thm:appA-final} and Proposition~\ref{prop:outer} since $j + \deg S \le n - L_0$. On the unsigned side, $(L,S)=1$ gives the generating series $(1-x)\prod_{P\mid S}(1-(x/q)^{\deg P})^{-1}$, whose sum against $z_j$ equals $H_S := \prod_{P\mid S}(1-|P|^{-1})^{-1}$ up to an exponentially small tail. By oddness of $g$ and $B_{N-j} = \mu(Y)B_j$, the remaining folded term equals $\sum_{L\mid Y}\mu(L)\, g(N/2 - \deg L)$.
+
+Write $d = \deg L - m$ with weight $g(c-d)$. Terms with $d\le 0$ have exponentially small unsigned mean (their degrees lie in $m - O(W)$). For $1\le d < 2W+c$ and $(L,S)=1$, expand the indicator for $X$ having degree $<m$ by (4) with $c_h=1$ and $R_L$ replaced by the prescribed residue for $X$ modulo $L$. To verify the correlation bound (5) for $L=AB$, $B=C^2+TD^2$, split the two terms of the prescribed residue additively:
+\begin{enumerate}
+ \item For the first term (representative $R$ of $(u+v R_L)/w \bmod L$), there exists $Q\in K[T]$ such that
+ \[
+  R w D - u D - v C = B Q,
+  \qquad
+  Q \equiv (R_A^* w D - u D - v C) B^{-1} \pmod{A w D},
+ \]
+ where $R_A^*$ represents the first term modulo $A$ (\texttt{BHQ4.general\_reciprocal\_identity}). Hence $[h R/L] = [h Q/(A w D)]$, and at simple primes of $D$ away from $A w v$ the local residue is $Q \equiv v/C \pmod P$.
+ \item For the second term (representative $R'$ of $f_0/S \bmod L$), setting $Q' = (R' S - f_0)/L \equiv -f_0/L \pmod S$ yields
+ \[
+  \left[\frac{h R'}{L}\right] = \left[\frac{h f_0}{S L}\right] + \left[\frac{h Q'}{S}\right]
+ \]
+ (\texttt{BHQ4.general\_reciprocal\_second\_term\_resInf}). Here $[h Q'/S]$ depends only on $L\bmod S$. For the Laurent coefficient $[h f_0 / (S L)]$, since $\deg h < d$, $\deg f_0 = n$, and $\deg L = m + d$, the degree excess is
+ \[
+  \deg(h f_0) - \deg(S L) \le (d - 1 + n) - (\deg S + m + d) = n - m - \deg S - 1 = J_{\mathrm{app}} = O(1),
+ \]
+ which is a \emph{fixed constant independent of $d$ and $n$}. Hence $[h f_0/(S L)]$ depends solely on $h$ and on the top $J_{\mathrm{top}} := J_{\mathrm{app}} + 2 = O(1)$ coefficients of $L = AB$, i.e., for fixed $A$, on the top $J_{\mathrm{top}}$ coefficients of $B$.
+\end{enumerate}
+
+The following lemma rigorously justifies fixing these $J_{\mathrm{top}} = O(1)$ top coefficients of $B$ inside the completion modulo $J = D A_* w S$ at a cost of only $q^{O(1)}$.
+
+\begin{lemma}[Affine top-coefficient compression for $B=C^2+TD^2$]\label{lem:topcoeff}
+Let $K$ be a finite field of characteristic two, fix $D\in K[T]$, an integer threshold $M\ge 0$, and any target polynomial $B_{\mathrm{target}}\in K[T]$ whose odd-degree coefficients of degrees $2k+1\ge M$ agree with $([T^k]D)^2$. Then:
+\begin{enumerate}
+ \item For any $C, C_0\in K[T]$,
+ \[
+  \deg\!\big((C^2+TD^2) - (C_0^2+TD^2)\big) < M
+  \quad\Longleftrightarrow\quad
+  \deg(C - C_0) < \left\lfloor \frac{M+1}{2} \right\rfloor.
+ \]
+ \item The set of $C\in K[T]_{< K_C}$ (with $\lfloor(M+1)/2\rfloor \le K_C$) whose $B=C^2+TD^2$ matches $B_{\mathrm{target}}$ on all degrees $\ge M$ is an explicit affine subspace $C_0 + K[T]_{<\lfloor(M+1)/2\rfloor}$ of cardinality $q^{\lfloor(M+1)/2\rfloor}$.
+ \item In particular, when $M = 2 K_C - J_{\mathrm{top}}$ (prescribing the top $J_{\mathrm{top}} = O(1)$ coefficients of $B$), exactly $K_C - \lfloor(M+1)/2\rfloor = \lfloor J_{\mathrm{top}}/2\rfloor$ top coefficients of $C$ are fixed (at most $\lceil J_{\mathrm{top}}/2\rceil = O(1)$ in either parity of $b$), and the surviving $C$ still form an affine subspace of codimension $O(1)$ independent of $d$ and $n$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+In characteristic two, $[T^{2k}](C^2+TD^2) = ([T^k]C)^2$ and $[T^{2k+1}](C^2+TD^2) = ([T^k]D)^2$. Since $x\mapsto x^2$ is bijective on $K$, once $D$ is fixed all odd-degree coefficients of $B$ are fixed, while matching the even-degree coefficients $2k \ge M$ (equivalently $k \ge \lceil M/2\rceil = \lfloor(M+1)/2\rfloor$) is equivalent to uniquely prescribing $[T^k]C$ for all $k\ge \lfloor(M+1)/2\rfloor$. Taking $C_0$ from the unique decomposition $B_{\mathrm{target}} = C_0^2 + T D_0^2$ yields the affine translate $C_0 + K[T]_{<\lfloor(M+1)/2\rfloor}$. (Formally verified in \texttt{BHQ4/GeneralQuadratic.lean}: \texttt{char2\_decomp\_top\_coeffs\_affine\_subspace}, \texttt{card\_topCoeffFiber}, \texttt{topCoeffFiberEquiv}, and \texttt{fixed\_C\_top\_coeffs\_count}.)
+\end{proof}
+
+By Lemma~\ref{lem:topcoeff}, intersecting the box for $C$ with the prescribed top-$J_{\mathrm{top}}$ fiber increases the codimension modulo $J = D A_* w S$ by at most $O(1)$, costing only $q^{O(1)}$ in Fourier completion. Discarding the fixed primes dividing $w v S$ from the good set $G$ loses only $O(1)$ in (7), and coprimality with $S$ is a local condition modulo $S$. This recovers the full exponential saving $q^{-n/100}$ in (5).
+
+\subsection{Finishing the extension}
+Applying Sections~6--9 with degree origin $m$, $d = \deg L - m$, active range $1\le d < 2W+c$, and weight $g(c-d)$:
+\begin{itemize}
+ \item The crossing-prefix separation of Section~6 is unchanged and leaves $e_V = \deg V - m > -K_*$.
+ \item For the uniform term, the normalized $U$-coefficients are $p_s = [x^s](1-x)\prod_{P\mid S}(1-(x/q)^{\deg P})^{-1}$, which decay exponentially and satisfy $\sum_{s\ge 0} p_s = 0$ and $\sum_{s\ge 0} s |p_s| = O(1)$. Subtracting $g(c-e)$ for $e>0$ and using Lipschitz continuity yields total uniform contribution $O((W + K_*^2)/n)$.
+ \item In Lemma~\ref{lem:moments}, restricting to divisors coprime to $S$ multiplies the main constant by $\prod_{P\mid S}(1+|P|^{-1})^{-1}$ without changing the two-colour probabilities at primes $P\nmid S$. Omitting $P\mid S$ from the sieve and applying Section~9 (since $c+K_* < W$) gives mean $H_S + O(W(\log W)^2/n)$ for $N\,\1_{Y\text{ irreducible}}$ on each admissible class.
+\end{itemize}
+For sufficiently large $n$, every irreducible value $Y = A_0 F^2 + B_0$ is coprime to $S$ and hence belongs to an admissible class. Since the density of admissible classes modulo $S$ is $\prod_{P\mid S,\ P\nmid A_0}(1 - |P|^{-1})$ (at $P\mid A_0$, $A_0 F^2+B_0 \equiv B_0\not\equiv 0 \pmod P$ automatically since $(A_0,B_0)=1$), multiplying by $H_S = \prod_{P\mid S}(1-|P|^{-1})^{-1}$ cancels all auxiliary primes outside $A_0$ (\id{BHQ4.bateman_horn_singular_series_eq}, \id{BHQ4.admissibleDensity_mul_localSieveFactor_eq_bh}) and yields
+\begin{align*}
+ \#\{F\in K[T] : \deg F = n,\ &\lc(F)=\gamma,\ A_0 F^2 + B_0\text{ irreducible}\} \\
+ &= \frac{q^n}{N} \prod_{P\mid A_0}\left(1 - \frac{1}{|P|}\right)^{-1}
+ \left(1 + O_{q,A_0,B_0,\gamma}\!\left(n^{-1/3}(\log n)^3\right)\right),
+\end{align*}
+completing the proof of Theorem~\ref{thm:general}. \hfill$\square$
+
+%======================================================================
+\section{Formal verification in Lean~4 and the unconditional Weil--Kloosterman bound}
+%======================================================================
+
+The Lean statements for Theorem~\ref{thm:main} and Theorem~\ref{thm:general} count inputs of degree $n$ with prescribed nonzero leading coefficient. The latter theorem has two formulations, using respectively the nonsquareness of $A_0 B_0$ in $K[T]$ and that of $B_0/A_0$ in $K(T)$. Neither statement takes an exponential sum estimate as an extra hypothesis. The formalization covers the indicated declarations. Individual steps in the exposition may differ from the formal argument.
+
+\subsection{Unconditional proof of the characteristic-two Weil--Kloosterman bound}
+The file \id{BHQ4/WeilKloosterman.lean} proves the classical Weil--Carlitz--Uchiyama bound \cite{Weil1948,CarlitzUchiyama1957}
+\[
+ \left|\sum_{x\in L^\times} \psi_L(ux + v x^{-1})\right| \le 2\sqrt{|L|}
+ \qquad (u,v\in L^\times)
+\]
+for \emph{every} finite field $L$ of characteristic two (\texttt{BHQ4.weilKloostermanAll\_holds}), via Hasse's quadratic-form method on the ordinary elliptic curve
+\[
+ E_c : Y^2 + X Y = X^3 + c X \qquad (c = u v \in L^\times)
+\]
+over the function field $F = L(E_c)$:
+\begin{enumerate}
+ \item For every $(m,n)\in \Z^2$, the point $Q(m,n) = m\cdot P_0 + n\cdot P_q \in E_c(F)$ (where $P_0 = (X,Y)$ is the generic point and $P_q = (X^q, Y^q)$ is its $q$-Frobenius image, $q=|L|$) satisfies $\sigma(Q(m,n)) = -Q(m,n)$ under the hyperelliptic involution $\sigma(X,Y) = (X, Y+X)$, so its $x$-coordinate lies in the rational function field $L(X)$.
+ \item Because $E_c$ has constant coefficients over $L$ with discriminant $\Delta = c^2 \in L^\times$, Mathlib's addition-subtraction formula (\texttt{sym2x\_add\_sub\_eq\_addSubMap\_sym2x}) implies the \emph{exact} parallelogram height law with zero error term:
+ \[
+  h(P+Q) + h(P-Q) = 2h(P) + 2h(Q).
+ \]
+ Consequently $g(m,n) := h(m\cdot P_0 + n\cdot P_q) \ge 0$ is an exact homogeneous integer quadratic form on $\Z^2$ with $g(1,0)=1$ and $g(0,1)=q$.
+ \item Using the Artin--Schreier telescoping identity for $s = Y/X$ ($s^2 + s = X + c X^{-1}$), one writes $x(P_q - P_0) = N_1(X)/D_1(X)$ explicitly in $L(X)$ with $\deg N_1 = 2q$, $\deg D_1 = 2q-1$, and $\deg\gcd(N_1, D_1) = 2\,\#\{t\in L^\times : \Tr_{L/\F_2}(t + c t^{-1}) = 1\}$, proving the exact identity
+ \[
+  g(1,-1) = h(P_0 - P_q) = q + 1 + \operatorname{Kl}_L(u,v).
+ \]
+ \item Nonnegativity of $g(m,n) = m^2 - \operatorname{Kl}_L(u,v)\, m n + q n^2 \ge 0$ for all $(m,n)\in\Z^2$ immediately yields $\operatorname{Kl}_L(u,v)^2 \le 4q$, i.e., $|\operatorname{Kl}_L(u,v)| \le 2\sqrt{q}$.
+\end{enumerate}
+
+\subsection{Section-by-section Lean~4 correspondence and audit}
+The public development \cite{WangFormalization} uses Lean \texttt{v4.34.1} and Mathlib revision \href{https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612}{\texttt{d13f23b723b8}}. From the \id{finite-field-prime-values/formalization} directory of the \href{https://github.com/Yichenyu19/math}{repository}, run
+\begin{quote}\small\ttfamily
+lake exe cache get\\
+lake build +VerifyBH:olean\\
+lake env lean -{}-trust=0 VerifyBH.lean
+\end{quote}
+The entry point prints the definitions, theorem types and axiom dependencies. It also checks a separate construction involving two fixed quadratics over $\F_2$. That construction gives an infinite family on a sparse sequence of degrees and is not used in either theorem of this paper.
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{@{}>{\raggedright\arraybackslash}p{3.25cm} >{\raggedright\arraybackslash}p{3.65cm} >{\raggedright\arraybackslash}X@{}}
+\toprule
+\textbf{Paper section / result} & \textbf{Lean~4 module} & \textbf{Verified theorem identifier(s)} \\
+\midrule
+Sec.~1, Eq.~(1) (Thm.~\ref{thm:main}) & \id{Unconditional.lean} & \id{BHQ4.q4_main_asymptotic_unconditional} \\
+Sec.~1, $\F_2$ \& infinitude & \id{Unconditional.lean} & \id{q4_main_asymptotic_F2_unconditional}, \id{q4_exists_irreducible_eventually_unconditional} \\
+Sec.~1, Eq.~(2) (Folding) & \id{CombinedDegree.lean}, \id{InnerClosure.lean} & \id{symmetric_folding_pointwise}, \id{expected_folding_eq2} \\
+Sec.~2, Eqs.~(3)--(4) & \id{Folding.lean} & \id{existsUnique_sqrtMod}, \id{fourier_detector_indicatorI} \\
+Secs.~2--3, Eq.~(6) & \id{Reciprocal.lean} & \id{exists_unique_char2_decomp_fintype}, \id{reciprocal_identity_eq6} \\
+Secs.~3--4, Eqs.~(5),(7),(8) & \id{Correlation.lean} & \id{goodMod_degree_ge_point_four}, \id{correlation_bound_eq5}, \id{uniform_root_error_eq8} \\
+Sec.~4 (Weil--Kloosterman) & \id{WeilKloosterman.lean} & \id{BHQ4.weilKloostermanAll_holds} \\
+Sec.~5.1, Eq.~(9) (Sign law) & \id{SignLaw.lean} & \id{BHQ4.mobius_F_sq_add_X} \\
+Secs.~5.2--5.3, Eqs.~(10)--(15) & \id{HighDiff.lean}, \id{OuterBound.lean} & \id{char2_pow_diff_critical}, \id{congruence_mobius_bound_eq10}, \id{outer_coeff_bound_eq15} \\
+Sec.~6, Eqs.~(16)--(18) & \id{PrefixSplit.lean}, \id{InnerClosure.lean} & \id{crossingPrefixEquiv}, \id{diagonal_fraction_count_eq17}, \id{prefix_error_bound_eq17} \\
+Sec.~7, Eqs.~(19)--(20) & \id{TwoColorSieve.lean}, \id{PrimePolyCount.lean}, \id{InnerClosure.lean} & \id{two_color_divisor_switch}, \id{orthogonal_square_upper_sieve}, \id{card_sqfMultiples_approx}, \id{two_color_sieve_bound_eq20} \\
+Sec.~8, Eq.~(21) & \id{InnerClosure.lean} & \id{uniform_term_bound}, \id{nonpos_extension_bound} \\
+Sec.~9 ($2$nd diff \& closure) & \id{SmoothWeight.lean}, \id{InnerClosure.lean} & \id{g_second_diff_sq_bound}, \id{extendedPhysSum_avg_bound} \\
+Sec.~10 (Lemma~\ref{lem:topcoeff} \& core) & \id{GeneralQuadratic.lean} & \id{general_reciprocal_identity}, \id{bateman_horn_singular_series_eq}, \id{char2_decomp_top_coeffs_affine_subspace}, \id{fixed_C_top_coeffs_count} \\
+Sec.~10 (General outer decay) & \id{GeneralOuterBound.lean} & \id{general_congruence_mobius_bound}, \id{general_outer_coeff_bound}, \id{general_outer_coeff_full_deg_bound} \\
+Sec.~10 (General Eqs.~(5),(8)) & \id{GeneralCorrelation.lean} & \id{general_fourier_detector}, \id{resInf_second_term_const_on_fiber}, \id{general_correlation_bound_eq5}, \id{general_uniform_root_error_eq8} \\
+Sec.~10 (Half-int.\ folding \& closure) & \id{GeneralInnerClosure.lean} & \id{symmetric_folding_pointwise_real}, \id{admissibleDensity_mul_localSieveFactor_eq_bh}, \id{q4_general_class_asymptotic}, \id{q4_general_asymptotic_of_hyps} \\
+Sec.~10 (Thm.~\ref{thm:general}, unconditional) & \id{GeneralUnconditional.lean} & \id{BHQ4.q4_general_asymptotic_unconditional}, \id{BHQ4.q4_general_asymptotic_unconditional_ratFunc}, \id{BHQ4.q4_general_exists_irreducible_eventually_unconditional} \\
+Appendix~A (Pure char~2) & \id{GeneralSignLaw.lean} & \id{berlekamp_hasse_residue_base}, \id{berlekamp_PQ_exact}, \id{mobius_general_quad_exact}, \id{mobius_general_quad_appendixA_of_coprime} \\
+\bottomrule
+\end{tabularx}
+\caption{Guide to the formal statements. File names are relative to \id{BHQ4/}. Some intermediate lemmas take explicit hypotheses that are supplied in the final assembly.}
+\label{tab:lean-map}
+\end{table}
+
+%======================================================================
+\appendix
+\section{Pure characteristic-two Berlekamp--Hasse proof of the general boundary sign law}
+%======================================================================
+
+This appendix gives a completely self-contained, purely characteristic-two proof of the boundary sign law for general inseparable quadratics $Y = A_0 F^2 + B_0$, replacing the unramified $2$-adic lifting modulo $8$ of the earlier draft with exact algebraic residue identities and sharp explicit boundary parameters $(S, J)$. See \id{BHQ4/GeneralSignLaw.lean} for the formal sign law. For the underlying discriminant in characteristic two, see Berlekamp~\cite{Berlekamp1976}.
+
+\subsection{Universal characteristic-two Berlekamp--Hasse residue identity}
+Let $K$ be a field of characteristic two and $\overline{K}$ an algebraic closure. For a separable polynomial $R\in K[t]$ of degree $N$ with distinct roots $\alpha_1,\dots,\alpha_N\in\overline{K}$, define the Berlekamp discriminant invariant
+\[
+ \berl(R) := \sum_{1\le i < j \le N} \frac{\alpha_i \alpha_j}{(\alpha_i + \alpha_j)^2} \in K.
+\]
+Recall that $\berl(R) = s^2 + s$ where $s = \sum_{1\le i < j \le N} \frac{\alpha_i}{\alpha_i + \alpha_j} \in \overline{K}$ satisfies $\Frob_q(s) + s \equiv N + \omega(R) \pmod 2$ for $K=\F_q$ ($q=2^f$). Iterating $s^2+s = \berl(R)$ via Artin--Schreier telescoping gives $\Frob_q(s)+s = \Tr_{K/\F_2}(\berl(R))$, so when $N$ is even,
+\[
+ \mu(R) = \psi(\berl(R)).
+\]
+
+Denote by $R^{[k]}$ the $k$-th Hasse derivative of $R$ (so $R(t+y) = \sum_{k\ge 0} R^{[k]}(t) y^k$, with $R^{[1]}=R'$), and define the \emph{Berlekamp--Hasse numerator polynomial}
+\[
+ N_R(t) := t^3\Big((R^{[2]})^3 + R' R^{[2]} R^{[3]} + (R')^2 R^{[4]}\Big) \in K[t].
+\]
+
+\begin{theorem}[Universal Berlekamp--Hasse residue identity]\label{thm:appA-berlekamp}
+Let $K$ be any field of characteristic two, $R\in K[t]$ a separable polynomial of degree $N$, and $U, V\in K[t]$ any B\'ezout polynomials satisfying $U R + V (R')^2 = 1$. Then (\texttt{BHQ4.berlekamp\_hasse\_residue\_base})
+\begin{equation}
+ \berl(R) = \binom{N}{2}
+ + [t^{-1}]_\infty \frac{N_R}{(R')^2 R}
+ + [t^{-1}]_\infty \frac{N_R U}{(R')^2}. \tag{A1}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Work in $\overline{K}$. For any distinct $\alpha,\beta\in\overline{K}$ in characteristic two, direct expansion gives
+\[
+ \frac{\alpha\beta}{(\alpha+\beta)^2}
+ = 1 + \frac{\alpha^2 + \alpha\beta + \beta^2}{(\alpha+\beta)^2}
+ = 1 + \frac{\alpha^3 + \beta^3}{(\alpha+\beta)^3}.
+\]
+Summing over all $\binom{N}{2}$ unordered pairs $\{\alpha_i,\alpha_j\}$ yields
+\[
+ \berl(R) = \binom{N}{2} + \sum_{i=1}^N \alpha_i^3\, p_3(L_i),
+ \qquad L_i := \big\{(\alpha_i + \alpha_j)^{-1} : j\ne i\big\},
+\]
+where $p_3$ denotes the third power sum. By Newton's identity in characteristic two, $p_3 = e_1^3 + e_1 e_2 + e_3$ in terms of the elementary symmetric polynomials $e_1, e_2, e_3$. On the other hand, factoring $R(\alpha_i + y)$ around the simple root $\alpha_i$ gives
+\[
+ \sum_{k\ge 1} R^{[k]}(\alpha_i)\, y^k
+ = R(\alpha_i + y)
+ = R'(\alpha_i)\, y \prod_{j\ne i}\!\left(1 + (\alpha_i + \alpha_j)^{-1} y\right),
+\]
+so comparing coefficients of $y^2, y^3, y^4$ yields $R^{[2]}(\alpha_i) = R'(\alpha_i) e_1(L_i)$, $R^{[3]}(\alpha_i) = R'(\alpha_i) e_2(L_i)$, and $R^{[4]}(\alpha_i) = R'(\alpha_i) e_3(L_i)$. Substituting into $p_3(L_i)$ gives
+\[
+ \alpha_i^3\, p_3(L_i) = \frac{N_R(\alpha_i)}{R'(\alpha_i)^3}.
+\]
+Because $U R + V (R')^2 = 1$, we have $V(\alpha_i) = R'(\alpha_i)^{-2}$ at every root $\alpha_i$. By Lagrange's residue formula for simple roots,
+\[
+ \sum_{i=1}^N \frac{N_R(\alpha_i)}{R'(\alpha_i)^3}
+ = \sum_{i=1}^N \frac{N_R(\alpha_i) V(\alpha_i)}{R'(\alpha_i)}
+ = [t^{-1}]_\infty \frac{N_R V}{R}.
+\]
+Finally, multiplying $V(R')^2 = 1 + U R$ (in characteristic two) by $N_R / ((R')^2 R)$ gives the exact partial-fraction identity
+\[
+ \frac{N_R V}{R} = \frac{N_R}{(R')^2 R} + \frac{N_R U}{(R')^2}.
+\]
+Taking $[t^{-1}]_\infty$ on both sides yields (A1).
+\end{proof}
+
+\subsection{Exact separation for \texorpdfstring{$R(t) = P(t^2) + t Q(t^2)$}{R(t) = P(t2) + t Q(t2)}}
+Let $P,Q\in K[T]$ be coprime with $\deg Q < \deg P$, and define $R(t) = P(t^2) + t Q(t^2)\in K[t]$ (of even degree $2\deg P$). In characteristic two, expanding $R(t+y) = P(t^2+y^2) + (t+y)Q(t^2+y^2)$ yields the exact Hasse derivatives
+\[
+ R' = Q(t^2), \qquad
+ R^{[2]} = P'(t^2) + t Q'(t^2), \qquad
+ R^{[3]} = Q'(t^2), \qquad
+ R^{[4]} = P^{[2]}(t^2) + t Q^{[2]}(t^2).
+\]
+In particular, $(R, R') = (P(t^2), Q(t^2)) = 1$, so $R$ is separable, and $N_R(t)$ splits cleanly into even and odd parts as
+\[
+ N_R(t) = t^4 O(t^2) + t^3 E(t^2),
+\]
+where
+\begin{align*}
+ E(T) &= (P')^3 + T P' (Q')^2 + Q P' Q' + Q^2 P^{[2]}, \\
+ O(T) &= (P')^2 Q' + T (Q')^3 + Q (Q')^2 + Q^2 Q^{[2]}.
+\end{align*}
+
+\begin{proposition}[Exact $P,Q$ separation]\label{prop:appA-PQ}
+Let $P,Q\in K[T]$ be coprime with $\deg Q < \deg P$, and $R(t)=P(t^2)+t Q(t^2)$. Define the finite-pole boundary term (\texttt{BHQ4.berlekamp\_PQ\_exact}, \texttt{BHQ4.finiteBoundaryTerm\_congr})
+\[
+ \mathcal{B}_{\mathrm{fin}}(P,Q) := [t^{-1}]_\infty \frac{N_R U}{Q(t^2)^2},
+\]
+where $U R + V Q(t^2)^2 = 1$. Then:
+\begin{enumerate}
+ \item $\mathcal{B}_{\mathrm{fin}}(P,Q)$ is independent of the choice of B\'ezout inverse $U$, and depends \emph{solely} on $P \bmod Q^2$.
+ \item With no top-coefficient truncation whatsoever,
+ \begin{equation}
+  \berl(R) = \binom{\deg P}{2} + (\deg P)(\deg Q)
+  + [T^{-1}]_\infty \frac{T (P')^3}{P Q^2} + \mathcal{B}_{\mathrm{fin}}(P,Q). \tag{A2}
+ \end{equation}
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For (1), let $Q_2 := Q(t^2)$ and suppose $Q^2 \mid (P_1 - P_2)$, so $P_1 - P_2 = Q^2 H$ for some $H\in K[T]$. In characteristic two, $(Q^2)' = 0$, hence $(P_1 - P_2)' = Q^2 H'$. Passing to $R_i(t) = P_i(t^2) + t Q(t^2)$ gives $R_1 - R_2 = Q_2^2 H(t^2)$, $R_1' = R_2' = Q_2$, $R_1^{[3]} = R_2^{[3]} = Q'(t^2)$, and $R_1^{[2]} - R_2^{[2]} = Q_2^2 H'(t^2)$. In the definition $N_{R_i} = t^3\big((R_i^{[2]})^3 + Q_2 R_i^{[2]} Q'(t^2) + Q_2^2 R_i^{[4]}\big)$, the first two terms agree modulo $Q_2^2$ because $Q_2^2 \mid (R_1^{[2]} - R_2^{[2]})$, and the third term carries an explicit factor $Q_2^2$. Therefore $Q_2^2 \mid (N_{R_1} - N_{R_2})$. Likewise, $U_1 R_1 \equiv 1 \equiv U_2 R_2 \pmod{Q_2^2}$ and $Q_2^2 \mid (R_1 - R_2)$ imply $Q_2^2 \mid (U_1 - U_2)$. Hence $Q_2^2 \mid (N_{R_1} U_1 - N_{R_2} U_2)$, so $[t^{-1}]_\infty (N_{R_1}U_1/Q_2^2) = [t^{-1}]_\infty (N_{R_2}U_2/Q_2^2)$.
+
+For (2), substitute $R(t)^{-1} = P(t^2)^{-1} \sum_{j\ge 0} (t Q(t^2)/P(t^2))^j$ into $[t^{-1}]_\infty \frac{N_R(t)}{Q(t^2)^2 R(t)}$. Because $\deg Q < \deg P$, every term with $j\ge 3$ has degree $<-1$ and vanishes at $[t^{-1}]_\infty$. Retaining the odd-$t$ terms from $j=0,1,2$ converts $[t^{-1}]_\infty f(t^2) t$ directly into $[T^{-1}]_\infty f(T)$:
+\[
+ [t^{-1}]_\infty \frac{N_R}{Q(t^2)^2 R}
+ = [T^{-1}]_\infty \frac{T E}{P Q^2}
+ + [T^{-1}]_\infty \frac{T^2 O}{P^2 Q}
+ + [T^{-1}]_\infty \frac{T^2 E}{P^3}.
+\]
+Evaluating each term via degree counting in characteristic two---using $[T^{-1}]_\infty (T^2 (P')^3 / P^3) = \deg P$, $[T^{-1}]_\infty (T P^{[2]}/P) = \binom{\deg P}{2}$, and cancelling pairs of $(\deg P)(\deg Q)$ in characteristic two---gives
+\[
+ [t^{-1}]_\infty \frac{N_R}{Q(t^2)^2 R}
+ = \deg P + \binom{\deg P}{2} + (\deg P)(\deg Q) + [T^{-1}]_\infty \frac{T(P')^3}{P Q^2}.
+\]
+Adding $\binom{2\deg P}{2} \equiv \deg P \pmod 2$ from (A1) cancels $\deg P$ in characteristic two and yields (A2).
+\end{proof}
+
+\subsection{Multiplicative reduction and sharp boundary \texorpdfstring{$(S = M V_1^2,\ J)$}{(S = M V12, J)}}
+Let $K=\F_q$ of characteristic two, and let $A_0,B_0\in K[T]$ be coprime with $A_0\ne 0$ and $B_0/A_0$ non-square. Factor $A_0 = A_1 E^2$ ($A_1$ monic squarefree, $E\ne 0$), put $M = A_1 E$, and decompose $A_1 B_0 = U_1^2 + T V_1^2$ ($V_1\ne 0$). For any $F\in K[T]$, set $P := M F + U_1$. Then in characteristic two,
+\[
+ A_1(A_0 F^2 + B_0) = P^2 + T V_1^2 = \Frob_2\!\big(P(t^2) + t V_1(t^2)\big)\big|_{t=T},
+\]
+where $\Frob_2 : K[t]\to K[t]$ is the coefficientwise squaring ring automorphism $\sum c_k t^k \mapsto \sum c_k^2 t^k$. Because $\Frob_2$ is a ring automorphism of $K[t]$, it preserves squarefreeness and the number of irreducible factors, so $\mu(P^2 + T V_1^2) = \mu(P(t^2) + t V_1(t^2))$. When $(P, V_1)=1$ and $\deg V_1 < \deg P$, $A_1(A_0 F^2 + B_0)$ is squarefree, so $\mu(A_0 F^2 + B_0) = \mu(A_1)\,\mu(P^2 + T V_1^2)$. Proposition~\ref{prop:appA-PQ} immediately gives the \emph{exact sign law without top truncation} (\texttt{BHQ4.mobius\_general\_quad\_exact}): whenever $V_1^2 \mid (F_1 - F_2)$ and $\deg P_1 = \deg P_2 > \deg V_1$ with $(P_1, V_1)=1$,
+\[
+ \mu(A_0 F_1^2 + B_0)\,\psi\!\left(\left[\frac{T (P_1')^3}{P_1 V_1^2}\right]\right)
+ = \mu(A_0 F_2^2 + B_0)\,\psi\!\left(\left[\frac{T (P_2')^3}{P_2 V_1^2}\right]\right).
+\]
+
+Finally, to recover the Section~5 rational functional $\Phi(F)$, define
+\[
+ \Phi(F) := \left[\frac{M U_1 (F')^2 + T M^2 (F')^3}{V_1^2 F}\right]
+ = \left[D \frac{(F')^2}{F} + T C \frac{(F')^3}{F}\right],
+ \qquad D := \frac{M U_1}{V_1^2},\quad C := \frac{M^2}{V_1^2},
+\]
+and set
+\[
+ S := M V_1^2 = A_1 E V_1^2,
+ \qquad
+ J := \max\!\big(0,\; 2\deg U_1 - 2\deg V_1 - 1\big).
+\]
+
+\begin{theorem}[Sharp pure characteristic-two boundary sign law]\label{thm:appA-final}
+Let $A_0,B_0\in K[T]$ be coprime with $A_0\ne 0$ and $B_0/A_0$ non-square, with $A_1,E,M,U_1,V_1,S,J$ as above. For every $n$ satisfying $\max(\deg U_1,\deg V_1) < \deg M + n$, every residue $r\in K[T]$ with $(Mr+U_1, V_1)=1$, and every top-coefficient target $T_{\mathrm{top}}\in K[T]$, there exists a constant $\sigma\in\{1,-1\}$ depending only on $(n, r\bmod S, T_{\mathrm{top}})$ such that for every $F\in K[T]$ of degree $n$ with $S \mid (F - r)$ and $\deg(F - T_{\mathrm{top}}) < n - J$ (\texttt{BHQ4.mobius\_general\_quad\_appendixA\_of\_coprime}),
+\begin{equation}
+ \mu(A_0 F^2 + B_0) = \sigma\,\psi(\Phi(F)). \tag{A3}
+\end{equation}
+\end{theorem}
+\begin{proof}
+Write $Z = M F$, so $P = Z + U_1$. Using the vanishing of the residue of the exact derivative $\big(T (U_1/V_1^2) (Z')^2/Z\big)'$ in characteristic two (\texttt{BHQ4.appendixA\_resInf\_Phi\_rat\_eq}), we obtain the exact three-way rational splitting (\texttt{BHQ4.resInf\_PV1\_split})
+\begin{equation}
+ \left[\frac{T (P')^3}{P V_1^2}\right]
+ = \Phi(F)
+ + \left[\frac{Q_{\mathrm{loc}}(F)}{M V_1^2}\right]
+ + R_{\mathrm{top}}(M F), \tag{A4}
+\end{equation}
+where
+\begin{align*}
+ Q_{\mathrm{loc}}(F) &:= U_1 (M')^2 F + T(M')^3 F^2 + T M (M')^2 F F' + T M^2 M' (F')^2, \\
+ R_{\mathrm{top}}(Z) &:= \left[\frac{T\big(Z^2 (U_1')^2 Z' + Z^2 (U_1')^3 + Z U_1 U_1' (Z')^2 + U_1^2 (Z')^3\big)}{V_1^2 Z^2 (Z + U_1)}\right].
+\end{align*}
+We check the invariance of both remainder terms on the boundary class:
+\begin{enumerate}
+ \item If $S = M V_1^2 \mid (F_1 - F_2)$, writing $F_1 - F_2 = M V_1^2 H$ and differentiating in characteristic two gives $F_1' - F_2' = V_1^2 (M' H + M H')$. Substituting into $Q_{\mathrm{loc}}(F_1) - Q_{\mathrm{loc}}(F_2)$ shows that every term is divisible by $M V_1^2$, so $[Q_{\mathrm{loc}}(F_1)/(MV_1^2)] = [Q_{\mathrm{loc}}(F_2)/(MV_1^2)]$ (\texttt{BHQ4.resInf\_appendixAQloc\_congr}).
+ \item Write $Z_i = M F_i$ (of degree $d_Z = \deg M + n$) and $\Delta = Z_2 - Z_1 = M(F_2 - F_1)$. Since $\deg(F_2 - F_1) < n - J$, we have $\deg \Delta < d_Z - J$. Writing $R_{\mathrm{top}}(Z_1) + R_{\mathrm{top}}(Z_2)$ over the common denominator $D_1 D_2 = V_1^4 Z_1^2 Z_2^2 (Z_1+U_1)(Z_2+U_1)$ of degree $4\deg V_1 + 6 d_Z$, a direct degree bound in characteristic two shows that the numerator has degree at most
+ \[
+  \max\big(3 d_Z + 2\deg U_1 - 2 + 2\deg V_1 + 2 d_Z + \deg\Delta,\; 2 d_Z + 2\deg U_1 - 2 + \deg\Delta + 2\deg V_1 + 3 d_Z\big)
+ \]
+ \[
+  \le 2\deg V_1 + 5 d_Z + 2\deg U_1 - 2 + \deg\Delta < 4\deg V_1 + 6 d_Z - 1
+ \]
+ precisely because $\deg \Delta \le d_Z - J - 1 \le d_Z - (2\deg U_1 - 2\deg V_1)$. Hence $R_{\mathrm{top}}(Z_1) = R_{\mathrm{top}}(Z_2)$ (\texttt{BHQ4.appendixARtop\_congr}).
+\end{enumerate}
+Combining (A4) with the exact sign law above proves (A3).
+\end{proof}
+
+\subsection*{Applying Section~5 to general $A_0 F^2 + B_0$}
+With $D = M U_1 / V_1^2$, $C = M^2 / V_1^2$, and fixed top-truncation depth $J = \max(0,\, 2\deg U_1 - 2\deg V_1 - 1)$, repeat Proposition~\ref{prop:outer} (equations (10)--(15)): $\deg C = 2\deg M - 2\deg V_1$ is even, so $R_0 = 2n - 1 + \deg C$ is odd; the $D$-term in (13) has degree at most $n - 2 + \deg D$, strictly smaller than $R_0 - 1$ for large $n$; and all chosen odd depths in (11) satisfy $s > R_0/(m+1) > J$ for large $n$, hence preserve the top $J+1$ coefficients of $F$. This unconditionally supplies the long-congruence decay estimate used in Section~10.
+
+%======================================================================
+\section*{Status and use of AI}
+This preprint makes no claim of peer review or priority. AI tools, including Claude Code and OpenAI Codex, assisted with the development and checking of arguments, Lean formalization, manuscript preparation and editing. The author is responsible for the claims. The formal statements concern polynomial values over finite fields and make no assertion about prime values over the integers.
+
+\begin{thebibliography}{9}
+\bibitem{Weil1948}
+A.~Weil, \emph{On some exponential sums}, Proc.\ Natl.\ Acad.\ Sci.\ USA \textbf{34} (1948), 204--207.
+
+\bibitem{CarlitzUchiyama1957}
+L.~Carlitz and S.~Uchiyama, \emph{Bounds for exponential sums}, Duke Math.\ J.\ \textbf{24} (1957), 37--41.
+
+\bibitem{Berlekamp1976}
+E.~R.~Berlekamp, \emph{An analog to the discriminant over fields of characteristic two}, J.\ Algebra \textbf{38} (1976), 315--317.
+
+\bibitem{ConradConradGross2008}
+B.~Conrad, K.~Conrad, and R.~Gross, \emph{Prime specialization in genus $0$}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{360} (2008), 2867--2908.
+
+\bibitem{SawinShusterman2022}
+W.~Sawin and M.~Shusterman, \emph{On the Chowla and twin primes conjectures over $\F_q[T]$}, Ann.\ of Math.\ (2) \textbf{196} (2022), 457--506.
+
+\bibitem{WangFormalization}
+Z.~Wang, \emph{Lean formalization of irreducible values of inseparable quadratics}, accompanying source code, 2026. \url{https://github.com/Yichenyu19/math}, directory \id{finite-field-prime-values/formalization}.
+\end{thebibliography}
+
+\end{document}

@@ -1,7 +1,12 @@
 # Divisor counts and the zero-defect conjecture for the weighted sieve
 
-**Zhen Wang (王震)** · School of Mathematics, China University of Mining and Technology  
-Preprint · 17 December 2026 · [中文导读](README.zh.md)
+**Zhen Wang (王震)** · [w1957474816@gmail.com](mailto:w1957474816@gmail.com)
+
+School of Mathematics, China University of Mining and Technology, Xuzhou, China
+
+Preprint · 17 December 2026 · [中文导读](README.zh.md) · [BibTeX](../CITATION.bib) (`Wang2026Greaves`) · [All projects](../README.md)
+
+For software, include the exact commit and `Greaves/formalization/`. The historical run linked below used [7fd9d59](https://github.com/Yichenyu19/math/tree/7fd9d59105dc650412c6a05a8a17adc8e297f369/Greaves/formalization).
 
 [English PDF](paper/main.pdf) · [中文 PDF](paper-zh/main.pdf) · [Lean statements](formalization/Verify.lean) · [GitHub Actions replay](https://github.com/Yichenyu19/math/actions/runs/49970810442)
 
@@ -14,6 +19,8 @@ Can the counts of multiples of every integer force an almost prime? For sufficie
 
 The sets are different. Both are ordinary sets of distinct positive integers. Neither construction settles a prescribed small R, an optimal numerical defect or a question about the values of a particular polynomial.
 
+G. Greaves, *A comparison of some weighted sieves* (1985) · [Bibliographic record](https://api.crossref.org/works/10.4064/-17-1-143-153)
+
 ## Reading the proof
 
 - **§1** gives the implication for the weighted sieve, including the constant rescaling needed for the strict summed remainder bound.
@@ -22,12 +29,13 @@ The sets are different. Both are ordinary sets of distinct positive integers. Ne
 - **Appendices A–D** give the separate exact construction.
 
 [Formalization guide](formalization/README.md) · [Theorem map](evidence/manuscript-concordance/README.md) · [Verification scope](evidence/README.md) · [English source](paper/main.tex) · [Chinese source](paper-zh/main.tex)
+
 ## Reproduce
 
-**Manuscript.** With a standard TeX Live or MiKTeX installation that includes AMS-LaTeX, microtype, mathtools, and latexmk:
+**Manuscript.** From the repository root with AMS-LaTeX, microtype, mathtools and latexmk, run
 
 ```sh
-cd paper
+cd Greaves/paper
 latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 ```
 

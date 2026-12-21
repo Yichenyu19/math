@@ -90,4 +90,3 @@ if(process.argv[2]==='--create') {
 console.log('h, n, conjugacy classes, multiplicity');
 for(const x of results) console.log([x.h,x.n,x.classes,x.value].join(', '));
 console.log('PASS. Exact class masses, all 21 character norms, integer sums and strict central dip.');
-
