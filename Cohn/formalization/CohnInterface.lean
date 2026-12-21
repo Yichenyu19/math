@@ -56,4 +56,3 @@ theorem raw_no_embedding (k : Type*) [Field k] (p : ℕ) [CharP k p] (hp : p.Pri
   exact no_embedding k p hp f
 
 end Cohn
-

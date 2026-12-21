@@ -1,21 +1,44 @@
 # Interior dips in shifted Kronecker coefficients
 
-作者为 Zhen Wang（王震），School of Mathematics, China University of Mining and Technology, Xuzhou, China，w1957474816@gmail.com。
+**Zhen Wang (王震)** · [w1957474816@gmail.com](mailto:w1957474816@gmail.com)
+School of Mathematics, China University of Mining and Technology, Xuzhou, China
 
-## 论文内容
+Preprint candidate · 20 December 2026 · [PDF](paper/Kronecker.pdf) · [LaTeX](paper/main.tex) · [BibTeX](paper/main.bib) · [Verification](verification/README.md) · [All projects](../README.md)
 
-论文给出 Amanov–Yeliussizov 广义单峰猜想的两个反例。宽度六的例子把决定性系数降到 S6 的角色内积并得到 1,0,1 的三项障碍。宽度四的例子由两套独立整数程序得到完整数列 1,2,6,5,6,2,1。论文明确区分广义猜想和相同矩形的另一猜想。
+## Result
 
-## Lean 覆盖
+Amanov and Yeliussizov's Conjecture 1.2 predicts unimodality when a full row of even width is added to each of three partitions. The preprint gives two counterexamples. The separate conjecture about identical rectangles, their Conjecture 1.1, is outside the claim.
 
-formalization/SmallCheck.lean 无公理地核对 S6 类大小、角色值、贡献和为零，并核对局部低谷推出非单峰。此次复跑得到 1 个本地模块，34 个安全声明和 20 个定理，未发现本地 axiom。两套程序在 computation 中，verification 保存端点、递归和复跑记录。
+| Width | Evidence of a dip | How the values are obtained |
+| --- | --- | --- |
+| Six | (g_0,g_2,g_9)=(1,0,1) at three nonconsecutive indices | The paper reduces the decisive coefficient to a character sum in S6. |
+| Four | (g_0,...,g_6)=(1,2,6,5,6,2,1) | Two exact programs compute all seven values. The middle three are 6,5,6. |
 
-Lean 没有形式化全部表示论分块论证，也没有替代宽度四的两套程序。计算结果由两套独立递推实现和证书交叉核对。
+## Proof and verification scope
 
-## 构建和复跑
+- Paper proof. The representation-theoretic identification, exterior-power decomposition and extension to widths twice an odd integer greater than one remain manuscript arguments.
+- Lean finite check. SmallCheck.lean checks the eleven cycle types, class arithmetic and the implication from each stated dip to nonunimodality. KroneckerCheck.width_four and KroneckerCheck.width_six take the displayed values as hypotheses. Lean does not derive the seven Kronecker coefficients.
+- Exact computation. verify.mjs and jacobi-trudi.mjs use different character calculations. Both check certificate.json, including trace digests over 144,759 conjugacy classes.
 
-项目固定 Lean 4.24.0，仅使用 Std。运行 lake env python3 replay.py 可做 Lean 内核复跑。node computation/verify.mjs 和 node computation/jacobi-trudi.mjs 可重算两套程序。verification/replay.txt 是本次记录。
+The Lean replay reports one local module, 34 safe declarations and 20 theorems. The arithmetic declarations have no axioms. The two implication theorems use propext and Quot.sound. The replay and exact computations are local checks, not hosted CI or peer review.
 
-## AI 使用
+## Reproduce
 
-AI 工具包括 OpenAI Codex（GPT-6）参与了论证开发、角色计算准备与测试、有限 Lean 检查和稿件编辑。论文把实际参与范围写在文末，并没有把 AI 列为作者。
+From the repository root, with Git, Elan, Python 3.11 or later and Node.js 24.15.0, run
+
+    cd Kronecker/formalization
+    lean --version
+    lake env python3 replay.py
+    cd ../computation
+    node verify.mjs
+    node jacobi-trudi.mjs
+
+The toolchain, Lake file, replay script and verification records are included. The scripts use Node.js built-ins only.
+
+## Citation and status
+
+Cite Zhen Wang, Interior dips in shifted Kronecker coefficients, preprint, 20 December 2026. Use CITATION.cff or the collection CITATION.bib. For code, include the Kronecker/ directory and the exact Git commit. No peer review or priority determination is claimed. Licensing of original material is pending.
+
+## AI use
+
+AI tools including OpenAI Codex (GPT-6) assisted with the argument, character computations and tests, limited Lean checks, drafting and revision. The author is responsible for the mathematical content.

@@ -80,4 +80,3 @@ for group in groups:
         f"PASS Lean.Environment.replay ({len(group)} local modules)" not in outcome):
         raise SystemExit("Kernel replay incomplete")
 print("PASS fresh build, endpoint audit and kernel replay.")
-

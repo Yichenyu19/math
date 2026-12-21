@@ -79,4 +79,3 @@ theorem width_six (f : Nat → Nat) (h0 : f 0 = 1)
 #print axioms width_four
 #print axioms width_six
 end KroneckerCheck
-

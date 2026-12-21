@@ -118,4 +118,3 @@ lemma BE (z : K) : ⁅B α β γ, E α β γ z⁆ = 0 := by
 
 end W
 end Cohn
-

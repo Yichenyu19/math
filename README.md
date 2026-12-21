@@ -1,32 +1,31 @@
-# Mathematics — Zhen Wang
+# Mathematics · Zhen Wang (王震)
 
-A curated index of mathematical results with explicit Lean 4 proof endpoints and recorded verification.
+School of Mathematics, China University of Mining and Technology, Xuzhou, China
 
-## Lean-verified main results
+[w1957474816@gmail.com](mailto:w1957474816@gmail.com) · [Reproduce the checks](REPRODUCTION.md) · [Cite a paper](CITATION.bib) · [Verification report](RELEASE_NOTES.md)
 
-| Result | Formal proof | Verification |
+I study problems in combinatorics, algebra, discrete geometry and number theory. This index pairs each manuscript with the exact statements checked in Lean and the computations used in the proof. Five projects live here. The Vizing proof has a [dedicated repository](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7).
+
+## Three preprint candidates
+
+| Project and paper | Mathematical claim | What was checked locally |
 | --- | --- | --- |
-| **Vizing average degree conjecture, maximum degree 7:** every finite simple connected 7-critical graph satisfies **e(G) ≥ 3v(G) + 2**. | [Certified endpoint](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/blob/main/Main7A2/Lean1R143FinalCertified.lean) | [Independent GitHub Actions replay](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/actions/runs/47845982944) |
-| **Latin tableaux, Conjecture 6.2:** monotonicity under both full-column extensions, with quantitative multiplicative lower bounds. | [Lean proof: original-type endpoints](LTC/lean/R28_QuantitativeGlobal.lean) | [Local strict compilation record](LTC/verification/README.md) |
-| **Weighted linear sieve, zero-defect conjecture:** all-moduli counterexamples for sufficiently large fixed R and a separate exact finite-level construction. | [Lean statements](Greaves/formalization/Verify.lean) · [Theorem map](Greaves/evidence/manuscript-concordance/README.md) | [GitHub Actions replay](https://github.com/Yichenyu19/math/actions/runs/49970810442) |
-| **Cohn's three-generator Lie algebra, prime characteristic:** the displayed Jacobson obstruction is nonzero in the Lie algebra and killed in the universal enveloping algebra. | [Lean source](Cohn/formalization/Verify.lean) · [Project README](Cohn/README.md) | [Local kernel replay](Cohn/verification/replay-local.txt) |
-| **Convex position under planar spread:** a lower bound of (n/D)^(2/3) / 1,310,720 and the fixed-exponent endpoint. | [Lean source](Valtr/formalization/Verify.lean) · [Project README](Valtr/README.md) | [Local kernel replay](Valtr/verification/replay-local.txt) |
+| [Cohn](Cohn/README.md) · [PDF](Cohn/paper/Cohn.pdf) | In Cohn’s three-generator Lie algebra, a nonzero element maps to zero in the enveloping algebra for every prime characteristic. | [Lean kernel replay](Cohn/verification/README.md) covers the obstruction and non-embedding. The kernel dimension bound is a paper argument. |
+| [Planar spread](Valtr/README.md) · [PDF](Valtr/paper/Valtr.pdf) | Among $n$ distinct planar points of spread $D$, at least $(n/D)^{2/3}/1{,}310{,}720$ are in convex position. | [Lean kernel replay](Valtr/verification/README.md) covers the lower bounds. The matching upper bound uses Valtr’s examples and a paper argument. |
+| [Shifted Kronecker coefficients](Kronecker/README.md) · [PDF](Kronecker/paper/Kronecker.pdf) | Two counterexamples to the generalized unimodality conjecture of Amanov and Yeliussizov. | [Finite Lean checks and two integer programs](Kronecker/verification/README.md). The representation theory is proved on paper. |
 
-## Read the papers
+## Other preprints and formal proofs
 
-- [Divisor counts and the zero-defect conjecture for the weighted sieve](Greaves/paper/main.pdf) · [中文论文](Greaves/paper-zh/main.pdf) · [Project and formal proofs](Greaves/README.md)
+| Project and paper | Mathematical claim | Evidence and limits |
+| --- | --- | --- |
+| [Vizing, maximum degree 7](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7) · [R208 PDF](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/blob/439fa2fcbef971837f28a14ec2d9837f8c205801/paper/MAIN7_R208_preprint.pdf) | Every finite simple connected 7-edge-critical graph has at least $3n+2$ edges. | [R162 theorem](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/blob/8660a31d52ecf92c244337e878777f5004c37004/Main7A2/Lean1R143FinalCertified.lean) · [GitHub Actions](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/actions/runs/47845982944). Only maximum degree seven. |
+| [Latin tableaux](LTC/README.md) · [PDF](LTC/paper/latin_tableaux.pdf) | Both full-column extensions in Conjecture 6.2 preserve monotonicity, with quantitative bounds. | [Local strict Lean compilation](LTC/verification/README.md) for 6.2. The 88 versus 64 counterexample to 6.1 is checked in a list model. Its full correspondence with the original definition remains unformalized. |
+| [Weighted linear sieve](Greaves/README.md) · [PDF](Greaves/paper/main.pdf) · [中文](Greaves/paper-zh/main.pdf) | For sufficiently large fixed $R$, all-moduli counterexamples to the zero-defect prediction and a separate exact finite-level construction. | [Lean statements](Greaves/formalization/Verify.lean) · [Theorem map](Greaves/evidence/manuscript-concordance/README.md) · [GitHub Actions](https://github.com/Yichenyu19/math/actions/runs/49970810442). No claim for a prescribed small $R$. |
 
-- [Vizing average degree conjecture for maximum degree 7 — R208 preprint](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/blob/main/paper/MAIN7_R208_preprint.pdf). The [dedicated repository](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7) retains its frozen proof layout and verification history.
-- [Two Monotonicity Conjectures for Latin Tableaux](LTC/paper/latin_tableaux.pdf) — [project overview and exact verification scope](LTC/README.md). This manuscript also includes a Lean-checked finite counterexample in a list model for Conjecture 6.1 and additional results not fully formalized. Those are not listed above as fully formalized original-type results.
+## Reading and citing the evidence
 
-- [Cohn's Lie algebra in prime characteristic](Cohn/paper/Cohn.pdf) — preprint, Lean endpoints, and verification records. The construction is presented as a proof of Cohn's original example. The repository does not claim priority for the underlying example.
-- [Convex position in planar point sets with bounded spread](Valtr/paper/Valtr.pdf) — preprint, Lean endpoints, and verification records for the ordinary planar spread statement.
-- [Interior dips in shifted Kronecker coefficients](Kronecker/paper/Kronecker.pdf) — preprint with finite Lean arithmetic and two exact computation programs. The representation-theoretic argument is identified separately from the machine-checked scope.
+Start with the project link for hypotheses, proof scope and commands. A Lean check applies to the named declarations. A computation checks the specified finite inputs. An Actions run identifies the commit it built. None of these establishes peer review, publication or priority. The manuscripts describe the AI assistance used in each project.
 
-## Inclusion and verification policy
+For a mathematical result, use the matching [preprint entry](CITATION.bib). For code, include the project directory and exact Git commit. [CITATION.cff](CITATION.cff) identifies the collection. The Vizing repository records its own frozen software citation.
 
-- The main-results index lists only results with an explicit Lean theorem and recorded successful verification, without unresolved mathematical assumptions beyond the stated theorem hypotheses.
-- Model-specific checks, incomplete formalizations and analytical extensions are distinguished from fully formalized results. They may be retained as supporting material, but are not promoted to the main-results index.
-- Verification records distinguish local compilation from independent replay and disclose axiom dependencies and limitations. Formal verification is not a claim of external peer review or priority.
-
-The [Greaves](Greaves/), [Latin tableaux](LTC/), [Cohn](Cohn/), [Valtr](Valtr/) and [Kronecker](Kronecker/) directories contain manuscripts, Lean sources and verification records. MAIN7 is linked rather than copied or moved, preserving its existing paths, frozen source hashes and CI evidence.
+**Licensing is pending** for original material in this repository. No repository-wide license has been selected. The [Greaves third-party notice](Greaves/formalization/third-party/NOTICES.md) applies to the attributed portions only. The [Vizing notice](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7/blob/main/NOTICE) defines the scope of its separate software license.

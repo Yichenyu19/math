@@ -10,7 +10,18 @@ Final theorem axiom dependencies:
 
 No `sorry`, `admit`, `native_decide`, or custom axiom declarations were found. The quantitative file was cleaned of deprecated API and linter warnings without changing its theorem statements. Its 37 printed axiom-dependency lines agree with those of the preceding verified version.
 
-## SHA-256
+## Manuscript and source integrity
+
+The current six-page PDF adds the contact email and PDF title and author metadata. The mathematical text is unchanged. The [original manuscript and source](https://github.com/Yichenyu19/math/tree/fc2c949256472454a16286e0ad3f07478841d430/LTC/paper) remain available at the revision covered by the historical checksums below.
+
+Current manuscript (SHA-256, paths from the repository root)
+
+```text
+813ed7d80fcb3250268f0db816d08f3e5e2819c46327cc27a04d9b5f040758e9  LTC/paper/latin_tableaux.tex
+5a129fd97ee3378b497249651038bf803894fc5881f933ccd0324dabbefc3aa5  LTC/paper/latin_tableaux.pdf
+```
+
+## Original snapshot SHA-256
 
 ```text
 16cec65c7581212ac9db1e281cc58c5a6f9d5033a4231fc3c69e2e72423f32f4  LTC/lean/R04_Conjecture61.lean

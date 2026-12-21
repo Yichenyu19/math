@@ -1,0 +1,132 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Fresh local build. External dependencies supplied through Lake.
+b32cfed5c955fc69b89027771f3dad8fc650b330ff372c650a94d88726fb709d PhaseMass.lean
+6cc230100f2016063602805627e3aab84f3f6ded362b12e9d8d326c4f8c7c442 Endgame.lean
+409e0f8495899c53a8e051ca50f02de561b889a116f7a60a86a23d4562b633b5 Deletion.lean
+42f39a41a67400aaf44b2b6c07c9f8c922a6793a2e3c12dc883c32815b47d31a Normalize.lean
+ee087eb821b56e924284430fde15a3b47ec2c0eb7111c02b676ab1c1c09d03be Crossing.lean
+af852fd1a035c4263162143c0fcbc2f1db84e84abe4ded1f99fe2368633a3605 PairArea.lean
+bf0d0c40db82bc893a82dfb228fe463276d9ae507e49bf9a9a3f863f1101c6a4 Packing.lean
+1347457194df4a08184c0327cb0fae504c60b504d1181fde1d77521d902a808c Params.lean
+7ee5059ee3a30c5e4b17b080d480f3a388ff11093014d7e143b894b639655f98 IndexedDelete.lean
+612b1fa12c99906a85889fdfdfa5999485e50ee2889be229370e26f18ebcfcd5 PairCount.lean
+f4bdd7d84e8b637896267d48a64cac5d7aed6eb555874fc9f83140c494e2ae97 History.lean
+69384f621856e95c320abd11c31e97e94acb21c30d2e5d0f0d5397aaf4ce2b9a Scale.lean
+05be49b41477cf59cba48fd17df4eb914123b16da262f3d8f0ed3ebf103ee79d HistoryScan.lean
+e20ca1752bf1597fdd4d98de4d5bfdf976f05988f192b59e7495ebec143d3e62 Exposure.lean
+68154c6d6d34fcbe3a7f40df822f245c3b06607ab576117778768a9029bd5597 Support.lean
+ab5dacead08e23f623bd5406c2f124b2423d1614cec8e1b23aeb99193d907b6c Glue.lean
+e66fc7afbbcbf6757904ea60df22b5d8cebf9247a279d64f923cb743bfc77a83 IndexedHistory.lean
+c8a7515543500f8a53828b1da47973c24e9416f7c52c1c0519ac4809058ccb13 Assemble.lean
+934d86dacd9df0cd9225f764ba0fc9fadb00de0b19edbc85a4d72d2cc49e6d3c IndexedCostIdentity.lean
+3860b6700b557919996ec38003155290ada6ea85c9b2c86d316f6583d7bac413 IndexedHits.lean
+23bfb66976f867d6847a4adadf3a98bca0d678204a9db13b224a68fc61b1ea35 IndexedSupport.lean
+f0c6511f37787c5f716d8de953f7772eae9c3f5699ddcdab83b237517562d3aa IndexedGeom.lean
+45051c355a23bde3769efd236bd7f4c88ab3ab928147502072bf07f9ea4b184c IndexedBad.lean
+699b417e45b050da1e125a78a1d79ac25c04fb40ed1340220e58bec5ccac3184 OrderedMain.lean
+7f574342b0a05d8b21ffde652de1098e7470f08d32da03ad80f01664550d84d7 Valtr.lean
+906db0e9ac1dfdbd01fd6a7f8b19d8f623ee1705327bf2a75582487fedc58764 ScaleFree.lean
+ea626d845570faff895079bd743b208c70b914b169edf1a1eddaf373b5a4c82f IntrinsicSpread.lean
+e5444b44df3bc758e73277f5e00152a313f5302ae51a572f6bea9c0c3db2acd3 FixedExponent.lean
+19f93cee3b4cffe848757e4fc2d0c97568076469d2cfa333a6076ed6b86a3f92 PlanarCheck.lean
+af7ef52e5eeba640d0515826767c67d218a881ea2d51f7ea6320557a60d21446 Verify.lean
+7be7128f5fd10e80370cee28a8d9fc7ebb3201ec11cf91eb90848f898ebf64cb KernelReplay.lean
+PASS PhaseMass
+PASS Endgame
+PASS Deletion
+PASS Normalize
+PASS Crossing
+PASS PairArea
+PASS Packing
+PASS Params
+PASS IndexedDelete
+PASS PairCount
+PASS History
+PASS Scale
+PASS HistoryScan
+PASS Exposure
+PASS Support
+PASS Glue
+PASS IndexedHistory
+PASS Assemble
+PASS IndexedCostIdentity
+PASS IndexedHits
+PASS IndexedSupport
+PASS IndexedGeom
+PASS IndexedBad
+PASS OrderedMain
+PASS Valtr
+PASS ScaleFree
+PASS IntrinsicSpread
+PASS FixedExponent
+PASS PlanarCheck
+def FX014.Normalize.sqdist : FX014.Normalize.Plane → FX014.Normalize.Plane → ℝ :=
+fun p q => (p.1 - q.1) ^ 2 + (p.2 - q.2) ^ 2
+def FX014.Scale.euclidean : FX014.Normalize.Plane → FX014.Normalize.Plane → ℝ :=
+fun p q => √(FX014.Normalize.sqdist p q)
+def FX014.Valtr.spread.{u_1} : {ι : Type u_1} →
+  [inst : Fintype ι] → (ι → FX014.Normalize.Plane) → 1 < Fintype.card ι → ℝ :=
+fun {ι} [Fintype ι] p hn => (FX014.Valtr.distances p).max' ⋯ / (FX014.Valtr.distances p).min' ⋯
+FX014.Valtr.intrinsic.{u_1} {ι : Type u_1} [Fintype ι] (p : ι → FX014.Normalize.Plane) (hn : 1 < Fintype.card ι)
+  (hp : Function.Injective p) :
+  ∃ S, (↑(Fintype.card ι) / FX014.Valtr.spread p hn) ^ (2 / 3) / 1310720 ≤ ↑S.card ∧ ConvexIndependent ℝ fun i => p ↑i
+FX014.Valtr.fixed_spread_exponent.{u_1} {ι : Type u_1} [Fintype ι] (p : ι → FX014.Normalize.Plane)
+  (hn : 1 < Fintype.card ι) (hp : Function.Injective p) (α γ : ℝ) (hα : 0 < α)
+  (hbound : FX014.Valtr.spread p hn ≤ α * ↑(Fintype.card ι) ^ γ) :
+  ∃ S, ↑(Fintype.card ι) ^ (2 * (1 - γ) / 3) / (1310720 * α ^ (2 / 3)) ≤ ↑S.card ∧ ConvexIndependent ℝ fun i => p ↑i
+'FX014.Valtr.normalized' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FX014.Valtr.in_euclidean_distances' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FX014.Valtr.intrinsic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'FX014.Valtr.fixed_spread_exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PlanarCheck.exposed_subset.{u_1} {I : Type u_1} [Fintype I] (p : I → ℝ × ℝ) (hn : 1 < Fintype.card I)
+  (hp : Function.Injective p) :
+  ∃ S,
+    (↑(Fintype.card I) / PlanarCheck.ratio p hn) ^ (2 / 3) / 1310720 ≤ ↑S.card ∧
+      ∀ (i : { x // x ∈ S }), p ↑i ∉ (convexHull ℝ) ((fun j => p ↑j) '' (Set.univ \ {i}))
+PlanarCheck.exponent.{u_1} {I : Type u_1} [Fintype I] (p : I → ℝ × ℝ) (hn : 1 < Fintype.card I)
+  (hp : Function.Injective p) (A γ : ℝ) (hA : 0 < A) (hD : PlanarCheck.ratio p hn ≤ A * ↑(Fintype.card I) ^ γ) :
+  ∃ S,
+    ↑(Fintype.card I) ^ (2 * (1 - γ) / 3) / (1310720 * A ^ (2 / 3)) ≤ ↑S.card ∧
+      ∀ (i : { x // x ∈ S }), p ↑i ∉ (convexHull ℝ) ((fun j => p ↑j) '' (Set.univ \ {i}))
+'PlanarCheck.exposed_subset' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PlanarCheck.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS Verify.lean
+Read PhaseMass (44 entries)
+Read Crossing (75 entries)
+External root imports 2. Local axioms 0.
+Safe declarations 115, theorems 51, unsafe/partial skipped 4.
+PASS Lean.Environment.replay (2 local modules)
+
+Read Endgame (3 entries)
+Read Deletion (11 entries)
+Read Normalize (23 entries)
+Read PairArea (6 entries)
+Read Packing (3 entries)
+Read Params (17 entries)
+Read IndexedDelete (11 entries)
+Read PairCount (1 entries)
+Read History (30 entries)
+Read Scale (7 entries)
+Read HistoryScan (17 entries)
+Read Exposure (7 entries)
+Read Support (9 entries)
+Read Glue (2 entries)
+Read IndexedHistory (53 entries)
+Read Assemble (2 entries)
+Read IndexedCostIdentity (3 entries)
+Read IndexedHits (1 entries)
+Read IndexedSupport (19 entries)
+Read IndexedGeom (8 entries)
+Read IndexedBad (5 entries)
+Read OrderedMain (1 entries)
+Read Valtr (2 entries)
+Read ScaleFree (2 entries)
+Read IntrinsicSpread (7 entries)
+Read FixedExponent (3 entries)
+Read PlanarCheck (4 entries)
+External root imports 12. Local axioms 0.
+Safe declarations 252, theorems 195, unsafe/partial skipped 5.
+PASS Lean.Environment.replay (27 local modules)
+
+PASS fresh build, endpoint audit and kernel replay.

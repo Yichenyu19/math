@@ -9,7 +9,7 @@ latexmk -xelatex -interaction=nonstopmode -halt-on-error -outdir=build main.tex
 也可从仓库根目录用随附脚本在不更改全局设置的情况下编译：
 
 ```sh
-bash paper-zh/rebuild-offline.sh paper-zh main.tex /tmp/greaves-zh-build
+bash paper-zh/rebuild-offline.sh paper-zh main.tex greaves-zh-build
 ```
 
 输出目录须不存在。英文有对应的 paper/rebuild-offline.sh。构建与编号核查记录见 [evidence/manuscript-build](../evidence/manuscript-build/README.md)。
