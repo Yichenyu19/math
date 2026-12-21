@@ -1,5 +1,7 @@
 # Reproduction notes
 
+[English](REPRODUCTION.md)　/　[简体中文](REPRODUCTION.zh.md)
+
 Start each section in a fresh checkout at the repository root. Record `git rev-parse HEAD` and use that same revision when comparing logs. Install Git, [Elan](https://github.com/leanprover/elan) and Python 3.11 or newer (tested with 3.12.14). On Windows substitute the path to a working Python interpreter for `python3`. Each project selects its own Lean release.
 
 ## Bateman–Horn over finite fields

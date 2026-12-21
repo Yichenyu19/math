@@ -1,0 +1,22 @@
+name: Bilingual guides and integrity
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  guides:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check bilingual navigation, figures, CFF and tracked bytes
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          $schema = Join-Path $env:RUNNER_TEMP "cff.json"
+          curl --fail --location --retry 3 --max-time 60 --output "$schema" "https://raw.githubusercontent.com/citation-file-format/citation-file-format/1.2.0/schema.json"
+          python3 -m pip install "markdown-it-py==4.0.0" "PyYAML==6.0.3" "jsonschema[format]==4.26.0"
+          python3 tools/figures.py --check
+          python3 tools/check_guides.py "$schema"
