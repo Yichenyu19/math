@@ -1,7 +1,5 @@
 # 数学 · 王震（Zhen Wang）
 
-<div align="center">
-
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/cover-dark.svg">
   <img width="100%" src="assets/cover.svg" alt="王震的数学研究：证明、Lean 4 与计算">
@@ -9,13 +7,11 @@
 
 **证明 · Lean 4 · 计算**
 
-中国矿业大学数学学院，江苏徐州
-
 [English](README.md)　/　**简体中文**
 
-[复现检查](REPRODUCTION.zh.md) · [引用方式](CITATION.bib) · [发布验收报告](PUBLIC_RELEASE_REPORT.md)
+School of Mathematics, China University of Mining and Technology, Xuzhou, China
 
-</div>
+[w1957474816@gmail.com](mailto:w1957474816@gmail.com) · [复现检查](REPRODUCTION.zh.md) · [引用方式](CITATION.bib) · [发布验收报告](PUBLIC_RELEASE_REPORT.md)
 
 我研究组合数学、代数、离散几何和数论。这个仓库把论文、Lean 形式化、有限计算和复现记录放在同一个公开索引里。
 
@@ -23,7 +19,7 @@
 
 [项目说明](finite-field-prime-values/README.zh.md) · [24 页预印本](finite-field-prime-values/paper/inseparable-quadratics.pdf) · [Lean 入口](finite-field-prime-values/formalization/VerifyBH.lean) · [验证范围](finite-field-prime-values/verification/characteristic-two.md)
 
-- **单个不可分二次式。** 在固定特征二有限域上，对满足条件的 (AF^2+B) 给出不可约值计数渐近。(F^2+T) 的主项为 (q^n/(2n))。
+- **单个不可分二次式。** 在固定特征二有限域上，对满足条件的 (AF^2+B) 给出不可约值计数渐近。特别地，(F^2+T) 的主项为 (q^n/(2n))。
 - **二元域上的特定双式。** 对一对明确的二次式，证明无穷多个相同输入使两式同时不可约。
 - **一般多项式组。** 更大的研究稿仍有公开证明义务，不能把以上特例说成完整一般 BH。
 
@@ -31,7 +27,7 @@
 
 | 项目 | 结果 | 证据范围 |
 | --- | --- | --- |
-| [Vizing 最大度七](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7) | ( |E(G)|ge3|V(G)|+2 ) | R162 Lean 冻结证明和历史 Actions |
+| [Vizing 最大度七](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7) | (|E(G)|\ge 3|V(G)|+2) | R162 Lean 冻结证明和历史 Actions |
 | [Greaves 加权筛](Greaves/README.zh.md) | 零亏损预测的反例构造 | Lean 声明和历史复验 |
 | [Cohn 李代数](Cohn/README.zh.md) | 任意素特征下的非零核元 | 本地 Lean 内核复放 |
 | [Valtr 平面 spread](Valtr/README.zh.md) | 凸位置子集下界 | 本地 Lean 下界和文献上界 |
