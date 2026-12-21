@@ -1,0 +1,32 @@
+import BHQ4.GeneralUnconditional
+import BHQ4.Unconditional
+import BHFF.HQF2ZeroWeilPairs
+
+#print BHQ4.polyBox
+#print BHQ4.countIrredGeneralQuad
+#print BHQ4.bhSingularFactor
+#print BHQ4.WeilKloostermanAll
+#print BHFF.HQF2ZeroWeil.Gamma0
+#print BHFF.HQF2ZeroWeil.Gamma1
+#print BHFF.HQF2ZeroWeil.goodSimultaneousInputs
+
+#check BHQ4.weilKloostermanAll_holds
+#print axioms BHQ4.weilKloostermanAll_holds
+#check BHQ4.q4_main_asymptotic_unconditional
+#print axioms BHQ4.q4_main_asymptotic_unconditional
+#check BHQ4.q4_main_asymptotic_F2_unconditional
+#print axioms BHQ4.q4_main_asymptotic_F2_unconditional
+#check BHQ4.q4_exists_irreducible_eventually_unconditional
+#print axioms BHQ4.q4_exists_irreducible_eventually_unconditional
+#check BHQ4.q4_general_asymptotic_unconditional
+#print axioms BHQ4.q4_general_asymptotic_unconditional
+#check BHQ4.q4_general_asymptotic_unconditional_ratFunc
+#print axioms BHQ4.q4_general_asymptotic_unconditional_ratFunc
+#check BHQ4.q4_general_exists_irreducible_eventually_unconditional
+#print axioms BHQ4.q4_general_exists_irreducible_eventually_unconditional
+#check BHFF.HQF2ZeroWeil.hq_f2_zero_weil_exists_simultaneous_irred
+#print axioms BHFF.HQF2ZeroWeil.hq_f2_zero_weil_exists_simultaneous_irred
+#check BHFF.HQF2ZeroWeil.hq_f2_zero_weil_card_simultaneous_irred
+#print axioms BHFF.HQF2ZeroWeil.hq_f2_zero_weil_card_simultaneous_irred
+#check BHFF.HQF2ZeroWeil.hq_f2_zero_weil_infinite_simultaneous_irred
+#print axioms BHFF.HQF2ZeroWeil.hq_f2_zero_weil_infinite_simultaneous_irred

@@ -1,4 +1,6 @@
-# CP20 verification status
+# Scope of the general finite-field draft
+
+This status page concerns [the general draft](CP20-paper.pdf). See the separate [characteristic-two preprint](inseparable-quadratics.pdf) and [verification record](../verification/characteristic-two.md) for the single-quadratic count and the separate fixed pair.
 
 ## Claim boundary
 
@@ -11,7 +13,7 @@ The paper is a candidate finite-field Bateman–Horn-type result. It is not a pr
 - **Paper claims under review** — the manuscript gives an argument, but the full dependency chain has not been independently checked.
 - **Open** — no complete proof is present in the current package.
 
-## Current strongest local result
+## Characteristic-two obstruction in the general draft
 
 In characteristic two, the quadratic family `F^2 + c^2 T` admits a joint sign relation when the inverse-parameter relation vanishes. The R24 Lean files include the equation-(7) route and a three-form exclusion theorem under the stated hypotheses. This is a finite-field obstruction result, not an asymptotic prime-value theorem.
 
@@ -25,4 +27,4 @@ In characteristic two, the quadratic family `F^2 + c^2 T` admits a joint sign re
 6. The general joint Möbius moment and singular-series convergence.
 7. The complete Theorem 1.2 with its quantifier order and error term.
 
-A publication claiming the general theorem as proved must not be made until all of these are closed and independently replayed.
+These gaps concern the general theorem. A proof for a single inseparable quadratic or a lower bound for one fixed pair does not supply the missing joint estimate.
