@@ -134,4 +134,3 @@ const actual=Array.from({length:7},(_,h)=>compute(h));
 const expected=JSON.parse(readFileSync(new URL('./certificate.json',import.meta.url),'utf8'));
 assert.deepEqual(actual,expected);
 console.log('PASS. Jacobi-Trudi totals and per-class trace hashes agree for all seven degrees.');
-

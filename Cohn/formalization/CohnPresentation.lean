@@ -113,4 +113,3 @@ theorem killed {T : Type*} [Ring T] [Algebra K T] (w : ℕ → K) (p : ℕ)
   simpa only [LieHom.map_smul] using h
 
 end Cohn
-

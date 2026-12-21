@@ -1,0 +1,88 @@
+def BHQ4.polyBox : (K : Type) → [inst : Field K] → [Fintype K] → K → ℕ → Finset (Polynomial K) :=
+fun K [Field K] [Fintype K] γ n => Finset.image (fun g => Polynomial.C γ * Polynomial.X ^ n + g) (BHQ4.lowDegPoly K n)
+def BHQ4.countIrredGeneralQuad : (K : Type) →
+  [inst : Field K] → [Fintype K] → [CharP K 2] → Polynomial K → Polynomial K → K → ℕ → ℕ :=
+fun K [Field K] [Fintype K] [CharP K 2] A₀ B₀ γ n => {F ∈ BHQ4.polyBox K γ n | Irreducible (A₀ * F ^ 2 + B₀)}.card
+def BHQ4.bhSingularFactor : (K : Type) → [inst : Field K] → [Fintype K] → Polynomial K → ℝ :=
+fun K [Field K] [Fintype K] A₀ => ∏ P ∈ CP20.Divisor.primes A₀, (1 - ↑(Fintype.card K) ^ (-↑P.natDegree))⁻¹
+def BHQ4.WeilKloostermanAll : Prop :=
+∀ (L : Type) [inst : Field L] [inst_1 : Fintype L] [inst_2 : CharP L 2], BHQ4.WeilKloostermanHyp L
+def BHFF.HQF2ZeroWeil.Gamma0 : Polynomial (ZMod 2) → Polynomial (ZMod 2) :=
+fun B => 1 + (Polynomial.X + 1) * B + Polynomial.X * (Polynomial.X + 1) ^ 2 * B ^ 2
+def BHFF.HQF2ZeroWeil.Gamma1 : Polynomial (ZMod 2) → Polynomial (ZMod 2) :=
+fun B => 1 + Polynomial.X * B + Polynomial.X ^ 2 * (Polynomial.X + 1) * B ^ 2
+def BHFF.HQF2ZeroWeil.goodSimultaneousInputs : ℕ → Finset (Polynomial (ZMod 2)) :=
+fun a =>
+  {B ∈ BHFF.HQF2ZeroWeil.polysOfDegLt (2 ^ (a - 1) - 1) |
+    B.Monic ∧
+      B.natDegree = 2 ^ (a - 1) - 2 ∧
+        Irreducible (BHFF.HQF2ZeroWeil.Gamma0 B) ∧ Irreducible (BHFF.HQF2ZeroWeil.Gamma1 B)}
+BHQ4.weilKloostermanAll_holds : BHQ4.WeilKloostermanAll
+'BHQ4.weilKloostermanAll_holds' depends on axioms: [propext, Classical.choice, Quot.sound]
+BHQ4.q4_main_asymptotic_unconditional (K : Type) [Field K] [Fintype K] [CharP K 2] (γ : K) (hγ : γ ≠ 0) :
+  ∃ C,
+    0 < C ∧
+      ∀ (n : ℕ),
+        2 ≤ n →
+          |↑(BHQ4.countIrredFsqAddX K γ n) - ↑(Fintype.card K) ^ n / (2 * ↑n)| ≤
+            C * (↑(Fintype.card K) ^ n / (2 * ↑n)) * (Real.log ↑n ^ 3 / ↑n ^ (1 / 3))
+'BHQ4.q4_main_asymptotic_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+BHQ4.q4_main_asymptotic_F2_unconditional :
+  ∃ C,
+    0 < C ∧
+      ∀ (n : ℕ),
+        2 ≤ n →
+          |↑(BHQ4.countIrredFsqAddX (ZMod 2) 1 n) - 2 ^ n / (2 * ↑n)| ≤
+            C * (2 ^ n / (2 * ↑n)) * (Real.log ↑n ^ 3 / ↑n ^ (1 / 3))
+'BHQ4.q4_main_asymptotic_F2_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+BHQ4.q4_exists_irreducible_eventually_unconditional (K : Type) [Field K] [Fintype K] [CharP K 2] (γ : K) (hγ : γ ≠ 0) :
+  ∃ N₀, ∀ (n : ℕ), N₀ ≤ n → ∃ F, F.natDegree = n ∧ F.leadingCoeff = γ ∧ Irreducible (F ^ 2 + Polynomial.X)
+'BHQ4.q4_exists_irreducible_eventually_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+BHQ4.q4_general_asymptotic_unconditional (K : Type) [Field K] [Fintype K] [CharP K 2] (A₀ B₀ : Polynomial K)
+  (hA₀ : A₀ ≠ 0) (hcop : IsCoprime A₀ B₀) (hnonsq : ¬∃ R, A₀ * B₀ = R ^ 2) (γ : K) (hγ : γ ≠ 0) :
+  ∃ C,
+    0 < C ∧
+      ∀ (n : ℕ),
+        2 ≤ n →
+          |↑(BHQ4.countIrredGeneralQuad K A₀ B₀ γ n) -
+                ↑(Fintype.card K) ^ n / (2 * ↑n + ↑A₀.natDegree) * BHQ4.bhSingularFactor K A₀| ≤
+            C * (↑(Fintype.card K) ^ n / (2 * ↑n + ↑A₀.natDegree) * BHQ4.bhSingularFactor K A₀) *
+              (Real.log ↑n ^ 3 / ↑n ^ (1 / 3))
+'BHQ4.q4_general_asymptotic_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+BHQ4.q4_general_asymptotic_unconditional_ratFunc (K : Type) [Field K] [Fintype K] [CharP K 2] (A₀ B₀ : Polynomial K)
+  (hA₀ : A₀ ≠ 0) (hcop : IsCoprime A₀ B₀)
+  (hnsq : ¬∃ q, (algebraMap (Polynomial K) (RatFunc K)) B₀ / (algebraMap (Polynomial K) (RatFunc K)) A₀ = q ^ 2) (γ : K)
+  (hγ : γ ≠ 0) :
+  ∃ C,
+    0 < C ∧
+      ∀ (n : ℕ),
+        2 ≤ n →
+          |↑(BHQ4.countIrredGeneralQuad K A₀ B₀ γ n) -
+                ↑(Fintype.card K) ^ n / (2 * ↑n + ↑A₀.natDegree) * BHQ4.bhSingularFactor K A₀| ≤
+            C * (↑(Fintype.card K) ^ n / (2 * ↑n + ↑A₀.natDegree) * BHQ4.bhSingularFactor K A₀) *
+              (Real.log ↑n ^ 3 / ↑n ^ (1 / 3))
+'BHQ4.q4_general_asymptotic_unconditional_ratFunc' depends on axioms: [propext, Classical.choice, Quot.sound]
+BHQ4.q4_general_exists_irreducible_eventually_unconditional (K : Type) [Field K] [Fintype K] [CharP K 2]
+  (A₀ B₀ : Polynomial K) (hA₀ : A₀ ≠ 0) (hcop : IsCoprime A₀ B₀) (hnonsq : ¬∃ R, A₀ * B₀ = R ^ 2) (γ : K) (hγ : γ ≠ 0) :
+  ∃ N₀, ∀ (n : ℕ), N₀ ≤ n → ∃ F, F.natDegree = n ∧ F.leadingCoeff = γ ∧ Irreducible (A₀ * F ^ 2 + B₀)
+'BHQ4.q4_general_exists_irreducible_eventually_unconditional' depends on axioms: [propext, Classical.choice, Quot.sound]
+BHFF.HQF2ZeroWeil.hq_f2_zero_weil_exists_simultaneous_irred (a : ℕ) (ha : 3 ≤ a) (hodd : Odd a) :
+  ∃ B,
+    B.Monic ∧
+      B.natDegree = 2 ^ (a - 1) - 2 ∧
+        Irreducible (BHFF.HQF2ZeroWeil.Gamma0 B) ∧
+          Irreducible (BHFF.HQF2ZeroWeil.Gamma1 B) ∧
+            (BHFF.HQF2ZeroWeil.Gamma0 B).natDegree = 2 ^ a - 1 ∧
+              (BHFF.HQF2ZeroWeil.Gamma1 B).natDegree = 2 ^ a - 1 ∧
+                BHFF.HQF2ZeroWeil.Gamma0 B ≠ BHFF.HQF2ZeroWeil.Gamma1 B
+'BHFF.HQF2ZeroWeil.hq_f2_zero_weil_exists_simultaneous_irred' depends on axioms: [propext, Classical.choice, Quot.sound]
+BHFF.HQF2ZeroWeil.hq_f2_zero_weil_card_simultaneous_irred (a : ℕ) (ha : 3 ≤ a) (hodd : Odd a) :
+  (2 ^ a - 1).totient / (2 * a) ≤ (BHFF.HQF2ZeroWeil.goodSimultaneousInputs a).card ∧
+    2 * a * (BHFF.HQF2ZeroWeil.goodPrimPolys a).card = (2 ^ a - 1).totient ∧
+      (BHFF.HQF2ZeroWeil.goodPrimPolys a).card ≤ (BHFF.HQF2ZeroWeil.goodSimultaneousInputs a).card
+'BHFF.HQF2ZeroWeil.hq_f2_zero_weil_card_simultaneous_irred' depends on axioms: [propext, Classical.choice, Quot.sound]
+BHFF.HQF2ZeroWeil.hq_f2_zero_weil_infinite_simultaneous_irred :
+  {B | Irreducible (BHFF.HQF2ZeroWeil.Gamma0 B) ∧ Irreducible (BHFF.HQF2ZeroWeil.Gamma1 B)}.Infinite
+'BHFF.HQF2ZeroWeil.hq_f2_zero_weil_infinite_simultaneous_irred' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]

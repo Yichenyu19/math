@@ -103,4 +103,3 @@ lemma jac_expansion {K : Type*} [CommRing K] [Algebra K B] (a b : B)
 
 end Expansion
 end Cohn
-

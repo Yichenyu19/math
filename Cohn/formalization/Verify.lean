@@ -27,4 +27,3 @@ import CohnInterface
 #print axioms Cohn.conjecture
 #print axioms Cohn.presentation_universal
 #print axioms Cohn.raw_no_embedding
-

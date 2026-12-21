@@ -1,0 +1,84 @@
+Lean (version 4.24.0, x86_64-w64-windows-gnu, commit 797c613eb9b6d4ec95db23e3e00af9ac6657f24b, Release)
+Fresh local build. External dependencies supplied through Lake.
+2c040f4218af7a7bfbaff01d79bce1f6cf91a07020a9ce0e24e1dec29aaf0798 CohnDerivative.lean
+64683728cbdc3376e18fec765a289ac14781a62de60aea3f20e098bb3322e019 CohnJacobson.lean
+bdc2bdf23f0040d98214ddabbc60aaf2d886fe6a40b0b7d50fa1b74009a0cc52 CohnModel.lean
+b11e3b7e5b06af83d64bae4d7d00131d265c8c8d1eb5b82924e7895d23ddf487 CohnEvaluation.lean
+25b8c72c5eaa9c6b5a5c07fe5e30c5e6257d25fb98c72a8b8d38c44854451741 CohnPresentation.lean
+7312fa02e93acd7314f260e4942434ff7644174ce4d0e6f8ecd586f34de57486 CohnTruncated.lean
+12a539b8223b6c17ff79942450fa4f0e9907b31a9ca078ae1e4b91a7c4c4a945 CohnMain.lean
+a33f7d84a55ec7f9108ba34b7738408ac5558d4b0c75a809b8c73880f613d37e CohnInterface.lean
+5f7d44ad888ff19087e418f95a2fbb469fd756d6eff1c2eb42f43775a473ce45 Verify.lean
+7be7128f5fd10e80370cee28a8d9fc7ebb3201ec11cf91eb90848f898ebf64cb KernelReplay.lean
+PASS CohnDerivative
+PASS CohnJacobson
+PASS CohnModel
+PASS CohnEvaluation
+PASS CohnPresentation
+PASS CohnTruncated
+PASS CohnMain
+PASS CohnInterface
+def Cohn.truncIdeal.{u_1} : (k : Type u_1) → [inst : Field k] → ℕ → Ideal (MvPolynomial (Fin 3) k) :=
+fun k [Field k] p => Ideal.span (Set.range fun i => MvPolynomial.X i ^ p)
+@[reducible] def Cohn.Trunc.{u_1} : (k : Type u_1) → [Field k] → ℕ → Type u_1 :=
+fun k [Field k] p => MvPolynomial (Fin 3) k ⧸ Cohn.truncIdeal k p
+def Cohn.y.{u_1} : (k : Type u_1) → [inst : Field k] → (p : ℕ) → Fin 3 → Cohn.Trunc k p :=
+fun k [Field k] p i => (Ideal.Quotient.mk (Cohn.truncIdeal k p)) (MvPolynomial.X i)
+def Cohn.relation.{u_1} : {K : Type u_1} → [inst : CommRing K] → K → K → K → Cohn.F K :=
+fun {K} [CommRing K] α β γ => γ • Cohn.x K 2 - (α • Cohn.x K 1 + β • Cohn.x K 0)
+def Cohn.relations.{u_1} : {K : Type u_1} → [inst : CommRing K] → K → K → K → LieIdeal K (Cohn.F K) :=
+fun {K} [CommRing K] α β γ => LieSubmodule.lieSpan K (Cohn.F K) {Cohn.relation α β γ}
+@[reducible] def Cohn.Presented.{u_1} : {K : Type u_1} → [CommRing K] → K → K → K → Type u_1 :=
+fun {K} [CommRing K] α β γ => Cohn.F K ⧸ Cohn.relations α β γ
+@[reducible] def Cohn.L.{u_1} : (k : Type u_1) → [Field k] → ℕ → Type u_1 :=
+fun k [Field k] p => Cohn.Presented (Cohn.y k p 1) (Cohn.y k p 0) (Cohn.y k p 2)
+def Cohn.element.{u_1} : {K : Type u_1} → [inst : CommRing K] → (α β γ : K) → (ℕ → K) → ℕ → Cohn.Presented α β γ :=
+fun {K} [CommRing K] α β γ w p => Cohn.jac w p (α • Cohn.gen α β γ 1) (β • Cohn.gen α β γ 0)
+def Cohn.obstruction.{u_1} : (k : Type u_1) → [inst : Field k] → (p : ℕ) → Cohn.L k p :=
+fun k [Field k] p => Cohn.element (Cohn.y k p 1) (Cohn.y k p 0) (Cohn.y k p 2) (Cohn.weights k p) p
+@[reducible] def Cohn.x.{u_2} : (K : Type u_2) → [inst : CommRing K] → Fin 3 → Cohn.F K :=
+fun K [CommRing K] i => FreeLieAlgebra.of K i
+def Cohn.gen.{u_1} : {K : Type u_1} → [inst : CommRing K] → (α β γ : K) → Fin 3 → Cohn.Presented α β γ :=
+fun {K} [CommRing K] α β γ i => (Cohn.proj α β γ) (Cohn.x K i)
+def Cohn.weights.{u_1} : (k : Type u_1) → [inst : Field k] → (p : ℕ) → ℕ → Cohn.Trunc k p :=
+fun k [Field k] p i => (Cohn.scalar k p) (↑(i + 1))⁻¹
+def Cohn.jac.{u_1, u_2} : {K : Type u_1} →
+  {L : Type u_2} → [inst : CommRing K] → [inst_1 : LieRing L] → [LieAlgebra K L] → (ℕ → K) → ℕ → L → L → L :=
+fun {K} {L} [CommRing K] [LieRing L] [LieAlgebra K L] w p a b =>
+  ∑ i ∈ Finset.range (p - 1), w i • Cohn.word a b (p - 1) i
+Cohn.presentation_universal.{u_1, u_2} {K : Type u_1} [CommRing K] (α β γ : K) {M : Type u_2} [LieRing M]
+  [LieAlgebra K M] (v : Fin 3 → M) (hv : γ • v 2 = α • v 1 + β • v 0) : ∃! f, ∀ (i : Fin 3), f (Cohn.gen α β γ i) = v i
+Cohn.raw_no_embedding.{u_1, u_2} (k : Type u_1) [Field k] (p : ℕ) [CharP k p] (hp : Nat.Prime p) {T : Type u_2} [Ring T]
+  [Algebra (Cohn.Trunc k p) T] (g : Cohn.L k p →ₗ[Cohn.Trunc k p] T)
+  (hg : ∀ (u v : Cohn.L k p), g ⁅u, v⁆ = g u * g v - g v * g u) : ¬Function.Injective ⇑g
+Cohn.conjecture.{u_1} (k : Type u_1) [Field k] (p : ℕ) [hc : CharP k p] (hp : Nat.Prime p) :
+  Cohn.obstruction k p ≠ 0 ∧
+    (UniversalEnvelopingAlgebra.ι (Cohn.Trunc k p)) (Cohn.obstruction k p) = 0 ∧
+      ¬Function.Injective ⇑(UniversalEnvelopingAlgebra.ι (Cohn.Trunc k p))
+Cohn.no_embedding.{u_1, u_2} (k : Type u_1) [Field k] (p : ℕ) [hc : CharP k p] (hp : Nat.Prime p) {T : Type u_2}
+  [Ring T] [Algebra (Cohn.Trunc k p) T] (f : Cohn.L k p →ₗ⁅Cohn.Trunc k p⁆ T) : ¬Function.Injective ⇑f
+'Cohn.derivative_prime' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cohn.jac_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cohn.W.model_jac' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cohn.monomial_survives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cohn.nonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cohn.all_maps_kill' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cohn.no_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cohn.conjecture' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cohn.presentation_universal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Cohn.raw_no_embedding' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+PASS Verify.lean
+Read CohnDerivative (20 entries)
+Read CohnJacobson (25 entries)
+Read CohnModel (40 entries)
+Read CohnEvaluation (3 entries)
+Read CohnPresentation (27 entries)
+Read CohnTruncated (16 entries)
+Read CohnMain (7 entries)
+Read CohnInterface (2 entries)
+External root imports 14. Local axioms 0.
+Safe declarations 138, theorems 93, unsafe/partial skipped 2.
+PASS Lean.Environment.replay (8 local modules)
+
+PASS fresh build, endpoint audit and kernel replay.

@@ -1,21 +1,46 @@
 # Convex position in planar point sets with bounded spread
 
-作者为 Zhen Wang（王震），School of Mathematics, China University of Mining and Technology, Xuzhou, China，w1957474816@gmail.com。
+**Zhen Wang (王震)** · [w1957474816@gmail.com](mailto:w1957474816@gmail.com)
 
-## 论文内容
+School of Mathematics, China University of Mining and Technology, Xuzhou, China
 
-论文给出平面 n 点集的凸位置子集下界 (n/D)^(2/3) / 1,310,720，其中 D 是最大距离与最小距离之比，不要求一般位置。结合 Valtr 的已有构造，论文得到固定 A>0 和 1/2<gamma<1 时的平面阶 Theta(n^(2(1-gamma)/3))。
+Preprint candidate · 20 December 2026 · [PDF](paper/Valtr.pdf) · [TeX](paper/main.tex) · [Cited works](paper/main.bib) · [Bibliography](paper/main.bbl) · [All projects](../README.md)
 
-## Lean 覆盖
+## Result
 
-formalization 形式化了质量估计、删除短命中、暴露凸点、参数缩放、主下界和固定指数推论。PlanarCheck.lean 明确展开距离比和凸包外点条件。此次复跑得到 27 个本地模块，252 个安全声明和 195 个定理，未发现本地 axiom，主端点依赖 propext、Classical.choice、Quot.sound。
+For $n\ge 2$ distinct points in the Euclidean plane, let $D$ be the largest distance divided by the smallest distance between distinct points. The paper finds a subset $S$ in convex position satisfying
 
-已有文献中的 Valtr 上界、任意 A 的平移分块调整和论文中的解释仍属于纸面论证。论文没有把高维问题、最优常数或一般位置以外的结论列入主定理。
+$$
+|S|\ge\frac{(n/D)^{2/3}}{1\,310\,720}.
+$$
 
-## 构建和复跑
+Each selected point lies outside the convex hull of the other selected points. The theorem needs no general-position assumption.
 
-项目固定 Lean 4.24.0 与 Mathlib commit f897ebcf72cd16f89ab4577d0c826cd14afaafc7。在本目录安装对应 Lean 和依赖后运行 lake env python3 replay.py。verification/replay.txt 是本次空目录内核重放记录。该记录不是远程 CI 记录。
+## Proof and verification
 
-## AI 使用
+- [PlanarCheck.lean](formalization/PlanarCheck.lean) defines the distance ratio explicitly. `PlanarCheck.exposed_subset` states the displayed bound.
+- `PlanarCheck.exponent` gives the lower bound $n^{2(1-\gamma)/3}/(1{,}310{,}720 A^{2/3})$ when $A>0$ and $D\le A n^\gamma$. This implication requires no interval restriction on $\gamma$.
+- For fixed $A>0$ and $1/2<\gamma<1$, the paper obtains the matching order using [Valtr’s upper examples](https://doi.org/10.1007/BF02187831) and an adjustment for arbitrary positive $A$. This part uses the literature and a paper proof. Sharpness concerns the exponent only.
 
-AI 工具包括 OpenAI Codex（GPT-6）参与了数学工作、Lean 形式化、检查和稿件编辑。论文把实际参与范围写在文末，并没有把 AI 列为作者。
+中文摘要　只讨论普通平面距离比。Lean 覆盖两个下界。匹配的上界依赖 Valtr 的构造和文中对参数的调整。
+
+## Reproduce
+
+[Lean endpoint types](formalization/Verify.lean) · [Verification scope and logs](verification/README.md) · [Pinned dependencies](formalization/lake-manifest.json) · [Build the paper](../REPRODUCTION.md)
+
+From the repository root, with Git, Elan, Python 3.11 or later, run
+
+```sh
+cd Valtr/formalization
+lean --version
+lake exe cache get
+lake env python3 replay.py
+```
+
+The [toolchain](formalization/lean-toolchain) selects Lean 4.24.0. The [Lake configuration](formalization/lakefile.toml) pins Mathlib at `f897ebcf72cd16f89ab4577d0c826cd14afaafc7`.
+
+## Citation and status
+
+Cite Zhen Wang, *Convex position in planar point sets with bounded spread*, preprint, 20 December 2026. Use [BibTeX](../CITATION.bib) (`Wang2026Valtr`) or [CITATION.cff](CITATION.cff). For software include `Valtr/` and the Git commit. No peer review or priority determination is claimed. Licensing of original material is pending.
+
+**AI use.** AI tools including OpenAI Codex (GPT-6) assisted with the mathematics, Lean development and checking, drafting and revision. See the manuscript for the full disclosure.

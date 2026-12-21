@@ -1,6 +1,12 @@
 # Two Monotonicity Conjectures for Latin Tableaux
 
-Zhen Wang — School of Mathematics, China University of Mining and Technology, Xuzhou, China.
+**Zhen Wang (王震)** · [w1957474816@gmail.com](mailto:w1957474816@gmail.com)
+
+School of Mathematics, China University of Mining and Technology, Xuzhou, China
+
+Preprint · 4 December 2026 · [BibTeX](../CITATION.bib) (`Wang2026LatinTableaux`) · [All projects](../README.md)
+
+Cite the manuscript for the mathematical argument. For code, add the exact Git commit and `LTC/`. No peer review or priority is claimed.
 
 ## Lean-verified main result
 

@@ -41,4 +41,3 @@ def main (args : List String) : IO Unit := do
   for (n, _) in cs.toList do
     if (finalEnv.find? n).isNone then throw <| IO.userError s!"Missing {n} after replay"
   IO.println s!"PASS Lean.Environment.replay ({localNames.length} local modules)"
-

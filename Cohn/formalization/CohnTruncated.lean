@@ -63,4 +63,3 @@ lemma monomial_survives (hp : 2 ≤ p) :
   rcases hi with rfl | rfl | rfl <;> simp [d] at hle <;> omega
 
 end Cohn
-

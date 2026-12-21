@@ -38,4 +38,3 @@ theorem exponent (hn : 1 < Fintype.card I) (hp : Function.Injective p)
 #print axioms exposed_subset
 #print axioms exponent
 end PlanarCheck
-
