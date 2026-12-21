@@ -1,0 +1,68 @@
+name: Latin tableaux and Kronecker
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'LTC/**'
+      - 'Kronecker/**'
+      - '.github/workflows/examples.yml'
+  push:
+    paths:
+      - 'LTC/lean/**'
+      - 'LTC/scripts/**'
+      - 'Kronecker/computation/**'
+      - '.github/workflows/examples.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  tableaux:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Elan
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+      - name: Compile both Lean statements and run finite examples
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          Set-Location -LiteralPath "LTC/lean"
+          $pin = (Get-Content -LiteralPath "lean-toolchain" -Encoding UTF8 -Raw).Trim()
+          if ($pin -ne "leanprover/lean4:v4.34.1") { throw "Review toolchain change" }
+          elan toolchain install $pin
+          lean --version
+          lean -DwarningAsError=true R04_Conjecture61.lean
+          lean -DwarningAsError=true R28_QuantitativeGlobal.lean
+          python3 ../scripts/R02_verify_padding.py
+          python3 ../scripts/verify_62.py
+  kronecker:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38
+        with:
+          node-version: '24.15.0'
+          package-manager-cache: false
+      - name: Verify both exact calculations against the supplied certificate
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          Set-Location -LiteralPath "Kronecker/computation"
+          node --version
+          node verify.mjs
+          node jacobi-trudi.mjs
+          git diff --exit-code -- certificate.json
