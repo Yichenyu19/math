@@ -1,0 +1,39 @@
+name: VerifyBH kernel replay
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'finite-field-prime-values/formalization/**'
+      - 'tools/verify_bh.py'
+      - '.github/workflows/verify-bh.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  verify-bh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    env:
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Install Elan
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $PSNativeCommandUseErrorActionPreference = $true
+          sudo apt-get update -qq
+          sudo apt-get install -y elan
+      - name: Build VerifyBH, audit ten declarations and replay from an empty environment
+        run: python3 -u tools/verify_bh.py "${{ runner.temp }}/bh-logs"
+      - name: Preserve verification logs
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: verify-bh-${{ github.sha }}
+          path: ${{ runner.temp }}/bh-logs/*.*
+          retention-days: 30
+          if-no-files-found: warn
