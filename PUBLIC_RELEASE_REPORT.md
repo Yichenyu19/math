@@ -19,6 +19,16 @@ For Cohn and Valtr, the fresh builds used upstream artifacts at the pinned revis
 
 The [finite-field workflow](.github/workflows/cp20.yml) checks the source list and four auxiliary declarations in `CP20.lean`. It does not run `VerifyBH.lean` or the three other preprint replays. The general and integer Bateman–Horn conjectures are outside the verified claims.
 
+## Local kernel replay for the finite-field results
+
+The two builds of [VerifyBH.lean](finite-field-prime-values/formalization/VerifyBH.lean) produced identical [types and axiom reports](finite-field-prime-values/verification/VerifyBH.txt). After the direct compilation at trust zero, Lean 4.34.1 replayed the imported environment from an empty kernel environment. The command was `leanchecker --fresh --verbose VerifyBH`. Its complete standard output was
+
+```text
+replaying VerifyBH with --fresh
+```
+
+The process exited with status 0. This is a local kernel replay of the named import closure. It is separate from both the Lake build and the hosted CP20 workflow. The [formalization manifest](finite-field-prime-values/formalization/SHA256SUMS) has SHA-256 digest `08d0365686ab3ed92449110353ba709c54a0be2f27f3a101a06bb096ddd181fe`. See the [commands](finite-field-prime-values/verification/reproducibility.md) and [scope](finite-field-prime-values/verification/characteristic-two.md).
+
 ## Manuscripts
 
 - Cohn, Valtr and Kronecker each have five pages. The eight cited records match their BibTeX keys and regenerated bibliographies. The final pdfLaTeX passes produced the same extracted text and 108 dpi page renderings as the supplied files. Recompiled PDFs can differ at the byte level.

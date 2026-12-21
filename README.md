@@ -8,7 +8,7 @@ I study problems in combinatorics, algebra, discrete geometry and number theory.
 
 ## Bateman–Horn over fixed finite fields
 
-[Results and hypotheses](finite-field-prime-values/README.md) · [24-page preprint](finite-field-prime-values/paper/inseparable-quadratics.pdf) · [Lean statements](finite-field-prime-values/formalization/VerifyBH.lean) · [Local verification](finite-field-prime-values/verification/characteristic-two.md)
+[Results and hypotheses](finite-field-prime-values/README.md) · [24-page preprint](finite-field-prime-values/paper/inseparable-quadratics.pdf) · [Lean statements](finite-field-prime-values/formalization/VerifyBH.lean) · [Verification scope](finite-field-prime-values/verification/characteristic-two.md) · [Local kernel replay](PUBLIC_RELEASE_REPORT.md#local-kernel-replay-for-the-finite-field-results)
 
 * **One quadratic.** Over any fixed finite field of characteristic two, the paper counts irreducible values of $AF^2+B$ with prescribed nonzero leading coefficient of $F$. Here $A\ne0$, $A,B$ are coprime and $B/A$ is a nonsquare. For $F^2+T$ the count is asymptotic to $q^n/(2n)$.
 * **Two fixed quadratics.** Over $\mathbb F_2[T]$, a separate Lean proof gives infinitely many simultaneous irreducible values for [one explicit pair](finite-field-prime-values/README.md#two-fixed-quadratics-over-the-binary-field). It gives a lower bound along a sparse sequence of degrees.
