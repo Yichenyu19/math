@@ -8,6 +8,10 @@ School of Mathematics, China University of Mining and Technology, Xuzhou, China
 
 I study problems in combinatorics, algebra, discrete geometry and number theory. This index pairs each manuscript with the exact statements checked in Lean and the computations used in the proof. Six projects live here. The Vizing proof has a [dedicated repository](https://github.com/Yichenyu19/Vizing-Average-Degree-Delta7).
 
+## Zenodo preprint catalog
+
+[Browse all deposited preprints and DOI links](preprints/README.md). Each linked article includes its precise scope and AI-use disclosure. These preprints are not peer-reviewed journal publications.
+
 ## Bateman–Horn over fixed finite fields
 
 [Results and hypotheses](finite-field-prime-values/README.md) · [24-page preprint](finite-field-prime-values/paper/inseparable-quadratics.pdf) · [Lean statements](finite-field-prime-values/formalization/VerifyBH.lean) · [Verification scope](finite-field-prime-values/verification/characteristic-two.md) · [Local kernel replay](PUBLIC_RELEASE_REPORT.md#local-kernel-replay-for-the-finite-field-results)

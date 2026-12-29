@@ -15,6 +15,10 @@ School of Mathematics, China University of Mining and Technology, Xuzhou, China
 
 我研究组合数学、代数、离散几何和数论。这个仓库把论文、Lean 形式化、有限计算和复现记录放在同一个公开索引里。
 
+## Zenodo 预印本总目录
+
+[查看所有已公开预印本、DOI 及材料](preprints/README.md)。每篇论文均附准确研究范围及 AI 参与说明；预印本尚未经过期刊同行评审。
+
 ## 有限域 Bateman–Horn
 
 [项目说明](finite-field-prime-values/README.zh.md) · [24 页预印本](finite-field-prime-values/paper/inseparable-quadratics.pdf) · [Lean 入口](finite-field-prime-values/formalization/VerifyBH.lean) · [验证范围](finite-field-prime-values/verification/characteristic-two.md)
