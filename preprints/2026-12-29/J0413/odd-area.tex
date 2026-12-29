@@ -1,0 +1,364 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\OA}{\operatorname{OA}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\R}{\mathbb R}
+\newcommand{\arcsinh}{\operatorname{arsinh}}
+\hypersetup{pdftitle={The sharp odd area of concyclic unit disks and its equality cases},pdfauthor={Zhen Wang},pdfsubject={Combinatorial geometry, complete mixability}}
+\begin{document}
+\raggedbottom
+\title[Odd area of concyclic unit disks]{The sharp odd area of concyclic unit disks and its equality cases}
+\author{Zhen Wang}
+\address{School of Mathematics, \newline China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{52C15, 60E05, 68W30}
+\keywords{Odd area, concyclic disks, rotation, complete mixability, exact interval arithmetic}
+\thanks{Private candidate manuscript for author and mathematical review; not submitted.}
+\begin{abstract}
+Carmel and Pinchasi established the sharp lower bound $\pi$ for the odd-cover area of an odd number of unit disks with centers on a common circle of radius at most one. They left the exterior-radius case open. We prove the same bound for every radius and classify equality: cancellation of coincident pairs must leave exactly one disk. For exterior radii, we represent the radial area weight as the expected counting measure of random partitions of the entire center circle. We construct the required constant-sum laws by complete mixability, removing singular or nonmonotone pieces with explicit finite-length patterns. The intermediate ranges are certified by finite, reproducible directed integer interval computations on whole intervals of radii. Strictness follows by reserving a positive probability of partitions containing three odd pieces while preserving the physical counting measure.
+\end{abstract}
+\maketitle
+\section{Introduction}
+For a finite multiset $\mathcal F$ of planar measurable sets let $\OA(\mathcal F)$ denote the area of the points covered an odd number of times. The question of the least odd area of an odd number of unit disks appears in work of Oren, Pak and Pinchasi \cite{OPP}, Pinchasi \cite{P}, and Carmel and Pinchasi \cite{CP}. The last authors proved the inequality $\OA\ge\pi$ for common-circle centers of radius $R\le1$, and classified equality for $R=1$ (Theorems 1 and 2). In their final paragraph (p.~159) they specifically left the case $R>1$ unresolved. Their radius monotonicity need not extend beyond one. We settle their common-circle problem, not the unrestricted odd-area problem. The latter bound is contradicted by the nonconcyclic example in Steinerberger \cite{S}.
+\begin{theorem}\label{main}
+Let $R\ge0$ and let $\mathcal F$ be a multiset of an odd finite number of closed unit disks whose centers lie on one circle of radius $R$. Then
+\[
+\OA(\mathcal F)\ge\pi.
+\]
+Equality holds precisely when canceling all coincident pairs leaves one disk.
+\end{theorem}
+The proof for $R>1$ uses actual whole-circle partitions. The parity principle for the tangent case $R=1$ is already present in \cite[Section 4]{CP}; the new issue is realizing the exterior radial density by genuine partitions. We use the complete-mixability theorems of \cite{PWW,WW}, which give constant sums with prescribed marginals. In the middle radius ranges the inequalities needed for the construction are checked by exact rational interval certificates, supplied with this paper. The proof is computer-assisted in these ranges, not a numerical minimization of disk arrangements.
+
+\section{The radial weight and the partition problem}
+Translate the center circle to the origin. Let $Q(t)$ be the angular measure of centers of circular arcs of angular length $t$ that contain an odd number of disk centers, counted with multiplicities. Endpoint conventions affect no measure. Assume $R>1$, and put
+\[
+ b=\arcsin(1/R),\quad T=2b,\quad C=\pi/b,\quad a=4R.
+\]
+For polar coordinates $(r,\theta)$, a center at direction $\phi$ contributes when
+\[
+ \cos(\phi-\theta)\ge \frac{R^2+r^2-1}{2Rr}.
+\]
+Thus positive angular slices have lengths $0<t<T$ with two radial branches
+\[
+ r_\pm(t)=R\cos(t/2)\pm\sqrt{1-R^2\sin^2(t/2)} .
+\]
+The branches are positive, $r_+r_-=R^2-1$, and respectively decreasing and increasing (differentiate the two branches, or use their product). By polar integration,
+\begin{align}
+ \OA(\mathcal F)&=\int_0^T Q(t)W_R(t)\dd t,\label{coarea}\\
+ W_R(t)&=-\tfrac12(r_+^2-r_-^2)'(t)\nonumber\\
+ &=R\sin(t/2)\left(\sqrt{1-R^2\sin^2(t/2)}
+       +\frac{R^2\cos^2(t/2)}{\sqrt{1-R^2\sin^2(t/2)}}\right).
+\end{align}
+In particular $\int_0^T W_R=2R$ by the endpoint values, and $\int_0^T tW_R=\pi$ by applying \eqref{coarea} to one disk. All integrals converge by the monotone radial substitutions. In normalized lengths $x=t/T$ the probability density and required counting density are
+\begin{equation}\label{physical}
+ p(x)=\frac{T}{2R}W_R(Tx)=\frac bR\frac{y(R^2+1-2y^2)}{\sqrt{1-y^2}},
+ \qquad y=R\sin(bx),\qquad ap(x).
+\end{equation}
+The latter has mass $a$ and first moment $C$.
+\begin{lemma}\label{parity}
+Suppose there is a probability law of finite tuples of numbers in $(0,1)$ summing to $C$ almost surely, whose expected counting measure is $ap(x)\dd x$. Then $\OA(\mathcal F)\ge\pi$. If a law of this type gives positive probability of at least three odd arcs after a uniform independent rotation, the inequality is strict.
+\end{lemma}
+\begin{proof}
+Lay lengths $Tx_i$ successively around the circle and rotate the entire partition uniformly. Conditional on the lengths, a particular arc has odd-count probability $Q(Tx_i)/(2\pi)$. Almost surely no site is an endpoint. As the total number of sites is odd, at least one arc must be odd. The expected odd count equals
+\[
+ \frac1{2\pi}\int_0^1 Q(Tx)ap(x)\dd x
+ =\frac1\pi\int_0^T Q(t)W_R(t)\dd t=\OA(\mathcal F)/\pi.
+\]
+This gives both assertions.
+\end{proof}
+
+We use two known coupling results. A probability density concave on a bounded interval has a constant-sum coupling of $j$ copies for every $j\ge3$ \cite[Theorem 4.2]{PWW}. An increasing probability density supported on $[l,h]$ has such a coupling of $j$ copies if its mean is at most $h-(h-l)/j$ \cite[Corollary 2.9]{WW}; we also check the lower mean bound $l+(h-l)/j$ when using this result. These laws require neither independence nor boundedness of an increasing density at the upper endpoint. We call them $j$-mixes. For a fixed count $j$ the mean must be $C/j$. Mixture probabilities in the tuple law are not the same as the weights for mixture densities: a $j$-tuple of probability $\tau$ with common marginal $f$ contributes counting density $j\tau f$. We keep this distinction throughout.
+
+\section{A neighborhood of the tangent radius}\label{tiny}
+For $1<R\le1+10^{-6}$ write $d=R^2-1$ and decompose $p=h+s$ where
+\[
+ h=\frac{2b}{R}y\sqrt{1-y^2},\qquad
+ s=\frac{bd}{R}\frac{y}{\sqrt{1-y^2}}.
+\]
+The total count of the singular summand is
+\[
+ q=a\int_0^1s(x)\dd x=4d\arcsinh(d^{-1/2}).
+\]
+Indeed $dy=b\sqrt{R^2-y^2}\,dx$ and substituting $v=\sqrt{1-y^2}$ gives the elementary hyperbolic integral. Let $\delta=a-4$ and let $Z_r$ have even density $\varphi_r(z)=35(1-z^2/r^2)_+^3/(32r)$, where the positive part is taken before cubing. This is a normalized $C^2$ kernel. Reserve probability $q$ for the four-tuple
+\[
+ (X,\ (C-X)/3+Z_{.06},\ (C-X)/3+Z_{.06},\ (C-X)/3-2Z_{.06}),
+\]
+where $X$ has density $s/\int s$, and independently reserve probability $\delta$ for the five-tuple comprising four copies of $C/5+Z_{.05}$ and one of $C/5-4Z_{.05}$. The respective averaged companion marginals are $g_3,g_5$. Each tuple has true sum $C$. Consequently the counting density remaining is
+\begin{equation}\label{tinyres}
+ D=ah-3qg_3-5\delta g_5,
+\end{equation}
+of mass $4(1-q-\delta)$ and first moment $C(1-q-\delta)$.
+
+Here $d\le3\cdot10^{-6},\ \delta\le4\cdot10^{-6},\ b>1.5$, and $2<C<2.01$. The last bound follows from
+$\pi/2-b=\arccos(1/R)\le\pi\sqrt{(1-1/R)/2}<.003$.
+The increasing function $d\log(3/\sqrt d)$ bounds $q/4$ from above and gives $q<9.6\cdot10^{-5}$. The companion supports lie in $[.2,.8]$: their centers lie between $1/3$ and $.67$ with deviations at most $.12$ for the triple, or between $.4$ and $.402$ with deviations at most $.20$ for the five. Direct differentiation yields
+\[
+ \|g_3\|_\infty\le19,\quad\|g_5\|_\infty\le22,
+ \qquad\|g_3''\|_\infty\le65000,\quad\|g_5''\|_\infty\le112000.
+\]
+For the derivative bound use $\|\varphi_r''\|_\infty\le14/r^3$, since the polynomial in the derivative is $-6(1-v^2)^2+24v^2(1-v^2)$ on $|v|\le1$. Dilations by factors at least one, translations and mixtures preserve the stated bounds. On $(0,1)$,
+\[
+ h''=\frac{2b^3y}{R(1-y^2)^{3/2}}
+       [-4(1-y^2)^2+d(-3+2y^2)]\le-4b^2h.
+\]
+On $[.2,.8]$ one has $.28<y<.96$ and $y\sqrt{1-y^2}>1/4$ by unimodality and both endpoint values. Hence $h>.74$, $ah>2.96$, and $-ah''>26.64$. The curvature debt of the two subtractions is at most $20.96$ and their value debt less than $.006$. Outside this block the density is unchanged. Thus $D$ is positive in $(0,1)$, strictly concave there, and continuous and nonnegative at the endpoints. The probability density $D/[4(1-q-\delta)]$ has mean $C/4$. Its four-mix, used with remaining probability $1-q-\delta$, completes the expected count $ap$, with all lengths in $(0,1)$ almost surely.
+
+\section{Concave-tail removal through radius 1.068}\label{concave}
+We next give two constructions using the actual inflection. Put $d=R^2-1$ and $u=1-y^2$. Differentiating \eqref{physical} yields
+\begin{equation}\label{curv}
+ p=\frac bR\frac{y(2u+d)}{\sqrt u},
+ \qquad -ap''=\frac{4b^3y}{u^{5/2}}(8u^3+4du^2-3d^2).
+\end{equation}
+The unique inflection in the ranges of this section corresponds to the positive root $U\in(0,1)$ of $8U^3+4dU^2=3d^2$. Since $u$ decreases from one to zero, $p$ is strictly concave before $x_*$ and strictly convex after it. Set $h=p$ before $x_*$ and equal to its tangent after $x_*$. Then $h$ is concave and the excess $s=p-h$ is nonnegative, supported on the tail. Define
+\begin{gather*}
+ \alpha=\arcsin(\sqrt d/R),\qquad
+ B=\arcsin(\sqrt{d+U}/R)-\alpha,\qquad x_*=1-B/b,\\
+ J=\frac{\sqrt{1-U}(2U+d)}{\sqrt U},\qquad
+ K=\frac{\sqrt{d+U}(d-2U+4U^2)}{U\sqrt U}.
+\end{gather*}
+The physical tail integral of $p$ is $\sqrt{U(d+U)}/R$ from the radial primitive. Thus
+\begin{equation}\label{qtail}
+ h(1)=b(J+KB)/R,\qquad
+ q=a\int s=4\left(\sqrt{U(d+U)}-JB-KB^2/2\right).
+\end{equation}
+These formulas avoid subtracting singular endpoint values.
+
+\subsection{The first inflection range}
+For $1+10^{-6}\le R\le1.020$, reserve probability $q$ for a four-tuple with special length $X$ of density $s/\int s$ and three companions of center $(C-X)/3$. Their noise is given by the projections of one rotation-invariant planar vector onto three equally spaced directions, with vector density proportional to $(1-|z|^2/r_3^2)^{5/2}$ in its disk of radius $r_3=(C-1)/3$. The projections sum to zero and integrating perpendicular chords gives each marginal $\varphi_{r_3}$. Independently reserve probability $\delta=a-4$ for a five-tuple with center $r_5=C/5$ and noise obtained in the same way from five directions and radius $r_5$. Let $g_3$ be the mixture of the translated triple kernels and $g_5=\varphi_{r_5}(\cdot-r_5)$. The remaining density is again $D=ah-3qg_3-5\delta g_5$, with the same mass and first-moment bookkeeping as \eqref{tinyres}.
+
+Write $z_+=(C-x_*)/3$. The exact certificate in Section~\ref{cert} verifies
+\begin{gather*}
+ h(1)>0,\quad q+\delta<1,\quad z_++r_3<1,\quad 2r_5<1,\quad
+ x_*>.7,\quad 3x_*>C,\\
+ z_++ .45r_3<.7,\qquad 1.45r_5<.7.
+\end{gather*}
+These ensure actual valid coordinates, and the possible concavity debt occurs before $.7$. In fact for $v=z^2/r^2$ the positive part of $-\varphi_r''(z)$ is
+\[
+ \frac{105}{16r^3}(1-v)(1-5v)\quad(0\le v<1/5),
+\]
+zero elsewhere; the displayed polynomial is decreasing on that interval. For the mixture $g_3$ the nearest possible center in $[r_3,z_+]$ bounds the debt from above. The analogous center for $g_5$ is $r_5$. On every interval where either debt is positive, the certificate verifies
+\begin{equation}\label{leftineq}
+ -ap''\ge3q(-g_3'')_++5\delta(-g_5'')_++1/100.
+\end{equation}
+Elsewhere $h$ is already concave. It follows that $D$ is concave, strictly so before $x_*$, with $D(0)=0$ and $D(1)=ah(1)>0$. It admits the same residual four-mix as in Section~\ref{tiny}.
+
+\subsection{The second inflection range}
+For $1.020\le R\le1.068$ use the same $h,s,q$ but remove only the special four-tuple. Set
+\[
+ z_-=(C-1)/3,\quad z_+=(C-x_*)/3,\quad
+ r=\min(z_-,1-z_+).
+\]
+Use three projections as above, now with vector density proportional to $(1-|z|^2/r^2)^{3/2}$; the common projection density is
+$\psi_r(v)=15(1-v^2/r^2)_+^2/(16r)$.
+The true companion marginal $g$ is the mixture of its translations by $(C-X)/3$. The remainder is
+\begin{equation}\label{Fconc}
+ F=ah-3qg,\qquad A_F=a-4q,\qquad M_F=C(1-q)
+\end{equation}
+where $A_F,M_F$ are mass and first moment. The kernel is $C^1$ across its support ends, with no derivative jump. Its positive negative-curvature part at normalized squared distance $v$ is $15(1-3v)_+/(4r^3)$ within the support and zero outside. It is bounded using the nearest center in $[z_-,z_+]$. The certificate checks $r>0, h(1)>0, q>0, q+\delta<1$ and $z_++ .578r<x_*$. On active intervals it checks $-ap''>3q(-g'')_++1/100$, so $F$ is concave, with strictly negative curvature before $x_*$. The endpoint values $0,ah(1)$ imply nonnegativity.
+
+For completeness the needed division of the residual count has an elementary latent representation. The Green kernel
+\[
+ G(x,t)=\min(x(1-t),t(1-x))
+\]
+of the negative second derivative with zero boundary data gives
+\[
+ F(x)=F(0)(1-x)+F(1)x+\int_{(0,1)}G(x,t)(-dF'(t)).
+\]
+The identity follows from the slopes and the downward jump one of $G$. The probability tent density $2G(\cdot,t)/(t(1-t))$ has mean $(1+t)/3$, also at $t=0,1$ by limits. Thus $F$ is a mixture of concave densities with latent counting measure
+\begin{equation}\label{eta}
+ \eta(dt)=\tfrac12t(1-t)(-dF'(t))+\tfrac12F(0)\delta_0+\tfrac12F(1)\delta_1
+\end{equation}
+of mass $A_F$ and first moment $3M_F-A_F$. Select a submeasure of $\eta$ of mass $m_5^*=5\delta$ and mean $t_5=3C/5-1$. Its resulting normalized concave length density has mean $C/5$; the complement has count $4(1-q-\delta)$ and mean length $C/4$. Applying the concave-density coupling theorem with these counts, and using respective probabilities $\delta$ and $1-q-\delta$, gives the exact residual.
+
+It suffices to find a dominated submeasure of mass $m_5^*$ and mean strictly below $t_5$: interpolating with the rescaled full measure gives the desired mean, since the full latent mean is strictly higher (the complementary count is positive and $C/4>C/5$). The certificate establishes this in one of two ways:
+\begin{enumerate}
+\item The nonendpoint latent part has mass $H=A_F-F(1)/2$ and moment $L=3M_F-A_F-F(1)/2$. It satisfies $H>m_5^*+.001$ and $t_5H-L>.001$. Rescale this genuine measure.
+\item On the prefix $[0,.9]$ with rational bins of width $.002$, use the nonnegative part of the lower bound for $-ap''$ minus the upper curvature debt. Use zero lower bound for original curvature whenever the bin can meet the affine tail. Multiplying by a lower bound for $x(1-x)/2$ gives a constant density on each bin dominated by the true latent density. Take bins from the left (a fraction of the last if necessary) to mass equal to an upper enclosure for $m_5^*$. Bound its moment above using right endpoints. The exact computation shows this moment is strictly less than that mass times a lower enclosure for $t_5$. Rescale down to the actual target mass.
+\end{enumerate}
+Both are tests on true nonnegative measures, not estimates of the distributions of independently chosen lengths. Section~\ref{cert} establishes the stated inequalities throughout this radius range.
+
+\section{Monotone density and the remaining middle range}\label{mono}
+We record a general split for an increasing probability density $f$ on $[0,1]$ when $f(0)=0$ and $(1-u)f(u)\to0$ at 1. The probability measure $\nu(du)=(1-u)df(u)$ satisfies
+\begin{align}
+ G_f(u)&=\nu([0,u])=(1-u)f(u)+\int_0^u f(x)\dd x,\label{latent}\\
+ J_f(u)&=\int_{[0,u]}\frac{1+x}{2}\nu(dx)
+ =\tfrac12(1-u^2)f(u)+\int_0^u xf(x)\dd x.
+\end{align}
+Integration by parts proves both. Conditional on $U\sim\nu$, a uniform length in $[U,1]$ has marginal $f$. Put $Z=(1+U)/2$, so its mean equals the mean length.
+
+Suppose the expected count is $A\in(n,n+1)$ for an integer $n$, with mean length $C/A$. Let
+\[
+ m_j=C/j\ (j=n,n+1),\quad \beta=n(n+1-A)/A.
+\]
+The desired latent split has mass $\beta$ and mean $m_n$, with the complementary mass and mean $1-\beta,m_{n+1}$. If two intervals each have mass at least $\beta$ and means respectively below and above $m_n$, scale their restrictions to mass $\beta$ and interpolate. The result remains dominated by the original measure, even if the intervals overlap. The same argument may instead select the lower branch. The resulting increasing length densities have these means. If they satisfy the moderate-mean requirements of \cite{WW} (possibly with a shortened support), their constant-sum mixes with probabilities $n+1-A,A-n$ have expected count density $Af$. For integer $A$ use one mix with mean $C/A$.
+
+\subsection{The plateau correction}
+For $\Phi(y)=y(R^2+1-2y^2)/\sqrt{1-y^2}$ the derivative is
+\[
+ \Phi'(y)=\frac{R^2+1-6y^2+4y^4}{(1-y^2)^{3/2}} .
+\]
+Here its signs are $+,-,+$. The post-bump minimum and earlier crossing of the same height occur at
+\begin{gather*}
+ z_B=\tfrac14(3+\sqrt{5-4R^2}),\quad z_A=R^2+1-2z_B,\\
+ A=\arcsin(\sqrt{z_A}/R)/b,\quad B=\arcsin(\sqrt{z_B}/R)/b,\quad v=p(B).
+\end{gather*}
+Indeed the squared level equation for $z=y^2$ is a cubic with coefficients $4,-4(R^2+1),(R^2+1)^2+D,-D$, where $D=\Phi(\sqrt{z_B})^2$. The minimum gives a double root $z_B$ and hence the third root $z_A$; the sign pattern and positivity give the stated crossing. For $R=\sqrt5/2$ there is no bump, and use the next subsection.
+
+Let $s=(p-v)\mathbf1_{[A,B]}$, $\bar p=p-s$, $q=a\int s$, $q_x=a\int xs(x)\dd x$. The density $\bar p$ is increasing. The certificate verifies
+\begin{equation}\label{plateauguards}
+ q\le1/5,\quad q<a-4,\quad A\ge3/10,\quad
+ 2/5\le(C-B)/4\le(C-A)/4\le131/240 .
+\end{equation}
+The special five-tuple has one length $X$ of density $as/q$ and a four-mix of a genuine concave density $k_X$, a convex mixture of the following two probability densities:
+\begin{gather*}
+ k_0(x)=\begin{cases}10x& x\le1/5,\\ (5/2)(1-x)&x\ge1/5,\end{cases}\\
+ k_1(x)=\begin{cases}
+ (25/6)x&x\le3/10,\\
+ 5/4&3/10\le x\le9/10,\\
+ (25/2)(1-x)&x\ge9/10 .
+ \end{cases}
+\end{gather*}
+Their means, by integrating the pieces, are $2/5$ and $131/240$. Choose their mixture with mean $(C-X)/4$, possible by \eqref{plateauguards}. Existence of a joint law with this conditional prescription follows also without a measurable-selection theorem: approximate $X$ by finitely supported variables on its compact interval, choose finitely many four-mixes in each approximation, and use compactness of probability measures on $[0,1]^5$. The sum constraint is closed, and the marginals converge because the mixture weight is affine in $X$. The limiting marginals are atomless. Reserve probability $q$ for this law. The exact residual density, mass and moment are
+\begin{gather}
+ w=\frac{q(131/240)-(Cq-q_x)/4}{131/240-2/5},\qquad
+ F=a\bar p-4[w k_0+(q-w)k_1],\label{rightF}\\
+ A_F=a-5q,\qquad M_F=C(1-q).
+\end{gather}
+The formula follows by averaging the affine coefficient of $k_0$.
+
+The density $F$ is increasing. Beyond $.3$ the subtracted kernels decrease; before $.3$, $\bar p=p$. Its count derivative there is
+\[
+ (ap)'=4Rb^2\cos(bx)
+ \frac{R^2+1-6y^2+4y^4}{(1-y^2)^{3/2}}.
+\]
+The bounds $R\ge53/50,\ 11/10<b<5/4,\ Rb<4/3$ follow from this radius interval, the monotonicity of $\arcsin(t)/t$ and $b(1.0679)<1.24$. With $\sin(bx)\le bx$ and $\cos(bx)\ge1-(bx)^2/2$, dropping the positive quartic gives a lower bound greater than 8 on $[0,.2]$ and greater than 5 on $[.2,.3]$. The respective derivative debts are at most $40q\le8$ and $(50/3)q\le10/3$. There are no jumps and $F(0)=0$. Thus $F\ge0$.
+
+On the residual event of probability $1-q$, use the effective expected count $\tilde a=(a-5q)/(1-q)\in(4,5)$ and $f=F/(a-5q)$, with mean $C/\tilde a$. The certificate applies \eqref{latent} to this $f$: its two latent intervals give the mass and mean tests for either the high four-branch or low five-branch of the preceding split, including moderate means for both. The intervals are a prefix $[0,L]$ and a suffix $[H,1]$ with $L,H<A$, so the endpoint primitives need only the density before the plateau. The resulting increasing densities yield four- and five-mixes; their contributions on the residual event together with the special five-tuple yield precisely the original $ap$.
+
+\subsection{The monotone middle range}
+For $\sqrt5/2\le R\le7/4$, the derivative of $\Phi$ shows $p$ is increasing; its derivative is strictly positive except possibly one point at $R=\sqrt5/2$. Take $A=a$, $f=p$, and $n=\lfloor a\rfloor$ (at endpoints either adjacent bin with the zero-probability branch omitted). The high branch may need support $[u_*,1]$ with
+\[
+ u_*=\max(0,C-(n-1)).
+\]
+Indeed $m_n=C/n\le1-(1-u_*)/n$ by definition, and the lower moderate-mean bound holds since $m_n\ge1/2$ for zero cutoff or $m_n=1-(1-u_*)/n$ otherwise. The certificate supplies two intervals for the high selection above this actual cutoff, or (when cutoff zero) two intervals for selecting the low branch; it checks the moderate mean of the low $(n+1)$-branch. The high mixture is then supported in $[u_*,1]$ and both mixes exist. The resulting count density is $ap$ by the split above.
+
+Here the certificate uses explicit primitives for $p$. For $y=R\sin(bu), r=\sqrt{1-y^2}, c=\cos(bu)$,
+\begin{align}
+ P(u)=\int_0^u p&=1-cr,\label{prim}\\
+ M(u)=\int_0^u xp(x)\dd x&=-ucr+\frac{yr+\arcsin y}{2bR}.
+\end{align}
+Differentiation proves these formulas. Here $dy/du=bR c$ and the derivative of $yr+\arcsin y$ with respect to $y$ is $2r$. They give the latent readings in \eqref{latent}. At one the readings are $G_p(1)=1,J_p(1)=C/a$ by normalization. For computations near one use the exact identity
+$r=R\sqrt{\sin(b(1-u))\sin(b(1+u))}$.
+\section{Large radii without interval certificates}
+For $R\ge7/4$ the density is increasing, now $n=\lfloor a\rfloor\ge7$. We show the requisite latent split analytically, using $Z=(1+U)/2$ for \eqref{latent} with $f=p$. Write $m=C/a$ and $\Delta=m_n-m_{n+1}=am/[n(n+1)]$. It is enough that
+\begin{equation}\label{buffer}
+ \Pp(Z\le m-\Delta)>1/4,\qquad \Pp(Z\ge m+\Delta)>1/4 .
+\end{equation}
+In fact for $s=m+x\ge m$ the upper stop-loss $\E(Z-s)_+$ dominates $(\Delta-x)_+/4$. For the two-point target distribution with masses $\beta,1-\beta$ and means $m_n,m_{n+1}$, the stop-loss equals $\beta((1-\beta)\Delta-x)_+$, at most $(\Delta-x)_+^2/(4\Delta)$. For $s\le m$ use the equal-mean reflection identity and the lower buffer. Thus the target stop-loss is nowhere larger than the original. The integral of the top $\beta$-quantile of $Z$ is $\inf_s\{\beta s+\E(Z-s)_+\}$ (choose a cutoff; allow a fractional boundary atom). It is therefore at least $\beta m_n$. Mix this top selection with the mass-$\beta$ constant-thinning selection of mean $m$ to obtain the exact high submeasure. The other mean is automatic. At integer count use the single original monotone density.
+
+Here are explicit guard bounds for \eqref{buffer}. Since $y=R\sin(bu)\ge u$, and $Rb\ge1$, the density in \eqref{physical} may be written
+\[
+ p(u)=Rb\frac{y}{\sqrt{1-y^2}}
+       \left(1+\frac{1-2y^2}{R^2}\right).
+\]
+The ratio $\sin(bu)/\sin b$ increases with $b$ for fixed $u\in(0,1)$ by the decrease of $z\cot z$. Also $m=\pi/(4Rb)$ increases with $R$. For $7/4\le R\le2$ we have $.735<m\le3/4$ and $\Delta\le(3/4)/7$, so it suffices that $\Pp(U\le.25)>1/4$ and $\Pp(U\ge.72)>1/4$. At $u=.25$ we have $y<.28$ and the multiplier is at least $1.21$. Thus
+\[
+ G_p(.25)\ge 1-\sqrt{1-.25^2}
+           +.75\cdot1.21\cdot .25/\sqrt{1-.25^2}>1/4.
+\]
+At $.72$, $c>.90,y<.745,r>.667,Rb<1.07$ and the multiplier is at most one, giving
+\[
+ 1-G_p(.72)>.90\cdot .667-.28\cdot1.07\cdot .745/.667>1/4.
+\]
+For $R\ge2$, $3/4\le m<4/5$ and $\Delta<.1$, so use $.3,.8$ as latent cuts. At $.3$, $y<.315$ and the multiplier is at least one, giving $G_p(.3)\ge 1-\sqrt{.91}+.7\cdot .3/\sqrt{.91}>1/4$. At $.8$ if $2\le R\le\sqrt5$, $y\le2\sin(2\pi/15)<.814$, $c>.913,r>.58,Rb<22/21$ and the multiplier is at most $118/125$. If $R\ge\sqrt5$, $b<.464$, $y<.812,c>.93,r>.583,Rb<26/25$, multiplier at most one. Respectively,
+\begin{align*}
+ 1-G_p(.8)&>.913\cdot.58-.2(22/21)\cdot.814(118/125)/.58>1/4,\\
+ 1-G_p(.8)&>.93\cdot.583-.2(26/25)\cdot.812/.583>1/4 .
+\end{align*}
+The decimal inequalities here are rational bounds, obtained by the monotonicity just proved and the alternating sine and cosine Taylor bounds. In the first radius interval $b(7/4)<.61$ (since $\sin(.61)>4/7$), giving $Rb<1.07$ and $m>.735$ using $\pi>3.14$. For the last interval use $b(\sqrt5)=\arctan(1/2)<.464$ from the alternating expansion. The remaining elementary comparisons follow using the sine upper polynomial of degree five, cosine lower polynomial of degree six, and $\pi<22/7$. This proves \eqref{buffer}.
+
+The low branch has $m_{n+1}\in(1/(n+1),1-1/(n+1))$ since $1/2\le m<4/5$ and $n\ge7$. For the high branch when $n=7$, $R<2$ implies $T>\pi/3$ and $m_n<6/7$; when $n=8$, $T\ge2[4/9+(4/9)^3/6]$ gives $m_n<7/8$. For $n\ge9$, $m_n<(\pi/4)(1+1/n)<1-1/n$. The integer-count endpoint is included, and all high means exceed $1/n$. Hence both monotone mixes exist. The full counting density is as required.
+\section{Exact interval verification}\label{cert}
+We give specifications and the actual reproduced certificate results. Readers may run the included JavaScript BigInt verifiers, without dependencies besides Node.js. The rows are finite certificates for real intervals; no condition is tested merely at sampled radii. The four baseline replays give:
+\[
+\begin{array}{c|r|l}
+\text{radius range}&\text{radius intervals}&\text{additional tests}\\ \hline
+{[1+10^{-6},1.020]}&157&7189\text{ active curvature blocks}\\ \relax
+{[1.020,1.068]}&181&2743\text{ active curvature blocks}\\ \relax
+{[1.0679,\sqrt5/2]}&226&\text{latent mass and moments}\\
+{[\sqrt5/2,1.75]}&204&\text{latent mass and moments}
+\end{array}
+\]
+The first two use exact adaptive subdivision, the last two fixed rational rows. All analytic comparisons employ outward integer intervals with scale $10^{22}$. A real interval is represented by integer lower/upper bounds after multiplying by this scale; signs and rounding are exact. Multiplication and division take the minimum and maximum of the endpoint products or quotients with signed floor/ceiling; denominators are certified positive. Square roots use exact integer floors and ceilings. A bracket for $\pi$ is checked via the alternating sums for $16\arctan(1/5)-4\arctan(1/239)$. Sine and cosine use terms 0--20 and one outward unit for the next-term remainder; all arguments are nonnegative and below $9/4$. Sine monotonicity is split at the enclosed $\pi/2$. The arcsine series uses its first 116 terms for arguments at most $3/4$, with the positive tail bounded by $(3/4)^{233}/(1-(3/4)^2)<10^{-22}$. For larger arguments use the complementary angle. The right-middle code additionally halves the angle to a series argument at most $.412$, using terms 0--36 with tail at most $.412^{75}/(1-.412^2)<10^{-22}$ before doubling. The few decimal-integer midpoint operations are on exact small integers, not on analytic values.
+
+For the first two ranges the positive inflection root is enclosed by integer bisection at the outward endpoints of $d$. The root increases in $d$ because solving for $d$ gives $(4U^2+\sqrt{16U^4+96U^3})/6$. Formula \eqref{qtail}, the support and probability guards, and curvature debts are then enclosed for the whole radius band. The section-variable intervals form full recursive subdivisions; a cell is skipped only if the upper debt vanishes. Active cells must verify the $1/100$ slack, or subdivide. Failure at the prescribed minimum width rejects the radius band; then the radius band itself is bisected, and failure at the final radius width rejects the certificate. The first range reaches 1.020, and the second starts exactly there; the second checks the two types of dominated latent selection described above. Of its 181 accepted bands, 42 use the prefix and 139 use the nonendpoint test. In both ranges the minimum recorded positive curvature margin is strictly greater than $1/100$.
+
+For the monotone middle range, use \eqref{prim} and \eqref{latent} with 204 rational rows from $1.118$ to $1.75$ (the first is restricted to $R\ge\sqrt5/2$). The row checks include contiguous endpoints and $n=4,5,6$ on the successive bins ending at $1.25,1.5,1.75$. For an interval $[l,h]$ of the latent variable, mass is $G_p(h)-G_p(l)$ and moment $J_p(h)-J_p(l)$; the comparisons cross-multiply the desired mean with this mass. The low mean and high support tests are included. The strict version of the verifier additionally certifies strictly positive mass and crossed-moment margins on the same rows, which will be used in Section~\ref{strict}.
+
+For the right-middle range, the plateau moments are
+\[
+ q/a=P(B)-P(A)-v(B-A),\quad
+ q_x/a=M(B)-M(A)-v(B^2-A^2)/2 .
+\]
+The 226 rows have adjacent endpoints from $1.0679$ to $1.118034$, which encloses $\sqrt5/2$; apply them only on the real interval below that threshold. At a fixed argument $x$ the derivatives with respect to the radius are
+\begin{gather*}
+ b'=-1/(R^2\cos b),\qquad y'=y/R+R\cos(bx)xb',\\
+ c'=-(y/R)xb',\qquad r'=-yy'/r .
+\end{gather*}
+For $V=yr+\arcsin y$ and $D_0=2bR$, the derivatives of the primitives are
+$P'=-(cr)'$ and $M'=xP'+2ry'/D_0-VD_0'/D_0^2$, with $D_0'=2(b+Rb')$. The partial derivative of $p_R=(b/R)\Phi_R(y)$ is
+\[
+ (b'/R-b/R^2)\Phi_R(y)+(b/R)(\Phi'_R(y)y'+2Ry/r).
+\]
+Along the moving local minimum the $\Phi'_R$ term vanishes. As $p_R(A)=p_R(B)=v$, differentiating the plateau moments cancels all moving endpoints:
+\begin{align*}
+ q'&=4q/a+a[P'_R(B)-P'_R(A)-v'(B-A)],\\
+ q_x'&=4q_x/a+a[M'_R(B)-M'_R(A)-v'(B^2-A^2)/2].
+\end{align*}
+These formulas permit interval bounds on the four margins in the latent split by the ordinary mean-value theorem from a true interior reference radius in each row. The margins are the two mass excesses above the desired mass and the two crossed-moment differences of the proper signs. The verifier computes the partial masses and moments of the piecewise polynomial kernels in \eqref{rightF} exactly; all nonendpoint queries lie before $A$. It encloses the derivative of each margin using interval product and quotient rules and checks the reference value plus the interval derivative times the displacement interval. The discriminant is restricted to its true nonnegative range. Continuity at the endpoint and the bounded derivative enclosures give the same one-sided estimates up to it. All row coverage, support and moderate-mean guards are tested. A second strict replay confirms all four margins strictly positive.
+
+The proof relies only on these explicit finite comparisons and the displayed analytic inequalities; the archived input sources and exact verification programs are retained alongside this manuscript. Reproduction instructions and full outputs are in the accompanying audit files. As the radius ranges overlap ($1.0679<1.068$) and meet at all other endpoints, Sections~\ref{tiny}--\ref{mono} and the large-radius argument prove the sharp value for every $R>1$ by Lemma~\ref{parity}.
+\section{The equality classification}\label{strict}
+Cancel coincident pairs. One remaining disk gives equality. Suppose instead that at least three distinct sites survive. We give a perturbation argument that works uniformly across the various constructions.
+
+Consider a conditional residual counting density $H$ from the constructed law, with count $\lambda$ and first moment $C$. Choose a length cap $L\le1$ and an integer $j_-<\lambda$ satisfying $j_-L>C$, $j_-\ge2$. The equal-length $j_-$-tuple slightly perturbed within its sum hyperplane is a genuine partition with lengths strictly in $(0,L)$. There is also a partition of some integer count $j_+>\lambda$, lengths strictly in $(0,L)$, with at least three odd arcs after a suitable common rotation. To see this, divide the surviving sites into consecutive groups of sizes $1,1,N-2$ (all odd), choosing endpoints within gaps. Subdivide each arc by genuine cuts off sites until each length is less than $L$; add more cuts for the count condition. Each original odd group retains at least one odd subarc. The lengths are expressed in the normalized circle of length $C$. The endpoint margins persist on an open set in the sum hyperplane and an interval of rotation angles. We may avoid any prescribed isolated length in both partitions, since the coordinate hyperplanes have empty relative interior.
+
+Use smooth compactly supported probability densities on small relative open tuple neighborhoods in their sum hyperplanes, and mix the two laws with weights giving expected count precisely $\lambda$. Each coordinate pushforward is a smooth compactly supported density by linear projection, so the resulting counting density $G$ is smooth with compact support in $(0,L)$, mass $\lambda$ and first moment $C$. The high tuple neighborhood retains positive probability of three odd arcs after independent uniform rotation. If for sufficiently small $\epsilon>0$ the earlier construction applies to
+\begin{equation}\label{pert}
+ H_\epsilon=(H-\epsilon G)/(1-\epsilon),
+\end{equation}
+it can be mixed with the reserved law for $G$ to recover $H$ exactly. Neither the mean nor count changes. Restoring the earlier special branches then gives $ap$, and Lemma~\ref{parity} yields strictness. We verify the feasibility and stability cases next.
+
+For $1<R\le1+10^{-6}$ the residual count is 4, with strict concavity on $(0,1)$ and $C<3$. Use $L=1,j_-=3$. For $1+10^{-6}\le R\le1.020$ use $L=x_*,j_-=3$; $3x_*>C$ was certified. In both cases the curvature is strictly negative on compact subsets before the cap and the perturbation is smooth and compactly supported there. It preserves concavity for sufficiently small $\epsilon$, and nonnegativity follows from the unchanged endpoint signs. The four-mix remains available with the same mean.
+
+For $1.020\le R\le1.068$ condition on the residual after the special four-tuple: count $\lambda=(a-4q)/(1-q)>4$, cap $L=x_*$ and $j_-=4$. Here $C/4<x_*$: at $x=C/4$ we have $y^2=R^2/2$, so $u=(1-d)/2>.425$ since $d<.15$. But the inflection root $U<.3$ since $8(.3)^3>3(.15)^2$. Again strict concavity holds on compact interior regions below the cap. The latent tent measure in \eqref{eta} changes by small total variation under the compact smooth perturbation and normalization; this follows directly from the formula for its curvature measure and endpoint masses. The low submeasure selected in Section~\ref{concave} has strictly smaller mean than the target. Enlarge it by a small fraction of its complement, keeping the strict mean inequality and giving a mass strictly above the required one. Intersect the resulting measure with the new latent measure (take the minimum of their densities with respect to their sum); total variation smallness implies that the mass and moment lost are arbitrarily small. Scale down and interpolate as before. The new split with prescribed masses and means remains feasible, since the total mass and moment do not change.
+
+For $1.0679\le R<\sqrt5/2$ take the residual after the special five-tuple, with $\lambda=\tilde a>4$, $L=1,j_-=4$ ($C<3$ on this interval). Its derivative lower bound before $.3$ is strictly positive. Beyond $.3$ the coefficient $w$ of $k_0$ in \eqref{rightF} is strictly positive: the nonconstant absolutely continuous law of $X$ has $(C-X)/4<131/240$ almost surely by the strict interior of its support and \eqref{plateauguards}. Thus the derivative of $F$ is at least $10w$ almost everywhere beyond $.3$. The density remains increasing after \eqref{pert}, including across the finitely many kinks. Its two latent interval witnesses have strict mass and moment slack by the strict verifier; by continuity of \eqref{latent} under the compact smooth perturbation, these inequalities persist. The count weights and mean conditions are unchanged.
+
+For $R\ge\sqrt5/2$ the density $p$ is increasing with strictly positive derivative except the isolated zero at the threshold; avoid that length. Take $L=1$ and $j_-=\lfloor C\rfloor+1<a=\lambda$. Indeed if $\sqrt5/2\le R<5/4$, then $C<4<a$; for $R\ge5/4$, $a-C\ge5(1-\pi/4)>1$. Strict derivative on the compact perturbation support gives increasing density and thus nonnegativity. For nonintegral $a$, the monotone middle witness margins are strictly positive by the strict verifier, with support cutoffs determined only by the unchanged counts and means. In the large-radius interval the strict analytic buffer inequalities \eqref{buffer} persist. The latent splitting arguments then apply without change. At integer count use the single monotone mix. This finishes the strict exterior case.
+
+For $R=0$ all disks coincide. For $R=1$ the equality statement is already \cite[Theorem 2]{CP}. When $0<R<1$ fix distinct surviving directions and vary $R$ in that interval. Any two disk boundaries have two transverse intersections that depend analytically on $R$; no three boundaries meet, since three distinct centers on their circle have the origin as their unique circumcenter, at distance $R\ne1$. Thus their finite intersection order and the parity of the local boundary arcs are locally constant. Using local analytic angle lifts, Green's formula expresses the odd area as the sum of oriented boundary-arc integrals, analytic on $(0,1)$. This applies also to regions with holes because oriented shared arcs cancel. By the original monotonicity theorem \cite[Theorem 1]{CP}, equality at an interior radius would force constant odd area $\pi$ on an initial open interval (the lower bound is already known). Analyticity then forces that equality throughout $(0,1)$, contradicting continuity and strictness at $R=1$. Continuity follows, for example, from the sum of symmetric differences of the individual disks. This proves Theorem~\ref{main}.
+\begin{remark}
+The equality classification does not claim a uniform positive gap over all arrangements of three or more distinct centers, which can approach coincident pairs. The full theorem concerns common-circle centers and unit disks, and does not extend the result to arbitrary translated disks or to rotations of general compact sets.
+\end{remark}
+\section*{Disclosure}
+AI language models were used substantively in developing the mathematical arguments, checking proof steps and literature, constructing and checking the exact interval certificates, and preparing the manuscript. The enclosed proof and computational replay are private candidate materials for the named author's review. No independent human referee report or Lean formalization is claimed.
+\begin{thebibliography}{9}
+\sloppy
+\bibitem{CP} A. Carmel and R. Pinchasi, \emph{Some notes about the odd area of unit discs centered at points on a circle}, Australas. J. Combin. \textbf{87} (2023), 148--159.
+\bibitem{OPP} A. Oren, I. Pak and R. Pinchasi, \emph{On the odd area of planar sets}, Discrete Comput. Geom. \textbf{55} (2016), 715--724.
+\bibitem{P} R. Pinchasi, \emph{On the odd area of the unit disc}, Israel J. Math. \textbf{256} (2023), 619--637.
+\bibitem{PWW} G. Puccetti, B. Wang and R. Wang, \emph{Advances in complete mixability}, J. Appl. Probab. \textbf{49} (2012), 430--440.
+\bibitem{WW} B. Wang and R. Wang, \emph{The complete mixability and convex minimization problems with monotone marginal densities}, J. Multivariate Anal. \textbf{102} (2011), 1344--1360.
+\bibitem{S} S. Steinerberger, \emph{A remark on the odd area of unit disks}, preprint (2026), \href{https://arxiv.org/abs/2606.08337}{arXiv:2606.08337v1}.
+\end{thebibliography}
+\end{document}

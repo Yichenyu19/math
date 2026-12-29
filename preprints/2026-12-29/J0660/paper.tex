@@ -1,0 +1,334 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\KR}{K_{\mathrm{KR}}}
+\newcommand{\tht}{\vartheta}
+\DeclareMathOperator{\dist}{dist}
+\title[An upper bound for the Kalton--Roberts constant]{An upper bound of \(303/50\) for the Kalton--Roberts constant}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\\ Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{Primary 28A10; Secondary 05C80, 28A12, 41A65}
+\keywords{Kalton--Roberts constant, approximately additive set functions, pseudoforest, matching, exact rational certificate}
+\begin{document}
+\begin{abstract}
+We prove that every real-valued set function on an algebra of sets which vanishes at the empty set and has disjoint-additivity defect at most \(\Delta\) is uniformly within \((303/50)\Delta\) of a finitely additive signed measure. Our bound is obtained by cancelling matched portions of extremal sets of opposite signs, then recombining their residual portions via degree-two random incidence graphs. The construction uses the fact that only finitely many occurrence sets must be matched at once, and exploits the remaining deficits, including those of target sets in small random priority intervals. A finite exact rational certificate, supplied with a standard-library verifier, establishes the numerical inequalities on the entire parameter range.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let \(\mathcal F\) be an algebra of subsets of a set \(\Omega\). We call \(f:\mathcal F\to\mathbb R\) \(\Delta\)-additive if \(f(\varnothing)=0\) and
+\begin{equation}\label{eq:def}
+ |f(A)+f(B)-f(A\cup B)|\leq\Delta\quad(A\cap B=\varnothing).
+\end{equation}
+The Kalton--Roberts constant \(\KR\) is the infimum of the universal constants \(K\) for which every such \(f\) admits a finitely additive signed measure \(\mu\) with \(\sup_{A\in\mathcal F}|f(A)-\mu(A)|\le K\Delta\).
+Kalton and Roberts obtained \(\KR\le89/2\) in their proof of Theorem~4.1 in \cite{KR}; Bondarenko, Prymak and Radchenko improved this estimate to \(38.8\) \cite[Corollary~1.2 and its proof]{BPR}. The revised preprint of Ho and Kania \cite[Theorem~A]{HK} proves the same-normalization bound \(374167/20000=18.70835\). The lower estimate \(\KR\ge3\) is due to Gnacik, Guzik and Kania \cite{GGK}. Our main result is the following.
+\begin{theorem}\label{thm:main}
+For every \(\Delta\ge0\), every set algebra \(\mathcal F\), and every \(\Delta\)-additive \(f:\mathcal F\to\mathbb R\), there exists a finitely additive signed measure \(\mu\) on \(\mathcal F\) such that
+\[
+\sup_{A\in\mathcal F}|f(A)-\mu(A)|\le \frac{303}{50}\Delta.
+\]
+In particular, \(\KR\le303/50=6.06\).
+\end{theorem}
+
+The result concerns an upper estimate, not the optimal value. It has the same hypotheses and conclusion as \cite{KR,HK}. For comparison, the constants in \cite{FFT} concern approximation by affine set functions: their weak modularity condition on disjoint sets includes the term \(f(\varnothing)\), and strong modularity imposes the modular identity up to error for every pair of sets. Subtracting \(f(\varnothing)\) from a weakly modular function yields a function satisfying \eqref{eq:def}; adding the constant back to its additive approximation yields an affine approximation. Thus our result also gives upper estimates of \(303/50\) for the weak and strong affine modularity constants in that convention. Conversely, an affine approximation does not, with the identical error, necessarily give an additive approximation of a normalized function. These distinctions matter in comparing numerical bounds.
+
+The two main devices of the proof are a fixed-family recombination estimate and cancellation between positive and negative extremal sets. The basic source of the saving in the former is that we do not ask for a degree-two graph that matches \emph{every} small subset of source slots. We only require a simultaneous matching for the finitely many occurrence subsets determined by the atoms of a fixed set algebra. Subcritical configurations suffice, and limiting ratios are obtained without assuming matching at criticality. The latter device reduces the point frequencies and leaves nonnegative deficit budgets useful for further recombinations.
+
+\section{Finite reduction and opposite extremal laws}
+Write \(M_0=303/50\). We first reduce the assertion to a finite power set \(2^U\), with \(\Delta=1\). Suppose that the result holds on such finite power sets. For an arbitrary algebra form the compact product of intervals
+\[
+ X=\prod_{A\in\mathcal F}[f(A)-M_0\Delta,f(A)+M_0\Delta].
+\]
+Each disjoint union equation is a closed condition on this product. Finitely many equations involve only a finite subalgebra, which is a power set of its atoms. The finite result provides compatible coordinates on that subalgebra; the other coordinates can be chosen arbitrarily in their intervals. The finite intersection property now supplies all equations at once. Scaling handles \(\Delta>0\); for \(\Delta=0\) the function is already additive.
+
+Let \(\mathcal L\) be the subspace of additive functions on \(2^U\). Subtract a closest element of \(\mathcal L\) in the supremum norm. If the resulting function has norm greater than \(M_0\), multiply it by \(M_0/\|f\|_\infty\). This preserves defect at most one, normalizes the norm to \(M=M_0\), and keeps zero as a closest additive function. We derive a contradiction under these assumptions. All probabilities below refer to finite probability laws on \(2^U\) unless specified otherwise.
+
+\newpage
+\begin{lemma}\label{lem:dual}
+There exist two rational probability laws \(A,B\), supported on \(\{S:f(S)=M\}\) and \(\{S:f(S)=-M\}\) respectively, a rational \(0<q\le1/2\), and numbers \(x_i\in[0,1]\), \(i\in U\), such that, after possibly changing the sign of \(f\),
+\[
+ r=\frac{q}{1-q},\qquad \Prb(i\in A)=rx_i,\qquad
+ \Prb(i\in B)=x_i.
+\]
+Moreover \(u=f(U)\) belongs to \([-1,1]\).
+\end{lemma}
+\begin{proof}
+The finite-dimensional norming functional criterion provides \(\xi\in\mathcal L^\perp\) of \(\ell_1\)-norm one with \(\langle\xi,f\rangle=M\). Equality forces its positive and negative coefficients to be supported at \(f=M\) and \(f=-M\), respectively. We may choose rational coefficients: separate positive and negative coordinates as nonnegative variables on these two fixed supports. The equations imposing total mass one and zero signed incidence at each atom have integer coefficients, and the resulting nonempty bounded polytope has a rational vertex. Both signs have positive mass, since an annihilating vector with only one sign could be supported only at \(\varnothing\), where \(f=0\ne M\). Change the sign if needed so that the positive mass is \(p=1-q\ge q\), the negative mass. For each atom, their unnormalized incidence masses coincide, say \(a_i\in[0,q]\); dividing each sign by its mass proves the claim with \(x_i=a_i/q\). A positive extremal set and its complement give \(u\ge-1\) by \eqref{eq:def} and \(|f|\le M\); a negative extremal set and its complement similarly give \(u\le1\).
+\end{proof}
+
+For a law \(C\) and sign \(\sigma\in\{+1,-1\}\), define its deficit by
+\[
+ D_\sigma(C)=M-\sigma\E f(C)\ge0.
+\]
+Thus \(D_+(A)=D_-(B)=0\). The mixture of \(A\) with \(B^c\) in proportions \(\lambda,1-\lambda\) is a positive law with point frequency
+\begin{equation}\label{eq:complement}
+ t_\lambda(x)=\lambda rx+(1-\lambda)(1-x),
+ \qquad D_+\le(1-\lambda)(1-u).
+\end{equation}
+Indeed \(f(B^c)\ge M+u-1\). We only need this complement mixture in a direct one-sided estimate.
+
+\section{Fixed-family recombination}
+
+We establish the degree-two construction in some detail. Let \(C\) be a probability law on \(2^U\), with point frequencies \(v_i\le T\). For \(0<T<1\) set
+\begin{equation}\label{eq:theta}
+ c=\lceil 1/T\rceil,\qquad
+ \tht(T)=\frac{2(2c-1/T)}{c(c+1)},
+\end{equation}
+and set \(\tht(0)=0\), \(\tht(1)=1\). This function is continuous and nondecreasing: on each interval with constant \(c\) this follows directly from the expression, and the two formulas agree at reciprocal integers. For later use, define
+\begin{equation}\label{eq:lower}
+ \ell(T)=(1-\tht(T))M-(3-\tht(T)).
+\end{equation}
+Because \(M>1\), \(\ell\) is nonincreasing.
+
+\begin{lemma}\label{lem:sub}
+Fix a degree bound and a rational probability distribution of degrees supported on integers at least two. Let \(d\) denote the mean and \(\rho\) the ratio of the mean of \(k(k-1)\) to \(d\). Let a configuration multigraph have \(V\) vertices with that degree distribution, \(N=dV/2\) edges, and a uniform random bijection between its edges and \(N\) labelled slots. For any fixed finite number of prescribed subsets of the slots, each containing at most \(TN\) slots, if \(T\rho<1\), with probability tending to one as \(V\to\infty\) their induced edge subgraphs are all pseudoforests (each connected component has at most one cycle).
+\end{lemma}
+\begin{proof}
+Use the uniform pairing of the \(2N\) half-edges and disclose the uniform edge labels as each pair is exposed. Fix one of the prescribed subsets; call its edges selected. Its edge labels have a fixed cardinality at most \(TN\). Given the previously exposed pairs and labels, the next partner half-edge is uniform among the available half-edges and the next label is uniform among the unexposed labels, independently of the choice of partner.
+
+Explore the selected component of a specified vertex by keeping a queue of unused half-edges incident to discovered vertices. Pair the next queued half-edge; if the edge is selected and reaches an undiscovered vertex, add the remaining unused half-edges there. If its partner is already in the queue, remove it too. The other cases add no half-edges. Let \(D_*\) be the maximum prescribed degree. For the first \(L=O(\log N)\) pair exposures, a nonempty queue has an increment bounded in absolute value by \(D_*+2\). Conditional on all exposures, its mean increment is at most
+\[
+ -1+(T+O(L/N))(\rho+O(L/N)).
+\]
+Indeed, the selected-label proportion is at most \(TN/(N-L)\); the mean of the original degree minus one at a uniformly sampled available partner is bounded by \(\sum_v d_v(d_v-1)/(2N-2L-1)\). The bounds are uniform over the histories in question. As \(T\rho<1\), choose a fixed \(\delta>0\) such that this drift is at most \(-\delta\) for large \(N\).
+
+For a sufficiently small fixed \(\eta>0\), the bounded increments and this drift imply that the conditional expectation of the exponential of \(\eta\) times the increment is at most some \(a<1\), uniformly. This follows, for example, by Taylor's formula with a uniform quadratic remainder. If \(Q_h\) is the queue length after \(h\) steps, iterating on histories with a nonempty queue gives
+\[
+ \E\big[e^{\eta Q_h}\mathbf1_{\{Q_h>0\}}\big]
+ \le e^{\eta D_*}a^h\qquad(0\le h\le L),
+\]
+where terminated explorations have queue length zero thereafter. Taking \(L\) to be a sufficiently large multiple of \(\log N\) and summing over the \(O(N)\) possible roots shows that with probability \(1-o(1)\) every exploration finishes within \(L\) pair exposures.
+
+Before \(L\) exposures, the total number of half-edges of discovered vertices is at most \(D_*(L+1)\). At any step the conditional probability of pairing to an already discovered vertex is therefore \(O(L/N)\). The conditional probability estimate at each of two specified steps bounds the probability of two such pairings by \(O(L^2/N^2)\). A union bound over pairs of steps gives \(O(L^4/N^2)\) per root. A component with at least two cycles requires at least two selected edges to already discovered vertices, since each selected edge to a new vertex adds a vertex and one exploration-tree edge. Summing the preceding bound over roots, and including the long-exploration event, shows that a complex selected component has probability \(o(1)\). This argument counts loops and parallel edges with their usual multiplicities. Finally the number of prescribed subsets is fixed, so their simultaneous success follows by another union bound.
+\end{proof}
+
+\begin{lemma}[Recombination with a retained target law]\label{lem:recombine}
+If \(v_i\le T\) for all \(i\) and \(0<T<1\), there exists a law \(C'\) having point frequencies \(v_i/\tht(T)\) such that, for either fixed sign \(\sigma\),
+\begin{equation}\label{eq:retained}
+ D_\sigma(C)\ge \ell(T)+\tht(T)D_\sigma(C').
+\end{equation}
+In all cases \(0\le T\le1\), \(D_\sigma(C)\ge\ell(T)\).
+\end{lemma}
+\begin{proof}
+First let \(C\) have rational weights and repeat its sets as an \(N\)-slot multiset with exact weights, for arbitrarily large admissible multiples of \(N\). Use degrees \(c,c+1\), with rational mean \(d\in[c,c+1]\), where \(c\) is as in \eqref{eq:theta}. The excess ratio is
+\[
+ \rho=2c-\frac{c(c+1)}{d}.
+\]
+For \(d<d_*=c(c+1)/(2c-1/T)\), one has \(T\rho<1\). Choose arbitrarily large admissible integer sizes; rationality allows divisibility both for degrees and for the source multiset. For each atom the slots containing it specify one of finitely many edge subsets. By Lemma~\ref{lem:sub}, there is a configuration whose selected edges for each atom form a pseudoforest.
+
+Assign each selected edge of a tree to its child endpoint in a rooting of the tree. In a unicyclic component orient the cycle cyclically and assign its edges and all branches so that each vertex gets exactly one assignment. For a loop the cycle assignment uses its unique vertex. Thus for each atom no target vertex receives the atom twice. Partition each source set into two disjoint pieces, one for each endpoint according to these assignments; at each vertex form the disjoint union of its incoming pieces. The target law \(C_d\) is the uniform law on the \(V=2N/d\) resulting sets. Every occurrence is preserved, hence its point frequencies are \(v_i/\theta_d\), where \(\theta_d=2/d\). There is at most one unit of splitting error per source and at most \(d_v-1\) units of reunion error at each target vertex, by repeated use of \eqref{eq:def}, even if some pieces are empty. The total error is at most \(N+2N-V=3N-V\). Consequently
+\[
+ D_\sigma(C)\ge (1-\theta_d)M-(3-\theta_d)+\theta_d D_\sigma(C_d).
+\]
+Let rational \(d\) tend upward to \(d_*\). For fixed \(U\), compactness of the probability simplex permits a subsequential limit of the target laws. Their frequencies and deficits pass to the limit, giving \eqref{eq:retained} since \(2/d_*=\tht(T)\).
+
+For a law with irrational weights, fix a strictly subcritical row first and approximate the source law by rational laws. Because the strict inequality \(T\rho<1\) still holds with a sufficiently small increase of \(T\), the same row works for close approximants. Compactness transfers that row's exact frequency and deficit conclusions to the original law. The limiting argument in \(d\) then applies as before. When \(T=0\) the law is concentrated on the empty set, so its deficit is \(M\); when \(T=1\) the claimed lower bound is \(-2\). Nonnegativity of target deficits completes the proof.
+\end{proof}
+
+\section{Priority intervals improve the recombination estimate}
+
+The same construction can give extra information on the deficits of some target sets. For an integer \(c\ge3\), put \(T=1/(c-1)\) and \(\theta=2/c=\tht(T)\). Let \(P_k\) be the probability that the root component has exactly \(k\) vertices in independent bond percolation with parameter \(T\) on the infinite \(c\)-regular tree. These probabilities are
+\begin{equation}\label{eq:progeny}
+ P_1=(1-T)^c,\qquad
+ P_k=\frac{c}{k-1}\binom{(c-1)k}{k-2}T^{k-1}(1-T)^{(c-2)k+2},
+ \quad k\ge2.
+\end{equation}
+To see this, write the forward progeny series as \(F=z(1-T+TF)^{c-1}\); the root series is \(G=z(1-T+TF)^c\). Coefficient extraction by formal Lagrange inversion gives \eqref{eq:progeny}; the derivative contributes \(cT\), and the remaining coefficient has exponent \((c-1)k\). Only finite coefficients are used.
+
+For pairwise disjoint open intervals \((a_j,b_j)\) contained in \([0,1]\), let \(\gamma_j=b_j-a_j>0\). For a positive integer \(L\) set
+\begin{equation}\label{eq:W}
+ W_j=1-\sum_{k=1}^L P_k
+     \frac{(1-a_j)^k-(1-b_j)^k}{k\gamma_j}.
+\end{equation}
+In particular \(0\le W_j\le1\), because the sum is an expectation of quantities in \([0,1]\).
+\begin{lemma}[Priority recombination]\label{lem:priority}
+If a law \(C\) has point frequencies at most \(T=1/(c-1)\), then
+\begin{equation}\label{eq:priority}
+ D_\sigma(C)\ge \ell(T)
+   +\frac2c\sum_j \gamma_j\max\{0,\ell(W_j)\}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+First assume rational weights. As in Lemma~\ref{lem:recombine}, use degree-two source slots and configurations with target degrees \(c-1,c\), rational mean \(d<c\), and independently assigned uniform priorities on \([0,1]\) at their target vertices. This time root each tree of each selected atom subgraph at its minimum-priority vertex. Exactly that root is left unassigned the atom. Unicyclic components assign the atom at every vertex. The splitting and union cost is unchanged.
+
+For a fixed atom whose point frequency is \(t\le T\), and a fixed integer \(k\le L\), count the tree components of size \(k\) whose root priority lies in the \(j\)-th interval. The count divided by \(V\) is \(1/k\) times the fraction of vertices in such components. A uniformly chosen vertex has a degree sampled from the vertex proportions; other vertices met in its exploration have the size-biased degree law in the limit. For a fixed size \(k\), the event that the selected component is a tree of that size can be decided by revealing at most a bounded number of incident pairings and their labels: stop when \(k+1\) vertices have been discovered, and otherwise examine all incident edges. The probability of a collision in this bounded exploration is \(O(1/N)\). Conditional pairing degree proportions and selected-label proportions differ from their initial proportions by \(O(1/N)\). Hence the local limit for this event is the branching tree with the above degree laws and independent bond parameter \(t\). The same reasoning applies to two independent uniformly chosen vertices: the probability their bounded explorations overlap is \(O(1/N)\), and their local events become independent. The means and second moments therefore show convergence in probability of each empirical fraction to its local-limit probability. Independent priorities give the corresponding marked local events; the fraction of all vertices in band \(j\) also tends in probability to \(\gamma_j\).
+
+For fixed \(d<c\), the selected subgraphs of all atoms are pseudoforests with high probability by Lemma~\ref{lem:sub}, since the excess ratio is strictly less than \(c-1\). Thus the convergence just proved holds simultaneously for all finitely many atoms, intervals and sizes on a sequence of successful configurations. Taking a diagonal sequence with rational \(d\uparrow c\) gives the ordinary regular-tree local law. Given a size-\(k\) component, the probability that its minimum uniform priority falls in the band is \((1-a_j)^k-(1-b_j)^k\), independent of its edge structure. Dividing the resulting unoccupied-root count by the number of vertices in the band, that atom's occupied fraction in the band is asymptotically bounded above by
+\[
+ 1-\sum_{k=1}^L P_k(t)
+       \frac{(1-a_j)^k-(1-b_j)^k}{k\gamma_j},
+\]
+where \(P_k(t)\) denotes \eqref{eq:progeny} with parameter \(t\). Any unoccupied vertices from larger trees only strengthen the bound. The factor multiplying \(P_k(t)\) is the average of \((1-z)^{k-1}\) over the band. Extend it by zero to \(k>L\) and \(k=\infty\); it is nonnegative and nonincreasing in \(k\). Coupling the percolations at \(t\le T\) by common independent uniform labels shows the cluster size is nondecreasing with the parameter. The displayed upper bound is therefore at most \(W_j\).
+
+At each stage, the target sets in the j-th band form a probability law with deficit \(D_j\ge0\). Lemma~\ref{lem:recombine} gives \(D_j\ge\ell(W_j+o(1))\), clipping the argument to \([0,1]\) if necessary. There are only finitely many atoms and bands, so the errors may be chosen uniformly for this diagonal sequence. Distinct bands contribute disjoint portions of the entire average target deficit. The recombination cost inequality gives
+\[
+ D_\sigma(C)\ge (1-\theta_d)M-(3-\theta_d)
+       +\theta_d\sum_j \frac{|\mathrm{band}_j|}{V}D_j,
+ \qquad \theta_d=2/d.
+\]
+Pass to the limit, using continuity of \(\ell\), to obtain \eqref{eq:priority}. For irrational weights, rational approximation at fixed strict rows followed by the same diagonal argument gives the assertion: the selected-label frequencies converge, each finite local probability is continuous in these frequencies, and the strict subcritical condition persists for sufficiently close approximants. No assertion about a random graph precisely on its critical boundary is required.
+\end{proof}
+
+\section{Cancellation and sufficient contradiction tests}
+For a finite bipartite graph, sample independent positive and negative laws into its left and right slots. For each atom, restrict the graph to the slots containing it, then choose a maximum matching in that induced graph. Assign the atom to a cancellation piece on each matched edge; its unmatched occurrences remain in the corresponding residual sets. The pieces at each slot are disjoint. The cancellation piece associated with an edge appears once on each sign, so its contributions cancel in the signed sum. Splitting into the incident pieces and the residual costs at most the degree at each slot. If there are \(m\) positive slots, \(n\) negative slots and \(k\) edges, and the slots are of laws with average deficits \(d_+,d_-\) respectively, the uniform laws on the positive and negative residual sets have deficits \(D_+,D_-\) satisfying
+\begin{equation}\label{eq:cancel}
+ mD_++nD_-\le md_++nd_-+2k.
+\end{equation}
+The same inequality holds per unit of a rational mixture of components, by multiplying all rational quantities by a common integer denominator and then dividing back.
+
+We use pure extremal source laws \(A,B\) in pairs, two-positive stars (two positive leaves and one negative center), and isolated positive slots. For parameters \(0\le w\le1\), \(m\ge1+w\), both rational, use per unit \((1-w)\) pairs, \(w\) stars and \((m-1-w)\) isolated positive slots. This gives \(m\) positive slots, one negative slot and \(1+w\) edges per unit. The expected matching count for an atom with source probabilities \(t=rx\) and \(s=x\) is
+\[
+ H=t s\big(1+w(1-t)\big).
+\]
+Indeed a pair matches with probability \(ts\), and the two-leaf star matches with probability \(s(2t-t^2)\). The average residual frequencies are therefore
+\begin{equation}\label{eq:profiles}
+ P=rx-H/m,\qquad S=x-H,\qquad mD_P+D_S\le2(1+w).
+\end{equation}
+These formulas require averaging over all residual slots of a given sign, including the isolated ones. Fixing \(x\), \(P\) increases and \(S\) decreases as \(r\) increases. For this monotonicity, adding one positive vertex to any induced graph increases the maximum matching size by zero or one; hence the unmatched positive count cannot decrease and the unmatched negative count cannot increase. Taking independent Bernoulli couplings proves the assertion.
+
+Let \([a,b]\subseteq[0,1/2]\) be a closed interval in the mass parameter \(q\). Put \(r_l=a/(1-a)\), \(r_h=b/(1-b)\), and let \(T_P,T_S\) denote certified upper bounds on \(P(x,r_h)\) and \(S(x,r_l)\) for \(x\in[0,1]\). When an upper bound exceeds one, use one instead. The following are our four sufficient tests.
+
+\subsection*{Direct complement test (mode 0)}
+Choose a rational \(\lambda\in[0,1]\). From \eqref{eq:complement} the positive frequency is at most \(T=\max(1-\lambda,\lambda r_h)\), and its deficit is at most \(2(1-\lambda)\). A contradiction follows if
+\begin{equation}\label{eq:mode0}
+ \ell(T)-2(1-\lambda)>0.
+\end{equation}
+
+\subsection*{Pure cancellation test (modes 1, 7, 10)}
+Apply Lemma~\ref{lem:recombine} separately to the residuals in \eqref{eq:profiles}. The contradiction condition is
+\begin{equation}\label{eq:mode10}
+ m\ell(T_P)+\ell(T_S)-2(1+w)>0.
+\end{equation}
+Mode 1 is \(w=0,m=1\), mode 7 is \(w=1,m=2\), and mode 10 allows \(w\) rational with \(m=1+w\).
+
+\subsection*{Retained-budget test (mode 12)}
+Suppose \(T_P\le1/5\), \(T_S\le1/3\). Apply Lemma~\ref{lem:recombine} at these bounds to retain target laws with frequencies \(3P,2S\) and deficits \(d_P,d_S\ge0\). By \eqref{eq:profiles} and \eqref{eq:retained},
+\begin{equation}\label{eq:R0}
+ \frac{m}{3}d_P+\frac12d_S\le R_0,
+ \qquad R_0=2(1+w)+\frac83m+\frac52
+       -\left(\frac23m+\frac12\right)M.
+\end{equation}
+A negative \(R_0\) is already impossible. Otherwise mix the target laws independently with the original extremal laws, at original-law proportions \(\lambda,\mu\in[0,1]\). Their frequencies are
+\[
+ t_2=\lambda rx+3(1-\lambda)P,\qquad
+ s_2=\mu x+2(1-\mu)S.
+\]
+Their respective deficits equal \((1-\lambda)d_P\), \((1-\mu)d_S\). Cancel these two laws using a single pair; opposite differences have frequencies \(t_2(1-s_2)\) and \(s_2(1-t_2)\), and cost at most two. As before, the first polynomial is largest in \(r\) at \(r_h\), the second at \(r_l\), because \(t_2\) is nondecreasing and \(s_2\) nonincreasing and both lie in \([0,1]\). Denote certified upper bounds by \(T_2,S_2\). Lemma~\ref{lem:recombine} then implies
+\[
+ (1-\lambda)d_P+(1-\mu)d_S\ge\ell(T_2)+\ell(S_2)-2.
+\]
+On the other hand, \eqref{eq:R0} and nonnegativity bound its left side by \(R R_0\), where \(R=\max(3(1-\lambda)/m,2(1-\mu))\). A sufficient contradiction is thus
+\begin{equation}\label{eq:mode12}
+ \ell(T_2)+\ell(S_2)-2-RR_0>0.
+\end{equation}
+
+\subsection*{Priority test (mode 13)}
+Again require \(T_P\le1/5\), \(T_S\le1/3\). Apply Lemma~\ref{lem:priority} with \(c=6\) and \(c=4\) respectively. Use consecutive intervals with endpoints
+\[
+ \frac{1}{1000}(0,6,19,101,106),\qquad
+ \frac{1}{1000}(0,5,13,65,68)
+\]
+on the two sides, and truncation \(L=300\) on both. The endpoints themselves have probability zero. Exact rational evaluation of \eqref{eq:progeny}--\eqref{eq:priority}, at \(M=M_0\), gives respective bonuses at least
+\begin{equation}\label{eq:bonus}
+ b_6=\frac{253}{10000},\qquad b_4=\frac{246}{10000}.
+\end{equation}
+These bounds are checked in the supplied certificate verifier. Combining with \eqref{eq:profiles} gives the sufficient contradiction
+\begin{equation}\label{eq:mode13}
+ -R_0+mb_6+b_4>0,
+\end{equation}
+with \(R_0\) as in \eqref{eq:R0}. The band savings are added to the same first-stage bound because their target deficits are nonnegative and the bands are pairwise disjoint.
+
+\section{Exact certificate and proof of the theorem}
+For completeness, we specify the finite arithmetic verification. The accompanying file \texttt{certificate.json} contains a partition of \([0,1/2]\) into 200 closed intervals with rational endpoints (consecutive intervals share an endpoint). Each row specifies one of the tests from Section~5 and exact rational choices of parameters. There is no dependence on the unknown atom profiles in those choices. The format of a row is \((a,b,[\text{strategy}],\texttt{null})\), with the following encodings:
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+Mode & Stored & Interpretation\\
+\midrule
+0 & \(i,0\) & \(\lambda=i/40\)\\
+1 & \(40,40\) & \(w=0,\ m=1\)\\
+7 & \(40,40\) & \(w=1,\ m=2\)\\
+10 & \(i,0\) & \(w=i/100,\ m=1+w\)\\
+12 & \(i,j,l,h\) & \(w=i/10^6,\ m=j/10^6\)\\
+   & & \(\lambda=l/100,\ \mu=h/100\)\\
+13 & \(i,j\) & \(w=i/10^6,\ m=j/10^6\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first entry of the strategy is its mode. Endpoints and parameters must satisfy the ranges specified in Section~5; the verifier checks these ranges.
+
+Each upper bound for a profile polynomial is certified on all of \([0,1]\). For degree at most one we take the maximum of endpoint values; for a quadratic we also check its stationary point when it is a concave quadratic with stationary point in the interval. For degree \(d\ge3\), if the power coefficients are \(p_j\), its Bernstein coefficients on \([0,1]\) are
+\[
+ b_k=\sum_{j=0}^k p_j\frac{\binom{k}{j}}{\binom{d}{j}},
+ \qquad 0\le k\le d.
+\]
+These give an upper bound \(\max_k b_k\) because the Bernstein basis is nonnegative and sums to one. Subdivide at the midpoint nine times, computing the coefficients on each half by the exact identities
+\[
+ b_i^{\rm left}=2^{-i}\sum_{j=0}^i\binom{i}{j}b_j,
+ \qquad
+ b_i^{\rm right}=2^{-(d-i)}\sum_{j=i}^d\binom{d-i}{j-i}b_j.
+\]
+The maximum of the resulting coefficients over all subintervals is the bound used for the profile. All calculations use rational arithmetic and integer binomial coefficients. At every interval the verifier checks its endpoints, valid parameters, the required first-stage profile maxima for modes 12 and 13, and positivity of the chosen contradiction margin. It also checks both inequalities in \eqref{eq:bonus} and the absence of any gaps in the closed interval cover. Numerical optimization is not used in verification.
+
+The table displays the summary of the exact checks for \(M=303/50\).
+\begin{center}
+\begin{tabular}{lr}
+\toprule
+Test mode & Number of intervals\\
+\midrule
+0 & 2\\
+1 & 22\\
+7 & 2\\
+10 & 31\\
+12 & 14\\
+13 & 129\\
+\midrule
+Total & 200\\
+\bottomrule
+\end{tabular}
+\end{center}
+The minimum strict margin over all intervals is \(222143/6000000000>0\).
+This can be reproduced by running \texttt{python3 check\_certificate.py} in the accompanying verification directory with \texttt{certificate.json}. The program implements the formulas above using only the Python standard library. A second exact verifier is also supplied.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+With the reductions of Section~2, assume a counterexample and take the signed active laws from Lemma~\ref{lem:dual}. Its mass parameter \(q\) lies in a certified closed interval. The corresponding strategy gives a strict contradiction by one of \eqref{eq:mode0}, \eqref{eq:mode10}, \eqref{eq:mode12}, or \eqref{eq:mode13}. Thus every normalized finite set function of defect at most one is within \(M_0\) of an additive function. Scaling and the compactness argument establish the theorem.
+\end{proof}
+
+\section*{AI use declaration}
+Generative AI was substantively involved in the mathematical research underlying this manuscript, including proposing the graph cancellation and recombination strategies, deriving proof arguments (including the retained deficit and priority-root mechanisms), designing and checking the rational interval certificates, reconstructing and auditing the subcritical graph argument, and drafting and editing all sections of the manuscript. The proof and arithmetic have been checked in an AI-assisted internal audit; the arithmetic was independently reimplemented and rerun, but no end-to-end formal proof in Lean and no external peer review are claimed. The manuscript and its disclosure remain subject to the named author's review and approval before submission.
+
+\section*{Verification materials}
+The certificate table, exact standard-library Python checkers, and their output logs accompany this manuscript. The probabilistic existence statements and finite reduction are proved mathematically in the text; the code checks only the stated finite arithmetic conditions.
+
+\begin{thebibliography}{99}
+\bibitem{BPR} A. V. Bondarenko, A. Prymak, and D. Radchenko,
+\emph{On concentrators and related approximation constants},
+J. Math. Anal. Appl. \textbf{402} (2013), 234--241.
+\href{https://doi.org/10.1016/j.jmaa.2013.01.019}{doi:10.1016/j.jmaa.2013.01.019}.
+\bibitem{FFT} U. Feige, M. Feldman, and I. Talgam-Cohen,
+\emph{Approximate modularity revisited},
+SIAM J. Comput. \textbf{49} (2020), 67--97.
+\href{https://doi.org/10.1137/18M1173873}{doi:10.1137/18M1173873}.
+\bibitem{GGK} M. Gnacik, M. Guzik, and T. Kania,
+\emph{Approximate modularity: Kalton's constant is not smaller than 3},
+Proc. Amer. Math. Soc. \textbf{149} (2021), 661--669.
+\href{https://arxiv.org/abs/2003.01193}{arXiv:2003.01193}.
+\bibitem{HK} B. S. Ho and T. Kania,
+\emph{A new bound for the Kalton--Roberts constant},
+preprint, \href{https://arxiv.org/abs/2606.06807v2}{arXiv:2606.06807v2} (28 August 2026).
+\bibitem{KR} N. J. Kalton and J. W. Roberts,
+\emph{Uniformly exhaustive submeasures and nearly additive set functions},
+Trans. Amer. Math. Soc. \textbf{278} (1983), 803--816.
+\href{https://doi.org/10.1090/S0002-9947-1983-0701524-4}{doi:10.1090/S0002-9947-1983-0701524-4}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,246 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The isoperimetric profile of the nine-dimensional Euclidean slab},pdfauthor={Zhen Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\per}{\operatorname{Per}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\title[Isoperimetry in the nine-dimensional slab]{The isoperimetric profile of the nine-dimensional Euclidean slab}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, \newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{49Q20, 53A10, 52A40}
+\keywords{Isoperimetric profile, slab, Delaunay unduloid, interval arithmetic}
+\date{December 28, 2026}
+
+\begin{document}
+\begin{abstract}
+We determine the relative isoperimetric profile of $\R^8\times(0,1)$ and classify all minimizers at every positive volume. The only minimizers are half-balls and round cylinders, with one explicit transition volume. This is the intermediate dimension left unresolved by the classical slab classification of Pedrosa and Ritor\'e. The proof reduces the global comparison to a family of unduloid half-periods. Regularized integral formulas, a first-variation bound and a finite interval-arithmetic certificate exclude this entire family. The certificate is reproducible with integer arithmetic; it does not rely on numerical stability plots or on sampling the neck-to-bulge ratio.
+\end{abstract}
+\maketitle
+
+\section{Statement and background}
+Let $\Omega=\R^8\times(0,1)$, and denote the volume of the Euclidean unit $j$-ball by $\omega_j$. For a set $E$ of finite perimeter in $\Omega$, write $P(E)=\per(E;\Omega)$; the parts of its boundary on the two walls are not charged. Set
+\[
+ I_\Omega(v)=\inf\{P(E):E\subset\Omega,\ |E|=v\},\qquad v>0.
+\]
+Pedrosa and Ritor\'e \cite{PR} established the half-ball/cylinder classification in slabs of ambient dimension at most eight and proved that unduloids minimize at intermediate volumes in dimensions at least ten. Ros \cite[\S1.3, p.~180, Theorem~1.4]{Ros} explicitly identified ambient dimension nine as the unresolved case. Miyamoto and Maeda \cite{MM} predicted the direct cylinder--half-ball transition in dimension nine from numerical and catastrophe-theoretic evidence. Koiso and Miyamoto \cite[\S4.2, Fig.~3]{KM} found a local stability interval in this dimension (their parameter $n$ is the ambient dimension minus two); local stability does not imply global minimality. See also Milman \cite[\S3.1]{Milman} for the distinction between the established low-dimensional instability result, the nine-dimensional numerical evidence and the higher-dimensional phenomena.
+
+\begin{theorem}\label{thm:main}
+For every $v>0$,
+\[
+ I_\Omega(v)=\min\bigl\{9(\omega_9/2)^{1/9}v^{8/9},\,
+             8\omega_8^{1/8}v^{7/8}\bigr\}.
+\]
+Define
+\[
+ v_* = \omega_8\left[\frac{315}{128}
+                           \left(\frac89\right)^9\right]^8.
+\]
+If $0<v<v_*$, the minimizers are precisely the half-balls based at either wall. If $v>v_*$, they are precisely the cylinders $B^8(R)\times(0,1)$, where $\omega_8R^8=v$. At $v=v_*$ both types, and no others, minimize. These statements are up to slab isometries and changes on null sets.
+\end{theorem}
+The proof uses the full finite-perimeter isoperimetric problem, not an assumption of rotational symmetry on the competing sets. The new comparison excludes every nonconstant unduloid crossing the slab. It does not imply a classification of regions in the fully bounded cube.
+
+\section{Reduction to one half-period}\label{sec:geometry}
+
+\begin{lemma}\label{lem:reduce}
+Every minimizer in $\Omega$ is a half-ball, a round cylinder or a region bounded by a single nonconstant unduloid half-period meeting the two walls orthogonally.
+\end{lemma}
+
+\begin{proof}
+For the closed convex cylinder $[0,1]\times\R^8$, the existence and boundedness result in \cite[Proposition~3.2]{RV} applies at every positive volume. By \cite[Theorem~3.6]{RV}, the closure of the relative boundary of an isoperimetric region is connected: the alternative of parallel flat components is impossible here, since a complete flat component orthogonal to the walls is unbounded in the seven remaining horizontal directions. The rotational conclusion for Euclidean slabs follows from the reflection argument of \cite[\S1.3, pp.~179--180]{Ros}. In particular, vertical volume-bisecting reflection hyperplanes are symmetry planes; boundedness and the horizontal centroid make their common perpendicular axis a single vertical line.
+
+Here are details concerning regularity at the walls. Double the minimizer by reflection to the flat product $\R^8\times(\R/2\mathbb Z)$. Matching traces at the seams give twice its relative perimeter and twice its volume. Any competitor of double the volume can be cut into two unit-width windows of equal volume: the volume in a moving window is continuous, and the values at opposite positions sum to the total. The sum of the two relative perimeters is at most the competitor's full perimeter. Thus the reflected set is a global isoperimetric region in the doubled product. Interior regularity (\cite[Theorem~1.1]{Ros}) applies there, including at the seams. Its singular set has Hausdorff dimension at most one; a singular point off the rotation axis would produce an entire seven-dimensional sphere of singular points. On the axis any rotationally invariant area-minimizing tangent cone is a hyperplane, as in \cite[p.~179]{Ros}: off-axis rays of a cone of revolution generate latitude cones, whose mean curvature is nonzero except in the horizontal hyperplane. Consequently the reflected boundary is smooth. Reflection invariance forces orthogonal intersection with a wall: if the boundary were tangent, local graphicality and reflection would make it coincide locally with the wall, which is incompatible with the even reflected characteristic function having a reduced boundary there. At an axis point the tangent plane is horizontal, so an axis point cannot lie on a wall.
+
+The connected free boundary is therefore smooth, compact, rotational and of constant mean curvature $H$, with the convention $\delta P=H\,\delta v$ (trace curvature). Horizontal dilation has volume derivative $8v$ and area derivative at least $7P(E)$, so $H>0$. Off the axis the meridian is a single arc, or a closed curve: the quotient by the rotations is a smooth curve, and deletion of the isolated interior axis points does not disconnect the smooth eight-dimensional boundary. A closed free boundary away from the walls is a sphere by Alexandrov's theorem. If a meridian arc is parametrized by arclength $t$, with radial coordinate $r$ and axial coordinate $z$ and oriented so the outward radial normal component is $z_t$, the CMC equation has the first integral
+\begin{equation}\label{eq:flux}
+ z_t=F(r):=\frac{c}{r^7}+\eta r,\qquad r_t^2+z_t^2=1,\qquad
+ \eta=H/8>0.
+\end{equation}
+Indeed differentiation of $r^7z_t$ using the meridional curvature and the seven parallel curvatures gives $(r^7z_t)_t=Hr^7r_t$. At an axis endpoint $c=0$; then the profile is circular. Orthogonality permits one equatorial wall, giving a half-ball; otherwise the region is an interior ball. An interior ball of radius at most $1/2$ is beaten by the same-volume half-ball, of radius $2^{1/9}$ times as large, which fits.
+
+For completeness the nodoid case $c<0$ cannot supply an embedded meridian satisfying the wall conditions. $F$ increases strictly, and $F'$ decreases strictly. The only turning radii $r_-<r_+$ solve $F=-1,+1$, respectively. Each consecutive half-turn advances the same positive axial distance
+\[
+ T=\int_{r_-}^{r_+}\frac{F(r)}{\sqrt{1-F(r)^2}}\dd r>0.
+\]
+Substitute $u=F(r)$. The weight $1/F'(F^{-1}(u))$ is strictly increasing, so the paired contributions from $u$ and $-u$ for $u>0$ are positive. Both ends of any arc at the walls are turning points. A closed arc or endpoints on the same wall would have zero net axial advance, which is impossible. For opposite walls the oriented arc must advance from bottom to top and has $z_t=+1$ at both ends, hence begins and ends at bulges; it contains a full turn. On the bulge-to-neck part let the axial advance at radius $r$ be $A(r)$. Then $A(r_+)=0$, $A(r_-)=T$, and $A(r)>T$ just above $r_-$ since $F<0$ there. On the next half-turn the advance at the same radius is $2T-A(r)$. By continuity an interior radius with $A(r)=T$ gives a self-intersection, contrary to embeddedness.
+
+Finally, if $c>0$, then $z_t>0$, so the meridian is a radius graph spanning the walls. It consists either of a constant radius or of an integer number $m$ of identical unduloid half-periods (with alternating orientation of the radius). With $m\ge2$, stretch the first one from axial width $1/m$ to width one, keeping the radii. Every half-period encloses the same volume, and the stretched region has the original volume. Its lateral perimeter is strictly smaller because the factor $\sqrt{1+r_z^2}$ in the $m$-fold area integral is replaced by $\sqrt{1+r_z^2/m^2}$. Thus $m=1$ for a nonconstant minimizer. Boundedness and a single graph imply the enclosed horizontal sections are the balls of those radii. This proves the reduction.
+\end{proof}
+
+\section{Regularized integrals}\label{sec:integrals}
+For an unduloid half-period let $a\in(0,1)$ be its neck-to-bulge radius ratio. Normalize the bulge to radius one. Write
+\[
+ S_j=1+a+\cdots+a^j,\quad
+ B_0=a^7+S_6r^8,\qquad T_0=S_7r^7 .
+\]
+The endpoints of the meridian satisfy $F(a)=F(1)=1$, whence $c=a^7/S_7$, $\eta=S_6/S_7$ in \eqref{eq:flux} and $F=B_0/T_0$. The useful factorization is
+\begin{equation}\label{eq:factor}
+ T_0-B_0=(1-r)(r-a)\sum_{j=0}^6\sum_{\ell=0}^{6-j}a^{j+\ell}r^{6-\ell}.
+\end{equation}
+This follows by first dividing by $1-r$, obtaining $S_6r^7-a^7\sum_{j=0}^6r^j$, and then factoring each difference $r^{7-j}-a^{7-j}$.
+
+Let $L$ denote the unscaled axial half-period, $\omega_8 V$ its volume and $8\omega_8 W$ its lateral area. Direct integration of $\dd z/\dd r=B_0/(T_0^2-B_0^2)^{1/2}$ gives
+\[
+ (L,V,W)=\int_a^1\frac{(B_0,r^8 B_0,r^7 T_0)}
+                              {(T_0^2-B_0^2)^{1/2}}\dd r.
+\]
+For each $x\in[0,1]$ use successively
+\[
+ r=\frac{a+x^2}{1+x^2},\qquad r=\frac{1+ax^2}{1+x^2}.
+\]
+These map the two halves of the radius interval from its endpoints to the midpoint, with
+$\abs{\dd r}/\sqrt{(1-r)(r-a)}=2\dd x/(1+x^2)$.
+For either branch, set
+\begin{align*}
+ u&=a/r, & B&=u^7+S_6r,\\
+ D&=\sum_{j=0}^6\sum_{\ell=0}^{6-j} a^ju^\ell,
+ & C&=\frac{2\sqrt r}{(1+x^2)\sqrt{D(S_7+B)}}.
+\end{align*}
+Thus, using \eqref{eq:factor},
+\begin{equation}\label{eq:regular}
+ (L,V,W)= \sum_{\text{two branches}}\int_0^1
+                 (CB,CBr^8, CS_7 r^7)\dd x .
+\end{equation}
+For $0<a<1$ these are smooth positive integrands, without endpoint singularities.
+
+The homothety of ratio $1/L$ gives the unit-width unduloid, with physical volume and perimeter
+\begin{equation}\label{eq:phys}
+ v=\omega_8 V/L^9,\qquad p=8\omega_8 W/L^8.
+\end{equation}
+Since $\omega_9/(2\omega_8)=128/315$, the comparisons $p>p_c$ (cylinder), $p>p_b$ (half-ball) and the fit of the half-ball, respectively, are equivalent to
+\begin{align}
+ W^8&> LV^7,\label{eq:cyl}\\
+ W^9&>(9/8)^9(128/315)V^8,\label{eq:ball}\\
+ V&<(128/315)L^9.\label{eq:fit}
+\end{align}
+In \eqref{eq:fit} we use strict fit; equality of the radius with one would also be admissible.
+
+\section{A uniform comparison from first variation}\label{sec:variation}
+The obstacle to a pointwise numerical comparison is the continuum of ratios $a$. We bound variation of the comparisons without assuming monotonicity or stability of the unduloids.
+
+\begin{lemma}\label{lem:variation}
+For the smooth unit-width family with physical volume $v(a)$, perimeter $p(a)$ and trace curvature $H(a)$, one has
+\[
+ \frac78<\frac{Hv}{p}<\frac89.
+\]
+Consequently, for $q=p/p_c$ or $q=p/p_b$,
+\[
+ \abs{(\log q)'(a)}\le\frac{1}{72}\abs{(\log v)'(a)} .
+\]
+\end{lemma}
+\begin{proof}
+Write the physical radius graph as $R(z)$ and set
+\[
+ J=8\omega_8\int_0^1 \frac{R^7 R_z^2}{\sqrt{1+R_z^2}}\dd z>0.
+\]
+Horizontal dilation gives $8Hv=7p+J$. The first integral
+$1/\sqrt{1+R_z^2}=c_{\rm phys}/R^7+(H/8)R$ gives
+$p-J=8\omega_8c_{\rm phys}+Hv$, where $c_{\rm phys}>0$.
+Combining proves both strict bounds. Along the family $p'=Hv'$ by first variation and the free boundary condition. Because $p_c$ and $p_b$ are constant multiples of $v^{7/8}$ and $v^{8/9}$, their logarithmic derivatives give the asserted estimate, using $8/9-7/8=1/72$.
+\end{proof}
+
+For a parameter interval $A=[a_-,a_+]$ with midpoint $m$ and radius $h$, let $M$ bound $\abs{V'/V-9L'/L}$ on $A$. With $d\ge hM/72$ and $72d<1$, Lemma~\ref{lem:variation} and \eqref{eq:phys} imply
+\begin{equation}\label{eq:uniform}
+ q(a)\ge(1-d)q(m),\qquad
+ v(a)\le \frac{v(m)}{1-72d}\quad(a\in A).
+\end{equation}
+Indeed integrate the logarithmic bounds and use $e^{-d}\ge1-d$ and $e^{72d}\le(1-72d)^{-1}$. These estimates do not require the sign of $v'$ and hold through turning points. The regularized expressions also continuously extend to $a=1$, so an interval may use it as an endpoint without treating it as a nonconstant competitor.
+
+\section{A finite interval certificate}\label{sec:cert}
+\begin{proposition}\label{prop:cert}
+For all $0<a\le47/64$, \eqref{eq:cyl} holds. For $47/64\le a<1$, both \eqref{eq:ball} and \eqref{eq:fit} hold.
+\end{proposition}
+\begin{proof}
+We specify the interval enclosures and the finite verification. An enclosure of the integral of a smooth function $f$ over an $x$-cell of length $\delta$ and midpoint $x_0$ is obtained as follows. If $[D_-,D_+]$ encloses its derivative throughout the cell, then
+\begin{equation}\label{eq:midpoint}
+ \left|\delta^{-1}\int_{x_0-\delta/2}^{x_0+\delta/2}
+                         f(x)\dd x-f(x_0)\right|
+ \le \frac{\delta}{4}(D_+-D_-).
+\end{equation}
+Subtract the linear function $f'(x_0)(x-x_0)$, whose average is zero, and integrate the bound $(D_+-D_-)\abs{x-x_0}$. This works for each fixed $a$ and hence uniformly when the value and derivative enclosures hold for an entire interval of $a$.
+
+On ordinary parameter cells the algorithm first encloses $L,V,L',V'$ by rectangle integration of \eqref{eq:regular}, with 32 equal inner $x$-cells and interval automatic differentiation in $a$. It encloses $M$ from the upper and lower endpoints of $V'/V-9L'/L$ and takes $d$ to be an upper bound for $hM/72$. Then use \eqref{eq:midpoint} at the central parameter to enclose $L_m,V_m,W_m$ with $N\in\{128,256,512,1024\}$ equal inner cells and automatic differentiation in $x$. The following powered inequalities are sufficient, by \eqref{eq:uniform}, on a cylinder cell or half-ball cell respectively:
+\begin{align}
+ ((1-d)W_m)^8 &> (1+2^{-18})L_m V_m^7,\label{eq:acceptc}\\
+ ((1-d)W_m)^9 &> (1+2^{-18})(9/8)^9(128/315)V_m^8,\label{eq:acceptb}\\
+ V_m &< (1-72d)(128/315)L_m^9.\label{eq:acceptfit}
+\end{align}
+Every accepted cell also satisfies $0\le d<1/400$.
+
+To handle $0<a\le 2^{-12}$ use \eqref{eq:midpoint} directly, with 128 inner cells and the entire parameter interval, omitting only the lower branch on $0\le x<2^{-6}$. On the omitted rectangle, $r\le a+x^2\le 2^{-11}<2^{-10}$, $0\le u\le1$, $B<2$, $D\ge1$ and $S_7+B\ge1$. From \eqref{eq:regular} the respective positive integral contributions are at most $2^{-9},2^{-19},2^{-19}$. For example, $CB\le4\sqrt r<1/8$, and $CBr^8\le4\sqrt r\,r^8$, while $CS_7r^7\le16\sqrt r\,r^7$. Each bound is integrated over a width $2^{-6}$. These simple bounds eliminate the sole indeterminate fraction at $(a,x)=(0,0)$. The direct (undiscounted) comparison \eqref{eq:acceptc} is checked using the combined intervals.
+
+The exact verifier reads \texttt{cover.json} in the certificate directory, a partition with integer endpoints on the grid $2^{-25}$. Only endpoints, comparison side and quadrature counts enter the tests. The verifier recomputes all bounds rather than trusting precomputed sign data. In particular:
+\begin{itemize}
+\item Interval endpoints are integers in units $2^{-80}$. Products use the minimum and maximum of four endpoint products, rounded down and up respectively after scaling; sums and sign changes are exact. Reciprocals use integer division rounded outward and require a positive lower endpoint. Square roots use integer square roots of the scaled endpoints, checked by squaring inequalities. Thus no floating-point integrand evaluation is used.
+\item First-order interval jets carry value and the selected derivative. Addition, multiplication, reciprocal and square root use the ordinary chain rule. The ratio $u=a/r$ is intersected with $[0,1]$ only in its value coordinate; its derivative interval is retained.
+\item All terms of \eqref{eq:acceptc}--\eqref{eq:acceptfit} are enclosed by these operations. Each comparison tests the lower endpoint of the left side against the upper endpoint of the right side, or conversely for \eqref{eq:acceptfit}. The coverage check tests contiguous ordered intervals from $2^{-12}$ to one, with the comparison switch at $47/64$.
+\end{itemize}
+The complete run has 148 cylinder cells, 64 half-ball cells and the separate small-$a$ corner. For clarity, the minimum certified positive differences (after inclusion of the multiplicative margin where applicable) in integer units $2^{-80}$ are:
+\[
+\begin{array}{lr}
+\text{Cylinder, small-}a\text{ corner} & 36652286411023196858\\
+\text{Cylinder, ordinary cells} & 229481976492409404\\
+\text{Half-ball, ordinary cells} & 206883246426755005\\
+\text{Half-ball fit, ordinary cells} & 271933397146818132366844
+\end{array}
+\]
+The largest upper discount is $3010658154553766702832\cdot2^{-80}<1/400$.
+All cover and sign assertions pass. The partition is finite, the estimates concern whole closed parameter cells, and the corner argument covers the remaining range. Therefore the three claimed comparisons hold.
+\end{proof}
+
+\section{Conclusion}
+By Lemma~\ref{lem:reduce}, any minimizer is a half-ball, cylinder or unduloid half-period. Proposition~\ref{prop:cert} strictly beats every nonconstant unduloid by a feasible competitor. Equalizing the two remaining perimeter formulas at the same volume gives cylinder radius $R_C=(315/128)(8/9)^9$ and half-ball radius $R_B=9R_C/8$. The latter is strictly less than one, by the integer inequality $315\cdot8^8<128\cdot9^8$. Every half-ball of smaller volume therefore fits, and the half-ball has smaller perimeter for $0<v<v_*$; after $v_*$ the cylinder is better whenever the half-ball fits. Cylinders exist at every volume. The equality cases follow because all other competitors in the minimizing classification have been strictly excluded. This proves Theorem~\ref{thm:main}.
+
+\section*{Data and code availability}
+The accompanying certificate directory contains the exact partition, a standalone verifier and its complete output. Run
+\begin{center}
+\verb|node certificate/verify.js certificate/cover.json|
+\end{center}
+from the directory containing the manuscript. The verifier needs no packages beyond standard Node.js (tested with version 24.24.0). Its inputs are exact grid coordinates, and its arithmetic uses \texttt{BigInt}. A successful run establishes the finite interval assertions in Proposition~\ref{prop:cert}; the geometric and analytic reduction is proved separately above. This is a computer-assisted proof, not a proof formalized in Lean or another proof assistant.
+
+\section*{AI Use Declaration}
+Generative AI was used substantively in the research and preparation of this manuscript. Assistance was not limited to editing or translation: it included development and checking of the geometric reduction and flux calculation in Section~\ref{sec:geometry}, the regularized integral algebra in Section~\ref{sec:integrals}, the first-variation comparison in Section~\ref{sec:variation}, and the interval-enclosure strategy and implementation in Section~\ref{sec:cert}. AI also assisted with literature checks, the integer-arithmetic re-verifier and manuscript revision. The supplied program and output permit independent reproduction of the finite computation; no independent human refereeing or machine-formalization of the entire proof is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{KM}
+M. Koiso and U. Miyamoto,
+\emph{Stability of hypersurfaces with constant mean curvature trapped between two parallel hyperplanes},
+Japan J. Indust. Appl. Math. (published online 2023).
+\href{https://doi.org/10.1007/s13160-023-00601-x}{doi:10.1007/s13160-023-00601-x};
+\href{https://arxiv.org/abs/1905.01705v2}{arXiv:1905.01705v2}.
+\bibitem{Milman}
+E. Milman,
+\emph{Isoperimetric inequalities on slabs with applications to cubes and Gaussian slabs},
+Comm. Pure Appl. Math. (published online 2025).
+\href{https://doi.org/10.1002/cpa.70020}{doi:10.1002/cpa.70020};
+\href{https://arxiv.org/abs/2403.06602v3}{arXiv:2403.06602v3}.
+\bibitem{MM}
+U. Miyamoto and K. Maeda,
+\emph{Liquid bridges and black strings in higher dimensions},
+Phys. Lett. B \textbf{664} (2008), 103--106.
+\href{https://doi.org/10.1016/j.physletb.2008.05.010}{doi:10.1016/j.physletb.2008.05.010}.
+\bibitem{PR}
+R. Pedrosa and M. Ritor\'e,
+\emph{Isoperimetric domains in the Riemannian product of a circle with a simply connected space form and applications to free boundary problems},
+Indiana Univ. Math. J. \textbf{48} (1999), 1357--1394.
+\href{https://doi.org/10.1512/iumj.1999.48.1614}{doi:10.1512/iumj.1999.48.1614}.
+\bibitem{RV}
+M. Ritor\'e and E. Vernadakis,
+\emph{Isoperimetric inequalities in convex cylinders and cylindrically bounded convex bodies},
+Calc. Var. Partial Differential Equations \textbf{54} (2015), 643--663.
+\href{https://doi.org/10.1007/s00526-014-0800-3}{doi:10.1007/s00526-014-0800-3};
+\href{https://arxiv.org/abs/1401.3542v2}{arXiv:1401.3542v2}.
+\bibitem{Ros}
+A. Ros,
+\emph{The isoperimetric problem},
+in \emph{Global Theory of Minimal Surfaces}, D. Hoffman (ed.),
+Clay Math. Proc., vol.~2, Amer. Math. Soc., Providence, RI, 2005, 175--209.
+\href{https://www.claymath.org/wp-content/uploads/2022/03/cmip02.pdf#page=188}{Proceedings}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,281 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={A sharp inverse bound for hypergraph weight spaces and recovery from stopped occupations},pdfauthor={Zhen Wang},pdfsubject={Private candidate manuscript}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\R}{\mathbb R}
+\newcommand{\K}{\mathcal K}
+\newcommand{\C}{\mathcal C}
+\newcommand{\E}{\mathcal E}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\KL}{\operatorname{KL}}
+\begin{document}
+\raggedbottom
+\title[Stable recovery from occupations]{A sharp inverse bound for hypergraph weight spaces and recovery from stopped occupations}
+\author{Zhen Wang}
+\address{School of Mathematics,\newline China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026}
+\thanks{Private candidate manuscript prepared for author and mathematical review; not submitted.}
+\subjclass[2020]{60J10, 52B11, 05C65, 62B99}
+\keywords{Occupation times, random walks, graphical projective spaces, hypergraphic polytopes, exponential families, entropy}
+\begin{abstract}
+We establish a sharp inverse estimate for the common-logit incidence probability space of a hypergraph, including the entire projective completion. For $n$ vertices and arbitrary positive edge coefficients, the weighted sum of incidence $\ell^1$ distances is at most $n-1$ times the $\ell^1$ distance between their aggregate vectors. The bound follows from a common ordering of the row likelihood ratios and is attained on a path of two-element edges. Standard convex duality identifies the aggregate image as a hypergraphic polytope and its inverse as the maximum-entropy decomposition; the new estimate makes this identification quantitatively stable up to the boundary. As an application we answer the finite-positive projective uniqueness question in Collins's 2013 dissertation: expected occupation times determine the entire compatible stopped kernel, including boundary weights. For finite data with zeros, they determine all occupied rows and the expected transition counts, with explicit global stability estimates. We also identify Collins's natural cells with relative interiors of polytope faces.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Cooper \cite{Cooper} and Collins \cite{Collins} consider inference of vertex weights from expected occupation times of random walks, in which the next vertex is chosen proportionally to its weight among the current vertex's neighbors. For a directed stopped walk, collections of these local proportions are described by a hypergraph of outgoing neighborhoods. Since some ratios can tend to zero or one even when the remaining ratios are nondegenerate, Collins introduced the metric completion of positive weight classes, called a graphical projective space $P_H$.
+
+In Chapter~5 of \cite{Collins}, Question~2 asks whether occupation-time uniqueness extends from the positive weight quotient to $P_H$; it follows the existence theorem for strictly positive finite occupations in Chapter~4. Question~7 asks for an analogue for hypergraphs of the simple-graph zonotope correspondence from Chapter~3. We use the actual incidence-coordinate space in the dissertation and not the product space of independently variable probability rows.
+
+The main estimate of this paper (Theorem~\ref{thm:sharp}) is elementary and uniform in the hypergraph and its positive real coefficients. Its constant is optimal. Classical exponential-family moment parametrization and entropy duality \cite{WainwrightJordan}, as well as the positive real toric moment-map framework \cite{Sottile}, provide the established qualitative setting. Hypergraphic polytopes, defined as Minkowski sums of simplices, are standard \cite{BBM}; in particular the unweighted qualitative correspondence is an instance of older moment-map machinery. We make this connection explicit, prove the needed weighted assertions directly, and use the quantitative estimate to recover the stopped kernel. We assert sharpness for the moment-inverse constant $n-1$, not for the subsequent occupation-flow estimates.
+
+\section{Incidence spaces and the sharp inequality}
+Let $V=[n]$ ($n\ge1$). A finite hypergraph $H$ will mean an indexed family of nonempty subsets $e\subseteq V$, allowing repetitions and isolated vertices. Write $\mathbf e_j$ for the $j$th standard vector, and put
+\[
+ \Delta_e=\operatorname{conv}\{\mathbf e_j:j\in e\}\subseteq\R^n.
+\]
+Thus each element of $\Delta_e$ is a probability vector, extended by zero outside $e$. For common logits $\theta\in\R^n$ set
+\[
+ p_{e,j}(\theta)=\frac{\exp(\theta_j)}{\sum_{i\in e}\exp(\theta_i)}
+ \quad(j\in e),\qquad p_{e,j}(\theta)=0\quad(j\notin e).
+\]
+Let
+\[
+ \K_H=\overline{\{p(\theta):\theta\in\R^n\}}
+ \subseteq \prod_{e\in H}\Delta_e,\qquad p(\theta)=(p_e(\theta))_{e\in H}.
+\]
+We always take the closure of the simultaneous map with a single common $\theta$. In \cite[Chapter 3, pp.~51--52]{Collins}, the quotient of positive weights identifies weights producing the same incidence proportions, and its Euclidean incidence metric is exactly the distance between the images. The completion is accordingly identified with $\K_H$, using $\theta_j=\log w_j$ for positive weights $w_j$.
+
+Fix coefficients $c_e>0$, and define a linear aggregate and its candidate image:
+\[
+ X_c(p)=\sum_{e\in H}c_e p_e,\qquad
+ \C_c=\sum_{e\in H} c_e\Delta_e.
+\]
+For two incidence arrays use the weighted distance
+\[
+ d_c(p,q)=\sum_{e\in H}c_e\|p_e-q_e\|_1.
+\]
+For an empty hypergraph, the arrays and the aggregate are singletons, using the empty sum convention. We focus on nonempty hypergraphs; trivial singleton conclusions remain valid.
+
+\begin{theorem}\label{thm:sharp}
+For $p,q\in\K_H$ one has
+\begin{equation}\label{eq:main}
+ \|X_c(p)-X_c(q)\|_1
+ \le d_c(p,q)
+ \le (n-1)\|X_c(p)-X_c(q)\|_1.
+\end{equation}
+For every $n\ge2$ the factor $n-1$ is optimal uniformly in $H$ and the positive coefficients $c$. For $n=1$ all distances in \eqref{eq:main} vanish.
+\end{theorem}
+
+\begin{proof}
+For $n\ge2$, first take $p=p(\theta)$ and $q=p(\phi)$ from finite logits. Order the vertices by nondecreasing $\delta_j=\theta_j-\phi_j$. Relabel the ordered vertices $1,\ldots,n$. For $j\in e$,
+\[
+ \frac{p_{e,j}}{q_{e,j}}=
+ e^{\delta_j}\frac{\sum_{i\in e}e^{\phi_i}}
+ {\sum_{i\in e}e^{\theta_i}}.
+\]
+The second factor is positive and constant within the row. Hence the signs of $p_{e,j}-q_{e,j}$ in this order have all negative entries preceding every positive entry; zero entries, including those outside $e$, are immaterial. Ties can be ordered arbitrarily.
+
+Set $u_{e,k}=-\sum_{j=1}^k(p_{e,j}-q_{e,j})$ for $1\le k\le n-1$. Both rows have sum one. Together with their sign order this gives $u_{e,k}\ge0$ and
+\[
+ \|p_e-q_e\|_1=2\max_{1\le k\le n-1}u_{e,k}.
+\]
+Thus
+\begin{align*}
+ d_c(p,q)
+ &\le 2\sum_{k=1}^{n-1}\sum_e c_e u_{e,k}\\
+ &=2\sum_{k=1}^{n-1}
+ \left|\sum_{j=1}^k\bigl(X_c(p)-X_c(q)\bigr)_j\right|\\
+ &\le(n-1)\|X_c(p)-X_c(q)\|_1.
+\end{align*}
+In the last step, the aggregate difference has total coordinate sum zero; each prefix has absolute sum at most half the $\ell^1$ norm. The first inequality of \eqref{eq:main} is the triangle inequality.
+
+For arbitrary $p,q\in\K_H$, independently approximate them by finite logit arrays and pass to the limit. Each pair of approximants has an appropriate common ordering, which need not be the same across the approximating sequence.
+
+For sharpness, take the path hypergraph with edges $\{j,j+1\}$, $j=1,\ldots,n-1$, and $c_e=1$. Choose $\phi_j=0$, $\theta_j=jt$ with $t>0$. In each edge, the difference of the two rows is $(-a,a)$ in the natural order, with the same $a=e^t/(1+e^t)-1/2>0$. The interior coordinate differences cancel in the aggregate, leaving $-a$ and $a$ at the endpoints. Thus $d_c=2a(n-1)$ and $\|X_c(p)-X_c(q)\|_1=2a$, proving sharpness even before passing to the boundary.
+\end{proof}
+
+\section{The polytope and the entropy inverse}
+
+Call two vertices co-incident if they belong to a common hyperedge, and let the co-incidence components be the connected components of the graph generated by this relation, including isolated vertices. Define $G$ to be the linear space of vectors constant on every such component, and $E=G^\perp$. A change of logits by an element of $G$ leaves all rows unchanged.
+
+\begin{theorem}\label{thm:polytope}
+The map $X_c:\K_H\to\C_c$ is a bijective homeomorphism, with the bi-Lipschitz estimates of Theorem~\ref{thm:sharp}. On the positive incidence space it is an analytic diffeomorphism onto $\relint\C_c$, with logits parametrized by $E$.
+\end{theorem}
+
+\begin{proof}
+The direction space of the affine hull of $\C_c$ is $E$: indeed it is spanned by the differences $\mathbf e_i-\mathbf e_j$ for co-incident $i,j$. To see the span assertion, vary a point in one summand while fixing the others, and conversely note that all differences of sums lie in the span. Thus its annihilator is exactly $G$.
+
+The support function of $\C_c$ is $h(v)=\sum_e c_e\max_{j\in e}v_j$. Fix $x\in\relint\C_c$ and define
+\[
+ \Phi_x(\theta)=\sum_e c_e\log\Bigl(\sum_{j\in e}e^{\theta_j}\Bigr)
+                   -x\cdot\theta.
+\]
+This function is invariant under changes by elements of $G$. For a small $\varepsilon>0$ the relative ball $x+\varepsilon B_E$ lies in $\C_c$. Consequently, for $\theta\in E$,
+\[
+ \Phi_x(\theta)\ge h(\theta)-x\cdot\theta\ge\varepsilon\|\theta\|_2.
+\]
+The function is coercive on $E$ (or $E=\{0\}$ in the zero-dimensional case). Its Hessian is the sum over rows of $c_e$ times the covariance matrix of a categorical distribution $p_e(\theta)$:
+\[
+ \nabla^2\Phi_x(\theta)=
+ \sum_e c_e\bigl(\operatorname{diag}p_e(\theta)-
+                              p_e(\theta)p_e(\theta)^{\mathsf T}\bigr).
+\]
+Its quadratic form on a vector $v$ is the weighted sum of the variances of $v_j$ in the positive rows. It vanishes precisely when $v$ is constant within every edge, hence on each co-incidence component. Therefore it is positive definite on $E$. A unique critical point in $E$ minimizes $\Phi_x$ and satisfies
+\[
+ X_c(p(\theta))=x,
+\]
+because the gradient $X_c(p(\theta))-x$ lies in $E$ and is orthogonal to $E$ at the minimizer. Conversely a positive incidence array aggregates to a relative-interior point: for every nonconstant supporting linear functional, the contribution of any edge on which it is nonconstant is strictly below that edge's supporting maximum. The Hessian and the inverse function theorem furnish the analytic inverse on the relative interior. The row parametrization by $E$ is injective and has analytic inverse on its image: log ratios on co-incident pairs recover the logit differences, and normalization in $E$ fixes the additive component gauges.
+
+The compact space $\K_H$ has a closed aggregate image containing $\relint\C_c$ and contained in $\C_c$. It therefore maps onto all of $\C_c$. Injectivity and continuity of the inverse follow directly from \eqref{eq:main}. The fixed finite-dimensional norms used in Collins's definition and $d_c$ are equivalent, so the homeomorphism is also bi-Lipschitz in his Euclidean incidence metric, with the usual norm-equivalence factors.
+\end{proof}
+
+The qualitative correspondence can also be recognized as the ordinary moment-map theorem. For example, for $c_e=1$, consider the finite set of all selections $j_e\in e$, one for every edge. The product probability law of the independent selections at $\theta$ has probabilities proportional to
+$\exp(\theta\cdot\sum_e\mathbf e_{j_e})$. Its sufficient statistic takes values with convex hull $\sum_e\Delta_e$. Its closed exponential family is identified with $\K_H$ by taking the marginals; the inverse identification is the product of the marginals, including on the boundary. Thus the finite exponential-family or nonnegative toric moment correspondence already supplies qualitative bijectivity in this case. For arbitrary positive real weights, Theorem~\ref{thm:polytope} gives the needed log-sum-exp argument directly. The optimal estimate \eqref{eq:main} is the additional quantitative assertion.
+
+\begin{theorem}\label{thm:entropy}
+For $x\in\C_c$, its unique incidence inverse $p$ in $\K_H$ maximizes, uniquely, the weighted row entropy
+\[
+ S_c(z)=-\sum_{e\in H}c_e\sum_{j\in e}z_{e,j}\log z_{e,j}
+\]
+over all $z\in\prod_e\Delta_e$ satisfying $X_c(z)=x$, with $0\log0=0$. Moreover, if some feasible $z$ has a positive coordinate, the corresponding coordinate of $p$ is positive.
+\end{theorem}
+
+\begin{proof}
+Select finite logits $\theta^{(m)}$ with $p(\theta^{(m)})\to p$. Use natural logarithms and the usual finite-space relative entropy $\KL$. For any feasible $z$, expansion gives
+\begin{align*}
+ &\sum_e c_e\bigl(\KL(z_e\|p_e(\theta^{(m)}))
+                 -\KL(p_e\|p_e(\theta^{(m)}))\bigr)\\
+ &\hspace{4cm}=S_c(p)-S_c(z).
+\end{align*}
+The cross terms cancel: within each edge the normalizing logarithm is multiplied by the difference of two row sums, which is zero, and the terms involving $\theta^{(m)}$ cancel by $X_c(z)=X_c(p)$. The weighted sum of $\KL(p_e\|p_e(\theta^{(m)}))$ tends to zero, since entries of $p_e$ that vanish contribute zero and all other entries converge to positive limits. The remaining relative entropies are nonnegative. Thus $p$ maximizes the entropy, and strict concavity with $c_e>0$ gives uniqueness.
+
+If a feasible $z$ were positive in some coordinate where $p$ vanishes, interpolate to $(1-\epsilon)p+\epsilon z$ for $\epsilon\downarrow0$. At each such zero the gain in entropy is $\epsilon c_e z_{e,j}\log(1/\epsilon)+O(\epsilon)$. The contribution from coordinates positive in $p$ changes by at most $O(\epsilon)$, by smoothness near those finitely many positive values. All other zero coordinates contribute either zero or further gains. This contradicts maximality.
+\end{proof}
+
+\section{The cell correspondence}
+For a face $F$ of $\C_c$, choose a linear exposing vector $v$ (with $v=0$ allowed for the whole polytope), and define
+\[
+ e_v=\{j\in e:v_j=\max_{i\in e}v_i\}.
+\]
+Every $e_v$ is nonempty. Let $H_v$ be the indexed family of these reduced edges. As a face of a Minkowski sum,
+\begin{equation}\label{eq:face}
+ F=\sum_e c_e\Delta_{e_v}.
+\end{equation}
+In fact if $x\in F$ and $x=X_c(z)$ for $z\in\prod_e\Delta_e$, then the sum of the nonnegative weighted deficits
+$c_e(\max_{j\in e} v_j-v\cdot z_e)$ is zero. Consequently $z_e$ is supported on $e_v$.
+
+\begin{theorem}\label{thm:cells}
+For every $F$ the inverse of $\relint F$ in $\K_H$ is exactly the class of common-logit arrays on the reduced edges $e_v$, with zero coordinates outside them. These classes are precisely Collins's positive-rescaling cells. Thus $X_c$ is a cell-preserving homeomorphism, real-analytically diffeomorphic between each open cell and its relative-open polytope face. The dimension of such a face is $n$ minus the number of co-incidence components of $H_v$.
+\end{theorem}
+
+\begin{proof}
+By Theorem~\ref{thm:polytope} applied to $H_v$, each $x\in\relint F$ is the aggregate of a unique positive common-logit array on the reduced edges, say with logits $\phi$. Its extension by zero to the full edges is in $\K_H$, because it equals the limit of $p(tv+\phi)$ as $t\to+\infty$. Uniqueness of the inverse in the original incidence space then gives the stated class. Conversely all positive common-logit arrays on $H_v$ aggregate into $\relint F$ by the relative-interior result. The analytic assertion follows from the reduced logit parametrization and its Hessian over the reduced component gauge. The dimension was computed by the span of co-incident differences in the proof of Theorem~\ref{thm:polytope}.
+
+Collins's definition of cells \cite[Chapter 3, p.~54]{Collins} identifies limits of positive weights which differ by a fixed positive coordinate rescaling of the representative sequences: multiply the weights $w_j$ by positive numbers $a_j$. Its continuous action on incidence arrays has the expression
+\[
+ p_{e,j}\longmapsto
+ \frac{a_j p_{e,j}}{\sum_{i\in e}a_i p_{e,i}}.
+\]
+The denominators are positive for every row, so this action preserves supports and is well defined on the completion. On a reduced-edge common-logit array it adds $\log a_j$ to the reduced logits. It is transitive on that class, and cannot connect classes of different supports. Distinct faces have different reduced-edge support patterns: the pattern determines the face by \eqref{eq:face}, and an interior point of that face has all those coordinates positive in the inverse. Therefore the classes are exactly the rescaling cells, and homeomorphism sends their closures and incidence relations to those of polytope faces.
+\end{proof}
+
+For $c_e=1$, this supplies the hypergraphic-polytope analogue of the graph-zonotope correspondence in Question~7 of \cite[Chapter 5, p.~76]{Collins}. A literal extension by zonotopes is false, since one three-element hyperedge gives a triangle, which is not a zonotope. The theorem gives the smooth relative strata relevant to Question~8; it makes no differentiability claim across faces.
+
+For the edge-length issue in Question~9, let $F$ be one-dimensional. By \eqref{eq:face}, each reduced simplex has dimension at most one, since a translate of every summand lies in the sum. At least one has dimension one; all such segments are parallel to the same vector $\mathbf e_i-\mathbf e_j$, because the sum has only one direction. Thus all nontrivial summands are the same two-element type $\{i,j\}$, and the length of $F$ is
+\[
+ \sqrt{2}\sum_{e:\,e_v=\{i,j\}}c_e.
+\]
+This is a direct length interpretation in the canonical hypergraphic polytope; no classification of all alternative metrics is claimed.
+
+\section{Recovery from stopped occupations}
+
+Let $G_0$ be a finite directed graph on $V=[n]$, with distinct starting and terminal vertices $s,t$. The chain is stopped on its first visit to $t$. We use the stopped convention, taking the terminal row to be zero and, for nonterminal states $i$, the transition rows to be supported in the nonempty outgoing neighborhoods $e_i=N^+(i)$. Let $H$ be the indexed family of these neighborhoods. A compatible kernel $P$ is one in $\K_H$ on the nonterminal rows. If the same neighborhood occurs more than once, the corresponding rows agree by definition of the common-logit completion. Replacing the terminal row by the deterministic restart from $t$ to $s$ gives the column-transposed convention of \cite[Chapter 4, p.~70]{Collins}. A deterministic terminal row carries no extra weight information.
+
+Let $r_i$ count expected visits to $i$, including the initial visit to $s$ and the final visit to $t$. Assume all expectations are finite. Then $t$ is reached almost surely and $r_t=1$. Counting entrances into each vertex and using the Markov property gives
+\begin{equation}\label{eq:balance}
+ r=\mathbf e_s+P^{\mathsf T}r.
+\end{equation}
+The term from $t$ is zero under the stopped convention. The expected number of traversals of a directed transition $i\to j$ is $r_iP_{ij}$, by summing over steps. These identities use finite expectations; no transient property of unvisited states is needed.
+
+\begin{theorem}\label{thm:positive}
+Suppose all nonterminal occupations $r_i$ are positive and finite. Then $r$ determines the unique compatible stopped kernel $P$, including any boundary points of $\K_H$. Explicitly, its incidence rows are the unique weighted entropy maximizer with coefficients $c_i=r_i$ and aggregate $r-\mathbf e_s$.
+\end{theorem}
+
+\begin{proof}
+For these coefficients \eqref{eq:balance} is precisely
+$X_c(P)=r-\mathbf e_s$. Theorem~\ref{thm:polytope} gives at most one compatible array, and Theorem~\ref{thm:entropy} identifies that array on the entire product-space fiber. Existence here is part of the hypothesis that $r$ arises from a compatible finite stopped walk.
+\end{proof}
+
+In Collins's projective setting of Chapter~4, Theorem~4 treats strictly positive finite occupation data with invertible stopped matrix. Under that hypothesis the compatible point of $P_H$ is exactly the incidence array of the stopped probabilities, and Theorem~\ref{thm:positive} answers Chapter~5, Question~2. In the positive interior this also gives uniqueness modulo equal transition matrices as in Question~1. If an unrelated nontrivial outgoing row from the terminal is included in a larger model but is never used in the stopped walk, no uniqueness claim about that extra row is made.
+
+\subsection{Global stability and the finite-zero quotient}
+Now allow zero nonterminal occupations. Let $P,P'$ be compatible kernels with finite occupations $r,r'$ under the same graph and start and terminal. Let $M=(r_iP_{ij})_{i,j}$ and $M'=(r'_iP'_{ij})_{i,j}$ be their expected transition-count matrices.
+
+\begin{theorem}\label{thm:flow}
+With the terminal rows set to zero,
+\begin{align}
+ \sum_{i\ne t}r_i\|P_i-P'_i\|_1
+ &\le 2(n-1)\|r-r'\|_1,\label{eq:kernel}\\
+ \|M-M'\|_1&\le (2n-1)\|r-r'\|_1,\label{eq:flow}
+\end{align}
+where the matrix norm is entrywise $\ell^1$. In particular a common occupation vector determines every positively occupied row, the expected transition counts, and the complete law of the stopped path.
+\end{theorem}
+
+\begin{proof}
+Restrict the hypergraph to the indices $i\ne t$ with $r_i>0$. Restrictions of compatible arrays remain compatible, since their positive approximants restrict using the same common logits. Use $c_i=r_i$ in \eqref{eq:main}. The aggregate difference satisfies, by \eqref{eq:balance},
+\[
+ \sum_{i\ne t}r_i(P_i-P'_i)
+ =(r-r')-\sum_{i\ne t}(r_i-r'_i)P'_i .
+\]
+Every $P'_i$ on a nonterminal state is a probability vector. Thus its right-hand side has norm at most $2\|r-r'\|_1$. This gives \eqref{eq:kernel}. If the restricted family is empty, the left-hand side already vanishes. The rowwise decomposition
+$r_iP_i-r'_iP'_i=r_i(P_i-P'_i)+(r_i-r'_i)P'_i$ and the triangle inequality then yield \eqref{eq:flow}.
+
+If $r=r'$, the positively occupied rows agree and the expected counts agree even on zero rows. From the nonnegative balance equation no probability transition from a positively occupied row enters a zero-occupation vertex. Therefore the probabilities of all possible finite paths starting at $s$ and stopped at $t$ are determined by the occupied rows. Since the terminal is reached almost surely, these determine the whole stopped path law.
+\end{proof}
+
+Theorem~\ref{thm:flow} supplies uniform bounds for observable flows, without asserting an optimal constant for \eqref{eq:kernel} or \eqref{eq:flow}. It permits zero occupations even when the unused part of the kernel itself is not identifiable.
+
+\begin{example}\label{ex:counter}
+Consider the graph on $s,a,b,t$ with nonterminal neighborhoods
+$\{a,t\}$ at $s$, $\{b,t\}$ at $a$, and $\{a,t\}$ at $b$. In one sequence of logits choose $\theta_t=0$, $\theta_a=-m$, $\theta_b=m$; in another choose $\theta_t=0$, $\theta_a=-m$, $\theta_b=-m$. The coordinate $\theta_s$ can be zero in both. As $m\to\infty$, the $s$-row tends in both cases to the deterministic transition to $t$. The $a$-row, however, tends in the first sequence to $b$ and in the second to $t$. Both boundary kernels have $r_s=r_t=1$, $r_a=r_b=0$. This shows why merely permitting zero visits cannot identify the whole of $P_H$ in general.
+\end{example}
+
+\subsection{Realization of finite trace mixtures}
+A proper stopped walk is a finite directed walk from $s$ to $t$ which first visits $t$ at its last vertex. Its trace records the number of visits to each state, including endpoints.
+
+\begin{proposition}\label{prop:realization}
+Every vector $r$ in the convex hull of the traces of proper stopped walks is the finite occupation vector of some compatible kernel in $\K_H$. This includes finite trace mixtures whose occupations vanish on some nonterminal states.
+\end{proposition}
+
+\begin{proof}
+Write $r$ as a convex combination of traces of finitely many proper stopped walks, taking the combination with positive coefficients after discarding zero terms. Average their directed transition-count matrices to obtain a nonnegative array $f_{ij}$. For $i\ne t$ its row sum is $r_i$, and each column sum is $r_j-\mathbf e_s(j)$. Moreover, from every state $i\ne t$ having $r_i>0$ there is a directed path of positive-flow edges to $t$: follow the tail of one contributing walk which visits that state.
+
+Restrict to the nonterminal states with $r_i>0$. Then $z_i=(f_{ij}/r_i)_j$ is a feasible incidence array, with coefficients $c_i=r_i$ and aggregate $r-\mathbf e_s$. Use Theorem~\ref{thm:entropy} to obtain the compatible maximum-entropy inverse $P$ on these rows. Its support contains every positive entry of $z$, by the support assertion of that theorem. Its column balances also imply that no positive row sends probability to an unoccupied vertex.
+
+Thus each active nonterminal state has a positive-probability path to $t$. In the finite active state space, choose one such path from each state; their lengths are uniformly bounded by some $L$ and their probabilities have a common positive lower bound $\eta$. The probability that the hitting time exceeds $mL$ is then at most $(1-\eta)^m$, by conditioning at successive multiples of $L$. Hence the stopped chain is transient on the active nonterminal states, and the finite occupation vector is the unique solution to the balance equations there (the inverse of $I-P_{\rm act}^{\mathsf T}$ exists by the same geometric decay). The constructed $r$ satisfies those equations and has the required terminal count, so it is the actual occupation vector.
+
+Finally, extend the restricted compatible array to an element of $\K_H$: take a sequence of common logits realizing it as a limit on the restricted rows, and select a convergent subsequence of the corresponding full arrays in the compact product of all simplices. On the restricted rows the limit still equals $P$. The other rows do not affect the walk from $s$.
+\end{proof}
+
+These statements address the finite-data portion of Collins's Question~3, identifying the observable quotient and exhibiting finite compatible realizations. They do not recover unused rows, address infinite occupation counts, or claim to answer all versions of that question.
+
+\section*{Acknowledgments and disclosure}
+This candidate manuscript was developed from AI-assisted mathematical research notes. Large language models made substantive contributions to exploration, proof development, literature searches, checking, and drafting. The named author is responsible for evaluating the arguments, source attributions, and any final publication decision. Independent external peer review and end-to-end formal verification have not been completed.
+
+\begin{thebibliography}{9}
+\bibitem{BBM} C. Benedetti, N. Bergeron, and J. Machacek, Hypergraphic polytopes: combinatorial properties and antipode, \emph{J. Comb.} \textbf{10} (2019), 515--544.
+\bibitem{Collins} D. Collins, \emph{Deducing Vertex Weights From Empirical Occupation Times}, Ph.D. dissertation, University of South Carolina, 2013, especially Chapters 3--5. \url{https://scholarcommons.sc.edu/etd/2298/}.
+\bibitem{Cooper} J. N. Cooper, Deducing vertex weights from empirical occupation times, arXiv:0905.4391 (2009). \url{https://arxiv.org/abs/0905.4391}.
+\bibitem{Sottile} F. Sottile, Toric ideals, real toric varieties, and the moment map, in \emph{Topics in Algebraic Geometry and Geometric Modeling}, Contemp. Math. \textbf{334}, Amer. Math. Soc., 2003, pp. 225--240.
+\bibitem{WainwrightJordan} M. J. Wainwright and M. I. Jordan, Graphical models, exponential families, and variational inference, \emph{Found. Trends Mach. Learn.} \textbf{1} (2008), 1--305, especially \S3.
+\end{thebibliography}
+\end{document}
