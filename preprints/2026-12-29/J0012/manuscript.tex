@@ -1,0 +1,391 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+ pdftitle={Strong and symmetric amenability of unital C*-algebras},
+ pdfauthor={Zhen Wang},
+ pdfsubject={Symmetric and strong amenability; approximate diagonals},
+ pdfkeywords={C*-algebras, symmetric amenability, strong amenability,
+ projective tensor norm, noncommutative Grothendieck inequality}
+}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Up}{\mathcal U}
+\newcommand{\Dp}{\mathcal D}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Bp}{\mathcal B}
+\newcommand{\E}{\mathcal E}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sa}{\mathrm{sa}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\tpi}{\otimes_{\pi}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\pjn}[1]{\left\lVert #1\right\rVert_{\pi}}
+\title[Strong and symmetric amenability]{Strong and symmetric amenability of unital \texorpdfstring{$C^*$}{C*}-algebras}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 28, 2026}
+\subjclass[2020]{Primary 46L05, 46L06; Secondary 46B28, 46H25}
+\keywords{Symmetric amenability, strong amenability, projective tensor norm, noncommutative Grothendieck inequality, approximate diagonal}
+\begin{document}
+\begin{abstract}
+We prove that symmetric amenability and strong amenability coincide
+for every unital complex $C^*$-algebra, without a separability assumption.
+The key is a quantitative approximation lemma in the Banach projective
+tensor norm: a tensor $D=\sum_i x_i^*\otimes x_i$ with
+$\sum_i\norm{x_i}^2\leq 1$ has distance at most
+$\norm{1-m(D)}+\norm{1-m(\sigma D)}$ from the convex hull of unitary
+tensors $u^*\otimes u$, where $m$ is multiplication and $\sigma$ is
+the flip. This follows by combining the Russo--Dye theorem with the
+Haagerup form of the noncommutative Grothendieck inequality to control
+a finite conditional variance. Applying the lemma to Ozawa's symmetric
+approximate diagonals settles the strong-versus-symmetric amenability
+question and the implication (ii)$\Rightarrow$(iii) of the conjecture
+of Alekseev, Schmidt and Thom. The unitary tensors may additionally
+be chosen from single exponentials of self-adjoint elements.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $A$ be a nonzero unital complex $C^*$-algebra, and let $A\tpi A$
+denote its algebraic tensor product with the Banach projective norm
+\[
+ \pjn{D}=\inf\left\{\sum_{i=1}^n\norm{x_i}\norm{y_i}:
+ D=\sum_{i=1}^n x_i\otimes y_i\right\}.
+\]
+All explicit approximate diagonals and convex combinations below consist
+of finite sums. Closures are taken in the projective completion $A\widehat{\otimes}_{\pi}A$. The multiplication
+map $m(x\otimes y)=xy$ is contractive, and the flip
+$\sigma(x\otimes y)=y\otimes x$ is an isometry. The standard bimodule
+actions are $a\cdot(x\otimes y)=ax\otimes y$ and
+$(x\otimes y)\cdot a=x\otimes ya$.
+
+A bounded net $(D_{\alpha})$ of tensors is called an approximate diagonal
+if $m(D_{\alpha})\to 1$ in norm and
+$\pjn{a\cdot D_{\alpha}-D_{\alpha}\cdot a}\to 0$ for each $a\in A$.
+An algebra is symmetrically amenable if such a net can be chosen
+flip-invariant, as in Johnson's work \cite{Johnson}. A unital
+$C^*$-algebra is strongly amenable in the formulation of Ozawa
+\cite[p.~351]{Ozawa} if it has an approximate diagonal in the set
+\[
+ \Dp(A)=\co\{u^*\otimes u:u\in\Up(A)\},
+\]
+where $\Up(A)$ is the unitary group. Here and throughout, the convex
+hull consists of finite convex combinations. The definition in
+Alekseev--Schmidt--Thom \cite[Section~2.1]{AST} also explicitly requires
+that the diagonal be symmetric. We will prove the equivalence for both
+conventions. For early work on strong amenability, see Bunce \cite{Bunce}.
+
+A unital $C^*$-algebra has the quotient tracial state property (QTS)
+if each nonzero quotient admits a tracial state. Ozawa
+\cite[Theorem~2]{Ozawa} proved that symmetric amenability is equivalent
+to nuclearity together with QTS. Crucially, he proved that a symmetric
+approximate diagonal can then be chosen in
+\[
+ \Sp(A)=\left\{\sum_{i=1}^{n}x_i^*\otimes x_i:
+     n<\infty,\ \sum_{i=1}^{n}\norm{x_i}^2\leq 1\right\}.
+\]
+Ozawa asked whether symmetric and strong amenability are in fact
+equivalent \cite[p.~351]{Ozawa}. The same question is the implication
+(ii)$\Rightarrow$(iii) in the five-condition conjecture formulated in
+\cite[Conjecture~1.1]{AST} for separable unital $C^*$-algebras.
+
+\begin{theorem}\label{thm:main}
+For any unital complex $C^*$-algebra $A$, the following are equivalent:
+\begin{enumerate}
+\item $A$ is nuclear and has the QTS property.
+\item $A$ is symmetrically amenable.
+\item $A$ has an approximate diagonal in $\Dp(A)$.
+\item $A$ has a symmetric approximate diagonal in $\Dp(A)$.
+\end{enumerate}
+There is no restriction on the density character of $A$.
+\end{theorem}
+
+The proof depends on the following estimate, which in particular
+identifies the joint multiplication-one slice of
+$\overline{\Sp(A)}^{\,\pi}$ with the closed convex hull of unitary
+tensors.
+
+\section{A quantitative approximation lemma}
+
+\begin{lemma}\label{lem:groth}
+For $y_1,\ldots,y_N\in A$,
+\begin{equation}\label{eq:groth}
+ \pjn{\sum_{l=1}^{N}y_l^*\otimes y_l}
+ \leq
+ \norm{\sum_{l=1}^{N}y_l^*y_l}+
+ \norm{\sum_{l=1}^{N}y_ly_l^*}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $R=\sum_l y_ly_l^*$ and $C=\sum_l y_l^*y_l$.
+Haagerup's inequality \cite[Theorem~1.1]{Haagerup} applies to
+any bounded complex bilinear form $V:A\times A\to\mathbb C$.
+It provides states $\varphi_1,\varphi_2,\psi_1,\psi_2$ on $A$ such that
+\[
+ |V(a,b)|\leq\norm V
+ \bigl(\varphi_1(a^*a)+\varphi_2(aa^*)\bigr)^{1/2}
+ \bigl(\psi_1(b^*b)+\psi_2(bb^*)\bigr)^{1/2}.
+\]
+If $\norm V\leq1$, applying this to $(y_l^*,y_l)$ and using
+Cauchy--Schwarz on the finite sum yields
+\begin{align*}
+ \left|\sum_l V(y_l^*,y_l)\right|
+ &\leq \bigl(\varphi_1(R)+\varphi_2(C)\bigr)^{1/2}
+       \bigl(\psi_1(C)+\psi_2(R)\bigr)^{1/2} \\
+ &\leq \norm R+\norm C.
+\end{align*}
+The dual of the Banach projective tensor product is isometrically
+the space of bounded bilinear forms. Taking the supremum over its
+unit ball proves \eqref{eq:groth}.
+\end{proof}
+
+\begin{proposition}\label{prop:variance}
+For $D\in\Sp(A)$ one has
+\begin{equation}\label{eq:dist}
+ \dist_{\pi}(D,\Dp(A))
+ \leq\norm{1-m(D)}+\norm{1-m(\sigma D)}.
+\end{equation}
+If $\sigma D=D$, the same estimate holds with $\Dp(A)$ replaced
+by its flip-invariant subset.
+\end{proposition}
+\begin{proof}
+Write $D=\sum_i x_i^*\otimes x_i$ with
+$\sum_i\norm{x_i}^2\leq1$. Discard zero terms, set
+$p_i=\norm{x_i}^2$ and $a_i=x_i/\norm{x_i}$, and include a zero
+contraction $a_0=0$ of weight $1-\sum_i p_i$.
+Thus $\sum_i p_i=1$ and $D=\sum_i p_i a_i^*\otimes a_i$.
+
+Fix $\eta>0$. By the Russo--Dye theorem \cite[Theorem~1]{RussoDye},
+we can choose finite convex combinations
+$b_i=\sum_j q_{ij}u_{ij}$ with $q_{ij}\geq0$,
+$\sum_j q_{ij}=1$, $u_{ij}\in\Up(A)$ and $\norm{b_i-a_i}<\eta$.
+In particular $\norm{b_i}\leq1$. Define
+\[
+ D_b=\sum_i p_i b_i^*\otimes b_i,\qquad
+ E=\sum_{i,j}p_iq_{ij}u_{ij}^*\otimes u_{ij}.
+\]
+Then $E\in\Dp(A)$, $m(E)=m(\sigma E)=1$, and
+\begin{equation}\label{eq:meanerr}
+ \pjn{D_b-D}
+ \leq \sum_i p_i\norm{b_i-a_i}(\norm{b_i}+\norm{a_i})
+ \leq 2\eta.
+\end{equation}
+
+The difference $E-D_b$ is a conditional variance. More precisely,
+with $z_{ij}=\sqrt{p_iq_{ij}}(u_{ij}-b_i)$, expansion and
+$\sum_j q_{ij}(u_{ij}-b_i)=0$ give
+\begin{align}
+ E-D_b&=\sum_{i,j}z_{ij}^*\otimes z_{ij},\label{eq:variance}\\
+ \sum_{i,j}z_{ij}^*z_{ij}&=1-\sum_i p_i b_i^*b_i=1-m(D_b),\label{eq:col}\\
+ \sum_{i,j}z_{ij}z_{ij}^*&=1-\sum_i p_i b_ib_i^*=1-m(\sigma D_b).\label{eq:row}
+\end{align}
+In particular both multiplication defects are positive. Applying
+Lemma~\ref{lem:groth} to \eqref{eq:variance}, and using the
+contractivity of $m$ and $m\sigma$, we obtain
+\begin{align*}
+ \pjn{E-D}
+ &\leq \pjn{D_b-D}
+   +\norm{1-m(D_b)}+\norm{1-m(\sigma D_b)}\\
+ &\leq \norm{1-m(D)}+\norm{1-m(\sigma D)}+6\eta.
+\end{align*}
+As $\eta>0$ is arbitrary, this proves \eqref{eq:dist}.
+For symmetric $D$, replace $E$ by $(E+\sigma E)/2$.
+The flip maps $u^*\otimes u$ to the unitary tensor associated with
+$u^*$, so this average is again in $\Dp(A)$ and its distance to
+$D$ is at most that of $E$. It is symmetric as required.
+\end{proof}
+
+\begin{corollary}\label{cor:face}
+In the projective completion,
+\[
+ \overline{\Dp(A)}^{\,\pi}=
+ \{D\in\overline{\Sp(A)}^{\,\pi}: m(D)=m(\sigma D)=1\}.
+\]
+The corresponding identity holds for the flip-invariant subsets.
+\end{corollary}
+\begin{proof}
+The forward inclusion follows from $\Dp(A)\subseteq\Sp(A)$ and the
+continuity of both multiplication maps. For the reverse inclusion,
+approximate $D$ by elements of $\Sp(A)$ and use
+Proposition~\ref{prop:variance}; their two defects tend to zero.
+For symmetric $D$, average the approximating tensors with their
+flips first. The set $\Sp(A)$ is convex and is invariant under
+$\sigma$, so the symmetrized approximants remain in $\Sp(A)$.
+\end{proof}
+
+\section{The equivalence}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The equivalence (1)$\Leftrightarrow$(2) is Ozawa's theorem
+\cite[Theorem~2]{Ozawa}. Suppose (2) holds. The same theorem provides
+a symmetric approximate diagonal $(D_\alpha)$ in $\Sp(A)$.
+By Proposition~\ref{prop:variance}, given $\varepsilon>0$ we can
+choose a symmetric $E_{\alpha,\varepsilon}\in\Dp(A)$ with
+\[
+ \pjn{E_{\alpha,\varepsilon}-D_\alpha}
+ \leq 2\norm{1-m(D_\alpha)}+\varepsilon.
+\]
+Direct the pairs $(\alpha,\varepsilon)$ by increasing $\alpha$ and
+decreasing positive $\varepsilon$. The displayed bound tends to zero.
+Also $m(E_{\alpha,\varepsilon})=1$ and
+$\pjn{E_{\alpha,\varepsilon}}=1$, the latter following from the
+convex representation and contractivity of multiplication. For any
+$a\in A$,
+\begin{multline*}
+ \pjn{a\cdot E_{\alpha,\varepsilon}-E_{\alpha,\varepsilon}\cdot a}
+ \leq \pjn{a\cdot D_\alpha-D_\alpha\cdot a}\\
+ +2\norm a\pjn{E_{\alpha,\varepsilon}-D_\alpha}\longrightarrow0.
+\end{multline*}
+This proves (4), hence (3).
+
+For completeness, we verify that (3) implies (4) even if symmetry is
+not part of the definition of strong amenability. Equip
+$A\widehat{\otimes}_{\pi}A$ with the submultiplicative product
+$(x\otimes y)\star(z\otimes w)=xz\otimes wy$
+(the second factor has opposite multiplication). For $u\in\Up(A)$
+put $\Gamma(u)=u^*\otimes u$. Then
+$\Gamma(u)\star\Gamma(v)=\Gamma(vu)$, and $\sigma$ reverses
+$\star$-products. If $(F_\alpha)$ is an approximate diagonal in
+$\Dp(A)$, let $G_\alpha=F_\alpha\star\sigma F_\alpha$.
+It is a symmetric element of $\Dp(A)$. For $v\in\Up(A)$,
+\[
+ \pjn{\Gamma(v)\star F_\alpha-F_\alpha}
+ =\pjn{v^*\cdot F_\alpha-F_\alpha\cdot v^*}\longrightarrow0.
+\]
+Indeed, the first difference is the second right-multiplied by $v$,
+an isometry for the projective norm. Consequently
+\[
+ \pjn{\Gamma(v)\star G_\alpha-G_\alpha}
+ \leq\pjn{\Gamma(v)\star F_\alpha-F_\alpha}
+     \pjn{\sigma F_\alpha}\longrightarrow0.
+\]
+It follows that $\pjn{v^*\cdot G_\alpha-G_\alpha\cdot v^*}\to0$.
+The unit ball is the closed convex hull of unitaries
+\cite{RussoDye}; the uniform norm bound on $G_\alpha$ therefore
+extends centrality to every element of $A$. Its multiplication is
+exactly $1$ since $G_\alpha\in\Dp(A)$. Thus (3) implies (4).
+Finally (4) implies (2) by definition. The zero algebra, if included
+among unital algebras, is trivial.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:main} establishes the implication
+(ii)$\Rightarrow$(iii) of \cite[Conjecture~1.1]{AST} and the
+unrestricted question in \cite[p.~351]{Ozawa}. It makes no
+assertion about amenability of $\Up(A)$ in the norm topology or
+skew-amenability in the weak topology. Indeed some directions of
+the original five-condition conjecture are refuted by separate
+work of Ozawa \cite{OzawaMono}.
+\end{remark}
+
+\section{Single-exponential witnesses}
+Let
+\[
+ \E(A)=\{\exp(ih):h\in A_{\sa},\ \norm h\leq\pi\}.
+\]
+We first record the following consequence of density and convexity.
+
+\begin{lemma}\label{lem:exp}
+The norm-closed convex hull of $\E(A)$ is the closed unit ball of $A$.
+\end{lemma}
+\begin{proof}
+Use the universal representation so that $A^{**}$ is the weak
+closure of $A$. Each unitary $v\in A^{**}$ is $\exp(ih)$ for
+a self-adjoint $h\in A^{**}$ with $\norm h\leq\pi$ by bounded
+Borel functional calculus. By Kaplansky's density theorem
+\cite{Kaplansky}, there is a net $h_\beta\in A_{\sa}$ with
+$\norm{h_\beta}\leq\pi$ converging strongly to $h$.
+On this bounded family, polynomial approximation to the exponential
+on $[-\pi,\pi]$ shows that $\exp(ih_\beta)$ converges strongly to
+$v$. Uniform boundedness gives ultraweak convergence as well.
+
+Thus the weak$^*$-closed convex hull of $\E(A)$ in $A^{**}$
+contains every unitary of $A^{**}$ and hence its closed unit ball
+by Russo--Dye. If any contraction in $A$ were outside the
+norm-closed convex hull of $\E(A)$, Hahn--Banach separation by the
+real part of a functional in $A^*$ would separate the contraction
+from this hull and, by weak$^*$ continuity on $A^{**}$, from its
+weak$^*$ closure. This is impossible. The opposite inclusion is clear.
+\end{proof}
+
+\begin{corollary}
+In Theorem~\ref{thm:main}(4), the symmetric approximate diagonal
+may be chosen in
+$\co\{u^*\otimes u:u\in\E(A)\}$.
+In particular all the unitary witnesses can lie in the connected
+component of the identity.
+\end{corollary}
+\begin{proof}
+In Proposition~\ref{prop:variance}, use Lemma~\ref{lem:exp}
+to choose the unitaries $u_{ij}$ from $\E(A)$. The variance
+identities and estimates are unchanged; symmetry is retained since
+$\E(A)$ is closed under adjoints. Apply the same net argument as
+in the proof of Theorem~\ref{thm:main}.
+\end{proof}
+
+\section*{AI use declaration}
+AI systems were used substantially in developing the research and
+writing this manuscript. In Section~1 they assisted with locating
+the original problem and comparing the exact definitions in the
+primary literature. In Section~2 they contributed the mathematical
+idea of conditional unitary variance and developed its projective
+norm proof; they also checked the Haagerup--Grothendieck estimate,
+the two multiplication identities and the closed-slice consequence.
+In Section~3 they developed the transfer from Ozawa's theorem,
+checked the net argument, and supplied the explicit symmetrization
+for the alternative strong-amenability convention. In Section~4
+they developed and checked the single-exponential refinement.
+AI assistance also extended to bibliographic verification, editorial
+rewriting and typesetting. This is a private draft pending author
+review and approval; no independent human peer review or formal
+proof verification is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{AST}
+V.~Alekseev, M.~Schmidt, and A.~Thom,
+\emph{Amenability for unitary groups of $C^*$-algebras},
+accepted for M\"unster J. Math.;
+\href{https://arxiv.org/abs/2305.13181v2}{arXiv:2305.13181v2} (2024),
+Conjecture~1.1 and Section~2.1.
+\bibitem{Bunce}
+J.~Bunce,
+\emph{Characterizations of amenable and strongly amenable
+$C^*$-algebras}, Pacific J. Math. \textbf{43} (1972), 563--572.
+\bibitem{Haagerup}
+U.~Haagerup,
+\emph{The Grothendieck inequality for bilinear forms on
+$C^*$-algebras}, Adv. Math. \textbf{56} (1985), 93--116,
+\href{https://doi.org/10.1016/0001-8708(85)90026-X}{DOI}.
+\bibitem{Johnson}
+B.~E.~Johnson,
+\emph{Symmetric amenability and the nonexistence of Lie and Jordan
+derivations}, Math. Proc. Cambridge Philos. Soc. \textbf{120} (1996),
+455--473, \href{https://doi.org/10.1017/S0305004100075010}{DOI}.
+\bibitem{Kaplansky}
+I.~Kaplansky,
+\emph{A theorem on rings of operators},
+Pacific J. Math. \textbf{1} (1951), 227--232,
+\href{https://doi.org/10.2140/pjm.1951.1.227}{DOI}.
+\bibitem{Ozawa}
+N.~Ozawa,
+\emph{Dixmier approximation and symmetric amenability for
+$C^*$-algebras}, J. Math. Sci. Univ. Tokyo \textbf{20} (2013),
+349--374, \href{https://www.ms.u-tokyo.ac.jp/journal/pdf/jms200303.pdf}{journal PDF}.
+\bibitem{OzawaMono}
+N.~Ozawa,
+\emph{Amenability for unitary groups of simple monotracial
+$C^*$-algebras},
+\href{https://arxiv.org/abs/2307.08267v2}{arXiv:2307.08267v2} (2023).
+\bibitem{RussoDye}
+B.~Russo and H.~A.~Dye,
+\emph{A note on unitary operators in $C^*$-algebras},
+Duke Math. J. \textbf{33} (1966), 413--416,
+\href{https://doi.org/10.1215/s0012-7094-66-03346-1}{DOI}.
+\end{thebibliography}
+\end{document}
