@@ -1,0 +1,235 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\DeclareFontShape{OT1}{cmr}{bx}{n}{<-> cmbx10}{}
+\addtolength{\textwidth}{36pt}
+\addtolength{\oddsidemargin}{-18pt}
+\addtolength{\evensidemargin}{-18pt}
+\addtolength{\textheight}{36pt}
+\addtolength{\topmargin}{-12pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\GL}{\mathrm{GL}}
+\newcommand{\cb}{\mathrm{cb}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Faces}{\operatorname{Face}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathbf G}
+\title[Valuation combinations and finite adeles]{Unbounded valuation combinations and the bounded cohomology of finite adelic groups}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{Primary 20J06; Secondary 20G30, 20E42, 11R56}
+\keywords{Bounded cohomology, restricted product, Euclidean building, nerve, valuation}
+\begin{document}
+\begin{abstract}
+Monod asked whether a nonzero real linear combination of the determinants of two prime-adic valuations of $x$ and $1-x$ is unbounded on $\Q\setminus\{0,1\}$, allowing an arbitrary coefficient family. We prove this by extending the flatmate method for local building groups to an infinite restricted product. The key is to synchronize the finitely many marked isomorphism types of local apartment nerves, thereby obtaining finite contractible extensions with size independent of the number of places involved. This yields continuous bounded acyclicity of the finite adelic group of a connected simply connected almost simple group over a global field. Together with Monod's adelic restriction theorem it gives the comparison with the Archimedean factors in every degree. The valuation result then follows from the projective-line cocycle and an elementary induction on primes.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For distinct rational primes $p<q$, let $v_p$ denote the valuation with $v_p(p)=1$ and put
+\[
+ D_{p,q}(x)=v_p(x)v_q(1-x)-v_q(x)v_p(1-x),
+ \qquad x\in\Q\setminus\{0,1\}.
+\]
+In Question~1.3 of \cite{Monod2004}, repeated as Problem~R in \cite{Monod2006}, Monod asked if every nonzero linear combination of these functions is unbounded. The coefficients may be an arbitrary family, since at each rational argument the sum is finite. The sign convention for both valuations is reversed in \cite{Monod2006}, which leaves $D_{p,q}$ unchanged.
+
+\begin{theorem}\label{thm:valuation}
+Let $(\alpha_{p,q})_{p<q}$ be any family of real numbers. If it is not identically zero, then
+\[
+ \sup_{x\in\Q\setminus\{0,1\}}
+ \left|\sum_{p<q}\alpha_{p,q}D_{p,q}(x)\right|=\infty .
+\]
+\end{theorem}
+
+The cohomological result used to prove this is as follows. Throughout, $H_{\cb}^*$ means continuous bounded cohomology with trivial real coefficients for locally compact groups, and $H_b^*$ is bounded cohomology for discrete groups. A locally compact group is called boundedly acyclic here if $H_{\cb}^j=0$ for all $j>0$.
+
+\newpage
+\begin{theorem}\label{thm:adelic}
+Let $K$ be a global field and let $\G$ be a connected simply connected almost $K$-simple algebraic group. The finite adelic group $\G(\A_{K,f})$ is boundedly acyclic. If
+\[
+ G_\infty=\prod_{v\mid\infty}\G(K_v)
+\]
+(with the empty product interpreted as the trivial group), then projection and restriction induce canonical isomorphisms
+\[
+ H_{\cb}^j(G_\infty;\R)\longrightarrow H_b^j(\G(K);\R),
+ \qquad j\geq0.
+\]
+\end{theorem}
+In particular, $\G(K)$ is boundedly acyclic when $K$ is a global function field. For a number field this identifies its bounded cohomology with that of its Archimedean factors; it does not compute the latter in general.
+
+Monod's adelic restriction theorem \cite[Corollary~1.14]{Monod2010} already provides the isomorphism from the full adelic group to the rational points, in every degree. The remaining task is to remove the entire finite adelic factor. The local theorem of Bucher and Monod \cite{BucherMonod} treats $\SL_2$ over non-Archimedean local fields. Monod's flatmate theorem \cite[Theorem~A]{MonodFlat} treats general local algebraic groups; its arithmetic comparisons in Theorem~D$^{\rm bis}$ concern finite sets of places. Degree two of the infinite non-Archimedean restricted product was already treated in \cite[Proposition~5.4.1]{BurgerMonod}. Our argument does not infer bounded acyclicity of an infinite union from bounded acyclicity of its finite subproducts. Instead, we establish a uniform extension bound for the nerves of their restricted-product apartment covers.
+
+\section{A synchronization lemma for nerves}
+For a cover $\F$ by nonempty subsets of a set, its nerve has the members of $\F$ as vertices, with simplices the finite nonempty families having nonempty intersection. We first record a fact about finite simplicial complexes. Given $C_1,\dots,C_M$, their categorical simplicial product has vertices $\prod_t V(C_t)$; a nonempty finite subset is a simplex precisely when its projection into each $C_t$ is a simplex.
+
+\begin{lemma}\label{lem:product}
+A finite categorical simplicial product of nonempty contractible finite simplicial complexes is contractible.
+\end{lemma}
+\begin{proof}
+Write $P$ for the product, and $\Faces(C)$ for the poset of nonempty faces ordered by inclusion. Projection to coordinate faces defines a monotone map
+\[
+ p:\Faces(P)\longrightarrow\prod_t\Faces(C_t).
+\]
+The monotone map $s$ in the reverse direction takes a tuple of faces to its full Cartesian product. We have $ps=\mathrm{id}$ and $\sigma\subseteq sp(\sigma)$ for every face $\sigma$. The order complexes of $\Faces(P)$ and $\prod_t\Faces(C_t)$ are therefore homotopy equivalent, by the order homotopy between comparable monotone maps.
+
+For finite posets, realization of the order complex of the product is homeomorphic to the product of their order-complex realizations. Indeed, the coordinate map sends a barycentric probability distribution on a chain to its marginal distributions. Its inverse is obtained by dividing $[0,1]$ into intervals with the successive weights of each marginal in increasing chain order, using the common refinement of all those subdivisions, and taking the tuple of labels on each refined interval. These labels form a chain in the product poset and the refined interval lengths are its weights. This gives a continuous bijective coordinate map between compact Hausdorff spaces. The factor order complexes are barycentric subdivisions of the contractible $C_t$, proving the claim.
+\end{proof}
+
+\begin{lemma}[Finite synchronization]\label{lem:sync}
+Let $X_i$ be pointed sets with base points $x_i^0$ and covers $\F_i$ by nonempty subsets. Suppose that for each $n\geq1$ there is $b(n)\geq n$, independent of $i$, such that every nonempty family of at most $n$ members of $\F_i$ extends to a family of at most $b(n)$ members with contractible nerve.
+
+Let $X$ be the set of arrays $x=(x_i)$ with $x_i=x_i^0$ except at finitely many indices. Cover it by all sets
+\[
+ A=\{x\in X:x_i\in A_i\text{ for all }i\},
+ \qquad A_i\in\F_i,
+\]
+where $A_i\ni x_i^0$ at all but finitely many indices. Every nonempty family of at most $n$ members of this cover $\F$ extends to a family with contractible nerve on at most
+\[
+ B(n)=b(n)^{\displaystyle\sum_{m=1}^{b(n)}2^{2^m}m^n}
+\]
+vertices.
+\end{lemma}
+\begin{proof}
+Every such array of sets gives a nonempty member of the cover. Moreover, its projection to coordinate $i$ is exactly $A_i$: to realize a given point of $A_i$, choose the defaults at the other coordinates where they are allowed, and points of the remaining sets (only finitely many). In particular, distinct arrays give distinct members of the cover.
+
+Fix $n$ members $A^1,\ldots,A^n$ (repeating members if necessary). At each coordinate $i$, let $L_i$ be an extension of the distinct local members $A_i^1,\ldots,A_i^n$ whose nerve $C_i'$ is contractible and has at most $b(n)$ vertices. Outside a finite exceptional set all the original local members contain $x_i^0$; at these coordinates take $L_i$ to be precisely the original distinct members, so its nerve is a simplex.
+
+Mark every $C_i'$ by the ordered list of $n$ original vertices, including repetitions. There are only finitely many isomorphism types of such marked complexes: their number is bounded by
+\[
+ M(n)=\sum_{m=1}^{b(n)}2^{2^m}m^n.
+\]
+Indeed, $2^{2^m}$ bounds the number of families of subsets of an $m$-element vertex set, and there are $m^n$ marked lists. Choose representatives $C_t$ of the types occurring, $1\leq t\leq M\leq M(n)$, and a marked isomorphism $\theta_i:C_t\to C_i'$ at every coordinate of type $t$.
+
+For any selection of one vertex $c_t\in V(C_t)$ per type, define a new member of $\F$ by choosing $A_i=\theta_i(c_t)$ at every coordinate of type $t$. It is allowed because every local member of $L_i$ contains the default outside the fixed exceptional set. There are at most $b(n)^M$ different members obtained this way. They include the original $A^j$, by selecting the $j$-th mark in every type.
+
+A family of the new members intersects if and only if the projected local families intersect at every coordinate. The reverse direction holds since the defaults give a simultaneous intersection point outside the exceptional set, leaving only finitely many choices. Hence the nerve of these members is exactly the categorical simplicial product of the $C_t$. By Lemma~\ref{lem:product} it is contractible, with the claimed size bound.
+\end{proof}
+
+Recall that the flatmate complex of a cover consists of finite subsets of the underlying set contained in one cover member. By \cite[Theorem~2.1]{MonodFlat}, the finite extension property in Lemma~\ref{lem:sync} implies uniform acyclicity of the nerve: its augmented real simplicial chain complex has a contracting homotopy bounded in each degree for the $\ell^1$ norms. By \cite[Corollary~3.2]{MonodFlat}, the corresponding flatmate complex is uniformly acyclic as well. This is the only place where quantitative information about the number of local apartment nerves is needed. The bound $B(n)$ has no dependence on the number of coordinates.
+
+\section{Restricted products of building groups}
+We apply the synchronization lemma with the local apartment covers.
+
+\begin{theorem}\label{thm:building}
+Let $G_i$ be a countable family of locally compact second countable groups acting continuously, properly and strongly transitively on locally finite irreducible simplicial Euclidean buildings $X_i$. Rank-zero singleton buildings with compact $G_i$ are allowed. Suppose the numbers of chambers in the spherical Coxeter complexes of the positive-rank buildings have a finite common upper bound. For a vertex $x_i^0$, let $U_i=(G_i)_{x_i^0}$. Then
+\[
+ H_{\cb}^j\left(\prod_i'(G_i,U_i);\R\right)=0
+ \qquad(j>0).
+\]
+The same conclusion holds if the reference compact open subgroups are changed at finitely many coordinates.
+\end{theorem}
+\begin{proof}
+Let $G$ be the restricted product. It is locally compact and second countable, since it is a countable increasing union of open groups each a finite product of locally compact second countable factors times a countable product of compact second countable groups. We work with the discrete set $X$ of restricted arrays of vertices. It is countable: each locally finite connected simplicial building has a countable vertex set. The $G$-action on $X$ is continuous and proper. Indeed, for every $x\in X$ its stabilizer is exactly $\prod_i(G_i)_{x_i}$, a compact open subgroup because it equals $\prod_i U_i$ outside the finite support of $x$. Tuple stabilizers are compact open as well.
+
+Let $\F_i$ be the family of vertex sets of local apartments. The finite extension bound for these nerves follows from \cite[Proposition~3.1 and Theorem~3.5]{MonodFlat}: a finite family of $n$ apartments extends to one of at most $(k_i+1)n$ apartments with contractible nerve, where $k_i$ is the spherical chamber count. This statement applies also to the vertex nerves, since apartment intersections are convex subcomplexes and have a vertex whenever nonempty. Rank zero gives a singleton cover. The bound is uniform by hypothesis.
+
+Use Lemma~\ref{lem:sync} with these covers. The restricted array cover $\F$ is $G$-invariant, since $g_i$ fixes $x_i^0$ for all but finitely many $i$. Flatmate tuples are precisely the tuples whose entries have coordinates lying in some common apartment at every place: outside their finite combined support, all entries equal $x_i^0$, and any apartment through that vertex will do. Their simplicial complex is uniformly acyclic.
+
+We use the bounded cochain comparison in \cite[proof of Theorem~B, pp.~17--18]{MonodFlat}, now on $X$. Duality from the bounded chain contraction makes the augmented bounded alternating cochains on flatmate tuples a strong resolution of $\R$. Each such cochain module is relatively injective. More explicitly, the corresponding (ordered) tuple sets are countable discrete $G$-sets with compact open stabilizers. Counting measure gives a quasi-invariant measure class, and every orbit is an amenable $G$-space, since its stabilizer is compact. The $L^\infty$-module of the disjoint union is relatively injective by \cite[Theorem~4.5.2]{MonodBook}; equivalently one can use the bounded product of the relatively injective orbit modules. Antisymmetrization is a norm-one equivariant projection onto the alternating submodule. Thus the invariant alternating cochains compute $H_{\cb}^*(G;\R)$ by \cite[Theorem~7.2.1]{MonodBook}. This uses the strong resolution comparison in the locally compact group setting, not a discrete-group replacement of $G$.
+
+Choose an apartment $E_i$ through $x_i^0$ in each building and let $E\subset X$ consist of the restricted arrays of vertices in those apartments. Write $N_i$ for the setwise stabilizer of $E_i$, and $N=G\cap\prod_i N_i$. The latter is closed, and is the restricted product of the $N_i$ relative to $N_i\cap U_i$. The action of $N_i$ on its apartment has compact kernel by properness; its image is a discrete subgroup of the automorphism group of a Euclidean Coxeter complex and thus virtually abelian. In rank zero $N_i$ is compact. Therefore all $N_i$ are amenable, and so is $N$. Indeed, the increasing open subgroups obtained by allowing finitely many unrestricted factors are products of finitely many amenable groups with a compact group. Amenability of their union follows from the fixed-point characterization: for a continuous affine action on a compact convex set, their fixed-point sets have the finite intersection property. The group $N$ acts properly on the discrete set $E$, as its stabilizers are intersections with compact open stabilizers in $G$.
+
+Every finite tuple in $E$ is a flatmate tuple. The full simplex cochain complex on $E$ gives, by the same resolution comparison, the continuous bounded cohomology of $N$ on taking invariants. Its chain contraction is the ordinary contraction to a vertex. Restriction of cochains is an isometric bijection
+\[
+ C^\bullet_{\rm alt,b}(X_{\F})^G
+ \ \longrightarrow\ C^\bullet_{\rm alt,b}(E)^N ,
+\]
+where the left denotes alternating cochains on flatmate tuples. To prove injectivity, move any flatmate tuple into $E$: in finitely many coordinates containing its support, use apartment transitivity, and elsewhere use the identity. To prove surjectivity it suffices to show that two tuples in $E$ in the same $G$-orbit lie in the same $N$-orbit. Suppose $g\in G$ sends one to the other. Locally the input tuple lies in $E_i\cap g_i^{-1}E_i$. Strong transitivity supplies an element mapping $E_i$ onto $g_i^{-1}E_i$ and fixing this intersection pointwise (\cite[Proposition~6.6]{AbramenkoBrown}, as used in \cite[proof of Theorem~B]{MonodFlat}). Composing it with $g_i$ gives a member of $N_i$ agreeing on the tuple. Only coordinates where one of the two tuples differs from the default need this operation; use the identity elsewhere. The resulting element of $N$ realizes the same tuple map. This proves the orbit assertion and allows an $N$-invariant bounded alternating cochain to be extended uniquely by $G$-invariance. Restriction commutes with the coboundary.
+
+It follows that $H_{\cb}^j(G;\R)\cong H_{\cb}^j(N;\R)=0$ for $j>0$, by amenability. A finite change of the reference subgroups does not change the restricted product topology or group. 
+\end{proof}
+
+\begin{remark}
+The full vertex stabilizers in Theorem~\ref{thm:building} are important. Arbitrary smaller compact open reference groups at infinitely many coordinates need not give a compact stabilizer on $X$. Also, merely fixing one apartment at almost every coordinate would not give the invariant cover used here. We require containment of the reference vertex, not equality to a reference apartment.
+\end{remark}
+
+\section{Global groups}
+\begin{proof}[Proof of Theorem~\ref{thm:adelic}]
+At each finite place $v$, the semisimple simply connected group $\G_{K_v}$ is a direct product of simply connected almost $K_v$-simple factors. This is the usual decomposition into Galois orbits of absolute simple factors; the multiplication map is an isomorphism because the group is simply connected. The anisotropic factors are compact. The isotropic factors act properly and strongly transitively on their irreducible locally finite Bruhat--Tits buildings. These are standard properties of the building of a semisimple simply connected group over a non-Archimedean local field (see \cite[Sections~1.12, 3.1.1 and 3.8]{Tits}; cf. \cite[proof of Theorem~A, p.~19]{MonodFlat}). Properness uses the compact vertex stabilizers, with finite centre in the semisimple case. Each compact anisotropic factor may be assigned a singleton building.
+
+At almost all finite places, the integral subgroup defining the adelic restricted product is the full stabilizer of a hyperspecial vertex, by the integral model description (\cite[Sections~3.8.1 and 3.9.1]{Tits}). The vertex and its stabilizer split across the irreducible factors. At the finitely many other places we may replace the original compact open subgroups by vertex stabilizers without changing the adelic restricted product. Upon indexing the factors at all finite places separately, this is the group of Theorem~\ref{thm:building}. There is a uniform bound on the spherical chamber counts, since the absolute root datum of the fixed global group bounds the relative ranks and only finitely many spherical Coxeter types of bounded rank occur. This proves bounded acyclicity of $\G(\A_{K,f})$. In particular, for $\SL_2(\Q_p)$ one can use the standard lattice-class vertex of its tree, with full stabilizer $\SL_2(\Z_p)$.
+
+The adelic decomposition is $\G(\A_K)=G_\infty\times\G(\A_{K,f})$. Projection onto the first factor induces an isomorphism in continuous bounded cohomology in all degrees by the product comparison for an acyclic factor (\cite[Propositions~12.2.1 and 12.2.2(ii)]{MonodBook}; see its application in \cite[proof of Theorem~D$^{\rm bis}$]{MonodFlat}). In this case the cohomology of the finite factor is Hausdorff, being $\R$ in degree zero and zero in positive degrees; the product spectral sequence has only one nonzero row. Finally, the restriction
+\[
+ H_{\cb}^j(\G(\A_K);\R)\longrightarrow H_b^j(\G(K);\R)
+\]
+is an isomorphism in every degree by \cite[Corollary~1.14]{Monod2010}. Their composition is the asserted canonical isomorphism.
+\end{proof}
+
+\begin{corollary}\label{cor:GL}
+$H_b^3(\GL_2(\Q);\R)=0$.
+\end{corollary}
+\begin{proof}
+Theorem~\ref{thm:adelic} for $\SL_2$ over $\Q$ identifies $H_b^3(\SL_2(\Q);\R)$ with $H_{\cb}^3(\SL_2(\R);\R)$, which vanishes by \cite[Theorem~1.5]{BurgerMonodSL2}; see also \cite[Theorem~1.2]{Monod2004}. Since $\SL_2(\Q)$ is a normal subgroup of $\GL_2(\Q)$ with abelian determinant quotient, restriction to it is injective by coamenability \cite[Proposition~8.6.6]{MonodBook}. 
+\end{proof}
+
+\section{The valuation problem}
+\begin{proof}[Proof of Theorem~\ref{thm:valuation}]
+Let $V=\bigoplus_p\R e_p$ over rational primes, and $\nu(r)=(v_p(r))_p\in V$ for $r\in\Q^\times$. The coefficients determine an alternating bilinear form $B$ on $V$ by $B(e_p,e_q)=\alpha_{p,q}$ for $p<q$. No convergence assumption is required. Set
+\[
+ f(x)=B(\nu(x),\nu(1-x))\qquad (x\in\Q\setminus\{0,1\}).
+\]
+We show that boundedness forces $B=0$.
+
+First, $f(1-x)=-f(x)$ and $f(x^{-1})=-f(x)$, using $\nu(-1)=0$. For distinct $x,y\in\Q\setminus\{0,1\}$ we have the five-term identity
+\begin{equation}\label{eq:five}
+ f(x)-f(y)+f(y/x)
+ -f\left(\frac{1-x^{-1}}{1-y^{-1}}\right)
+ +f\left(\frac{1-x}{1-y}\right)=0.
+\end{equation}
+For verification, write $a=\nu(x)$, $b=\nu(y)$, $c=\nu(1-x)$, $d=\nu(1-y)$ and $e=\nu(x-y)$. The left side of \eqref{eq:five} is
+\begin{align*}
+ &B(a,c)-B(b,d)+B(b-a,e-a)\\
+ &\quad-B(c+b-a-d,e-a-d)+B(c-d,e-d).
+\end{align*}
+All terms cancel by bilinearity and antisymmetry.
+
+For four distinct points of $\PP^1(\Q)$, define their cross ratio $r$ to be the image of the fourth point under the projectivity taking the first three to $\infty,0,1$. Define the homogeneous $3$-cochain $C$ by $f(r)$ on distinct points and by zero on repetitions. It is alternating, since adjacent swaps transform $r$ to either $1/r$ or $1-r$, and $\GL_2(\Q)$-invariant. It is a cocycle: for five distinct points normalize to $(\infty,0,1,x,y)$. The cross ratios of the first two omission terms are respectively $x(y-1)/(y(x-1))$ and $(y-1)/(x-1)$, the reciprocals of the fourth and fifth arguments in \eqref{eq:five}. Using $f(r^{-1})=-f(r)$, the coboundary equals the left side of \eqref{eq:five}, hence is zero. For repetitions the alternating coboundary is zero.
+
+If $f$ is bounded, this is a bounded alternating invariant cocycle. The action on $\PP^1(\Q)$ is transitive with amenable stabilizers (conjugates of the upper triangular group); tuple stabilizers are amenable as subgroups. The augmented full-simplex resolution of bounded alternating cochains therefore computes $H_b^*(\GL_2(\Q);\R)$ on taking invariants, as in \cite[Proposition~4.1]{Monod2004}. Corollary~\ref{cor:GL} says its third cohomology vanishes. Moreover, every invariant alternating cochain on triples is zero since the group acts transitively on ordered triples of distinct points, including all permutations of each triple. Thus $C$ is identically zero and evaluation at $(\infty,0,1,x)$ gives
+\begin{equation}\label{eq:Steinberg}
+ B(\nu(x),\nu(1-x))=0
+ \qquad(x\in\Q\setminus\{0,1\}).
+\end{equation}
+
+Here is a direct arithmetic argument that \eqref{eq:Steinberg} eliminates every coefficient. Induct on the larger prime $q$, assuming $B(e_p,e_{p'})=0$ whenever $p,p'<q$, which is vacuous at the first prime. Define
+\[
+ \lambda(a)=B(e_q,\nu(a))\qquad(1\leq a<q).
+\]
+For $a,b$ in this range write $ab=kq+r$ with $0\leq k<q$ and $1\leq r<q$. If $k=0$, additivity of valuations gives $\lambda(r)=\lambda(a)+\lambda(b)$. Otherwise apply \eqref{eq:Steinberg} to $z=kq/(ab)\in(0,1)$:
+\begin{align*}
+ 0&=B(\nu(k)+e_q-\nu(a)-\nu(b),
+           \nu(r)-\nu(a)-\nu(b))\\
+  &=\lambda(r)-\lambda(a)-\lambda(b).
+\end{align*}
+Every prime factor of $a,b,k,r$ is smaller than $q$, so the other pairings vanish by the induction hypothesis. Thus $\lambda$ is a homomorphism from $(\Z/q\Z)^\times$ to $(\R,+)$. This finite group has no nonzero real homomorphism. In particular, $B(e_q,e_p)=0$ for every $p<q$. Induction gives $B=0$ on $V$ and hence all coefficients vanish. Taking the contrapositive finishes the proof.
+\end{proof}
+
+\section*{AI use declaration}
+This manuscript was developed through an AI-assisted mathematical research and drafting workflow. AI materially contributed to the finite synchronization argument in Section~2, the transfer to restricted products and the adelic comparison in Sections~3--4, the valuation proof in Section~5, and the exposition and reference checks throughout. The cited local, resolution and arithmetic comparison theorems are attributed to their original authors. The proofs are ordinary mathematical proofs and have not been formally verified. Independent expert review and the named author's final human verification are pending.
+
+\begin{thebibliography}{99}
+\bibitem{AbramenkoBrown} P. Abramenko and K. S. Brown, \emph{Buildings: Theory and Applications}, Graduate Texts in Mathematics 248, Springer, New York, 2008.
+\bibitem{BucherMonod} M. Bucher and N. Monod, The bounded cohomology of $\mathrm{SL}_2$ over local fields and $S$-integers, \emph{Int. Math. Res. Not. IMRN} (2019), no.~6, 1601--1611, \href{https://doi.org/10.1093/imrn/rnx096}{doi:10.1093/imrn/rnx096}.
+\bibitem{BurgerMonod} M. Burger and N. Monod, Continuous bounded cohomology and applications to rigidity theory, \emph{Geom. Funct. Anal.} \textbf{12} (2002), 219--280.
+\bibitem{BurgerMonodSL2} M. Burger and N. Monod, On and around the bounded cohomology of $\mathrm{SL}_2$, in \emph{Rigidity in Dynamics and Geometry}, Springer, Berlin, 2002, 19--37.
+\bibitem{MonodBook} N. Monod, \emph{Continuous Bounded Cohomology of Locally Compact Groups}, Lecture Notes in Mathematics 1758, Springer, Berlin, 2001.
+\bibitem{Monod2004} N. Monod, Stabilization for $\mathrm{SL}_n$ in bounded cohomology, in \emph{Discrete Geometric Analysis}, Contemp. Math. 347, Amer. Math. Soc., Providence, RI, 2004, 191--202. \href{https://egg.epfl.ch/~nmonod/articles/stable.pdf}{Author's version}.
+\bibitem{Monod2006} N. Monod, An invitation to bounded cohomology, in \emph{Proceedings of the International Congress of Mathematicians, Madrid 2006}, vol.~II, European Mathematical Society, Z\"urich, 2006, 1183--1211. \href{https://www.epfl.ch/labs/egg/wp-content/uploads/2020/06/icm.pdf}{Author's version}.
+\bibitem{Monod2010} N. Monod, On the bounded cohomology of semi-simple groups, $S$-arithmetic groups and products, \emph{J. Reine Angew. Math.} \textbf{640} (2010), 167--202. \href{https://www.epfl.ch/labs/egg/wp-content/uploads/2020/06/vt.pdf}{Author's final version}.
+\bibitem{MonodFlat} N. Monod, Flatmates and the bounded cohomology of algebraic groups, \href{https://arxiv.org/abs/2407.01709v3}{arXiv:2407.01709v3}, 15 June 2026; accepted by \emph{Annals of Mathematics}, 27 April 2026.
+\bibitem{Tits} J. Tits, Reductive groups over local fields, in \emph{Automorphic Forms, Representations and $L$-Functions, Part 1}, Proc. Sympos. Pure Math. 33, Amer. Math. Soc., Providence, RI, 1979, 29--69.
+\end{thebibliography}
+\end{document}
