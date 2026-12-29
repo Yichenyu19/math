@@ -1,0 +1,363 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\conv}{\xrightarrow{\ d\ }}
+\title[Scaling limits of graphic sequences]{Brownian scaling and edge-count limits for uniformly random graphic sequences}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{05C07, 60F17, 60F05, 60G50}
+\keywords{Graphic sequence, integrated random walk, Kolmogorov meander, Brownian bridge, local limit theorem}
+\hypersetup{pdftitle={Brownian scaling and edge-count limits for uniformly random graphic sequences},pdfauthor={Zhen Wang}}
+\emergencystretch=3em
+\input{glyphtounicode}\pdfgentounicode=1
+\begin{document}
+\begin{abstract}
+We prove the uniform functional limit conjectured by Balister, Donderwinkel, Groenland, Johnston and Scott for the nonincreasing degree sequence sampled uniformly from all graphic sequences of length $n$. The limiting profile is obtained by folding two independent processes: a variance-$1/2$ Brownian motion and the velocity of a Kolmogorov meander with its terminal velocity pinned to zero. We specify the pin by an ordinary density tilt and an integrated Brownian-bridge survival event. The graph parity condition is handled by a pathwise involution before imposing survival on the terminal segment. We also prove uniform Gaussian tail bounds, convergence of polynomial-growth moments, a quenched local central limit theorem for the number of edges, and the functional limit under conditioning on any fixed central edge count. These results concern uniform sequences, not uniform labeled graphs.
+\end{abstract}
+\maketitle
+
+\section{Statements and limiting processes}
+A graphic sequence is an integer sequence
+$n-1\ge d_1\ge\cdots\ge d_n\ge0$ which is the degree sequence of a simple graph on $n$ vertices. We give each distinct sequence the same probability. Let $d=(d_{n,i})_{i=1}^n$ have this law, and set
+\begin{gather*}
+ F_n(t)=\frac{d_{n,\max(1,\lfloor nt\rfloor)}-(1-t)n}{\sqrt n},
+ \qquad 0\le t\le1,\\
+ E_n=\frac12\sum_{i=1}^n d_{n,i},\qquad c_n=\frac{n(n-1)}4 .
+\end{gather*}
+The value at $0$ is defined by the first entry. Write $\widetilde F_n$ for linear interpolation of the values at $i/n$, $1\le i\le n$, and of $F_n(0)$.
+The enumeration of these sequences by Balister, Donderwinkel, Groenland, Johnston and Scott \cite{BDGJS} uses a lattice-path representation and integrated lazy random walks. Their Conjecture 6.2 (p.~4658) asks for a continuous limit in the uniform topology and suggests a conditioned Brownian bridge, alternatively a folded pair of paths. We give both descriptions, with the zero-probability conditioning interpreted as a limit. The same paper's Conjecture 6.1 on persistence is different and is proved by I\v{l}kovi\v{c} and Yan \cite{IY}; it is not a result of this paper.
+
+Fix $\sigma^2=1/2$. The length-$b$ Kolmogorov meander $(X,V)$ of diffusivity $\sigma^2$ is the limit, as $a\downarrow0$, of the process
+\[
+ V(t)=\sigma B(t),\qquad X(t)=a+\int_0^t V(u)\,du
+\]
+conditioned to have positive first coordinate until $b$. Its construction and the associated integrated-walk invariance principle are due to B\"ar, Duraj and Wachtel \cite{BDW}. Its terminal area is positive almost surely. For $0<b<1$ construct a probability law $(X^*,V^*)$ as follows. First sample the length-$b$ meander, with terminal state $(a,v)$. Give the path weight
+\[
+ g_{1-b}(v)=\frac{\exp(-v^2/[2\sigma^2(1-b)])}
+ {\sqrt{2\pi\sigma^2(1-b)}} .
+\]
+Concatenate an independent variance-$\sigma^2$ Brownian velocity bridge from $v$ to $0$ on $[b,1]$, together with its integral starting at $a$. Retain only paths whose latter area is positive on $[b,1]$, and normalize by the expected retained weight. This positive finite normalization follows because $a>0$ and every continuous velocity path sufficiently near a chosen path from $v$ to zero that stays area-positive has positive bridge probability. We show below that the law is independent of $b$.
+
+Let $M$ be independent Brownian motion of variance rate $1/2$. Define the folding
+\begin{equation}\label{eq:fold}
+ \mathcal D(v,m)(t)=
+ \begin{cases}
+   -v(2t)-m(2t),&0\le t\le 1/2,\\
+   v(2-2t)-m(2-2t),&1/2\le t\le1.
+ \end{cases}
+\end{equation}
+The fold is continuous as a function of time when $v,m$ are continuous and $v(1)=0$.
+
+\begin{theorem}\label{thm:main}
+For the uniform graphic-sequence law,
+\begin{gather*}
+ \widetilde F_n\conv D=\mathcal D(V^*,M)
+ \quad\text{in } C([0,1]),\\
+ \norm{F_n-\widetilde F_n}_\infty\longrightarrow0
+ \quad\text{in probability}.
+\end{gather*}
+The limiting law is equivalently that of a variance-rate $2$ Brownian bridge $Q$ on $[0,1]$, conditioned by
+\[
+ a+\int_0^t[Q(1-u)-Q(u)]\,du>0
+ \quad(0\le t\le1/2)
+\]
+and then taking $a\downarrow0$. Thus both characterizations in Conjecture 6.2 hold in this specified limiting sense. There are absolute $C,c>0$ with
+\[
+ \PP\{\norm{F_n}_\infty>R\}\le C e^{-cR^2}\qquad(R\ge1).
+\]
+In particular the convergence holds for expectations of every continuous functional of at most polynomial growth in the supremum norm (using the continuous interpolation).
+\end{theorem}
+
+Let $\varphi_v$ denote the centered normal density of variance $v>0$. In the proof there is a lazy walk $Y$ encoding the difference of the two paths. The edge count satisfies a stronger local limit than its marginal central limit theorem.
+
+\begin{theorem}\label{thm:edge}
+Under the same law,
+\begin{equation}\label{eq:qllt}
+ \EE\left[\sup_{e\in\Z}\left|
+ n^{3/2}\PP(E_n=e\mid Y)-
+ \varphi_{1/24}\left(\frac{e-c_n}{n^{3/2}}\right)
+ \right|\right]\longrightarrow0 .
+\end{equation}
+Consequently $(E_n-c_n)/n^{3/2}\conv N(0,1/24)$ with all finite moments, and the same local limit holds without conditioning on $Y$. The centered total degree has limiting variance $1/6$ on the $n^{3/2}$ scale.
+\end{theorem}
+
+\begin{theorem}\label{thm:fixed}
+Let $e_n\in\Z$ satisfy $(e_n-c_n)/n^{3/2}\to x\in\R$. The set of graphic sequences with exactly $e_n$ edges is nonempty for all large $n$. Under its uniform law the conclusions on functional and polynomial-growth moment convergence in Theorem~\ref{thm:main} hold with the limit
+\[
+ D_x=\mathcal D(V^*,M_x),\qquad
+ M_x(s)=M(s)+(3s-\tfrac32s^2)
+ \left(-2x-\int_0^1 M(u)\,du\right).
+\]
+Here $V^*$ is unchanged, independent of $M_x$. Uniform Gaussian tails hold for $\norm{F_n}_\infty$ in this central regime, with constants allowed to depend on the sequence of centered edge counts.
+\end{theorem}
+
+The closely related scaling theorem of Donderwinkel and Kolesnik \cite[Theorem 5, Section 7]{DK} concerns uniformly sampled tournament score sequences, whose total score is fixed and whose integrated-walk limit has both coordinates pinned. The present graphic model requires only a terminal velocity pin and an even-area constraint; its separate midpoint produces an additional independent Brownian component. The horizontal-step time change below is of the same geometric kind as in \cite{DK}. The enumeration results of \cite{BDGJS,BDK} are inputs or adjacent work, not claimed here.
+
+\section{Exact encoding and conditional law}\label{sec:encoding}
+We use the deterministic path bijection in \cite[Lemma 2.2 and Section 2.1]{BDGJS}. A nonincreasing sequence with entries in $[0,n-1]$ has a right/down path $P$ from $(0,n-1)$ to $(n,0)$; the $i$th right step starts at $(i-1,d_{n,i})$. Split it at its unique diagonal vertex, which occurs at step $n-1$. The prefix forms a path $W$, after adding a final down step. Reverse and interchange the coordinates of the suffix, shifting the second coordinate by $-1$. This makes another path $W'$ of length $n$ from $(0,n-1)$, with the same terminal vertex as $W$. The first $N=n-1$ steps of both paths can be chosen as independent fair signs: $Z_i=+1$ denotes a down step of $W$, and $Z_i'=-1$ denotes a down step of $W'$. Write
+\begin{gather*}
+ U_i=\frac{Z_i+Z_i'}2,\qquad B_i=\frac{Z_i-Z_i'}2,\\
+ Y_k=\sum_{i=1}^k U_i,\quad M_k=\sum_{i=1}^k B_i,\quad
+ A_k=\sum_{i=1}^k Y_i.
+\end{gather*}
+(The notation $M_k$ here denotes the discrete midpoint.) The pairs of signs before imposing constraints are equiprobable. The law of $U_i$ is $(-1,0,1)$ with probabilities $(1/4,1/2,1/4)$.
+
+The exact condition giving a graphic sequence is
+\begin{equation}\label{eq:event}
+ \cG_N=\{A_k\ge0\ (1\le k\le N),\quad
+ Y_N\in\{0,-1\},\quad A_N\equiv0\pmod2\}.
+\end{equation}
+Indeed, the two paths close at step $n$, with $Z_n=1$ and $Y_n=0$, so $Y_N$ must be $0$ or $-1$ and the last $Z_n'$ is uniquely determined. For arbitrary first-step pairs satisfying this endpoint constraint, the inverse path construction gives one nonincreasing sequence. The area positivity and parity are exactly the dominating and even-degree-sum criteria under the deterministic reformulation of \cite[Steps 3--5 and (2.3)]{BDGJS}. This also fixes the sign in the last sentence of Step 6, where $\{0,1\}$ is printed rather than $\{0,-1\}$. This argument works with counting measure on sequences, without weighting by their numbers of graph realizations.
+
+Put $\cE_k=\{A_j\ge0,\ 1\le j\le k\}$. We need the following known estimates:
+\begin{equation}\label{eq:rates}
+ \PP(\cG_N)\asymp N^{-3/4},\qquad
+ \PP(\cE_k)\le C(k+1)^{-1/4}.
+\end{equation}
+For the first, the conditional persistence and parity estimates of \cite[Proposition 3.1 and Lemma 3.2]{BDGJS}, together with $\PP(Y_N\in\{0,-1\})\sim2/\sqrt{\pi N}$, give the result. The second follows from the integrated-walk exit theorem of Denisov and Wachtel \cite[Theorem 1]{DW}. Namely $\cE_k$ is precisely survival with strictly positive first coordinate $1+A_j$ and initial velocity zero. After division by $\sigma$, the increments have variance one and bounded moments; the fixed starting point has positive area and can reach positive velocity before killing. Thus the cited hypotheses hold. Constants absorb small indices.
+
+\section{Integrated meander with a velocity pin}
+In this section, scale the interpolated area and velocity by $N^{3/2}$ and $\sqrt N$. We prove
+\begin{equation}\label{eq:distance}
+ (N^{-3/2}A_{\lfloor N\cdot\rfloor},
+       N^{-1/2}Y_{\lfloor N\cdot\rfloor})
+ \ \big|\ \cG_N\quad\conv (X^*,V^*)
+\end{equation}
+with interpolation and the uniform topology. The exact one-coordinate pin and parity are not part of the ordinary meander or the doubly pinned Kolmogorov excursion theorem.
+
+Fix $b\in(0,1)$, $m=\lfloor bN\rfloor$, $l=N-m$. By \cite[Theorem 1 and interpolation discussion]{BDW}, the first $m$ steps under $\cE_m$ converge after the above scaling and linear time rescaling to the length-$b$ meander. Apply that theorem to $(1+A,Y)/\sigma$ started at $(1/\sigma,0)$; the normalized increments satisfy the stated moment and variance hypotheses. The area shift vanishes. The terminal law is supported on positive area by \cite[Section 6, Corollary 5 of the preprint]{BDW} (or the fixed-start terminal limit in \cite{DW}).
+
+\begin{lemma}\label{lem:bridge}
+Let deterministic starts $(a_N,v_N)$ satisfy $a_N/N^{3/2}\to a>0$ and $v_N/\sqrt N\to v$. For each $j\in\{0,-1\}$, condition the last $l$ steps on terminal velocity $j$. Their scaled interpolated velocity and area converge on $[b,1]$ to a variance-$\sigma^2$ Brownian velocity bridge from $v$ to zero and its integral starting at $a$. The same holds if we require that the terminal total area has either preassigned parity. Moreover, the probability of either parity and the specified endpoint, multiplied by $\sqrt N$, tends to $g_{1-b}(v)/2$.
+\end{lemma}
+\begin{proof}
+The endpoint kernel for the lazy walk is explicitly
+\[
+ p_l(z)=4^{-l}\binom{2l}{l+z},\qquad |z|\le l,
+\]
+and is zero otherwise. Stirling's formula implies the sequential local central limit
+$\sqrt N p_l(j-v_N)\to g_{1-b}(v)$, the uniform bound
+$\sup_z\sqrt N p_l(z)\le C_b$, and a positive lower bound for this specific kernel when $v_N/\sqrt N$ is in a compact set. Conditional on the endpoint only, Donsker's theorem and the ratio of the remaining endpoint probability to $p_l(j-v_N)$ give convergence on any fixed proper initial subinterval. The ratio is uniformly bounded there and converges to the Gaussian transition-density ratio. For tightness use bounded absolute continuity on the first two thirds, and the analogous bound from the time-reversed bridge on the last two thirds (symmetry of increments changes signs on reversal). The overlapping restrictions imply tightness on the whole interval. The integral coordinate then converges jointly by Riemann sums: integrating the interpolated walk differs from the discrete area by at most $O(l)$ before area scaling.
+
+For parity, divide the last-segment increments into consecutive disjoint pairs. A pair is successful if its two entries have opposite parity, i.e., one zero and one in $\{-1,1\}$. Swap the first successful pair. This involution preserves both the endpoint sum and the iid probability of the increment string; the index of the first successful pair is unchanged. The terminal area parity is reversed, since the two linear coefficients of those increments differ by one. This holds irrespective of $(a_N,v_N)$. At most one intermediate velocity value changes by $1$ in absolute value, and all area differences are at most $1$; scaled path distance is therefore $O(N^{-1/2})$. The probability that no pair succeeds is $2^{-\lfloor l/2\rfloor}$ before conditioning. Under an endpoint of the stated scaling, it is at most $C_b\sqrt N\,2^{-\lfloor l/2\rfloor}$. Thus for bounded Lipschitz path tests the signed difference between parity classes under the endpoint condition tends to zero; the two class probabilities each tend to $1/2$. Weak convergence of both parity-conditioned laws and the claimed weight follow. The same reasoning works for any convergent sequence of starting states, so no uniformity over unbounded starting velocities is being assumed.
+\end{proof}
+
+\begin{lemma}\label{lem:nontangent}
+For $a>0$, $v\in\R$ and $h>0$, let $J(t)$ be $a$ plus the integral of a nondegenerate Brownian velocity bridge from $v$ to zero of length $h$. Then
+$\PP(\min_{[0,h]}J=0)=0$ and $\PP(\min_{[0,h]}J>0)>0$.
+\end{lemma}
+\begin{proof}
+At each $t\in(0,h]$, $J(t)$ is nondegenerate Gaussian (including the integral over the entire bridge), so its marginal densities are bounded uniformly on $[\epsilon,h]$ for every $\epsilon>0$. The derivative $J'$ is continuous. If $J(t)=J'(t)=0$ for some $t$ on such an interval, a mesh of width at most $\delta$ has a nearby point $t_k$ with $|J(t_k)|\le\delta\omega_{J'}(\delta)$, where $\omega$ is the modulus of continuity. On $\{\omega_{J'}(\delta)\le\eta\}$, a union bound using the marginal densities and $O(1/\delta)$ points bounds this event by $C_\epsilon\eta$. Taking $\delta\downarrow0$, then $\eta\downarrow0$ and $\epsilon\downarrow0$, excludes all interior zero tangencies. $J(0)=a$ and $J(h)$ has no atom at zero. Any zero minimum would be one of those tangencies or an endpoint zero, a null event. Positivity has positive probability by full support of the Gaussian bridge on continuous velocities with prescribed endpoints: choose a path whose integral is everywhere greater than $-a$ (when $v<0$, move to zero or to positive velocity sufficiently quickly).
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:distance}]
+Given the first segment, the constraints on the remaining steps are exactly the endpoint, even final area, and nonnegative partial areas along the last segment. Lemma~\ref{lem:bridge} handles the first two. For the last, linear interpolation has nonnegative area precisely when its grid values are nonnegative. Lemma~\ref{lem:nontangent} makes this a continuity set for the limiting bridge law, so multiplying by the survival indicator preserves the convergence of the unnormalized last-segment kernels. This is why the parity involution need not preserve discrete survival.
+
+For a bounded continuous functional $f$ of the full interpolated pair, condition on the first path under $\cE_m$ and integrate $f$ against the last-step law with the three stated constraints, multiplying the kernel by $\sqrt N$. The uniform endpoint bound in Lemma~\ref{lem:bridge} bounds this kernel by $C_b\norm f_\infty$ for all integer states. Along any convergent sequence of first paths whose terminal state is $(a,v)$ with $a>0$, the scaled kernel for endpoint $j$ converges to $g_{1-b}(v)/2$ times the corresponding integrated Gaussian bridge test restricted to positive area. This follows from the two lemmas and continuity of concatenation at the common endpoints (the times $m/N$ tend to $b$). Use a Skorokhod representation of the first-segment weak convergence in the separable continuous-path space and bounded convergence for these kernels. Their limiting integral is well-defined because terminal meander area is positive almost surely. The two admissible values of $j$ give equal limiting integrals, cancelling the factor $1/2$. Taking $f=1$ gives a strictly positive limiting normalization by Lemma~\ref{lem:nontangent} and the positive Gaussian endpoint density. Dividing proves \eqref{eq:distance} and exactly the probability law defined before Theorem~\ref{thm:main}. Since the left-hand law does not depend on $b$, neither does the limit.
+\end{proof}
+
+\section{The independent midpoint and the degree profile}
+In the sign-pair representation, conditional on the entire $U$ string, $B_i=0$ when $U_i\ne0$, and the $B_i$ at the remaining positions are independent fair signs. Event \eqref{eq:event} depends only on $U$. Thus under $\cG_N$, the midpoint has the exact conditional representation
+\[
+ M_k=R_{C_k},\qquad C_k=\sum_{i=1}^k\one_{\{U_i=0\}},
+\]
+where $R$ is an independent simple symmetric walk, independent of the conditioned $U$. Without the conditioning the indicators are independent Bernoulli$(1/2)$, so
+\[
+ \PP\left(\max_{k\le N}|C_k-k/2|>\epsilon N\right)
+ \le 2N e^{-2\epsilon^2N}.
+\]
+Dividing by the lower bound in \eqref{eq:rates} shows $C_{\lfloor Nt\rfloor}/N\to t/2$ uniformly in conditional probability. Product convergence with the independent walk $R$, Donsker's theorem, and continuous time change at this deterministic clock yield jointly
+\begin{equation}\label{eq:joint}
+ \left(N^{-3/2}A_{\lfloor N\cdot\rfloor},
+       N^{-1/2}Y_{\lfloor N\cdot\rfloor},
+       N^{-1/2}M_{\lfloor N\cdot\rfloor}\right)
+ \ \big|\ \cG_N\quad\conv (X^*,V^*,M),
+\end{equation}
+where the last $M$ is an independent Brownian motion of variance rate $1/2$. We use interpolation throughout. The forced final pair of steps adds at most one to either walk and causes no scaling change.
+
+Let $P_j=(x_j,y_j)$, $0\le j\le2n-1$, be the original path, and put $H_j=x_j+y_j-(n-1)$. The split and reflection give exactly
+\begin{align}
+ H_k &= -Y_k-M_k,\quad 0\le k\le n-1,\label{eq:foldleft}\\
+ H_{2n-1-k} &= 1+Y_k-M_k,\quad 0\le k\le n.\label{eq:foldright}
+\end{align}
+For the second formula, the point of the reflected suffix is $(y_{2n-1-k},x_{2n-1-k}-1)$; its coordinate sum changes by $Z_k'$, and the shift is $1$. The formulas agree at the seam because of the unique forced closing step. Thus $n^{-1/2}$ times the interpolation of $H$ at times $j/(2n-1)$ converges uniformly in law to \eqref{eq:fold}. Changes in the seam time of order $1/n$ do not affect convergence to continuous paths.
+
+If $j_i$ is the time immediately before the $i$th right step, then
+\[
+ H_{j_i}=d_{n,i}-(n-i),\qquad
+ j_i=2i-2-H_{j_i}.
+\]
+Uniform tightness of $H/\sqrt n$ gives $\max_i|j_i/(2n-1)-i/n|\to0$ in probability. Convergence of the interpolated $H/\sqrt n$ to a continuous limit also implies stochastic equicontinuity, hence the time discrepancy changes the sampled profile by $o_{\PP}(1)$ uniformly. Extending to the endpoints and linearly interpolating proves the convergence of $\widetilde F_n$. In particular the endpoint extension at $0$ is harmless. Neighboring sampled values of $\widetilde F_n$ have maximal jump $o_{\PP}(1)$, and the centering $n(1-t)$ varies by at most one between sample times. This proves $\norm{F_n-\widetilde F_n}_\infty=o_{\PP}(1)$ and the exact uniform limit. The argument can equivalently be phrased in the space of bounded functions with the supremum metric, since the lattice law at each $n$ has finite support and the continuous interpolation error tends to zero.
+
+\section{The bridge interpretation and moment bounds}
+If $Q$ is a variance-rate $2$ Brownian bridge, define for $0\le s\le1$,
+\[
+ V(s)=\tfrac12[Q(1-s/2)-Q(s/2)],\qquad
+ M(s)=-\tfrac12[Q(1-s/2)+Q(s/2)].
+\]
+Using the covariance $2(\min(t,u)-tu)$ gives independent centered Gaussian processes: a variance-rate $1/2$ bridge $V$ and a variance-rate $1/2$ Brownian motion $M$. For example their covariances are $(\min(s,t)-st)/2$ and $\min(s,t)/2$, and their cross-covariance vanishes by reflection. The folding \eqref{eq:fold} reconstructs $Q$. Under the time substitution $s=2t$ the area slack condition on $Q$ in Theorem~\ref{thm:main} is exactly
+$a+\int_0^s V(u)\,du>0$ for every $s\in[0,1]$.
+This is conditioning a velocity bridge with strictly positive initial area. Split at $b$ and use the ordinary Gaussian bridge likelihood $g_{1-b}(v)$ for the velocity pin. The first segment with survival from area $a$ tends to the length-$b$ meander by \cite[Proposition 1]{BDW}; its small-start logarithmic condition is satisfied by $(a/\sigma,0)$. The bounded endpoint weight, Lemma~\ref{lem:nontangent} and positivity of the normalization allow bounded convergence exactly as in the proof of \eqref{eq:distance}. The resulting law for the velocity is $V^*$; the independent midpoint is not affected. This proves the assertion about the second Brownian description without asserting that the area event at zero slack has positive probability.
+
+For quantitative integrability we give a Gaussian bound under the rare condition $\cG_N$. In the first half of the walk, use consecutive dyadic blocks $[t_{j+1},t_j]$ with $t_j=\lfloor N2^{-j}\rfloor$, $j\ge1$, until zero. Take $c_0>0$ so small that $c_0\sum_{j\ge1}2^{-j/4}<1$. If every block's maximal absolute increment relative to its starting point is at most $c_0R\sqrt N\,2^{-j/4}$, summing the block bounds controls the entire first-half maximum by $R\sqrt N$. The exceptional increment event in a nonempty block has unconditional probability $C\exp(-cR^2 2^{j/2})$, by the exponential martingale bound for bounded centered increments and block length at most $2N2^{-j}$. The event $\cG_N$ requires prefix survival to $t_{j+1}$, independent of that block. Conditional on prefix and block, the remaining at least $N/2$ increments have probability at most $C/\sqrt N$ of supplying the terminal endpoint. Ignoring all other constraints, dividing by \eqref{eq:rates} and using $(t_{j+1}+1)^{-1/4}\le C(N2^{-j})^{-1/4}$ bounds the probability of the exceptional block under $\cG_N$ by
+\[
+ C2^{j/4}\exp(-cR^2 2^{j/2}).
+\]
+The sum over $j$ is bounded by $C' e^{-c'R^2}$ for $R\ge1$.
+
+For the last half, measure maximal reversed increments from the terminal endpoint $Y_N\in\{0,-1\}$. The reversed-increment event has unconditional probability $C e^{-cR^2}$. Reserve the first $\lfloor N/4\rfloor$ increments for prefix survival, and the intervening macroscopic block to match the endpoint (uniform local bound $C/\sqrt N$). These three groups of increments are independent before endpoint matching; bound the match probability uniformly given the prefix and suffix. Using \eqref{eq:rates} gives the same Gaussian bound after conditioning. Constants absorb small $N$ and the endpoint displacement.
+
+It follows that
+\begin{equation}\label{eq:tails}
+ \PP\left(\max_{k\le N}|Y_k|>R\sqrt N\mid\cG_N\right)
+ \le C e^{-cR^2}.
+\end{equation}
+Given $U$, the midpoint is the independent simple walk clocked by $C_k\le N$; its maximal Gaussian bound is uniform in $U$. Formulas \eqref{eq:foldleft}--\eqref{eq:foldright} and the sampled degree expression give
+$\norm{F_n}_\infty\le n^{-1/2}(\max|Y|+\max|M|+C)$.
+This completes the Gaussian tail in Theorem~\ref{thm:main}. The supremum has bounded moments of every order uniformly in $n$, so all continuous polynomial-growth functionals of the interpolations are uniformly integrable. In particular
+\[
+ \int_0^1 D(t)\,dt=-\int_0^1 M(s)\,ds,\qquad
+ \operatorname{Var}\left(\int_0^1 M(s)\,ds\right)=\frac16.
+\]
+Thus the centered total degree is asymptotically Gaussian with variance $1/6$ at scale $n^{3/2}$, and half of it has variance $1/24$. Complementation of graphs reverses $d_i\mapsto n-1-d_{n+1-i}$, a bijection on graphic sequences; it also verifies the exact means for these centerings. The reflected symmetric and antisymmetric parts of $D$ are independent, owing to the two independent processes in the fold.
+
+\section{A quenched local limit for edges}
+Here we prove the stronger assertion in Theorem~\ref{thm:edge}. First observe the exact identity
+\begin{equation}\label{eq:edgeid}
+ \sum_{i=1}^n d_{n,i}-\frac{n(n-1)}2
+ =-\sum_{k=1}^N M_k=-\sum_{i=1}^N (N-i+1)B_i.
+\end{equation}
+To verify it, sum $H_j$ over step-start times $0\le j\le2n-2$. For the $n$ right steps their contribution is $\sum_i d_{n,i}-n(n-1)/2$. For the $n-1$ down steps their $x$-coordinates count pairs (right step, later down step), giving $\sum_i d_{n,i}$, and their sum of $y-(n-1)$ equals $-(n-1)(n-2)/2$. Consequently $\sum H_j=2\sum d_{n,i}-(n-1)^2$. On the other hand, use \eqref{eq:foldleft} for $j=0,\ldots,n-2$ and \eqref{eq:foldright} for $j=n-1,\ldots,2n-2$, obtaining
+\[
+ \sum_j H_j=n+Y_N+Y_n-\left(2\sum_{k=1}^{n-2} M_k+M_N+M_n\right).
+\]
+Here $Y_n=0$, and the forced closing signs give $M_n-M_N=1+Y_N$. Thus this sum equals $n-1-2\sum_{k=1}^N M_k$, proving \eqref{eq:edgeid}. Also $U_i+B_i=Z_i\equiv1\pmod2$, which implies
+$A_N+\sum_{k=1}^N M_k\equiv n(n-1)/2\pmod2$.
+The area parity is therefore exactly the even-degree parity of \eqref{eq:edgeid}.
+
+Write $w_i=N-i+1$ and $J_i=\one_{\{U_i=0\}}$. Conditional on the walk $Y$, the centered edge count $E_n-c_n$ has characteristic function
+\[
+ \psi_Y(t)=\prod_{i:J_i=1}\cos(w_i t/2).
+\]
+Although $c_n$ may be half-integral, $E_n\in\Z$, so inversion at $e-c_n$ is on $[-\pi,\pi]$. The same form works on any deterministic contiguous macroscopic block $I_N$: if the left and right endpoints after division by $N$ tend to $r,s$ with $0\le r<s\le1$, put
+\[
+ L_I=-\tfrac12\sum_{i\in I_N}w_i B_i,\qquad
+ v_I=\tfrac18\int_r^s(1-u)^2\,du>0 .
+\]
+Given $Y$, the support of $L_I$ lies in the translate $\Lambda_I(Y)=\frac12\sum_{i\in I_N}w_i J_i+\Z$. This translate accounts for parity since the signs are $\pm1$. It need not be the minimal containing lattice; the inversion on the stated containing lattice is still valid.
+
+\begin{lemma}\label{lem:block}
+With expectation under $\cG_N$,
+\begin{equation}\label{eq:block}
+ \EE\sup_{m\in\Lambda_I(Y)}
+ \left|n^{3/2}\PP(L_I=m\mid Y)-
+               \varphi_{v_I}(m/n^{3/2})\right|\longrightarrow0.
+\end{equation}
+Moreover there is a nonnegative random variable $T_I(Y)$ with
+\begin{equation}\label{eq:upper}
+ \sup_{m\in\Lambda_I(Y)}n^{3/2}\PP(L_I=m\mid Y)
+ \le C_I+T_I(Y),\qquad \EE T_I(Y)\le C_I e^{-c_I N}.
+\end{equation}
+Constants may depend on the limiting block.
+\end{lemma}
+\begin{proof}
+Let $V_I=N^{-3}\sum_{i\in I_N} w_i^2 J_i$. Before imposing $\cG_N$, the $J_i$ are iid Bernoulli$(1/2)$. Weighted Hoeffding, using $\sum_i w_i^4=O(N^5)$ and the Riemann sum for the mean, gives exponential concentration at $(1/2)\int_r^s(1-u)^2du>0$ for any fixed error. Dividing by \eqref{eq:rates} preserves concentration, in particular an exponentially small probability of falling below some positive $\epsilon_I$. Denote the block characteristic function by $\psi_I(t)$. At $t=z/N^{3/2}$ for fixed $z$, the logarithm of the product is $-z^2 V_I/8+O(z^4/N)$, uniformly in $Y$. Thus it tends in probability and mean to $\exp(-v_I z^2/2)$. For $|t|\le1/N$ all cosine arguments have modulus at most $1/2$, and on $V_I\ge\epsilon_I$ one has $|\psi_I(z/N^{3/2})|\le e^{-c_I z^2}$. On its complement the expected contribution to the scaled integral, even over a domain of length $2\pi N^{3/2}$, is exponentially small.
+
+For larger frequencies, use the unconditioned independence of the $J_i$:
+\begin{equation}\label{eq:high}
+ \EE\left(|\psi_I(t)|\mid\cG_N\right)
+ \le CN^{3/4}\exp\left(-c\sum_{i\in I_N}
+                                  \sin^2(w_it/2)\right).
+\end{equation}
+Indeed the unconditional expectation is $\prod_{i\in I_N}(1+|\cos(w_it/2)|)/2$, and $1-|\cos x|\ge\sin^2 x/2$. The sum in \eqref{eq:high} is at least $c_I N$ for $1/N\le |t|\le\pi$. To see this, the consecutive integer weights give the geometric-sum bound
+\[
+ \sum_{i\in I_N}\sin^2(w_it/2)
+ \ge\frac{|I_N|}{2}-\frac1{2|\sin(t/2)|}.
+\]
+It suffices when $|t|\ge C_I'/N$ with $C_I'$ large. On the remaining range $1\le N|t|\le C_I'$, uniform Riemann sums converge, after division by $N$, to the strictly positive function
+$\int_r^s\sin^2((1-u)z/2)du$, uniformly bounded away from zero on the compact range of $z$. Hence the expected scaled inversion integral at high frequency is exponentially small.
+
+Combining these bounds yields
+\[
+ \EE\int_{-\pi N^{3/2}}^{\pi N^{3/2}}
+ \left|\psi_I(z/N^{3/2})-e^{-v_I z^2/2}\right|,dz\to0.
+\]
+Use dominated convergence on each fixed bounded interval, Gaussian tails on the typical variance event, the exponential exceptional contribution, and \eqref{eq:high}. Fourier inversion on the shifted lattice and the integrable Gaussian tails outside the interval imply \eqref{eq:block}, first with $N$ in place of $n$, then with $n$ by uniform continuity and vanishing tails of the Gaussian density. To obtain \eqref{eq:upper}, take as $T_I$ the scaled integral of $|\psi_I|$ over $|t|>1/N$ plus the trivial scaled integral bound on the atypical-variance event; absorb $2\pi$ factors into constants. The remaining integral is at most a constant by the low-frequency Gaussian bound. The expectation of the error is exponentially small as shown above.
+\end{proof}
+
+For the full block, $v_I=1/24$ and $L_I=E_n-c_n$ by \eqref{eq:edgeid}; the lattice translate is $-c_n+\Z$ because the overall parity condition holds. Lemma~\ref{lem:block} gives \eqref{eq:qllt}; averaging gives the unconditioned local limit. Together with the functional convergence and uniform tails this proves Theorem~\ref{thm:edge}.
+
+\section{Conditioning on a central edge count}
+In this section probabilities without an additional edge condition are already under $\cG_N$. For any $e_n$ as in Theorem~\ref{thm:fixed}, the marginal local limit gives $n^{3/2}\PP(E_n=e_n)\to\varphi_{1/24}(x)>0$, proving eventual nonemptiness.
+
+Fix $b\in(0,1)$, and split \eqref{eq:edgeid} into $L_{\mathrm{first}}$ over $i\le m=\lfloor bN\rfloor$ and $L_{\mathrm{last}}$ over the remaining indices, each with coefficient $-w_i/2$. Summation by parts and \eqref{eq:joint} show jointly with the full distance path and the midpoint prefix that
+\[
+ n^{-3/2}L_{\mathrm{first}}\conv
+ H_b=-\tfrac12\left((1-b)M(b)+\int_0^b M(u)\,du\right).
+\]
+Indeed $\sum_{i\le m} w_i B_i=(N-m)M_m+\sum_{k\le m}M_k$.
+The last block has $v_I=(1-b)^3/24$. Given $Y$, its signs are independent of the first signs. For every realized first block the required value $e_n-c_n-L_{\mathrm{first}}$ belongs to the last block's shifted lattice: the parity of the sum over both blocks is fixed by $Y$ and \eqref{eq:event}. Consequently \eqref{eq:block} yields, for every bounded continuous $f$ of the full distance path and the scaled midpoint prefix,
+\begin{align*}
+ &n^{3/2}\EE\big[f\,\one_{\{E_n=e_n\}}\big]\\
+ &\hspace{8mm}\longrightarrow
+ \EE\left[f(X^*,V^*,M|_{[0,b]})
+ \varphi_{(1-b)^3/24}(x-H_b)\right].
+\end{align*}
+Here the quenched local-limit error tends to zero in mean, uniformly at the required shifted lattice values; the remaining continuous Gaussian test converges by the joint limit. Divide by the positive marginal local limit. The resulting weighted law is the restriction of $(X^*,V^*,M)$ with the last component conditioned on $-\frac12\int_0^1 M=x$. In fact $-\frac12\int_b^1(1-u)\,dM(u)$ is independent of the prefix and has variance $(1-b)^3/24$; adding it to $H_b$ gives $-\frac12\int_0^1 M$. The distance coordinates remain independent since the weight involves $M$ only.
+
+We also require tightness at time $1$, not just convergence on every proper prefix. Let $I_N$ be a macroscopic contiguous block, and let an event $A$ depend only on the full $Y$ and the signs outside $I_N$. Conditional on $Y$ and those signs, bound the remaining mass by \eqref{eq:upper} (zero if the required value is off the lattice). Since the central marginal local probability is bounded below by $c_x n^{-3/2}$ for large $n$, this gives
+\begin{equation}\label{eq:transfer}
+ \PP(A\mid E_n=e_n)\le C_{I,x}\PP(A)+C_{I,x}e^{-c_I N}.
+\end{equation}
+Apply this to the full distance path (reserve all signs) and to midpoint increments on $[0,2/3]$ and on $[1/3,1]$ (reserve the opposite end of the sign string, with positive limiting length). The latter events concern differences of midpoint values within their indicated interval, so depend only on signs in that interval; the first restriction has initial value zero. The overlapping restrictions transfer uniform tightness from \eqref{eq:joint} to the full midpoint. The prefix convergence just proved and continuity therefore identify the joint limit on the full interval. The deterministic time change and fold preserve convergence as in the exact reconstruction in Section~4.
+
+By Gaussian conditioning,
+\[
+ \operatorname{Cov}(M(s),\textstyle\int M)=s/2-s^2/4,
+ \qquad \operatorname{Var}(\textstyle\int M)=1/6 ,
+\]
+so the conditioned midpoint indeed has the explicit law $M_x$ in the theorem. The bound \eqref{eq:transfer}, applied to \eqref{eq:tails}, transfers the Gaussian tail of the distance maximum. For the midpoint, split the maximum into the maximal first-half path and maximal increment relative to the midpoint on the last half, reserving the other half each time in \eqref{eq:transfer}. Before the edge conditioning those maxima have Gaussian tails uniformly in $Y$, since they are independent fair signed steps on clocks of at most $N$. The additive exponential error in \eqref{eq:transfer} is at most $Ce^{-c'R^2}$ on the possible range $R\le C\sqrt N$, beyond which bounded increments make the event empty. Folding gives the analogous degree-profile tail and hence uniform integrability of all polynomial-growth continuous tests. This proves Theorem~\ref{thm:fixed}.
+
+\section*{Acknowledgments and AI disclosure}
+The graphic-sequence lattice representation, enumeration, and the formulation of the scaling conjecture are due to Balister, Donderwinkel, Groenland, Johnston and Scott. The meander invariance principle and exit estimates used here are due to B\"ar, Duraj and Wachtel and to Denisov and Wachtel; the prior score-sequence scaling theorem of Donderwinkel and Kolesnik is closely related. OpenAI language models contributed substantially to mathematical exploration, derivation, literature research, internal proof checks and preparation of this manuscript. The manuscript does not claim external peer review or proof-assistant formalization.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BDGJS} P. Balister, S. Donderwinkel, C. Groenland, T. Johnston and A. Scott,
+\emph{Counting graphic sequences via integrated random walks},
+Trans. Amer. Math. Soc. \textbf{378} (2025), 4627--4669.
+doi:10.1090/tran/9403; arXiv:2301.07022.
+\bibitem{BDW} M. B\"ar, J. Duraj and V. Wachtel,
+\emph{Invariance principles for integrated random walks conditioned to stay positive},
+Ann. Appl. Probab. \textbf{33} (2023), 127--160.
+doi:10.1214/22-AAP1811; arXiv:2007.13211 (preprint theorem numbering).
+\bibitem{BDK} M. Bassan, S. Donderwinkel and B. Kolesnik,
+\emph{Graphical sequences and plane trees},
+Combin. Probab. Comput., 2026; arXiv:2406.05110.
+\bibitem{DW} D. Denisov and V. Wachtel,
+\emph{Exit times for integrated random walks},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{51} (2015), 167--193.
+doi:10.1214/13-AIHP577.
+\bibitem{DK} S. Donderwinkel and B. Kolesnik,
+\emph{Tournaments and random walks}, arXiv:2403.12940v3, 2024.
+\bibitem{IY} D. I\v{l}kovi\v{c} and J. Yan,
+\emph{Extremal persistence probabilities of exchangeable sign-invariant random variables},
+arXiv:2609.05586v1, 2026.
+\end{thebibliography}
+\end{document}
