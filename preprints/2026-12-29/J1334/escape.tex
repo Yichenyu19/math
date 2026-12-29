@@ -1,0 +1,187 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\hypersetup{pdftitle={Shortest escape paths of planar convex bodies are simple},pdfauthor={Zhen Wang},pdfsubject={Private mathematical candidate manuscript}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\ext}{ext}
+\DeclareMathOperator{\Per}{per}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\R}{\mathbb R}
+\title[Shortest escape paths are simple]{Shortest escape paths of planar convex bodies are simple}
+\author{Zhen Wang}
+\address{School of Mathematics, \newline China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\thanks{Private candidate manuscript for author and mathematical review; not submitted.}
+\subjclass[2020]{52A10, 53A04}
+\keywords{Escape path, Bellman's forest problem, convex hull, rectifiable curve, simplicity}
+\date{December 29, 2026}
+\begin{document}
+\begin{abstract}
+Let $K$ be a planar convex body with interior. An escape path is a shortest rectifiable path no congruent copy of which is contained in the interior of $K$. We prove that every escape path, parametrized by arclength, is injective. This establishes the structural assertion posed by Movshovich and Wetzel in 2011. The argument allows arbitrary convex bodies, including those with corners, flat faces and infinitely many extreme points. Its key ingredient is a local shortening that loses only a sublinear amount of convex-hull support, followed by a small dilation restoring admissibility. Closed subarcs with two-dimensional hulls are first ruled out, and an alternating-endpoint argument then excludes the remaining repetitions along flat faces. We do not compute the minimum escape length.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+In the convex version of Bellman's forest problem, a traveler follows a prescribed path without knowing the initial position or orientation in a known planar forest. Movshovich and Wetzel \cite[\S1]{MW} call a compact convex planar set with nonempty interior an oval. Their exit condition can be expressed as the absence of a congruent placement of the entire path in the interior of the forest. An escape path is an exit path of minimum length. On p.~416, item~4, they propose that every escape path is a simple arc whose endpoints are different. Their statement concerns arbitrary ovals, not only the triangles treated in their main results.
+
+For comparison, Nikonorov and Nikonorova \cite[Lemma~3]{NN} proved that a shortest curve whose convex hull contains a prescribed convex figure has distinct endpoints (and that both endpoints are extreme points of its hull). This already yields distinct endpoints for a shortest escape path, by prescribing its own convex hull. The conclusion sought here is injectivity on the whole parameter interval. A more recent formulation of the escape problem in \cite[Definition~3.2]{Deng} explicitly takes its admissible paths to be open, simple, piecewise continuously differentiable curves. The simple polygonal approximation theorem of Maki, Wetzel and Wichiramala \cite[Theorem~14]{MWW05}, recalled in \cite[Proposition~3]{MW25}, does not imply that every minimizing trace is itself simple. Our argument does not make any simplicity or regularity restriction on the admissible rectifiable paths.
+
+\begin{theorem}\label{main}
+Let $K\subset\R^2$ be compact and convex with nonempty interior. If the rectifiable path $\gamma:[0,L]\to\R^2$, parametrized by arclength, has minimum length among paths having no congruent copy in $\operatorname{int}K$, then $\gamma$ is injective. In particular, its endpoints are different.
+\end{theorem}
+
+The theorem holds whether the permitted congruences are all Euclidean isometries or only translations and rotations. Indeed, every part of the proof uses just the following property of the admissible family: if one hull is admissible, then every larger hull is admissible. In either convention, the stated absence of an interior placement has this property, since the interior of $K$ is convex. The definition is equivalent to the requirement that every placement starting in the interior reaches the boundary, by continuity.
+
+For clarity, the minimum in the theorem exists. A line segment longer than the diameter of $K$ is admissible. Conversely, every path of sufficiently small length fits in an interior disk of $K$. Translate a minimizing sequence to start at the origin and use constant-speed parametrizations on $[0,1]$. The sequence is uniformly bounded and equicontinuous, so a subsequence converges uniformly. The admissible family is closed under uniform convergence: if a fixed isometry places the limiting compact trace in the open interior, the same isometry places all sufficiently close traces there. Lower semicontinuity of length yields a minimizing rectifiable path of positive length, which may then be parametrized by arclength.
+
+\section{Two elementary shortening principles}
+
+Write $H=\conv(\gamma([0,L]))$ for the hull of a shortest escape path. As usual, $B$ denotes the closed unit disk. The hull of a compact planar set is compact, its extreme points belong to the original set, and the closed convex hull of its extreme points is the hull itself. Hence admissibility depends only on the hull. If $H$ is a segment, the straight segment with that hull is admissible and no longer than the original path. Minimality and equality in the triangle inequality then imply monotone traversal of this segment in arclength parametrization. A singleton obviously fits inside $K$. Assume from now on that $H$ has nonempty interior.
+
+\begin{lemma}[Hull repair]\label{repair}
+Suppose that for a sequence of positive $h\to0$ a competing rectifiable path has hull $H_h$ and length at most $L-ch$, where $c>0$ is independent of $h$. If
+\[
+              H\subset H_h+\delta_hB,\qquad \delta_h=o(h),\quad \delta_h\ge0,
+\]
+then $\gamma$ is not shortest.
+\end{lemma}
+
+\begin{proof}
+Translate the origin so that $rB\subset H$ for some $r>0$. For each unit vector the support function of $H_h$ is at least that of $H$ minus $\delta_h$, and thus at least $r-\delta_h$. Separation by lines gives $(r-\delta_h)B\subset H_h$ for all sufficiently small $h$. It follows that
+\[
+ H\subset H_h+\delta_h B
+       \subset\left(1+\frac{\delta_h}{r-\delta_h}\right)H_h.
+\]
+Dilation about the origin by the displayed factor restores admissibility and gives a path of length at most $L-ch+o(h)<L$. Notice that the hypothesis follows whenever all old extreme points are within $\delta_h$ of $H_h$: the parallel body on the right of the first inclusion is convex and closed.
+\end{proof}
+
+We recall a useful elementary fact about a planar convex body $C$ with nonempty interior. Near every boundary point $p$ its two boundary branches admit outward arclength parametrizations
+\begin{equation}\label{tangent}
+ \sigma_\pm(s)=p+s u_\pm+o(s)\quad(s\downarrow0),
+ \qquad |u_\pm|=1,\quad u_+\ne u_- .
+\end{equation}
+Here the two vectors point away from $p$. One way to see this is to take the line from $p$ to an interior point as the vertical direction; locally the relevant boundary is the graph of a convex Lipschitz function over a transverse interval. Convexity yields finite one-sided slopes at the interior point of that interval. The secant slopes and the one-sided slopes of nearby graph points converge to the respective one-sided slopes at $p$. Integrating the corresponding arclength densities gives the unit-vector expansions in \eqref{tangent}. The transverse components point in opposite directions, so the two rays differ. In particular, the remainder is uniformly $o(h)$ when $0\le s\le Ch$ for fixed $C$. No smoothness at $p$ is needed.
+
+\begin{lemma}[Local shortcut at a repeated boundary point]\label{shortcut}
+Suppose $\gamma(a)=\gamma(b)=p\in\partial H$ for $0<a<b\le L$. Suppose the outgoing portion of the path immediately after $a$ lies on a nonconstant straight segment, or traverses one boundary branch of a planar convex body with interior. Write $y_h$ for its first point at distance $h$ from $p$. The following procedure defines a point $w_h$ on the incoming portion at distance comparable to $h$ from $p$, independently of the outgoing choice.
+
+If along a sequence $h\downarrow0$ the angle between $w_h-p$ and $y_h-p$ stays bounded away from $\pi$, then $\gamma$ is not shortest. In particular, if the outgoing portion belongs to a complete convex boundary loop based at $p$ which may be traversed in either direction without changing the hull or length, a contradiction always results.
+\end{lemma}
+
+\begin{proof}
+Let $x_h$ be the last point on the path before $a$ at distance $h$ from $p$. Such a point exists for small $h$, and its time tends to $a$. Indeed an arclength-parametrized path is nonconstant on every nontrivial parameter interval. All points between $x_h$ and $p$ lie in the closed radius-$h$ disk about $p$. For each of the two local boundary branches of $H$ at $p$, choose a visited point $z_\pm(h)$ from this incoming portion having maximum branch arclength, using $p$ if none is visited. The maximum exists by compactness; for small $h$ all boundary points in the disk lie in the two local charts of \eqref{tangent}. The branch arclengths are $O(h)$ by \eqref{tangent}.
+
+Pass to a subsequence on which both ratios $|z_\pm(h)-p|/h$ converge. Retain only branch representatives with positive limits. Starting at $x_h$, list the retained representatives in an order in which they are visited by the incoming path, omitting duplicates. Let $w_h$ be the last point of this list (or $x_h$ if there are no representatives). For some constant $c_0>0$ we have
+\[
+                   c_0h\le |w_h-p|\le h
+\]
+along the subsequence. Replace the incoming and outgoing portions between $x_h$ and $y_h$ by the polygonal path traversing the retained list and then going directly from $w_h$ to $y_h$. The part of the list before $w_h$ costs no more than the corresponding old portion. The remaining original path through $p$ has length at least $|w_h-p|+h$. If the stated angle stays bounded away from $\pi$, compactness of the normalized distance and angle ranges in the strict triangle inequality gives a saving of at least $ch$, for a fixed $c>0$.
+
+The later visit to $p$ remains untouched: the time to the first outgoing point $y_h$ tends to $a$ by the assumed local outgoing structure. Every removed point on a retained boundary branch of $H$ is within $o(h)$ of $[p,z_\pm(h)]$ by \eqref{tangent}, since its branch arclength is at most the retained representative's. Every removed boundary point on a discarded branch is within $o(h)$ of $p$. The outgoing part up to $y_h$ is within $o(h)$ of $[p,y_h]$, trivially for a segment and by \eqref{tangent} for a convex boundary branch. Each of these comparison segments belongs to the new hull, because its endpoints survive. Consequently every old extreme point is within $o(h)$ of the new hull. Lemma~\ref{repair} applies.
+
+If the incoming path itself follows a straight segment up to $p$, all its boundary points in this portion lie on the incoming ray, and the furthest point is $x_h$, so $w_h=x_h$. In the two-orientation assertion, the two possible outgoing unit vectors at $p$ from \eqref{tangent} are distinct. The incoming list is independent of the orientation. At least one outgoing ray has angle to $w_h-p$ bounded away from $\pi$ by a positive constant depending only on the two rays. The directions of the actual chords to the corresponding $y_h$ converge to these rays. Choose the better orientation for each small $h$ and, if desired, restrict to one of them on a subsequence. The conclusion follows.
+\end{proof}
+
+We shall repeatedly use the following consequence of minimality: a subarc contained in an open neighborhood disjoint from the extreme points of $H$ may be replaced by its chord, since every extreme point survives. In particular, if such a subarc consists of an arclength-parametrized interval, equality in the length comparison forces it to be an affinely parametrized straight segment. This is a local assertion and does not require that the entire path be polygonal.
+
+\section{Removing closed subarcs}
+
+The perimeter of the hull of a closed rectifiable planar curve is no greater than the length of the curve. Indeed, in every projection direction the total variation of a closed projection is at least twice the width of its hull. Integrating this inequality over directions in a half-circle and using the planar Cauchy perimeter formula gives the assertion: the integral of the total variations equals twice the curve length, and the integral of the widths equals the perimeter.
+
+First, the entire shortest path cannot be closed. Otherwise one can replace it by a full boundary traversal of $H$ without increasing length. At a boundary point where there is a unique tangent line, omit a short boundary arc of length $h$ and keep its complementary boundary arc. Such a point exists because a planar convex boundary is rectifiable and locally a convex graph. The omitted arc lies within $o(h)$ of the chord joining its endpoints, by the one-sided tangent expansions with opposite outward vectors. The competing open curve saves at least $h$ and loses only $o(h)$ of hull support. Lemma~\ref{repair} contradicts minimality. This also supplies a short standalone proof of the endpoint assertion discussed in the introduction.
+
+\begin{lemma}\label{boundaryloop}
+A shortest escape path has no closed subarc based at a point of $\partial H$ whose convex hull has nonempty interior.
+\end{lemma}
+\begin{proof}
+Let $\gamma(a)=\gamma(b)=p\in\partial H$ be such a subarc, and let $J$ be its hull. Because $J\subset H$, the point $p$ belongs to $\partial J$. Replace the closed subarc by a traversal of the boundary of $J$ starting and finishing at $p$. The perimeter estimate shows this does not increase length. It preserves the global hull, so minimality actually forces equality. Either orientation of this boundary is thus an admissible shortest path. The established non-closedness of the whole path allows us, after reversing the entire path if needed, to arrange $a>0$. Lemma~\ref{shortcut} now contradicts minimality, using the two distinct outgoing rays of $\partial J$.
+\end{proof}
+
+\begin{lemma}\label{interiorturn}
+Every connected component of $\{t:\gamma(t)\in\operatorname{int}H\}$ is traversed as one straight chord, with endpoints on $\partial H$. If a point of $\operatorname{int}H$ is visited twice, the corresponding closed subarc has a segment as its hull.
+\end{lemma}
+\begin{proof}
+At every parameter mapping into $\operatorname{int}H$ a small subarc lies in a neighborhood free of extreme points. Its chord replacement proves local straightness by the observation following Lemma~\ref{shortcut}. Affine unit velocities agree on overlaps, so each component is traversed as a single straight segment. Neither endpoint of the entire path belongs to the interior, since then truncating a short interior initial or terminal portion would preserve the hull and save positive length. Thus the component has boundary endpoints and its line meets $H$ in exactly the corresponding closed chord.
+
+Suppose an interior point $z$ is visited twice. The two visits lie in distinct chord components, with respective unit velocities $v_1,v_2$. If $v_1\ne -v_2$, take disjoint short windows with endpoints $z-hv_i,z+hv_i$ on both visits, contained in the interior of $H$. The original portions of the two windows have total length $4h$. Remove them, reverse the intervening middle portion of the path, join the two incoming endpoints to one another, and join the two outgoing endpoints to one another. This produces a continuous path of length less than the old length, for the two new joins have total length
+\[
+                2h|v_1-v_2|<4h.
+\]
+All old extreme points survive. This contradicts minimality. The reversal of the middle path is related to the classical removal of polygonal nodes in \cite[proof of Theorem~14]{MWW05}; here the strict local length decrease preserves the hull itself.
+
+If $v_1=-v_2$, the traversed chords coincide. Write the ordering as a chord from $A$ to $B$, then a closed middle portion based at $B$, then the reverse chord from $B$ to $A$. The middle portion cannot have nonempty interior hull by Lemma~\ref{boundaryloop}. If its hull is a nontrivial segment $J$, replace it by a shortest closed tour of $J$ starting at $B$: visit its two endpoints and return to $B$. Its length is $2\operatorname{diam}(J)$, no greater than that of the old tour, and its hull is the same. This replacement must be another shortest path. Its first nonconstant segment leaving $B$ cannot point away from $A$ along the line $AB$, because $B$ is the terminal endpoint of the intersection of that line with $H$. For the straight incoming chord, the incoming ray in Lemma~\ref{shortcut} points from $B$ towards $A$. Applying that lemma with the next return to $B$ yields a strict contradiction. Hence the middle portion has singleton hull and is constant. The closed subarc from the first visit to $z$ to the second lies entirely in the chord, as asserted.
+\end{proof}
+
+\begin{lemma}\label{allloops}
+Every closed subarc of a shortest escape path has a degenerate hull. Moreover, no interior point of $H$ is visited twice.
+\end{lemma}
+\begin{proof}
+The first assertion follows from Lemmas~\ref{boundaryloop} and \ref{interiorturn}, by distinguishing whether the common endpoint lies on the boundary or in the interior.
+
+We rule out closed subarcs based at $p\in\partial H$ whose hull is a segment containing a point of $\operatorname{int}H$. In this case $p$ must be an endpoint of the segment: if a supporting line of $H$ through $p$ met its relative interior, the entire segment would lie on that supporting line. Replace the closed subarc by a single out-and-back traversal of the segment, of length exactly twice its length. As above it preserves the hull and does not increase length, hence is a shortest path. Reversing the entire path if necessary, we have a nontrivial incoming portion before the loop. The outgoing direction into the segment is strictly inward relative to any supporting line of $H$ through $p$. The vectors $w_h-p$ in Lemma~\ref{shortcut} lie in the inward closed half-plane, so their angle to the outgoing direction is uniformly bounded away from $\pi$. The subsequent return to $p$ is untouched by the shortcut. This again contradicts minimality.
+
+If an interior point is visited twice, Lemma~\ref{interiorturn} gives the opposite-chord case with constant middle portion. This creates a closed subarc $A\to B\to A$ based at a boundary point with segment hull containing interior points, which has just been excluded.
+\end{proof}
+
+\section{Flat faces and the final topological obstruction}
+
+A nonextreme boundary point of $H$ lies in the relative interior of a maximal nontrivial flat face $F$ of $H$, namely a segment cut out by a supporting line. Near a relative interior point of $F$ there are no extreme points of $H$: a smaller segment on each side of that point and an interior point of $H$ span a triangle which contains a sufficiently small inward half-neighborhood. The remaining half-neighborhood lies outside $H$. The local chord-replacement observation therefore applies. At such a point the local straight portion must lie on the line of $F$, since $H$ lies in one closed half-plane. A visit to $\operatorname{relint}F$ consequently extends to a traversal of the full face between its two endpoints. Neither endpoint of the whole path can be in $\operatorname{relint}F$, by the same truncation argument used for interior points. Both endpoints of a maximal flat face are extreme. Thus a repeated visit to a nonextreme boundary point entails a repeated visit to an extreme point.
+
+It remains to rule out repeated extreme points. Suppose $p\in\ext H$ is visited at two distinct times. The intervening closed subarc has a nontrivial segment hull, by Lemma~\ref{allloops} and nonconstancy of the arclength path. This segment cannot contain an interior point of $H$, by the proof of that lemma. Hence it lies in a flat face incident to $p$. A shortest such closed subarc is a single traversal from $p$ to the other endpoint of its segment and back, since a closed curve spanning that segment has length at least twice its length, and this minimum is attained without changing the hull. Equality forces precisely this out-and-back traversal in arclength. The turning point cannot be in the relative interior of the face by local straightness. Thus the closed subarc has the form
+\[
+                      p\longrightarrow q\longrightarrow p,
+\]
+where $[p,q]=F$ is an entire maximal flat face incident to $p$.
+
+At any extreme point there are at most two incident flat faces, one on each local boundary branch. They have fixed positive lengths whenever they exist. The preceding description, applied to every pair of visits to $p$, shows that the visits are isolated in parameter time. Choose two visits at times $a<b$ with this closed face traversal between them. Necessarily $a>0$ and $b<L$. Indeed, if the loop were initial or terminal, replacing its double traversal by a single traversal and changing the relevant free endpoint from $p$ to $q$ would preserve the entire hull and save length.
+
+Consider two short tails immediately before $a$ and after $b$. Choose them to contain neither another occurrence of $p$ nor an occurrence of $q$. Neither tail can meet $\operatorname{relint}F$. If the incoming tail did, the full-face traversal property and isolation of the visit would make it arrive at $p$ along $F$. Then the outgoing face traversal from $p$ points along that same ray, contradicting Lemma~\ref{shortcut}. The case of the outgoing tail follows on reversing the whole path.
+
+Both tails have boundary contacts accumulating at $p$. Indeed, in the absence of such contacts an incoming tail would, except at its endpoint $p$, lie entirely in $\operatorname{int}H$. It would be straight by Lemma~\ref{interiorturn}. Its incoming ray at $p$ would not be antipodal to the outgoing ray along $F$, because that antipodal ray lies on the supporting line and not in the interior. Lemma~\ref{shortcut} would shorten the path. The same reasoning applies to the outgoing tail on reversing time.
+
+These boundary contacts must occur on the local branch of $\partial H$ different from the one containing $F$. Let $x_1$ be a contact on the incoming tail, let $y_1$ be a contact on the outgoing tail strictly closer in boundary arclength to $p$ than $x_1$, and choose an incoming contact $x_2$ later than $x_1$ and strictly closer to $p$ in boundary arclength than $y_1$. The four distinct points have the following cyclic order on $\partial H$, up to reversal:
+\[
+                         p,\quad x_2,\quad y_1,\quad x_1.
+\]
+
+\begin{lemma}[Alternating endpoints]\label{crosscut}
+Let four distinct points of the boundary of a planar convex body occur in alternating order with respect to two prescribed pairs. Any two continuous paths in the body joining the respective pairs intersect.
+\end{lemma}
+\begin{proof}
+If the images were disjoint, compactness would give positive distance between them. Approximate both paths sufficiently closely by polygonal paths with the same endpoints and all other vertices in the interior of the body. This is possible by subdivision and a sufficiently small displacement of the intermediate vertices towards a fixed interior point. By convexity, except for their boundary endpoints the polygonal paths lie in the interior, and the positive distance ensures disjointness. Subdivide the first polygonal path at its intersections (including endpoints of any overlapping segments), obtaining a finite graph, and retain a simple graph path between its endpoints. This is a simple crosscut of the closed disk represented by the convex body. By the Jordan curve theorem, the two boundary arcs between its endpoints belong to opposite sides of the crosscut. The second polygonal path, joining points in these opposite boundary arcs, must meet the crosscut, a contradiction.
+\end{proof}
+
+Apply Lemma~\ref{crosscut} to the actual incoming subarc joining $x_1$ to $x_2$ and the actual outgoing subarc joining $p$ to $y_1$. They meet at a point $z$. The entire first subarc lies in the chosen incoming tail, which contains neither $p,q$ nor a point of $\operatorname{relint}F$. Hence $z\notin F$. The supporting line of $F$ meets $H$ exactly in $F$, so $p,q,z$ are not collinear. The subarc from the incoming occurrence of $z$ to its outgoing occurrence is closed and contains $p\to q\to p$. Its hull has nonempty interior. This contradicts Lemma~\ref{allloops}.
+
+No extreme point can therefore be repeated. The preceding reductions exclude repetition at all other points. The arclength map is injective; since its domain is compact and the plane is Hausdorff, its trace is a simple arc. This completes the proof of Theorem~\ref{main}.\qed
+
+\begin{remark}
+The same shortening argument works for a curve minimizing length under the requirement that its hull contain a fixed planar convex body, because the hull repair restores the entire original hull. The result does not identify the shape or length of a minimizing path for a general forest, nor does it assert that such curves are piecewise continuously differentiable.
+\end{remark}
+
+\section*{Disclosure}
+AI language models were used substantively in developing the mathematical argument, checking proof steps, locating related literature, and drafting and revising the text. The manuscript is a candidate for the named author's mathematical review. No independent human referee report or formal proof certificate is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{MWW05}
+J. M. Maki, J. E. Wetzel and W. Wichiramala, \emph{Drapeability}, Discrete Comput. Geom. \textbf{34} (2005), 637--657. \href{https://doi.org/10.1007/s00454-005-1189-8}{doi:10.1007/s00454-005-1189-8}.
+
+\bibitem{MW}
+Y. Movshovich and J. E. Wetzel, \emph{Escape paths of Besicovitch triangles}, J. Combin. \textbf{2} (2011), 413--433. \href{https://doi.org/10.4310/JOC.2011.v2.n3.a4}{doi:10.4310/JOC.2011.v2.n3.a4}.
+
+\bibitem{MW25}
+Y. Movshovich and J. Wetzel, \emph{Drapeability and $\Lambda$-frames}, Geometry \textbf{2} (2025), 18. \href{https://doi.org/10.3390/geometry2040018}{doi:10.3390/geometry2040018}.
+
+\bibitem{NN}
+Y. Nikonorov and Y. Nikonorova, \emph{One property of a planar curve whose convex hull covers a given convex figure}, Elemente Math. \textbf{77} (2022), 159--170. \href{https://doi.org/10.4171/EM/458}{doi:10.4171/EM/458}.
+
+\bibitem{Deng}
+Z. Deng, \emph{A general solution to Bellman's lost-in-a-forest problem}, preprint (2025), \href{https://arxiv.org/abs/2412.10686v3}{arXiv:2412.10686v3}.
+\end{thebibliography}
+\end{document}
