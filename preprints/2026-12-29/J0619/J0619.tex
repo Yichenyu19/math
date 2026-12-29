@@ -1,0 +1,357 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Poi}{\operatorname{Poi}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cX}{\mathcal X}
+\newcommand{\logp}{\log_{+}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\title[Poisson line Cox percolation in higher dimensions]{A nontrivial phase transition for isotropic Poisson line Cox percolation in higher dimensions}
+\author{Zhen Wang}
+\address{School of Mathematics,\hfil\break China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60K35, 60D05, 60G55}
+\keywords{Continuum percolation, Cox process, Poisson lines, renormalization, oriented percolation}
+\date{28 December 2026}
+\begin{document}
+\begin{abstract}
+Consider the Boolean model obtained by placing balls of fixed radius $r>0$ at the points of independent rate-$\lambda$ Poisson processes on stationary isotropic Poisson lines in $\R^d$ with mean length density $\mu>0$. We prove that its critical linear intensity is strictly positive and finite for every $d\ge3$ and every $\mu,r>0$, answering the higher-dimensional existence question of Hirsch and Jahnel. For the upper bound we use disjoint reservoirs of lines parametrized by their intersections with a fixed hyperplane; two alternating contact heights allow exploration by an oriented bond process. For the lower bound we develop a crossing estimate uniform over finitely many prescribed lines, conditioning on the geometry of all shared lines between separated windows. The same estimate, combined with empty slabs transverse to a finite collection of lines, shows that the critical linear intensity has logarithmic order in the sparse-line regime $\mu r^{d-1}\downarrow0$. In particular the result concerns discrete Cox points, not merely connectivity of the underlying cylinders.
+\end{abstract}
+\maketitle
+
+\section{Introduction and result}
+Let the line intensity $\mu$ denote mean line length per unit volume. The question of nontriviality of the percolation transition for the isotropic Poisson line Cox model in $\R^d$ was settled in the plane by Hirsch and Jahnel \cite[Theorems 2.1 and 2.2]{HJ}. In higher dimensions their Section 5.2, Remark 5.2, gives a supercritical result for sufficiently dense line environments and asks whether a finite critical intensity exists for arbitrary positive line intensity; the corresponding higher-dimensional subcritical estimate is not investigated there. The union of the underlying cylinders is connected at every positive line intensity \cite{BT}, but that assertion does not control the gaps in discrete point processes on the lines. We treat both sides of the transition directly in the discrete model.
+
+Write a line as $p+\R\theta$ with $p\in\theta^\perp$, where $\theta$ is an unoriented unit direction. Let $\sigma$ be the uniform probability measure on unoriented directions. We use the Poisson line measure
+\[
+ \nu_\mu(d\theta\,dp)=\mu\,\sigma(d\theta)\,dp,
+\]
+where $dp$ is $(d-1)$-dimensional Lebesgue measure in $\theta^\perp$. Integration along each line gives
+\[
+ \EE\sum_{\ell\in\cL}\mathcal H^1(\ell\cap A)=\mu\vol_d(A)
+\]
+for bounded Borel $A$. Given $\cL$, attach independent Poisson point processes of rate $\lambda$ per unit length to its lines. Denote their union by $\cX_\lambda$ and put
+\[
+ \Xi_\lambda=\bigcup_{x\in\cX_\lambda}B(x,r),\qquad
+ \lambda_c(\mu,r)=\inf\{\lambda>0:\PP(\Xi_\lambda\text{ percolates})>0\}.
+\]
+Here $B(x,r)$ is the open Euclidean ball, and percolation means existence of an unbounded connected component. We keep the dimension implicit in $\lambda_c$.
+
+\begin{theorem}\label{thm:main}
+For each integer $d\ge3$ and all $\mu,r>0$,
+\[
+ 0<\lambda_c(\mu,r)<\infty.
+\]
+For $\lambda<\lambda_c(\mu,r)$ the occupied set has almost surely only bounded components, whereas it percolates almost surely for $\lambda>\lambda_c(\mu,r)$. Furthermore, there exist constants $c_d,C_d>0$ and $t_d\in(0,1)$ depending only on $d$ such that
+\begin{align}
+ \lambda_c(\mu,r)&\le \frac{C_d}{r}\bigl(1+\logp(1/(\mu r^{d-1}))\bigr),\label{eq:up}\\
+ \lambda_c(\mu,r)&\ge \frac{c_d}{r}\log(1/(\mu r^{d-1}))
+ \quad\text{if }0<\mu r^{d-1}<t_d.\label{eq:lo}
+\end{align}
+No assertion at $\lambda=\lambda_c(\mu,r)$ is made.
+\end{theorem}
+
+Here $\logp s=\max\{0,\log s\}$. Under the rescaling $x\mapsto x/r$, the mean line length density becomes $\mu r^{d-1}$, the linear point intensity becomes $\lambda r$, and the ball radius becomes $1$. Consequently
+\begin{equation}\label{eq:scale}
+ \lambda_c(\mu,r)=r^{-1}\lambda_c(\mu r^{d-1},1).
+\end{equation}
+We work at radius $1$ until the end.
+
+The upper construction is analogous in spirit to finite-stick exploration \cite{Broman}, but our independent reservoirs are in the parameter space of \emph{infinite directing lines}. The middle line of each move meets its predecessor at a positive height and the next almost vertical line at a negative height. This permits progression away from the origin while the slopes of the lines at successive vertices remain uniformly small. The lower construction extends the prescribed-line multiscale strategy of \cite[Section 4]{HJ}. In particular a long directing line may affect both of two separated windows; their point configurations are not unconditionally independent. We keep the shared geometry explicitly in the argument.
+
+\section{Line measure and locality}\label{sec:local}
+We first record elementary facts used in both bounds. For every bounded ball $B(x,w)$ the set of lines meeting it has measure $\nu_\mu=c_d\mu w^{d-1}$, with the constant equal to the volume of the $(d-1)$-dimensional unit ball. This follows by integrating the offset $p$ over the projected ball. Thus finitely many lines meet every bounded ball almost surely; their lengths within the ball are finite. In particular the Cox process and its balls are locally finite.
+
+\begin{lemma}\label{lem:shared}
+Suppose two balls of radius $w$ have centers at distance $D\ge 4w$. The measure of lines meeting both satisfies
+\[
+ \nu_\mu\{\ell:\ell\cap B(x,w)\ne\varnothing,             \ell\cap B(y,w)\ne\varnothing\}
+ \le C_d\mu w^{2(d-1)}D^{-(d-1)}.
+\]
+\end{lemma}
+\begin{proof}
+For an admissible direction $\theta$, the projection of $y-x$ onto $\theta^\perp$ has length at most $2w$. Hence $\theta$ belongs to an unoriented spherical cap of angular radius at most $Cw/D$, of $\sigma$-measure at most $C_d(w/D)^{d-1}$. For each such direction the offsets meeting the first ball have measure at most $C_dw^{d-1}$. Integrate the product.
+\end{proof}
+
+In particular the stationary Cox process is mixing. Indeed mark each Poisson line with its independent point process. For separated bounded windows delete all geometric lines meeting both windows before restricting the marked process to each window. The two resulting restrictions are independent, since their line-parameter regions are disjoint. They coincide with the original restrictions unless at least one shared line occurs, whose probability is bounded by its mean and tends to zero by Lemma~\ref{lem:shared}. Thus local events in separated bounded windows have asymptotically factorizing probabilities. Approximation by the increasing sigma-fields of bounded windows extends mixing to the full point configuration. The translation-invariant percolation event therefore has probability zero or one.
+
+Adding centers by independent Poisson superposition makes percolation increasing in $\lambda$. For a locally finite family of open radius-one balls its connected components correspond to graph components with edges between centers at distance $<2$: within a graph component the union is connected, and different such unions are disjoint and open relative to the occupied set. We may use the graph with distance $\le2$ for upper bounds on connection probabilities. Every unbounded occupied component projects to an unbounded connected set of cube indices in a grid with side length $L\ge1$ and adjacency $0<\norm{z-z'}_\infty\le 2$. Indeed if two centers are in half-open cubes with indices differing by at least three in a coordinate, their coordinate difference is strictly greater than $2L\ge2$. The projected set is connected because graph paths project to such lattice steps (after deleting repetitions), and unbounded because the centers are unbounded.
+
+\section{A finite supercritical intensity}\label{sec:upper}
+\subsection*{Hyperplane parametrization and good lines}
+Set $k=d-1\ge2$ and write points as $(w,z)\in\R^k\times\R$. Almost surely all sampled lines meet the hyperplane $z=0$ transversely, since directions parallel to it form a null set and the line parameter measure is sigma-finite. Each such line is uniquely
+\[
+ \ell(a,v)=\{(a+zv,z): z\in\R\},\qquad a,v\in\R^k .
+\]
+The Poisson intensity in these coordinates has density
+\begin{equation}\label{eq:dens}
+ \mu f_d(v)\,da\,dv,\qquad f_d(v)=\kappa_d(1+\norm{v}^2)^{-(d+1)/2}
+\end{equation}
+for a dimensional $\kappa_d>0$. To see this, use the upper hemisphere representative $(v,1)/\sqrt{1+\norm v^2}$, whose surface Jacobian is $(1+\norm v^2)^{-d/2}$; orthogonal projection from the anchor hyperplane to the perpendicular offset hyperplane has Jacobian $(1+\norm v^2)^{-1/2}$. In particular $f_d$ is bounded below by a positive constant on $\norm v\le10$.
+
+Choose a scale $H\ge10^4$. Restrict attention to slopes $\norm v\le10$ and to the portion of each line with height $z\in[-H,H]$. Let $\Delta=1/(100\sqrt{101})$ and divide this height interval into $N=\lceil2H/\Delta\rceil$ equal bins, each of length in $[\Delta/2,\Delta]$. Call a line good if every bin contains a Cox center on that line. Conditional on the line, each bin has arclength at least $\Delta/2$, so the probability the line is not good is at most
+\[
+ N e^{-\lambda\Delta/2}\le C H e^{-\lambda\Delta/2}.
+\]
+For $\lambda\ge C_0\log(2+H)$, with $C_0$ numerical, the good probability is uniformly at least $1/2$. By Poisson marking and thinning on the line-parameter space, good lines constitute a Poisson process whose intensity on these slopes is at least half that in \eqref{eq:dens}.
+
+For every good line the chosen centers (one in each bin) form a connected chain of radius-one balls: consecutive centers have separation at most $2\Delta\sqrt{101}=1/50$. Every point of its segment is within $1/100$ of a chosen center, using its bin (including the endpoint by a limit). Hence good segments that have points at a common height at distance at most $1/8$ have intersecting occupied chains; the corresponding centers have separation at most $1/8+2/100<2$. This is the only geometric connection rule used below.
+
+\subsection*{Independent reservoirs}
+Use the directed lattice
+\[
+ \{(m,n)\in\Z_{\ge0}\times\Z:m+n\text{ even}\}
+\]
+with arrows from $(m,n)$ to $(m+1,n\pm1)$. In anchor space let
+\[x_{m,n}=H(4m,4n,0,\ldots,0).\]
+At each vertex $x$ take a reservoir of good lines with anchors in $B_k(x,0.1H)$ and slopes of norm at most $0.01$. For an edge from $x$ to $y$ take another reservoir of good lines with anchors in $B_k((x+y)/2,0.2H)$ and slopes of norm at most $10$.
+
+The vertex balls are disjoint. Edge midpoint balls at one level have separation at least $4H$: the second coordinates of their centers are $H(4n\pm2)$, with $n$ restricted to one parity. Midpoint balls of different levels are separated by the first coordinate, and midpoint and vertex balls have the first-coordinate separation at least $2H$. Thus all these reservoirs are exactly independent restrictions of the marked line process. Split each vertex reservoir into two categories by independently assigning each line one of two labels with probability $1/2$; for levels $m\ge1$ the labels correspond to the two incoming edges. These category processes are also independent restrictions on augmented parameter space.
+
+\subsection*{A two-step connection}
+Suppose an arbitrary good line $\ell(a,u)$ of the source vertex $x$ has been selected. We show that one can connect it to a good line of target $y=x+H(4,\pm4,0,\ldots,0)$, through the edge reservoir and the corresponding target category, using only fresh randomness. Let $s=H/2$, $\varepsilon=10^{-4}$, and
+\[
+ I_+=[s-\varepsilon H,s+\varepsilon H],\qquad
+ I_-=[-s-\varepsilon H,-s+\varepsilon H].
+\]
+Define
+\[
+ v_*=(a+us-y)/H.
+\]
+Since $\norm{a-x}\le0.1H$ and $\norm u\le0.01$, $\norm{v_*+(4,\pm4,0,\ldots,0)}\le0.105$. Every slope $v$ in $B_k(v_*,0.005)$ has $5<\norm v<6$ and $\norm{v-u}>4$. For each such $v$, use the following possible anchors:
+\begin{equation}\label{eq:anchors}
+ b=a+(u-v)t+w,\quad t\in I_+,\quad \norm w<1/8.
+\end{equation}
+The lines $\ell(b,v)$ then approach the source line within $1/8$ at height $t$. At $v=v_*$, $t=s$, $w=0$, the anchor is $(a+y)/2+uH/4$. Moving $(v,t,w)$ as permitted in \eqref{eq:anchors} changes that anchor by less than $0.005H$ (use $H\ge10^4$ and $\norm{u-v}<10$). Therefore all these anchors are in the edge midpoint ball. Moreover
+\[
+ b-vs-y=H(v_*-v)+(u-v)(t-s)+w,
+\]
+so $\norm{b-vs-y}<0.02H$. In particular a chosen intermediary line arrives close to $y$ at height $-s$.
+
+For fixed $v$, the candidate anchors contain a radius-$1/8$ tube about the segment $a+(u-v)I_+$ of length $2\varepsilon H\norm{u-v}>8\varepsilon H$. Integrating over an orthogonal cross-section and along the segment shows that their $k$-volume is at least $c_k H$. Integrating over the fixed slope ball and using \eqref{eq:dens} and the good-line probability gives an expected number of good candidate lines at least $c_d\mu H$. Consequently an unused edge reservoir contains one with probability at least $1-e^{-c_d\mu H}$, uniformly in the selected source line.
+
+After success, choose any such intermediary line $\ell(b,v)$ measurably. For each slope $u'$ with $\norm{u'}<0.01$ consider possible anchors
+\[
+ a'=b+(v-u')t'+w',\qquad t'\in I_-,\quad \norm{w'}<1/8.
+\]
+They connect to the intermediary line at height $t'$. Their distance to $y$ is less than
+\[
+ 0.02H+0.005H+10\varepsilon H+1/8<0.1H.
+\]
+Here the first term bounds $\norm{b-vs-y}$ and the second bounds $\norm{u's}$.
+Also $\norm{v-u'}>4$, so the same tube-volume estimate, the fixed slope ball about the origin and the factor $1/2$ for the designated target category give a Poisson mean at least $c'_d\mu H$. The conditional probability of a good target candidate in a fresh category is at least $1-e^{-c'_d\mu H}$, uniformly over the intermediary choice. All three chosen good occupied chains are connected.
+
+\subsection*{Exploration}
+Let $p<1$ be an opening probability at which independent oriented bond percolation on this lattice survives with positive probability; such a $p$ exists by the classical oriented-bond theorem \cite{Durrett}, also described in \cite[Section 5]{Broman}. Fix $\eta>0$ such that $(1-\eta)^2>p$ and choose
+\[
+ H=A_d\max\{1,1/\mu\}
+\]
+with $A_d\ge10^4$ large enough that the failure probabilities of both stages are at most $\eta$. Fix $\lambda\ge C_0\log(2+H)$. At the origin choose a good line in the vertex reservoir (an event of strictly positive probability). This is the seed. Conditional on the seed, explore all edges of the deterministic forward cone, ordered by level and in a fixed order within each level. If an edge has a reached source, expose its edge reservoir and, when successful, the target category reserved for that edge. Retain the first selected source line at every reached vertex. An unused category stays independent of every other category, even if its target vertex has already been reached through a different arrow. If an edge succeeds at an already reached vertex, both the existing and new selected chains lie in the seed component; the first one remains the representative for subsequent edges. If the source is unreached, skip the attempt. Every reservoir that is exposed is exposed at most once.
+
+Conditional on the entire previous exploration history, including the selected marked source line, an attempted edge succeeds with probability $q\ge(1-\eta)^2>p$ by the two uniform estimates. No claim of independent successful arrows is required. On an attempted edge, keep its success in the auxiliary bond process with probability $p/q$ using an independent uniform variable. On a skipped edge sample an independent Bernoulli($p$) bond without any attempt. Each auxiliary indicator is Bernoulli($p$) conditional on the complete earlier history, so these indicators are jointly independent by induction. On every edge from an auxiliary-reached vertex, auxiliary success entails actual success. Induction in level yields containment of the auxiliary reachable set in the actual reachable set.
+
+With positive conditional probability the auxiliary process reaches arbitrarily high levels. The selected good lines all have connected chains in the seed component, and the vertex anchors at level $m$ have first coordinate at least $4mH-0.1H$. There is an occupied center within $1/100$ of each selected anchor. Thus the seed component is unbounded on survival. The seed has positive probability, so the occupied set percolates with positive probability, and hence almost surely by Section~\ref{sec:local}.
+
+Since $\log(2+A_d\max\{1,1/\mu\})\le C_d(1+\logp(1/\mu))$, we have proved \eqref{eq:up} at $r=1$.
+
+\section{A crossing estimate with prescribed lines}\label{sec:multi}
+We prove a local-site estimate for the lower bounds. Its proof makes explicit the shared-line issue that distinguishes this setting from finite-range dependence. The method is adapted from the planar crossing recursion of Hirsch and Jahnel \cite[Section 4, especially Lemma 4.3 and Proposition 4.2]{HJ}.
+
+For a length $L>0$ place lattice sites at $Lz$ for $z\in\Z^d$. A site event is determined by the marked background process restricted to $B(Lz,RL)$, where $R\ge1$ is fixed. Only the geometry of lines meeting the support ball and the restrictions of their point marks to that ball may be used. The same translated rule is used at each site. Call sites satisfying it bad. We allow any prescribed multiset of at most $s$ additional deterministic lines, each carrying an independent rate-$\lambda$ Poisson process; repeated geometries are permitted and have independent marks. For fixed $K$ let $p_K$ be the supremum of bad-site probabilities over sites and over all choices of at most $K$ prescribed lines. The rule may depend on both geometry and point positions and need not be monotone.
+
+Use adjacency $0<\norm{z-z'}_\infty\le2$. For $x\in\R^d$, define the event $C(x,\alpha)$ that a bad-site path goes from $B(x,\alpha)$ to the complement of $B(x,8\alpha)$, stopped upon its first exit. These radii are in coarse units. Write $F(s;\alpha)$ for the supremum of its probability over $x$ and at most $s$ prescribed lines.
+
+\begin{proposition}\label{prop:cross}
+Fix $d\ge3$ and $R\ge1$. There are $g_0>0$, $K\in\mathbb N$ depending only on $d$, and for each $V<\infty$ a number $\alpha_0>1$ depending only on $d,R,V$, such that if $\mu L^{d-1}\le V$ and
+\begin{equation}\label{eq:basecond}
+ p_K\le c_d\alpha_0^{-5(d+g_0)}
+\end{equation}
+for a sufficiently small dimensional $c_d>0$, then $F(0;\alpha)\le\alpha^{-g_0}$ for every $\alpha\ge\alpha_0$. In particular there is almost surely no infinite bad-site component.
+\end{proposition}
+
+\begin{proof}
+Set
+\[
+ b=28,\quad M=\alpha^4,\quad g_0=8(d-1),\quad
+ K=1600(d-1)-20
+\]
+and define $\gamma(s)=g_0-s/200$ for $0\le s\le K$, and $\gamma(s)=0$ for $s>K$. Thus $\gamma(K)=1/10$, and each one-step decrease is at most $g_*=1/10$. We shall propagate
+\begin{equation}\label{eq:induct}
+ F(s;\alpha)\le\alpha^{-\gamma(s)}\qquad(s\ge0).
+\end{equation}
+The only nontrivial cases are $s\le K$.
+
+\medskip\noindent
+\emph{Separated windows.}
+Take $b$ deterministic centers $x_i$ at pairwise distance at least $c_b M\alpha$ in coarse units, where $c_b=5/(b-1)$. The child events $C(x_i,\alpha)$ use only sites within radius $8\alpha+2\sqrt d$, whose determining balls are contained in
+\[
+ W_i=B(Lx_i,9L\alpha)
+\]
+when $\alpha>R+2\sqrt d$. Enlarge the required minimum $\alpha$ so $W_i$ are disjoint. Let $N$ be the number of background geometric lines meeting at least two of these windows. By Lemma~\ref{lem:shared},
+\begin{equation}\label{eq:mean}
+ N\sim\Poi(m),\qquad m\le C_d\mu L^{d-1}\alpha^{-3(d-1)}.
+\end{equation}
+Condition on the full geometry of all these shared lines, without conditioning on their point marks. The restrictions of the background line process to lines meeting exactly one window are independent across windows, and independent of the shared geometry. Given that geometry, the point marks of each shared line (and each prescribed line) in different windows are independent by the Poisson independent-increments property. Hence the local events in distinct windows are independent conditional on shared geometry, with prescribed lines treated as fixed.
+
+We must compare the unique-line background to an unrestricted background; in particular we may not add lines by monotonicity for a general site event. Let $A_i$ be the set of all line geometries meeting $W_i$ and some other $W_j$. The unrestricted Poisson background within $W_i$, conditioned to have no line in $A_i$, has exactly the unique-line law there. The probability of that void is $e^{-\nu_\mu(A_i)}$. With additional fixed geometries bearing independent marks, any local event of probability $P_{\rm full}$ in the unrestricted model has probability at most $e^{\nu_\mu(A_i)}P_{\rm full}$ under the unique-line model, by the elementary conditional probability inequality. Treat each conditioned shared line hitting $W_i$ as an additional prescribed line. If $s_i$ original prescribed lines meet $W_i$, at most $s_i+N$ prescribed lines are then needed for that child. Inserting \eqref{eq:induct} and multiplying conditional estimates gives
+\[
+ \PP\Bigl(\bigcap_{i=1}^b C(x_i,\alpha)\,\Big|\,
+     \text{shared geometry}\Bigr)
+ \le e^{bm}\,\alpha^{b g_* N}
+            \prod_{i=1}^b\alpha^{-\gamma(s_i)} .
+\]
+Since $\EE t^N=e^{m(t-1)}$, averaging and using \eqref{eq:mean} gives
+\begin{equation}\label{eq:joint}
+ \PP\Bigl(\bigcap_{i=1}^b C(x_i,\alpha)\Bigr)
+ \le \exp(C_d V\alpha^{-\sigma_0})
+              \prod_{i=1}^b\alpha^{-\gamma(s_i)},
+ \qquad \sigma_0=3(d-1)-2.8>0 .
+\end{equation}
+The estimate treats common lines as geometric Poisson atoms, not as independent line fragments.
+
+\medskip\noindent
+\emph{Extraction of smaller crossings.}
+A parent path for $C(x,M\alpha)$ traverses the $b$ spheres about $x$ with radii
+\[
+ R_i=\bigl(2+5(i-1)/(b-1)\bigr)M\alpha.
+\]
+On each sphere fix a maximal $\alpha/4$-separated net $T_i$. Its points cover the sphere within $\alpha/4$ and $|T_i|\le C_d M^{d-1}$: disjoint balls of radius $\alpha/8$ about the net points fit in a spherical shell of thickness $\alpha/4$. Since lattice steps have length at most $2\sqrt d$, the parent path has a vertex within $\alpha$ of a net point $x_i\in T_i$ for $\alpha$ sufficiently large. Its later endpoint outside $B(x,8M\alpha)$ lies outside $B(x_i,8\alpha)$ because $R_i\le7M\alpha$ and $M>8$. The subpath gives $C(x_i,\alpha)$. Points of different nets are separated by at least $c_bM\alpha$. Thus the parent crossing entails the simultaneous child crossings for some deterministic tuple in $\prod_i T_i$.
+
+\medskip\noindent
+\emph{Counting the effects of prescribed lines.}
+Fix a configuration of at most $s\le K$ prescribed lines. Work in units divided by $L\alpha$ about $Lx$, so the nets have spacing $1/4$ on spheres of radii $R_i/\alpha\in[2M,7M]$. A line can count toward $s_i$ only if its distance from the chosen center in these units is at most $9$. For a line at distance $v$ from the origin, a point at signed coordinate $t$ along it has radial norm $\sqrt{v^2+t^2}$. If a net center is within $9$ of the line and on a sphere of radius $Q$, its nearest line point has radial norm in $[Q-9,Q+9]$. The set of such signed coordinates has total length $O_d(\sqrt M)$, since the permissible interval for $t^2$ has length $O_d(M)$. Call a line near-tangent to this sphere when $|v-Q|\le M/100$. A line that is not near-tangent either misses the shell or has $v<Q-M/100$; in the latter case $|t|\ge cM$ in that shell for large $M$, so $|t|/\sqrt{v^2+t^2}\ge c'>0$. Its total coordinate length in the shell is then $O_d(1)$. A collection of $1/4$-separated net centers within distance $9$ of such a coordinate set has cardinal at most a constant times one plus the total coordinate length: pack disjoint radius-$1/8$ balls in the bounded-radius tube about the at most two coordinate intervals. We have therefore shown that one prescribed line meets the determining balls of $O_d(\sqrt M)$ candidates on an arbitrary sphere, and only $O_d(1)$ on a sphere to which it is not near-tangent.
+
+The near-tangent offset intervals for different spheres are disjoint since their radii differ by at least $5M/(b-1)>2M/100$. Each prescribed line is near-tangent to at most one sphere. Write $\tau_i$ for the number near-tangent to sphere $i$, so $\sum_i\tau_i\le s$. Let $s_i(y)$ count the prescribed lines meeting $B(Ly,9L\alpha)$ for $y\in T_i$. The net centers fall into three classes: those near no prescribed line; those near only near-tangent lines, for which $s_i(y)\le\tau_i$; and those near at least one other line, for which $s_i(y)\le s$. By the count just proved,
+\begin{align*}
+ \sum_{y\in T_i}\alpha^{-\gamma(s_i(y))}
+ &\le C_{d,K}\bigl(M^{d-1}\alpha^{-g_0}
+      +\sqrt M\,\alpha^{-\gamma(\tau_i)}+\alpha^{-\gamma(s)}\bigr)\\
+ &\le C'_{d,K}\alpha^{\phi_s(\tau_i)},
+\end{align*}
+where $g=\gamma(s)$, $A=4(d-1)$, and
+\[
+ \phi_s(t)=\max\{-A,\ 2-g_0+t/200,\ -g\},\quad 0\le t\le s .
+\]
+This function is convex and nondecreasing. Its values at $0,s$ are
+\[
+ \phi_s(0)=-\min(A,g),\qquad \phi_s(s)=-\min(A,g-2),
+\]
+because $2-g_0\le -A$. For $s>0$ its chord bound and $\sum_i\tau_i\le s$ give
+\[
+ \sum_i\phi_s(\tau_i)\le (b-1)\phi_s(0)+\phi_s(s).
+\]
+For $s=0$ the same inequality is equality, since $\phi_s(0)=\phi_s(s)$. The function
+\[
+ h(g)=27\min(A,g)+\min(A,g-2)-5g
+\]
+is concave on $[1/10,g_0]$. Its value at $1/10$ is $0.3$ and its value at $g_0$ is $72(d-1)$. Hence $h(g)\ge0.3$ throughout the interval. Combining the weighted net estimates with the union bound over deterministic tuples and \eqref{eq:joint} gives
+\[
+ F(s;\alpha^5)
+ \le \exp(C_d V\alpha^{-\sigma_0})(C'_{d,K})^b
+           \alpha^{-5\gamma(s)-0.3}.
+\]
+Choose $\alpha_0$ large enough, depending on $d,R,V$, so
+$\exp(C_d V\alpha^{-\sigma_0})(C'_{d,K})^b\le\alpha^{0.3}$
+for every $\alpha\ge\alpha_0$. All geometric constraints above can be satisfied by increasing it. This proves the inductive implication from $\alpha$ to $\alpha^5$ for all $s\le K$; the other cases are trivial.
+
+\medskip\noindent
+\emph{Initialization and conclusion.}
+For $\alpha\in[\alpha_0,\alpha_0^5]$ the crossing requires at least one bad site within distance $8\alpha+2\sqrt d$ of $x$. There are at most $C_d\alpha^d$ candidate sites. Thus for any $s\le K$, the probability is at most $C_d\alpha^d p_K\le\alpha^{-g_0}$ by \eqref{eq:basecond} (choose $c_d\le C_d^{-1}$). This implies \eqref{eq:induct} at every base scale. Every $\alpha\ge\alpha_0$ is a fifth-power iterate of one of these base scales; propagation proves \eqref{eq:induct} for all such $\alpha$. In particular $F(0;\alpha)\to0$. An infinite bad component containing a given integer site $z$ would force $C(z,\alpha)$ for every $\alpha\ge\alpha_0$. Its probability is zero, and a countable union over $z$ completes the proof.
+\end{proof}
+
+\section{The subcritical phase and the sparse-line scale}\label{sec:lower}
+\subsection*{Positivity at every line density}
+Use the site events of Proposition~\ref{prop:cross} on a grid of side length $L=2$: a site is bad if its half-open cube contains at least one Cox center. Its event is local with $R=\max(1,\sqrt d)$. In the presence of at most $K$ prescribed lines, the expected number of points in that cube is bounded above by
+\[
+ \lambda(\mu L^d+KL\sqrt d).
+\]
+Indeed the expected background arclength is $\mu L^d$ and any deterministic line contributes arclength at most the cube diameter. The same expression bounds $p_K$ by Markov's inequality. For fixed $\mu>0$, first choose $\alpha_0$ with $V=\mu L^{d-1}$ in Proposition~\ref{prop:cross}; then take $\lambda>0$ small enough that \eqref{eq:basecond} holds. Almost surely no infinite bad-site component exists. Section~\ref{sec:local} shows that an unbounded occupied component would project to such a component. Hence $\lambda_c(\mu,1)>0$ for every $\mu>0$.
+
+\subsection*{Sparse-line lower bound}
+For $0<\mu<1$ set
+\[
+ L=\mu^{-1/(2(d-1))},\qquad \mu L^{d-1}=\sqrt\mu.
+\]
+We use a different local site event at each $z\in\Z^d$. Let $Q_z$ be the half-open cube of side $L$ centered at $Lz$; set $A=\sqrt d+2$ and $R=2\sqrt d+10$. Declare $z$ bad if a finite path of Cox centers with successive distances at most $2$ starts in $Q_z$, reaches the complement of $B(Lz,AL)$, and uses only centers in $B(Lz,RL)$. An unbounded occupied component makes each cube it meets in its center graph bad: follow a graph path to an exterior center and stop on first exit of the ball of radius $AL$. The last step remains in the support ball since $AL+2<RL$ for $L\ge1$. Its projected set of cubes is unbounded and connected for the adjacency of Proposition~\ref{prop:cross}. It therefore suffices to show \eqref{eq:basecond} for this rule.
+
+Apply Proposition~\ref{prop:cross} with $V=1$ and this fixed $R$, obtaining constants $K,\alpha_0$ independent of $\mu$. Uniformly over added prescribed geometries, the probability that at least one \emph{background} line meets $B(Lz,RL)$ is at most
+\begin{equation}\label{eq:onebg}
+ C_dR^{d-1}\sqrt\mu .
+\end{equation}
+Conditional on no such line, there are at most $K$ deterministic lines carrying independent rate-$\lambda$ marks in the support ball. We next bound the probability of the bad event uniformly over any such collection.
+
+Choose unit vectors $v_i$ ($1\le i\le d$) sufficiently close to the coordinate vectors $e_i$, so $\norm{v_i-e_i}<1/(2\sqrt d)$, and uniformly transverse to all the at most $K$ line directions $\theta_j$:
+\begin{equation}\label{eq:transverse}
+ |v_i\cdot\theta_j|\ge\delta_d>0\qquad(1\le i\le d,\ 1\le j\le K).
+\end{equation}
+To construct them, choose a fixed small spherical cap about each $e_i$ satisfying the norm bound. For any unit $\theta$, the spherical measure of the band $|v\cdot\theta|<\delta$ is at most $C_d\delta$ when $\delta$ is small. Taking $\delta_d$ sufficiently small in terms of the cap measures and $K$ leaves a positive measure of admissible vectors in each cap by the union bound. The same constant works for all line geometries, including repeated or parallel lines. The norm bound ensures that for every $w\in\R^d$,
+\[
+ \max_i |v_i\cdot w|\ge\norm w/(2\sqrt d).
+\]
+
+For each $i$ consider parallel width-four slabs
+\[
+ \{x:|v_i\cdot(x-Lz)-6m|<2\},\qquad m\in\Z ,
+\]
+which are disjoint at a fixed $i$. On each of the prescribed lines, the arclength in such a slab is at most $4/\delta_d$, by \eqref{eq:transverse}. Thus conditional on the line geometry, the event that a slab contains no Cox center in the support ball has probability at least $e^{-C_*\lambda}$ with $C_*=4K/\delta_d$, independently for distinct slabs at a fixed $i$. This uses the Poisson marks on disjoint arclength sets; it does not rely on independence across different directions.
+
+A bad path has endpoints separated by at least $AL-\sqrt d L/2>L$, so in some projection $v_i$ its endpoints span an interval of length at least $L/(2\sqrt d)$. Every slab whose midplane lies between these endpoint projections must contain a center of the path: if its width-four neighborhood were empty, the path could not cross the midplane by steps of length at most $2$. Hence a consecutive run of at least $c_d L$ slabs is nonempty, for sufficiently large $L$. All those midplanes are in the support projection interval $[-RL,RL]$, which allows $O_d(L)$ choices of starting slab. Summing over $i$ and those choices, independence of the slabs at a fixed $i$ yields the conditional bound
+\begin{equation}\label{eq:slabs}
+ \PP(z\text{ bad}\mid\text{no background line in support})
+   \le C_d L\exp(-c_d L e^{-C_*\lambda}).
+\end{equation}
+The bound is uniform in the prescribed geometries (if none are present the bad event is impossible).
+
+Choose
+\[
+ c_* = \frac{1}{4(d-1)C_*}.
+\]
+For $\lambda\le c_*\log(1/\mu)$ we have
+$L e^{-C_*\lambda}\ge \mu^{-1/(4(d-1))}$.
+The right-hand side of \eqref{eq:slabs} tends to zero as $\mu\downarrow0$, uniformly over this range of $\lambda$. Together with \eqref{eq:onebg}, this gives
+\[
+ p_K\le C_d\sqrt\mu+
+    C_d\mu^{-1/(2(d-1))}\exp(-c_d\mu^{-1/(4(d-1))})
+       \longrightarrow0 .
+\]
+For $\mu$ below a positive dimensional $t_d<1$ the bound is at most the fixed right-hand side of \eqref{eq:basecond}. Proposition~\ref{prop:cross} excludes an infinite bad component and therefore excludes percolation for all $\lambda\le c_*\log(1/\mu)$. This proves \eqref{eq:lo} at radius one. In particular the sparse lower estimate needs neither independent coarse sites nor a finite-range comparison; its required uniformity under added lines follows from the transversal slab estimate.
+
+\subsection*{Completion of the proof}
+The upper and lower parts establish $0<\lambda_c(\mu,1)<\infty$. Monotonicity and the definition of the infimum give absence of percolation for every $\lambda<\lambda_c$ and positive probability of percolation for every $\lambda>\lambda_c$; the zero-one law in Section~\ref{sec:local} makes the latter probability one. Formula \eqref{eq:scale} transfers all conclusions and bounds to general $r>0$. This proves Theorem~\ref{thm:main}.
+
+\smallskip
+\noindent\textbf{AI use declaration.}
+Generative AI was used materially in the mathematical development and preparation of this manuscript, including the geometric construction and exploration in Section~\ref{sec:upper}, the shared-line conditioning and exponent bookkeeping in Section~\ref{sec:multi}, the lower-bound estimates in Section~\ref{sec:lower}, and exposition, citation checking, and \LaTeX{} preparation throughout. These contributions are disclosed as assistance in both mathematical reasoning and writing. The proofs are ordinary mathematical arguments; no formal proof-assistant verification or independent human refereeing is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{Broman}
+E.~I. Broman, \emph{Higher-dimensional stick percolation},
+J. Stat. Phys. \textbf{186} (2022), article 7.
+\href{https://doi.org/10.1007/s10955-021-02849-4}{doi:10.1007/s10955-021-02849-4}.
+\bibitem{BT}
+E.~I. Broman and J. Tykesson, \emph{Connectedness of Poisson cylinders in Euclidean space},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{52} (2016), 102--126.
+\href{https://doi.org/10.1214/14-AIHP641}{doi:10.1214/14-AIHP641}.
+\bibitem{Durrett}
+R. Durrett, \emph{Oriented percolation in two dimensions},
+Ann. Probab. \textbf{12} (1984), 999--1040.
+\href{https://www.stat.berkeley.edu/~aldous/Research/OP/durrett_OP.pdf}{PDF}.
+\bibitem{HJ}
+C. Hirsch and B. Jahnel, \emph{A nontrivial phase transition for isotropic Poisson line Cox percolation},
+preprint, 8 December 2026,
+\href{https://arxiv.org/abs/2612.13031v1}{arXiv:2612.13031v1}.
+\end{thebibliography}
+\end{document}
