@@ -1,0 +1,547 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.10in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\diver}{\operatorname{div}}
+\title[An exact drift gap for principal eigenvalues]{An exact drift gap for generalized principal eigenvalues: analytic media and a numerical-range bound}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026 --- private review draft}
+\subjclass[2020]{35P15, 35J15, 60J65, 47D07}
+\keywords{Generalized principal eigenvalues, constant drift, Feynman--Kac formula, numerical range, elliptic operators}
+\begin{document}
+\begin{abstract}
+We determine all three Berestycki--Rossi generalized principal eigenvalues for a family of uniformly elliptic operators with a single fixed analytic medium and constant drift. If the potential has maximum in the supremum sense $M$, oscillation $W$, and the drift is $b\in\R^N$, the values are $-M$, $-M+\min(W,b_1^2/4)$ and $-M+\abs{b}^2/4$, in increasing order. This is an exact quantitative refinement of the counterexample mechanism to Berestycki--Rossi's Conjecture 1.8 already established by Maillard and Tough; it is not a claim to the first counterexample. Every ordered finite triple is realized, even in dimension one. We also bound the spread of the three eigenvalues by a dimension-free numerical-range inequality for divergence-form operators with locally elliptic continuous leading coefficients and bounded lower-order coefficients. The proof uses a weighted Dirichlet exhaustion for the lower bound and a completed square for the upper bound. The constant $1/4$ in the drift estimate is attained by the analytic examples.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For a second order elliptic operator $L$ on an open connected set $\Omega\subset\R^N$, Berestycki and Rossi \cite{BR} study several generalizations of the principal Dirichlet eigenvalue when the domain is unbounded. We use their signs throughout:
+\begin{align*}
+ \lambda&=\sup\{a:\exists\phi>0,\ (L+a)\phi\leq0\},\\
+ \lambda'&=\inf\{a:\exists\,0<\psi\in L^\infty(\Omega),\
+             (L+a)\psi\geq0,\
+             \lim_{x\to\xi,\ x\in\Omega}\psi(x)=0\
+                         \text{ for all }\xi\in\partial\Omega\},\\
+ \lambda''&=\sup\{a:\exists\phi,\ \inf_\Omega\phi>0,\
+                                      (L+a)\phi\leq0\}.
+\end{align*}
+Every test function lies in $W^{2,N}_{\rm loc}(\Omega)$; the inequalities hold almost everywhere. The continuous representative is understood, including when $N=1$.
+The boundary condition is vacuous on $\R^N$. The absence of an upper bound for the last supersolution is essential. For the bounded-coefficient operators on smooth domains considered below the ordering
+\begin{equation}\label{eq:order}
+                    \lambda''\leq\lambda'\leq\lambda
+\end{equation}
+is \cite[Theorem 1.7]{BR}.
+
+Conjecture 1.8 of \cite{BR} proposed equality of the first two values in \eqref{eq:order}. The question has already received a negative answer. In their May 2025 preprint, Maillard and Tough \cite[Section 5.2, Proposition 5.1]{MT} use an alternating piecewise constant potential on successively longer intervals and small diffusion to obtain strict separation. Their notation uses the negatives of the eigenvalues above. They also obtain equality in the self-adjoint setting under their regularity hypotheses \cite[Theorem 4.11]{MT}. We retain this attribution: the alternating-medium idea and the resolution of the original conjecture belong to that earlier work.
+
+Our aim is the following more specific quantitative question: can the three values be computed simultaneously, in one fixed smooth analytic medium, for all constant drifts, even arbitrarily small ones? A second aim is to bound the magnitude of the gap by an intrinsic quadratic drift quantity. The two results fit together through their equality cases.
+
+\begin{theorem}[A fixed analytic medium]\label{thm:exact}
+There is an even entire function $c_0$ with real values $0\leq c_0(x)\leq1$ on $\R$, with supremum $1$, infimum $0$, and with every real derivative bounded. For every $N\geq1$, $b\in\R^N$, $M\in\R$ and $W\geq0$, put
+\[
+ L=\Delta+b\cdot\nabla+V,\qquad
+     V(x)=M-W+Wc_0(x_1) \qquad (x\in\R^N).
+\]
+Then
+\begin{equation}\label{eq:triple}
+ (\lambda'',\lambda',\lambda)
+   =\left(-M,\ -M+\min\{W,b_1^2/4\},\
+                      -M+\abs{b}^2/4\right).
+\end{equation}
+If $W>0$ and $b_1\ne0$ then $\lambda'<\lambda$ is possible and $\lambda''<\lambda'$ always holds.
+\end{theorem}
+
+In particular, no positive separation threshold in the drift magnitude is needed.
+
+\begin{corollary}[All triples and angular variation]\label{cor:triples}
+Every ordered real triple $a_0\leq a_1\leq a_2$ is realized as $(\lambda'',\lambda',\lambda)$ by an operator in Theorem \ref{thm:exact}, even in dimension one. For $N\geq2$, fixing $M,W$, the potential and a drift magnitude $B$ while varying the drift direction realizes exactly the interval
+\[
+       -M\leq\lambda'\leq -M+\min\{W,B^2/4\}
+\]
+while $\lambda''=-M$ and $\lambda=-M+B^2/4$ stay constant.
+\end{corollary}
+
+We next formulate the numerical-range estimate without assuming global uniform ellipticity. Assume $\Omega$ is a $C^{1,1}$ domain in the sense of \cite{BR}. Assume $A=(a_{ij})$ is symmetric, continuous, locally uniformly positive definite, and uniformly bounded above. Its distributional column divergence
+\[
+              d_j=\sum_i\partial_i a_{ij}
+\]
+is represented by a bounded measurable vector $d$. Assume $\beta$ and $c$ are bounded measurable, and set
+\[
+ H=-L=-\diver(A\nabla)-\beta\cdot\nabla-c .
+\]
+Thus the original nondivergence coefficients of $L$ are $A$, $d+\beta$ and $c$, and the strong-solution definitions above apply.
+For real $v\in C_c^\infty(\Omega)$ define
+\[
+ Q(v)=\int_\Omega\big(\nabla v\cdot A\nabla v
+                 -v\beta\cdot\nabla v-cv^2\big),\qquad
+ s=\inf_{v\ne0}\frac{Q(v)}{\norm{v}_2^2}.
+\]
+This is the bottom of the real numerical range of the actual operator $H$, not that of a separately chosen symmetric operator. Write
+\[
+ K=\operatorname*{ess\,sup}_{x\in\Omega}
+                    \beta(x)^{\mathsf T}A(x)^{-1}\beta(x).
+\]
+
+\begin{theorem}[A sharp numerical-range bracket]\label{thm:nr}
+If $K<\infty$, then $s$ is finite and
+\begin{equation}\label{eq:bound}
+              s\leq\lambda''\leq\lambda'
+                    \leq\lambda\leq s+\frac K4 .
+\end{equation}
+The lower bound $s\leq\lambda''$ holds whenever $s$ is finite, even if $K=\infty$. In the self-adjoint case $\beta=0$, the three eigenvalues coincide with $s$. No positive global lower bound on $A$ is required.
+\end{theorem}
+
+For the operators of Theorem \ref{thm:exact}, $K=\abs{b}^2$ and $s=-M$. In particular the final inequality in \eqref{eq:bound} is equality. With aligned drift and $0<\abs{b}^2/4\leq W$, we also have $\lambda'-\lambda''=K/4$. On the entire space the independent constant-function bound is $\lambda'-\lambda''\leq\sup c-\inf c$, and the examples attain that bound as well for sufficiently large aligned drift.
+
+\section{Construction and temporal growth}
+
+Let $R_0=10$ and $R_{j+1}=R_j^3$. Take an even bounded measurable $g$ with values in $\{0,1\}$, equal to $0$ on the central interval and alternately $0$ and $1$ on the shells
+\[
+                   R_j\leq\abs{x}<R_{j+1}.
+\]
+Define
+\begin{equation}\label{eq:gauss}
+ c_0(z)=\frac{1}{\sqrt{2\pi}}\int_\R
+                           e^{-(z-y)^2/2}g(y)\,dy .
+\end{equation}
+For every compact subset of $\mathbb C$ the integrand and all its complex derivatives are dominated by integrable Gaussian tails times fixed polynomials. The function is entire and even. On the real axis $0\leq c_0\leq1$, and $\norm{c_0^{(j)}}_\infty$ is bounded by the $L^1$-norm of the $j$-th Gaussian derivative. Put
+\[
+ A_j=2R_j,\quad B_j=\tfrac12R_{j+1},\quad
+ I_j=[A_j,B_j],\quad T_j=\sqrt{A_jB_j}.
+\]
+Every $x\in I_j$ is at distance at least $R_j$ from the complement of its positive-axis shell. Hence $c_0$ differs from that shell's constant value by at most
+\[
+                   \epsilon_j=\Prob(\abs{G}\geq R_j)
+                          \longrightarrow0,\qquad G\sim N(0,1).
+\]
+Both shell types occur infinitely often, so $\sup c_0=1$ and
+$\inf c_0=0$. Note also
+\begin{equation}\label{eq:scales}
+               A_j/T_j\longrightarrow0,\qquad
+               B_j/T_j\longrightarrow\infty .
+\end{equation}
+These large separations of scales allow a sharp exponential estimate despite smoothing.
+
+For a fixed $u>0$, let $X_t=ut+\sqrt2\,B_t$ start from zero, where $B_t$ is standard one-dimensional Brownian motion. For a width $W>0$ set
+\[
+ Z(t)=\E\exp\left(W\int_0^t c_0(X_r)\,dr\right),
+ \qquad k=u^2/4 .
+\]
+We first show the two growth estimates needed for the eigenvalue tests.
+
+\begin{lemma}\label{lem:growth}
+For the preceding process,
+\[
+ \limsup_{t\to\infty}\frac{\log Z(t)}{t}=W,\qquad
+ \liminf_{t\to\infty}\frac{\log Z(t)}{t}
+                         \leq (W-k)_+ .
+\]
+The estimates also hold for nonzero negative $u$ by reflection.
+\end{lemma}
+
+\begin{proof}
+On every sufficiently large high shell the strong law
+$B_t/t\to0$ implies that the event
+\[
+      \tfrac12 ur\leq X_r\leq 2ur
+                \quad\text{for all }r\geq 2A_j/u
+\]
+has probability tending to one. By \eqref{eq:scales}, on this event
+$X_r\in I_j$ for $2A_j/u\leq r\leq T_j$. Consequently
+\[
+ Z(T_j)\geq (1-o(1))
+     \exp\big(W(1-\epsilon_j)(T_j-2A_j/u)\big).
+\]
+The upper bound $Z(t)\leq e^{Wt}$ proves the limsup assertion.
+
+For a low shell, let $A=A_j$, $B=B_j$, $T=T_j$, and define the last exit
+\[
+                        \tau_A=\sup\{r\geq0:X_r\leq A\}.
+\]
+It is finite almost surely since $u>0$. The probability that the process starting at $x>A$ ever reaches $A$ is $e^{-u(x-A)}$, as follows from the elementary one-dimensional hitting equation $h''+uh'=0$ (or the stopped exponential martingale). Conditioning at a deterministic time $r$ gives
+\begin{align}
+ \Prob(\tau_A\geq r)
+  &\leq \E\min\{1,e^{-u(X_r-A)}\}\notag\\
+  &\leq \E e^{-u(X_r-A)/2}
+   = e^{uA/2-u^2r/4}. \label{eq:last}
+\end{align}
+The use of the future hitting event, rather than only the distribution of $X_r$, is what controls possible returns.
+
+Since $B-uT>0$ for large $j$, the reflection principle and a Gaussian tail estimate imply
+\[
+ \Prob\left(\sup_{r\leq T}X_r\geq B\right)
+                   \leq 2\exp\left(-\frac{(B-uT)^2}{4T}\right).
+\]
+On the complementary event $X_r\in I_j$ whenever $\tau_A<r\leq T$,
+and thus
+\[
+           \int_0^T c_0(X_r)\,dr
+                        \leq \epsilon_j T+\min(T,\tau_A).
+\]
+By integration of the tail of this nonnegative random variable,
+\[
+ \E e^{W\min(T,\tau_A)}
+   =1+W\int_0^T e^{Wr}\Prob(\tau_A>r)\,dr
+   \leq1+We^{uA/2}\int_0^T e^{(W-k)r}\,dr .
+\]
+It follows that
+\begin{align*}
+ Z(T)\leq\ &e^{W\epsilon_jT}
+             \left(1+We^{uA/2}\int_0^T e^{(W-k)r}\,dr\right)\\
+        &+2\exp\left(WT-\frac{(B-uT)^2}{4T}\right).
+\end{align*}
+The logarithm of the second term divided by $T$ tends to $-\infty$.
+The exponential rate of the first is at most $(W-k)_+$, including
+$W=k$ (the integral is then $T$). This proves the desired liminf bound.
+The function $c_0$ is even, so replacing $u$ by $-u$ leaves the law of
+the occupation integral unchanged.
+\end{proof}
+
+\section{Eigenvalue tests and the exact angular formula}
+
+For $L=\Delta+b\cdot\nabla+V$ with bounded $V$ on $\R^N$, consider
+$Y_t=bt+\sqrt2\,B_t^{(N)}$ and
+\[
+                 F(t)=\E\exp\left(\int_0^t V(Y_r)\,dr\right).
+\]
+We recall the relation between the two types of generalized
+eigenvalue tests and the Feynman--Kac semigroup. This approach is
+related to the risk-sensitive inequalities in
+\cite[Theorem 4.5]{ABS} and to \cite{MT}.
+
+\begin{lemma}\label{lem:testing}
+One has
+\[
+ \lambda''\leq-\limsup_{t\to\infty}\frac{\log F(t)}{t},
+ \qquad
+ \lambda'\geq-\liminf_{t\to\infty}\frac{\log F(t)}{t}.
+\]
+\end{lemma}
+\begin{proof}
+For an admissible supersolution at $a$ with $\inf\phi=\delta>0$, let
+$\sigma_R$ denote the first exit from the radius-$R$ ball. The stopped
+It\^o inequality gives
+\[
+ \phi(0)\geq\E\left[
+  e^{\int_0^{t\wedge\sigma_R}(a+V(Y_r))\,dr}
+            \phi(Y_{t\wedge\sigma_R})\right].
+\]
+Fatou's lemma permits $R\to\infty$ without assuming that $\phi$ is
+bounded above. We obtain $\phi(0)\geq \delta e^{at}F(t)$.
+For an admissible bounded positive subsolution $\psi$ at $a$ the
+opposite stopped inequality holds. On the exit event the positive
+integrand is at most $\norm{\psi}_\infty e^{t(\abs a+\norm V_\infty)}$;
+its expectation tends to zero for fixed $t$ as $R\to\infty$. On the
+nonexit event bounded convergence yields
+\[
+                    \psi(0)\leq \norm{\psi}_\infty e^{at}F(t).
+\]
+
+For completeness these stopped inequalities hold for the precise
+local Sobolev class in our definitions. On each fixed closed ball,
+take smooth approximants converging in $W^{2,N}$ on a larger ball and
+uniformly on the smaller ball. In dimension one use the embedding
+of $W^{2,1}$ into continuous functions. The drifted heat kernel
+integrated up to the fixed time has a locally bounded singularity
+in dimension one, a logarithmic one in dimension two, and order
+$\abs{y}^{2-N}$ in dimension $N\geq3$. It therefore belongs locally to
+$L^{N/(N-1)}$ when $N\geq2$, and locally to $L^\infty$ for $N=1$.
+The stopped occupation measure is bounded by that unstopped kernel.
+The residual errors in the second-order inequalities converge to
+zero in weighted expectation by H\"older's inequality (with the
+bounded exponential factor). Uniform convergence controls the
+stopped endpoint terms in the classical formula. This justifies
+both inequalities by localization and approximation.
+
+Taking logarithms, dividing by $t$, and using the respective upper
+and lower limits gives the two asserted bounds for all admissible
+$a$. Supremum or infimum over the corresponding test classes gives
+the result.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:exact}]
+We first determine $\lambda$ in all dimensions. Multiplication by
+$e^{-b\cdot x/2}$ is a positive bijection of the local Sobolev test
+class. A direct differentiation gives
+\[
+ L(e^{-b\cdot x/2}h)=e^{-b\cdot x/2}
+                    (\Delta h+(V-\abs{b}^2/4)h).
+\]
+The usual self-adjoint Dirichlet variational formula
+\cite[Proposition 2.3(vi)]{BR} now gives
+\begin{equation}\label{eq:lambda}
+             \lambda=-M+\abs{b}^2/4 .
+\end{equation}
+Indeed $V\leq M$ gives the lower bound, and one may place normalized
+smooth bump functions of increasing scale on balls lying inside
+high plateaus. Their gradient energies tend to zero and their
+potential energies tend to $M$; for $W=0$ the potential is already
+constant.
+
+Suppose first that $W>0$ and $u=b_1\ne0$. The functional $F(t)$ in
+Lemma \ref{lem:testing} depends on the first coordinate alone:
+$F(t)=e^{(M-W)t}Z(t)$ for the process of Lemma \ref{lem:growth}. Thus
+\[
+ \lambda''\leq-M,\qquad
+        \lambda'\geq-M+\min\{W,u^2/4\}.
+\]
+The constant supersolution at $a=-M$ makes the first inequality an
+equality. The constant subsolution gives $\lambda'\leq -M+W$.
+In dimension one, \eqref{eq:order} and \eqref{eq:lambda} give
+$\lambda'\leq-M+u^2/4$ as well, and hence the claimed equality for
+$\lambda'$. In higher dimensions every bounded positive
+one-dimensional subsolution with drift $u$ lifts to the same class
+in $\R^N$ by making it independent of the transverse coordinates.
+Its infimum bound thus proves the same equality in any dimension.
+
+If $u=0$, use \eqref{eq:lambda} in the one-dimensional zero-drift
+operator and \eqref{eq:order} with the constant supersolution:
+both its boundedness-based values are $-M$. Lifting those
+subsolutions, and applying the constants and \eqref{eq:order}
+again, gives $\lambda'=\lambda''=-M$ in every dimension.
+Finally, for $W=0$ both constants and \eqref{eq:order} give the same
+two values directly. Combining these cases proves \eqref{eq:triple}.
+\end{proof}
+
+\begin{remark}
+For $u\ne0$ the liminf bound in Lemma \ref{lem:growth} is actually
+an equality: Lemma \ref{lem:testing} and the now established
+$\lambda'$ formula give the reverse inequality. Thus the two
+temporal exponential growth rates differ by exactly
+$\min\{W,u^2/4\}$. No uniform passage as $u\to0$ is required.
+The operator with nonzero constant drift admits a weighted
+symmetric expression relative to $e^{b\cdot x}\,dx$, but is not
+self-adjoint in the Lebesgue divergence-form sense of \cite{BR}.
+\end{remark}
+
+\begin{proof}[Proof of Corollary \ref{cor:triples}]
+For the triple $a_0\leq a_1\leq a_2$ take in dimension one
+$M=-a_0$, $W=a_1-a_0$, and $b=2\sqrt{a_2-a_0}$. Formula
+\eqref{eq:triple} gives exactly the specified triple, including
+all equality cases. For $N\geq2$ and fixed $\abs{b}=B$, the quantity
+$b_1^2$ ranges over the full interval $[0,B^2]$. The assertion
+about angles follows at once from \eqref{eq:triple}.
+\end{proof}
+
+\section{The numerical-range lower bound}
+
+We give the exhaustion argument in sufficient detail to distinguish
+locally strong BR test functions from merely weak solutions. The
+column-divergence assumption on $A$ ensures that for every locally
+$W^{2,N}$ function $f$,
+\[
+ Hf=-\sum_{ij}a_{ij}\partial_{ij}f-(d+\beta)\cdot\nabla f-cf
+\]
+agrees with the divergence-form distribution. This identity is
+obtained first for smooth functions and then by local Sobolev
+approximation; all coefficients required in the identity are
+locally bounded. In particular, the associated weak identity is
+available on relatively compact subdomains for the tests used below.
+
+\begin{lemma}\label{lem:lower}
+If $s>-\infty$, then $\lambda''\geq s$.
+\end{lemma}
+\begin{proof}
+Fix $a<s$ and put $g=(a+c)_+\in L^\infty(\Omega)$.
+Exhaust $\Omega$ by nested bounded smooth connected domains
+$D_j\Subset\Omega$. Let the coefficients and quadratic form be
+restricted to $D_j$. The principal Dirichlet eigenvalue
+$\lambda(D_j)$ is at least $s$: testing its real positive
+eigenfunction against itself gives the numerical-range quotient,
+and zero extension followed by $H^1$ approximation preserves
+the lower bound. Here bounded-domain strong Dirichlet
+principal eigenfunctions exist in the standard theory underlying
+\cite{BNV,BR}; on smooth $D_j$ their boundary regularity gives
+membership in $H_0^1(D_j)$ as well as local $W^{2,N}$.
+
+Since $\lambda(D_j)>a$, the bounded-domain inhomogeneous
+Dirichlet theorem \cite[Appendix A, Property A.5]{BR}, with
+the shift $a$, gives a strong solution
+\begin{equation}\label{eq:inhom}
+              (H-a)u_j=g\quad\text{on }D_j,\qquad
+                         u_j=0\quad\text{on }\partial D_j .
+\end{equation}
+Continuity of leading coefficients and bounded original lower
+coefficients on each $D_j$, together with smooth compact boundary,
+give $H_0^1(D_j)$ and $W^{2,N}$ regularity there.
+In particular weak tests by functions in $H_0^1(D_j)$ are
+legitimate. Equivalently, the usual finite-domain Dirichlet
+strong solvability can be obtained by the $W^{2,p}$ estimates
+and Fredholm alternative, with injectivity supplied by
+$Q(v)-a\norm v_2^2\geq(s-a)\norm v_2^2$.
+Testing \eqref{eq:inhom} by the negative part, with the sign
+chosen to give $Q((u_j)_-)-a\norm{(u_j)_-}_2^2\leq0$,
+shows $u_j\geq0$. The same argument applied to differences
+on smaller domains, using the nonnegative boundary values of
+$u_{j+1}$, shows $u_{j+1}\geq u_j$ there.
+
+The essential bound must be uniform in the growing domains, not
+in their lower ellipticity constants. Let
+\[
+       w(x)=\exp(-\epsilon\sqrt{1+\abs{x}^2}),\qquad
+                  \abs{\nabla w}\leq\epsilon w .
+\]
+Test \eqref{eq:inhom} against $w^2u_j$ and put $v=wu_j$;
+extend $v$ and $u_j$ by zero for integrations over $\Omega$.
+The exact product expansion gives
+\begin{align}
+ \int_\Omega g w^2u_j
+  &=Q(v)-a\norm v_2^2
+       -\int_\Omega u_j^2\nabla w\cdot A\nabla w
+       +\int_\Omega wu_j^2\beta\cdot\nabla w .\label{eq:weight}
+\end{align}
+Since $v\in H_0^1(D_j)$ the definition of $s$ applies by density.
+If $A\leq C I$ and $\norm{\beta}_\infty\leq D$, then
+\[
+ \int_\Omega gw^2u_j\geq
+       (s-a-C\epsilon^2-D\epsilon)\norm{wu_j}_2^2 .
+\]
+Choose $\epsilon>0$ such that the parenthesized constant is
+positive. As $wg\in L^2(\Omega)$, the left hand side is at most
+$\norm{wg}_2\norm{wu_j}_2$ by Cauchy--Schwarz. Thus $\norm{wu_j}_2$
+is bounded independently of $j$.
+
+It follows that the increasing solutions have a locally bounded
+$L^2$ limit. To pass in the strong equation, use ordinary local
+inhomogeneous Harnack estimates for nonnegative solutions of
+\eqref{eq:inhom} on balls whose doubles lie in $\Omega$, together
+with the finite local ellipticity constants and the bounded
+right hand side; the infimum is controlled by the local $L^2$
+norm. The solutions are thereby bounded in $L^\infty$ on
+compact subsets. Interior $W^{2,p}$ estimates for continuous
+locally uniformly elliptic leading coefficients and bounded
+original lower coefficients now give local bounds for any fixed
+finite $p>N$ (in particular for $p>N=1$). These standard local
+estimates require no uniform ellipticity at infinity. Local weak
+compactness and the compact Sobolev embedding, followed by a
+diagonal argument, give a nonnegative locally strong limit $u$
+solving $(H-a)u=g$. The monotonicity ensures that it is the same
+limit as above. The function $\phi=1+u$ satisfies $\inf\phi\geq1$
+and
+\[
+                   (H-a)\phi=g-c-a\geq0 .
+\]
+No boundary condition on $\phi$ is required by $\lambda''$.
+Therefore $\lambda''\geq a$. Letting $a$ increase to $s$
+proves the lower bound.
+\end{proof}
+
+\section{The upper bound and sharpness}
+
+\begin{proof}[Proof of Theorem \ref{thm:nr}]
+If $K<\infty$, pointwise completion of the square gives
+\[
+    \nabla v\cdot A\nabla v-v\beta\cdot\nabla v
+                    \geq-\tfrac14 v^2\beta^{\mathsf T}A^{-1}\beta .
+\]
+Thus $s\geq-\norm c_\infty-K/4$, and $s$ is also bounded above
+by the quotient of any fixed nonzero compactly supported test.
+
+Take a positive admissible supersolution $\phi$ at $a$ in the
+definition of $\lambda$. On the compact support of any real
+$v\in C_c^\infty(\Omega)$, $\phi$ has a positive minimum by
+continuity. The function $v^2/\phi$ is therefore an admissible
+weak nonnegative test: $\phi$ is locally $W^{2,N}$, its first
+derivatives are locally in $L^2$, and all the needed products
+belong to $H_0^1$ on a relatively compact domain. One may
+approximate the test there to justify the integration by parts.
+Put $q=\nabla v-v\nabla\log\phi$. Testing $(H-a)\phi\geq0$ against
+$v^2/\phi$ and dividing in the resulting identity gives
+\begin{align}
+ a\norm v_2^2
+ &\leq\int_\Omega
+    \big(2v\nabla v\cdot A\nabla\log\phi
+       -v^2\nabla\log\phi\cdot A\nabla\log\phi
+       -v^2\beta\cdot\nabla\log\phi-cv^2\big)\notag\\
+ &=Q(v)+\int_\Omega(v\beta\cdot q-q\cdot A q)\notag\\
+ &\leq Q(v)+\tfrac14 K\norm v_2^2 .\label{eq:upper}
+\end{align}
+The last inequality is pointwise completion of the square; it
+does not require $\diver\beta=0$. First take the infimum over
+$v\ne0$, then the supremum over $a$. This gives $\lambda\leq
+s+K/4$. Combine with \eqref{eq:order} and Lemma \ref{lem:lower}.
+When $\beta=0$, $s$ is finite since $c$ is bounded and $A$ is
+positive. The entire chain collapses to $s$; this also includes
+the variational characterization of the self-adjoint
+eigenvalue. The remaining assertion with $K=\infty$ is exactly
+Lemma \ref{lem:lower}.
+\end{proof}
+
+In the analytic examples the constant drift term integrates to
+zero against real compactly supported $v$, so $Q(v)=
+\int(\abs{\nabla v}^2-Vv^2)$ and $s=-M$, using the same
+high-plateau bumps as in \eqref{eq:lambda}. Hence
+\[
+ \lambda-s=\abs b^2/4=K/4,\qquad
+ \lambda'-\lambda''=\min(W,b_1^2/4).
+\]
+In particular, no smaller universal coefficient than $1/4$ can
+replace it in either bound. The constant-function inequalities
+on $\R^N$ further give $\lambda'-\lambda''\leq\sup V-\inf V=W$,
+which is attained when $b_1^2/4\geq W$. On a proper domain, the
+constant subsolution need not satisfy the boundary restriction,
+so this latter oscillation estimate is stated only for the
+entire space.
+
+\section*{Scope and disclosure}
+The original conjecture's negative answer and the alternating
+potential mechanism are explicitly credited to \cite{MT}.
+Our calculations concern exact drift-dependent values in analytic
+media, realization of ordered triples, and the numerical-range
+bracket under the stated coefficient assumptions. The self-adjoint
+specialization is included to clarify the bracket and its
+regularity range, not to claim a first general self-adjoint
+coincidence theorem. We make no claim about KPP propagation or
+traveling-wave speeds. This private draft has not undergone external
+peer review or end-to-end formal verification.
+
+Generative AI was used substantially in the original mathematical
+exploration, construction of the alternating analytic medium,
+development of the probability and elliptic estimates, preparation
+of the manuscript, and internal mathematical and literature checks.
+The cited earlier results are distinguished from these calculations.
+The author is responsible for assessing the claims and reviewing
+the final manuscript prior to submission.
+
+\begin{thebibliography}{99}
+\bibitem{ABS} A. Arapostathis, A. Biswas and S. Saha,
+Strict monotonicity of principal eigenvalues of elliptic operators
+in $\R^d$ and risk-sensitive control,
+\emph{J. Math. Pures Appl.} (2019);
+\href{https://arxiv.org/abs/1704.02571}{arXiv:1704.02571v2}.
+
+\bibitem{BNV} H. Berestycki, L. Nirenberg and S. R. S. Varadhan,
+The principal eigenvalue and maximum principle for second-order
+elliptic operators in general domains,
+\emph{Comm. Pure Appl. Math.} \textbf{47} (1994), 47--92.
+
+\bibitem{BR} H. Berestycki and L. Rossi,
+Generalizations and properties of the principal eigenvalue
+of elliptic operators in unbounded domains,
+\emph{Comm. Pure Appl. Math.} \textbf{68} (2015), 1014--1065.
+\href{https://doi.org/10.1002/cpa.21536}{doi:10.1002/cpa.21536}.
+See also the \href{https://www.math.unipd.it/~lucar/docs/papers/BR4.pdf}
+{authors' final manuscript}.
+
+\bibitem{MT} P. Maillard and O. Tough,
+Generalised principal eigenvalues and global survival of branching
+Markov processes,
+\href{https://arxiv.org/abs/2505.12127}{arXiv:2505.12127v1},
+17 May 2025.
+\end{thebibliography}
+\end{document}
+
