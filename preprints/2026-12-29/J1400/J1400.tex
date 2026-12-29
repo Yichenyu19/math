@@ -1,0 +1,211 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\addtolength{\textheight}{22pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\calP}{\mathcal P}
+\title[Nonmonotonicity of empire percolation]{Faster positive merger rates can destroy empire percolation}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{29 December 2026}
+\subjclass[2020]{60K35, 82B43, 60J28}
+\keywords{Empire process, hegemony, nonmonotonicity, planar percolation, graphical construction}
+\begin{document}
+\begin{abstract}
+Aldous, Ong and Zhou asked whether increasing the merger rate of every pair of adjacent polygonal regions preserves the appearance of an infinite empire in finite time, and suggested that it might not. On a common stationary periodic tiling by squares and surrounding frames, we give two symmetric rates depending only on areas and common boundary length, strictly positive on every positive-length adjacency. The smaller rate produces an infinite class at a deterministic finite time in every joint finite-volume graphical limit, whereas the larger rate has a uniquely determined graphical evolution with finite regions at every finite time. The proof combines exponentially rare large clock supports, a planar contour estimate, and a finite backward exploration for the faster process. The slower process is interpreted up to hegemony; no rule for mergers of infinite regions is needed. The construction concerns pointwise rate comparison on general polygonal tilings, not constant-rate merging from a tiling by congruent squares.
+\end{abstract}
+\maketitle
+
+\section{Introduction and result}
+In the empire process of Aldous, Ong and Zhou \cite{AOZ}, adjacent planar regions merge at a symmetric rate $\lambda(A,B)$ determined by their geometry. A rate must be positive when the shared boundary has positive length and vanish when it has zero length. Their equations (3)--(4) ask whether
+\[
+ \lambda_1\leq\lambda_2,\qquad
+ \lambda_1\text{ hegemonic}
+ \quad\Longrightarrow\quad
+ \lambda_2\text{ hegemonic}.
+\]
+Hegemony means the appearance of an infinite-area region at finite time. A stronger coupling condition, involving sums over refinements, does imply monotonicity. In Section 2.1 of \cite{AOZ} the authors themselves describe a tentative mechanism for failure of the weaker pointwise inequality. We make a different implementation of that mechanism rigorous, with no zero-rate traps.
+
+We use connected polygonal regions with finitely many boundary segments, allowing holes in bounded regions. This is the natural class closed under finite mergers of tiles, and the definition in \cite[p.~1]{AOZ} does not impose simple connectivity. We use a common initial tiling, with two kinds of tiles. In particular, we do not require the initial regions to be congruent. A random translation makes the initial tiling stationary.
+
+Here and below, an initial tile is identified by a vertex of its locally finite adjacency graph. We exhaust this graph by increasing finite boxes of complete tiles. In a finite box the process is a finite-state continuous-time chain, and its joining times $T_{xy}$ record the first time tiles $x,y$ belong to the same region, with $\infty$ allowed. A graphical exhaustion limit is a subsequential joint limit of all these times and the driving graphical clocks. At a time $t$ we identify $x$ and $y$ if $T_{xy}\leq t$. We also use the left relation $T_{xy}<t$. This gives a precise stopped interpretation of hegemony, in accordance with the definitional discussion in \cite[Section 2.1]{AOZ}.
+
+\begin{theorem}\label{main}
+There is a periodic polygonal tiling of the plane, admitting a stationary random translation, and two symmetric geometry-only merger rates $\lambda_1,\lambda_2$ such that
+\[
+ 0<\lambda_1(A,B)\leq\lambda_2(A,B)
+ \quad\text{if }L(A,B)>0,
+\]
+with both rates zero when the common boundary length $L(A,B)$ is zero. The following properties hold from this common tiling.
+\begin{enumerate}
+\item There is a deterministic $t_0<\infty$ such that every joint graphical exhaustion limit for $\lambda_1$ contains an infinite class by time $t_0$, almost surely. These limits exist, and up to hegemony they realize the prescribed finite-region dynamics.
+\item The $\lambda_2$ process exists graphically on the entire plane. Every finite-time tile query stabilizes along the finite-box exhaustion, and all regions remain finite almost surely at every finite time.
+\end{enumerate}
+\end{theorem}
+
+The distinction between finite regions and infinite classes after gelation is intentional: the original paper does not specify transition rates for infinite polygons. We establish existence of a stopped graphical evolution on the smaller-rate side, and an unstopped locally finite one on the larger-rate side.
+
+\section{The tiling and graphical system}
+Fix an $h\in(0,1/2)$ such that $h/(1-h)$ is irrational and let $a=1-h$. Place a concentric square of area $h$ in each unit lattice square. Denote it by $s_i$, its surrounding frame of area $a$ by $f_i$, and the lattice index by $i\in\ZZ^2$. Tile boundaries are understood up to area-zero sets. The adjacency graph consists of the usual square lattice on the frames, with one pendant satellite at each frame. Neighboring frames share a side of length one, and a satellite has positive-length contact only with its home frame. We may translate this construction by a uniform vector in $[0,1)^2$.
+
+A finite union of tiles has area $ka+\ell h$, with $k,\ell$ nonnegative integers. Call a region \emph{pure} if its area is a positive integer multiple of $a$. Irrationality implies that for unions of tiles this is equivalent to containing frames only. Similarly, a region of area $h$ is precisely one unabsorbed satellite. A region containing both kinds of tile will be called \emph{mixed}; it cannot become pure under subsequent mergers. All regions are connected unions of tiles, so a non-pure region either is a single satellite or is mixed.
+
+For all finite adjacent polygonal regions put
+\begin{equation}\label{r1}
+ \lambda_1(A,B)=
+ \begin{cases}
+ L(A,B),&\text{both pure},\\
+ \varepsilon L(A,B)e^{-C(|A|+|B|)},&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Here $|A|$ denotes area. For adjacent $A,B$ define
+\begin{equation}\label{r2}
+ \lambda_2(A,B)=\lambda_1(A,B)+
+ M{\bf 1}_{\{\text{one pure, the other of area }h\}}.
+\end{equation}
+Set both rates to zero on nonadjacencies. The parameters $C,M>0$ and $\varepsilon>0$ will be chosen. These rates are invariant under rigid motions, use only areas and boundary length, and meet the pointwise strict-positivity requirement without exception.
+
+Three independent families of clocks realize the rates in a finite box:
+\begin{enumerate}
+\item Each nearest-neighbor lattice edge receives a rate-one Poisson clock. At a ring, distinct pure regions containing its two endpoint frames merge.
+\item For the faster process only, each satellite receives a rate-$M$ Poisson clock. At a ring, if its home frame belongs to a pure region, it merges with that region.
+\item For each unordered pair $D=(A,B)$ of disjoint finite connected tile sets whose unions are adjacent and are not both pure, give an independent Poisson clock of rate
+\[
+  \rho_D=\varepsilon L(A,B)e^{-C(|A|+|B|)}.
+\]
+A ring acts only if $A,B$ are the two actual current regions.
+\end{enumerate}
+We call these good, trap, and slow clocks, respectively. Good clocks aggregate to the boundary length when the adjacent regions are both pure. Trap clocks add exactly $M$ for a currently applicable pair. For a good edge or trap, at most the first ring can be effective: equality of regions persists, and loss of purity is irreversible. It is nevertheless convenient to keep their full Poisson processes for the construction.
+
+The union $U_D=A\cup B$ is a connected tile set. Write $n(D)=\#U_D$ for its tile count. The adjacency graph has maximum degree five. A connected $n$-tile set through a specified tile can be encoded by a walk of length $2(n-1)$ along a spanning tree; its division into $A$ and $B$ has at most $2^n$ possibilities. Each tile has bounded perimeter and area at least $h$. Hence there are numerical constants $K,c$ such that for every tile $x$,
+\begin{equation}\label{animal}
+ \sum_{\substack{D:x\in U_D\\n(D)=n}}\rho_D
+ \ \leq\ c\varepsilon nK^n e^{-Chn}.
+\end{equation}
+It follows that the total rate of slow clocks whose support contains any one tile is uniformly bounded, and choosing $C$ large enough gives any desired fixed exponential moment of the support size. In particular, every finite tile set meets only finitely many clock occurrences of this kind over a bounded time interval, almost surely.
+
+\section{The slower rate: contours and robust hegemony}
+Fix a time $t_0>0$ to be chosen. Mark a lattice site $i$ bad if a slow clock with either $f_i$ or $s_i$ in its support rings by $t_0$. This definition includes ineffective rings and is independent of the good clocks. For a finite set $S\subset\ZZ^2$, let
+\[
+ V_S=\sum_{D:\ U_D\cap\{f_i,s_i:i\in S\}\ne\varnothing}
+       n(D){\bf 1}_{\{D\text{ rings by }t_0\}}.
+\]
+This sum dominates the number of bad sites in $S$. Given $u>0$, take $C$ large enough that the right side of \eqref{animal} remains summable when multiplied by $e^{un}$. Independence of the slow clocks and the bound $1-e^{-t_0\rho_D}\leq t_0\rho_D$ give
+\begin{align}
+ \EE e^{uV_S}
+ &\leq \exp\left(\sum_{D\text{ meeting }S}
+      t_0\rho_D(e^{un(D)}-1)\right)\notag\\
+ &\leq \exp(c_u\varepsilon t_0\#S).
+ \label{mgf}
+\end{align}
+The infinite product follows by monotone convergence from finite products. Therefore
+\begin{equation}\label{bad}
+ \PP(\#\{i\in S:i\text{ bad}\}\geq b)
+ \leq \exp(-ub+c_u\varepsilon t_0\#S).
+\end{equation}
+
+Declare a lattice edge usable if both its endpoints are not bad and its good clock rings by $t_0$. We show that the usable graph has an infinite component almost surely. A fixed simple dual circuit of length $j$ enclosing the origin and crossing only unusable primal edges has one of the following features: at least $j/2$ of the crossed edges have no good ring, or at least $j/2$ of them touch bad sites. The first event has probability at most $2^j e^{-t_0j/2}$. In the second, the set of all crossed-edge endpoints has at most $2j$ sites and at least $j/8$ bad sites, since each site touches at most four edges. By \eqref{bad}, the latter event has probability at most $e^{-uj/8+2c_u\varepsilon t_0j}$.
+
+Choose first $t_0$ and $u$ sufficiently large, then $C$ for \eqref{mgf}, then $\varepsilon>0$ sufficiently small. The sum of the two upper bounds can be made at most $2e^{-bj}$ for an arbitrarily large fixed $b$. There are at most $c_0j^2 3^j$ simple dual circuits of length $j$ surrounding the origin: choose a crossing of a fixed ray within distance $j$, and a nonbacktracking walk. If the usable component of the origin is finite (even an isolated vertex), its exterior boundary gives such a circuit. The contour union bound shows that the origin lies in an infinite usable component with positive probability.
+
+Existence of an infinite usable component is invariant under lattice translations. The product clock environment is ergodic: on cylinder events whose finite lists of clock labels have disjoint translates the events are independent; approximation by cylinder events then proves mixing for translations tending to infinity. Thus an infinite component exists almost surely. We need only this existence, not its uniqueness.
+
+By the definition of a nonbad site, its frame does not participate in \emph{any} effective slow merger before $t_0$, since a slow merger's support includes all its participating tiles. In the smaller-rate process there are no trap clocks. Consequently, its frame remains in a pure region until $t_0$, in every finite box. At each usable edge's first ring, its endpoints are joined if not joined already. Every finite usable path is contained in one region by $t_0$ in all sufficiently large boxes, with the same full-lattice graphical environment.
+
+\section{The smaller-rate exhaustion}\label{sec:limit}
+We give details to ensure that the previous argument controls an actual limit rather than only arbitrarily large clusters in finite boxes.
+
+\begin{lemma}\label{lem:limit}
+The finite-box graphical systems for $\lambda_1$ have subsequential joint limits in which:
+\begin{enumerate}
+\item the joining-time array gives increasing equivalence relations, and every finite class is a connected set of tiles;
+\item the process starts from single tiles and is adapted to a filtration in which the graphical clocks retain independent Poisson increments;
+\item whenever the left classes are finite, changes of those classes are exactly the applicable graphical mergers, until hegemony.
+\end{enumerate}
+Moreover every such joint limit has an infinite class at time $t_0$.
+\end{lemma}
+
+\begin{proof}
+Include in the graphical data the clock processes, their locally finite lists of occurrence times and labels defined below, and the usable-edge indicators at $t_0$. All boxes use the same graphical law, independent of box size. For each pair $x,y$ the joining time lies in the compact space $[0,\infty]$. For pairs outside a given box one may extend the array by treating outside tiles as isolated. The product of these compact spaces is compact and the graphical environment has fixed law on a countable product of standard Polish coordinate spaces. Thus joint laws are tight. The inequalities
+\[
+ T_{xx}=0,\qquad T_{xy}=T_{yx},\qquad
+ T_{xy}\leq \max(T_{xz},T_{zy})
+\]
+are closed and hold in a subsequential limit. They give both the right and left equivalence relations. The usable-edge indicators are discrete coordinates with the same joint graphical law in the limit. For any fixed finite path, on the event of usability of its edges we have $T_{xy}\leq t_0$ in all boxes containing the path; this is a closed condition on the indicators and the time array. This proves the same relation in the limit, simultaneously for the countably many finite paths. Any infinite usable component is therefore contained in one class at $t_0$.
+
+For local dynamics, let $A$ be any fixed finite connected tile set. Whenever it is a whole current region in a finite box, its possible departure times are contained in the list of good-edge clocks crossing its boundary and slow clocks whose support meets $A$. The latter set of occurrences is locally finite by \eqref{animal}, and the former involves only finitely many edges. For each $A$ and each positive integer horizon, include the count of occurrences and their ordered times and discrete labels as coordinates of the graphical environment. This is a countable list of additional coordinates determined by the environment. Their laws do not depend on the boxes. We use the usual Skorokhod representation of joint weak convergence on these Polish spaces to reason almost surely: the count and labels in every one of these finite lists eventually agree, and the associated times converge. No chronological ties occur between distinct clock occurrences, almost surely.
+
+Suppose a right class $A$ of the limit at time $t$ is finite. For each pair of its tiles, joining times are at most $t$; the joining times from a tile of $A$ to its finitely many outside graph neighbors exceed $t$. At a time just above $t$ the corresponding finite-box class is exactly $A$ for all sufficiently large boxes: all tiles of $A$ are joined, and no neighbor outside $A$ is joined. This uses neither infinite intersection nor arbitrary far tiles, because finite-box regions are connected. It also proves connectedness of $A$ itself (one can first use the neighbors of the finite set even if connectedness has not yet been established). For left classes use a time just below $t$ instead. The positive first departure time of any singleton, bounded below by the first occurrence in its local list, also shows that the initial classes in the limit are single tiles.
+
+Consider any time $t>0$ with finite left classes involved in a prospective merger, and choose a time $s<t$ sufficiently near $t$. Each finite left class $A$ is established in all sufficiently large finite boxes at time $s$, since its internal joining times are below $t$ and its outside-neighbor times are at least $t$. The interval $(s,t)$ can be chosen to contain no occurrence from its finite local list. If there is an occurrence in that list at $t$, the corresponding occurrence in the approximating environments is the next possible departure time of $A$ after $s$. This reasoning applies simultaneously to any other finite class involved. Hence an applicable merger of two such classes at $t$ appears in the limit from the very same labeled occurrence in the boxes. After this merger their finite union has its own local list, whose subsequent occurrences are separated from $t$; no extra merger can be added at $t$ in the limit. If $A$ has no occurrence at $t$, it cannot depart at $t$. If it has just an inapplicable one and all relevant left classes are finite, the corresponding occurrence in the boxes is also inapplicable; $A$ persists until its next possible departure. In the slow case a clock acting on fixed finite sets can be checked using the sets and their outside neighbors. In the good case it suffices to check the two endpoint classes. These tests are local once the relevant classes are finite. Thus finite-region dynamics are exact before any infinite class. The argument deliberately makes no assertion about merger clocks involving an infinite class.
+
+For adaptation, let $D_0$ be a countable dense set of positive deterministic times avoiding atoms of all limiting joining-time distributions on $(0,\infty)$. Such a set exists because there are countably many tile pairs. At any $t\in D_0$, finite systems' join indicators up to time $t$ and clock histories up to $t$ are independent of the future Poisson increments. Using times from $D_0$, these finite-dimensional independence relations pass through the joint convergence; deterministic clock times have no atoms. They give independence from the past sigma-field generated by the limiting relation indicators and the clocks up to such times (by the monotone-class argument). For an arbitrary time, take times of $D_0$ decreasing to it, using right-continuity of join indicators and the clock processes. This proves the independent-increments property for the right-continuous filtration so obtained. The auxiliary full-horizon lists and usable indicators are not included prematurely in this filtration. In particular the applicable graphical events give precisely the stated merger rates while all regions are finite.
+\end{proof}
+
+For completeness there is an initial time interval without infinite classes in these limits. Indeed, for a small deterministic $v>0$ form a hypergraph by including each first good edge and every slow support whose clock rings by $v$. A tile belongs to finitely many such hyperedges almost surely. Write $p_D$ for their activation probabilities, including good edges as size-two hyperedges. By \eqref{animal},
+\[
+ \alpha=\sup_x\sum_{D:x\in U_D}p_D(\#U_D-1)<1
+\]
+when $v$ is small enough. To reach infinitely many tiles requires arbitrarily long paths of distinct labeled hyperedges: the incidence graph is locally finite. The expected number of length-$j$ paths starting at a fixed tile and choosing a different tile at every step is at most $\alpha^j$, when counting paths with no repeated hyperedge label. This is obtained by summing each next choice, using independence of distinct activation events. Thus the hypergraph has finite components almost surely. Every finite-box merger by $v$ stays within one of them. Their finite boundaries and activation events can be included in the joint graphical data, as in Lemma \ref{lem:limit}, so the same assertion holds in every joint limit. Equivalently, the indicators of membership in the finite hypergraph components can be included as discrete coordinates; $T_{xy}\geq v$ for tiles in different components. For every fixed $s<v$, this excludes infinite classes at $s$. The nontrivial interval suffices for the stopped interpretation.
+
+\section{The faster rate: finite fast blocks}
+Let $E_e$ be the first good ring at edge $e=\{i,j\}$ and $S_i$ the first trap ring at site $i$. Define a random lattice graph $H$ by retaining $e$ if
+\begin{equation}\label{H}
+ E_e<\min(S_i,S_j).
+\end{equation}
+Before a frame loses purity its own satellite remains a separate adjacent region. If its trap has rung, the frame's region is already mixed, regardless of whether the trap was effective. Thus any effective good merger uses an edge in $H$. Every pure region lies in a single $H$-component, and trap mergers remain within that component after satellites are attached to their home sites. A slow merger always yields a mixed region; no fast merger can subsequently involve that mixed region. We call an $H$-component together with its satellites a fast block.
+
+For one edge, $\PP(e\in H)=1/(1+2M)$ by the exponential race calculation. Edges with disjoint endpoints have independent retention events. If the component of a site has at least $n$ sites, it contains a rooted tree on exactly $n$ sites. The number of such rooted embedded trees is at most $K_1^n$ by the same spanning-walk estimate. A tree of maximum degree four contains a matching of size at least $(n-1)/7$: greedily retaining an edge eliminates at most seven edges from consideration, including the edge itself. The probability that any specified such tree is open is at most $(1+2M)^{-(n-1)/7}$. Choosing $M$ large enough and taking the union bound, we obtain constants $c_1,c_2>0$ such that
+\begin{equation}\label{block-tail}
+ \PP(\# H(i)\geq n)\leq c_1e^{-c_2n}.
+\end{equation}
+All fast blocks are therefore finite. Their construction depends only on the good and trap clocks and is independent of the slow clocks.
+
+\section{Finite backward dependence}
+We now prove actual infinite-volume nonexplosion, including the dependence of an effective event on its prescribed participating regions.
+
+Fix an integer horizon $T>0$. Write $\|i\|_\infty$ for the maximum absolute lattice coordinate of a tile's site. By \eqref{block-tail} and Borel--Cantelli, there is a finite random constant $K_H$ such that every fast block meeting site $i$ has at most $K_H\log(2+\|i\|_\infty)$ tiles, including satellites. Indeed the probabilities of exceeding a sufficiently large constant times this logarithm are summable over the lattice. Similarly, \eqref{animal}, the bound on the probability of a slow ring, and Borel--Cantelli give a finite random $K_S$ such that every slow occurrence in $[0,T]$ touching site $i$ has support size at most $K_S\log(2+\|i\|_\infty)$. In the latter estimate the factor $T$ is harmless. Both constants can be enlarged to cover the finitely many exceptions, since all fast blocks and local lists of occurrences are finite.
+
+Start a backward query for a tile $x$ at time $T$. Include its entire fast block, all slow events touching that block before the query time, and the fast blocks of every tile in their supports. Recursively query these tiles just before the event times. Include all fast events in every queried block up to the corresponding query time. These queries suffice: a slow event which changes a tile's region includes that tile in its support (the support includes the two whole specified regions), and a fast event changing a tile's region stays wholly within its fast block. In particular, evaluating a slow event requires the exact earlier regions of all its participating tiles, and those are among the recursive queries. The initial state is known; once the query tree is finite, one can evaluate these tests chronologically. For finite-box systems the same property holds, since every effective fast merger remains inside the full-lattice block, even if the box has smaller components.
+
+The backward query tree has finite branching, by finiteness of each fast block and the summability in \eqref{animal}. It remains to exclude an infinite branch of decreasing slow-event times. Fix deterministic $K$ and restrict attention to the event $K_H,K_S\leq K$. A step through a fast block and then through a slow support moves lattice coordinates by at most $cK\log(2+R)$ if currently within radius $R$ of the origin, after increasing the constant to account for both parts. This follows from connectedness of blocks and supports, whose diameters do not exceed their tile counts. All paths of $j$ such steps from the starting tile are then inside a deterministic ball of radius $R_j\leq C_{K,x}(j+1)^2$ by induction, increasing the constant for the first few steps. Also
+\[
+ \Lambda=\sup_x\sum_{D:x\in U_D}\rho_D\,n(D)<\infty
+\]
+by \eqref{animal}.
+
+Condition on $H$ only, with every block meeting this ball of size at most $K\log(2+R_j)$. To count possible chronological paths, from a current tile choose a tile in its fast block, a slow clock through that tile, and a destination tile in its support. The sum of the slow rates weighted by these choices is at most $K\Lambda\log(2+R_j)$. The independent Poisson factorial-moment formula gives the following bound on the expected number of paths of $j$ strictly decreasing slow-event times in $[0,T]$ confined to the ball:
+\begin{equation}\label{chain}
+ \frac{\big(TK\Lambda\log(2+R_j)\big)^j}{j!}.
+\end{equation}
+Indeed repeated clock labels are permitted, but the strictly ordered occurrence times require distinct occurrences. For a fixed label sequence the product of rates is its factorial-moment density on the time simplex of volume $T^j/j!$. Summing all admissible sequences and destinations gives \eqref{chain}. Crucially, we do \emph{not} condition on the slow-event support-size bound. That bound is used only to infer the deterministic spatial restriction for any path on the event $K_H,K_S\leq K$. Thus the factorial-moment calculation uses the original independent slow clocks.
+
+The expression \eqref{chain} tends to zero, using $j!\geq(j/e)^j$ and $\log R_j=O(\log j)$. Consequently an infinite backward branch on the event $K_H,K_S\leq K$ has probability zero. Taking the countable union over $K$, starting tiles, and integer horizons proves the claim. The same finite tree includes the queries at any earlier time of the initial tile. A finitely branching tree with no infinite branch is finite.
+
+For any finite query tree, all queried blocks and clock supports are contained in one sufficiently large box. The states at its nodes can be evaluated from the earliest time onward. Each query sees all potential preceding mergers changing its queried tile, and the region tests for those mergers use only earlier nodes; this includes all tiles in a slow clock's specified sets, not just the tile at which exploration began. Thus copies in every sufficiently large box give exactly the same answers on the entire finite tree. This proves pathwise stabilization and compatibility of overlapping queries. The resulting process has the original rates: it is adapted since each finite-time answer is the eventual value of finite-box answers using clocks only up to that time, and the graphical tests remain exact. Although $H$ involves future fast times, it is only an upper bound used to prove stabilization; no future randomness is used in the resulting state.
+
+Every region at a queried tile is contained in the finite tree of clock supports and blocks determining it, because any effective merger affecting that tile is recorded in the tree, including all tiles in the resulting region. Hence every tile belongs to a finite region at every integer horizon. Joining relations increase with time, so the same holds simultaneously at all finite times almost surely. This proves the second assertion of Theorem \ref{main}. The first was shown in Lemma \ref{lem:limit}, and the rate comparison follows from \eqref{r1}--\eqref{r2}.
+
+\section{Scope}
+The construction establishes the negative answer to the pointwise-rate implication in \cite{AOZ} for the stated class of general polygonal tilings, with strictly positive rates on every adjacency. It realizes the authors' qualitative observation that extra mergers can steer a process into slowly merging states. Our two-type periodic geometry distinguishes those states by area alone, so no inherited coloring or time-dependent mark enters the actual rate functions.
+
+The dependence of hegemony on the initial tessellation is a separate question in \cite{AOZ}. The present two processes start from exactly the same tessellation, but it uses frames with holes. We do not claim an example from the all-congruent-square tessellation, nor do we treat the proposed hegemony of $\lambda\equiv1$. The rates need not be continuous functions of area, a hypothesis absent from the source definition.
+
+\section*{AI assistance}
+AI systems were used substantially in developing, checking, organizing, and typesetting the mathematical arguments in this manuscript. The author is responsible for the content. The proof is supplied in ordinary mathematical form; it has not received external peer review or an end-to-end formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{AOZ}
+D.~J. Aldous, J.~R. Ong, and W. Zhou,
+\emph{Empires and percolation: stochastic merging of adjacent regions},
+J. Phys. A: Math. Theor. \textbf{43} (2010), 025001, 10 pp.
+\href{https://doi.org/10.1088/1751-8113/43/2/025001}{DOI}.
+\end{thebibliography}
+\end{document}
