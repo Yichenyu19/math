@@ -1,0 +1,387 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\T}{\mathbb T}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\e}{\mathrm e}
+\begin{document}
+\raggedbottom
+\title[Critical and non-analytic growth bounds]{Equality of the critical and non-analytic growth bounds of a strongly continuous semigroup}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{47D06, 47A10, 30E10}
+\keywords{Strongly continuous semigroup, critical growth bound, non-analytic growth bound, asymptotic analyticity, holomorphic approximation}
+\date{}
+\begin{abstract}
+We prove that the non-analytic growth bound of every strongly continuous semigroup on a complex Banach space equals its critical growth bound. This answers a question posed by Batty in 2003 and recalled in Problem 13 of the 2024 OPSO problem list. The proof is constructive: after an exponential shift, a binomial decomposition using one fixed resolvent yields exponentially accurate Taylor polynomials on windows of proportional length. Entire Gaussian cutoffs then assemble these polynomials into a single entire operator-valued approximant of exponential growth in a sector. No geometric assumption on the Banach space or eventual regularity of the semigroup is required. We obtain the necessity of asymptotic analyticity in a Katznelson--Tzafriri question of Seifert. Separately, using the recently announced spectral-circle theorem of Kmita and Lizama, we derive a small-time spectral characterization for bounded semigroups by a smoothing perturbation of the generator.
+\end{abstract}
+\maketitle
+
+\section{Growth bounds and the main theorem}
+
+Let \(X\) be a complex Banach space, \(\B(X)\) its bounded linear operators with the operator norm, and \(T=(T(t))_{t\ge0}\) a strongly continuous semigroup on \(X\), with generator \(A\). For a function \(S\) from \((0,\infty)\) to \(\B(X)\), put
+\[
+ \omega_0(S)=\inf\left\{\beta\in\R:
+            \sup_{t>0}\e^{-\beta t}\|S(t)\|<\infty\right\}.
+\]
+We permit the value \(-\infty\). In particular, a strongly continuous semigroup has finite exponential upper bounds. Write
+\[
+ \Sigma_\theta=\{z\in\C\setminus\{0\}:|\arg z|<\theta\}.
+\]
+Following Batty, Blake and Srivastava \cite{BBS} and Seifert \cite[(3.1)]{Seifert}, define
+\[
+ \zeta(T)=\inf_{\theta,F}\omega_0(T-F),
+\]
+where \(F:\Sigma_\theta\to\B(X)\) is norm-holomorphic with \(\|F(z)\|\le C\e^{c|z|}\) uniformly in the sector for some \(C,c\), and the infimum is over all \(\theta>0\) and such functions. There is no requirement that \(F\) have the semigroup property. Define \(\delta(T)\) by replacing this class of holomorphic functions by all norm-continuous functions on \((0,\infty)\). Restricting to exponentially bounded functions here makes no difference to the infimum, since any approximant of finite error growth is itself exponentially bounded.
+
+For the critical growth bound, introduced through the critical spectrum by Nagel and Poland \cite{NP}, let
+\[
+ X_c=\left\{(x_j)\in\ell^\infty(X):
+       \sup_j\|T(h)x_j-x_j\|\longrightarrow0\text{ as }h\downarrow0\right\}.
+\]
+This is a closed invariant subspace of \(\ell^\infty(X)\). Closedness follows from local boundedness of \(T\); invariance follows from the semigroup law. On \(\widehat X=\ell^\infty(X)/X_c\), let \(\widehat T(t)\) be the semigroup induced by coordinatewise application of \(T(t)\), and put \(\omega_{\rm crit}(T)=\omega_0(\widehat T)\). The quotient semigroup need not be strongly continuous. The identity \(\delta(T)=\omega_{\rm crit}(T)\) is classical; see \cite[Section 5]{BBS}, \cite{Blake,NP,BBN}.
+
+The equality of \(\zeta(T)\) and \(\omega_{\rm crit}(T)\) was known for Hilbert spaces, semigroups with an \(L^p\)-resolvent for some \(1<p<\infty\), and eventually differentiable semigroups. In 2003 Batty asked if it holds in general. The question is recorded explicitly in \cite[Problem 13, p.~10]{OPSO}, and its relevance to asymptotic stability is discussed in \cite[Section 4.2]{Seifert}.
+
+\begin{theorem}\label{main}
+For every strongly continuous semigroup on a complex Banach space,
+\[
+ \boxed{\zeta(T)=\omega_{\rm crit}(T)=\delta(T).}
+\]
+More precisely, for every real \(\beta>\omega_{\rm crit}(T)\) there is an entire \(\B(X)\)-valued function \(F\), exponentially bounded on a sector about the positive real axis, such that
+\[
+ \sup_{t\ge0}\e^{-\beta t}\|T(t)-F(t)\|<\infty .
+\]
+\end{theorem}
+The stated exponential bound for the entire function is required only on a sector, not on the entire complex plane.
+
+\section{The critical quotient and resolvent smoothing}
+
+For \(t\ge0\), let
+\[
+ D(t)=\limsup_{h\downarrow0}\|T(t+h)-T(t)\|.
+\]
+We shall establish the comparison with the quotient directly. Fix an exponential bound \(\|T(t)\|\le M\e^{\nu t}\) with \(M\ge1,\nu\ge0\), and, for a real \(\lambda>\nu\), write
+\[
+ V_\lambda=\lambda(\lambda I-A)^{-1}.
+\]
+It is a bounded operator commuting with \(T(t)\), with image in \(D(A)\) and \(AV_\lambda=\lambda(V_\lambda-I)\). The Laplace formula for the resolvent gives for each \(x\in X\)
+\[
+ V_\lambda x=\int_0^\infty\lambda\e^{-\lambda h}T(h)x\dd h .
+\]
+It follows, for any fixed \(t\ge0\), that
+\begin{equation}\label{resest}
+ \limsup_{\lambda\to\infty}\|T(t)(I-V_\lambda)\|\le D(t).
+\end{equation}
+Indeed the difference is the strong integral of \(\lambda\e^{-\lambda h}(T(t)-T(t+h))x\). For \(0<h<a\) its norm divided by \(\|x\|\) is bounded by \(\lambda\e^{-\lambda h}(D(t)+\epsilon)\) when \(a\) is sufficiently small. For \(h\ge a\), exponential boundedness of the semigroup makes the integrated bound tend to zero as \(\lambda\to\infty\). Now take the supremum over unit vectors and let \(\epsilon\downarrow0\). Only vector-valued strong integration is used.
+
+For every \(\lambda>\nu\), the coordinatewise operator \(V_\lambda\) maps \(\ell^\infty(X)\) into \(X_c\). This follows from
+\[
+ \|(T(h)-I)V_\lambda\|\le
+             \|AV_\lambda\|\int_0^h\|T(s)\|\dd s ,
+\]
+using the generator formula for vectors in its domain. Thus in the quotient, for every representative \((x_j)\) of the class \(\widehat x\),
+\[
+ \|\widehat T(t)\widehat x\|
+     \le\|T(t)(I-V_\lambda)\|\sup_j\|x_j\|.
+\]
+Taking the infimum over representatives, then using \eqref{resest}, shows \(\|\widehat T(t)\|\le D(t)\). Conversely choose \(h_j\downarrow0\) and unit vectors \(x_j\) with
+\[
+ \|(T(h_j)-I)T(t)x_j\|\longrightarrow D(t).
+\]
+For each \((y_j)\in X_c\), the norm \(\|(T(h_j)-I)y_j\|\) tends to zero. Put \(K=1+\sup_{0\le h\le1}\|T(h)\|\). Then
+\[
+ D(t)\le K\sup_j\|T(t)x_j-y_j\|.
+\]
+Infimizing over \((y_j)\) yields \(D(t)\le K\|\widehat T(t)\|\). All these statements also hold when the quotient is zero. Thus
+\begin{equation}\label{comp}
+ \omega_0(D)=\omega_{\rm crit}(T).
+\end{equation}
+If \(S\) is norm-continuous and \(\|T(t)-S(t)\|\le C\e^{\beta t}\) for \(t>0\), then \(D(t)\le2C\e^{\beta t}\) for \(t>0\) by the triangle inequality and continuity of \(S\). Together these inequalities give
+\begin{equation}\label{lower}
+ \omega_{\rm crit}(T)\le\delta(T)\le\zeta(T).
+\end{equation}
+This part of the argument is included for completeness; the critical bound and local-oscillation comparison are classical (cf. \cite[Section 3]{BBN}, \cite[Proposition 5.1]{BBS}).
+
+For the converse it suffices to assume
+\begin{equation}\label{negative}
+ \omega_{\rm crit}(T)<0
+\end{equation}
+and construct an entire function of exponential sector growth with exponentially decaying approximation error. In fact, for arbitrary real \(\beta>\omega_{\rm crit}(T)\), apply that assertion to \(\e^{-\beta t}T(t)\). The subspace of uniform continuity vectors \(X_c\) is unchanged because \(\e^{-\beta h}\to1\). The critical growth bound shifts by \(-\beta\), and multiplying the approximant by \(\e^{\beta z}\) gives the required bound. This also covers a critical growth bound of \(-\infty\). We therefore work under \eqref{negative} until the end of Section~\ref{patchsec}.
+
+By \eqref{comp}, the local oscillation decays exponentially. Choose \(t_0>0\) large enough that \(D(t_0)<1/4\), and then a fixed \(\lambda>\nu\) large enough that
+\[
+ L=T(t_0),\quad V=V_\lambda,\quad B=L(I-V),\quad C=LV,
+ \qquad \|B\|\le 1/4.
+\]
+In view of \eqref{resest} this is possible. The four operators commute, and \(L=B+C\).
+
+\section{Binomial smoothing}
+
+Choose \(0<\sigma<1\) and then \(0<\alpha<1/2\) so that
+\[
+ 1/4+\sigma\|C\|<1/2,\qquad\sigma^{-\alpha}<3/2.
+\]
+Let \(m_n=\lfloor\alpha n\rfloor\) for positive integers \(n\). Discarding finitely many small \(n\), we may assume \(m_n\ge1\). Define
+\[
+ \begin{split}
+ E_n&=\sum_{0\le k<m_n}\binom nk C^kB^{n-k},\\
+ H_n&=\sum_{m_n\le k\le n}\binom nk C^kB^{n-k}.
+ \end{split}
+\]
+By the commuting binomial expansion, \(T(nt_0)=E_n+H_n\). The first sum has small norm:
+\begin{equation}\label{discard}
+ \|E_n\|\le\sigma^{-m_n}(\|B\|+\sigma\|C\|)^n
+       \le (3/4)^n=\e^{-\gamma n},
+ \qquad\gamma=\log(4/3).
+\end{equation}
+Indeed for each discarded term we have \(\sigma^{-k}\le\sigma^{-m_n}\). The second sum has many powers of the resolvent:
+\[
+ H_n=V^{m_n}J_n,\qquad
+ J_n=\sum_{k=m_n}^n\binom nk L^k V^{k-m_n} B^{n-k}.
+\]
+In particular, \(\|J_n\|\le K_0^n\) with a finite constant \(K_0\ge1\) depending on the three fixed operators. For example, we may take twice the cube of the maximum of one and their norms.
+
+The resolvent domain identity, iterated, shows that \(V^mX\subset D(A^m)\), and for \(0\le j\le m\) it gives the bounded operator identity
+\[
+ A^jV^m=(AV)^jV^{m-j}.
+\]
+The semigroup preserves the generator domains and commutes with the generator there. It follows that there are constants \(K_1,L_1\ge1\) with
+\begin{equation}\label{deriv}
+ \|A^jT(u)H_n\|\le M\e^{\nu u}K_1^n L_1^j
+ \quad(0\le j\le m_n,\ u\ge0).
+\end{equation}
+For instance, bound \(\|V\|^{m_n-j}\) by \(\max(1,\|V\|)^n\) and \(\|AV\|^j\) by \(L_1^j\). The factor \(\|J_n\|\) is absorbed into \(K_1^n\).
+
+For each \(x\in X\) the map \(u\mapsto T(u)H_nx\) is \(m_n\) times continuously differentiable in the norm of \(X\), with derivatives \(T(u)A^j H_nx\). We use Taylor's theorem for these vector-valued functions and the bounds in \eqref{deriv}. No claim of operator-norm continuity of the highest derivative is needed.
+
+\section{Exponential approximation on relative windows}
+
+Choose \(0<\rho<1/4\) so small that \(2\nu\rho<\gamma/(4t_0)\) (any such \(\rho\) if \(\nu=0\)). For now let \(0<d<\rho/4\). Given a real \(s\ge s_*\), with \(s_*\) fixed sufficiently large, put
+\[
+ n=\left\lfloor(1-\rho)s/t_0\right\rfloor,\qquad
+ m=m_n,\qquad u_0=s-nt_0 .
+\]
+For \(t\) in the interval \(I_s=[(1-d)s,(1+d)s]\), both \(t-nt_0\) and \(u_0\), as well as the segment between them, lie in \([0,2\rho s+t_0]\). Increasing \(s_*\) independently of \(d\), we may assume
+\[
+ s/(2t_0)\le n\le s/t_0,\qquad
+ m\ge c_0s,qquad c_0=\alpha/(4t_0)>0.
+\]
+Define an entire operator-valued polynomial by
+\begin{equation}\label{taylor}
+ P_s(z)=\sum_{j=0}^{m-1}\frac{(z-s)^j}{j!}A^jT(u_0)H_n .
+\end{equation}
+The bound \eqref{deriv} gives, for all complex \(z\),
+\begin{equation}\label{globalpoly}
+ \|P_s(z)\|\le K_2\e^{K_2s+L_1|z-s|}
+             \le K_3\e^{K_3(s+|z|)}
+\end{equation}
+with constants independent of \(s,z,d\). Meanwhile, for \(t\in I_s\), the discarded part has norm at most
+\[
+ \|T(t-nt_0)E_n\|
+ \le M\e^{\nu(2\rho s+t_0)}\e^{-\gamma n}
+ \le M\e^{\nu t_0}\e^{-\gamma s/(4t_0)}
+\]
+by the choice of \(\rho\). For the smoothed part, Taylor's integral remainder on the nonnegative time segment, applied to each unit vector and then bounded by \eqref{deriv}, gives
+\begin{align*}
+ \|T(t-nt_0)H_n-P_s(t)\|
+ &\le K_4\e^{K_4s}\frac{(L_1ds)^m}{m!}\\
+ &\le K_4\e^{K_4s}\left(\frac{\e L_1d}{c_0}\right)^m .
+\end{align*}
+Here we used \(m!\ge(m/\e)^m\). Choose \(d>0\), still less than \(\rho/4\), so small that \(\e L_1d/c_0<1\) and \(c_0\log(\e L_1d/c_0)<-K_4-1\). The constant \(K_4\) is independent of \(d\) because all time segments were bounded using only the already fixed \(\rho\). Then the last bound is at most \(K_4\e^{-s}\). Since \(T(t)=T(t-nt_0)(E_n+H_n)\) for all those times, we obtain
+\begin{equation}\label{window}
+ \sup_{t\in I_s}\|T(t)-P_s(t)\|\le K_5\e^{-\tau s}
+ \qquad (s\ge s_*)
+\end{equation}
+with \(K_5,\tau>0\). In particular, exponentially good polynomial approximations are available on intervals whose lengths grow proportionally to their centers. This fact is essential for the next global construction.
+
+\section{Entire Gaussian assembly}\label{patchsec}
+
+Set \(q=1+d/4\), \(b_j=s_*q^j\) for integers \(j\ge0\). For a constant \(a>0\) to be chosen large enough, define
+\[
+ \chi_b(z)=\frac12\left(1+\operatorname{erf}
+          \left(\sqrt{a/b}\,(z-b)\right)\right),
+ \qquad w_j(z)=\chi_{b_j}(z)-\chi_{b_{j+1}}(z),
+\]
+where \(\operatorname{erf}(z)=(2/\sqrt\pi)\int_0^z\e^{-u^2}\dd u\) is entire. We will show that
+\begin{equation}\label{approx}
+ F(z)=\sum_{j=0}^\infty w_j(z)P_{b_j}(z)
+\end{equation}
+is the required approximant.
+
+\subsection{Gaussian estimates and growth in a sector}
+For \(z=x+iy\), integration along a horizontal line after a contour displacement gives
+\begin{align}
+ |\chi_b(z)|&\le\tfrac12\exp\left(-\tfrac{a}{b}\big((x-b)^2-y^2\big)\right)
+             &&(x\le b),\label{gaussleft}\\
+ |1-\chi_b(z)|&\le\tfrac12\exp\left(-\tfrac{a}{b}\big((x-b)^2-y^2\big)\right)
+             &&(x\ge b).\label{gaussright}
+\end{align}
+For clarity, on the left side the Gaussian integral extends from \(-\infty\) to \(\sqrt{a/b}(x-b)\) along the horizontal line of imaginary part \(\sqrt{a/b}\,y\); on the right it extends from the same real coordinate to \(+\infty\). The modulus of the integrand gains exactly the factor \(\e^{ay^2/b}\). The vertical sides at infinity vanish, and for \(u\ge0\) the real Gaussian tail satisfies
+\[
+ \frac{1}{\sqrt\pi}\int_u^\infty\e^{-v^2}\dd v\le\tfrac12\e^{-u^2},
+\]
+by writing \(v=u+w\). These observations prove both estimates. They also give for all \(z\)
+\begin{equation}\label{cutoffunif}
+ |\chi_b(z)|\le1+\tfrac12\e^{ay^2/b}.
+\end{equation}
+
+On a fixed compact set in \(\C\), sufficiently large \(b_j\) have \(|w_j(z)|\le\e^{-ab_j/4}\) by \eqref{gaussleft}. By \eqref{globalpoly}, if \(a>8K_3\), the series in \eqref{approx} converges locally uniformly in operator norm, proving that \(F\) is entire.
+
+We show exponential boundedness in the fixed sector \(x>0,\ |y|<x/4\), by separating the centers into three classes.
+
+If \(b_j\ge2x\), then \((x-b_j)^2-y^2\ge b_j^2/8\), and the same estimate holds for \(b_{j+1}=qb_j\). Thus \eqref{gaussleft} gives \(|w_j(z)|\le\e^{-ab_j/8}\). For \(a>16K_3\), their total contribution in \eqref{approx} is at most
+\[
+ K_3\e^{K_3|z|}\sum_{j\ge0}\e^{-K_3b_j}.
+\]
+If \(qb_j\le x/2\), both cutoffs have their centers well to the left. Estimate \eqref{gaussright} gives
+\[
+ |w_j(z)|\le\e^{-ax^2/(8qb_j)}\le1.
+\]
+Each polynomial is bounded by \(K_3\e^{2K_3|z|}\) from \eqref{globalpoly}. The number of such indices is at most a fixed constant times \(1+\log(1+x)\), so this sum is also exponentially bounded in \(|z|\).
+
+The remaining centers satisfy \(x/(2q)<b_j<2x\), and there are at most \(2+\lceil\log(4q)/\log q\rceil\) such indices. Bound the two cutoffs using \eqref{cutoffunif}; since \(y^2/b_j\le qx/8\), each term is at most \(C_1\e^{C_1|z|}\) by \eqref{globalpoly}. Thus, with a constant \(C_2\),
+\[
+ \|F(z)\|\le C_2\e^{C_2|z|}
+ \quad (x>0,\ |y|<x/4).
+\]
+All bounds are uniform near zero as well, since the first class then contains every center. This is the required exponential sector growth.
+
+\subsection{Exponential error on the positive real axis}
+For \(t\ge0\) the quantity \(\sqrt a(t/\sqrt b-\sqrt b)\) decreases with \(b\), and the real error function is increasing. Consequently \(w_j(t)\ge0\). Their telescoping sum is \(\sum_{j\ge0}w_j(t)=\chi_{b_0}(t)\le1\). We may write
+\begin{equation}\label{error}
+ F(t)-T(t)=\sum_{j\ge0}w_j(t)(P_{b_j}(t)-T(t))
+              -(1-\chi_{b_0}(t))T(t).
+\end{equation}
+For a good index, namely \(t\in I_{b_j}\), equation \eqref{window} bounds the error by \(K_5\e^{-\tau t/(1+d)}\). Nonnegativity of the weights and their total at most one give this bound for the sum of all good terms.
+
+For a bad index \(t\notin I_b\), \(b=b_j\), both endpoints of the cutoff interval \([b,qb]\) lie on the same side of \(t\), since \(1<q<1+d\). There is a constant \(c_d>0\) such that
+\[
+ \frac{(t-b)^2}{b}\ge c_d(t+b),
+ \qquad
+ \frac{(t-qb)^2}{qb}\ge c_d(t+b)
+\]
+uniformly over all these pairs. Indeed the corresponding ratios after setting \(u=t/b\) are \((u-1)^2/(1+u)\) and \((u-q)^2/[q(1+u)]\). Both have strictly positive infimum on \([0,1-d]\cup[1+d,\infty)\), since they are continuous there, do not vanish and tend to infinity as \(u\to\infty\). Applying \eqref{gaussleft} or \eqref{gaussright} to both cutoffs yields
+\[
+ 0\le w_j(t)\le\e^{-ac_d(t+b_j)}.
+\]
+The semigroup bound and \eqref{globalpoly} show that \(\|P_{b_j}(t)-T(t)\|\le K_6\e^{K_6(t+b_j)}\). Increase \(a\), if necessary, to have \(ac_d>K_6+1\). The sum of the bad terms is then bounded by
+\[
+ K_6\e^{-t}\sum_{j\ge0}\e^{-b_j}.
+\]
+Finally \(\|(1-\chi_{b_0}(t))T(t)\|=O(\e^{-t})\) for large \(t\) by \eqref{gaussright}, which with the fixed center \(b_0\) has Gaussian quadratic decay. It is bounded on every compact real interval. Combining these estimates in \eqref{error} gives constants \(M_*,\varepsilon_*>0\) with
+\[
+ \|T(t)-F(t)\|\le M_*\e^{-\varepsilon_*t}\quad(t\ge0).
+\]
+This concludes the construction under \eqref{negative}. The shift argument in Section 2 proves the converse inequality to \eqref{lower} for every real \(\beta>\omega_{\rm crit}(T)\), and hence proves Theorem~\ref{main}.
+
+\section{Consequences and the scope of the result}
+
+A semigroup is called asymptotically analytic if \(\zeta(T)<0\). Theorem~\ref{main} identifies this property with negative critical growth, without extra regularity or Banach-space assumptions.
+
+\begin{corollary}\label{KT}
+Let \(T\) be a bounded strongly continuous semigroup on a complex Banach space, with generator \(A\). If
+\[
+ \lim_{t\to\infty}\|T(t)A(1-A)^{-1}\|=0,
+\]
+then \(T\) is asymptotically analytic.
+\end{corollary}
+\begin{proof}
+Seifert \cite[Proposition 4.1]{Seifert} proved under precisely this assumption that \(\delta(T)<0\). Apply Theorem~\ref{main}.
+\end{proof}
+In particular, when \(\sigma(A)\cap i\R=\{0\}\), the necessity question immediately preceding that proposition has an affirmative answer. In that case sufficiency was already proved in \cite[Section 3]{Seifert}.
+
+We record a further consequence using the spectral circles theorem announced in December 2026 by Kmita and Lizama \cite{KL}. This consequence depends explicitly on Theorem 1.1 and Remark 5.4 of that preprint; it is not needed in the proof of Theorem~\ref{main}. We use their result in the following form: if \(U\) is a strongly continuous semigroup with generator \(G\) and there exist \(t_0>0\) and \(\mu\in\sigma(U(t_0))\setminus(\exp(t_0\sigma(G))\cup\{0\})\), then for almost every \(t>0\) the circle of radius \(|\mu|^{t/t_0}\) is contained in \(\sigma(\widehat U(t))\) (in fact in its point spectrum). Remark 5.4 establishes the latter, critical-quotient assertion.
+
+\begin{corollary}[Subject to the spectral circles theorem of \cite{KL}]\label{spectral}
+Let \(T\) be a bounded strongly continuous semigroup on a complex Banach space. The following are equivalent:
+\begin{enumerate}
+ \item \(T\) is asymptotically analytic.
+ \item \(-1\in\rho(T(t))\) for every sufficiently small positive \(t\).
+ \item There is a measurable set of times \(E\subset(0,\infty)\) of positive Lebesgue measure such that \(-1\in\rho(T(t))\) for every \(t\in E\).
+\end{enumerate}
+\end{corollary}
+\begin{proof}
+The implication (1) to (2) follows from the classical spectral mapping theorem outside the critical growth disk and the high-frequency spectral bound; it is stated explicitly following Theorem 4.2 of \cite{Seifert}. Implication (2) to (3) is immediate. We prove (3) to (1).
+
+Suppose instead that \(\zeta(T)\ge0\). Boundedness gives \(\omega_{\rm crit}(T)\le0\), and Theorem~\ref{main} implies \(\omega_{\rm crit}(T)=0\). We first modify the generator while leaving the critical quotient unchanged. Fix arbitrary \(\lambda>0\), \(\epsilon>0\), and set \(R=(\lambda-A)^{-1}\),
+\[
+ A'=A-\epsilon R,\qquad T'(t)=T(t)\exp(-\epsilon tR).
+\]
+The bounded operator \(R\) commutes with \(T(t)\). The second formula defines a strongly continuous semigroup with generator \(A'\) on \(D(A)\), as is also seen by taking the difference quotient at zero and its inverse relation using \(\exp(\epsilon tR)\). Since the added exponential factor tends to the identity in operator norm as \(t\downarrow0\), the continuity-vector subspaces for \(T\) and \(T'\) coincide. Moreover \(R\) maps bounded sequences into this subspace by the resolvent estimate of Section 2. As \(\exp(-\epsilon tR)-I\) is a product of \(R\) and a bounded operator, the actions of \(T\) and \(T'\) on the common quotient coincide:
+\begin{equation}\label{same}
+ \widehat T'(t)=\widehat T(t)\qquad(t\ge0).
+\end{equation}
+
+We claim that the generator \(A'\) has the whole closed right half-plane in its resolvent set. To prove this, fix \(z\) with \(\Re z\ge0\), and let \(w_1,w_2\) be the roots, with repetition allowed, of
+\[
+ (z-w)(\lambda-w)+\epsilon=0.
+\]
+Since \(T\) is bounded, \(\sigma(A)\) lies in \(\{w:\Re w\le0\}\). If some root \(w\) belonged to \(\sigma(A)\), we would have \(w\ne\lambda\) and
+\[
+ z=w-\frac{\epsilon}{\lambda-w},
+ \qquad
+ \Re z=\Re w-\frac{\epsilon(\lambda-\Re w)}{|\lambda-w|^2}<0,
+\]
+a contradiction. Thus both roots are in \(\rho(A)\). The factorization on \(D(A^2)\)
+\[
+ (z-A)(\lambda-A)+\epsilon I=(w_1-A)(w_2-A)
+\]
+proves the claim directly: the bounded inverse of \(z-A'\) is
+\[
+ (\lambda-A)(w_1-A)^{-1}(w_2-A)^{-1}.
+\]
+Indeed the two resolvents map into \(D(A^2)\), so this expression maps into \(D(A)\) and is a right inverse by the displayed factorization. For injectivity, if \((z-A')x=0\) for \(x\in D(A)\), apply the factorization to \(Rx\in D(A^2)\); invertibility of the two factors gives \(Rx=0\), hence \(x=0\). This proves \(\sigma(A')\subset\{w:\Re w<0\}\), with no claim of a uniform spectral gap.
+
+For any \(t_0>0\), the spectral radius of \(\widehat T(t_0)\) equals one. It is at most one by boundedness of its powers; a radius strictly below one would imply exponentially decaying powers by the spectral radius formula, and hence exponential decay for all times by local boundedness and the semigroup law. This would contradict \(\omega_{\rm crit}(T)=0\). Thus by \eqref{same} we can choose \(\mu\in\sigma(\widehat T'(t_0))\) with \(|\mu|=1\).
+
+The spectrum on a critical quotient is contained in the ordinary spectrum: every resolvent of \(T'(t_0)\) commutes with all \(T'(h)\) and consequently preserves the continuity-vector subspace, inducing an inverse on the quotient. Therefore \(\mu\in\sigma(T'(t_0))\), and as \(\Re\sigma(A')<0\) we have \(\mu\notin\exp(t_0\sigma(A'))\). Apply \cite[Theorem 1.1 and Remark 5.4]{KL} to the semigroup \(T'\), which need not be bounded but is strongly continuous. For almost every \(t>0\) the full unit circle is in \(\sigma(\widehat T'(t))\). By \eqref{same} it is in \(\sigma(\widehat T(t))\subset\sigma(T(t))\) at those same times. This contradicts (3) and proves the claimed equivalence.
+\end{proof}
+
+The final corollary settles the small-time spectral characterization posed in \cite[Section 4.3]{Seifert}, as a consequence of the indicated recent preprint together with the equality proved here. It is not a proof of the spectral circles theorem itself. Neither the main theorem nor the corollary identifies \(\zeta(T)\) with the high-frequency uniform resolvent bound \(s_0^\infty(A)\) on arbitrary Banach spaces.
+
+\section*{Disclosure}
+OpenAI language models contributed substantially to the proofs, literature searches, internal checks and writing. No external peer review or formal machine verification is claimed. The main theorem and its constructive proof do not depend on the new spectral circles preprint; Corollary~\ref{spectral} uses its stated results explicitly.
+
+\begin{thebibliography}{9}
+\bibitem{BBS}
+C. J. K. Batty, M. D. Blake, and S. Srivastava,
+\emph{A non-analytic growth bound for Laplace transforms and semigroups of operators},
+Integral Equations Operator Theory \textbf{45} (2003), 125--154.
+
+\bibitem{Blake}
+M. D. Blake, \emph{A spectral bound for asymptotically norm-continuous semigroups},
+J. Operator Theory \textbf{45} (2001), 111--130.
+
+\bibitem{BBN}
+M. Blake, S. Brendle, and R. Nagel,
+\emph{On the structure of the critical spectrum of strongly continuous semigroups},
+in Evolution Equations and Their Applications in Physical and Life Sciences,
+Lecture Notes in Pure and Appl. Math., vol.~215, Marcel Dekker, 2001, pp.~55--65.
+
+\bibitem{KL}
+D. Kmita and C. Lizama, \emph{Spectral circles for strongly continuous semigroups on Banach spaces},
+preprint, arXiv:2612.11054v1, December 2026.
+
+\bibitem{OPSO}
+K. R. Madou, I. Remizov, and R. Vafadar,
+\emph{Open problems in one-parameter operator semigroups theory},
+preprint, arXiv:2410.00416v2, 2024.
+
+\bibitem{NP}
+R. Nagel and J. Poland, \emph{The critical spectrum of a strongly continuous semigroup},
+Adv. Math. \textbf{152} (2000), 120--133.
+
+\bibitem{Seifert}
+D. Seifert, \emph{A Katznelson--Tzafriri theorem for measures},
+Integral Equations Operator Theory \textbf{81} (2015), 255--270; arXiv:1410.1301 (2014).
+\end{thebibliography}
+\end{document}

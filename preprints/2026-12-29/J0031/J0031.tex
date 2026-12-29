@@ -1,0 +1,335 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\HS}{HS}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\Nuc}{Nuc}
+\DeclareMathOperator{\Pos}{Pos}
+\DeclareMathOperator{\LorFact}{LorFact}
+\DeclareMathOperator{\LorEB}{LorEB}
+\DeclareMathOperator{\EB}{EB}
+\newcommand{\R}{\mathbb R}
+\newcommand{\D}{\mathbb D}
+\newcommand{\Sym}{\operatorname{Sym}_2(\R)}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title[Hilbert factorization and contact chords]{Hilbert factorization and nuclear tensorization over the reals by interleaved contact chords}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{46B28, 47A80, 52A21, 52A10}
+\keywords{Hilbert space factorization, nuclear norm, tensor powers, contact points, L\"owner ellipsoid, John ellipsoid}
+\hypersetup{pdftitle={Hilbert factorization and nuclear tensorization over the reals by interleaved contact chords},pdfauthor={Zhen Wang}}
+\begin{document}
+\begin{abstract}
+Aubrun and M\"uller-Hermes conjectured that the operator norm agrees with the Hilbert space factorization norm on all operators from a real Banach space \(X\) to another real Banach space \(Y\) only if one of the spaces is Hilbert. We prove this statement, including infinite-dimensional spaces. The main argument takes place in the plane. After L\"owner--John normalization, rank-one contact covariances of both balls lie on the same circle of trace-one matrices. Two complementary gaps can be rotated so that their chords cross in a positive definite covariance outside the convex hull of the common contacts. This produces a separating trace functional and an invertible operator whose Hilbert factorization norm is strictly larger than its operator norm. The result proves the equivalent intermediate-ellipse conjecture for origin-symmetric planar bodies. By the known tensor-limit formula, it also answers the finite-dimensional real nuclear tensorization question affirmatively; the corresponding complex classification is false.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For real Banach spaces \(X,Y\) and a bounded linear map \(S:X\to Y\), define
+\[
+ \gamma_2(S)=\inf\{\norm A\norm B:S=BA,\ A:X\to\mathcal H,\ 
+ B:\mathcal H\to Y,\ \mathcal H\text{ Hilbert}\},
+\]
+with infinite value when no such factorization exists. The elementary inequality \(\norm S\le\gamma_2(S)\) is an equality for all \(S\) whenever either space is Hilbert. The pair \((X,Y)\) is said to have the Hilbert space factorization property (HFP) if this equality holds for every bounded operator. Aubrun and M\"uller-Hermes \cite[Conjecture 5.2]{AMH25} proposed the converse in the real case. Their Proposition 5.4 reduces the question to two-dimensional spaces; their Conjecture 5.5 expresses it in terms of the insertion of an ellipse between symmetric convex bodies.
+
+\begin{theorem}\label{thm:main}
+Let \(X,Y\) be real Banach spaces. The following are equivalent:
+\begin{enumerate}
+\item \(\gamma_2(S)=\norm S\) for every bounded linear map \(S:X\to Y\);
+\item \(X\) or \(Y\) is isometrically a Hilbert space.
+\end{enumerate}
+If neither space is Hilbert, there is a rank-two contraction \(S:X\to Y\) with \(\norm S=1<\gamma_2(S)\).
+\end{theorem}
+
+For finite-dimensional normed spaces, write \(\norm U_N\) for the nuclear norm of an operator \(U:X\to Y\). The tensor radius is
+\[
+ \tau_\infty(U)=\lim_{k\to\infty}
+ \norm{U^{\otimes k}:X^{\otimes_\varepsilon k}
+                 \longrightarrow Y^{\otimes_\pi k}}^{1/k},
+\]
+where \(\varepsilon,\pi\) are the injective and projective Banach space tensor norms. The pair has the nuclear tensorization property (NTP) when \(\tau_\infty(U)=\norm U_N\) for every \(U:X\to Y\). In the 2021 preprint of \cite{AMH21}, Theorem 1.4 established the sufficient Euclidean condition and the paragraph following it posed the converse question. The trace-dual formula of \cite[Theorem 4.5]{AMH25} relates this question directly to HFP.
+
+\begin{corollary}\label{cor:ntp}
+For finite-dimensional real normed spaces \(X,Y\), the NTP holds for \((X,Y)\) if and only if at least one of \(X,Y\) is Euclidean.
+\end{corollary}
+
+Here Euclidean means that the given norm comes from an inner product. The result concerns the real case, not the analogous complex assertion: the complex pair \((\ell_\infty^2(\mathbb C),\ell_1^2(\mathbb C))\) already has HFP by \cite[Proposition 5.1]{AMH25}. The two conclusions also have distinct scopes: the HFP classification is for arbitrary Banach spaces, whereas Corollary \ref{cor:ntp} is stated for finite-dimensional spaces.
+
+The geometric step in our proof differs from the disjoint-contact criterion in \cite[Proposition 5.3 of the 2021 preprint]{AMH21}. Two contact sets may overlap for every relative orientation. We use instead a common covariance that is not a mixture of common contact points. This stronger obstruction to trace equality suffices.
+
+\section{The covariance circle and its gaps}
+We first isolate an elementary fact about planar convexity.
+
+\begin{lemma}[Crossing gap chords]\label{lem:circle}
+Let \(A,B\) be proper closed subsets of the Euclidean unit circle in \(\R^2\), with \(0\in\conv A\cap\conv B\). There is a rotation \(R\) and a point \(h\) in the interior of the unit disk such that
+\[
+ h\in\conv A\cap\conv(RB),\qquad
+ h\notin\conv(A\cap RB).
+\]
+Moreover, \(h\) is a strictly positive convex combination of two points of \(A\) and also of two points of \(RB\), with distinct endpoints in each pair.
+\end{lemma}
+
+\begin{proof}
+Each proper closed set has a nonempty complementary open arc component. Its endpoints belong to the set and are distinct: a set with only one point cannot contain the center in its convex hull. No such gap has angular length exceeding \(\pi\), because otherwise the entire set would lie in an open semicircle. Choose one gap for each set, of lengths \(\alpha,\beta\in(0,\pi]\), respectively. Choose the angular origin so that the first gap is \((0,\alpha)\). Rotate \(B\) until the chosen gap is \((s,s+\beta)\), where
+\[
+ \max\{0,\alpha-\beta\}<s<\alpha.
+\]
+This nonempty interval gives the strict cyclic order
+\[
+ 0<s<\alpha<s+\beta<2\pi.
+\]
+The two gap chords therefore meet at a point \(h\) in the relative interior of each chord, and in the open disk.
+
+The first chord is exposed in \(\conv A\): the line joining its endpoints has all of \(A\) on the side opposite the missing arc, and the only points of \(A\) on the line are the endpoints. Consequently any representation of \(h\) as a convex combination of elements of \(A\cap RB\) would have to use both endpoints of the first chord. But the endpoint at angle \(\alpha\) lies strictly in the chosen gap of \(RB\). This contradiction proves the assertion.
+\end{proof}
+
+Let \(D\) denote the closed unit disk of the standard Euclidean plane. We identify a vector and its coordinate column, and put
+\[
+ P(u)=uu^{\mathsf T}\qquad (|u|=1).
+\]
+These matrices form a circle in the affine plane
+\(\{C\in\Sym:\tr C=1\}\), centered at \(I/2\), where \(I\) is the identity matrix. Indeed,
+\[
+ P((\cos\theta,\sin\theta)^{\mathsf T})
+ =\frac12 I+\frac12
+ \begin{pmatrix}\cos(2\theta)&\sin(2\theta)\\
+                 \sin(2\theta)&-\cos(2\theta)\end{pmatrix}.
+\]
+Conjugation by a rotation of the underlying plane acts by twice its angle on this circle. Its open disk consists precisely of positive definite symmetric matrices of trace one, since the eigenvalues of the displayed affine form with coordinates \(c,d\) are \((1\pm\sqrt{c^2+d^2})/2\).
+
+\begin{proposition}[A common covariance which is not a common-contact mixture]\label{prop:cov}
+Let \(K,L\) be origin-symmetric, nonelliptical convex bodies in \(\R^2\), both with nonempty interior. After independent linear changes of coordinates and a relative rotation, one has \(K\subset D\subset L\) and the two contact sets
+\[
+ A=\{P(u):u\in K,\ |u|=1\},\qquad
+ B=\{P(v):v\in L^\circ,\ |v|=1\},
+\]
+where \(L^\circ=\{v:\langle v,x\rangle\le1\text{ for all }x\in L\}\),
+have a common positive definite covariance \(H\) of trace one with
+\[
+ H\in\conv A\cap\conv B,\qquad H\notin\conv(A\cap B).
+\]
+In particular, for \(a,b\in(0,1)\) and appropriate unit contact vectors,
+\begin{equation}\label{eq:h}
+ H=aP(u_0)+(1-a)P(u_1)=bP(v_0)+(1-b)P(v_1).
+\end{equation}
+The \(u_i\) have norm one in the norm with unit ball \(K\), and the \(v_i\) have norm one in the dual of the norm with unit ball \(L\).
+\end{proposition}
+\begin{proof}
+Normalize the minimum-area circumscribed ellipse of \(K\) (the L\"owner ellipse) and the maximum-area inscribed ellipse of \(L\) (the John ellipse) to \(D\). Both ellipses are origin-centered by symmetry and uniqueness. The contact characterization in John's theorem (and its polar version for the L\"owner ellipse) ensures \(I/2\in\conv A\) and \(I/2\in\conv B\); see, for instance, \cite[Theorem 2.1 of the 2021 preprint]{AMH21} and \cite{John48}. For the latter contact set, the unit contact points of \(L\) and \(L^\circ\) coincide: a supporting line to \(L\) at a Euclidean unit boundary point of \(L\) also supports \(D\) there, hence has that point as unit normal. Conversely if \(v\in L^\circ\) has Euclidean length one, then \(v\in D\subset L\) and \(\langle v,v\rangle=1\) makes it a boundary point of \(L\). The same polar contact argument gives the outer-ellipse characterization for \(K\).
+
+The sets \(A,B\) are closed and proper on the covariance circle. Indeed, since the balls are origin-symmetric, a full circle of projectors forces \(K=D\) or \(L^\circ=D\), respectively. Apply Lemma \ref{lem:circle} in the trace-one affine plane with its center translated to zero. The rotation in this plane is induced by a rotation of \(L\) and \(L^\circ\) in the original plane. The common point \(H\) in the open disk is positive definite, and the endpoint combinations give \eqref{eq:h}. A contact point of the containing disk which belongs to \(K\) must be on its boundary, as must a contact point belonging to \(L^\circ\). This proves the norm assertions.
+\end{proof}
+
+\section{Trace separation in the plane}
+Let \(X=(\R^2,\norm\cdot_X)\) and \(Y=(\R^2,\norm\cdot_Y)\) have unit balls \(K,L\) in the positions of Proposition \ref{prop:cov}. The covariance \(H\) will be regarded as a map \(Y\to X\), whereas \(S:X\to Y\). The Euclidean coordinate identification is used for both; it is not assumed to be an isometry of either space.
+
+For a map \(U:Y\to X\), define the trace-dual Hilbert norm by
+\[
+ \gamma_2^*(U)=\sup_{\gamma_2(S)\le1}|\tr(US)|.
+\]
+
+\begin{proposition}\label{prop:dual}
+The covariance \(H\) of Proposition \ref{prop:cov} satisfies
+\[
+ \gamma_2^*(H)=1<\norm H_N;
+\]
+in particular \(\tau_\infty(H)=1\).
+\end{proposition}
+
+\begin{proof}
+For any factorization \(S=BA\) through a real Hilbert space \(\mathcal H\), write \(A:\R^2\to\mathcal H\) and \(B:\mathcal H\to\R^2\) in the given Euclidean coordinates; \(B^*\) in the next display is the Euclidean Hilbert adjoint. It corresponds to applying the Banach adjoint to coordinate functionals. The Hilbert--Schmidt pairing, followed by Cauchy--Schwarz, gives
+\[
+ \begin{split}
+ |\tr(HS)|&=|\langle AH^{1/2},B^*H^{1/2}\rangle_{\HS}|\\
+ &\le\norm{AH^{1/2}}_{\HS}\norm{B^*H^{1/2}}_{\HS}.
+ \end{split}
+\]
+The two decompositions of \(H\) in \eqref{eq:h} imply
+\[
+ \begin{split}
+ \norm{AH^{1/2}}_{\HS}^2
+ &=a\norm{Au_0}_{\mathcal H}^2+(1-a)\norm{Au_1}_{\mathcal H}^2
+ \le\norm A^2,\\
+ \norm{B^*H^{1/2}}_{\HS}^2
+ &=b\norm{B^*v_0}_{\mathcal H}^2+(1-b)\norm{B^*v_1}_{\mathcal H}^2
+ \le\norm B^2.
+ \end{split}
+\]
+The norms on \(A,B\) here are the operator norms for the Banach-space factorization. The first bound uses primal contacts and the second dual contacts. Taking the infimum yields
+\begin{equation}\label{eq:trbound}
+ |\tr(HS)|\le\gamma_2(S).
+\end{equation}
+The coordinate identity \(I:X\to Y\) factors through \(D\) by two contractions because \(K\subset D\subset L\). Also \(\tr(HI)=1\). Thus \(\gamma_2^*(H)=1\).
+
+In finite dimension the nuclear unit ball for maps \(Y\to X\) is the compact convex hull
+\[
+ \mathcal N=\conv\{xf^{\mathsf T}:x\in K,\ f\in L^\circ\}.
+\]
+Every generator has trace \(\langle f,x\rangle\le1\), since both vectors lie in \(D\). Equality holds exactly when \(x=f\) is a Euclidean unit vector, by equality in Euclidean Cauchy--Schwarz. Such a matrix is precisely an element of \(A\cap B\). Conversely every projector in \(A\cap B\) is realized by such a common unit vector, using origin symmetry to match signs. Therefore the exposed trace-one face, possibly empty, is
+\[
+ \{U\in\mathcal N:\tr U=1\}=\conv(A\cap B).
+\]
+The face identity holds for all convex combinations by equality term by term; compactness of the generator hull eliminates any closure issue. As \(H\) has trace one but is outside this face, \(H\notin\mathcal N\). This proves \(\norm H_N>1\). The last assertion follows from the tensor-limit theorem of \cite[Theorem 4.5]{AMH25}.
+\end{proof}
+
+The preceding trace separation gives a primal norm gap by duality. The next argument additionally constructs an invertible witness, useful in the geometric formulation.
+
+\begin{proposition}[Primal witness]\label{prop:primal}
+If \(X,Y\) are two-dimensional real non-Euclidean normed spaces, there exists an invertible linear operator \(T:X\to Y\) such that \(\norm T=1<\gamma_2(T)\).
+\end{proposition}
+\begin{proof}
+Use the coordinates and covariance from Proposition \ref{prop:cov}. If \(A\cap B=\varnothing\), the compact maximization formula
+\[
+ \norm I=\max_{x\in K,\ f\in L^\circ}\langle f,x\rangle
+\]
+gives \(\norm I<1\). Meanwhile \(\gamma_2(I)=1\) by the identity factorization and \eqref{eq:trbound}. Normalize this operator by its nonzero norm.
+
+Assume now \(A\cap B\ne\varnothing\). Strict separation of the point \(H\) from the compact convex set \(\conv(A\cap B)\) in \(\Sym\) yields a symmetric matrix \(E\) with
+\[
+ d:=\tr(HE)>m:=\max_{P\in A\cap B}\tr(PE).
+\]
+For real \(t\), set
+\[
+ F(t)=\norm{I+tE}=\max_{(x,f)\in K\times L^\circ}
+                                  f^{\mathsf T}(I+tE)x .
+\]
+The absence of an absolute value is justified by the symmetry of the balls. We have \(F(0)=1\), and its maximizers at zero are exactly pairs \(x=f\) of common Euclidean unit contacts. The right derivative of \(F\) at zero equals \(m\). To see this, choosing an active pair attaining the largest slope gives \(F(t)\ge1+tm\) for \(t>0\). For any sequence \(t_j\downarrow0\), maximizing pairs \((x_j,f_j)\) have a convergent subsequence, whose limit is active at zero by continuity and compactness. Along it,
+\[
+ \frac{F(t_j)-1}{t_j}
+ =\frac{\langle f_j,x_j\rangle-1}{t_j}
+   +f_j^{\mathsf T}Ex_j\ \le f_j^{\mathsf T}Ex_j.
+\]
+The limit superior is at most \(m\); together with the lower bound this proves the derivative formula. The same subsequence argument applies to any sequence approaching the limit superior.
+
+By \eqref{eq:trbound}, for positive \(t\) sufficiently small we get
+\[
+ \gamma_2(I+tE)\ge 1+td>1+tm+o(t)=F(t).
+\]
+Also \(I+tE\) is invertible for such \(t\). Dividing by \(F(t)>0\) and undoing the independent coordinate isometries to the original spaces produces the asserted \(T\).
+\end{proof}
+
+\section{General real Banach spaces}
+For completeness we give the dimension reduction explicitly. It is the hereditary mechanism already used in \cite[Proposition 5.4]{AMH25}.
+
+\begin{lemma}\label{lem:heredity}
+Let \(F\) be a closed subspace of a Banach space \(X\) and \(E\) a closed subspace of a Banach space \(Y\). Denote the quotient and inclusion by \(q:X\to X/F\) and \(j:E\to Y\). For any bounded map \(T_0:X/F\to E\),
+\[
+ \norm{jT_0q}=\norm{T_0},\qquad
+ \gamma_2(jT_0q)=\gamma_2(T_0).
+\]
+\end{lemma}
+\begin{proof}
+The norm identity follows from the definition of the quotient norm and the isometric inclusion: vectors in the quotient ball admit lifts of norm arbitrarily near one. The inequality \(\gamma_2(jT_0q)\le\gamma_2(T_0)\) is immediate from factorizations. For the reverse, consider a factorization \(jT_0q=BA\) through a Hilbert space, and let \(N=\overline{A(F)}\). Then \(B\) vanishes on \(N\), so the map
+\[
+ A_0:X/F\to N^\perp,\qquad A_0(qx)=P_{N^\perp}Ax
+\]
+is well-defined and satisfies \(\norm{A_0}\le\norm A\). Its image closure \(\mathcal H_0=\overline{A_0(X/F)}\) is Hilbert. The restriction of \(B\) to \(\mathcal H_0\) takes values in \(j(E)\), since this holds on \(A_0(X/F)\) and \(E\) is closed. On identifying \(j(E)\) with \(E\), this gives \(B_0:\mathcal H_0\to E\) of norm at most \(\norm B\) and \(T_0=B_0A_0\). Infimizing proves the other inequality, including the extended-value convention.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+If either \(X\) or \(Y\) is Hilbert, its identity map gives a factorization with norm product \(\norm S\), proving sufficiency.
+
+Suppose neither is Hilbert. By the parallelogram criterion for inner-product norms, \(Y\) contains a two-dimensional non-Euclidean subspace \(E\), necessarily closed. Also \(X^*\) is not Hilbert: otherwise its dual would be Hilbert and \(X\) would embed isometrically as a closed subspace in a Hilbert space. Choose a two-dimensional non-Euclidean subspace \(G\) of \(X^*\), spanned by linearly independent functionals \(g_1,g_2\), and let \(F=\ker g_1\cap\ker g_2\). Then \(F\) is closed of codimension two. Its annihilator equals \(G\), so \((X/F)^*\) is isometric to \(G\). In particular \(X/F\) is two-dimensional and non-Euclidean.
+
+Proposition \ref{prop:primal} supplies an invertible \(T_0:X/F\to E\) with \(\norm{T_0}=1<\gamma_2(T_0)\). By Lemma \ref{lem:heredity}, the rank-two map \(jT_0q\) has the same two norms. This proves necessity and the rank assertion.
+\end{proof}
+
+\begin{proof}[Proof of Corollary \ref{cor:ntp}]
+For finite-dimensional real normed spaces, \(\norm\cdot_N\) on maps \(X\to Y\) is trace-dual to the operator norm on maps \(Y\to X\). The tensor-limit theorem \cite[Theorem 4.5]{AMH25} gives \(\tau_\infty=\gamma_2^*\), the trace-dual of \(\gamma_2\) on maps in the reverse direction. Equality of two dual norms in finite dimensions is equivalent to equality of the original two norms, so NTP for \((X,Y)\) holds exactly when HFP holds for \((Y,X)\). Apply Theorem \ref{thm:main}. This argument uses the prior tensor-limit theorem, not a new estimate of the individual tensor powers.
+\end{proof}
+
+\section{The intermediate-ellipse conjecture}
+A geometric conclusion gives the exact planar formulation from \cite[Conjecture 5.5]{AMH25}. We use the origin-symmetric convention, as in its equivalence to a question about norm balls.
+
+\begin{corollary}\label{cor:ellipse}
+Let \(K,L\subset\R^2\) be origin-symmetric convex bodies. If for every linear \(T\) with \(TK\subseteq L\) there is an ellipse \(\mathcal E\) with \(TK\subseteq\mathcal E\subseteq L\), then at least one of \(K,L\) is an ellipse. If neither is an ellipse, there is an invertible such \(T\) for which no intervening ellipse exists, even a translated one.
+\end{corollary}
+\begin{proof}
+Assume neither is an ellipse. Proposition \ref{prop:primal} yields an invertible contraction \(T\) of their normed spaces with \(\gamma_2(T)>1\), so \(TK\subseteq L\). If an intervening ellipse were \(\mathcal E=c+QD\) for some invertible \(Q\), it could first be centered. In fact for any \(x\in TK=-TK\), one has \(x-c,x+c\in QD\) by the inclusion and symmetry of \(QD\). Their average lies in \(QD\). Also, for any \(y\in QD\), both \(c+y\) and \(-c+y\) belong to \(L\), using the symmetry of \(L\); thus \(y\in L\). We obtain \(TK\subseteq QD\subseteq L\). The factorization
+\[
+ X\xrightarrow{Q^{-1}T}\ell_2^2\xrightarrow{Q}Y
+\]
+is then a product of contractions, in contradiction to \(\gamma_2(T)>1\).
+
+For invertible \(T\) the converse is elementary when one body is an ellipse: one can choose either \(TK\) or \(L\) as the intervening ellipse, as applicable. The counterexample in the nonelliptical case is invertible, so no convention about degenerate ellipses for singular \(T\) is needed.
+\end{proof}
+
+\begin{remark}
+The center convention is material to the wording of Conjecture 5.5. When arbitrary translates are allowed as bodies but the maps must remain linear in fixed coordinates, the displayed implication in that conjecture is false for a trivial reason: if \(K=[-1,1]^2\) and \(L=K+(5,0)\), every \(TK\) contains the origin, which is not in \(L\). The quantifier over inclusions is vacuous. Corollary \ref{cor:ellipse} addresses the nonvacuous, norm-ball interpretation expressly indicated by the authors' reduction after Proposition 5.4.
+\end{remark}
+
+\section{Consequences for norm cones}
+The following consequence is an application of known norm-cone correspondences. For finite-dimensional real normed \(X\), write
+\[
+ C_X=\{(t,x)\in\R\oplus X:t\ge\norm x_X\}.
+\]
+For proper cones \(C,C'\), write \(\Pos(C,C')\) for the positive-map cone. Write \(\LorFact(C,C')\) for its subcone of finite sums of maps factoring positively through Lorentz cones. The two classes \(\EB(C,C')\) and \(\LorEB(C,C')\) are the entanglement-breaking and Lorentz-entanglement-breaking cones of \cite{LMH26}.
+
+\begin{corollary}\label{cor:cone}
+For finite-dimensional real normed \(X,Y\), each of the equalities
+\[
+ \LorFact(C_X,C_Y)=\Pos(C_X,C_Y),\qquad
+ \EB(C_X,C_Y)=\LorEB(C_X,C_Y)
+\]
+holds exactly when \(X\) or \(Y\) is Euclidean.
+\end{corollary}
+\begin{proof}
+La Piana and M\"uller-Hermes \cite[Section 1.3 and Theorem 1.4]{LMH26} identify the central map \(\lambda\oplus u\) as positive, Lorentz factorizable, entanglement breaking, or Lorentz-entanglement breaking according as
+\[
+ \norm u\le\lambda,\quad \gamma_2(u)\le\lambda,\quad
+ \norm u_N\le\lambda,\quad \gamma_2^*(u)\le\lambda,
+\]
+respectively. If neither space is Euclidean, use Theorem \ref{thm:main} to choose \(u:X\to Y\) with \(\norm u=1<\gamma_2(u)\); the central map \(1\oplus u\) separates the first inclusion. Corollary \ref{cor:ntp}, with the known tensor-limit formula, supplies \(v:X\to Y\) with \(\gamma_2^*(v)<\norm v_N\); choose \(\lambda=\gamma_2^*(v)\) to separate the second.
+
+If one space is zero, all positive maps in either direction have rank at most one and are entanglement breaking and Lorentz factorizable. Otherwise, if one space is Euclidean, its norm cone is Lorentzian. Every positive map then factors positively through it. The reverse-direction pair has the same property. The trace-duality between positive maps and entanglement-breaking maps, and the analogous duality for the two Lorentz classes \cite[Theorem 4.3]{LMH26}, now imply the second equality.
+\end{proof}
+
+This consequence concerns cones over norm balls, and was anticipated in \cite[Section 1.3]{LMH26} as a consequence of the conjectured HFP classification. The work of Aubrun, La Piana and M\"uller-Hermes \cite{ALMH26} establishes other classifications for the Lorentz factorization property, including identical proper cones, pairs of polyhedral cones, and certain pairs with a square-based cone. We do not claim a classification for arbitrary pairs of proper cones, nor an identification of all asymptotically entanglement-annihilating maps.
+
+\section*{Acknowledgment and disclosure}
+The conjectures and the established tools are due to the authors cited above. OpenAI language models made substantial contributions to exploring and developing the covariance-chord argument, organizing its mathematical checks, and preparing the exposition. We present an ordinary mathematical proof. Neither independent peer review nor exhaustive priority verification nor machine formalization is asserted.
+
+\begin{thebibliography}{99}
+\bibitem{AMH21}
+G. Aubrun and A. M\"uller-Hermes,
+\emph{Asymptotic tensor powers of Banach spaces},
+Ann. Inst. Fourier (Grenoble) \textbf{76} (2026), 1341--1368.
+First circulated 2021, \href{https://arxiv.org/abs/2110.12828}{arXiv:2110.12828};
+\href{https://doi.org/10.5802/aif.3736}{DOI:10.5802/aif.3736}.
+
+\bibitem{AMH25}
+G. Aubrun and A. M\"uller-Hermes,
+\emph{Limit formulas for norms of tensor power operators},
+J. Funct. Anal. \textbf{289} (2025), Article 111113.
+\href{https://arxiv.org/abs/2410.23063}{arXiv:2410.23063};
+\href{https://doi.org/10.1016/j.jfa.2025.111113}{DOI:10.1016/j.jfa.2025.111113}.
+
+\bibitem{ALMH26}
+G. Aubrun, F. La Piana, and A. M\"uller-Hermes,
+\emph{Factorization through Lorentz cones},
+preprint, June 2026, \href{https://arxiv.org/abs/2606.27825}{arXiv:2606.27825}.
+
+\bibitem{John48}
+F. John,
+\emph{Extremum problems with inequalities as subsidiary conditions},
+Studies and Essays Presented to R. Courant on His 60th Birthday,
+Interscience, New York, 1948, pp. 187--204.
+
+\bibitem{LMH26}
+F. La Piana and A. M\"uller-Hermes,
+\emph{Annihilating and breaking Lorentz cone entanglement},
+Linear Algebra Appl. \textbf{739} (2026), 68--103.
+\href{https://arxiv.org/abs/2506.14480}{arXiv:2506.14480};
+\href{https://doi.org/10.1016/j.laa.2026.03.012}{DOI:10.1016/j.laa.2026.03.012}.
+\end{thebibliography}
+\end{document}
