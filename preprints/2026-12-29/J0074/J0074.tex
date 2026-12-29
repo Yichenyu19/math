@@ -1,0 +1,379 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1,OT1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title[Non-expansion for a fixed root]{Heat kernels are non-expanding at every fixed root}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{60J10, 05C81, 05C48, 60J35}
+\keywords{Random walk, heat kernel, rooted graph, expansion, total variation, Nash inequality}
+\hypersetup{pdftitle={Heat kernels are non-expanding at every fixed root},pdfauthor={Zhen Wang}}
+\input{glyphtounicode}\pdfgentounicode=1
+\begin{document}
+\begin{abstract}
+We prove that the discrete-time simple random walk on every infinite connected bounded-degree graph has non-expanding heat kernels from each fixed root. This answers Question 1.7 of Fr{\fontencoding{T1}\selectfont\k{a}}czyk and van Limbeek (2024), posed as Question 1.6 in 2019. Uniformly in the graph and its root, for large \(N\) a time between \(c_d\log N\) and \(N\) has expansion at most \(C_d(\log N)^{-1/4}\), even with the two-sided vertex boundary. If the root may vary, the bound improves to \(C_dN^{-1/4}\), giving an upper rate in their Question 1.5. The main device is a quantitative obstruction to intermediate total variation distance between two almost invariant expanding measures, based on the posterior probability of their mixture. Finally we construct a bounded-degree rooted graph whose heat measures approach the uniform measures on successively larger expander subgraphs; this excludes a corresponding full-sequence weighted hyperfiniteness assertion and small balanced cuts at every sufficiently large time.
+\end{abstract}
+\maketitle
+
+\section{Statements and context}
+
+Let \(G=(V,E)\) be an infinite, connected, undirected simple graph of maximal degree at most \(d<\infty\), with \(d\ge2\).
+For the ordinary discrete-time simple random walk with transition kernel \(P\), put
+\[
+ \mu_j^x(y)=P^j(x,y).
+\]
+For any set \(A\subset V\), write
+\[
+ \partial_{\rm in} A=\{x\in A: \exists y\notin A,\ x\sim y\},
+ \qquad \partial_*A=\partial_{\rm in}A\cup\partial_{\rm in}(V\setminus A).
+\]
+For a probability \(\eta\) define the truncated expansion constant
+\[
+ h_*(\eta)=\min\left(1,
+ \inf_{0<\eta(A)\le1/2}\frac{\eta(\partial_*A)}{\eta(A)}\right),
+\]
+with infimum over the empty collection taken as \(+\infty\). Define \(h_{\rm in}\) by replacing \(\partial_*\) with \(\partial_{\rm in}\); then \(h_{\rm in}\le h_*\). The truncation does not affect any positive uniform lower bound at most one.
+
+Fr{\fontencoding{T1}\selectfont\k{a}}czyk and van Limbeek \cite[Definition 1.2]{FvL} define expansion for a rooted heat kernel by a uniformly positive lower bound on \(h_{\rm in}(\mu_j^o)\) over all times \(j\). Their Theorem 1.4 shows that the corresponding uniform lower bound over all times and all roots is impossible. Their Theorem 1.8 gives non-expansion almost surely for stationary random rooted graphs. Neither result fixes an arbitrary root of an arbitrary infinite graph. They ask whether a rooted graph with expanding heat kernel exists in \cite[Question 1.7]{FvL}; this is Question 1.6 in the original 2019 version.
+
+For the quantitative all-root question, define, as in \cite[Question 1.5]{FvL},
+\[
+ H(N,d)=\sup_{G}\inf_{x\in V(G),\ 0\le j\le N}
+             h_{\rm in}(\mu_j^x),
+\]
+where the supremum runs over infinite connected graphs of degree at most \(d\).
+The known all-root result gives \(H(N,d)\to0\). We prove the following.
+
+\begin{theorem}\label{thm:main}
+For every \(d\ge2\) there exist positive constants \(c_d,C_d\) and \(N_d\) such that, for every such graph, every root \(o\) and every integer \(N\ge N_d\), some integer \(j\) satisfies
+\[
+ c_d\log N\le j\le N,\qquad
+ h_*(\mu_j^o)\le C_d(\log N)^{-1/4}.
+\]
+In particular \(\liminf_{j\to\infty}h_{\rm in}(\mu_j^o)=0\) for every fixed root.
+\end{theorem}
+
+\begin{theorem}\label{thm:allroot}
+For every infinite connected graph of degree at most \(d\) and every integer \(t\ge1\), some root \(x\) and time \(j\in\{t,t+1\}\) satisfy
+\[
+ h_*(\mu_j^x)\le C_d(t+1)^{-1/4}.
+\]
+Consequently \(H(N,d)\le C_dN^{-1/4}\) for all \(N\ge2\).
+\end{theorem}
+
+Theorem \ref{thm:main} resolves the fixed-root question negatively, including for nonlazy walks on bipartite graphs. Theorem \ref{thm:allroot} gives an explicit upper rate, not a matching lower bound or a claim of a sharp decay exponent.
+Both proofs are elementary apart from standard binomial and reversible-kernel estimates. A useful feature is that the central comparison of two measures does not require reversibility.
+
+We also discuss a limit of the conclusion. In \cite[Corollary 4.4 and p.~1304]{FvL}, stationary hyperfiniteness and the heat-weighted hyperfiniteness interpretation are established in the stationary random-root setting. For a deterministic sequence \((G,\eta_j)\) we use the following vertex-deletion meaning: for each \(\varepsilon>0\) there is \(M<\infty\) such that, for every \(j\), deleting a vertex set of \(\eta_j\)-mass at most \(\varepsilon\) leaves components of at most \(M\) vertices.
+
+\begin{proposition}\label{prop:lim}
+There exists an infinite connected bounded-degree rooted graph \((G,o)\) such that the sequence \((G,\mu_j^o)\) is not hyperfinite in this sense. Moreover, along a sequence \(t_k\to\infty\), for every fixed \(\delta\in(0,1/2)\) there is \(b(\delta)>0\) with
+\[
+ \mu_{t_k}^o(\partial_{\rm in}A)\ge b(\delta)
+ \quad\text{whenever}\quad
+ \delta\le\mu_{t_k}^o(A)\le1/2,
+\]
+for all sufficiently large \(k\).
+\end{proposition}
+This concerns macroscopic cuts at special times; it does not contradict Theorem \ref{thm:main}, and gives no lower bound on expansion over arbitrarily small positive-mass sets at those times.
+
+\section{An overlap obstruction}
+
+For measures on the countable vertex set, \(\norm{\nu-\omega}_1\) denotes the sum of absolute mass differences and \(\TV(\nu,\omega)=\tfrac12\norm{\nu-\omega}_1\).
+
+\begin{lemma}\label{lem:posterior}
+Let \(\nu,\omega\) be two probabilities on \(V\) and put
+\[
+ \Delta=\norm{\nu P-\nu}_1+\norm{\omega P-\omega}_1.
+\]
+If \(\TV(\nu,\omega)\in[1/4,3/4]\), then
+\[
+ \min\{h_*(\nu),h_*(\omega)\}\le80d\sqrt{5\Delta}.
+\]
+More generally, if both expansion constants are at least \(h>0\) and their overlap mass is at least \(r>0\), then
+\[
+ \TV(\nu,\omega)\le4(1+r^{-1})\frac{d}{h}\sqrt{5\Delta}.
+\]
+\end{lemma}
+\begin{proof}
+Set \(\sigma=(\nu+\omega)/2\) and, where the denominator is positive, 
+\[
+ f(x)=\frac{\nu(x)}{\nu(x)+\omega(x)},\qquad
+ f'(y)=\frac{\nu P(y)}{\nu P(y)+\omega P(y)}.
+\]
+Set each quotient to zero at a zero denominator. If \(X\) has law \(\sigma\) and \(Y\) is drawn from \(P(X,\cdot)\), then
+\[
+ \E[f(X)\mid Y]=f'(Y).
+\]
+This follows directly from \(\sigma(x)f(x)=\nu(x)/2\). It is also the conditional posterior identity for the binary label of the measure from which \(X\) was drawn. Pointwise as signed masses,
+\[
+ \sigma P(y)(f'(y)-f(y))
+   =\frac{\nu P(y)-\nu(y)}{2}
+      + f(y)(\sigma(y)-\sigma P(y)).
+\]
+Since \(0\le f\le1\) and \(\norm{\sigma P-\sigma}_1\le\Delta/2\), this gives \(\E|f'(Y)-f(Y)|\le\Delta\). Expanding a square, using the conditional expectation in its cross term, yields
+\begin{align}
+ D&:=\E[(f(X)-f(Y))^2]\notag\\
+ &=\E_\sigma f^2-\E_{\sigma P} f^2
+        +2\E_{\sigma P}[f(f-f')]\notag\\
+ &\le\tfrac52\Delta.\label{eq:energy}
+\end{align}
+No pointwise harmonicity estimate or reversible-kernel identity is used.
+
+Next let \(\eta\) be any probability with \(h_*(\eta)\ge h\), let \(g:V\to[0,1]\), and choose a median \(a\) of \(g\) under \(\eta\). For \(s>a\), the upper set \(\{g>s\}\) has mass at most \(1/2\); for \(s<a\), the lower set \(\{g\le s\}\) has mass at most \(1/2\). Their two-sided boundaries coincide for the complementary choices. Integrating the resulting inequalities by layer cake gives
+\begin{align}
+ h\E_\eta|g-a|
+ &\le\int_0^1\eta(\partial_*\{g>s\})\,ds\notag\\
+ &\le\sum_x\eta(x)\sum_{y\sim x}|g(y)-g(x)|\notag\\
+ &\le d\left(\sum_{x,y}\eta(x)P(x,y)(g(y)-g(x))^2\right)^{1/2}.
+ \label{eq:coarea}
+\end{align}
+The middle bound assigns a threshold crossing at \(x\) to at least one adjacent crossing edge and integrates its possible threshold interval; the last follows from \(\deg(x)\le d\) and Cauchy--Schwarz for a probability on ordered pairs.
+
+Because \(\nu,\omega\le2\sigma\), equations \eqref{eq:energy} and \eqref{eq:coarea} applied to \(f\) give medians \(a,b\), under \(\nu,\omega\) respectively, with
+\[
+ \E_\nu|f-a|\le\epsilon,\qquad
+ \E_\omega|f-b|\le\epsilon,\qquad
+ \epsilon=\frac{d}{h}\sqrt{5\Delta},
+\]
+when both expansion constants are at least \(h>0\). Let \(\rho=\min(\nu,\omega)\) pointwise. If its mass is at least \(r>0\), integrate the triangle inequality to obtain
+\[
+ r|a-b|\le2\epsilon.
+\]
+It follows that \(\E_\sigma|f-a|\le(1+r^{-1})\epsilon\). Since \(\E_\sigma f=1/2\), the same bound holds for \(|a-1/2|\). Finally
+\[
+ \TV(\nu,\omega)=2\E_\sigma|f-1/2|
+           \le4(1+r^{-1})\epsilon.
+\]
+This proves the general assertion. In the intermediate-distance case, \(r\ge1/4\) and \(\TV\ge1/4\), so \(1/4\le20\epsilon\). Take \(h=\min(h_*(\nu),h_*(\omega))\) if it is positive; otherwise the first assertion is immediate.
+\end{proof}
+
+\section{Consecutive averages and parity}
+
+Suppress the root superscript and put \(\nu_n=(\mu_n+\mu_{n+1})/2\).
+
+\begin{lemma}\label{lem:mix}
+For every \(n\ge0\),
+\[
+ h_*(\nu_n)\ge\frac14\min\{h_*(\mu_n),h_*(\mu_{n+1})\}.
+\]
+\end{lemma}
+\begin{proof}
+Write \(a=\mu_n(A), b=\mu_{n+1}(A)\) and \(s=(a+b)/2\), and assume \(0<s\le1/2\). Denote the smaller expansion constant by \(h\in[0,1]\). If both masses are at most \(1/2\), average their boundary inequalities, including the trivial inequality at a zero mass. Otherwise \(m=\min(a,b)\le1/2\). If \(m\ge s/2\), use that smaller measure to get \(\nu_n(\partial_*A)\ge hm/2\ge hs/4\). If \(m<s/2\), then \(|a-b|=2(s-m)>s\). A change of membership in \(A\) during one step can occur only from a vertex in \(\partial_* A\). Hence
+\[
+ |a-b|\le\mu_n(\partial_* A)
+ \quad\Longrightarrow\quad
+ \nu_n(\partial_*A)>s/2.
+\]
+The desired inequality follows in every case.
+\end{proof}
+
+\begin{lemma}\label{lem:stat}
+There is a constant \(C_d\) such that for all roots and all \(n\ge0\),
+\[
+ \norm{\nu_nP-\nu_n}_1=\norm{\nu_{n+1}-\nu_n}_1
+       \le C_d(n+1)^{-1/2}.
+\]
+\end{lemma}
+\begin{proof}
+Set \(Q=P^2\). For every vertex,
+\[
+ Q(x,x)=\frac1{\deg(x)}\sum_{y\sim x}\frac1{\deg(y)}
+        \ge\frac1d .
+\]
+Put \(a=1/d\), \(p=1-a\) and \(R=(Q-aI)/p\); thus \(R\) is a stochastic kernel. The operator binomial expansion gives
+\[
+ Q^k=\sum_{j=0}^k b_{k,p}(j)R^j,
+\]
+where \(b_{k,p}(j)\) are the binomial probabilities. Since a binomial law is unimodal, its total variation distance from its translate by one integer equals its largest atom. Convolving with one Bernoulli step therefore gives
+\[
+ \TV(b_{k+1,p},b_{k,p})=p\max_j b_{k,p}(j)
+      \le C_d(k+1)^{-1/2}.
+\]
+For the last bound one can use the factorial formula and Stirling's inequalities at a mode; \(p\in(0,1)\) is fixed in terms of \(d\), and finitely many small \(k\) are absorbed in the constant. Mixing the common kernels \(R^j\) cannot increase this distance. Hence \(\norm{\mu_{2k+2}-\mu_{2k}}_1\le C_d(k+1)^{-1/2}\). Applying one more \(P\) gives the same bound at odd indices. The asserted identity and estimate now follow from \(\nu_{n+1}-\nu_n=(\mu_{n+2}-\mu_n)/2\). This argument does not require aperiodicity of \(P\).
+\end{proof}
+
+\section{A uniform spreading estimate}
+
+For qualitative convergence to zero of the maximal heat atom one could use \cite[Lemma 5.2]{FvL}. We include a direct uniform rate to obtain Theorem \ref{thm:main}.
+
+\begin{lemma}\label{lem:spread}
+For every infinite connected graph of degree at most \(d\),
+\[
+ \sup_{x,y\in V}P^n(x,y)\le C_d(n+1)^{-1/2}\qquad(n\ge0).
+\]
+In particular \(\sup_y\nu_n^x(y)\le C_d(n+1)^{-1/2}\).
+\end{lemma}
+\begin{proof}
+Let \(\pi(x)=\deg(x)\). Then \(P\) is a selfadjoint contraction on \(\ell^2(\pi)\), and \(Q=P^2\) is positive semidefinite. Every component of the nonloop support graph of \(Q\) is infinite: starting at any vertex, an infinite simple ray exists by local finiteness and connectedness of the original graph, and retaining its even vertices gives a ray in the support of \(Q\). Each nonloop support edge has reversible conductance \(\pi(x)Q(x,y)\ge1/d\), by retaining one length-two path contributing to the transition.
+
+For a finitely supported nonnegative function \(u\) in one such component, write
+\[
+ M=\norm u_\infty,\qquad L=\norm u_{1,\pi},
+\]
+and
+\[
+ \mathcal E_Q(u)=\langle u,(I-Q)u\rangle_\pi
+ =\tfrac12\sum_{x,y}\pi(x)Q(x,y)|u(x)-u(y)|^2.
+\]
+When \(M>0\), begin a simple infinite support path at a maximizing vertex. There can be at most \(2L/M\) path vertices at which \(u\ge M/2\), because \(\pi\ge1\). Thus the initial path to its first lower value has at most \(3L/M\) edges (using \(L\ge M\)). The total change is at least \(M/2\). By Cauchy--Schwarz along this path and the lower conductance bound,
+\[
+ M^2/4\le3(L/M)d\,\mathcal E_Q(u).
+\]
+Together with \(\norm u_{2,\pi}^2\le ML\), this proves
+\begin{equation}\label{eq:nash}
+ \norm u_{2,\pi}^6\le12d L^4\mathcal E_Q(u).
+\end{equation}
+
+Fix a vertex \(x\) and put \(u_k(y)=Q^k(x,y)/\pi(y)\). It is finitely supported and has \(L^1(\pi)\) norm one. Reversibility gives \(u_{k+1}=Qu_k\). If \(v_k=\norm{u_k}_{2,\pi}^2\), then positivity of \(Q\) as an operator, its contraction property and \eqref{eq:nash} imply
+\[
+ v_k-v_{k+1}
+     =\langle u_k,(I-Q^2)u_k\rangle_\pi
+     \ge \mathcal E_Q(u_k)\ge \frac{v_k^3}{12d}.
+\]
+Here \(v_0=1/\pi(x)\le1\); all \(v_k>0\). It follows from \((1-t)^{-2}\ge1+2t\) for \(0\le t<1\) that \(v_{k+1}^{-2}-v_k^{-2}\ge1/(6d)\), so \(v_k\le C_d(k+1)^{-1/2}\).
+
+By reversibility, \(v_k=P^{4k}(x,x)/\pi(x)\).
+The normalized even return values \(P^{2m}(x,x)/\pi(x)\) are nonincreasing in \(m\), since they are squared \(\ell^2(\pi)\) norms of the successive densities \(P^m(x,\cdot)/\pi\). Their values at all \(m\) are therefore bounded by \(C_d(m+1)^{-1/2}\). The semigroup law, reversibility and Cauchy--Schwarz give
+\[
+ \frac{P^{2m}(x,y)}{\pi(y)}
+  \le\left(\frac{P^{2m}(x,x)}{\pi(x)}
+           \frac{P^{2m}(y,y)}{\pi(y)}\right)^{1/2}.
+\]
+Since \(\pi(y)\le d\), this proves the desired bound for even times. Convolution with one initial \(P\)-step gives the odd-time bound as well.
+\end{proof}
+
+\section{Non-expansion at a fixed root}
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Fix \(o\), and hence the measures in Sections 3 and 4. For large \(N\) put
+\[
+ n_0=\left\lfloor \frac{\log N}{8\log d}\right\rfloor,
+ \qquad m_*=N-1.
+\]
+The support of \(\nu_{n_0}\) is contained in \(B(o,n_0+1)\), which has at most \(C_d d^{n_0+1}\le C_dN^{1/8}\) vertices. Lemma \ref{lem:spread} shows
+\[
+ \nu_{m_*}(B(o,n_0+1))\le C_d N^{-3/8}.
+\]
+Thus \(\TV(\nu_{n_0},\nu_{m_*})\ge3/4\) for all sufficiently large \(N\) depending only on \(d\). The distance is zero at \(m=n_0\), and its consecutive changes, for \(m\ge n_0\), are at most \(C_d(n_0+1)^{-1/2}\) by Lemma \ref{lem:stat}. For large \(N\) this is at most \(1/4\). Choose the first \(m\le m_*\) for which the distance is at least \(1/4\). Then
+\[
+ 1/4\le\TV(\nu_{n_0},\nu_m)\le1/2.
+\]
+Their joint stationarity defect is at most \(C_d(n_0+1)^{-1/2}\). By Lemma \ref{lem:posterior},
+\[
+ \min\{h_*(\nu_{n_0}),h_*(\nu_m)\}
+       \le C_d(n_0+1)^{-1/4}.
+\]
+Lemma \ref{lem:mix} bounds the smaller of the four expansion constants at times \(n_0,n_0+1,m,m+1\) by four times this right-hand side. All these times belong to \([n_0,N]\), and \(n_0\ge c_d\log N\) for sufficiently large \(N\). Adjusting the constants proves the theorem. Taking \(N\to\infty\) forces arbitrarily late times with arbitrarily small expansion.
+\end{proof}
+
+\section{A polynomial rate when roots may vary}
+\begin{proof}[Proof of Theorem \ref{thm:allroot}]
+Fix \(t\ge1\), and at each root \(x\) write
+\[
+ \nu_t^x=(\mu_t^x+\mu_{t+1}^x)/2.
+\]
+Assume, contrary to the desired conclusion, that both times have expansion greater than \(h=K_d(t+1)^{-1/4}\) at every root for a sufficiently large constant \(K_d\). If \(h\ge1\) this is already impossible. Otherwise Lemma \ref{lem:mix} gives \(h_*(\nu_t^x)\ge h/4\). The joint stationarity defect of any pair is at most \(C_d(t+1)^{-1/2}\) by Lemma \ref{lem:stat}, uniformly over roots.
+
+If roots \(x,y\) are neighbors, then pointwise
+\[
+ \mu_{t+1}^x\ge d^{-1}\mu_t^y,
+ \qquad \nu_t^x\ge(2d)^{-1}\mu_t^y,
+ \qquad \nu_t^y\ge\mu_t^y/2 .
+\]
+Their overlap mass is at least \(1/(2d)\). The general assertion of Lemma \ref{lem:posterior}, with \(r=1/(2d)\), makes their total variation distance at most \(C_d(t+1)^{-1/4}/h\), less than \(1/4\) if \(K_d\) is large enough. The first assertion of that lemma also excludes any pair of roots with distance in \([1/4,3/4]\) for such a choice of \(K_d\).
+
+Fix \(x\) and choose a vertex \(z\) at distance greater than \(2(t+1)\) from \(x\). This exists since balls are finite and \(G\) is infinite. The supports of \(\nu_t^x,\nu_t^z\) are disjoint, giving distance one; at \(x\) the distance to itself is zero. Along a finite path from \(x\) to \(z\), consecutive changes in distance to \(\nu_t^x\) are less than \(1/4\), because adjacent-root measures have that bound. Some root on the path must have distance in \([1/4,1/2]\), a contradiction.
+
+Hence the claimed upper bound holds with \(C_d=K_d\). Taking \(t=N-1\), and using \(h_{\rm in}\le h_*\), proves the assertion about \(H(N,d)\).
+\end{proof}
+
+\begin{remark}
+The proof also applies to random walks with positive symmetric edge conductances between fixed bounds \(c,C>0\) on these graphs. In \eqref{eq:coarea} use a lower bound for every edge transition and replace the degree factor by its reciprocal. For the two-step argument every diagonal then has a uniform positive lower bound (choose a strictly smaller constant in \((0,1)\) as the binomial holding parameter). In Lemma \ref{lem:spread} use the reversible weighted degree, bounded above and below, and a uniform positive lower bound for conductance on two-step support edges; the path/Nash argument differs only in constants. For adjacent-root overlap use the same uniform positive transition bound. The conclusions hold with constants depending also on \(c,C\). No arbitrary unbounded-conductance or positive-recurrent analogue is asserted.
+\end{remark}
+
+\section{A limitation of full-sequence hyperfiniteness}
+
+\begin{proof}[Proof of Proposition \ref{prop:lim}]
+Choose connected simple finite regular expanders \(B_k\) of one fixed degree, with arbitrarily large cardinalities and a common positive unnormalized Poincar\'e gap; such a family can be chosen from the classical Ramanujan graphs \cite{LPS}. For each selected graph let \(E_k=B_k\mathbin{\square}K_3\) be its Cartesian product with the triangle. All \(E_k\) have the same degree \(D_0\), a common positive spectral gap by the product Laplacian, and a partition of their vertices into triangles. In particular there is \(c>0\) such that every \(S\subset E_k\) with \(|S|\le |E_k|/2\) has at least \(c|S|\) internal-to-external edges in \(E_k\); this follows by applying the gap inequality to its indicator.
+
+Join these graphs in a ray by single bridges \(b_k a_{k+1}\), with distinct vertices \(a_k,b_k\in E_k\). Fix \(o\in E_1\); the cardinalities and second portals \(b_k\) are chosen inductively. At stage \(k\), the previous finite prefix \(H\) through \(E_{k-1}\) is fixed, with \(n=|H|\) (possibly zero for the first stage). Join the new regular graph \(E_k\), of cardinality \(m\), to the prefix by one bridge at \(a_k\), but do not yet choose \(b_k\). Call this finite graph \(G_k\). Its maximum degree is at most \(D=D_0+1\).
+
+We first record the ordinary (nonlazy) mixing estimate on \(G_k\) with explicit dependence on the prefix. For a real function \(f\), let \(\overline f_E\) be its unweighted mean on the new graph. The Poincar\'e inequality on \(E_k\) gives
+\[
+ \sum_{x\in E_k}|f(x)-\overline f_E|^2
+      \le C_D\sum_{\{x,y\}\in E(E_k)}|f(x)-f(y)|^2 .
+\]
+For \(v\in H\), a simple path to \(a_k\) has length at most \(n\). Therefore
+\[
+ |f(v)-\overline f_E|^2
+ \le 2n\sum_{\{x,y\}\in E(G_k)}|f(x)-f(y)|^2
+               +2|f(a_k)-\overline f_E|^2 .
+\]
+Sum after multiplication by degree at most \(D\), and bound the last term by the variance sum over \(E_k\). Adding the estimate on \(E_k\) bounds the weighted squared deviation from \(\overline f_E\) by \(C_D(n+1)^2\) times the full edge energy. The weighted variance (minimum over constants) has the same bound. Thus the top nontrivial eigenvalue of the simple random walk is at most \(1-c_D/(n+1)^2\).
+
+We must also control negative eigenvalues. Every vertex of \(G_k\) belongs to one of its disjoint triangles. On a triangle,
+\[
+ \sum_{i<j}(f_i+f_j)^2=\sum_i f_i^2+\left(\sum_i f_i\right)^2.
+\]
+Hence the full signless edge energy is at least \(\sum_x f(x)^2\), which is at least \(D^{-1}\sum_x\deg(x)f(x)^2\). The smallest eigenvalue is therefore at least \(-1+D^{-1}\), since the signless energy is the quadratic form of \(I+P\) in the degree-weighted inner product. This yields an absolute nontrivial spectral radius at most \(1-c_D/(n+1)^2\), with a possibly smaller positive \(c_D\).
+
+Write \(\pi_k\) for the normalized degree law on \(G_k\). Spectral contraction in \(L^2(\pi_k)\) followed by Cauchy--Schwarz gives
+\[
+ \TV(P_{G_k}^t(o,\cdot),\pi_k)
+ \le \tfrac12\pi_k(o)^{-1/2}
+             \exp[-c_Dt/(n+1)^2].
+\]
+Here \(\pi_k(o)\ge[D(n+m)]^{-1}\). Thus for a sufficiently large constant \(C_D\) the time
+\[
+ t_k=\left\lceil C_D(n+1)^2\log\big(k^2(n+m+1)\big)\right\rceil
+\]
+makes the displayed distance at most \(1/k\). Since \(n\) and \(k\) are fixed when \(m\) is chosen, we can take an arbitrarily large expander with \(n/m\to0\), \((t_k+1)/m\to0\) along the inductive choices, and \(t_k\) strictly increasing. Indeed its dependence on \(m\) is only logarithmic. The law \(\pi_k\) is also asymptotically close in total variation to the uniform law \(U(E_k)\), extended by zero: the prefix mass is \(O_D(n/m)\), and on \(E_k\) only the existing portal can have degree different from \(D_0\).
+
+Choose \(b_k\ne a_k\) in \(E_k\) with minimum expected number of visits through time \(t_k\) by the finite walk on \(G_k\) started at \(o\). The sum of such expectations over candidate vertices is at most \(t_k+1\), so the minimum is at most \((t_k+1)/(m-1)\). Complete the infinite graph inductively via the next bridge at this portal. The walk on the resulting infinite graph and the finite walk on \(G_k\) can be coupled to agree until their first visit to \(b_k\): no other transition law within the prefix has changed. The probability of such a visit through time \(t_k\) is at most the above expectation. It follows that
+\begin{equation}\label{eq:uniform}
+ \TV(\mu_{t_k}^o,U(E_k))\longrightarrow0.
+\end{equation}
+
+To see failure of vertex-deletion hyperfiniteness, take \(0<\varepsilon<c/[2(c+D_0)]\) and any fixed \(M\). Suppose a vertex set \(S_k\) of \(\mu_{t_k}^o\)-mass at most \(\varepsilon\) leaves components of at most \(M\) vertices. From \eqref{eq:uniform}, \(s_k=|S_k\cap E_k|\le (\varepsilon+o(1))m\). For large \(k\), every component of \(E_k\setminus S_k\) contains at most \(M<m/2\) vertices. Sum the edge expansion inequalities on these components inside \(E_k\). Every leaving edge ends in \(S_k\cap E_k\), giving
+\[
+ c(m-s_k)\le D_0 s_k.
+\]
+This is incompatible with the upper bound on \(s_k\).
+
+Finally, if \(\delta\le\mu_{t_k}^o(A)\le1/2\), then by \eqref{eq:uniform} the proportion of \(A\cap E_k\) is between \(\delta-o(1)\) and \(1/2+o(1)\), uniformly over \(A\). Edge expansion in \(E_k\) gives at least \(c\min(|A\cap E_k|,|E_k\setminus A|)/D_0\) inner-boundary vertices in \(E_k\). A final application of \eqref{eq:uniform} gives
+\[
+ \mu_{t_k}^o(\partial_{\rm in} A)
+ \ge c\delta/(2D_0)
+\]
+for all sufficiently large \(k\), proving the proposition.
+\end{proof}
+
+\section*{Scope and disclosure}
+The non-expanding fixed-root heat kernel result concerns simple random walk distributions, not uniformly weighted metric balls. The old all-root non-expansion theorem, the stationary random-root theorem and the stationary hyperfiniteness methods belong to Fr{\fontencoding{T1}\selectfont\k{a}}czyk and van Limbeek. The explicit all-root upper rate here does not claim a sharp exponent. The main proof uses a finite-measure overlap estimate and a short temporal averaging step; the basic spectral and Nash tools are classical. The limitation construction concerns full-sequence heat-weighted hyperfiniteness and balanced cuts, not the expansion of all small sets at every time. OpenAI language models contributed substantially to proof development, internal checking, literature investigation and preparation of this manuscript. No independent external refereeing or proof-assistant verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{FvL}\raggedright
+M. Fr{\fontencoding{T1}\selectfont\k{a}}czyk and W. van Limbeek,
+\emph{Heat kernels are not uniform expanders},
+Ann. H. Lebesgue \textbf{7} (2024), 1301--1321.
+\href{https://doi.org/10.5802/ahl.220}{doi:10.5802/ahl.220};
+original version \href{https://arxiv.org/abs/1905.13584v1}{arXiv:1905.13584v1} (2019).
+\bibitem{LPS}
+A. Lubotzky, R. Phillips and P. Sarnak,
+\emph{Ramanujan graphs},
+Combinatorica \textbf{8} (1988), 261--277.
+\end{thebibliography}
+\end{document}
