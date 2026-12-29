@@ -1,0 +1,379 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,mathtools,amssymb,booktabs,microtype}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\DeclareMathOperator{\diam}{diam}
+\title[A fixed-diameter triangular counterexample]{The equilateral triangle does not minimize every Dirichlet eigenvalue at fixed diameter}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{35P15, 35J20, 65N25}
+\keywords{Dirichlet eigenvalue, triangle, diameter, shape optimization, exact arithmetic, finite element}
+\date{December 29, 2026}
+\begin{document}
+\begin{abstract}
+Laugesen and Siudeja conjectured that the equilateral triangle
+minimizes every individual Dirichlet eigenvalue among triangles
+of fixed diameter. We show that the conjecture fails at index
+$44$. The triangle with vertices $(0,0)$, $(1,0)$ and
+$(81/185,153/185)$ has unit diameter, and a conforming
+piecewise-affine trial space gives the strict bound
+$\lambda_{44}<1596$. The corresponding eigenvalue of the unit
+equilateral triangle is $1456\pi^2/9>1596$. The finite-dimensional
+positivity test is carried out entirely in exact integer
+arithmetic, with an independent rational elimination check.
+All integer trial coefficients are supplied, so the result can be
+verified without rerunning a numerical eigensolver.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Let $\Omega$ be a bounded planar domain, and let
+$\lambda_1(\Omega)\le\lambda_2(\Omega)\le\cdots$ denote the
+Dirichlet Laplace eigenvalues, listed with multiplicity.
+Write $D=\diam\Omega$. Under dilation by a factor $s>0$,
+each eigenvalue is multiplied by $s^{-2}$ and $D$ by $s$,
+so $\lambda_jD^2$ is scale invariant.
+
+Laugesen and Siudeja showed that, among triangles, the
+equilateral triangle minimizes $D^2$ times every sum of
+the first $n$ eigenvalues, and also every individual
+eigenvalue for $j=1,2,3$ \cite[Theorems~1.1 and 1.2]{LS}.
+They conjectured the individual inequality for all $j$.
+This is Conjecture~1.1 of the journal article
+\cite[p.~857]{LS}, Conjecture~1.3 of its arXiv version
+\cite[p.~2]{LSpre}, and Conjecture~6.17 of their subsequent
+survey \cite[p.~164]{Survey}. It is a different question
+from the disk comparison among all planar domains, and
+from recent work on normalized first eigenvalues,
+such as \cite{ELM,Ji}.
+
+\begin{theorem}\label{thm:main}
+Let $E$ denote the equilateral triangle of side length one,
+and let
+\[
+ T=\operatorname{int}\operatorname{conv}
+ \left\{(0,0),(1,0),\left(\frac{81}{185},\frac{153}{185}\right)\right\}.
+\]
+Then $\diam T=\diam E=1$ and
+\[
+ \lambda_{44}(T)<1596<\lambda_{44}(E)
+       =\frac{1456\pi^2}{9}.
+\]
+\end{theorem}
+
+The comparison is an exact conforming variational
+counterexample, not a comparison between approximate
+eigenvalues. In particular no numerical lower bound on
+$\lambda_{44}(T)$ or estimate of the finite-element spectral
+error is required. The problem concerns individual eigenvalues,
+so this counterexample does not contradict the established
+inequalities for sums or for the first three eigenvalues.
+We do not assert that $44$ is the least violating index.
+
+\section{Exact geometry and equilateral spectrum}
+The squared side lengths of $T$ have numerators, over
+$185^2$,
+\[
+ 185^2,\qquad (185-81)^2+153^2=185^2,\qquad
+ 81^2+153^2=29970<185^2.
+\]
+The diameter of the closed convex hull is the greatest vertex
+distance: a difference of any two convex combinations of
+vertices is a convex combination of the vertex differences.
+The open triangle has the same diameter, by approximation.
+Thus both comparison triangles have diameter one.
+
+The classical equilateral spectrum (see
+\cite[Appendix~A]{LSpre}) for side length one consists of
+\[
+ \frac{16\pi^2}{9}(m^2+mn+n^2),\qquad m,n\in\mathbb N,
+ \quad m,n\ge1,
+\]
+where ordered pairs are counted with multiplicity. For
+$m\ge10$ or $n\ge10$, the quadratic form exceeds $91$.
+For each $m\in\{1,\ldots,9\}$, the numbers of positive
+$n$ with quadratic value below $91$ are, respectively,
+\[
+ 8,8,7,6,5,4,3,2,0.
+\]
+Their sum is $43$, and the pairs attaining $91$ are
+$(1,9),(5,6),(6,5),(9,1)$. Consequently
+$\lambda_{44}(E)=16\cdot91\pi^2/9$.
+For an entirely rational strict comparison, Machin's formula
+for $\pi$ and the alternating arctangent series give
+\[
+ \pi>
+ 16\left(\frac15-\frac1{3\cdot5^3}
+            +\frac1{5\cdot5^5}-\frac1{7\cdot5^7}\right)
+       -\frac4{239}>\frac{3141}{1000}.
+\]
+The difference in the second inequality is exactly
+$1856009/3136875000>0$, and
+\[
+ 16\cdot91\cdot3141^2-9\cdot1596\cdot1000^2=722736>0.
+\]
+This gives $\lambda_{44}(E)>1596$ without using a
+floating-point approximation of $\pi$.
+
+\section{An exact variational upper bound}
+Let $\widehat T$ be the reference triangle with vertices
+$(0,0)$, $(1,0)$, $(0,1)$. The physical triangle is
+obtained by the linear map
+\[
+ A=\begin{pmatrix}1&81/185\\0&153/185\end{pmatrix},\qquad
+ A^{-1}A^{-\mathsf T}=\frac1{153^2}
+ \begin{pmatrix}
+ 81^2+153^2&-81\cdot185\\
+ -81\cdot185&185^2
+ \end{pmatrix}.
+\]
+Set $N=240$. On the reference triangle, use the lattice
+vertices $(i/N,j/N)$, $i,j\ge0$, $i+j\le N$.
+For all integers $i,j\ge0$ with $i+j<N$, take the triangular
+cell (writing integer vertex coordinates before scaling)
+\[
+ ((i,j),(i+1,j),(i,j+1)),
+\]
+and if $i+j+1<N$ also take the reflected cell
+\[
+ ((i+1,j+1),(i,j+1),(i+1,j)).
+\]
+These cells tile the reference triangle and there are $N^2$
+of them. The second type has the same geometry, differing
+by a translation and central reflection from the first, in
+the prescribed vertex order.
+Let $\varphi_u$ denote the continuous piecewise-affine
+nodal basis function for an interior vertex $u$, transported
+to $T$ by $A$. No boundary nodal basis functions are
+included. The nodal traces agree along shared edges and are
+zero on the triangle boundary, so each $\varphi_u$
+belongs to the true $H^1_0(T)$. There are
+\[
+ n=(N-1)(N-2)/2=28441
+\]
+interior nodal functions.
+
+\subsection*{Stiffness and mass normalization}
+On the first reference cell the barycentric gradients are
+$Ng_0,Ng_1,Ng_2$ with $g_0=(-1,-1)^{\mathsf T}$,
+$g_1=(1,0)^{\mathsf T}$ and $g_2=(0,1)^{\mathsf T}$.
+On the second cell all three gradients change sign, hence
+their stiffness products are unchanged. Every physical
+cell has the same area
+$c=\det(A)/(2N^2)>0$.
+Writing $C=153^2 A^{-1}A^{-\mathsf T}$, the local
+stiffness matrix equals $cN^2K_{\rm loc}/153^2$,
+where direct gradient multiplication gives
+\[
+ K_{\rm loc}=(g_i^{\mathsf T}Cg_j)_{0\le i,j\le2}
+ =\begin{pmatrix}
+ 34225&-14985&-19240\\
+ -14985&29970&-14985\\
+ -19240&-14985&34225
+ \end{pmatrix}.
+\]
+For barycentric functions on a triangle of area $c$,
+the squared-function integral is $c/6$ and the integral of
+two distinct functions is $c/12$. Thus the local mass is
+$cM_{\rm loc}/12$, where $(M_{\rm loc})_{ij}=1+\delta_{ij}$.
+
+Assemble the integer matrices $K,M\in\Z^{n\times n}$ from
+$K_{\rm loc},M_{\rm loc}$, respectively, restricting to
+interior vertices. For a vector $u\in\R^n$ the physical
+nodal function $f_u=\sum u_i\varphi_i$ has
+\[
+ \int_T|\nabla f_u|^2=\frac{c N^2}{153^2}u^{\mathsf T}Ku,
+ \qquad
+ \int_T|f_u|^2=\frac c{12}u^{\mathsf T}Mu.
+ \tag{1}
+\]
+Since the basis functions are linearly independent, the
+mass matrix is positive definite.
+
+\begin{lemma}\label{lem:cert}
+For the matrices $K,M$ above, there is an integer
+$28441\times44$ matrix $Z$ with entries in
+$[-2048,2048]$ such that the symmetric integer matrix
+\[
+ D_* = 1596\cdot153^2 Z^{\mathsf T}MZ
+       -12N^2 Z^{\mathsf T}KZ
+ \tag{2}
+\]
+is positive definite.
+\end{lemma}
+The exact certificate and verification of this finite
+assertion are given in Section~\ref{sec:cert}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $Z$ be as in Lemma~\ref{lem:cert}. Its columns are
+linearly independent: otherwise a nonzero $a$ with $Za=0$
+would satisfy $a^{\mathsf T}D_*a=0$, contrary to positive
+definiteness. They therefore define a $44$-dimensional
+subspace of $H^1_0(T)$. By (1) and (2), for every
+nonzero $a\in\R^{44}$ the Rayleigh quotient of
+$f_{Za}$ is
+\[
+ \frac{\int_T|\nabla f_{Za}|^2}{\int_T|f_{Za}|^2}
+ =\frac{12N^2}{153^2}
+   \frac{a^{\mathsf T}Z^{\mathsf T}KZa}
+        {a^{\mathsf T}Z^{\mathsf T}MZa}
+ <1596.
+\]
+On the mass unit sphere in this finite-dimensional subspace
+the quotient attains its maximum; thus the maximum is
+strictly below $1596$. The Dirichlet min--max principle
+gives $\lambda_{44}(T)<1596$. Section~2 gives the other
+strict inequality and the geometry.
+\end{proof}
+
+\section{The finite certificate}\label{sec:cert}
+We supply the full integer matrix $Z$ in
+\texttt{trial\_coefficients.npz}, with key \texttt{Z}.
+The rows are enumerated by increasing
+$s=i+j\in\{2,\ldots,N-1\}$ and, at each $s$, increasing
+$i\in\{1,\ldots,s-1\}$. All boundary nodal values are
+zero. The SHA-256 hash of this fixed file is
+\begin{center}\small\ttfamily
+4bbaa4875f448d729c6c578529d0bc9d8236f642623f425a3462e37ef0019367
+\end{center}
+The matrix may optionally be constructed by \texttt{generate.py},
+which approximates the first $44$ Ritz vectors, normalizes each
+by its maximum absolute entry and rounds after rescaling to
+$2048$. Such floating-point calculations only propose an
+integer array. The mathematical assertion below depends solely
+on the fixed supplied array and the exact verifier
+\texttt{verify.py}; no accuracy or reproducibility assumption
+about the eigensolver is needed.
+
+The verifier independently constructs both matrices by
+iterating over all $57600$ actual cells. There are
+$197659$ nonzero entries in each assembled matrix.
+As an additional assembly check, the verifier compares
+each interior row with the direct six-neighbor stencil:
+\[
+\begin{array}{c|r|r}
+\text{offset}&K&M\\\hline
+(0,0)&196840&12\\
+(\pm1,0)&-29970&2\\
+(0,\pm1)&-38480&2\\
+(1,-1),(-1,1)&-29970&2
+\end{array}
+\]
+An offset to a boundary vertex is simply omitted.
+
+For either sparse integer matrix $H\in\{K,M\}$, put
+$b_H=\max_i\sum_j|H_{ij}|$. The bound on the coefficients
+of $Z$ implies that every absolute partial sum in forming
+$HZ$ is at most $2048b_H$, and every absolute partial
+sum in the subsequent Gram product $Z^{\mathsf T}(HZ)$
+is at most $n\cdot2048^2b_H$. The exact latter bounds
+computed here are, respectively,
+\[
+ 46962165961195520\quad\text{and}\quad2862964801536,
+\]
+both strictly below $2^{63}$. Thus signed 64-bit integer
+sparse and Gram operations are exact. The entries of (2)
+are then formed in arbitrary-precision integers.
+
+To verify positive definiteness, perform fraction-free
+Bareiss elimination on (2) without pivot exchange. With
+$p_{-1}=1$, the update at index $k$ is
+\[
+ B_{ij}\leftarrow
+ \frac{B_{ij}B_{kk}-B_{ik}B_{kj}}{p_{k-1}}
+ \quad(i,j>k),\qquad p_k=B_{kk}.
+\]
+The update acts on the trailing block, and $p_k$ is the
+leading principal minor of order $k+1$; this follows from
+the determinant identity for the successive Schur
+complements. The verifier checks every division for zero
+remainder and every pivot for strict positivity. Here all
+$44$ leading principal minors are strictly positive.
+For selected orders their bit lengths are given in
+Table~\ref{tab:minor}; the full minors, together with the
+entire $D_*$, are provided in \texttt{minors.json}.
+\begin{table}[ht]
+\centering
+\begin{tabular}{r r r r r r}
+\toprule
+Order&1&11&21&31&44\\
+\midrule
+Bit length&65&699&1328&1948&2723\\
+\bottomrule
+\end{tabular}
+\caption{Bit lengths of selected positive leading principal
+minors of the exact matrix $D_*$.}
+\label{tab:minor}
+\end{table}
+
+As a separate check on the elimination, the verifier
+starts again from (2) and computes all Schur pivots in
+arbitrary-precision rational arithmetic. Each is strictly
+positive, and their cumulative products agree exactly
+with the corresponding Bareiss minors. Sylvester's
+criterion gives positive definiteness, proving
+Lemma~\ref{lem:cert}. The verifier also checks the exact
+side-length, equilateral multiplicity and rational
+arctangent computations of Section~2.
+
+\section{Reproducibility and limitations}
+The supplied data and scripts give a finite exact proof:
+running \texttt{python verify.py} from the certificate
+directory with its trial data checks the entire certificate,
+without numerical eigenvalue estimation. The optional
+floating-point proposal was run separately; its Ritz value
+near $1594.45$ is not used in any inequality above.
+The proof requires only the ordinary variational
+min--max principle, the classical equilateral spectrum,
+and exact arithmetic.
+
+No statement is made about the least index for which
+equilateral minimality fails, or about the conjecture on
+the disk. In particular, the comparison concerns the
+Dirichlet, not the Neumann, eigenvalues.
+
+\medskip
+\noindent\textbf{AI assistance.}
+Generative AI was used substantially to explore the problem,
+develop and check the conforming variational construction,
+generate and verify the integer certificate, trace sources,
+and prepare this manuscript. The mathematical computation
+and all exact inputs are provided for independent replication.
+This ordinary-mathematical candidate has not undergone
+independent human peer review or end-to-end formal
+verification; the author must review it before public release.
+
+\begin{thebibliography}{99}
+\bibitem{LS}
+R. S. Laugesen and B. A. Siudeja, Dirichlet eigenvalue sums on
+triangles are minimal for equilaterals, \emph{Comm. Anal. Geom.}
+\textbf{19} (2011), no.~5, 855--885.
+\href{https://doi.org/10.4310/cag.2011.v19.n5.a2}{DOI}.
+\bibitem{LSpre}
+R. S. Laugesen and B. A. Siudeja, Dirichlet eigenvalue sums on
+triangles are minimal for equilaterals,
+\href{https://arxiv.org/abs/1008.1316}{arXiv:1008.1316},
+author manuscript.
+\bibitem{Survey}
+R. S. Laugesen and B. A. Siudeja, Triangles and other special
+domains, in A. Henrot (ed.), \emph{Shape Optimization and
+Spectral Theory}, De Gruyter, 2017, Chapter~6, 149--200.
+\href{https://doi.org/10.1515/9783110550887-006}{DOI}.
+\bibitem{ELM}
+R. Endo, X. Liu, and P. Mariano, Sharp Dirichlet eigenvalue
+inequalities on triangles,
+\href{https://arxiv.org/abs/2605.04331}{arXiv:2605.04331}, 2026.
+\bibitem{Ji}
+Z. Ji, On the Laugesen--Siudeja conjecture: a sharp lower bound
+and failure of the upper bound,
+\href{https://arxiv.org/abs/2611.27370}{arXiv:2611.27370}, 2026.
+\end{thebibliography}
+\end{document}
