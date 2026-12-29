@@ -1,0 +1,266 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,citecolor=black,linkcolor=black,urlcolor=blue,pdftitle={Halfspace depth of uniform simplices and nonidentifiability with all moments},pdfauthor={Zhen Wang},pdfsubject={Mathematical candidate manuscript},pdfkeywords={halfspace depth; identifiability; simplex; moments}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dd}{\mathrm d}
+\title{Halfspace depth of uniform simplices and nonidentifiability with all moments}
+\author{Zhen Wang\\{\small School of Mathematics, China University of Mining and Technology, Xuzhou, China}\\{\small \texttt{w1957474816@gmail.com}}}
+\date{29 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We answer two specific questions about Tukey halfspace depth posed by Nagy, Sch\"utt and Werner in their 2019 survey. The uniform law on any full-dimensional simplex is uniquely determined by its complete depth function among all Borel probability laws, with no regularity imposed on a competitor. The proof reconstructs a signed difference measure from the depth in vertex neighborhoods using a one-sided local tomography lemma. In the opposite direction, for every dimension at least two, we construct distinct everywhere positive, centrally symmetric Schwartz probability densities having identical halfspace depth functions and identical mixed moments of every order. Thus the existence of a finite mean, even together with all finite absolute moments and equality of all polynomial moments, is insufficient for identification. The already known general failure of halfspace-depth characterization is due to Nagy; the construction here establishes the stronger integrability and smoothness assertion. Neither result claims a classification of all identifiable laws.
+\end{abstract}
+\noindent\textbf{Keywords:} Tukey depth, halfspace depth, identifiability, simplex, tomography, moment indeterminacy.
+
+\section{Introduction}
+For a Borel probability measure \(P\) on \(\R^d\), write
+\[
+ H_P(x)=\inf_{u\in\Sph^{d-1}}P\{y:u\cdot y\le u\cdot x\}.
+\]
+This equals the infimum over all closed halfspaces containing \(x\), since shifting the boundary to \(x\) can only reduce mass. Halfspace depth records the smallest directional probability, not the individual directional distribution functions. Its power as an analogue of multivariate quantiles depends on whether the depth identifies the original distribution.
+
+Nagy, Sch\"utt and Werner \cite{NSW}, Problem 12 in Section 8 (p.~43 of arXiv:1809.10925v1), ask both whether expectation suffices for uniqueness and whether the uniform law on a simplex is identified. The broader question of characterizing every identifiable measure is also posed there. Earlier sufficient conditions include finitely atomic laws and certain regularity conditions on depth regions or floating bodies; these are discussed in \cite{NSW,NagyThesis}. The uniform triangle is a basic illustration of the limits of reconstructing \emph{all} halfspace masses directly from depth (\cite{NSW}, Section 8.2, footnote 3). That limitation is not itself a failure of identifiability.
+
+Nagy \cite{NagyCounter} already disproved general identification in every dimension \(d\ge2\). In his displayed stable-type examples the characteristic function of each coordinate is \(\exp(-|t|^{1/2})\), which is not differentiable at zero; a finite first absolute moment would force differentiability there. The integrable case remained the subject of a conjecture in his 2022 habilitation thesis \cite[p.~25]{NagyThesis}; the uniform triangle is explicitly mentioned as unresolved on p.~14 of that thesis. The 2025 survey \cite[Section 3.8]{NagySurvey} reviews the known general counterexamples and the positive results for finitely atomic measures and regular depth regions.
+
+Our first result gives a positive answer to the simplex question.
+\begin{theorem}\label{thm:simplex}
+Let \(P\) be normalized Lebesgue measure on a full-dimensional simplex \(K\subset\R^d\), \(d\ge2\). If a Borel probability measure \(Q\) satisfies \(H_Q=H_P\) on \(\R^d\), then \(Q=P\).
+\end{theorem}
+In particular, no absolute continuity, atomicity, convexity of a density, or a priori support restriction is imposed on \(Q\). The one-dimensional analogue follows from the ordinary distribution function.
+
+Our second result gives a negative answer to the finite-expectation question, in a substantially smaller class than the general examples of \cite{NagyCounter}.
+\begin{theorem}\label{thm:negative}
+For each integer \(d\ge2\) there exist distinct strictly positive even probability densities \(p_1,p_2\in\mathcal S(\R^d)\) such that
+\[
+ H_{p_1\,\dd x}(x)=H_{p_2\,\dd x}(x)\quad(x\in\R^d)
+\]
+and, for every multiindex \(\alpha\in\mathbb N_0^d\),
+\[
+ \int_{\R^d}x^\alpha p_1(x)\,\dd x
+ =
+ \int_{\R^d}x^\alpha p_2(x)\,\dd x.
+\]
+\end{theorem}
+Both laws have finite absolute moments of every order. The densities are not asserted to be log-concave or to have compact support or finite exponential moments.
+
+\section{Local recovery of a compactly supported signed measure}
+We first prove the tomography statement needed to recover a simplex law from a restricted family of directional observations.
+\begin{lemma}\label{lem:tomography}
+Let \(\mu\) be a finite signed measure with compact support in \(\R^d\). Fix a nonzero linear functional \(u_0\) and a real number \(b\). Suppose a neighborhood of \(u_0\) consists of functionals \(u\) for which the pushforward \(u_*\mu\) vanishes as a measure on \(({-\infty},b)\). Then \(\mu\) vanishes on \(\{x:u_0\cdot x<b\}\).
+\end{lemma}
+\begin{proof}
+Choose linear coordinates \((z,w)\in\R\times\R^{d-1}\) with \(z=u_0\cdot x\). In these coordinates the nearby functionals include \(z+a\cdot w\) for all \(a\) sufficiently small. Consequently
+\[
+ \int\phi(z+a\cdot w)\,\dd\mu(z,w)=0
+ \qquad (\phi\in C_c^\infty(({-\infty},b))).
+\]
+Differentiate in \(a\) at zero. Compact support justifies every finite differentiation, giving
+\[
+ \int w^\beta\phi^{(|\beta|)}(z)\,\dd\mu(z,w)=0
+\]
+for every transverse multiindex \(\beta\). Let \(\nu_\beta\) be the one-dimensional signed measure obtained by weighting \(\mu\) by \(w^\beta\) and projecting onto \(z\). For \(|\beta|=0\), it vanishes on the given interval. Otherwise its distributional derivative of order \(|\beta|\) vanishes on that interval. A distribution with zero derivative of order \(m\) on a connected interval is a polynomial distribution of degree at most \(m-1\), by iteration of the fact that distributions with zero first derivative are constant. Since \(\nu_\beta\) has compact support, the polynomial is zero on a nonempty left-hand subinterval, and hence everywhere on \(({-\infty},b)\).
+
+Thus
+\[
+ \int \psi(z) P(w)\,\dd\mu(z,w)=0
+\]
+for every smooth \(\psi\) compactly supported in \(({-\infty},b)\) and every polynomial \(P\). To conclude, take a continuous compactly supported test \(f\) in the open halfspace. Choose a smooth cutoff \(\chi(z)\) compactly supported in the interval, equal to one on the projection of \(\supp f\). On a compact box containing the measure's support, approximate \(f\) uniformly by polynomials in \((z,w)\). Multiplying them by \(\chi(z)\) gives functions of the preceding form, summed finitely, converging uniformly to \(f\) there. Integration against \(\mu\) and the Riesz uniqueness of finite measures now give the claim.
+\end{proof}
+
+\section{Identifying the simplex}
+\subsection{Support and the depth near a vertex}
+For a full-dimensional probability law \(Q\), one has
+\begin{equation}\label{eq:support}
+ \overline{\{x:H_Q(x)>0\}}=\overline{\conv(\supp Q)}.
+\end{equation}
+Outside the closed convex hull, strict separation gives an empty-mass halfspace. At any interior point of the hull, every open through-point halfspace contains a point of the support, otherwise the hull would be contained in the complementary closed halfspace. Each such open halfspace therefore has positive \(Q\)-mass. This open-halfspace mass is lower semicontinuous as a function of the unit normal, by Fatou's lemma. Its infimum on the compact sphere is positive, and the closed-halfspace depth is at least that infimum. The interior of the full-dimensional closed convex hull is dense in it, proving \eqref{eq:support}.
+
+By affine invariance we may reduce to
+\[
+ \Delta=\{x\in\R^d:x_i\ge0,\;\textstyle\sum_i x_i\le1\}.
+\]
+Write \(P\) for its uniform law. If \(H_Q=H_P\), the positive depth in the interior of \(\Delta\) rules out containment of \(Q\) in a proper affine hyperplane. Equation \eqref{eq:support} then implies that \(Q\) is supported in \(\Delta\). In particular, the difference \(\mu=Q-P\) is compactly supported.
+
+At every \(p\) in the open patch
+\[
+ 0<p_i<\frac1{d+1}\qquad(1\le i\le d),
+\]
+the depth has the explicit local formula
+\begin{equation}\label{eq:patch}
+ H_P(p)=d^d\prod_{i=1}^d p_i.
+\end{equation}
+Indeed, the simplex with vertices \(0,(d+1)p_i e_i\) is contained in \(\Delta\) and has centroid \(p\). The centroid halfspace inequality for convex bodies, in its sharp form due to Gr\"unbaum \cite[p.~1259, proof of Theorem 2]{Grunbaum}, gives a fraction at least \((d/(d+1))^d\) of this smaller simplex in every halfspace containing \(p\). Its volume relative to \(\Delta\) is \((d+1)^d\prod_i p_i\). The cut
+\[
+ \sum_i x_i/p_i\le d
+\]
+attains the resulting lower bound, since its intersection with \(\Delta\) is precisely the simplex with intercepts \(dp_i<1\). This proves \eqref{eq:patch}, and \(\nabla H_P(p)_i=H_P(p)/p_i\).
+
+\subsection{A gradient determines the limiting minimizing direction}
+\begin{lemma}\label{lem:direction}
+If \(H_Q\) is differentiable at \(p\) with nonzero gradient, every convergent subsequence of a minimizing sequence of unit normals for the cuts \(\{y:u\cdot(y-p)\le0\}\) converges to
+\[
+ u_* = \frac{\nabla H_Q(p)}{|\nabla H_Q(p)|}.
+\]
+If \(Q\{y:u_*\cdot(y-p)=0\}=0\), the cut with normal \(u_*\) has mass exactly \(H_Q(p)\).
+\end{lemma}
+\begin{proof}
+Let \(u_j\to u\), with the closed-cut masses tending to \(H_Q(p)\). If \(u\cdot(y-p)<0\), then for all sufficiently large \(j\) the closed cut through \(y\) with normal \(u_j\) is contained in the cut through \(p\) with that normal. Since \(H_Q(y)\) is at most the mass of the former cut, it follows that \(H_Q(y)\le H_Q(p)\). Differentiability now gives \(\nabla H_Q(p)\cdot v\le0\) whenever \(u\cdot v<0\). Two nonzero linear forms with this property must be positive multiples of one another: otherwise a direction in the open negative halfspace of the first would have positive value under the second. Hence \(u=u_*\). If the limiting boundary is uncharged, the cut indicators converge \(Q\)-almost everywhere, so dominated convergence yields the last assertion.
+\end{proof}
+The boundary caveat is essential for arbitrary laws: the infimum of closed-halfspace masses is not assumed to be attained.
+
+\subsection{Identifying a vertex region}
+Fix \(0<b<d/(d+1)\). For all \(u\) in some open neighborhood of \((1,\ldots,1)\), we have \(u_i>(d+1)b/d\). Given \(0<s<b\) set
+\[
+ p_i=\frac{s}{du_i}.
+\]
+Then \(p\) lies in the patch \eqref{eq:patch}, \(u\cdot p=s\), and the depth gradient points in the direction \(u\). Since \(H_Q=H_P\), Lemma \ref{lem:direction} identifies the \(Q\)-mass of the cut \(u\cdot y\le s\) with \(H_P(p)\) whenever its boundary is uncharged. For fixed \(u\), at most countably many values of \(s\) have charged boundaries. Both directional cumulative distribution functions are right-continuous, so equality extends to all \(0\le s<b\), by approaching from above through uncharged values. The support restriction gives equality also for all \(s<0\). The cut formula \eqref{eq:patch} shows that the common value is the \(P\)-mass of the cut, not merely a lower bound. Hence the pushforward of \(\mu\) by \(u\cdot x\) vanishes on \(({-\infty},b)\).
+
+Apply Lemma \ref{lem:tomography} with \(u_0=(1,\ldots,1)\) and let \(b\) increase to \(d/(d+1)\) along a sequence. The difference measure vanishes on
+\[
+ \{x\in\Delta:1-\textstyle\sum_i x_i>1/(d+1)\}.
+\]
+By affine permutations of the vertices, the same holds for \emph{each} barycentric coordinate exceeding \(1/(d+1)\). These regions cover \(\Delta\) except its centroid, because the coordinates sum to one. The only possible remaining difference is an atom at the centroid; its mass must vanish since \(P\) and \(Q\) both have total mass one. This proves Theorem \ref{thm:simplex}.
+
+\section{Nonidentifiability with identical moments}
+For the construction it is convenient to use upper cuts
+\[
+ C(u,s)=\{x:u\cdot x\ge s\},\qquad |u|=1.
+\]
+For any point \(x\), the lower-cut definition of depth is equivalently the infimum of the masses of \(C(u,u\cdot x)\) over unit normals. We construct a signed perturbation whose cut masses can be nonzero only in windows in which the corresponding cuts are never needed for this infimum.
+
+\subsection{A flat directional perturbation}
+Fix \(d\ge2\) and \(L>100\sqrt d\), and put \(R_j=L^j\) for \(j\ge0\). Choose a real nonzero odd function \(b_0\in C_c^\infty(\R)\) supported in \(0.40<|s|<0.55\). The product
+\[
+ F(z)=\prod_{k=0}^\infty(1-z/L^k)=\sum_{j=0}^\infty c_j z^j
+\]
+converges locally uniformly to an entire function, since \(\sum L^{-k}<\infty\). Its coefficients are real, \(c_0=1\), and \(F(L^\ell)=0\) for every integer \(\ell\ge0\). By Cauchy's coefficient estimates,
+\begin{equation}\label{eq:fast-coeff}
+ \sum_{j\ge0}|c_j|L^{Aj}<\infty \qquad\text{for every } A>0.
+\end{equation}
+Define the odd function
+\[
+ B(s)=\sum_{j\ge0}c_j R_j^{-1}b_0(s/R_j).
+\]
+The supports are disjoint. Their derivatives and polynomial weights are controlled by \eqref{eq:fast-coeff}, so \(B\) is a nonzero Schwartz function. For every integer \(\ell\ge0\), termwise integration is justified by absolute convergence and gives
+\[
+ \int s^\ell B(s)\,\dd s
+ =\left(\int s^\ell b_0(s)\,\dd s\right)
+ \sum_j c_j L^{j\ell}=0.
+\]
+Let \(D=-B'\). Integration by parts proves that all moments of the real even Schwartz function \(D\) vanish. Use the one-dimensional Fourier transform convention \(\widehat D(\sigma)=\int e^{-i\sigma s}D(s)\,\dd s\) (and its analogous multivariate convention). Then \(\widehat D\) is real, even, Schwartz, and flat at zero, meaning that every derivative vanishes there.
+
+Choose a small open cap \(U\) about \((e_1+e_2)/\sqrt2\) on the unit sphere so that \(u_1,u_2>0.64\) for \(u\in U\). Choose a smooth nonzero real even angular function \(A\) supported in \(U\cup(-U)\), excluding all signed coordinate axes. Define
+\[
+ \Psi(\xi)=
+ \begin{cases}
+ A(\xi/|\xi|)\widehat D(|\xi|),&\xi\ne0,\\
+ 0,&\xi=0.
+ \end{cases}
+\]
+Flatness of \(\widehat D\) at zero compensates for every inverse power of \(|\xi|\) in derivatives of the angular factor. More explicitly, each derivative of total order \(k\) away from zero is a finite sum of bounded angular factors multiplied by \(|\xi|^{-r}\widehat D^{(q)}(|\xi|)\), for nonnegative integers \(r,q\) with \(r+q\le k\). These are \(O(|\xi|^M)\) near zero for arbitrary \(M\); thus extension by zero is smooth and flat. The same formula and rapid decrease of \(\widehat D\) establish rapid decrease at infinity. Therefore \(\Psi\in\mathcal S(\R^d)\) is flat, real, even and nonzero.
+
+Let \(g\) be the inverse Fourier transform of \(\Psi\). It is a real even nonzero Schwartz function with all mixed moments zero, by differentiation of its transform at the origin. In particular, \(\int g=0\). Its signed pushforward under \(u\cdot x\), for \(|u|=1\), has characteristic Fourier transform
+\[
+ \widehat g(\sigma u)=A(u)\widehat D(\sigma).
+\]
+This identity also holds when \(\sigma<0\), by evenness. Fourier uniqueness for finite signed measures gives the projected density \(A(u)D(s)\). Consequently
+\begin{equation}\label{eq:upper}
+ \int_{C(u,s)}g(x)\,\dd x=A(u)B(s).
+\end{equation}
+The only possibly affected cuts lie in the windows
+\begin{equation}\label{eq:windows}
+ u\in U\cup(-U),\qquad .40R_j<|s|<.55R_j,
+ \qquad j=0,1,\ldots .
+\end{equation}
+All cuts with coordinate-axis normals are unaffected.
+
+\subsection{A positive reference density at lacunary scales}
+We now build an even strictly positive Schwartz majorant \(w\) of \(2|g|\). Let
+\[
+ h(x)=\sup_{|y-x|\le2}|g(y)|
+\]
+and let \(\kappa\ge0\) be an even smooth integral-one kernel supported in the unit ball. Set \(w=2(h*\kappa)+e^{-|x|^2}\). The function \(h\) is continuous and rapidly decreasing. Convolution has the same rapid decrease for every derivative, by differentiating the compactly supported kernel. Since \(h(x-z)\ge |g(x)|\) for \(|z|\le1\), this gives \(w\ge2|g|\) and \(w>0\).
+
+Put \(\tau=.40/\sqrt d\), and define positive numbers
+\[
+ v_j=\int_{|x|\ge\tau R_j}w(x)\,\dd x
+     + \|A\|_\infty |c_j|R_j^{-1}\|b_0\|_\infty
+     + e^{-(j+1)^2},\qquad
+ m_j=100\sum_{k\ge j}100^{k-j}v_k .
+\]
+The sequence \(v_j\) decreases rapidly in the sense that \(v_j=O(R_j^{-M})\) for each \(M>0\). The tail bound for \(w\), \eqref{eq:fast-coeff}, and the last summand give this separately for all three terms. Choosing \(M\) sufficiently large that \(100L^{-M}<1\) establishes convergence of the series for \(m_j\) and shows that \(m_j=O(R_j^{-M'})\) for every \(M'>0\). Its definition yields
+\begin{equation}\label{eq:scale}
+ v_j\le m_j/100,\quad
+ m_{j+1}\le m_j/100,\quad
+ \sum_{k>j}m_k\le m_j/99.
+\end{equation}
+Take \(0<\eta<\min(.01,.1/\sqrt d)\). At layer \(j\), place four smooth nonnegative radial bumps of equal mass \(m_j/4\), supported in the balls of radius \(\eta R_j\) centered at
+\[
+ R_je_1,\quad-R_je_1,\quad R_je_2,\quad-R_je_2 .
+\]
+They are obtained by translation and rescaling of a fixed smooth nonnegative unit-ball probability bump. Let \(p\) be \(w\) plus all these layers. The support balls are disjoint within and between layers, and escape to infinity. A derivative of order \(|\alpha|\) of a bump is bounded by a constant times \(m_jR_j^{-d-|\alpha|}\). These estimates and the rapid decay in \eqref{eq:scale} show that \(p\in\mathcal S(\R^d)\). It is strictly positive and even. So is \(q=p+g\), since \(p\ge 2|g|\) and \(p>0\). Their total masses are finite and equal, and all their polynomial moments coincide. They differ because \(g\ne0\).
+
+\subsection{Global domination of the perturbed cuts}
+We verify that each cut in \eqref{eq:windows} is redundant for depth, simultaneously for \(p\) and \(q\). Fix such a cut \(C(u,s)\) and any point \(x\) on its boundary. As \(|u|=1\), the projections of the four centers of layer \(j\) onto \(u\) have two values greater than \(.64R_j\) and two less than \(-.64R_j\), whether \(u\in U\) or \(-U\). Allowing the bump radii reduces the separation by at most \(.01R_j\). Since \(|s|<.55R_j\), both sides of the plane contain two entire bumps, and in particular
+\[
+ \int_{C(u,s)}p\ge m_j/2.
+\]
+By \eqref{eq:upper}, the absolute perturbation of its mass is at most \(v_j\). Thus
+\begin{equation}\label{eq:large}
+ \int_{C(u,s)}q\ge .49m_j.
+\end{equation}
+
+On the other hand \(|x|\ge |s|>.40R_j\). Choose a coordinate \(i\) of maximal absolute value. The outward signed-axis upper halfspace through \(x\) has threshold \(|x_i|\ge |x|/\sqrt d>\tau R_j\). Its contribution from \(w\) is at most \(v_j\). No earlier layer can meet it: for \(j\ge1\),
+\[
+ (1+\eta)R_{j-1}<\tau R_j
+\]
+by the choice of \(L\). Among the four current bumps at most one can meet this halfspace, since \(\eta<\tau\), and hence their contribution is at most \(m_j/4\). This remains valid when \(i>2\), in which case no current bump meets the halfspace. All future layers contribute at most \(m_j/99\). Its total \(p\)-mass is therefore bounded above by
+\[
+ v_j+m_j/4+m_j/99<.28m_j.
+\]
+Its \(q\)-mass is identical because the signed coordinate-axis projection of \(g\) vanishes identically. The estimates give a strictly smaller cut through \(x\) for \emph{both} measures, with an unaffected normal.
+
+At a fixed point \(x\), omit from the infimum defining depth all cuts through \(x\) belonging to \eqref{eq:windows}. Every omitted cut has just been shown to dominate some retained cut, for both densities. Thus deletion does not change either infimum, regardless of whether an infimum is attained or the strict comparison gaps shrink. The two measures have exactly equal masses for every retained cut by \eqref{eq:upper}. Their depth functions are identical. Divide both densities by their common total mass to obtain \(p_1,p_2\) and complete the proof of Theorem \ref{thm:negative}.
+
+\begin{remark}
+The construction supplies simultaneous equality of all moments, not only finiteness of a specified number of moments. In particular, the resulting moment sequence does not determine a unique probability law. No conclusion for compactly supported laws follows from it. The layers in the construction deliberately extend to arbitrarily large distances.
+\end{remark}
+
+\section{Discussion}
+The two arguments illustrate distinct mechanisms behind depth identification. For a simplex, the gradient of depth determines a neighborhood of directions at small cuts about each vertex. A signed measure of compact support cannot hide all such directional restrictions on a halfspace. This uses local information rather than recovering every cut directly, and remains valid for an arbitrary competing law, including one with atoms. The counterexamples use the converse possibility: many cuts may be irrelevant for the depth infimum. Their probabilities can be perturbed on prescribed directional windows while the active information remains unchanged. The flat Fourier perturbation enforces all moment identities and the lacunary reference density ensures redundancy at each affected scale.
+
+These results give the affirmative simplex answer and the negative integrability answer to Problem 12 of \cite{NSW}. They do not classify every identifiable law, settle the compact-support case generally, or solve the different problem of reconstruction of every halfspace probability from depth.
+
+\paragraph{AI assistance.}
+Artificial-intelligence tools were used substantially in exploratory reasoning, development and checking of the mathematical arguments, literature search, and manuscript preparation. The present manuscript records a conventional mathematical proof and has undergone internal computational-assistance review; this is not a claim of independent human peer review or formal proof-assistant verification.
+
+\begin{thebibliography}{9}
+\bibitem{Grunbaum}
+B. Gr\"unbaum, Partitions of mass-distributions and of convex bodies by hyperplanes, \emph{Pacific J. Math.} \textbf{10} (1960), 1257--1261.
+\bibitem{NSW}
+S. Nagy, C. Sch\"utt and E. M. Werner, Halfspace depth and floating body, \emph{Stat. Surv.} \textbf{13} (2019), 52--118.
+\href{https://doi.org/10.1214/19-SS123}{doi:10.1214/19-SS123}.
+Preprint: \href{https://arxiv.org/abs/1809.10925v1}{arXiv:1809.10925v1}.
+\bibitem{NagyCounter}
+S. Nagy, Halfspace depth does not characterize probability distributions, \emph{Statist. Papers} \textbf{62} (2021), 1135--1139.
+\href{https://doi.org/10.1007/s00362-019-01130-x}{doi:10.1007/s00362-019-01130-x}.
+Preprint: \href{https://arxiv.org/abs/1810.09207}{arXiv:1810.09207}.
+\bibitem{NagyThesis}
+S. Nagy, \emph{Halfspace depth: Theory and computation}, habilitation thesis, Charles University, December 2022.
+\href{https://chres.is.cuni.cz/media/documents/2023/01/09/Nagy_ThesisShort.pdf}{Author's thesis}.
+\bibitem{NagySurvey}
+S. Nagy, Halfspace depth, \emph{WIREs Comput. Stat.} \textbf{17} (2025), e70038.
+\href{https://doi.org/10.1002/wics.70038}{doi:10.1002/wics.70038}.
+\end{thebibliography}
+\end{document}
