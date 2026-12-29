@@ -1,0 +1,378 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\Ll}{\mathcal L}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\II}{\mathrm{II}}
+\newcommand{\ess}{\operatorname{ess}}
+\title[Second-order regularity of total variation minimizers]{Special bounded variation of gradients of total variation minimizers in dimensions two through seven}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{49Q20, 26B30, 35J93, 49N60}
+\keywords{Rudin--Osher--Fatemi minimization, special bounded variation, prescribed mean curvature, stable free boundary, Neumann condition}
+\hypersetup{pdftitle={Special bounded variation of gradients of total variation minimizers in dimensions two through seven},pdfauthor={Zhen Wang}}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For the unconstrained Rudin--Osher--Fatemi problem on a smooth bounded domain with smooth data, we prove that the gradient of the minimizer is of special bounded variation in dimensions two through seven. The absolutely continuous part of the distributional Hessian has bounded density. This answers in these dimensions the gradient regularity problem posed by Brezis in 2019 and 2023. The proof uses a smooth tube of prescribed-mean-curvature interfaces, parametrized by position rather than by level, even at a degenerate stable interface. A one-dimensional estimate on the gaps corresponding to facets yields the second-order regularity without requiring finitely many facets. We also establish, in every dimension for Lipschitz data, relative Fr\'echet differentiability at each point where the boundary trace is tangentially differentiable, with vanishing normal derivative there.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\Omega\subset\R^n$ be a smooth bounded domain, and let $f\in L^2(\Omega)$. The Rudin--Osher--Fatemi functional is
+\begin{equation}\label{eq:functional}
+ \mathcal E(v)=|Dv|(\Omega)+\tfrac12\int_\Omega(v-f)^2\,dx,
+ \qquad v\in BV(\Omega)\cap L^2(\Omega).
+\end{equation}
+There is no boundary value imposed on $v$. Convexity, lower semicontinuity and the fidelity term give a unique minimizer $u$. Porretta's global Lipschitz regularity theorem \cite[Theorem~1.2]{Por} implies that, for $f\in W^{1,\infty}(\Omega)$, we may take the representative $u$ that is Lipschitz on $\overline\Omega$. For smooth domains this representative follows also from the usual extension property of $W^{1,\infty}$.
+
+With smooth data, Brezis \cite[Open Problem~1]{Br19} asked whether the gradient has bounded variation, and posed the question again in \cite[Open Problem~8.1]{Br23}. The one-dimensional case follows from \cite[Theorem~1]{Br19}. We prove the following higher-dimensional result.
+
+\begin{theorem}\label{thm:SBV}
+Assume $2\leq n\leq7$, $\Omega$ is smooth and bounded, and $f\in C^\infty(\overline\Omega)$. For the minimizer of \eqref{eq:functional},
+\[
+ \nabla u\in SBV(\Omega;\R^n),
+ \qquad \frac{d(D\nabla u)^a}{d\Ll^n}\in L^\infty(\Omega;\R^{n\times n}).
+\]
+In particular the distributional Hessian is a finite matrix-valued measure. Its singular part is a jump measure carried by a countable union of smooth level hypersurfaces.
+\end{theorem}
+
+The bound here may depend on the datum and the domain. The result does not require convexity of $\Omega$. We make no assertion for the Hessian in dimensions $n\geq8$. The proof needs regular, compact interfaces in the container, where the dimensional restriction is used.
+
+The absence of an imposed boundary value also led Brezis to ask for a suitable meaning of zero normal derivative \cite[Open Problem~2]{Br19}. We establish a pointwise formulation in all dimensions, independent of the second-order theorem.
+
+\begin{theorem}\label{thm:boundary}
+Let $n\geq2$, let $\Omega$ be smooth and bounded, and let $f\in W^{1,\infty}(\Omega)$. Denote by $h=u|_{\partial\Omega}$ the Lipschitz boundary trace. At every $p\in\partial\Omega$ at which $h$ is tangentially differentiable, put $a=\nabla_\tau h(p)\in T_p\partial\Omega$. Then
+\begin{equation}\label{eq:frechet}
+ u(x)=u(p)+a\cdot(x-p)+o(|x-p|),
+ \qquad x\in\overline\Omega,\ x\to p.
+\end{equation}
+Thus this relative Fr\'echet derivative exists and is tangential at surface-almost every boundary point. In particular the inward normal difference quotient vanishes there.
+\end{theorem}
+This conclusion does not assert existence or continuity of a trace of the interior gradient in all dimensions.
+
+The principal idea for Theorem~\ref{thm:SBV} is to replace the level as a local parameter by the height at a selected point of a stable interface. Even when the lowest Jacobi eigenvalue vanishes, the augmented prescribed-curvature equation is invertible. In the resulting smooth tube, actual level interfaces are whole sheets, and the omitted intervals correspond to constant regions of the minimizer. An elementary Rolle estimate bounds the total variation contributed by all such intervals. For Theorem~\ref{thm:boundary} we instead pass to a calibrated blow-up on a half-space and establish a rigidity statement for its even reflection.
+
+\section{Calibration and level sets}
+
+By truncating a competitor, one sees that $\ess\inf f\leq u\leq\ess\sup f$ for bounded $f$. We recall the calibration for \eqref{eq:functional} in a form that also serves the boundary argument. The optimality condition for the convex, positively homogeneous total variation gives
+\begin{equation}\label{eq:subgrad}
+ \left|\int_\Omega(f-u)v\right|\leq |Dv|(\Omega),
+ \qquad
+ \int_\Omega(f-u)u=|Du|(\Omega),
+\end{equation}
+for $v\in BV\cap L^2$. In particular $\int_\Omega(f-u)=0$. The functional on gradients $\nabla v\mapsto\int_\Omega(f-u)v$, initially for $v\in W^{1,1}\cap L^2$, is well defined by the inequality. Hahn--Banach on $L^1(\Omega;\R^n)$ gives a vector field $Z$ with $|Z|\leq1$ a.e. and
+\begin{equation}\label{eq:cal}
+ \int_\Omega Z\cdot\nabla v=\int_\Omega(f-u)v,
+ \qquad Z\cdot\nabla u=|\nabla u|\quad\text{a.e.}
+\end{equation}
+Here the equality for $u$ follows from \eqref{eq:subgrad} and $|Z|\leq1$. The first identity also encodes $\diver Z=u-f$ and vanishing normal flux, since the test functions are not required to vanish at the wall.
+
+For the second-order theorem we use the geometric consequence of \eqref{eq:subgrad}. Let $E_t=\{u>t\}$, and write $P(E;\Omega)$ for relative perimeter. For almost every $t$, by coarea and layer cake,
+\begin{equation}\label{eq:levelcal}
+ P(E_t;\Omega)=\int_{E_t}(f-u).
+\end{equation}
+Indeed, the inequality $P(E_t;\Omega)\geq\int_{E_t}(f-u)$ holds for every finite-perimeter level set. Integrating over a bounded interval containing the range of $u$, the two integrals agree by \eqref{eq:subgrad} and the zero mean of $f-u$. Thus equality holds for almost every level. Denote the full-measure set of such levels having finite perimeter by $G$.
+
+For $t\in G$ the set $E_t$ globally minimizes
+\begin{equation}\label{eq:Jt}
+ J_t(E)=P(E;\Omega)+\int_E(t-f)
+\end{equation}
+among all finite-perimeter subsets of $\Omega$, with no volume constraint. In fact for any competitor $F$, \eqref{eq:subgrad} gives $J_t(F)\geq\int_F(t-u)$. The integral on the right is minimized by $E_t$, where equality holds by \eqref{eq:levelcal}.
+
+For any $t_0$, consider the one-sided limits of the good levels:
+\[
+ E^-_{t_0}=\{u\geq t_0\},\qquad E^+_{t_0}=\{u>t_0\}.
+\]
+A sequence $t_j\in G$ tending to $t_0$ from either strict side gives the corresponding $L^1$ limit of its characteristic functions. Both limits minimize $J_{t_0}$. More generally, if global minimizers of $J_{t_j}$ have an $L^1$ limit and $t_j\to t_0$, comparison with each fixed competitor and lower semicontinuity prove minimality of the limit; then comparison with the limit itself proves perimeter convergence. These statements use boundedness of the forcing for bounded levels.
+
+\section{Regularity and compactness of the interfaces}
+
+Throughout this section and the next two, suppose $2\leq n\leq7$ and $f\in C^\infty(\overline\Omega)$. For a minimizer of \eqref{eq:Jt} set
+\[
+ \Sigma(E)=\overline{\partial^*E\cap\Omega}^{\,\overline\Omega}.
+\]
+We use finite-perimeter sets up to null sets, with their regular interface as specified by this formula.
+
+\begin{lemma}\label{lem:geometry}
+For any global minimizer $E$ of $J_t$, $\Sigma(E)$ is a compact smooth properly embedded two-sided hypersurface, possibly empty, meeting $\partial\Omega$ orthogonally along its boundary. It has finitely many connected components.
+
+Suppose that $t_j\to t$ and minimizers $E_j$ of $J_{t_j}$ converge in $L^1(\Omega)$ to a minimizer $E$ of $J_t$. Then near every point of $\Sigma(E)$ the oriented interfaces converge as single smooth graphs, including at the wall. There are no interface points accumulating away from $\Sigma(E)$. In particular, near any connected component of $\Sigma(E)$, for all large $j$ the interface is one global small transverse graph over that component in $C^{2,\alpha}$, for some fixed $\alpha>0$.
+\end{lemma}
+\begin{proof}
+For interior regularity and at the wall, we reduce to the coefficient surface-energy regularity of Simmons \cite{Sim}. In an interior ball, comparison in \eqref{eq:Jt} gives the usual perimeter almost-minimality, with additive error of order the volume of the ball.
+
+Near the wall take smooth Fermi coordinates $(y,r)$, where $r\geq0$ is inward distance and the Euclidean metric in the chart is
+\[
+ g=dr^2+g_{ab}(y,r)\,dy_a\,dy_b .
+\]
+Reflect $E$ evenly across $r=0$, and extend the tangential block of $g$ evenly, keeping the normal block $dr^2$. The resulting metric $\widetilde g$ is Lipschitz and uniformly positive definite on a sufficiently small coordinate patch. In flat coordinates the surface energy of the doubled metric has the form
+\[
+ \mathcal F_A(F;V)=\int_{\partial^* F\cap V}
+       \sqrt{\langle A(z)\nu_F,\nu_F\rangle}\,d\Hh^{n-1},
+ \qquad A=(\det\widetilde g)\widetilde g^{-1},
+\]
+by the cofactor formula for surface measure. The volume forcing, including the volume Jacobian, is extended evenly and is bounded. The doubled set locally minimizes this surface energy plus the doubled forcing integral. To see this, restrict any compactly supported variation to the two open halves of the doubled patch. Each gives a legitimate relative-perimeter competitor for $E$ on the original side after reflection if necessary. Add the two inequalities. The original double has no extra perimeter on the mirror by equality of its two BV traces; any competitor's extra interfacial term there is nonnegative. Thus the comparison inequality holds for every such competitor, not only reflection-symmetric ones.
+
+It follows that the double is an almost-minimizer of $\mathcal F_A$ in the sense of \cite[Section~2]{Sim}, with additive error bounded by $C\rho^n$ for variations in balls of radius $\rho$. This is bounded by $C'\rho^{n-1+\gamma}$ at a fixed small scale for any $0<\gamma<1$. The matrix field is elliptic and H\"older with uniform coefficient bounds on the patches. The same bounds hold for a convergent sequence of levels, since the forcing is uniformly bounded. One may extend the matrix from a smaller patch as a uniformly elliptic H\"older field if needed.
+
+Simmons' singular-set theorem \cite[Theorem~10.1]{Sim} gives no singular points in the indicated dimensions. The boundary of the doubled set, taken in its canonical representative, is locally a single $C^{1,\gamma/4}$ graph. Reflection preserves the set and hence its outward normal at mirror points. The normal there lies in the mirror, so the original surface meets the wall orthogonally. There is no reflected interface lying tangent to the mirror. Thus the original interface is a proper hypersurface with boundary.
+
+On the original side the surface is a prescribed-mean-curvature graph with smooth coefficients and smooth forcing. Near the wall one can choose the graph direction tangent to the wall in the Fermi chart: its scalar height satisfies the uniformly elliptic mean curvature equation on a flat half-patch and has zero $r$-derivative on $r=0$. The latter follows from evenness and the $C^1$ graph property. The weak mean curvature equation follows by the first variation of \eqref{eq:Jt}. The standard quasilinear elliptic Schauder regularity, including the homogeneous Neumann boundary condition in the half-patch (see \cite{GT,Lieberman}), upgrades $C^{1,\beta}$ graphs to smooth graphs up to the wall. More precisely, the graph integrand is smooth in its variables on this side and uniformly convex in its gradient variable on bounded gradient ranges. The boundary height equation has strictly oblique derivative condition. Local estimates on smaller patches start from the $C^{1,\beta}$ bound and the smooth coefficient and forcing bounds, give $C^{2,\beta'}$ for some $\beta'>0$, and then iterate; for the Neumann case this also follows by tangential difference quotients and solving the equation for the remaining second normal derivative. No smoothness of the metric across the mirror is asserted or required.
+
+For convergence, use the uniform density bounds and compactness of \cite[Proposition~4.13]{Sim} for double and interior almost-minimizers. Small excess at each regular point of the limit gives uniformly controlled single graphs of the approaching interfaces, by \cite[Theorems~9.2, 9.3 and 9.5]{Sim}. In particular one has $C^{1,\beta}$ convergence on smaller patches after lowering the exponent. The uniform density bounds exclude any interface accumulation point outside the limiting interface. The above one-sided graph equations and boundary Schauder estimates upgrade this to $C^{2,\alpha}$ convergence and, further, smooth convergence on smaller patches. Orthogonality and the same graph direction at the wall apply to the approaching double graphs as well.
+
+Compactness of $\Sigma(E)$ in $\overline\Omega$ and its single-graph manifold structure imply that it has finitely many connected components, by a finite graph cover. Distinct components have positive separation. About each compact component take a smooth tubular projection along a vector field transverse to the interface and tangent to the wall. A finite local graph cover and the uniform single-graph convergence show that each projection fiber meets the approaching interface in exactly one point, including at the wall. The absence of interface points accumulating outside the limit prevents additional components in the remaining region. The resulting graph over the entire component is connected and is a full component of the approximating hypersurface. This proves the lemma.
+\end{proof}
+
+\section{Positive-speed tubes about stable interfaces}
+
+Let $\Gamma$ be a connected component of $\Sigma(E)$ for a minimizer of $J_{t_0}$, oriented by its outward unit normal $\nu$. With the convention $H=\diver_\Gamma\nu$, it satisfies
+\begin{equation}\label{eq:curvature}
+ H+t_0-f=0,qquad
+ \nu\cdot n_\Omega=0\ \text{on }\partial\Gamma ,
+\end{equation}
+where $n_\Omega$ is the outward wall normal. The global set minimality allows unrestricted variations tangent to the wall, with no volume constraint. Since the components are separated, vary this component alone. Every smooth scalar normal speed $v$ on $\Gamma$ is induced by a smooth ambient vector field tangent to the wall; this follows by extending $v\nu$ using the transversality at its boundary and a partition of unity.
+
+We denote second fundamental forms by $\II$, with the outward-normal convention on the wall. The second variation is nonnegative:
+\begin{equation}\label{eq:Q}
+ Q(v)=\int_\Gamma\bigl(|\nabla_\Gamma v|^2-(|\II_\Gamma|^2+
+       \partial_\nu f)v^2\bigr)
+       -\int_{\partial\Gamma}\II_{\partial\Omega}(\nu,\nu)v^2\geq0.
+\end{equation}
+For completeness, differentiation of mean curvature in the normal direction $v\nu$ gives $-\Delta_\Gamma v-|\II_\Gamma|^2v$. The derivative of the bulk forcing $t_0-f$ is $-v\partial_\nu f$. The first variation of the free boundary adds the conormal term at the wall, zero at a critical orthogonal interface for tangent-wall fields. Its derivative uses
+\[
+ \frac{d}{d\epsilon}(\nu_\epsilon\cdot n_\Omega)|_{\epsilon=0}
+     =-\partial_\eta v+\II_{\partial\Omega}(\nu,\nu)v ,
+\]
+where $\eta=n_\Omega$ is the outward conormal of $\Gamma$ on the wall. The derivative of the boundary term in the first variation is therefore
+$\int_{\partial\Gamma}v(\partial_\eta v-\II_{\partial\Omega}(\nu,\nu)v)$.
+Integration by parts in the interior derivative gives \eqref{eq:Q}. Terms differentiating the speed and surface density multiply the zero first-variation residuals. In the closed case the boundary integral is absent.
+
+The associated Jacobi operator and boundary operator are
+\[
+ L=-\Delta_\Gamma-|\II_\Gamma|^2-\partial_\nu f,
+ \qquad Bv=\partial_\eta v-\II_{\partial\Omega}(\nu,\nu)v.
+\]
+Stability gives lowest Robin eigenvalue $\lambda_1\geq0$. On the connected compact surface the corresponding eigenfunction $\psi$ is simple and strictly positive, including at the boundary. This follows from the variational first eigenfunction construction, elliptic regularity, the strong maximum principle and the Hopf boundary lemma. We omit $B$ and its target space below when the surface is closed.
+
+\begin{lemma}\label{lem:tube}
+For sufficiently small $s\in I_0=(-\epsilon,\epsilon)$ there are smooth hypersurfaces $\Gamma_s$ and a smooth real function $t(s)$ with $\Gamma_0=\Gamma$, $t(0)=t_0$, satisfying \eqref{eq:curvature} with $t_0$ replaced by $t(s)$. They form a tubular diffeomorphism
+\[
+ \Theta:\Gamma\times I_0\longrightarrow\overline\Omega
+\]
+onto a relative open neighborhood of $\Gamma$. Each sufficiently close oriented solution of the prescribed-curvature and orthogonality equations with nearby level occurs in this tube as one of its sheets.
+\end{lemma}
+\begin{proof}
+Choose a smooth tubular map $\Phi(z,r)$, obtained by flowing an extension of $\nu$ tangent to the wall, with $\Phi(z,0)=z$. For small $v\in C^{2,\alpha}(\Gamma)$, use $\Gamma_v=\{\Phi(z,v(z))\}$ to represent nearby surfaces. The equations consist of the mean curvature residual $H_v+t-f|_{\Gamma_v}$ and the negative orthogonality residual at the boundary, pulled back onto $\Gamma$ and $\partial\Gamma$. They define a smooth map into $C^{0,\alpha}(\Gamma)\times C^{1,\alpha}(\partial\Gamma)$ near $(0,t_0)$. Its derivative in $(v,t)$ at that point is $(Lv+\delta t,Bv)$.
+
+Choose $z_0$ in the interior of $\Gamma$. Augment the residual by the scalar $v(z_0)$. The derivative of this augmented map is
+\begin{equation}\label{eq:augmented}
+ (v,\delta t)\longmapsto (Lv+\delta t,Bv,v(z_0)).
+\end{equation}
+It is an isomorphism onto $C^{0,\alpha}(\Gamma)\times C^{1,\alpha}(\partial\Gamma)\times\R$. To verify this, if $\lambda_1>0$ the Robin problem is invertible. The solution $W$ of $LW=1$, $BW=0$ is strictly positive. Indeed, dividing by the positive first eigenfunction $\psi$ transforms it to an equation for $W/\psi$ with positive zero-order coefficient $\lambda_1$ and homogeneous Neumann condition. The maximum principle and Hopf lemma imply positivity. With arbitrary inhomogeneous right-hand side and boundary data, the solution for $v$ takes the form $v_*-\delta t W$; evaluation at $z_0$ uniquely selects $\delta t$.
+
+If $\lambda_1=0$, the Robin kernel is spanned by $\psi$. After lifting the boundary data, the Fredholm compatibility condition fixes $\delta t$ uniquely, since its coefficient is $\int_\Gamma\psi>0$; evaluation at $z_0$ fixes the remaining kernel multiple. Schauder theory and the bounded inverse theorem give the bounded inverse of \eqref{eq:augmented} in both cases.
+
+The implicit function theorem now gives a smooth family $(v_s,t(s))$ solving the two geometric equations and $v_s(z_0)=s$ for small $s$. It contains all nearby solutions by the local uniqueness of the augmented inverse. Differentiation at zero yields
+\[
+ Lv'_0+t'(0)=0,\qquad Bv'_0=0,\qquad v'_0(z_0)=1 .
+\]
+For $\lambda_1>0$ we get $v'_0=W/W(z_0)>0$; for $\lambda_1=0$ compatibility gives $t'(0)=0$ and $v'_0=\psi/\psi(z_0)>0$. Compactness makes this positivity uniform on $\Gamma$. Thus $\partial_s v_s(z)>0$ for all $z$ upon reducing the interval. The map $\Theta(z,s)=\Phi(z,v_s(z))$ is a diffeomorphism onto its tube, including the relative boundary. It is jointly at least $C^2$ by the smooth curve in the $C^{2,\alpha}$ graph space, which suffices below; smoothness follows by elliptic bootstrapping. We have not assumed a nonzero derivative of the level $t(s)$.
+\end{proof}
+
+\section{Occupied sheets and omitted intervals}
+
+We take $\Gamma$ from either one-sided set $E^-_{t_0}$ or $E^+_{t_0}$. Its points, including its boundary points, have $u=t_0$: the regular interface has positive-volume regions of both phases arbitrarily close on the original side of the wall, and $u$ is continuous. Similarly each interface of a good level $t$ has $u=t$.
+
+\begin{lemma}\label{lem:occupied}
+After shrinking the tube of Lemma~\ref{lem:tube}, every component of a good-level interface meeting it is one of the whole sheets of that tube, with its actual level equal to $t(s)$.
+\end{lemma}
+\begin{proof}
+Otherwise there are components $\Gamma_j$ of interfaces at good levels $t_j$ with points $x_j\to x\in\Gamma$ but not obeying the conclusion. Then $t_j=u(x_j)\to t_0$. Pass to a subsequence either of strictly smaller levels, strictly larger levels, or levels all equal to $t_0$. Their sets converge to one of the two one-sided sets at $t_0$. In the equality case the fixed set is $E^+_{t_0}$. Lemma~\ref{lem:geometry} gives global graph convergence of the offending components to an interface component $\Gamma_*$ of this limit containing $x$.
+
+If the limiting set is the reference set itself, $\Gamma_*=\Gamma$. Otherwise, the two limiting sets at $t_0$ are nested. At a contact point their oriented tangent half-spaces agree, as follows from nesting, also in the doubled chart at a wall point. In a common local graph chart their ordered graph heights satisfy the same smooth prescribed-mean-curvature equation. Subtract the equations to obtain a linear uniformly elliptic equation with bounded coefficients for the nonnegative difference. The strong maximum principle gives equality in a neighborhood of an interior contact. No sign condition on the original zero-order coefficient is needed for a nonnegative solution at a zero minimum (one may subtract a sufficiently large multiple of the difference). At a wall contact use the Fermi graph chart, where both heights have homogeneous normal derivative, so the Hopf lemma likewise gives local equality. The contact set of the two connected compact components is then both closed and relatively open, and the components coincide, with matching orientations.
+
+Thus in all cases the approaching component is a global $C^{2,\alpha}$-small graph over $\Gamma$ and solves the same equations with nearby level. It belongs to the family of Lemma~\ref{lem:tube}, yielding the desired contradiction.
+\end{proof}
+
+Write a suitably small tube as $\Theta(\Gamma\times I)$ with $I$ compactly contained in $I_0$ and open. Let $S\subset I$ be the relative closure of the sheet parameters whose sheets arise from good levels meeting the tube. On every sheet at $s\in S$, continuity gives $u(\Theta(z,s))=t(s)$. On every complementary interval $(a,b)$, the function is constant throughout its open slab. Indeed, if two interior points of that slab had different values, choose a good level strictly between them. The connected open slab has positive-volume portions in both phases of that level. Its relative perimeter is positive by local BV constancy on connected sets, so a good-level interface meets the slab, a contradiction. The interior of a connected smooth manifold with boundary is connected, and continuity gives the slab constant also at the wall. The same argument treats $S=\varnothing$.
+
+It follows that in physical coordinates
+\begin{equation}\label{eq:w}
+ u(\Theta(z,s))=w(s),
+\end{equation}
+where $w$ is Lipschitz, agrees with the smooth function $t$ on $S$, and is constant on each component of $I\setminus S$. For each complementary interval with both endpoints in $I$ we have $t(a)=w(a)=w(b)=t(b)$.
+
+\begin{lemma}\label{lem:rolle}
+Suppose $t\in C^2(I_0)$, $S$ is relatively closed in $I\Subset I_0$, and $w$ is Lipschitz and has the preceding occupied-sheet and constant-gap properties. Then $w'\in SBV_{\rm loc}(I)$, its absolutely continuous derivative is $t''\mathbf1_S$, and its atomic derivative is concentrated on endpoints of the complementary intervals. The total variation is finite on all smaller closed intervals.
+\end{lemma}
+\begin{proof}
+At density points of $S$ where both derivatives exist, the two Lipschitz functions $w,t$ have the same derivative. On the complement the derivative of $w$ is zero. Thus
+\[
+ w'=t'\mathbf1_S\quad\text{a.e.}
+\]
+For a complementary interval $(a,b)$ internal to $I$, $t(a)=t(b)$ gives a point $c\in(a,b)$ with $t'(c)=0$. Consequently
+\[
+ |t'(a)|+|t'(b)|\leq\|t''\|_{L^\infty(I)}(b-a).
+\]
+The total variation of $D(t'\mathbf1_{(a,b)})$ consists of the integral of $|t''|$ on this interval and the absolute endpoint contributions. The sum of these bounds for all internal gaps is at most $2\|t''\|_{L^\infty(I)}|I|$. At most two gaps meet ends of the interval, and their contributions on smaller intervals are bounded by their integral terms and a finite number of endpoint values of $t'$. One can likewise work on an intermediate interval when proving a local bound. Subtract the distributional derivatives of the gap contributions from $Dt'$, using finite partial sums and convergence in $L^1$ and total variation of the absolutely summable derivative measures. It follows that
+\[
+ Dw'=t''\mathbf1_S\,ds+\sum_j c_j\delta_{s_j},
+ \qquad\sum_j |c_j|<\infty
+\]
+on smaller intervals, where the $s_j$ are endpoints of gaps lying there. Coincident endpoint contributions may cancel. This formula leaves no Cantor part.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:SBV}]
+On a tube let $s(x)$ denote its smooth transverse coordinate. Equation \eqref{eq:w} and the Lipschitz chain rule give $\nabla u=w'(s(x))\nabla s(x)$ a.e. In product coordinates the derivative of $w'(s)$ is the one-dimensional measure of Lemma~\ref{lem:rolle} times tangential Lebesgue measure. Smooth change of coordinates and multiplication by the smooth vector $\nabla s$ preserve BV and the decomposition into absolutely continuous and jump parts; this follows directly by changing variables in the distributional derivative and applying the product rule with smooth coefficients. Each atomic contribution lies on a smooth sheet, with the usual one-sided traces there. On smaller compact coordinate patches all coordinate derivatives through order two, and $t',t''$, are bounded. Thus the absolutely continuous Hessian density is bounded, and the derivative has no Cantor part.
+
+Every $x\in\overline\Omega$ belongs either to a relative constant neighborhood or to such a tube. Indeed, if not locally constant, arbitrarily small connected coordinate neighborhoods contain interior points with different values. Choose good levels strictly between such values; they have positive relative perimeter there, providing interface points $x_j\to x$. Their levels tend to $u(x)$ by continuity. Passing to one side of this level (or equality) and applying Lemma~\ref{lem:geometry}, the limiting interface contains $x$. Lemmas~\ref{lem:tube} and \ref{lem:occupied} apply about its connected component. Compactness gives a finite cover by constant neighborhoods and smaller relative tubes with the bounds just proved. A smooth partition of unity, or locality of distributional derivatives, combines the finite local variation bounds. The finite union of the corresponding countable sheet families carries the jump part. This proves all assertions.
+\end{proof}
+
+\section{Boundary blow-ups and the affine mirror trace}
+
+We now allow any $n\geq2$ and $f\in W^{1,\infty}(\Omega)$. For this part we use the calibration \eqref{eq:cal} directly. We give the blow-up argument up to the wall rather than treating the zero-flux condition as a classical condition on $\nabla u$.
+
+Choose coordinates at $p\in\partial\Omega$ with $p=0$, tangent plane $M=\{y_n=0\}$, and the inward side $H=\{y_n>0\}$. Let $F$ be a smooth boundary-flattening map from a neighborhood in $\overline H$ to $\overline\Omega$, with $F(0)=p$ and $DF(0)=I$ in these coordinates. Put
+\[
+ v_r(y)=\frac{u(F(ry))-u(p)}{r},\qquad
+ Z_r(y)=\det DF(ry)\,DF(ry)^{-1} Z(F(ry)).
+\]
+For $r\downarrow0$ this is defined on each compact half-ball, eventually. The maps $v_r$ have locally uniform Lipschitz bounds and $v_r(0)=0$; along a subsequence they converge uniformly on compact subsets of $\overline H$ to a globally Lipschitz $v$. If $h$ is differentiable tangentially at $p$, its trace gives
+\begin{equation}\label{eq:trace}
+ v(y',0)=\ell(y')=a\cdot y'.
+\end{equation}
+
+The Piola identity, or change of variables in the first identity of \eqref{eq:cal}, gives
+\[
+ \diver_y Z_r=r\,\det DF(ry)(u-f)(F(ry)),
+\]
+with zero normal flux on the flat boundary, in the weak sense with tests supported in closed half-balls. This right-hand side tends uniformly to zero in essential supremum on compacts. The norm of $Z_r$ is bounded there by $1+o(1)$. Passing to a weak-* subsequence on an exhaustion gives a field $Z_0$ on $H$ with $|Z_0|\leq1$ and
+\begin{equation}\label{eq:zeroflux}
+ \int_H Z_0\cdot\nabla\varphi=0
+\end{equation}
+for all smooth tests compactly supported on $\overline H$, allowing nonzero boundary values.
+
+By the exact change of variables in the second identity of \eqref{eq:cal},
+\[
+ Z_r\cdot\nabla v_r
+    =\det DF(ry)|DF(ry)^{-T}\nabla v_r|.
+\]
+The right-hand side equals $|\nabla v_r|+o(1)$ on compacts with the error controlled by the uniform gradient bound. For nonnegative smooth compactly supported tests $\varphi$ on $\overline H$, use integration by parts, valid by the weak Piola identity and Lipschitz continuity of $v_r$:
+\[
+ \lim_{r\to0}\int_H\varphi Z_r\cdot\nabla v_r
+     =-\int_H vZ_0\cdot\nabla\varphi
+     =\int_H\varphi Z_0\cdot\nabla v .
+\]
+Here the divergence term vanishes in the limit. Lower semicontinuity for the convex gradient norm and $|Z_0|\leq1$ then show that $Z_0\cdot\nabla v=|\nabla v|$ a.e.
+
+Reflect $v$ evenly across $M$ to a globally Lipschitz $V$ on $\R^n$. Reflect the tangential components of $Z_0$ evenly and its normal component oddly, giving $\widehat Z$. Equation \eqref{eq:zeroflux} shows directly that $\diver\widehat Z=0$ on the whole space, and the gradient reflection rule gives
+\[
+ |\widehat Z|\leq1,\qquad \widehat Z\cdot\nabla V=|\nabla V|\quad\text{a.e.}
+\]
+In particular almost every superlevel $E=\{V>t\}$ is locally perimeter minimizing in the whole space. For clarity, the pairing $(\widehat Z,D\mathbf1_E)$ is the distribution $\varphi\mapsto-\int_E\widehat Z\cdot\nabla\varphi$, bounded in absolute value by the perimeter measure by smooth BV approximation, since $\diver\widehat Z=0$ and $|\widehat Z|\leq1$. Coarea and layer cake in bounded windows show that this pairing equals the perimeter measure for almost every level, because its integral over levels is the calibrated gradient norm of $V$. Use a countable exhaustion to obtain one full-measure set of such levels valid locally throughout space. Replacing a level set within a compact subset preserves the integral of the pairing difference (by testing against a cutoff equal to one on the support of the difference), which gives local minimality. This argument uses the ordinary BV coarea and approximation theory \cite{AFP}.
+
+We next prove the required rigidity.
+
+\begin{lemma}\label{lem:halfspace}
+If a locally perimeter-minimizing set $A$ in $\R^n$ lies almost everywhere in a half-space, then either $A$ is null or $A$ is a half-space with boundary parallel to the given bounding plane, up to null sets.
+\end{lemma}
+\begin{proof}
+Use the usual regularity, density bounds, compactness and monotonicity for codimension-one perimeter-minimizing boundaries \cite[Part~III]{Maggi}. If $A$ is nonnull, the half-space inclusion implies it is not full, so its boundary is nonempty. Choose a regular boundary point $q$ (the singular set has dimension at most $n-8$, with no singularities for $n\leq7$). Dilations $(A-q)/R_j$, $R_j\to\infty$, have a nontrivial locally perimeter-minimizing cone limit $C$: local compactness and perimeter convergence follow from uniform density and perimeter bounds, and the monotonicity formula gives conicality since the perimeter density ratio on rescaling converges to its limit at infinity. The uniform two-sided density bounds at $q$ keep the limit nontrivial. After a rotation $C$ lies in $\{x_n\geq0\}$.
+
+The cone's boundary is contained in $\{x_n\geq0\}$. Stationarity tested with the compactly supported vector field $X(x)=\phi(|x|)e_n$, where $\phi$ is smooth and constant near zero, gives
+\[
+ 0=\int_{\partial^* C}\phi'(|x|)\frac{x_n}{|x|}\,d\Hh^{n-1}.
+\]
+Indeed the radial direction is tangent to the regular part of a cone. We can choose $\phi$ decreasing strictly on any specified compact radial annulus; the integrand has a fixed sign. This forces $x_n=0$ on the perimeter support. BV constancy on the two open half-spaces, and nontriviality, imply that $C$ is the upper half-space. Therefore the limiting density ratio of $A$ at infinity is one, with plane normalization. At the regular point $q$ its density ratio at zero is also one. The monotonicity formula implies equality for every radius and hence that $A$ is conical about $q$. Regularity at $q$ forces that cone to be a half-space. Its inclusion in the original half-space forces parallelism.
+\end{proof}
+
+\begin{lemma}\label{lem:mirror}
+Let $V$ be a globally Lipschitz function on $\R^n$, even in $x_n$, whose almost-every level set locally minimizes perimeter. If $V|_M=\ell$, where $\ell(x')=a\cdot x'$ is linear, then $V(x)=a\cdot x'$ everywhere.
+\end{lemma}
+\begin{proof}
+First suppose $a=0$. For a good level $t>0$, $E=\{V>t\}$ has zero trace on $M$ by continuity. Its cut pieces in the upper and lower half-spaces satisfy exact perimeter additivity, with no mirror term, by the BV gluing formula. Each piece is itself a local perimeter minimizer in the whole space: replace it by an arbitrary compact local competitor, take its union with the other piece, and use perimeter subadditivity and the exact additivity of the original. This allows competitors crossing the mirror. By Lemma~\ref{lem:halfspace} each piece is null or a parallel half-space. If nontrivial, evenness gives two half-spaces $\{x_n>c\}$ and $\{x_n<-c\}$ for some $c\geq0$. Continuity, with zero trace and $t>0$, excludes $c=0$. For $c>0$ their union is not locally perimeter minimizing: fill the intervening slab in the cylinder $\{|x'|<R,\ |x_n|<c\}$, thereby removing the two flat disks of total area of order $R^{n-1}$ and adding only the cylinder side of area of order $cR^{n-2}$. This is a compact local variation in a sufficiently large ball, strictly decreasing perimeter for large $R$. Hence $E$ is null. At a good level $t<0$ the same argument applies to the complement of $\{V>t\}$, which is also locally minimizing and has zero trace on $M$. These statements for almost every level imply $V=0$ everywhere by continuity.
+
+Now assume $a\ne0$, extend $\ell$ to be independent of $x_n$, and fix a good level $t$. Write
+\[
+ P=\{\ell=t\},\quad L_0=P\cap M,quad
+ H_+=\{\ell>t\},\quad H_-=\{\ell<t\}.
+\]
+Here $P$ is a hyperplane and $L_0$ has dimension $n-2$. Every point of $L_0$ belongs to the perimeter support $\Gamma$ of $E=\{V>t\}$: each ball around it contains mirror points with both strict signs of $V-t$, and hence positive-volume open portions with each sign by continuity. BV constancy excludes zero perimeter on such a ball.
+
+By classical regularity of perimeter-minimizing boundaries, $\Gamma$ has a relatively closed singular set $S$ of dimension at most $n-8$, and is an embedded analytic minimal hypersurface away from $S$ \cite{Maggi}. Thus some $z\in L_0$ is regular. The mirror reflection preserves $E$, hence preserves the oriented normal at $z$; it lies tangent to $M$. Since the tangent to $\Gamma$ includes $L_0$, the normal is parallel to $a$. Its outward sign is determined by the trace on $M$.
+
+In a neighborhood of $z$ write the minimal hypersurface as an analytic graph over $P$ in direction $a$. Use coordinates $q$ along $L_0$ and $s=x_n$ in $P$. Its graph deviation $b(q,s)$ from $P$ satisfies $b(q,0)=0$, $\partial_s b(q,0)=0$ by inclusion of $L_0$ and reflection. In the minimal graph equation the coefficient of $b_{ss}$ after multiplying by the positive standard factor is $1+|D_q b|^2>0$, with the other second derivatives involving at most one $s$ derivative. Successively differentiate in $s$ at $s=0$; each higher normal derivative is determined by the lower normal jets and their tangential derivatives. All jets agree with those of the zero solution. Analyticity then gives a patch of $P$ in $\Gamma$.
+
+The connected regular component through $z$ is contained entirely in $P$, by analytic continuation of the linear normal coordinate on that connected analytic manifold. It is open in $P$, and relatively closed in $P\setminus S$: an accumulation point in $P\setminus S$ belongs to the closed support $\Gamma$ and is regular, where the single embedded graph connects it to the component. The set $P\setminus S$ is connected. For $n\leq7$ this is immediate. Otherwise, for a fixed point not in $S$, the union of lines through that point meeting $S\cap P$ has Hausdorff dimension at most $\dim_H S+1<n-1$ (cover bounded pieces of the set and line parameters by countably many Lipschitz images of their products with intervals). For any two points of $P\setminus S$ one can therefore choose an intermediate point avoiding the exceptional lines for both, giving a polygonal path in $P\setminus S$. The regular component consequently contains all of $P\setminus S$. On this connected sheet the two one-sided pure traces are oppositely oriented with the same order everywhere, fixed by the trace at $z$; $E$ is on the $H_+$ side. Since $S\cap P$ has zero $(n-1)$-dimensional measure, this gives the traces of $E$ on the entire plane almost everywhere.
+
+This does not by itself exclude other interfaces away from $P$. To exclude them, take
+\[
+ A=E^c\cap H_+,qquad D=E^c\cap H_- .
+\]
+By the pure traces just obtained, the one-sided traces of $A,D$ on the plane from their respective sides are zero and one. The BV gluing formula yields the exact local perimeter-measure identity
+\[
+ P(E^c;\cdot)=P(A;\cdot)+P(D;\cdot).
+\]
+In fact the cut contributes one unit of jump on $P$ in total, precisely the actual jump of $E^c$. For any compact local competitor $A'$ to $A$ we may take $A'\cup D$ as a competitor to $E^c$. Minimality, subadditivity for unions, and this exact additivity prove local minimality of $A$ in all of $\R^n$, without a one-sided restriction on $A'$. Lemma~\ref{lem:halfspace} implies $A$ is null or a half-space with plane parallel to $P$. A nontrivial such half-space contained in $H_+$ contains an interior point in $M$ with $\ell>t$, since $a\ne0$. At that point $V=\ell>t$, so a ball is contained in $E$, contradicting inclusion in $E^c$ up to null sets. Hence $A$ is null. The same argument for $E\cap H_-$, using $E$ in place of its complement and swapping sides, shows it is null. Thus $E=H_+$ up to null sets. Almost-every-level equality and continuity give $V=\ell$, as claimed.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:boundary}]
+Every locally uniform blow-up subsequential limit of $u$ in the flattened half-space has the calibration obtained above, and its even reflection has the trace \eqref{eq:trace} and locally minimizing levels. Lemma~\ref{lem:mirror} proves that every such limit is the same affine map $a\cdot y'$. Compactness therefore gives uniform convergence of the rescaled functions to this map on every compact half-ball. If the relative first-order expansion failed, a sequence $x_j\to p$ in $\overline\Omega$ with a nonvanishing normalized error would, using the radii $|x_j-p|$ and the flattened coordinates, contradict this convergence. The flattening has derivative the identity at $p$ in the chosen orthogonal coordinates, so its error is $o(|x_j-p|)$. This proves \eqref{eq:frechet}. The boundary trace is tangentially differentiable at $\Hh^{n-1}$-almost every point by the Lipschitz property and Rademacher's theorem in smooth boundary charts. The normal derivative statement follows by substituting the inward normal ray.
+\end{proof}
+
+\section*{Acknowledgments and AI-use disclosure}
+Generative AI tools contributed substantially to the development, checking and exposition of the mathematical arguments and to literature research. The external regularity, elliptic and geometric measure theory results used here are explicitly credited. This manuscript has not undergone external peer review; no formal proof verification is claimed.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{AFP}
+L. Ambrosio, N. Fusco and D. Pallara,
+\emph{Functions of bounded variation and free discontinuity problems},
+Oxford Mathematical Monographs, Oxford University Press, 2000.
+\bibitem{Br19}
+H. Brezis,
+\emph{Remarks on some minimization problems associated with BV norms},
+Discrete Contin. Dyn. Syst. \textbf{39} (2019), 7013--7029.
+\href{https://doi.org/10.3934/dcds.2019242}{doi:10.3934/dcds.2019242}.
+\bibitem{Br23}
+H. Brezis,
+\emph{Some of my favorite open problems},
+Rend. Lincei Mat. Appl. \textbf{34} (2023), 307--335.
+\href{https://doi.org/10.4171/RLM/1008}{doi:10.4171/RLM/1008}.
+\bibitem{GT}
+D. Gilbarg and N. S. Trudinger,
+\emph{Elliptic partial differential equations of second order},
+2nd ed., Springer, 1983.
+\bibitem{Lieberman}
+G. M. Lieberman,
+\emph{Oblique derivative problems for elliptic and parabolic equations},
+Commun. Pure Appl. Anal. \textbf{12} (2013), 2409--2444.
+\href{https://doi.org/10.3934/cpaa.2013.12.2409}{doi:10.3934/cpaa.2013.12.2409}.
+\bibitem{Maggi}
+F. Maggi,
+\emph{Sets of finite perimeter and geometric variational problems},
+Cambridge Studies in Advanced Mathematics, vol.~135, Cambridge University Press, 2012.
+\bibitem{Por}
+A. Porretta,
+\emph{On the regularity of the total variation minimizers},
+Commun. Contemp. Math. \textbf{23} (2021), article 1950082.
+\href{https://doi.org/10.1142/S0219199719500822}{doi:10.1142/S0219199719500822}.
+\bibitem{Sim}
+D. A. Simmons,
+\emph{Regularity of almost-minimizers of H\"older-coefficient surface energies},
+Discrete Contin. Dyn. Syst. \textbf{42} (2022), 3233--3299.
+\href{https://doi.org/10.3934/dcds.2022015}{doi:10.3934/dcds.2022015}.
+\end{thebibliography}
+\end{document}

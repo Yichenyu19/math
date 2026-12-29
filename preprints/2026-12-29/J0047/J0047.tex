@@ -1,0 +1,322 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\Prob}{\mathcal P}
+\newcommand{\ind}{\mathbf 1}
+\title{An individual invariance principle for deterministic balanced walks}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60K37, 60F17, 60G44, 35R02}
+\keywords{Individual invariance principle, balanced random walk, deterministic homogenization, discrete ABP estimate, occupation measure}
+\date{December 29, 2026}
+\hypersetup{pdftitle={An individual invariance principle for deterministic balanced walks},pdfauthor={Zhen Wang}}
+\begin{document}
+\begin{abstract}
+We prove a functional invariance principle for a balanced random walk with finite generating jump set in an individual deterministic environment on the integer lattice. The assumptions are uniform ellipticity and convergence of spatial empirical measures to a shift-ergodic law. This addresses the balanced-walk extension proposed by Biskup in his work on deterministic homogenization. The proof also allows positive, nonuniformly elliptic environments under uniform integrability of a reciprocal product of transition probabilities along independent directions. A discrete Aleksandrov--Bakelman--Pucci estimate controls the barycenter of any limiting random occupation measure of the environment process. Absolute continuity, stationarity and ergodicity force that occupation measure to be deterministic. The walk's martingale bracket then yields a nondegenerate Brownian limit. No spatial convergence of the adjoint invariant weights is needed.
+\end{abstract}
+\maketitle
+
+\section{Statement of the result}
+
+Biskup's deterministic homogenization theorem for reversible conductance walks \cite{Biskup} replaces sampling an environment from an ergodic law by direct hypotheses on spatial averages of a fixed environment. In Section 8.5 of that work, he proposes an analogous development for balanced, generally nonreversible transition probabilities. The difficulty is to derive temporal averaging for the environment seen from the particle from spatial averaging in an individual configuration. For stochastic environments the classical solution uses a measure invariant for the environment process and then an ergodic theorem \cite{Lawler,GZ,BD}. Recent quantitative rates of Guo and Tran \cite{GT} concern uniformly elliptic i.i.d. environments, and the invariance principle for stationary ergodic environments discussed by Ghosh \cite{Ghosh} is formulated for almost every realization of a random environment. The ergodic-theorem step alone cannot give convergence for every fixed configuration satisfying prescribed spatial averaging conditions: a set of exceptional configurations under the starting law could contain some such configurations.
+
+We prove this individual temporal averaging and the resulting invariance principle directly. The main observation is that absolute continuity of the \emph{mean} of a subsequential random occupation measure suffices. We do not assert absolute continuity of each random limit in the course of the argument, nor do we need the convergence of spatial adjoint weights proposed in equation (8.13) of \cite{Biskup}. The analytic estimate is an elementary version of the discrete ABP estimates used in the balanced-walk literature; see \cite{KT,GZ}. The additional step here is a probabilistic use of that estimate on individual time occupations, rather than on a periodization of the environment.
+
+Let $d\geq1$ and $S\subset\Z^d$ be finite and symmetric, with $S\setminus\{0\}$ generating $\Z^d$ as an additive group. The origin may or may not belong to $S$. Denote by $\Omega$ the product space of all balanced probability vectors
+\[
+  \omega=(p_\omega(x,z):x\in\Z^d,\ z\in S),
+  \quad p_\omega(x,z)=p_\omega(x,-z).
+\]
+This is a compact metrizable space in the product topology, including vectors with zero coordinates. The shift $\tau_y$ is defined by $p_{\tau_y\omega}(x,z)=p_\omega(x+y,z)$. For a fixed $\omega\in\Omega$ let $P_\omega^b$ be the law of the discrete-time Markov chain $(X_k)$ starting at $b\in\Z^d$ and jumping from $x$ to $x+z$ with probability $p_\omega(x,z)$. Write $E_\omega^b$ for the corresponding expectation. The environment process $\eta_k=\tau_{X_k}\omega$ has Feller kernel
+\[
+ Kf(\xi)=\sum_{z\in S}p_\xi(0,z)f(\tau_z\xi).
+\]
+Let $B_R=[-R,R]^d\cap\Z^d$. Assume that
+\begin{equation}\label{eq:spatial}
+ \frac{1}{|B_R|}\sum_{x\in B_R}\delta_{\tau_x\omega}
+ \ \Longrightarrow\ \Pp
+ \qquad(R\to\infty),
+\end{equation}
+where $\Pp$ is a shift-ergodic probability on $\Omega$. In particular $\Pp$ is invariant under every $\tau_x$. Its shift invariance also follows directly from \eqref{eq:spatial}, since the fraction of vertices in the symmetric difference of $B_R$ and $B_R+y$ tends to zero for fixed $y$. Convergence against continuous local functions implies \eqref{eq:spatial} by uniform density of such functions in $C(\Omega)$.
+
+Choose linearly independent $z_1,\dots,z_d\in S$, and put
+\[
+ D(\xi)=\prod_{i=1}^d p_\xi(0,z_i)^{-1},
+\]
+with value $+\infty$ if a factor vanishes. Our nonuniform ellipticity condition is
+\begin{equation}\label{eq:UI}
+ \lim_{M\to\infty}\limsup_{R\to\infty}
+ \frac{1}{|B_R|}\sum_{x\in B_R}
+ D(\tau_x\omega)\ind_{\{D(\tau_x\omega)>M\}}=0.
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+Assume \eqref{eq:spatial}, \eqref{eq:UI} and positivity of $p_\omega(x,z)$ for every $x\in\Z^d$ and nonzero $z\in S$. Assume also $p_\xi(0,z)>0$ for every nonzero $z\in S$, for $\Pp$-almost every $\xi$.
+Then:
+\begin{enumerate}
+\item There is a unique $K$-invariant probability $\Q$ absolutely continuous with respect to $\Pp$. In fact $\Q$ is equivalent to $\Pp$ and its stationary Markov chain is ergodic.
+\item For each fixed start $b$ the random empirical occupation measure
+\[
+    \mu_n=\frac{1}{n}\sum_{k=0}^{n-1}\delta_{\eta_k}
+\]
+converges to $\Q$ in $P_\omega^b$-probability, for the weak topology on $\Prob(\Omega)$. Consequently, for each $f\in C(\Omega)$,
+\begin{equation}\label{eq:time}
+ \frac1n\sum_{k=0}^{n-1} f(\eta_k)\longrightarrow \Q(f)
+\end{equation}
+in probability and in $L^1(P_\omega^b)$.
+\item The laws of the linearly interpolated paths
+\[
+ W_n(t)=\frac{X_{\lfloor nt\rfloor}+(nt-\lfloor nt\rfloor)
+   (X_{\lfloor nt\rfloor+1}-X_{\lfloor nt\rfloor})}{\sqrt n},
+ \qquad t\geq0,
+\]
+converge weakly in $C([0,\infty),\R^d)$ with its locally uniform topology to centered Brownian motion with positive definite covariance matrix per unit time
+\begin{equation}\label{eq:cov}
+ \Sigma=\int_\Omega\sum_{z\in S}p_\xi(0,z)zz^{\mathsf T}\,\Q(d\xi).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}
+If $p_\omega(x,z)\geq\kappa>0$ for all $x$ and all nonzero $z\in S$, the support of the empirical limit consists of uniformly elliptic configurations, and \eqref{eq:UI} is automatic. Hence Theorem \ref{thm:main} applies to the uniformly elliptic balanced nearest-neighbor model, including walks with holding, and to arbitrary finite symmetric generating jump sets. It also applies under a bounded spatial average of $D^s$ for any $s>1$, because the left hand tail in \eqref{eq:UI} is then bounded by a constant times $M^{1-s}$. For nearest-neighbor jumps the chosen directions can be $e_1,\ldots,e_d$, and \eqref{eq:UI} ensures positivity of all nonzero step probabilities $\Pp$-almost surely. We do not assert generation merely from real linear spanning, as the last section illustrates.
+\end{remark}
+
+\section{An occupation bound in a killed box}
+
+Set $a=\max_{z\in S}|z|$, with Euclidean norm, and let
+$\sigma_R=\inf\{k\geq0:X_k\notin B_R\}$. We first prove a finite-volume bound without introducing an invariant weight for $\omega$. Denote the physical generator by
+\[
+ L_\omega u(x)=\sum_{z\in S}p_\omega(x,z)(u(x+z)-u(x)).
+\]
+
+\begin{lemma}\label{lem:ABP}
+For $R\geq1$ sufficiently large, $h:B_R\to[0,\infty)$, and $x\in B_R$,
+\begin{equation}\label{eq:ABP}
+ E_\omega^x\sum_{k<\sigma_R}h(X_k)
+ \leq C R\left(\sum_{y\in B_R}h(y)^dD(\tau_y\omega)\right)^{1/d},
+\end{equation}
+where $C$ depends only on $S$ and the chosen independent directions.
+\end{lemma}
+
+\begin{proof}
+The killed chain has finite mean lifetime: from each vertex of the finite box there is a finite path of positive probability exiting the box (one may repeatedly follow any permitted nonzero step). A common finite length bound and a positive minimum of these path probabilities provide a geometric tail estimate via the Markov property. Thus
+\[
+ u(x)=E_\omega^x\sum_{k<\sigma_R}h(X_k),\qquad x\in B_R,
+\]
+is finite and, extended by zero outside $B_R$, satisfies $-L_\omega u=h$ in $B_R$.
+
+Let $M=\max_{B_R}u$. The case $M=0$ is immediate. On a finite enlarged box $V=B_{R+\lceil a\rceil}$ containing all neighbors of $B_R$, define
+\[
+ I(x)=\{s\in\R^d: u(y)\leq u(x)+s\cdot(y-x)\text{ for all }y\in V\}.
+\]
+If $|s|\leq M/(2\operatorname{diam}V)$, a maximizer of $u(y)-s\cdot y$ over $V$ lies in $B_R$. Indeed, evaluating at a maximum point of $u$ gives a strictly larger score than at any exterior point of $B_R$, where $u=0$. Hence the ball of these slopes is covered by $\bigcup_{x\in B_R} I(x)$.
+
+At a vertex with $I(x)\ne\varnothing$, the constraints at $x\pm z$ give a nonnegative quantity
+\[
+ \delta_z(x)=2u(x)-u(x+z)-u(x-z).
+\]
+The allowable values of $s\cdot z_i$ form a subset of an interval of length $\delta_{z_i}(x)$. Balance gives
+\[
+ h(x)=-L_\omega u(x)=\sum_{\{z,-z\}}p_\omega(x,z)\delta_z(x),
+\]
+where one representative is taken from each nonzero pair. All summands are nonnegative. Thus $\delta_{z_i}(x)\leq h(x)/p_\omega(x,z_i)$. The linear map $s\mapsto (s\cdot z_1,\ldots,s\cdot z_d)$ has nonzero absolute determinant $J=|\det[z_1,\ldots,z_d]|$. Consequently
+\[
+ |I(x)|_{\R^d}\leq J^{-1} h(x)^dD(\tau_x\omega).
+\]
+Summing over the covering of the slope ball yields
+$(M/R)^d\leq C^d\sum_{x\in B_R} h(x)^dD(\tau_x\omega)$,
+since $\operatorname{diam}V\leq C_S R$ for large $R$. All constants are independent of the environment, yielding \eqref{eq:ABP}.
+\end{proof}
+
+Balance also implies that $X_k-b$ is a martingale, with increments of norm at most $a$. Its second moment satisfies $E_\omega^b|X_n-b|^2\leq a^2n$. Hence for $R>2|b|$ the $L^1$ maximal inequality for the nonnegative submartingale $|X_k-b|^2$ gives
+\begin{equation}\label{eq:exit}
+ P_\omega^b(\sigma_R\leq n)\leq \frac{4a^2 n}{R^2}.
+\end{equation}
+
+\begin{lemma}\label{lem:timebound}
+For $g\geq0$ continuous on $\Omega$ and each $H\geq1$,
+\begin{equation}\label{eq:bound}
+ \limsup_{n\to\infty} E_\omega^b\mu_n(g)
+ \leq C H^2\left(\int g^d D\,d\Pp\right)^{1/d}
+       + C H^{-2}\|g\|_\infty .
+\end{equation}
+Here $D$ is integrable under $\Pp$, and $C$ depends only on the step set and the directions.
+\end{lemma}
+
+\begin{proof}
+The truncation $D\wedge M$ is continuous, including at configurations with a vanishing selected probability. Hypothesis \eqref{eq:UI} implies boundedness of the large-$R$ means of $D$: choose a finite threshold $M$ for which the limsup of the tail means is finite. Hence \eqref{eq:spatial} and monotone convergence give $\int D\,d\Pp<\infty$. For bounded nonnegative continuous $g$, truncation now implies
+\[
+ \frac1{|B_R|}\sum_{x\in B_R} g(\tau_x\omega)^dD(\tau_x\omega)
+ \longrightarrow\int g^dD\,d\Pp.
+\]
+Indeed the truncated test is continuous and the remaining spatial and limiting tails vanish as $M\to\infty$.
+
+For $R=\lceil H\sqrt n\rceil$ and all sufficiently large $n$,
+\[
+ E_\omega^b\mu_n(g)
+ \leq \frac1n E_\omega^b\sum_{k<\sigma_R}g(\eta_k)
+       +\|g\|_\infty P_\omega^b(\sigma_R\leq n).
+\]
+Use \eqref{eq:ABP} with $h(x)=g(\tau_x\omega)$ and \eqref{eq:exit}. Since $R|B_R|^{1/d}/n\leq C H^2$, taking the limsup proves \eqref{eq:bound}.
+\end{proof}
+
+\section{Invariant barycenters and uniqueness}
+
+Let $\mathcal L_n=\Law_{P_\omega^b}(\mu_n)$, a probability on the compact metric space $\Prob(\Omega)$. Take any weakly convergent subsequence, with limit $\mathcal L$. We write $\nu$ for the variable in $\Prob(\Omega)$ distributed according to $\mathcal L$.
+
+\begin{lemma}\label{lem:stationary}
+For $\mathcal L$-almost every $\nu$, the probability $\nu$ is $K$-invariant. Its barycenter
+\[
+ \overline{Q}=\int_{\Prob(\Omega)}\nu\,\mathcal L(d\nu)
+\]
+is invariant and absolutely continuous with respect to $\Pp$.
+\end{lemma}
+
+\begin{proof}
+For each $f\in C(\Omega)$ the random variables
+$f(\eta_{k+1})-Kf(\eta_k)$ are bounded martingale differences. Orthogonality of increments gives
+\[
+ E_\omega^b\left|\frac1n\sum_{k<n}
+  (f(\eta_{k+1})-Kf(\eta_k))\right|^2\leq
+           4\|f\|_\infty^2/n .
+\]
+The sum telescopes after adding $f(\eta_k)-f(\eta_{k+1})$, so
+$\mu_n(Kf-f)\to0$ in $L^2$. Because $K$ is Feller,
+$\nu\mapsto |\nu(Kf-f)|^2$ is continuous and bounded. Passing to the subsequential limit gives $\nu(Kf-f)=0$ almost surely. A countable uniformly dense family of real continuous functions gives these equalities simultaneously for all $f$. Equality of integrals against continuous tests implies $\nu K=\nu$ as Borel measures. Integrating gives invariance of $\overline Q$.
+
+For $g\geq0$ continuous, integration of the continuous evaluation map $\nu\mapsto\nu(g)$ shows that along the chosen subsequence $E_\omega^b\mu_n(g)\to\overline Q(g)$. Thus \eqref{eq:bound} bounds $\overline Q(g)$. If $F$ is a nonempty compact $\Pp$-null set, choose $g_j(\xi)=\max\{1-j\operatorname{dist}(\xi,F),0\}$, using any compatible metric on $\Omega$. The functions decrease pointwise to $\ind_F$. At fixed $H$, the integral $\int g_j^dD\,d\Pp$ tends to zero by dominated convergence. Therefore
+$\overline Q(F)\leq C H^{-2}$ by \eqref{eq:bound}. Let $H\to\infty$ and then use inner regularity of $\overline Q$ to obtain $\overline Q\ll\Pp$.
+\end{proof}
+
+\begin{lemma}\label{lem:unique}
+Any $K$-invariant probability $Q$ absolutely continuous with respect to $\Pp$ is equivalent to $\Pp$ and has ergodic stationary path law. There is at most one such $Q$.
+\end{lemma}
+\begin{proof}
+Write $r=dQ/d\Pp$. By invariance of $Q$ and shift invariance of $\Pp$,
+\begin{equation}\label{eq:adj}
+ r(\xi)=\sum_{z\in S} p_{\tau_{-z}\xi}(0,z)r(\tau_{-z}\xi)
+ \quad\text{for }\Pp\text{-almost every }\xi .
+\end{equation}
+To see this, integrate a bounded measurable test against the stationarity identity and change variables by each shift. All terms are nonnegative. Positivity of the nonzero step probabilities implies
+$r(\xi)=0\implies r(\tau_{-z}\xi)=0$ for all nonzero $z\in S$, almost everywhere. Since $\Pp$ is shift invariant and $S$ is symmetric and generates $\Z^d$, the zero set is invariant modulo null sets under all shifts. It has either full or zero measure by ergodicity. The normalization $\int r\,d\Pp=1$ excludes full measure.
+
+For ergodicity, consider the stationary one-sided chain $(\zeta_j)_{j\geq0}$ with transition $K$ and initial law $Q$. If $A$ is a time-shift invariant path event (modulo null sets), let $u(\xi)$ be the probability of $A$ for that chain started at $\xi$. The Markov property and shift invariance give
+\[
+ Ku=u\ \ Q\text{-a.e.},\qquad
+ E[\ind_A\mid\zeta_0,\ldots,\zeta_j]=u(\zeta_j).
+\]
+Stationarity and conditional expectation yield
+\[
+ E[(u(\zeta_1)-u(\zeta_0))^2]
+   =\int (K(u^2)-2uKu+u^2)\,dQ=0.
+\]
+Consequently $u(\tau_z\xi)=u(\xi)$ for $Q$-almost every $\xi$ and each nonzero $z\in S$, by positivity. Equivalence with $\Pp$ and shift ergodicity make $u$ a constant almost everywhere. Martingale convergence of the conditional expectations to $\ind_A$ shows that this constant is $0$ or $1$.
+
+If $Q_1,Q_2$ are two absolutely continuous invariant probabilities, both are equivalent to $\Pp$. The stationary path law with initial $Q_2$ is absolutely continuous with respect to the one with initial $Q_1$, with density $(dQ_2/dQ_1)(\zeta_0)$, since transition kernels agree. Under the first law with initial $Q_1$, Birkhoff's theorem gives
+$n^{-1}\sum_{j<n}f(\zeta_j)\to Q_1(f)$ almost surely for each $f\in C(\Omega)$. The assertion transfers to the law with initial $Q_2$. Taking expectations there and using stationarity and bounded convergence gives $Q_2(f)=Q_1(f)$. Thus $Q_1=Q_2$.
+\end{proof}
+
+The preceding lemmas imply existence of a unique $\Q\ll\Pp$ invariant under $K$, by taking any subsequential occupation barycenter. They do not say that $\Q$ is the only invariant probability on all of $\Omega$. For example measures supported on other shift-orbits can be invariant as well.
+
+\begin{lemma}\label{lem:extreme}
+Every subsequential occupation-law limit $\mathcal L$ is $\delta_{\Q}$.
+\end{lemma}
+\begin{proof}
+By Lemmas \ref{lem:stationary} and \ref{lem:unique}, the barycenter of $\mathcal L$ is $\Q$, and $\mathcal L$-almost every $\nu$ is $K$-invariant. Sample $\nu$ according to $\mathcal L$ and then sample an auxiliary chain with initial distribution $\nu$ and transition $K$. The mixture law of this chain equals the stationary path law with initial $\Q$, since finite-dimensional distributions are linear in the initial law. By Lemma \ref{lem:unique}, the mixture is ergodic. For any real continuous $f$ the time averages of $f$ along this auxiliary chain converge almost surely to $\Q(f)$. By disintegration this convergence holds conditionally for $\mathcal L$-almost every $\nu$. Conditional stationarity and bounded convergence give $\nu(f)=\Q(f)$ for these $\nu$. Apply this to a countable uniformly dense family to conclude $\nu=\Q$ almost surely.
+\end{proof}
+
+Compactness of $\Prob(\Prob(\Omega))$ now implies $\mathcal L_n\Rightarrow\delta_\Q$ for the whole sequence. Weak convergence of the laws to a point mass implies convergence in probability of the random measures in any metric inducing the weak topology. Continuous evaluation and boundedness give \eqref{eq:time}. This proves the first two assertions of Theorem \ref{thm:main}. In particular, no typical-set assumption on the deterministic initial configuration is used.
+
+\section{The functional limit and a boundary example}
+
+Let
+\[
+ A(\xi)=\sum_{z\in S}p_\xi(0,z)zz^{\mathsf T}.
+\]
+This is a bounded continuous matrix function on $\Omega$. The predictable quadratic covariation matrix (the bracket) of $X_k-b$ is $\sum_{j<k}A(\eta_j)$. By \eqref{eq:time}, for each fixed $t>0$,
+\[
+ \frac1n\sum_{j<\lfloor nt\rfloor}A(\eta_j)\longrightarrow t\Sigma
+ \quad\text{in probability}.
+\]
+The convergence is uniform on compact time intervals in probability: use a finite time grid and the uniform bound on summands both for the bracket and its limiting linear function. For $Y_n(t)=(X_{\lfloor nt\rfloor}-b)/\sqrt n$, the jumps and the jumps of its bracket are bounded by $a/\sqrt n$ and $a^2/n$ respectively (in matrix operator norm for the latter). In particular the square-integrable martingales $Y_n$ satisfy the hypotheses of the martingale functional CLT, for example \cite[Theorem 2.1(ii)]{Whitt}. The limit is Brownian motion with covariance \eqref{eq:cov}, which is positive definite since any nonzero vector has nonzero inner product with at least one selected direction of positive $\Q$-almost sure transition probability. The interpolation changes the paths by at most $a/\sqrt n$ and the fixed start contributes $b/\sqrt n$. The limit is continuous, so convergence holds on continuous paths with the locally uniform topology. This completes the proof of Theorem \ref{thm:main}.
+
+\begin{remark}
+No almost-sure temporal ergodic theorem at every deterministic starting configuration is asserted. The in-probability convergence required for the bracket is proved, and suffices for the Brownian limit. Nor is an invariance principle asserted for unbalanced, unbounded-jump, or arbitrary degenerate environments. The proof avoids the adjoint spatial averaging assertion (8.13) in \cite{Biskup}; this assertion itself is not proved.
+\end{remark}
+
+The generation requirement on $S$, as opposed to merely spanning $\R^d$, is important when the empirical hypothesis is taken over the full lattice.
+
+\begin{proposition}\label{prop:boundary}
+There is a deterministic balanced walk on $\Z$ with positive uniformly bounded below probabilities for all steps in $S=\{-2,0,2\}$, whose spatial empirical law is shift-ergodic, but such that the diffusively scaled walk from $0$ has no individual invariance principle.
+\end{proposition}
+\begin{proof}
+Choose $0<a_0<a_1<1/2$ and increasing integers $R_m$ with $R_0=0$, $R_1\geq2$, and $R_m/R_{m-1}\to\infty$; for definiteness take $R_m=2^{2^m}$ for $m\geq1$. On each shell $R_{m-1}\leq |x|<R_m$, set
+\[
+ p(x,2)=p(x,-2)=
+ \begin{cases}
+ a_{m\bmod 2},& x\text{ even},\\
+ a_{1-(m\bmod 2)},& x\text{ odd},
+ \end{cases}
+ \qquad p(x,0)=1-2p(x,2).
+\]
+All transitions in $S$ have a common positive lower bound. Away from shell boundaries, every fixed finite spatial window equals one of two alternating, period-two configurations. The proportion of sites within a fixed distance of those boundaries in $[-R,R]$ tends to zero, since the number of boundaries is $O(1+\log\log(R+2))$. Each partial shell has its two parities balanced up to a bounded counting error. Thus all continuous local tests converge to their expectations under the uniform measure on the two period-two configurations. This measure is ergodic under shifts by $1$, which swap the configurations, so \eqref{eq:spatial} holds.
+
+The walk from $0$ stays on even vertices. Put $n_m=R_{m-1}R_m$ for $m\geq2$. The maximal inequality gives
+$P(\max_{k\leq n_m}|X_k|\geq R_m)\leq 4n_m/R_m^2\to0$.
+The proof of Lemma \ref{lem:ABP} also applies to this walk with direction $2$ (finite exit does not require generation). Apply it with $h=\ind_{\{|x|<R_{m-1}\}}$ in the box of radius $H\sqrt{n_m}$, along with \eqref{eq:exit}. For every fixed $H\geq1$ the expected proportion of time $k<n_m$ in the inner region is bounded above by
+\[
+ C H\frac{R_{m-1}+1}{\sqrt{n_m}}+C H^{-2}.
+\]
+Letting $m\to\infty$ and then $H\to\infty$ makes this proportion converge to zero in probability. Hence the fraction of time outside the $m$-th shell converges to zero in probability. The normalized scalar bracket differs from $8a_{m\bmod2}$ by a quantity tending to zero in probability. The factor $8$ is the sum of the squared increments $4$ weighted by the two probabilities $a_{m\bmod2}$. The same estimates apply to time $\lfloor t n_m\rfloor$ for any fixed $t>0$, with the bracket scaled by $n_m$. The martingale FCLT along even and odd subsequences of $m$ therefore gives Brownian limits with distinct variances $8a_0$ and $8a_1$. There is no full-sequence limit.
+\end{proof}
+
+This example concerns a nongenerating jump set. A walk supported on a full-rank proper sublattice can instead be studied in its communicating lattice, with spatial empirical hypotheses imposed on that lattice. The proposition is not a counterexample to Theorem \ref{thm:main}.
+
+\section*{Acknowledgments and AI disclosure}
+Generative AI was used substantially in exploring the approach, developing the mathematical arguments, checking their details, surveying related literature and preparing this manuscript. This disclosure is intended to distinguish those contributions from independent human peer review. The manuscript should not be understood as formally verified by a proof assistant or as externally refereed.
+
+\begin{thebibliography}{10}
+\bibitem{Biskup}
+M.~Biskup, \emph{Homogenization theory of random walks among deterministic conductances}, Probab. Theory Relat. Fields \textbf{194} (2026), 41--102.
+\href{https://arxiv.org/abs/2303.08382v4}{arXiv:2303.08382v4};
+see Section 8.5, pp.~49--50 of that version.
+
+\bibitem{BD}
+N.~Berger and J.-D.~Deuschel, \emph{A quenched invariance principle for non-elliptic random walk in i.i.d. balanced random environment}, Probab. Theory Relat. Fields \textbf{158} (2014), 91--126.
+
+\bibitem{Ghosh}
+A.~Ghosh, \emph{Ergodic theorems for random walks in random environments},
+\href{https://arxiv.org/abs/2601.04161v4}{arXiv:2601.04161v4} (2026).
+
+\bibitem{GT}
+X.~Guo and H.~V.~Tran, \emph{Optimal convergence rates in stochastic homogenization in a balanced random environment}, Probab. Theory Relat. Fields \textbf{193} (2025), 821--880.
+
+\bibitem{GZ}
+X.~Guo and O.~Zeitouni, \emph{Quenched invariance principle for random walks in balanced random environment}, Probab. Theory Relat. Fields \textbf{152} (2012), 207--230.
+\href{https://arxiv.org/abs/1003.3494v4}{arXiv:1003.3494v4}.
+
+\bibitem{KT}
+H.-J.~Kuo and N.~S.~Trudinger, \emph{A note on the discrete Aleksandrov--Bakelman maximum principle}, Taiwanese J. Math. \textbf{4} (2000), 55--64.
+\href{https://doi.org/10.11650/twjm/1500407198}{doi:10.11650/twjm/1500407198}.
+
+\bibitem{Lawler}
+G.~F.~Lawler, \emph{Weak convergence of a random walk in a random environment}, Comm. Math. Phys. \textbf{87} (1982), 81--87.
+
+\bibitem{Whitt}
+W.~Whitt, \emph{Proofs of the martingale FCLT}, Probab. Surveys \textbf{4} (2007), 268--302.
+\href{https://arxiv.org/abs/0712.1929v2}{arXiv:0712.1929v2}.
+\end{thebibliography}
+\end{document}
