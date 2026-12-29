@@ -1,0 +1,557 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,url}
+\usepackage[margin=1.15in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\K}{\mathcal K}
+\newcommand{\C}{\mathcal C}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\cH}{\mathcal H}
+\hypersetup{pdftitle={Quenched invariance for dynamic doubly stochastic random walks},pdfauthor={Zhen Wang}}
+\begin{document}
+\raggedbottom
+\title[Dynamic doubly stochastic random walks]{Quenched invariance for dynamic doubly stochastic random walks under a weighted drift condition}
+\author{Zhen Wang}
+\address{School of Mathematics,\newline China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026}
+\thanks{Private candidate manuscript for author and mathematical review; not submitted.}
+\subjclass[2020]{60K37,60F17,82C41,35B27}
+\keywords{random walk in random environment, quenched invariance, divergence-free drift, entropy dissipation, space--time corrector}
+\begin{abstract}
+We establish a quenched functional central limit theorem for time-dependent doubly stochastic continuous-time jump rates on the integer lattice. The environment is jointly space--time stationary and ergodic. We assume an integrable second jump energy, integrable reciprocals of the symmetric rates on nearest-neighbor edges, and a spatial weighted negative-Sobolev condition for the antisymmetric drift. The walk may have unbounded, long-range, directed jump rates. No cycle representation, stream tensor, or sector condition is required. The proof combines an entropy bound for the true reversed quenched trajectory with a dense-range construction of the space--time potential. A comparison of two independent adjoint walks cancels the unknown temporal anchor of the potential. Graph approximation then yields uniform corrector removal under the quenched law. The same construction gives a joint functional limit for stationary additive functionals in the weighted negative-Sobolev class. In the static nearest-neighbor stream-tensor setting this strengthens the environment-in-probability limit of T\'oth to an almost-sure quenched functional limit.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main theorem}
+Let \((\Omega,\mathcal F,\Pp)\) be a standard probability space with a jointly measurable, measure-preserving, ergodic action \(\tau_{t,x}\), \((t,x)\in\R\times\Z^d\), \(d\ge1\). Write \(\tau_z=\tau_{0,z}\). For \(z\in\Z^d\setminus\{0\}\), let \(p_z\ge0\) be measurable. Define
+\[
+ p_z^*=p_{-z}\circ\tau_z,\qquad c_z=(p_z+p_z^*)/2,
+ \qquad a_z=(p_z-p_z^*)/2.
+\]
+Assume instantaneous counting balance
+\begin{equation}\label{eq:balance}
+ \sum_z p_z=\sum_z p_z^*\quad\Pp\text{-a.s.}
+\end{equation}
+The physical jump rate from \(x\) to \(x+z\) at time \(t\) is \(p_z(\tau_{t,x}\omega)\). Thus \(c_z=c_{-z}\circ\tau_z\), \(a_z=-a_{-z}\circ\tau_z\), \(|a_z|\le c_z\), and \(\sum_z a_z=0\).
+Our moment assumption is
+\begin{equation}\label{eq:mom}
+ \E\left[\sum_z c_z|z|^2\right]+
+ \E\left[\sum_{|k|=1}c_k^{-1}\right]<\infty .
+\end{equation}
+Here \(|\cdot|\) is Euclidean length and \(1/0=+\infty\). Set
+\[
+ D_z f=f\circ\tau_z-f,\qquad
+ \|Df\|_c^2=\tfrac12\E\sum_z c_z(D_z f)^2 .
+\]
+For a real \(F\in L^1(\Pp)\) write \(F\in\cH_{-1,c}\) if, for some finite constant \(C_F\),
+\begin{equation}\label{eq:H}
+       |\E[Ff]|\le C_F\|Df\|_c
+       \quad\text{for every bounded measurable real }f .
+\end{equation}
+In particular its mean, and its conditional mean on the spatial invariant sigma-field, vanish. Tests in \eqref{eq:H} need not be local in space or time. The additional drift assumption is
+\begin{equation}\label{eq:skew}
+       b_a=\sum_z a_z z\in(\cH_{-1,c})^d .
+\end{equation}
+All these drift sums are in \(L^1\) by \eqref{eq:mom}. Define \(b_p=\sum_z p_z z\), and let \(P^\omega\) be the law of the walk started at the origin at physical time zero. Its existence without explosion is included below.
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:balance}--\eqref{eq:skew}, the walk exists for all times for almost every environment. For every \(T<\infty\) and every fixed finite family \(F_1,\ldots,F_m\in\cH_{-1,c}\),
+\begin{equation}\label{eq:joint}
+ \left(\frac{X_{nt}}{\sqrt n},
+       \frac1{\sqrt n}\int_0^{nt} F_i(\tau_{u,X_u}\omega)\,du
+       \ (1\le i\le m)\right)_{0\le t\le T}
+\end{equation}
+converges under \(P^\omega\), for \(\Pp\)-almost every \(\omega\), to a Brownian motion with finite deterministic covariance in \(D([0,T],\R^{d+m})\) with the \(J_1\) topology. Its displacement block is positive definite. The full covariance may be singular.
+
+For each \(F\in\cH_{-1,c}\) there is a weighted stationary spatial increment field \(\theta_F\) in the closure of bounded gradients and a real potential \(\Theta_F(t,x)\), normalized by \(\Theta_F(0,0)=0\), locally absolutely continuous in \(t\) at every vertex. It solves the caloric equation
+\begin{equation}\label{eq:caloric}
+ \partial_t\Theta_F(t,x)+\sum_z p_z(\tau_{t,x}\omega)
+    (\Theta_F(t,x+z)-\Theta_F(t,x))
+       =F(\tau_{t,x}\omega)
+\end{equation}
+almost everywhere in \(t\), simultaneously at all vertices. The spatial increments agree with \(\theta_{F,z}(\tau_{t,x}\omega)\) for almost every \(t\) on edges with \(c_z(\tau_{t,x}\omega)>0\). Moreover,
+\begin{equation}\label{eq:remove}
+ \lim_{n\to\infty}\frac1{\sqrt n}E^\omega\!
+     \left[\sup_{0\le t\le nT}|\Theta_F(t,X_t)|\right]=0.
+\end{equation}
+The field \(\theta_F\) is unique in the potential space. The covariance in \eqref{eq:joint} is
+\begin{equation}\label{eq:cov}
+ \E\sum_z c_z J_z\otimes J_z,\qquad
+ J_z=\big(z-\theta_{b_p,z}, -\theta_{F_1,z},\ldots,-\theta_{F_m,z}\big),
+\end{equation}
+where \(\theta_{b_p}\) is constructed componentwise.
+\end{theorem}
+
+The distinction from static results is essential. T\'oth \cite[Theorem 2 and the remark following it]{Toth26} considers nearest-neighbor rates in a spatially ergodic environment. Under a weighted stream-tensor condition and \(L^1\) moments of the symmetric rates and reciprocals he proves a displacement invariance principle in probability over environments; his subsequent discussion in \cite[\S1.6]{Toth26} leaves the fully quenched conclusion for future work. The earlier \cite[Theorem 1 and \S1.4]{Toth18} requires uniform ellipticity and stronger stream integrability. The alternative proof in \cite{TothRevisited} removes a Nash estimate for the strictly elliptic weak limit. Deuschel--K\"osters \cite{DK} and Deuschel--Slowik--Weng \cite[Theorem 2.6]{DSW} obtain quenched invariance for other nonreversible settings admitting cycle representations; the latter uses spatial stationarity and higher conductance/cycle moment conditions. These are static results. On the symmetric side, Andres--Chiarini--Deuschel--Slowik \cite{ACDS} prove dynamic quenched invariance under higher moments, and Kolesnikov--Steenbeck \cite{KS} establish the static reversible nearest-neighbor first-moment theorem. The entropy method for symmetric dynamic walks is developed by Deuschel--Kumagai--Slowik \cite{DKS}, with a deterministic lower conductance bound; we use a different density-variation estimate with integrable reciprocals and the true quenched nonstationary reverse path. The present result permits actual time dependence and nonsymmetric instantaneous rates. It is a T\'oth-type extension, not a separate numbered historical conjecture. No necessity of \eqref{eq:skew}, arbitrary temporal negative-Sobolev assumption, normalized clock, pointwise heat-kernel theorem, or rough-path statement is asserted.
+
+For comparison with \cite[(14)--(15), (19)--(21)]{Toth26}, suppose in the nearest-neighbor setting that the skew field has a stream representation
+\[
+ a_k=\tfrac12\sum_{|l|=1}(h_{k,l}-h_{k,l}\circ\tau_{-l}),
+ \qquad \E\big[h_{k,l}^2/c_l\big]<\infty .
+\]
+Then \(\E[f(b_a)_i]=-\tfrac12\sum_{k,l}k_i\E[h_{k,l}D_l f]\), so \eqref{eq:skew} follows from Cauchy--Schwarz. In particular Theorem~\ref{thm:main} proves the fully quenched functional limit for the static model and assumptions of \cite{Toth26}. It also permits the above representation in a dynamic jointly ergodic environment. For general rates the proof uses only \eqref{eq:skew}.
+
+\section{Conservativity and stationary occupation estimates}
+
+\begin{lemma}\label{lem:ergodic}
+The minimal forward process and the process with reversed time and transposed rates, namely \(p_z^*(\tau_{-t,x}\omega)\), are conservative for almost every environment. Their respective environment-seen processes are stationary and ergodic under the annealed laws. For any fixed countable collection of integrable fields \(G\), for almost every \(\omega\),
+\begin{equation}\label{eq:ergod}
+ \frac1t\int_0^t G(\tau_{u,X_u}\omega)\,du\longrightarrow\E G
+  \quad P^\omega\text{-a.s.},\qquad
+ \frac{A_G(t)}t\longrightarrow\E G,
+ \quad A_G(t)=\int_0^t E^\omega[G(\tau_{u,X_u}\omega)]\,du .
+\end{equation}
+The same holds for the reversed-time transposed model with the reversed time action.
+\end{lemma}
+\begin{proof}
+By Fubini and countability, total rates at each vertex are locally integrable in physical time, and counting balance holds simultaneously at every vertex for almost every time. On a finite box with killing upon exit, the transition kernel is the solution of the finite matrix evolution equation with locally integrable coefficients. It is row substochastic by its jump construction. It is column substochastic because the transpose kernel is the row-substochastic kernel formed by transposing rates and reversing time; the diagonal agrees by \eqref{eq:balance}. Monotone exhaustion gives the minimal kernels \(K^\omega(s,x;t,y)\) with the same inequalities and the transpose relation. In particular no uniform rate bound is needed.
+
+Let \(P_t\) denote the minimal semigroup of the environment seen from the moving particle, \(\eta_t=\tau_{t,X_t}\omega\). For any nonnegative field \(G\), shift invariance gives
+\[
+ \int P_tG\,d\Pp
+ =\E\Big[G(\omega)\sum_xK^\omega(-t,-x;0,0)\Big]
+ \le\E G .
+\]
+The compensator of the count of jumps before the lifetime, first stopped at the \(N\)-th jump and then by monotone convergence, implies the annealed expected count up to time \(t\) is at most \(t\E\sum_z p_z<\infty\). Explosion by a finite time would yield infinitely many jumps. This proves conservativity for almost every \(\omega\) starting at zero, and for each deterministic starting time and site by stationarity. The identical argument applies to the action \(\tau_{-t,x}\) and rates \(p_z^*\). The transpose relation and reversed conservativity give column sums one for each fixed pair of times, almost surely. Consequently \(\Pp\) is invariant for \(P_t\), and also for its reversed-time transposed counterpart.
+
+Suppose a bounded real \(f\) is fixed by all \(P_t\). Equality in stationary Jensen's inequality for the square implies \(f(\eta_t)=f(\eta_0)\) almost surely at every fixed \(t>0\). The probability of no jumps until \(t\) is positive for almost all \(\omega\). Thus \(f\circ\tau_{t,0}=f\) a.s. for each fixed \(t\). For a nearest-neighbor step \(k\), if
+\(\int_0^1p_k(\tau_{u,0}\omega)\,du>0\), the path consisting of a single such jump before time 1 has positive probability (its density is the rate times positive initial and final holding probabilities). Hence \(f(\tau_{1,k}\omega)=f(\omega)\), and also \(f(\tau_k\omega)=f(\omega)\) by time invariance. On the complement, positivity of \(c_k(\tau_{u,0}\omega)\) a.e. in \(u\) implies
+\(\int_0^1p_{-k}(\tau_{u,k}\omega)\,du>0\).
+Applying the same observation from the shifted environment gives the same spatial equality. The joint ergodic action now forces \(f\) to be constant. This proof also applies to the reversed-time transposed model. The stationary Markov path law is ergodic: a time-shift-invariant path event has conditional probability given the current state invariant under the Markov semigroup, hence constant, and martingale convergence in the increasing past sigma-fields makes its indicator equal to that constant.
+
+The first limit in \eqref{eq:ergod} follows by the path ergodic theorem and disintegration. For the second, apply the Dunford--Schwartz pointwise theorem to the positive \(L^1,L^\infty\) contraction \(P_1\) and the integrable field
+\(\int_0^1P_sG\,ds\). Its discrete averages are \(A_G(n)/n\) and converge a.s. These averages also converge to \(\E G\) in \(L^1\): conditional expectation of the stationary path averages preserves their \(L^1\) convergence (truncate \(G\) to check this with merely integrable \(G\)). Thus their almost-sure limit is the same constant. For \(G\ge0\), monotonicity of \(A_G\) extends integer times to real times, and general \(G\) follows by its positive and negative parts. Countable intersections establish the asserted exceptional-set convention.
+\end{proof}
+
+Fix a typical environment so that the assertions above hold for the fields used in the proof. In particular the expected number of jumps and the expected sum of absolute jump lengths on every compact time interval are finite, since their instantaneous rates have integrable stationary means.
+
+\section{Entropy and a quenched current estimate}
+
+Write \(q_u(x)=P^\omega(X_u=x)\). Define the counting entropy and symmetric dissipation
+\[
+ H(u)=-\sum_xq_u(x)\log q_u(x),\quad
+ D(u)=\sum_{x,y}c_u(x,y)
+       \frac{(q_u(x)-q_u(y))^2}{q_u(x)+q_u(y)},
+\]
+where zero-over-zero is zero and \(c_u(x,x+z)=c_z(\tau_{u,x}\omega)\). All pairs in sums are ordered. Put
+\[
+ \rho(u)=\sum_x q_u(x)\sum_{|k|=1}c_k(\tau_{u,x}\omega)^{-1},
+ \qquad
+ \TV(q)=\sum_{x,|k|=1}|q(x+k)-q(x)|.
+\]
+
+\begin{lemma}\label{lem:entropy}
+For all \(0\le a\le b\),
+\begin{equation}\label{eq:entropy-inc}
+  \int_a^b D(u)\,du\le2(H(b)-H(a)).
+\end{equation}
+In addition,
+\begin{equation}\label{eq:entropy-bounds}
+ \frac d2\log(1+u)-C_\omega\le H(u)
+   \le d\log(1+E^\omega|X_u|)+C_d .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The forward equation for \(q_u\) holds almost everywhere as an \(\ell^1\) equation; the compensation formula and the integrable expected total jump count bound the integral of the sum of absolute derivatives. Since expected distance is finite, comparison by relative entropy with a probability proportional to \(e^{-\alpha|x|}\), choosing \(\alpha=(1+E^\omega|X_u|)^{-1}\), gives the upper bound in \eqref{eq:entropy-bounds}.
+
+For rigorous dissipation at possible zero densities, use
+\[
+ \phi_\varepsilon(s)=(s+\varepsilon)\log(s+\varepsilon)
+                         -\varepsilon\log\varepsilon -s,
+ \qquad s\in[0,1],\quad 0<\varepsilon\le1.
+\]
+Its derivative is bounded on \([0,1]\); the sum of \(\phi_\varepsilon(q_u(x))\) is absolutely continuous in time on compact intervals. Counting balance cancels the sum of
+\(p_u(x,y)[\phi_\varepsilon(q_u(y))-\phi_\varepsilon(q_u(x))]\);
+this sum is absolutely integrable in time since
+\(|\phi_\varepsilon(s)|\le C_\varepsilon s\).
+Its negative derivative is therefore the sum of the nonnegative Bregman terms
+\[
+ \sum_{x,y}p_u(x,y)\!
+ \left[(q_u(x)+\varepsilon)\log
+      \frac{q_u(x)+\varepsilon}{q_u(y)+\varepsilon}
+       -q_u(x)+q_u(y)\right].
+\]
+For \(v,w>0\),
+\(v\log(v/w)-v+w\ge(v-w)^2/(2(v+w))\), by the integral of the second derivative \(1/s\) of \(s\log s\).
+The right side is symmetric, so replacing \(p\) by \(c\) in its sum is exact. Letting \(\varepsilon\downarrow0\) gives \eqref{eq:entropy-inc} by monotone convergence on the dissipation side and dominated convergence at endpoints (\(\phi_\varepsilon(s)\) lies between \(s\log s-s\) and \(\phi_1(s)\), both summable). This also proves that \(H\) is nondecreasing.
+
+Cauchy--Schwarz over the nearest-neighbor oriented edges gives
+\begin{equation}\label{eq:TV}
+       \TV(q_u)^2\le2D(u)\rho(u) .
+\end{equation}
+The lattice \(\ell^1\) Sobolev inequality implies
+\(\|q_u\|_{d/(d-1)}\le C_d\TV(q_u)\) for \(d\ge2\). One proof uses the lattice isoperimetric inequality, coarea for level sets, and Minkowski; the isoperimetric inequality follows by projecting onto coordinate hyperplanes and applying the Loomis--Whitney inequality. For \(d=1\), use \(\|q_u\|_\infty\le\TV(q_u)\).
+Comparison of Shannon entropy with R\'enyi entropy of order \(d/(d-1)\) (or infinity) gives
+\(\TV(q_u)\ge C_d^{-1}e^{-H(u)/d}\).
+Consequently \(D(u)\ge C_d^{-1}e^{-2H(u)/d}/\rho(u)\) a.e.
+The monotone function \(e^{2H(u)/d}\) has almost-everywhere derivative at least \(C_d^{-1}/\rho(u)\) by \eqref{eq:entropy-inc}; its increments dominate the integral of this derivative, without requiring absolute continuity of \(H\). Now
+\[
+ e^{2H(t)/d}\ge1+C_d^{-1}\int_0^t\rho(u)^{-1}du
+       \ge1+C_d^{-1}t^2\Big(\int_0^t\rho(u)du\Big)^{-1}.
+\]
+Lemma~\ref{lem:ergodic} and \eqref{eq:mom} bound the last integral of \(\rho\) by \(C_\omega(1+t)\). This gives the lower bound in \eqref{eq:entropy-bounds}, including small \(t\) by enlarging the constant.
+\end{proof}
+
+Let \(r=(r_z)\) be a stationary real antisymmetric field, meaning
+\(r_{-z}\circ\tau_z=-r_z\) on positive symmetric edges, with
+\(\|r\|_c^2=\tfrac12\E\sum_zc_z r_z^2<\infty\).
+Its divergence is \(\diver(cr)=\sum_zc_z r_z\in L^1\). Let
+\[
+ e_r^+=\sum_zp_zr_z^2,\qquad e_r^-=\sum_z p_z^*r_z^2 .
+\]
+Both are integrable, and \(\E(e_r^++e_r^-)=4\|r\|_c^2\).
+
+\begin{lemma}\label{lem:reversal}
+On any deterministic interval \([a,b]\) of the fixed quenched trajectory, let \(M_r^+\) denote the forward compensated sum of edge increments \(r\), and \(M_r^-\) the compensated sum on the actual reversed path, with reversed oriented increments. Use reverse elapsed time \(s\in[0,b-a]\) for \(M_r^-\), so the reverse traversal of the original segment \([a,t]\) has compensated increment \(M_r^-(b-a)-M_r^-(b-t)\). There is an integrable discrepancy \(V_r(t)\), \(a\le t\le b\), starting at zero, such that
+\begin{equation}\label{eq:rev-id}
+ 2\int_a^t \diver(cr)(\eta_u)\,du
+       =-M_r^+(t)-\big(M_r^-(b-a)-M_r^-(b-t)\big)+V_r(t),
+\end{equation}
+where \(M_r^+(t)\) is started at time \(a\). Furthermore,
+\begin{equation}\label{eq:rev-bound}
+ \begin{split}
+ E^\omega \operatorname{Var}_{[a,b]}(V_r)
+  &\le E_r(a,b)^{1/2}
+                [2(H(b)-H(a))]^{1/2},\\
+ E^\omega\sup_{a\le t\le b}
+   \big(|M_r^+(t)|+|M_r^-(b-a)-M_r^-(b-t)|\big)
+  &\le C E_r(a,b)^{1/2},\\
+ E_r(a,b)&=A_{e_r^+}(b)-A_{e_r^+}(a)
+                   +A_{e_r^-}(b)-A_{e_r^-}(a).
+ \end{split}
+\end{equation}
+\end{lemma}
+\begin{proof}
+We give the exact reversal argument, distinguishing it from reversal under the stationary annealed law. At forward time \(u\), the rate at \(x\) to \(y\) under the reversed path law on \([a,b]\) is
+\[
+  \widehat p_u(x,y)=p_u(y,x)\frac{q_u(y)}{q_u(x)}
+            \quad\text{if }q_u(x)>0 .
+\]
+Indeed, the reverse transition kernel for \(s<u\) has entries
+\[\frac{q_s(y)K^\omega(s,y;u,x)}{q_u(x)}\] where defined. The displayed rate is its instantaneous jump rate; this follows from the forward jump compensation formula and conditioning on the state at the later time by the Markov property. The formulas are understood almost everywhere in physical time, which suffices for compensation. No state with zero marginal is visited at a fixed time with positive probability. Moreover, since \(q_u(x)\) is a nonnegative absolutely continuous function, its derivative vanishes a.e. on its zero set. The forward equation implies
+\[
+ \sum_y q_u(y)p_u(y,x)=0
+       \quad\text{a.e. on }\{u:q_u(x)=0\}.
+\]
+This last identity justifies omitting zero marginals and swapping endpoints in the reversed compensators. In particular the expected reverse squared jump energy equals the expected forward squared jump energy over the same interval.
+
+For the original segment \([a,t]\), the signed edge sums of the two traversals cancel by antisymmetry. Subtract their respective compensators, add the two martingale increments, and use \(p+p^*=2c\).
+The result is \eqref{eq:rev-id}, with
+\[
+ V_r(t)=\int_a^t\sum_y p_u(y,X_u)
+        \left(1-\frac{q_u(y)}{q_u(X_u)}\right)
+        r_u(X_u,y)\,du .
+\]
+The expression is defined along occupied states almost everywhere in time. The integrated expected variation is at most
+\[
+ \int_a^b\sum_{x,y:q_u(x)>0}
+      p_u(y,x)|q_u(x)-q_u(y)|\,|r_u(x,y)|\,du.
+\]
+Cauchy--Schwarz with weights \(q_u(x)+q_u(y)\) bounds this by the product of square roots of
+\[
+ \int_a^b\sum_{x,y}p_u(y,x)(q_u(x)+q_u(y))r_u(x,y)^2du
+   = E_r(a,b)
+\]
+and
+\(\int_a^b\sum_{x,y}p_u(y,x)(q_u(x)-q_u(y))^2/(q_u(x)+q_u(y))du\).
+The latter is \(\int_a^b D(u)du\), by pair symmetry. This proves the first inequality of \eqref{eq:rev-bound}. For martingale maxima use Doob's square-integrable maximal inequality on each traversal. The maximum of terminal differences of the reverse martingale is at most twice its maximum over the whole reversed interval. Expected brackets are bounded by \(E_r(a,b)\), using the zero-density identity above for the reverse bracket. All formulas can first be obtained for stopped jump sums and then passed to the finite-energy limits using compensation and \(L^2\) martingale convergence. The same proof applies componentwise to a finite vector field.
+\end{proof}
+
+\begin{lemma}\label{lem:potspace}
+Let \(\K\) be the closure of all bounded gradients \(Df\) in the antisymmetric weighted edge Hilbert space, modulo the zero-weight edges. For any \(F\in\cH_{-1,c}\) there exists a unique \(r_F\in\K\) such that
+\[
+ \langle r_F,Df\rangle_c=-\E[fF]\quad(f\text{ bounded}),
+ \qquad \diver(cr_F)=F .
+\]
+It depends linearly on \(F\).
+\end{lemma}
+\begin{proof}
+Riesz representation gives the first identity. For any antisymmetric \(r\), the change of variables \((\omega,z)\mapsto(\tau_z\omega,-z)\) gives
+\(\langle r,Df\rangle_c=-\E[f\diver(cr)]\).
+All terms are integrable by Cauchy--Schwarz and \(\E\sum c_z<\infty\). Testing by all bounded functions proves the divergence identity.
+\end{proof}
+
+\begin{proposition}\label{prop:range}
+For almost every environment the following hold:
+\begin{equation}\label{eq:range}
+ E^\omega\sup_{0\le u\le t}|X_u|\le C_\omega\sqrt{1+t},
+ \qquad H(2v)-H(v)\le C_\omega\quad(v\ge1).
+\end{equation}
+For each \(T>0\) and fixed countable family of \(F\in\cH_{-1,c}\),
+\begin{equation}\label{eq:residual}
+ \limsup_{n\to\infty}\frac1{\sqrt n}
+ E^\omega\sup_{0\le t\le nT}\left|\int_0^tF(\eta_u)du\right|
+ \le C_{\omega,T}\|r_F\|_c ,
+\end{equation}
+with the same constant across that family. Both conclusions hold for the reversed-time transposed model.
+\end{proposition}
+\begin{proof}
+For the position current \(z\), write the difference (rather than the sum) of the forward and backward martingale increments over \([a,t]\). The signed jump sums now give \(2(X_t-X_a)\). The compensator difference is \(2\int_a^t b_a(\eta_u)du+V_z(t)\). Insert \eqref{eq:rev-id} with \(r=r_{b_a}\) from Lemma~\ref{lem:potspace}. Linearity gives
+\[
+ 2(X_t-X_a)=M_{z-r_{b_a}}^+(t)
+  -\text{reverse increment of }M_{z+r_{b_a}}^-+V_{z+r_{b_a}}(t).
+\]
+Both fixed fields have finite energy by \eqref{eq:mom} and \eqref{eq:skew}.
+For \(v\ge1\), apply Lemma~\ref{lem:reversal} to \([v,2v]\). Lemma~\ref{lem:ergodic} bounds the needed fixed cumulative energies by \(C_\omega v\). Thus
+\[
+ E^\omega\sup_{v\le t\le2v}|X_t-X_v|
+      \le C_\omega\sqrt v\,[1+\sqrt{H(2v)-H(v)}] .
+\]
+The same bound with truncated upper endpoint applies to \([v,u]\subset[v,2v]\).
+
+For the entropy bootstrap put
+\[m_*(t)=E^\omega\sup_{s\le t}|X_s|,\qquad B(t)=\sup_{1\le s\le t}m_*(s)/\sqrt s.\]
+They are finite at every finite time. For \(1\le v\le u\le2v\), \(u\le t\), the two entropy bounds in Lemma~\ref{lem:entropy} give
+\[
+ H(u)-H(v)\le C_\omega+d\log(1+B(t)).
+\]
+Indeed the upper logarithm \(\log(1+m_*(u))\) is at most
+\(\tfrac12\log(1+v)+\log(C(1+B(t)))\).
+Sum the interval maximal bounds over dyadic blocks \([2^j,2^{j+1}]\) up to \(s\le t\), truncating the final block, and add the finite expected range on \([0,1]\). The geometric sum of square roots is at most \(C\sqrt s\); taking the supremum over \(s\) yields
+\[
+ B(t)\le C_\omega[1+\sqrt{\log(1+B(t))}] .
+\]
+The right side is sublinear as \(B(t)\to\infty\); thus \(B(t)\) is bounded uniformly in \(t\). This proves both assertions of \eqref{eq:range} by the entropy upper and lower bounds.
+
+For \(F=\diver(cr_F)\), \eqref{eq:rev-id} and \eqref{eq:rev-bound} bound the expected maximum of \(\left|\int_v^t F(\eta_u)du\right|\) on \([v,2v]\) by
+\(C_\omega[A_{e_{r_F}^++e_{r_F}^-}(2v)]^{1/2}\) for \(v\ge1\).
+The constant depends only on the entropy bound and universal martingale constants. Given \(\epsilon>0\), the ergodic cumulative expectation implies that the energy here is at most
+\(2v(4\|r_F\|_c^2+\epsilon)\) for all sufficiently large \(v\). Summing dyadic intervals up to \(nT\), the normalized contribution of these late blocks is at most
+\(C_{\omega,T}(4\|r_F\|_c^2+\epsilon)^{1/2}\).
+The finitely many early intervals contribute a finite expected integral of \(|F|\), divided by \(\sqrt n\), hence vanish. Send \(\epsilon\) to zero. Although the initial threshold depends on \(F,\epsilon,\omega\), the limsup constant does not depend on \(F\). Countable intersections give \eqref{eq:residual} for the entire chosen family. For reversed time and transposed rates the symmetric field is unchanged, the skew drift becomes \(-b_a\), and the assumptions remain valid.
+\end{proof}
+
+\begin{lemma}\label{lem:bad}
+For \(0<\delta<T\), suppose \(S_n(u)\) is a measurable time-dependent subset of \(\Z^d\) such that
+\[
+ \frac1n\int_{\delta n}^{Tn}
+     \frac{|S_n(u)|}{n^{d/2}}\,du\longrightarrow0.
+\]
+Then \(n^{-1}\int_{\delta n}^{Tn}P^\omega(X_u\in S_n(u))du\to0\).
+The same holds in the reversed-time transposed model.
+\end{lemma}
+\begin{proof}
+Split times where \(|S_n(u)|>\epsilon n^{d/2}\) from the others. The normalized length of the former tends to zero. On the latter times, H\"older and lattice Sobolev give probability at most
+\(C_d\epsilon^{1/d}\sqrt n\,\TV(q_u)\); for \(d=1\) use the supremum bound. From \eqref{eq:TV}, the integral of \(\TV(q_u)\) over the interval is at most
+\[
+ \left(2\int_{\delta n}^{Tn}D(u)du\,
+                    \int_{\delta n}^{Tn}\rho(u)du\right)^{1/2}
+      \le C_{\omega,\delta,T}\sqrt n ,
+\]
+using the entropy bounds and \eqref{eq:range}, and \eqref{eq:ergod} for \(\rho\). Divide by \(n\), then let \(\epsilon\downarrow0\).
+\end{proof}
+
+\section{The coercive space--time gradient operator}
+
+Every \(\theta\in\K\) has ordinary \(L^1\) nearest-neighbor components, because
+\begin{equation}\label{eq:inv}
+ \E|\theta_k-D_k f|\le(\E c_k^{-1})^{1/2}
+                           (\E c_k|\theta_k-D_k f|^2)^{1/2}.
+\end{equation}
+For a sequence of bounded approximating gradients, pass to a subsequence converging pointwise simultaneously for all nearest edges and all their spatial translates, and for each long edge on \(\{c_z>0\}\). All nearest-neighbor cycle sums vanish in the limit; each long edge on its positive-weight set agrees with the sum of nearest increments along any fixed path joining its endpoints. These facts are inherited from true gradients. The nearest increments have conditional mean zero on the spatial invariant sigma-field, by \eqref{eq:inv}. This supplies the ordinary spatial potential without appealing to a separately proved corrector theorem.
+
+Let \(D_0\) denote the derivative along the time action on bounded functions smoothed in time. More precisely, start with bounded measurable \(h_0\) and \(\psi\in C_c^\infty(\R)\), define
+\[
+ h(\omega)=\int_\R\psi(s)h_0(\tau_{-s,0}\omega)\,ds .
+\]
+A time representative is smooth with all time derivatives bounded, by shift of the kernel. Let \(\C\) be the real vector space of finite sums of \(D_{-k}h\) for nearest-neighbor \(k\) and functions \(h\) of this form. For such \(g\), \(D_0g\) is a finite sum of nearest differences of bounded functions. For a bounded function \(v\), the difference \(D_{-k}v\) is the divergence of the raw antisymmetric nearest-neighbor flux with entries \(-v\) at \(k\), \(v\circ\tau_{-k}\) at \(-k\), and zero elsewhere. Its weighted square cost, the sum of the squares of the flux entries divided by their respective conductances, is integrable by \eqref{eq:mom}. Spatial integration by parts hence gives \(D_0g\in\cH_{-1,c}\).
+
+Define the spatial jump operator for bounded \(g\) by \(Lg=\sum_zp_zD_zg\). For bounded \(g\) the raw edge flux
+\[
+ c_zD_zg+a_z(g+g\circ\tau_z)
+\]
+is antisymmetric, has finite weighted square cost (use \(|a_z|\le c_z\), \(\E\sum_zc_z<\infty\)), and has divergence \(Lg\) by counting balance. Thus \(Lg\in\cH_{-1,c}\); in particular \((D_0+L)g\) has this property for \(g\in\C\).
+
+\begin{lemma}\label{lem:core}
+The gradient space \(D\C\) is dense in \(\K\). The linear operator
+\[
+ T:D\C\to\K,\qquad TDg=r_{(D_0+L)g},
+\]
+is well-defined and satisfies
+\begin{equation}\label{eq:coerc}
+ \langle TDg,Dg\rangle_c=\|Dg\|_c^2,\qquad
+             \|TDg\|_c\ge\|Dg\|_c .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The jointly measurable time action is strongly continuous on \(L^2(\Pp)\) (the standard measurable unitary representation theorem, using separability on a standard probability space). Convolving a bounded \(f\) with smooth approximate identities therefore gives bounded smooth approximations in \(L^2\). Pass to an almost-everywhere subsequence and its countably many translates; dominated convergence against the finite edge measure \(\tfrac12c_z\,d\Pp\) gives convergence of their spatial gradients in \(\K\).
+For any fixed bounded time-smoothed \(h\), its spatial cube average
+\(h_R=|B_R|^{-1}\sum_{x\in B_R}h\circ\tau_x\) converges to its spatial invariant conditional expectation almost everywhere by the spatial pointwise ergodic theorem. Here \(B_R=[-R,R]^d\cap\Z^d\).
+Thus \(Dh_R\to0\) in the weighted Hilbert norm by the same dominated convergence. Since \(h-h_R\) is a finite sum of nearest-neighbor differences of bounded time-smoothed functions (telescope each shift into nearest steps), it belongs to \(\C\). These two approximations prove density.
+
+Each \(g\in\C\) has zero spatial invariant conditional mean. If \(Dg=0\) in the weighted Hilbert space, positivity on nearest edges makes it spatially invariant a.s.; thus \(g=0\) a.s. and also \(D_0g=0\) a.s. This ensures the definition of \(T\) is independent of the gradient representative. Now \(\E[gD_0g]=0\), by invariance of time translations and bounded smoothness. By counting balance and spatial stationarity,
+\(\E[gLg]=-\tfrac12\E\sum_zp_z(D_zg)^2=-\|Dg\|_c^2\).
+Riesz representation and Cauchy--Schwarz give \eqref{eq:coerc}.
+\end{proof}
+
+\section{The dense range: a two-walk comparison}
+
+\begin{lemma}\label{lem:weak}
+Suppose that \(\theta\in\K\) and \(b\in L^1(\Pp)\) satisfy, for each nearest \(k\), the distribution equation
+\begin{equation}\label{eq:weak}
+ -\E[\theta_kD_0 h]=\E[hD_k b]
+ \quad\text{for all bounded time-smoothed }h .
+\end{equation}
+There is a real field \(\Theta(t,x)\), \(\Theta(0,0)=0\), locally absolutely continuous in \(t\) for every \(x\), with derivative \(b(\tau_{t,x}\omega)\) a.e. Its nearest-neighbor increments equal locally absolutely continuous versions of \(\theta_k(\tau_{t,x}\omega)\). On all positive-weight long edges its corresponding increment equals \(\theta_z(\tau_{t,x}\omega)\) almost everywhere in \(t\). These statements hold simultaneously at all vertices and edges, for almost every \(\omega\).
+\end{lemma}
+\begin{proof}
+Insert \(h=\int\psi(s)h_0\circ\tau_{-s,0}ds\) into \eqref{eq:weak}, where \(h_0\) is arbitrary bounded and \(\psi\in C_c^\infty\). Time-shift invariance and Fubini give
+\[
+ \E h_0\left[-\int_\R\psi'(t)\theta_k(\tau_{t,0}\omega)dt
+        -\int_\R\psi(t)D_kb(\tau_{t,0}\omega)dt\right]=0.
+\]
+Because \(h_0\) is arbitrary, the bracket vanishes almost surely. A countable dense collection of test functions on each compact interval suffices, since the integrands are locally \(L^1\) by stationarity and Fubini. Therefore, almost surely the ordinary distribution derivative of \(t\mapsto\theta_k(\tau_{t,0}\omega)\) is the locally integrable function \(D_k b(\tau_{t,0}\omega)\). By the one-dimensional weak derivative theorem this has a unique locally absolutely continuous representative. The representative may be recovered by local symmetric time averages; it agrees almost surely with the original field at any prescribed deterministic time. To see the latter, apply Lebesgue differentiation almost everywhere in time and use stationarity to transfer this to time zero and then to the specified time. Apply the same construction to all spatial translates on a common full-measure set. Nearest-neighbor cocycle identities hold for almost every time, so hold at all times for the continuous representatives.
+
+Integrate these increments at time zero along coordinate paths to define \(\Theta(0,x)\). Then set
+\[
+ \Theta(t,x)=\Theta(0,x)+\int_0^t b(\tau_{u,x}\omega)du,
+\]
+interpreting negative time by the signed integral. The distribution equation shows that differences of these functions across nearest edges are precisely the continuous increment representatives. The long-edge statement follows from the spatial path identities of the potential space, with Fubini for the countable edges. This proves the result.
+\end{proof}
+
+We will use the following elementary consequence of the martingale functional central limit theorem. For any fixed stationary edge field \(v\) with \(\E\sum_zp_z|v_z|^2<\infty\), its compensated jump martingale along the forward walk has predictable bracket
+\[
+ \langle M_v\rangle_t=\int_0^t\sum_zp_zv_z\otimes v_z(\eta_u)du .
+\]
+The notation on the right means that the entire summand is evaluated at \(\eta_u\). For almost every \(\omega\), the bracket divided by \(n\) on times \(nt\) converges uniformly on compact time intervals to
+\(t\E\sum_zp_zv_z\otimes v_z\), by \eqref{eq:ergod} (first for nonnegative projections, then by polarization). Also the mean scaled sum of squared jumps larger than \(\epsilon\sqrt n\) tends to zero: for fixed \(R\) and large \(n\) the truncation energy is bounded by that with threshold \(R\), whose limiting expected cumulative value divided by \(n\) is its stationary mean times the time horizon. Then send \(R\to\infty\). Thus the large-jump Lindeberg condition and the predictable bracket condition in the standard martingale FCLT hold; see \cite[Theorem 2.1(ii)]{Whitt}. In that theorem the predictable bracket has no jumps here, and the expected maximal squared jump condition also follows from the preceding large-jump bound. This gives a quenched Brownian limit, possibly singular for vector fields. Exactly the same statement holds for the reversed-time transposed model.
+
+\begin{proposition}\label{prop:densrange}
+The range of \(T:D\C\to\K\) is dense in \(\K\).
+\end{proposition}
+\begin{proof}
+Take \(\theta\in\K\) orthogonal to the range. Choose bounded \(f_j\) with \(Df_j\to\theta\) in \(\K\). Define
+\(
+ b^*=\sum_z p_z^*\theta_z\in L^1
+\)
+by weighted Cauchy--Schwarz. Spatial adjointness gives
+\(\E[f_j Lg]=\E[g L^* f_j]\) for bounded functions, with \(L^*f_j=\sum_zp_z^*D_z f_j\).
+Moreover \(L^*f_j\to b^*\) in \(L^1\). Test \(TDg\) for \(g=D_{-k}h\), and use the defining Riesz identity, spatial stationarity, and \eqref{eq:inv}:
+\[
+ \begin{split}
+ 0&=\lim_j[-\E(f_jD_0 D_{-k}h)-\E(f_j Lg)]\\
+  &=-\E[\theta_k D_0h]-\E[hD_k b^*] .
+ \end{split}
+\]
+Here \(D_0\) commutes with spatial shifts. This is \eqref{eq:weak} with \(b=b^*\). Obtain \(\Theta^*\) by Lemma~\ref{lem:weak}.
+
+Let \(Z\) be the reversed-time transposed walk from the origin. The process
+\(Y_t=\Theta^*(-t,Z_t)\) is a quenched square-integrable martingale. Indeed the continuous derivative along each holding segment is \(-b^*(\tau_{-t,Z_t}\omega)\), and the jump at time \(t\) is the appropriate increment \(\theta_z\). Their compensator cancels the continuous derivative by definition of \(b^*\). Exceptional null sets of physical times at each edge contain no jumps, by compensation and countability. The expected integrated absolute derivative is finite on compact intervals by Lemma~\ref{lem:ergodic}, and the expected squared jump sum is finite by the weighted Hilbert norm. These observations justify the direct chain rule along the finitely many holding segments, and yield the martingale without any assumed pointwise corrector bound. The martingale FCLT just discussed gives a Brownian limit with variance
+\[
+        \E\sum_z p_z^*\theta_z^2
+      =\E\sum_z c_z\theta_z^2=2\|\theta\|_c^2 .
+\]
+The equality follows by antisymmetry and stationary reversal of edges.
+
+We prove that this variance must be zero. Fix \(L>0\), \(R=L\sqrt n\), and let
+\[
+ m_n(u)=|B_R|^{-1}\sum_{x\in B_R}\Theta^*(-u,x).
+\]
+For any fixed \(T\),
+\begin{equation}\label{eq:center}
+ \frac1{nR^{d+1}}\int_0^{Tn}\sum_{x\in B_R}
+       |\Theta^*(-u,x)-m_n(u)|\,du\longrightarrow0 .
+\end{equation}
+To prove this, subtract the bounded function \(f_j(\tau_{-u,x}\omega)\) from the spatial potential, for any fixed \(j\). The discrete cube \(L^1\) Poincar\'e inequality (obtained by telescoping coordinate paths and averaging) implies that the sum of deviations from the mean of the difference is bounded by \(C_d R\) times the sum of its nearest-neighbor gradient errors in \(B_{R+1}\). The contribution of the bounded function and its mean is at most \(2\|f_j\|_\infty|B_R|\). Divide by \(nR^{d+1}\) and integrate time; this last contribution tends to zero. The first is at most a constant times the space--time average of the stationary integrable field
+\(\sum_{|k|=1}|\theta_k-D_k f_j|\)
+over \([-Tn,0]\times B_{L\sqrt n+1}\). These boxes are a tempered F\o lner sequence in the locally compact amenable group \(\R\times\Z^d\): translation boundaries have vanishing relative measure, and the union of previous inverse products with the current box has size at most a dimension-dependent constant times the current box, by nesting and doubling. The pointwise ergodic theorem of Lindenstrauss \cite{Lin} thus gives convergence to the expectation by joint ergodicity. This expectation tends to zero as \(j\to\infty\) by \eqref{eq:inv}. Relation \eqref{eq:center} follows. Equivalently one can apply the discrete tempered theorem to the unit-time average of the field; its invariant projection is invariant also under the continuous time flow. No separate ergodicity of spatial shifts is required.
+
+In particular, for fixed \(L,\epsilon>0\), the bad sets
+\[
+ S_n(u)=\{x\in B_R:|\Theta^*(-u,x)-m_n(u)|>\epsilon\sqrt n\}
+\]
+satisfy the cardinality condition in Lemma~\ref{lem:bad} on \([n,2n]\): their total cardinality integral divided by \(n^{1+d/2}\) is bounded by a constant depending on \(L,\epsilon,d\) times the expression in \eqref{eq:center}. Let \(U\) be uniform on \([1,2]\), independent of all walks. The bad-set bound and the range estimate for \(Z\) imply
+\begin{equation}\label{eq:one-walk}
+ \limsup_n P^\omega\big(|Y_{nU}-m_n(nU)|>\epsilon\sqrt n\big)
+                  \le C_\omega/L .
+\end{equation}
+Indeed, outside \(B_R\) use Markov's inequality on the maximum displacement up to \(2n\).
+
+Take two conditionally independent copies \(Z,Z'\), with potentials \(Y,Y'\), and use the \emph{same} time \(U\). The center \(m_n(nU)\) depends on the environment and the time, not the walk. Apply \eqref{eq:one-walk} to both and let \(L\to\infty\). It follows that \((Y_{nU}-Y'_{nU})/\sqrt n\to0\) in quenched probability. But the two quenched martingale FCLTs and independence give joint convergence to two independent Brownian motions; the evaluation map at the common independent \(U\) is continuous at continuous limit paths. Their difference at this time has a nonzero Gaussian mixture variance if \(\|\theta\|_c>0\), a contradiction. Thus the orthogonal annihilator is zero. This establishes dense range.
+\end{proof}
+
+It is important that \eqref{eq:center} concerns only the oscillation about a time-dependent spatial center, not its absolute magnitude. Neither a temporal anchor estimate nor forward corrector sublinearity is used in Proposition~\ref{prop:densrange}. The random-time comparison cancels the unbounded center exactly.
+
+\section{Graph approximation and the joint quenched limit}
+
+Fix \(F\in\cH_{-1,c}\). By Proposition~\ref{prop:densrange} choose \(g_j\in\C\) with \(TDg_j\to r_F\) in \(\K\). From \eqref{eq:coerc} applied to differences, \(Dg_j\) is Cauchy in \(\K\) with limit \(\theta_F\) satisfying \(\|\theta_F\|_c\le\|r_F\|_c\). Put \(F_j=(D_0+L)g_j\).
+Then \(F_j\to F\) in \(L^1\), since their divergences and the Riesz fields agree by Lemma~\ref{lem:potspace}, and
+\[
+ \E|F_j-F|\le \big(\E\sum_z c_z\big)^{1/2}
+                  \big(\E\sum_z c_z|r_{F_j}-r_F|^2\big)^{1/2}.
+\]
+In the same way, using \(p_z\le2c_z\), \(Lg_j\to\sum_zp_z\theta_{F,z}\) in \(L^1\). Therefore
+\[
+ D_0g_j\to b_F:=F-\sum_zp_z\theta_{F,z}
+                    \quad\text{in }L^1 .
+\]
+Taking the time weak derivative of \(D_kg_j\), passing to the limit in bounded time-smoothed tests (using \eqref{eq:inv} on the left and \(L^1\) convergence on the right), yields \eqref{eq:weak} with \(\theta_F,b_F\). Lemma~\ref{lem:weak} gives the field \(\Theta_F\); its continuous derivative and its weighted increments give \eqref{eq:caloric}.
+
+Along the forward walk, the chain rule on the holding segments and jump compensation now give
+\begin{equation}\label{eq:corr}
+ \Theta_F(t,X_t)=M_{\theta_F}(t)+\int_0^t F(\eta_u)du .
+\end{equation}
+As in the annihilator proof, all continuous derivatives have integrable quenched time integral on compact intervals and the compensated jumps have finite expected squared energy. For each \(j\), the bounded time-smoothed coboundary satisfies
+\[
+ g_j(\eta_t)-g_j(\eta_0)
+     =M_{Dg_j}(t)+\int_0^t F_j(\eta_u)du .
+\]
+Subtract this equality from \eqref{eq:corr}. The result is the exact residual identity
+\begin{equation}\label{eq:graph}
+ \begin{split}
+ \Theta_F(t,X_t)-[g_j(\eta_t)-g_j(\eta_0)]
+  =M_{\theta_F-Dg_j}(t)+\int_0^t(F-F_j)(\eta_u)du .
+ \end{split}
+\end{equation}
+For each fixed \(j\), Doob's inequality and \eqref{eq:ergod} bound the limsup of the rescaled expected martingale maximum by
+\(C_T\|\theta_F-Dg_j\|_c\).
+By Proposition~\ref{prop:range}, the corresponding residual integral is bounded in the limsup by
+\(C_{\omega,T}\|r_F-r_{F_j}\|_c\).
+The constants are uniform across \(j\). The bounded coboundary's maximum divided by \(\sqrt n\) vanishes for each fixed \(j\). Taking \(n\to\infty\) before \(j\to\infty\) in \eqref{eq:graph} proves \eqref{eq:remove}.
+
+For uniqueness, suppose two fields in \(\K\) and their locally absolutely continuous normalized potentials solve \eqref{eq:caloric} with the same \(F\), with the stationary spatial increments and time derivatives specified by the equation. Their difference is a forward caloric potential with gradient in \(\K\). The same centered Poincar\'e and two-walk argument in the actual forward model applies verbatim: its values along the walk form a martingale with variance twice the squared weighted gradient norm; the normalized two-walk difference tends to zero by Lemma~\ref{lem:bad}. Thus the gradient vanishes; the equation gives time derivative zero, and the normalization makes the difference identically zero. The construction and uniqueness are componentwise and linear.
+
+Finally \(b_p=\sum_z c_z z+b_a\in(\cH_{-1,c})^d\). The first term is divergence of the finite-energy antisymmetric position current; the other is the drift hypothesis. The displacement itself satisfies \(X_t=M_z(t)+\int_0^t b_p(\eta_u)du\). Consequently its corrected version \(X_t-\Theta_{b_p}(t,X_t)\) is the jump martingale \(M_{z-\theta_{b_p}}\). Likewise the additive functionals corrected by \(\Theta_{F_i}\) are \(-M_{\theta_{F_i}}\). The vector martingale limit established above and \eqref{eq:remove} give \eqref{eq:joint}; uniform-in-time convergence in probability of the difference suffices in the \(J_1\) topology. The covariance is computed using \(J\) in \eqref{eq:cov}: \(\E\sum_z p_z J_z\otimes J_z=\E\sum_z c_zJ_z\otimes J_z\) by antisymmetry. To prove positive definiteness of the displacement block, fix \(v\in\R^d\setminus\{0\}\), choose a nearest \(k\) with \(v\cdot k\ne0\), and note \(\E\theta_{b_p,k}=0\) by \eqref{eq:inv}. Cauchy--Schwarz gives
+\[
+ \E[c_k(v\cdot(k-\theta_{b_p,k}))^2]
+       \ge\frac{(v\cdot k)^2}{\E c_k^{-1}}>0 .
+\]
+This is a single nonnegative term of the displacement quadratic form. The proof over positive integers \(n\) extends to real scaling parameters tending to infinity by comparison with their integer parts, a deterministic time rescaling and the continuity of the Brownian limit; apply the integer limit on slightly larger compact time horizons. Countable intersections over tests, approximations, horizons and truncations yield a full-measure set for each prescribed finite family. This completes Theorem~\ref{thm:main}.
+
+\section{Limitations and disclosure}
+The moment assumptions concern the continuous-time variable-speed walk with instantaneous counting balance, not the normalized jump chain. The argument works for directed zero rates and arbitrary long jumps with finite second energy, but requires strictly positive symmetric nearest-neighbor rates with integrable reciprocals. The skew drift is controlled in the spatial weighted sense \eqref{eq:H}, including tests depending on the whole time-dependent environment. Joint ergodicity is sufficient, and no time-regularity or mixing of rates is invoked. Our pathwise corrector statement is an expectation estimate along the walk, not uniform sublinearity over every lattice vertex or a local limit theorem. The associated stream-tensor comparison is an implication, not a claim that the new weighted condition is necessary, or that it is automatically satisfied by all stationary divergence-free rate fields.
+
+AI tools participated substantially in the development of the underlying candidate proof, literature checking, mathematical cross-checking, and preparation of this manuscript. The statements and arguments are available for independent inspection; no claim of formal verification or completed external peer review is made.
+
+\begin{thebibliography}{99}
+\bibitem{ACDS} S. Andres, A. Chiarini, J.-D. Deuschel and M. Slowik,
+\emph{Quenched invariance principle for random walks with time-dependent ergodic degenerate weights}, Ann. Probab. \textbf{46} (2018), 302--336. \url{https://arxiv.org/abs/1602.01760}.
+\bibitem{DK} J.-D. Deuschel and H. K\"osters,
+\emph{The quenched invariance principle for random walks in random environments admitting a bounded cycle representation},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{44} (2008), 574--591.
+\bibitem{DKS} J.-D. Deuschel, T. Kumagai and M. Slowik,
+\emph{Gradient estimates of the heat kernel for random walks among time-dependent random conductances}, Probab. Theory Relat. Fields (2026). \url{https://arxiv.org/abs/2309.09675}.
+\bibitem{DSW} J.-D. Deuschel, M. Slowik and W. Weng,
+\emph{Quenched invariance principle for random walks in random environments admitting a cycle decomposition}, preprint (2024). \url{https://arxiv.org/abs/2411.06861}.
+\bibitem{DS} N. Dunford and J. T. Schwartz, \emph{Linear Operators, Part I: General Theory}, Interscience, New York, 1958.
+\bibitem{KS} L. Kolesnikov and Y. Steenbeck,
+\emph{Quenched functional central limit theorem for the random conductance model under minimal moments}, preprint (2026). \url{https://arxiv.org/abs/2609.19751}.
+\bibitem{Lin} E. Lindenstrauss, \emph{Pointwise theorems for amenable groups}, Invent. Math. \textbf{146} (2001), 259--295.
+\bibitem{Toth18} B. T\'oth, \emph{Quenched central limit theorem for random walks in doubly stochastic random environment}, Ann. Probab. \textbf{46} (2018), 3558--3577. \url{https://arxiv.org/abs/1704.06072}.
+\bibitem{TothRevisited} B. T\'oth, \emph{Central limit theorem for random walks in divergence free random drift field -- revisited}, Rev. Roumaine Math. Pures Appl. \textbf{69} (2024), 585--601. \url{https://arxiv.org/abs/2501.00897}.
+\bibitem{Toth26} B. T\'oth,
+\emph{Central limit theorem for random walk in degenerate divergence-free random environment: $\mathcal H_{-1}$ reloaded with relaxed ellipticity}, preprint (2026). \url{https://arxiv.org/abs/2602.16479}.
+\bibitem{Whitt} W. Whitt, \emph{Proofs of the martingale FCLT}, Probab. Surv. \textbf{4} (2007), 268--302. \url{https://arxiv.org/abs/0712.1929}.
+\end{thebibliography}
+\end{document}
