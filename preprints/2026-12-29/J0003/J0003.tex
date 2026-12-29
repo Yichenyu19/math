@@ -1,0 +1,278 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.06in]{geometry}
+\usepackage{hyperref}
+\hypersetup{pdftitle={Uniform amenability of two-dimensional compact gauge groups},pdfauthor={Zhen Wang},pdfsubject={Private mathematical preprint candidate},hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\raggedbottom
+\emergencystretch=2em
+\title[Uniform amenability of two-dimensional gauge groups]{Amenability of compact gauge groups in the uniform topology in covering dimension two}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{22E67, 43A07, 46L99, 53C35, 54F45}
+\keywords{Topological amenability, gauge groups, uniform topology, cut locus, optimal transport, compact Lie groups, unitary groups}
+\begin{document}
+\begin{abstract}
+Let $X$ be a compact Hausdorff space of covering dimension at most two, and let $K$ be any compact Lie group. We prove that $C(X,K)$ is amenable in the uniform topology. The proof for simply connected semisimple targets uses a cubic small-gap bound from Weyl integration, independent Haar samples at vertices of fine two-dimensional triangulations, and a family of random geodesic cone fillings. A finite graph construction gives continuous anchor laws with fixed positive cut-locus clearance and continuity in the essential-supremum transport metric. Consequently the coupled maps are close on the whole domain, not only at mesh vertices. Approximation by nerves and passage through the universal cover remove the restrictions on the base and target. In particular $U(M_n(C(X)))$ is norm amenable for every $n$, including the square case and $U(C^*(\Z^2\times S_3))$ singled out by Alekseev--Schmidt--Thom. We also give an explicit anchor law in $SU(2)$ and an independent covariance-balanced Gaussian proof on squares and cylinders. The results concern continuous maps in the uniform topology and do not assert the full nuclear QTS conjecture or amenability in higher-dimensional or differentiable gauge topologies.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For a topological group $G$, amenability in the usual topological sense is the existence of a left invariant mean on the bounded right uniformly continuous functions $\operatorname{RUCB}(G)$; equivalently every continuous action on a compact Hausdorff space admits an invariant regular Borel probability measure. A compatible bi-invariant metric identifies the bounded right and left uniformly continuous functions with the bounded uniformly continuous functions for that metric. In particular we use the full uniform topology on map groups, not the topology of pointwise or measure convergence.
+
+Carey and Grundling \cite{CG} asked about natural topologies on continuous and differentiable gauge groups over compact Riemannian manifolds and established amenability for certain coarser topologies. Malliavin and Malliavin \cite{MM} obtained the continuous path and loop cases; Pestov \cite{Pestov} established amenability of finite-energy paths and loops in their Sobolev topology. These one-dimensional results are important precursors.
+
+Alekseev, Schmidt and Thom \cite[Section~4.1]{AST} identify the norm amenability of the unitary group of $M_n(C([0,1]^2))$ as a missing two-dimensional building block; they also single out the group algebra $C^*(\Z^2\times S_3)$ of a discrete amenable group as an unresolved test case. Their full Conjecture 1.1 connects norm amenability of unitary groups with nuclearity and the quotient tracial state (QTS) property, among other conditions; completing these two examples does not close all their classification arguments.
+
+\begin{theorem}\label{t:main}
+If $X$ is compact Hausdorff with $\dim X\leq 2$ (covering dimension), and $K$ is a compact Lie group, then $C(X,K)$ is amenable in the uniform topology.
+\end{theorem}
+Here the uniform metric uses any compatible bi-invariant metric on $K$; it is independent of the choice on compact $K$. No metrizability, manifold structure, or triangulation of $X$ is assumed. For an empty base or trivial target the group is trivial.
+\begin{corollary}\label{c:unitary}
+For every compact Hausdorff $X$ of covering dimension at most two and every positive integer $n$, $U(M_n(C(X)))$ is amenable in its operator-norm topology. In particular $U(M_n(C([0,1]^2)))$ and $U(C^*(\Z^2\times S_3))$ are amenable in norm.
+\end{corollary}
+The proof must control the norm distance of random maps after left translation at every point of the base. Merely obtaining consistent vertex marginals is inadequate. We explain the extra filling step with its fixed-clearance coupling, and give two additional constructions from the private research routes in Sections \ref{sec:su2} and \ref{sec:gauss}. For background on topological F\o lner criteria see \cite{ST}. We use elementary permanence properties: amenability passes to continuous homomorphic images with their target topology by pulling back compact actions; it is preserved under finite products and extensions by closed normal amenable subgroups with amenable quotient. For the extension property, in any compact action take the nonempty compact space of subgroup-invariant probabilities; the quotient acts continuously there, and the barycenter of its invariant measure is a probability invariant under the original group. These statements do not imply inheritance by arbitrary closed subgroups.
+
+\section{Lie-geometric estimates}\label{sec:lie}
+Assume for now that $K$ is nontrivial, compact, simply connected and semisimple, with dimension $D$ and rank $\ell$. Equip it with a bi-invariant Riemannian metric, its Lie algebra $\mathfrak k$ with the invariant inner product. Let $C$ denote the cut locus of the identity. The diameter is finite, and $D\geq3$.
+
+\begin{lemma}\label{l:gap}
+Let $S$ be the nonregular set of $K$, consisting of $a$ such that $\dim\ker(\Ad_a-I)>\ell$. Then $C\subset S$, and $S$ is a finite union of smooth images of compact manifolds of dimension at most $D-3$. Define $\gap(a)$ to be the $(\ell+1)$st smallest singular value of $\Ad_a-I$, counted with multiplicities. It is Lipschitz in $a$ and for normalized Haar probability $m$,
+\begin{equation}\label{e:haar}
+ m\{a:\gap(a)\leq r\}\leq c_K r^3\qquad(0<r<1).
+\end{equation}
+For regular $a$, its minimizing logarithm $H(a)$ is unique, smooth there, and $\|dH(a)\|\leq c_K/\gap(a)$.
+\end{lemma}
+\begin{proof}
+A bi-invariant metric makes $K$ a complete simply connected compact symmetric space. Crittenden's theorem \cite[Theorems 4--5]{Critt} identifies the cut and first conjugate loci in this setting. The differential of the Lie exponential at $H$, after left translation, is $(1-\exp(-\operatorname{ad}H))/\operatorname{ad}H$, interpreted as the identity on the zero modes. Conjugate $H$ into a maximal torus algebra. A nonzero root mode is singular for the exponential differential only if its real root value is a nonzero multiple of $2\pi$ (the eigenvalues of $\operatorname{ad}H$ on the complexified root spaces are imaginary). At the exponential of such an $H$ the adjoint action therefore fixes that root plane, in addition to torus directions. Thus the cut locus is contained in $S$.
+
+For a root character $\chi:T\to S^1$ of a maximal torus $T$ of $K$, its kernel $T_\chi$ is a finite union of smooth compact $(\ell-1)$-dimensional components. The identity component $K_\chi$ of the common centralizer of $T_\chi$ contains $T$ and the real two-dimensional root plane for $\chi$ in its Lie algebra, so $\dim K_\chi\geq\ell+2$. Indeed every element of $T_\chi$ acts trivially on that root plane. The image of the smooth map $(K/K_\chi)\times T_\chi\to K$, $(vK_\chi,t)\mapsto vtv^{-1}$, has source dimension at most $D-3$ and contains all conjugates of $T_\chi$. Every nonregular element is such a conjugate for some root character, and the number of roots is finite. Each compact source admits finitely many coordinate charts with compact subdomains on which the image map is Lipschitz.
+
+The singular-value variation bound and smoothness of $\Ad$ on compact $K$ give the Lipschitz assertion. On a regular torus element, $\gap(t)$ is the minimum of $|1-\chi(t)|$ over root characters. The same formula holds as zero on the nonregular set. Weyl's integration formula for class functions integrates over $T$ with a constant multiple of density $\prod_{\chi>0}|1-\chi(t)|^2$. To bound the measure of the small-gap set, take a union over positive roots. On the band $|1-\chi(t)|\leq r$, that root's squared density factor is at most $r^2$ and every other factor is bounded. The normalized torus Haar measure of the band is $O(r)$ because a nontrivial character of a connected torus maps Haar probability onto circle Haar probability. This proves \eqref{e:haar} and in particular almost-sure regularity.
+
+The minimizing logarithm is smooth off the cut locus and has norm at most $\diam K$. The inverse differential on the torus is the identity; on root spaces its norm is bounded by $c_K/\gap(a)$ at the shortest logarithm, by the displayed exponential differential and the diameter bound. The constant can absorb the zero modes because $\gap\leq2$. This proves the lemma.
+\end{proof}
+Consequently, for an edge with endpoints $p,q$ and $\gap(p^{-1}q)\geq r$, moving the endpoints along curves of combined length $O(h)$ changes the relative product by a path of length $O(h)$. If $h/r\to0$, the gap stays at least $r/2$ along this path. The minimizing geodesic $p\exp(tH(p^{-1}q))$, $0\leq t\leq1$, changes by $O(h/r)$ uniformly in $t$, by the derivative bound and bounded derivatives of exponentiation on the compact ball of possible logarithms. This statement is about the unique minimizing logarithm, not an arbitrary choice of matrix logarithm.
+
+\section{Transport with connected support}\label{sec:transport}
+For probabilities on a compact metric space $(Y,d)$ let $W_\infty(\mu,\nu)$ be the infimum, over couplings, of the essential supremum of $d(x,y)$.
+\begin{lemma}\label{l:transport}
+Suppose $\mu_j,\nu_j$ converge weakly to $\mu$ and their supports converge in the Hausdorff metric to $S=\supp\mu$. If $S$ is connected, then $W_\infty(\mu_j,\nu_j)\to0$.
+\end{lemma}
+\begin{proof}
+For $\epsilon>0$ choose a finite maximal $\epsilon$-separated net $c_1,\dots,c_N$ in $S$. Its balls of radius slightly larger than $\epsilon$ cover $S$. The graph on the centers joining distances $\leq3\epsilon$ is connected: otherwise the unions of the relatively open balls of radius $1.1\epsilon$ from its separate components would give a separation of $S$. Partition $Y$ by the minimizers of $d(x,c_i)+a_i$, choosing $a_i$ in $(0,\epsilon/8)$, resolving ties by index. The offsets may be chosen to avoid all positive-$\mu$-mass equality sets because each real-valued distance difference has at most countably many positive-mass level sets. Thus the cells are continuity sets for $\mu$. Each contains a neighborhood of its center and has positive $\mu$-mass. For large $j$, every support point of either measure is within $\epsilon$ of $S$, so any such point assigned to cell $i$ is within $2\epsilon+\epsilon/8$ of $c_i$.
+
+Write $m_i=\mu_j(C_i),n_i=\nu_j(C_i)$. Their differences tend to zero and both converge to the same strictly positive cell weights. A spanning tree of the connected center graph carries a nonnegative directed flow with net outgoing minus incoming flow at vertex $i$ equal to $m_i-n_i$: on each tree edge send the absolute imbalance of its incident subtree in the appropriate direction. Every edge flow is bounded by $\sum_i|m_i-n_i|$, so for large $j$ outgoing and incoming totals are respectively smaller than $m_i,n_i$ at each vertex. Split the measures in each cell proportionally according to these masses. Couple the portions for directed flows by normalized product coupling between the respective neighboring cells and the remaining equal portions within each cell. Atoms may split; no deterministic transport map is required. This realizes both marginals. Every displacement is at most $2(2\epsilon+\epsilon/8)+3\epsilon<8\epsilon$. Let $\epsilon\downarrow0$.
+\end{proof}
+In particular, if probabilities depend weakly continuously on a compact metric parameter, their supports are Hausdorff-continuous and connected, then $W_\infty$ varies uniformly continuously with the parameter. Were this false, pairs of converging-close parameters would have a common subsequential limit and violate Lemma \ref{l:transport}. On a compact space the infimum defining $W_\infty$ is attained (take a convergent subsequence of couplings, using the closed support-distance bounds), although below an arbitrarily small slack would suffice.
+
+\section{A continuous safe-anchor construction}\label{sec:graph}
+The next lemma is formulated separately because its uniform positive clearance is essential. An anchor near the bad set is not adequate, even if its coupling displacement is small.
+\begin{lemma}\label{l:anchor}
+Let $Y$ be a compact connected metric space and $\mathcal A$ a compact metric parameter space. Suppose nonempty closed bad sets $B_A\subset Y$ depend Hausdorff-continuously on $A$ and $Y\setminus B_A$ is nonempty and path connected for every $A$. There exist probabilities $\mu_A$ with connected supports, continuous in total variation and with Hausdorff-continuous supports, and a common $r_0>0$ such that
+\begin{equation}\label{e:clear}
+ \dist(\supp\mu_A,B_A)\geq r_0\quad(A\in\mathcal A).
+\end{equation}
+Their dependence on $A$ is uniformly continuous in $W_\infty$.
+\end{lemma}
+\begin{proof}
+By choosing one safe point for each parameter and using compactness, find a finite set $V\subset Y$ and $\epsilon>0$ such that each $A$ has a vertex $v_0\in V$ with clearance $d(v_0,B_A)\geq\epsilon$. For every pair of distinct vertices $v,w$, consider the compact set of parameters where both clearances are at least $\epsilon/4$. For each of these parameters choose a continuous path joining $v$ and $w$ in the safe complement. Its compact image has positive clearance and remains safe with positive clearance for nearby parameters. A finite subcover supplies finitely many paths. The finitely many vertex pairs together give a fixed finite abstract multigraph $\mathcal G$, mapped continuously to $Y$ by these paths and the specified vertex positions. Take a common $\delta>0$ such that for every eligible pair of vertices (both clearances $\geq\epsilon/4$) at least one connecting edge path has clearance $\geq\delta$. Pairs with empty parameter set require no edges; a graph with one vertex is allowed.
+
+For each abstract edge $e$, its path clearance $c_e(A)$ is continuous. Give it extended length
+\[
+ \ell_e(A)=\begin{cases}
+ \max(1,\delta/(2c_e(A)-\delta)),&c_e(A)>\delta/2,\\
+ +\infty,&c_e(A)\leq\delta/2.
+ \end{cases}
+\]
+Then $\ell_e\geq1$, it equals one on the selected good edges, and finite edges are safe with clearance $>\delta/2$. Fix $R=3$ and source costs
+\[
+ s_v(A)=2R\bigl(1-\min(1,d(v,B_A)/\epsilon)\bigr).
+\]
+At least one source $v_0$ has cost zero. Using weighted graph length and deleting infinite edges, define at vertices
+\[
+ d_A(v)=\min_{u\in V}\{s_u(A)+\dist_A(u,v)\}.
+\]
+This is continuous in $A$ because the minimum is over finitely many simple paths, with unavailable paths assigned length $+\infty$; it is finite everywhere since a vertex can serve as its own source. At an interior point of a finite edge $e=(v,w)$ at fractional position $t\in(0,1)$, put
+\[
+ d_A(p)=\min\{d_A(v)+t\ell_e(A),d_A(w)+(1-t)\ell_e(A)\};
+\]
+set it equal to $+\infty$ in unavailable edge interiors. At every fixed interior point it is continuous as an extended-real-valued function of $A$.
+
+Give the fixed abstract compact graph a finite reference measure with positive atoms at vertices and Lebesgue measure in every edge parametrization. Normalize the density $(R-d_A(p))_+$ with respect to this measure to obtain a probability $\nu_A$. The normalizing constant is uniformly positive due to the atom at a cost-zero source, and dominated convergence gives continuity in total variation. Its support is the closure of the strict sublevel $d_A<R$: for fixed $A$ every strict interior point has a neighborhood of positive density along its finite edge, and every strict vertex has an atom. Conversely positive mass is carried by that strict sublevel. Each strict point has a shortest path back to some active source $s_v<R$; this path has all costs $<R$ since along any shortest route its partial length decreases toward the source. Such a source has clearance $>\epsilon/2$ and is joined to $v_0$ by a good length-one edge, unless it equals $v_0$. Every point on that edge has cost at most one from $v_0$. This proves path connectedness of the strict sublevel and connectedness of its closure. Every strict point maps into a finite safe edge or a safe source/vertex, so the image of its closure has clearance at least $r_0=\min(\delta/2,\epsilon/2)$.
+
+We verify Hausdorff continuity of supports on the abstract graph. Lower semicontinuity follows since strict points remain strict at their fixed positions for nearby $A$, and strict points are dense in the support. For upper semicontinuity take $A_j\to A$ and support points converging to $p$. They can first be approximated by strict points with error tending to zero. Pass to a subsequence that is either at vertices or in a single fixed edge. If $p$ lies inside an edge with finite limiting length, joint continuity in edge fraction and length gives $d_A(p)\leq R$. If equality holds, a shortest route from a source approaches it along the edge from points of strict cost, so $p$ is in the support. If the limiting edge length is infinite, the strict points must tend to an endpoint, since both candidate costs in an interior compact subinterval would diverge. At a limiting vertex, continuity of vertex costs and the edge formula give cost at most $R$: a route from the opposite endpoint must pay the full limiting edge length when finite, or diverges when infinite, while a route from the adjacent endpoint pays a nonnegative length. If a vertex has cost exactly $R$, a positive-length shortest route approaches through strict-cost points. A zero-length route would mean its own source cost equals $R$, hence its clearance equals $\epsilon/2$. It then has a length-one good edge to a cost-zero source, contradicting cost $R=3$ (or is itself that source). All limit points therefore belong to the support. Compactness proves Hausdorff continuity.
+
+Finally push $\nu_A$ forward along the fixed graph map to $Y$ to obtain $\mu_A$. Continuous images preserve connectedness and commute with support for a probability on a compact space. Uniform continuity of the graph map preserves Hausdorff continuity of supports, and pushforward is a contraction in total variation. Clearance was already verified. Uniform $W_\infty$ continuity follows from Lemma \ref{l:transport}.
+\end{proof}
+
+We apply Lemma \ref{l:anchor} to $Y=K$ of Section \ref{sec:lie}. Let $\mathcal A$ be all loops $A:S^1\to K$ starting at the identity and made of three consecutive constant-speed minimizing geodesic segments on fixed equal parameter intervals, including all minimizing choices at cut points. This is compact in the uniform topology by Arzel\`a--Ascoli: segment speeds are bounded by $3\diam K$, and the distance equalities characterizing constant-speed minimizing segments pass to the limit. Put $B_A=A(S^1)C^{-1}$, so $p\notin B_A$ exactly when every $p^{-1}A(t)$ avoids the cut locus. The sets depend Hausdorff-continuously on $A$ because translations are isometric. The cut locus is nonempty for nontrivial $K$: a farthest point is a cut point.
+
+The complement $K\setminus B_A$ is path connected and nonempty. Indeed $C$ is contained in the finite union of Lipschitz images of dimension $\leq D-3$ from Lemma \ref{l:gap}. Multiplication by the compact piecewise geodesic loop gives $B_A$ contained in a finite union of Lipschitz images of dimension $\leq D-2$. They have zero Riemannian volume. Such a closed subset cannot disconnect the manifold: in a coordinate convex ball, for either fixed endpoint outside the subset, the possible intermediate points whose straight segment to that endpoint meets the bad set lie in a countable union of radial cones over pieces of the bad set. Each cone is contained in countably many Lipschitz images of dimension at most $D-1$, using bounded radial scale intervals and compact coordinate subdomains. It has measure zero. Choose an intermediate point outside both cones to obtain a two-segment path. To connect arbitrary points, cover an ambient path by finitely many successive overlapping balls, choose points of the overlaps outside the bad set (possible by zero volume), and perform this construction in each ball. This gives the required complement property. Thus the graph lemma supplies anchor laws for the complete compact family, with fixed positive clearance and a uniform transport modulus $\omega(t)\to0$ as $t\downarrow0$. In particular $\dist(p^{-1}A(t),C)\geq r_0$ for every supported anchor and every boundary point, by bi-invariance.
+
+\section{Haar random maps on polyhedra}\label{sec:poly}
+Let $P$ be a finite simplicial complex of dimension at most two, with fixed Euclidean metrics on its simplices. Use the standard integral triangular subdivisions of mesh $h=1/N$ in each simplex, compatible along edges. There are $O_P(h^{-2})$ vertices, edges and faces, including lower-dimensional components. The maximal simplex diameters are $O_P(h)$. Give each new vertex an independent Haar value $X_v\in K$. Along an edge use the unique constant-speed minimizing geodesic between its endpoint values, almost surely well-defined since the relative product is Haar and regular by \eqref{e:haar}. Assign any fixed map on the exceptional null arrays.
+
+For every triangular face fix a cyclic orientation and a distinguished vertex $v_0$, with the resulting boundary loop parametrized in three equal intervals. Normalize the boundary values by left multiplying by $X_{v_0}^{-1}$, giving $A\in\mathcal A$. Independently over faces conditional on the vertex values, sample an anchor $p$ with law $\mu_A$ from Section \ref{sec:graph}, and undo the normalization by multiplying it by $X_{v_0}$. Fill the triangle by taking its barycenter to the absolute anchor and interpolating along minimizing geodesics from that anchor to every boundary value, with radial parameter the affine fraction from barycenter to boundary. The safe-clearance inequality ensures uniqueness and continuity of each cone. At the barycenter continuity follows from the bounded geodesic diameter, uniformly in the ray. The adjacent face fillings agree exactly on common edges. This constructs a random continuous map $F_h\in C(P,K)$. Its probability law is Borel: regular edge geodesics depend continuously on vertices, the anchor kernels are continuous on normalized boundary parameters, and the fillings as a function of all vertex and anchor data are continuous in the sup metric on the regular-edge, safe-anchor domain (by compactness of the associated endpoint and radial ranges). All data are finite dimensional or sampled from continuous probability kernels on a compact metric set.
+
+Fix a continuous map $g:P\to K$ which is Lipschitz on each original simplex. Replace the vertex array by $X'_v=g(v)X_v$, again exactly independent Haar. Put $r=h^{3/4}$. The event that every original relative edge product has gap at least $r$ has probability at least $1-O_P(h^{-2}r^3)=1-O_P(h^{1/4})$, by conditioning on one endpoint of each edge and using the union bound. On that event, in every triangle compare its new boundary with the left translate by $g(v_0)$ of the old boundary. At every endpoint the discrepancy is $O_g(h)$. Moving the endpoint values along curves of length $O_g(h)$, the edge estimate of Section \ref{sec:lie} gives discrepancy $O_g(h/r)$ for the entire edge. These estimates are uniform over all edges and faces. Normalizing the new boundary by $(X'_{v_0})^{-1}$, we see that $A'$ and $A$ differ uniformly by $\epsilon_h=O_g(h/r)$, tending to zero. Isolated edges obey the same estimate with their first vertex as anchor for the comparison.
+
+For each fixed good vertex array and each face, choose a coupling of $\mu_A$ and $\mu_{A'}$ with distance at most $\omega(\epsilon_h)+h$, almost surely. For the finitely many faces, take the product of these conditional couplings. Each marginal is exactly the required independent conditional law, and all the displacement bounds hold simultaneously, without a union-bound loss. After undoing normalizations, the new face anchors are close to the translates of the old ones by $g(v_0)$. The pair sets with clearance $r_0$ are compact subsets of the unique minimizing-geodesic domain; geodesic interpolation is uniformly continuous there jointly in the two endpoints and radial parameter. Consequently, there is a deterministic $\beta_h\downarrow0$ (or a sequence tending to zero) such that under this product coupling
+\begin{equation}\label{e:uniform}
+ \sup_{x\in P}d(F'_h(x),g(x)F_h(x))\leq\beta_h
+ \quad\text{almost surely on each good array.}
+\end{equation}
+Indeed in each triangle this holds first with the constant multiplier $g(v_0)$ by the uniform interpolation modulus; the true multiplier differs by $O_g(h)$. The same reasoning covers isolated lower-dimensional simplices. This is why both the fixed clearance and the essential-supremum coupling are used. A small expected distance at finitely many sample points would not prove \eqref{e:uniform}.
+
+It suffices to use those product couplings separately for each good array: for any bounded uniformly continuous $f$ on $C(P,K)$, their existence bounds the difference of the conditional expectations of $f(F'_h)$ and $f(gF_h)$ by the modulus of continuity of $f$ at $\beta_h$. The two conditional expectations themselves are measurable by the construction, so no measurable choice of couplings is needed. On the complement of the good event the bound is $2\|f\|_\infty$. Since the transformed array has the very same Haar product law,
+\begin{equation}\label{e:inv}
+ \E f(gF_h)-\E f(F_h)\longrightarrow0.
+\end{equation}
+The Lipschitz class used for $g$ is uniformly dense in $C(P,K)$: embed the compact Lie group smoothly in a Euclidean space, linearly interpolate values on sufficiently fine simplices, and compose with a smooth tubular retraction defined on a neighborhood of $K$. Uniform continuity of the original map guarantees the approximants lie in that neighborhood and are piecewise Lipschitz. Bi-invariance controls the error of multiplying by nearby maps uniformly in $F_h$. Thus \eqref{e:inv} holds for every $g$. Weak-star compactness of the state space of the bounded uniformly continuous functions gives a cluster mean of these probability integrals; it is positive, normalized, and left invariant by \eqref{e:inv}. The group is SIN, so this proves amenability in its full uniform topology.
+
+\section{Passage to arbitrary compact bases and targets}\label{sec:base}
+For compact Hausdorff $X$ with covering dimension at most two, any finite collection of maps $g_1,\dots,g_m:X\to K$ can be uniformly approximated, to any given tolerance, by maps factoring through one common finite two-dimensional nerve. Indeed take a finite open cover on which all have sufficiently small oscillation; refine it to a finite open cover of order at most three and choose a partition of unity subordinate to it by compact Hausdorff normality. The partition defines $\varphi:X\to P$ to the nerve. Choose a point in each nonempty cover member and assign its $g_i$ value to the corresponding vertex. Where cover members intersect, all these values are mutually close. Extend over simplices by Euclidean barycentric interpolation followed by a tubular retraction to $K$; all barycentric points are sufficiently near $K$, and the resulting maps $h_i:P\to K$ satisfy $\|h_i\circ\varphi-g_i\|_\infty$ as small as desired. The Euclidean metric used here and the intrinsic metric of compact $K$ are uniformly equivalent.
+
+For simply connected semisimple $K$, the subgroup $H=\{h\circ\varphi:h\in C(P,K)\}$ with its induced uniform topology is an amenable continuous homomorphic image of the group proved amenable in Section \ref{sec:poly}. Given finitely many translations $g_i$, finitely many bounded uniformly continuous tests $f_j$ on $C(X,K)$ and any error tolerance, choose $H$ with $h_i\circ\varphi$ close enough to $g_i$. Compose an invariant mean of $H$ with restriction of functions to $H$, obtaining a state on the test function algebra of the full group. Its values on the left-translates by $g_i$ differ from their unshifted values by at most the common modulus of continuity at the approximation error, because those translates are uniformly close to translates by $h_i\circ\varphi$. Directing these finite lists upward and errors to zero gives a weak-star cluster mean invariant under all translations. Thus $C(X,K)$ is amenable in the asserted scope, without requiring $X$ metrizable.
+
+For a compact connected Lie group $K$, its universal covering Lie group $\widetilde K$ has the standard form $\R^s\times K_{\rm sc}$ with $K_{\rm sc}$ compact simply connected semisimple. Every continuous map $X\to K_{\rm sc}$ is nullhomotopic: by the nerve approximation just proved, it is uniformly close to a map factoring through a two-dimensional polyhedron and hence homotopic to it using the small local logarithm. Every map from that polyhedron to $K_{\rm sc}$ contracts by extending the map over the cone one cell at a time using path connectedness, $\pi_1=0$ and the classical equality $\pi_2=0$ for Lie groups. The Euclidean factor contracts linearly, so every map $X\to\widetilde K$ is nullhomotopic.
+
+The connected component $G_0$ of the identity in $G=C(X,K)$ is generated by the maps $\exp b$ with $b\in C(X,\mathfrak k)$. A sufficiently small identity neighborhood consists of such maps by the local logarithm, and they are joined by paths to the identity. Thus the generated subgroup is open, closed and path connected, and equals $G_0$. Each exponential product lifts through the universal cover (the Lie algebras are identified). Conversely every map into $\widetilde K$ is nullhomotopic, so its projection belongs to $G_0$. The cover map induces a continuous surjection $C(X,\widetilde K)\to G_0$; uniform local logarithms also show it is open. The domain is amenable as the product of the abelian group $C(X,\R^s)$ and the already amenable $C(X,K_{\rm sc})$. Hence $G_0$ is amenable.
+
+The commutator map $c:K\times K\to K$ induces zero on $\pi_1$, since its restrictions to each factor at the identity of the other are constant and the fundamental group of a product is the product of fundamental groups. It therefore lifts continuously to $\widetilde K$. Every pointwise commutator of maps from $X$ is a projection of a nullhomotopic map into this cover, and so lies in $G_0$. Consequently $G/G_0$ is discrete abelian, hence amenable. Extension permanence gives $G$ amenable.
+
+Finally, for disconnected compact Lie $K$, its identity component $K^0$ is open and $K/K^0$ is finite. The image of $C(X,K)$ in $C(X,K/K^0)$ is discrete for the uniform topology and locally finite: any finitely many maps to the finite group are constant on a common finite clopen partition of $X$. Thus this image is amenable (as a discrete inductive union of finite groups), and the kernel is $C(X,K^0)$, amenable by the connected case. This yields Theorem \ref{t:main} in full.
+\begin{proof}[Proof of Corollary \ref{c:unitary}]
+The unitary group of $M_n(C(X))$ is $C(X,U(n))$ with its sup operator metric, and $U(n)$ is compact Lie. The group algebra of the direct product $\Z^2\times S_3$ decomposes as
+\[
+ C^*(\Z^2\times S_3)\cong C(\T^2)\otimes(\C\oplus\C\oplus M_2(\C))
+\]
+by Pontryagin duality of $\Z^2$ and the three irreducible representations of $S_3$ of dimensions $1,1,2$. Its unitary group is the product $C(\T^2,S^1)^2\times C(\T^2,U(2))$, amenable by the theorem. This is the literal torus example in \cite[Section~4.1]{AST}.
+\end{proof}
+
+\section{An explicit quaternionic anchor law}\label{sec:su2}
+The general safe-graph lemma is not needed for $SU(2)$ itself. We give an explicit construction, also explaining the geometric origin of the more general mechanism. Identify $SU(2)$ with the unit quaternions $S^3$, with bi-invariant round metric and Haar surface probability. Any triangle boundary made of three shortest great-circle arcs lies in a great two-sphere: the three vertices span at most a three-dimensional real subspace, and non-antipodal edges lie in that span. The compact Hausdorff closure of the boundary sets also lies in some great two-sphere and consists of unions of three curves of lengths at most $\pi$ each, by compactness of the Grassmannian and Arzel\`a--Ascoli of constant-speed segment parametrizations. Limit antipodal choices do not invalidate these two properties.
+
+Fix $r_0=1/100$. For such a boundary set $A$ let $D_A(p)=\dist(p,-A)$ in the sphere, and set $S_A=\{p:D_A(p)\geq r_0\}$. In the containing great $S^2$, the $r_0$-neighborhood of $-A$ cannot cover $S^2$. Each length-$\leq\pi$ arc or limiting curve can be covered by at most $\pi/r_0+2$ balls of radius $r_0$, so the tube is contained in caps of radius $2r_0$ of area at most $4\pi r_0^2$. Their sum for three arcs is at most $12\pi^2 r_0+24\pi r_0^2<4\pi$.
+
+Let $n$ be a unit normal to the containing great sphere. Every point other than $\pm n$ has form $p=\cos\theta\,q+\sin\theta\,n$ with $q\in S^2$ and $|\theta|<\pi/2$. If $p$ is safe, moving $\theta$ toward its corresponding pole (choose either sign if $\theta=0$) preserves safety: for $a\in -A$ its inner product with the moving point is $\cos\theta\langle q,a\rangle$, which, if nonnegative, decreases and becomes strictly below $\cos r_0$ on moving strictly toward the pole, while any negative inner product is automatically safe. Thus the strict safe part is dense in $S_A$. Choose $q\in S^2$ strictly outside the bad tube by the area bound; its paths to both poles are strictly safe. Hence $S_A$ is connected, as is the strict safe part.
+
+Define $\mu_A$ by density proportional to $\min(1,(D_A-r_0)_+)$ with respect to surface probability. Normalization is uniformly bounded below: caps of fixed radius $\pi/4$ about the perpendicular poles have $D_A\geq\pi/4$. The support is exactly $S_A$. If $A_j\to A$ in the Hausdorff metric, $D_{A_j}\to D_A$ uniformly, hence the probabilities converge in total variation. Their supports are Hausdorff-continuous because limit points of safe sets are safe, and the dense strictly safe points eventually remain safe. Lemma \ref{l:transport} supplies uniform $W_\infty$ continuity on the compact family. The assignment is equivariant under quaternionic left translation (which preserves the metric, Haar measure, and antipodal relation), though the relative normalization in the main construction already suffices.
+
+For a direct edge interpolation on $S^3$, use the normalized chord
+\[
+ E_t(p,q)=\frac{(1-t)p+tq}{\|(1-t)p+tq\|_2},\qquad 0\leq t\leq1.
+\]
+Its image is exactly the shorter arc, and the denominator is bounded below by $\|p+q\|_2/2$ for unit endpoints that are not antipodal. For independent Haar values, $\Prob(\|p+q\|_2\leq r)=O(r^3)$ from cap volume in $S^3$. With $r=h^{4/5}$ the union bound for the triangulations gives exceptional probability $O(h^{2/5})$. On good arrays normalized chord perturbation is $O_g(h/r)$ (use the elementary $2\|u-v\|/\|u\|$ bound on comparing nonzero normalized vectors). The cone normalized chords from safe anchors have denominator bounded below by $\sin(r_0/2)$ throughout. With the explicit laws and the same conditional product coupling proof in Section \ref{sec:poly}, all sup-norm displacement estimates follow directly. The compact-base approximation may in this case use normalized quaternionic barycentric interpolation. For $U(2)$, the determinant map to $C(X,S^1)$ is split by $a\mapsto\operatorname{diag}(a,1)$, with kernel $C(X,SU(2))$; extension permanence proves the same two-dimensional result without any winding assumption.
+
+\section{An independent Gaussian construction on a square or cylinder}\label{sec:gauss}
+We record a probabilistic route requiring no cut-locus geometry, valid for every compact connected matrix Lie group $K\subseteq U(d)$ on $[0,1]\times J$, where $J=[0,1]$ or $S^1$. The method is an alternative proof of these special cases and illustrates how a covariance-balanced interpolation eliminates a leading transverse error. It is not a periodic construction in both variables.
+
+\begin{proposition}\label{p:gauss}
+The based map group $\mathcal P=\{F\in C([0,1]\times J,K):F(0,x)=1\ \text{for all }x\}$ is amenable in the sup operator metric.
+\end{proposition}
+\begin{proof}
+Use an $\Ad(K)$-invariant Euclidean inner product on the real Lie algebra $\mathfrak k\subset\mathfrak u(d)$. The chosen Euclidean and matrix operator norms are equivalent in fixed dimension. Let $N$ be a large integer, $h=N^{-1}$, $x_i=ih$ the transverse nodes (indices modulo $N$ on the circle), $m=N^{10}$, $\Delta=m^{-1}$, $t_j=j\Delta$, $\sigma=N^{23/4}$ and $L=\sigma^2/m=N^{3/2}$. In particular
+\begin{equation}\label{e:params}
+ N/L\to0,\quad Lh^2\to0,\quad L^{3/2}/\sqrt m\to0.
+\end{equation}
+At each time $j$ independently choose standard isotropic Gaussian vectors $Z_{j,i}$ at transverse nodes plus two independent Gaussian vectors at each transverse edge, labeled by its left and right endpoints. All vectors are independent. At $x=x_i+hu$, $0\leq u\leq1$, use weights
+\[
+ w_-=1-u,\qquad w_+=u,\qquad w_{e,-}=w_{e,+}=\sqrt{u(1-u)}.
+\]
+Use $Z_{j,l}$ for the corresponding four vectors on an edge, with label position $x_l$ its associated endpoint for both node and edge copies. The periodic edge has a local lifted real coordinate. Then
+\begin{equation}\label{e:cov}
+ \sum_l w_l^2=1,\qquad \sum_l w_l^2(x_l-x)=0.
+\end{equation}
+The total squared weight at the two labels is respectively $1-u$ and $u$; ordinary node weights alone interpolate deterministic increments. Set $V_j(x)=\sigma\sum_l w_l Z_{j,l}$, continuous across nodes since edge weights vanish there. Starting at the constant identity define for $t\in[t_{j-1},t_j]$
+\[
+ F_N(t,x)=\exp((t-t_{j-1})V_j(x))F_N(t_{j-1},x).
+\]
+It is a continuous random map in $\mathcal P$ and depends continuously on the finite Gaussian array.
+
+Fix a smooth based $g\in\mathcal P$. Such maps are dense: approximate matrix entries by smooth functions, using the identity near $t=0$ and a smooth cutoff in a thin boundary strip (the given continuous $g$ is uniformly near the identity there), and project by a smooth tubular retraction. Smooth periodically in the circle variable. For large $m$ put $g_j=g(t_j,\cdot)$ and $a_j(x)=\log(g_j(x)g_{j-1}(x)^{-1})$ by the smooth local logarithm. The function and its first two transverse derivatives are $O_g(\Delta)$, by smoothness and the time increment estimate. Let $b_j(x)=(1-u)a_j(x_i)+u a_j(x_{i+1})$, so $\|b_j-a_j\|\leq C_g\Delta h^2$ and $\|b_j\|\leq C_g\Delta$. Define a coupled map $P_N$ with the same evolution but increments
+\[
+ R_j(x)=\sigma\sum_l w_l\Ad_{g_j(x_l)}Z_{j,l}+b_j(x)/\Delta.
+\]
+This is precisely the construction of $F_N$ with each original Gaussian rotated by its label-dependent orthogonal map and with only node Gaussians shifted by $a_j(x_i)/(\Delta\sigma)$. The total squared shift of all coordinates is at most $C_gmN/\sigma^2=O_g(N/L)$, and the product law of rotated vectors is unchanged. By the equal-covariance Gaussian relative entropy formula and Pinsker inequality the total variation distance of these two finite product laws tends to zero. The same holds after transformation to the random map, by pushforward.
+
+We show the stronger geometric coupling statement
+\begin{equation}\label{e:gausssup}
+ \sup_{t,x}\|P_N(t,x)-g(t,x)F_N(t,x)\|\to0\quad\text{in probability}.
+\end{equation}
+First fix $x$ and a time increment. Write
+\[
+ X=\Delta\sigma\sum_l w_l\Ad_{g_j(x)}Z_{j,l},\quad
+ Y=\Delta\sigma\sum_l w_l\Ad_{g_j(x_l)}Z_{j,l},\quad a=a_j(x),\ b=b_j(x).
+\]
+By \eqref{e:cov}, $X$ and $Y$ have the same centered isotropic Gaussian distribution with covariance $(\Delta\sigma)^2 I$. They need not be independent. For every fixed $p\geq1$, smoothness of $g_j$ and the bounded number of weights give
+\[
+ \E\|X-Y\|^p\leq C_{p,g}(\Delta\sigma h)^p,\qquad
+ \E(\|X\|+\|Y\|)^p\leq C_{p}(\Delta\sigma)^p.
+\]
+For the translated path $Q_j=g_j F_N(t_j,\cdot)$, the increment is $A_j=e^X e^a$, while for $P_N$ it is $B_j=e^{Y+b}$. In fact $g_je^{\Delta V_j}g_{j-1}^{-1}=e^Xe^a$, fixing the noncommutative order. Put $D_j=B_j^{-1}A_j=e^{-Y-b}e^Xe^a$. For skew-Hermitian $U,V$ the unitary exponential bound $\|e^U-e^V\|\leq\|U-V\|$ follows by differentiating $e^{(1-s)U}e^{sV}$ and integrating. Thus
+\begin{equation}\label{e:secondmoment}
+ \E\|D_j-I\|^p\leq C_{p,g}(\Delta\sigma h+\Delta)^p.
+\end{equation}
+
+To control the drift, expand $e^{-s(Y+b)}e^{sX}e^{sa}$ in $s$ to second order at zero. Its third derivative is bounded in operator norm by $(\|Y+b\|+\|X\|+\|a\|)^3$, as all intervening exponentials are unitary. At $s=1$ the expected remainder is $O_g((\Delta\sigma)^3+\Delta^3)$. The linear expected term $a-b$ is $O_g(\Delta h^2)$, deterministic quadratic terms are $O_g(\Delta^2)$, and the linear-noise cross terms vanish. Equality of the centered covariances and laws reduces the expected quadratic noise term to
+\begin{align*}
+ \E[(Y^2+X^2)/2-YX]&=\E[X^2-YX]\\
+ &=-(\Delta\sigma)^2\sum_l w_l^2\E\left[\bigl(\Ad_{g_j(x_l)}-\Ad_{g_j(x)}\bigr)Z\cdot \Ad_{g_j(x)}Z\right],
+\end{align*}
+with one standard Gaussian $Z$ in each expectation; cross-label terms vanish by independence. First-order Taylor expansion of the first adjoint operator in $x_l-x$, followed by the squared-weight barycenter identity in \eqref{e:cov}, cancels the linear transverse term. The remaining expectation is $O_g((\Delta\sigma)^2 h^2)$, so
+\begin{equation}\label{e:drift}
+ \|\E(D_j-I)\|\leq C_g(\Delta h^2+\Delta^2+(\Delta\sigma)^2h^2+(\Delta\sigma)^3).
+\end{equation}
+
+For fixed $x$ at grid times let $H_j=P_j^{-1}Q_j$, $H_0=I$, where $P_j=P_N(t_j,x)$ and $Q_j=g_j(x)F_N(t_j,x)$. Then
+\[
+ H_j-H_{j-1}=P_{j-1}^{-1}(D_j-I)P_{j-1}H_{j-1}.
+\]
+The time-$j$ Gaussian data are independent of the past. The drift sum of conditional means has norm uniformly bounded by $C_g(h^2+m^{-1}+Lh^2+L^{3/2}/\sqrt m)=o(1)$ by \eqref{e:params}, \eqref{e:drift}. Subtract the conditional means to get martingale differences $\xi_j$. The scalar discrete martingale maximal Burkholder--Davis--Gundy inequality, applied entrywise to real and imaginary parts, and finite-dimensional norm equivalence, for every $p\geq2$, give
+\begin{align}
+ \E\max_{k\leq m}\big\|\sum_{j\leq k}\xi_j\big\|^p
+ &\leq C_{p,d}\E\big(\sum_{j\leq m}\|\xi_j\|^2\big)^{p/2}\nonumber\\
+ &\leq C_{p,d}m^{p/2-1}\sum_{j\leq m}\E\|\xi_j\|^p\nonumber\\
+ &\leq C_{p,g,d}(\sqrt Lh+m^{-1/2})^p
+ =O_{p,g,d}(N^{-p/4}),\label{e:mart}
+\end{align}
+using \eqref{e:secondmoment} and Jensen. The bounds are uniform at every transverse point, but we still have to establish the spatial supremum.
+
+On each edge put $u=(1-\cos\theta)/2$, $0\leq\theta\leq\pi$, so all four weights are smooth Lipschitz in $\theta$, including the edge weights $\sin\theta/2$. With probability tending to one, all Gaussian vectors of the original array have Euclidean norm at most $N$: the number is $O(Nm)=O(N^{11})$, and each fixed-dimensional Gaussian tail is $O(e^{-cN^2})$. On this event the $\theta$-Lipschitz constants of $F_N,P_N,gF_N$, uniformly in time on each edge, are $O_g(\sigma N+1)=O_g(N^{27/4})$. Each time factor contributes at most $C_g\Delta(\sigma N+1)$ by its weight derivatives and the exponential estimate; telescoping unitary products and summing over the $m$ factors prove the assertion. The multiplier $g$ has bounded derivative. Take a $\theta$-net of spacing at most $N^{-8}$ on each edge, a total of $O(N^9)$ points. For any fixed positive tolerance, \eqref{e:mart}, the deterministic drift estimate and the union bound with $p=80$ show grid-time convergence in probability uniformly over the net, since $N^{9-20}\to0$. The gap estimate from the Lipschitz bound is $O_g(N^{27/4-8})\to0$, proving convergence at all transverse points and grid times. Within any time step, each of $P_N,F_N$ moves by at most $C_g\Delta(\sigma N+1)=o(1)$ on that event; the multiplier moves by $O_g(\Delta)$. This proves \eqref{e:gausssup}, with discarded probability tending to zero. All matrix values remain unitary so their differences are uniformly bounded even on discarded arrays.
+
+For every bounded uniformly continuous test $f$ on the based group, \eqref{e:gausssup} and the total variation comparison give $\E f(gF_N)-\E f(F_N)\to0$. Smooth density and bi-invariance yield this for arbitrary continuous based $g$. A weak-star cluster of the probability integrals is an invariant mean, proving the proposition.
+\end{proof}
+
+Evaluation at the initial slice, $C([0,1]\times J,K)\to C(J,K)$, is a continuous open surjection split by the time-independent map, with kernel $\mathcal P$. The target is amenable by the established one-dimensional path or loop theorem \cite{MM,Pestov} (also by the main proof above). Therefore the full square and cylinder groups are amenable. The Gaussian proof itself does not transfer by taking arbitrary closed subgroups, for instance to the kernel of a noncompact endpoint evaluation for periodic boundary conditions in both directions. Square/cylinder compact-subset cases of the original Gaussian route are now subsumed by Theorem \ref{t:main}. This distinguishes the two independent mechanisms rather than claiming the Gaussian method alone resolves the torus.
+
+\section*{Scope and research integrity}
+This establishes the norm case of the continuous gauge-group question for compact Hausdorff bases of covering dimension at most two, all compact Lie targets, and the two explicit operator-algebraic examples of \cite{AST}. Neither the full AST nuclear QTS conjecture, arbitrary subhomogeneous or approximately subhomogeneous algebras, nor higher-dimensional, nontrivial-bundle or smooth/Sobolev gauge groups are asserted. The co-compactness obstruction in the original classification argument \cite[Section~4.1]{AST} is not solved simply by Theorem \ref{t:main}. The generic proposal of using dense safe anchor clouds with shrinking clearance, without a uniform interpolation modulus, is insufficient; the fixed-clearance lemma resolves precisely that issue here. Earlier one-dimensional results, Crittenden's theorem, Weyl integration, and standard group-theoretic and stochastic tools are credited. We make no absolute priority claim.
+
+The author used AI assistance substantially in mathematical exploration and proof development, examination of the arguments, literature research and writing. This manuscript consolidates three private research routes, with an independent internal ordinary-proof readback; it has not undergone external peer review or end-to-end Lean formalization. No numerical or experimental claim is used in place of a mathematical argument.
+
+\begin{thebibliography}{99}
+\bibitem{AST} V. Alekseev, M. Schmidt and A. Thom, Amenability for unitary groups of $C^*$-algebras, \href{https://arxiv.org/abs/2305.13181v2}{arXiv:2305.13181v2}, 2024 (first version 2023); accepted for \emph{M\"unster J. Math.}, \href{https://www.uni-muenster.de/FB10/mjm/acc/mjm-Thom.pdf}{accepted manuscript}.
+\bibitem{CG} A. Carey and H. Grundling, On the problem of the amenability of the gauge group, \emph{Lett. Math. Phys.} \textbf{68} (2004), 113--120; \href{https://arxiv.org/abs/math-ph/0401031}{arXiv:math-ph/0401031}.
+\bibitem{Critt} R. Crittenden, Minimum and conjugate points in symmetric spaces, \emph{Canad. J. Math.} \textbf{14} (1962), 320--328, \href{https://doi.org/10.4153/CJM-1962-024-8}{DOI:10.4153/CJM-1962-024-8}.
+\bibitem{MM} M.-P. Malliavin and P. Malliavin, Integration on loop group III. Asymptotic Peter--Weyl orthogonality, \emph{J. Funct. Anal.} \textbf{108} (1992), 13--46.
+\bibitem{Pestov} V. G. Pestov, Amenability of finite energy path and loop groups, \emph{Groups Geom. Dyn.} \textbf{20} (2026), 749--769, \href{https://doi.org/10.4171/GGD/835}{DOI:10.4171/GGD/835}.
+\bibitem{ST} F. M. Schneider and A. Thom, On F\o lner sets in topological groups, \emph{Compos. Math.} \textbf{154} (2018), 1333--1361, \href{https://doi.org/10.1112/S0010437X1800708X}{DOI:10.1112/S0010437X1800708X}.
+\end{thebibliography}
+\end{document}

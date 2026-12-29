@@ -1,0 +1,257 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,url}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Mixed moments of real zero measures on polarized projective manifolds},pdfauthor={Zhen Wang},pdfsubject={Private candidate manuscript}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\cum}{\operatorname{cum}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\id}{\mathrm{Id}}
+\begin{document}
+\raggedbottom
+\title[Mixed moments of real zero measures]{Mixed moments of real zero measures on polarized projective manifolds}
+\author{Zhen Wang}
+\address{School of Mathematics,\newline China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026}
+\thanks{Private candidate manuscript for author and mathematical review; not submitted. See the introduction for precise attribution and scope.}
+\subjclass[2020]{60G57, 60F05, 14P25, 32L05, 60G60}
+\keywords{real algebraic zeros, mixed central moments, Kac--Rice formula, cumulants, Kergin interpolation, Bergman kernel}
+\begin{abstract}
+We give a global transfer argument for mixed central moments of real zero measures of Gaussian holomorphic sections on compact polarized real projective manifolds, with arbitrary compatible auxiliary bundles and continuous tests. Rescaled-chart Kergin interpolation controls collisions; exponential covariance decay and one distant split give an extensive bound for every fixed cumulant, hence mixed Wick asymptotics with the known covariance constant. The moment statement is that of Ancona--Letendre's Conjecture 1.16. The prior general total-volume assertion of Ancona and the prior fully written Kostlan result and Euclidean machinery of Ancona--Gass--Letendre--Stecconi are credited; the present proof details the inhomogeneous mixed-test transfer.
+\end{abstract}
+\maketitle
+
+\section{The model and result}
+Let \(X\) be a smooth compact complex projective manifold of complex dimension \(n\), with an antiholomorphic involution and nonempty real locus \(M\). Let \(L\) be a real holomorphic line bundle with compatible positive Hermitian metric and \(E\) a real holomorphic vector bundle of rank \(r\), \(1\le r\le n\), with a compatible Hermitian metric. We use the K\"ahler form \(\omega=iR^L/2\), with \(R^L\) the curvature of the Chern connection, and its induced real metric \(g\). The real Hilbert space of real global sections of \(E\otimes L^d\) has the \(L^2\) inner product from the Hermitian metrics and the volume \(\omega^n/n!\) on \(X\). Let \(s_d\) be standard Gaussian in that space. For all large \(d\) its real zero set is almost surely a smooth submanifold of \(M\) of codimension \(r\); we write \(\nu_d\) for its induced volume measure (simple counting measure for \(r=n\)). All test functions are real-valued. Put \(\nu_d(\phi)=\int_M\phi\,d\nu_d\).
+
+The known second-moment theorem of Letendre--Puchol \cite[Theorems 1.6 and 1.8]{LP} gives, for \(n\ge2\) and continuous \(\phi,\psi\),
+\begin{equation}\label{eq:variance}
+d^{-(r-n/2)}\Cov(\nu_d(\phi),\nu_d(\psi))
+ \longrightarrow \sigma_{n,r}^2\int_M\phi\psi\,dV_g ,
+\end{equation}
+with their universal positive constant \(\sigma_{n,r}^2\), including the counting-diagonal term when \(r=n\). The one-dimensional moment and covariance results are established by Ancona--Letendre \cite[Theorem 1.12]{AL}. In the present normalization their Conjecture 1.16, on p.~1669, asks for the mixed higher moments in the general projective model.
+
+\begin{theorem}\label{thm:moments}
+Under the preceding hypotheses, for every fixed integer \(p\ge3\) and all \(\phi_1,\ldots,\phi_p\in C(M,\R)\),
+\begin{align}
+ &\E\prod_{i=1}^{p}\big(\nu_d(\phi_i)-\E\nu_d(\phi_i)\big)\notag\\
+ &=d^{\frac p2(r-n/2)}\sigma_{n,r}^{p}
+   \sum_{\pi\in\mathcal P_2([p])}
+   \prod_{\{i,j\}\in\pi}\int_M\phi_i\phi_j\,dV_g
+    +o\big(d^{\frac p2(r-n/2)}\big), \label{eq:wick}
+\end{align}
+where \(\mathcal P_2([p])\) is the set of pair partitions, empty when \(p\) is odd. In particular the centered measures, tested against any finite family of continuous functions and rescaled by \(d^{n/4-r/2}\), converge in joint distribution to centered Gaussian variables with covariance \(\sigma_{n,r}^2\int_M\phi_i\phi_j\,dV_g\).
+\end{theorem}
+
+Here no homogeneity of \(X,E,L\), independence of bundle components globally, or connectedness of \(M\) is required. We prove the result for \(n\ge2\), with \(n=1\) credited to \cite{AL}. The distinction in priority is important. Ancona's habilitation memoir \cite[Theorem 1.5.6, pp.~14--15; conclusion of \S4.2, p.~50]{HDR} already attributes general unweighted volume moment asymptotics and a scalar central limit theorem to joint work with Gass, Letendre and Stecconi. Their later arXiv version \cite[Theorem 1.15]{AGLS} states the mixed moment consequence explicitly for homogeneous Kostlan systems on spheres, hence for the projective-space model after passing to even tests, and develops general Euclidean cumulant tools. We do not claim the first general scalar volume theorem, the first Kostlan theorem, or the discovery of these tools. The argument below makes the global, generally inhomogeneous bundle transfer for all mixed continuous tests explicit. It uses only the integrable local polynomial envelope and a single exponentially small distant split, rather than the stronger Euclidean graph estimates of \cite{AGLS}.
+
+Let \(R=\sqrt d\) and \(g_R=R^2g\) on \(M\). Write
+\[
+ W_d=R^{n-r}\nu_d
+\]
+for the induced zero measure in \(g_R\). The central estimate in our proof is the following.
+\begin{proposition}\label{prop:cum}
+For each fixed \(p\ge1\), there is a constant depending only on \(p\) and the geometric data such that for all sufficiently large \(d\) and bounded Borel real tests,
+\begin{equation}\label{eq:cum}
+ \left|\cum\big(W_d(\phi_1),\ldots,W_d(\phi_p)\big)\right|
+ \le C_p R^n\prod_{i=1}^p\|\phi_i\|_\infty .
+\end{equation}
+All moments occurring in this expression are finite.
+\end{proposition}
+The bounded-test formulation is used only for this estimate. The exact covariance limit \eqref{eq:variance} is used for continuous tests.
+
+\section{The scaled covariance}
+Use local real orthonormal frames of \(E,L\), and multiply the section components by \((\pi/d)^{n/2}\). This constant does not affect any zero measure. For a real point \(a\), denote by \(K_{d,a}(z,w)\) the covariance of these components in the normal chart \(z\mapsto\exp_a(z/R)\), with an orthonormal identification of the real tangent space with \(\R^n\). On every fixed bounded product of chart balls, uniformly in \(a\) and with all derivatives of any fixed finite order,
+\begin{equation}\label{eq:BF}
+ K_{d,a}(z,w)\ \longrightarrow\
+      \exp(-|z-w|^2/2)\id_r.
+\end{equation}
+Here and below chart radii are fixed before passing to sufficiently large \(d\). The covariance between two such charts has the pointwise derivative estimate
+\begin{equation}\label{eq:decay}
+ \big\|\partial_z^\alpha\partial_w^\beta
+       K_{d,a,b}(z,w)\big\|
+ \le C_{\alpha,\beta}\exp\big(-c R\dist_X(x,y)\big),
+\end{equation}
+
+where \(x=\exp_a(z/R)\) and \(y=\exp_b(w/R)\).
+
+For completeness, these are the following standard Bergman-kernel inputs with the normalization made explicit. Dai--Liu--Ma \cite[Theorem \(4.18'\), formula (4.120)]{DLM} give the full local expansion with arbitrary fixed mixed derivative order, uniformly in the base point. Their normalization of the curvature form is \(iR^L/(2\pi)\). The associated metric is \(g/\pi\); its real exponential map is unchanged on tangent vectors. The real tangent plane is Lagrangian (the involution is anti-symplectic), so the Gaussian model phase vanishes on it, and the amplitude factor from changing the complex volume is exactly \(\pi^{-n}\). With the \((\pi/d)^{n/2}\) field normalization this gives \eqref{eq:BF}. The normalization and the first finite set of derivative estimates also appear directly in Letendre--Puchol \cite[\S3, Theorem 3.3 and Proposition 3.4]{LP}. The arbitrary-order bound used here is from \cite{DLM}. Ma--Marinescu \cite[Theorem 0.1, formula (0.3)]{MM} give a pointwise covariant \(C^k\) estimate \(C_k d^{n+k/2}\exp(-c\sqrt d\,\dist_X)\). Compactness and positivity give their bounded-geometry and curvature assumptions, with the fixed auxiliary bundle \(E\); in the K\"ahler case the kernel in degree zero is the holomorphic Bergman kernel. Changing the fixed metric normalization changes only the constants. The \(d^{-n}\) covariance normalization and \(R^{-k}\) from chart differentiation give \eqref{eq:decay}.
+
+The complexification of an orthonormal real section basis is a complex orthonormal basis. Thus the covariance of the real standard Gaussian is exactly the restriction of the complex Bergman kernel, in real frames. The Chern connection preserves the real subbundles along \(M\); a local real unit frame of the real line bundle is parallel along \(M\) because the real line has rank one and the connection is metric. Hence the factor \(L^d\) introduces no extra ordinary differentiation cost in these frames. Smooth orthonormal frames of the fixed \(E\) and the normal coordinate maps have bounded derivatives before scaling on the compact manifold. Passing from covariant to ordinary derivatives of total order \(k\) in scaled coordinates takes bounded combinations of \(R^{-k}\) times covariant derivatives of orders at most \(k\). The estimates hold also in distinct charts.
+
+We use \(D_R(x,y)=R\dist_X(x,y)\) on \(M\). If \(X\) has several connected components, assign fixed positive separating distances between components using any extended compact metric; the section spaces on distinct components are orthogonal, so the cross-component covariance is zero. Within any bounded scaled cluster, the transitions between its rescaled normal charts converge along subsequences to affine Euclidean isometries. Indeed the centers have mutual distance \(O(R^{-1})\) and Taylor expansion of the smooth normal atlas gives vanishing nonlinear terms after scaling, uniformly in fixed scaled balls. Fiber coordinate changes of fixed \(E\) converge to constant orthogonal maps; line-frame changes are signs constant on connected local overlaps. Consequently the joint covariance in any such cluster is that of a single limiting Bargmann--Fock field with local coordinates and constant orthogonal frame changes, up to subsequence. We will use this observation to compare interpolation at several nearby clusters, including colliding nodes.
+
+\section{Uniform interpolation at collisions}
+Fix an integer \(p\ge1\), and let \(1\le q\le p\). In this section and the next we consider \(q\) distinct sites \(x_1,\ldots,x_q\) in \(M\). Choose a constant \(H>100p\) and put \(N=p(p-1)/2\). Among the \(N+1\) disjoint intervals
+\([H^j,H^{j+1})\), \(0\le j\le N\), at least one contains none of the pairwise distances \(D_R(x_i,x_j)\). Choose the first such interval and set \(\delta=H^j\). Form the partition \(\mathcal B\) of the labels by joining pairs of distance less than \(\delta\) and taking connected components. Each block has diameter at most \((p-1)\delta\), and distinct blocks have all inter-site distances at least \(H\delta\).
+
+Take a maximal \(1\)-separated net \(\mathcal N_R\) on \(M\) for the metric \(D_R\). For each block \(B\) choose the center nearest its least-labeled site, with a fixed tie rule. Use the rescaled normal chart of that center, with fixed orthonormal frames as in \S2. These choices can be made measurably: the net is finite and both the interval rule and the finite choice of centers are measurable. Coordinate sites \(z_i\), \(i\in B\), and their Euclidean convex hull lie in a fixed ball \(\mathcal D_p\), independent of \(R\). The smooth embedded geometry of compact \(M\) implies uniform equivalence of ambient and intrinsic distances sufficiently locally, with ratio tending to one as the radius tends to zero; the same holds for the normal coordinate chart. Thus, for all large \(R\), the physical image of the convex hull lies within \(4p\delta\) in \(D_R\) of the block's least-labeled site. Hulls of distinct blocks are separated by at least \((H-8p)\delta>0\). These uniform statements hold since the possible \(\delta\)'s form a fixed finite set.
+
+For \(B\in\mathcal B\) let \(\mathcal P_B\) be the Euclidean space of \(r\)-valued polynomials in \(n\) variables of degree at most \(2|B|-1\), with any fixed coefficient inner product. Let \(P_B\) be the Kergin interpolation polynomial of the normalized section components in the chart, using the list of all \(z_i\), \(i\in B\), each duplicated. By the Kergin theorem and its simplex-average formula \cite[Theorem 3.4, formula (3.1)]{AGLS}, the coefficients are linear combinations of averages of derivatives through order \(2|B|-1\) over the convex hull, with uniformly bounded coefficients on the fixed ball. The interpolation is the identity on \(\mathcal P_B\) and matches the actual value and full first derivative at every site. In particular, all coefficient functionals vary continuously in the node coordinates even when nodes collide. The tuple \(P=(P_B)_{B\in\mathcal B}\) is a centered Gaussian vector in \(\mathcal P=\bigoplus_B\mathcal P_B\); write its covariance as \(\Sigma\).
+
+\begin{lemma}\label{lem:ellipticity}
+There are \(0<a_p<b_p<\infty\) such that for all sufficiently large \(d\), every distinct-site tuple and its partition and charts as above,
+\begin{equation}\label{eq:elliptic}
+                 a_p I\le\Sigma\le b_p I .
+\end{equation}
+\end{lemma}
+\begin{proof}
+The upper bound follows from \eqref{eq:decay} and the coefficient formula. If a uniform eventual positive lower bound failed, there would be a sequence with \(d\to\infty\) and smallest eigenvalues tending to zero. Pass to subsequences to fix the block partition and \(\delta\), and to make the bounded coordinates converge. The finitely many chart centers split into equivalence classes of bounded scaled distance, with distances tending to infinity between classes. This follows by extracting a subsequence for every pair; transitivity follows from the triangle inequality. Between classes all polynomial covariance blocks tend to zero by \eqref{eq:decay}.
+
+Within a class, express the limiting interpolation functionals in one reference chart using the affine isometric and constant orthogonal changes described in \S2. The limiting kernel is that of \(r\) independent real Bargmann--Fock fields. The convex hulls belonging to different blocks in that class have positive separation even in the limit. Any tuple of desired coefficient polynomials in the block charts is obtained by applying the joint interpolation map to a smooth compactly supported vector field in the reference Euclidean chart: multiply each corresponding polynomial by a bump equal to one near its compact hull, with disjoint supports, and sum after transforming coordinates and frames. Interpolation depends only on derivatives on a hull and fixes polynomials, including with repeated nodes. Thus the joint map on smooth compactly supported fields is surjective.
+
+Any nonzero linear functional on the coefficient tuple therefore yields a nonzero compactly supported vector distribution \(T\) of finite order on the common Euclidean chart. Its variance on the Bargmann--Fock field is a positive constant times
+\[
+ \sum_{j=1}^r\int_{\R^n}
+          |\widehat T_j(\xi)|^2\exp(-|\xi|^2/2)\,d\xi .
+\]
+Indeed this is the Fourier representation of the stationary covariance; finite-order compact distributions have Fourier transforms with polynomial growth. Strict positivity of the spectral density and uniqueness of the Fourier transform imply that zero variance forces \(T=0\). Hence the limiting covariance on each class is positive definite. Continuity of the coefficient covariances at colliding nodes follows from their simplex-average description and \eqref{eq:BF} in the common chart. The entire limiting covariance is block diagonal across classes with positive definite blocks. This contradicts a vanishing smallest eigenvalue and proves \eqref{eq:elliptic}.
+\end{proof}
+
+For distinct sites, evaluation of values and first jets from each \(\mathcal P_B\) is surjective, by \cite[Corollary 3.8]{AGLS}. Consequently Lemma~\ref{lem:ellipticity} implies nondegeneracy of the actual joint values and first jets for every such tuple. At a single site this also proves almost sure transversality of the section: the evaluation map from the finite-dimensional parameter space of real sections onto the fiber at every point is surjective; universal evaluation is transverse to the zero section, and Sard's theorem applied to the zero manifold's projection to the parameter space proves transversality for almost every parameter. The Gaussian law is absolutely continuous there. Compactness then gives a smooth compact zero manifold, or a finite simple set at maximal codimension.
+
+\section{A locally integrable envelope for densities}
+For any nonempty subset \(I\) of the distinct labels, use the joint polynomial tuple in \S3. Its evaluation map \(\operatorname{Ev}_I:P\mapsto(P_{B(i)}(z_i))_{i\in I}\) is a surjective linear map. Let \(G_i\) be the matrix of the actual metric \(g_R\) in the chosen chart at \(z_i\). The physical nodal-volume density, with coordinate Lebesgue measure as reference, is
+\begin{equation}\label{eq:density}
+ \rho_I(\Sigma)=
+ \frac{1}{\Jac\operatorname{Ev}_I}
+ \int_{\ker \operatorname{Ev}_I}
+ f_{\Sigma}(P)\prod_{i\in I}J_i(DP_{B(i)}(z_i))\,dP ,
+\end{equation}
+where \(f_\Sigma\) is the centered Gaussian coefficient density and
+\[
+ J_i(A)=\sqrt{\det G_i}\sqrt{\det(A G_i^{-1}A^{\mathsf T})}.
+\]
+This is the Kac--Rice formula followed by the linear coarea formula in coefficient space, using exact interpolation of the first jets, not an approximation to the field. At \(r=n\) the metric factors cancel and \(J_i(A)=|\det A|\). The scaled metric matrices and their inverses are uniformly bounded on the fixed chart balls, so \(J_i(A)\) is at most a constant times the Euclidean normal Jacobian. The formula applies to any positive definite covariance in the coefficient space, in particular to block decouplings of \(\Sigma\). Set \(\rho_\varnothing=1\).
+
+Let \(\Sigma,\Sigma'\) lie in the elliptic range \eqref{eq:elliptic}. There is a fixed \(K>0\) such that for all coefficient vectors
+\begin{equation}\label{eq:comparegaussian}
+ f_\Sigma(P)\le C f_{KI}(P),\qquad
+ |f_\Sigma(P)-f_{\Sigma'}(P)|
+       \le C\|\Sigma-\Sigma'\| f_{KI}(P).
+\end{equation}
+The finite-dimensional Gaussian formula gives the first bound. For the second, differentiate its determinant and inverse along the line segment joining the matrices, using ellipticity to bound the derivative by a constant times
+\(\|\Sigma-\Sigma'\|(1+\|P\|^2)\exp(-c\|P\|^2)\), and enlarge \(K\) to absorb the polynomial factor. Constants can be chosen uniformly over the finitely many possible coefficient dimensions.
+
+For each block \(B\) and each subset \(A\) of its labels let \(\rho^0_{B,A}\) be the usual distinct-site Euclidean density of the standard Gaussian polynomial in \(\mathcal P_B\) at the indicated coordinates, with \(\rho^0_{B,\varnothing}=1\). Since \(KI\) is independent across blocks, and scaling a polynomial by a nonzero constant does not change its zeros, \eqref{eq:density}--\eqref{eq:comparegaussian} give
+\begin{align}
+ \rho_I(\Sigma)&\le C\prod_{B\in\mathcal B}\rho^0_{B,I\cap B},\notag\\
+ |\rho_I(\Sigma)-\rho_I(\Sigma')|
+ &\le C\|\Sigma-\Sigma'\|
+             \prod_{B\in\mathcal B}\rho^0_{B,I\cap B}.
+ \label{eq:envelope}
+\end{align}
+The potentially small evaluation coarea Jacobian is identical on both sides. In particular no inverse covariance of coalescing point evaluations is required for this comparison.
+
+Each reference density is locally integrable, with finite integral on the full product of the fixed ball \(\mathcal D_p\). For degree exactly \(2|A|-1\) this is the reference polynomial integrability established in Step 1 of \cite[Lemma 4.21]{AGLS}. For the larger degree \(2|B|-1\), apply Kergin interpolation to the standard polynomial using the duplicated sites in \(A\). This is a uniformly bounded projection onto the smaller degree space and is the identity when restricted to it. Therefore the induced covariance of the smaller coefficient vector is uniformly elliptic, since the projection has a bounded right inverse given by inclusion of that subspace. Use \eqref{eq:density} and the first bound in \eqref{eq:comparegaussian}, now with this smaller coefficient space and Euclidean metric, to dominate the density by a constant times the degree \(2|A|-1\) reference density. This proves integrability over the full product for every degree used. We have only finitely many label counts and degrees, so the local integrals are uniformly bounded by a constant depending on \(p\) and the original geometry. No claim about an anchored slice of a merely locally integrable density is needed.
+
+\section{Distant splits and summation over charts}
+At a distinct-site tuple let
+\begin{equation}\label{eq:connected}
+ F_q=\sum_{\mathcal J\in\Pi_q}
+        (-1)^{|\mathcal J|-1}(|\mathcal J|-1)!
+           \prod_{I\in\mathcal J}\rho_I(\Sigma),
+\end{equation}
+where \(\Pi_q\) is the set of partitions of the \(q\) labels. This is the connected density. The densities in every product have coordinate reference measures from the same assigned charts.
+
+\begin{lemma}\label{lem:localization}
+If \(D=\max_{i,j}D_R(x_i,x_j)\) (with \(D=0\) when \(q=1\)), then
+\begin{equation}\label{eq:diam}
+ |F_q|\le C_p e^{-c_pD}
+   \sum_{\mathcal J\in\Pi_q}
+       \prod_{I\in\mathcal J}\prod_{B\in\mathcal B}\rho^0_{B,I\cap B}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For bounded \(D\) use the first estimate of \eqref{eq:envelope}, increasing the constant. For sufficiently large \(D\), join pairs with distance \(<D/p\). A path with at most \(p-1\) edges cannot connect the diameter pair, by the triangle inequality. The graph is therefore disconnected, and each microscopic block \(B\) is contained in a component since \(\delta<D/p\) for suitably large \(D\). Split the components into two nonempty groups. All inter-group distances are at least \(D/p\); their interpolation hulls remain at distance at least \(D/p-C_p\). Delete the cross covariance between the two groups of polynomial coefficient blocks to obtain \(\Sigma'\). Both principal blocks satisfy the same elliptic bounds, hence so does \(\Sigma'\), while \eqref{eq:decay} and the interpolation coefficient formula yield
+\[
+              \|\Sigma-\Sigma'\|\le C e^{-c_p D}.
+\]
+
+In the decoupled coefficient model the two groups are independent. For every subset of labels the Kac--Rice densities thus factor across the split, including the physical factors. Consequently the connected density \eqref{eq:connected} is zero for \(\Sigma'\). One precise way to see this is to work in the commutative algebra with variables \(u_i\) satisfying \(u_i^2=0\). The multilinear density generating polynomial \(\sum_I\rho_I(\Sigma')\prod_{i\in I}u_i\) factors over the two groups. The coefficient of \(\prod_{i=1}^q u_i\) in its formal logarithm is \eqref{eq:connected}; it vanishes since the logarithm is the sum of the two logarithms. Now telescope each finite product in the difference between \eqref{eq:connected} at \(\Sigma\) and at \(\Sigma'\). Use both estimates in \eqref{eq:envelope} to obtain \eqref{eq:diam}.
+\end{proof}
+
+We integrate this estimate on the whole distinct-site configuration space by splitting it into the finitely many partitions \(\mathcal B\), choices of the interval threshold, and assignments of net centers to blocks. For a fixed assignment, all sites are in fixed scaled coordinate balls. In a product on the right of \eqref{eq:diam}, the nonempty sets \(I\cap B\) partition the coordinate variables. Enlarging the integration region to the full product of the balls, after separating the exponential factor as below, bounds that integral by a product of the local density integrals of \S4, which is uniformly finite.
+
+We justify the center summation. Uniform compact embedded geometry gives \(O(R^n)\) net centers and at most \(C(1+k)^n\) centers in any \(D_R\)-ball of radius \(k\) centered in \(M\). In fact sufficiently small disjoint scaled balls about separated centers each have induced scaled volume bounded below by a positive constant, while a larger ball has volume \(\le C(1+k)^n\). For radius \(k\le cR\) this follows from uniform local embedded graph charts for \(M\) and for larger \(k\) from the total scaled volume \(R^n\vol_g(M)\). This also applies across the separated components. Fix the first block \(B_0\) and write \(a_B\) for the assigned centers. Each center lies at distance at most one from the corresponding anchor site, so
+\[
+           D\ \ge\ \max_{B}D_R(a_B,a_{B_0})-2 .
+\]
+Choose \(a_{B_0}\) freely, then group all other center choices by the integer part \(k\) of the largest such distance. There are at most \(C(k+2)^{n(p-1)}\) choices for those other centers with maximum distance in \([k,k+1)\). The exponential in \eqref{eq:diam} is at most \(Ce^{-c_pk}\) there. After summing over the fixed number of partitions and interval choices, the bound for the total absolute connected-density integral is
+\begin{equation}\label{eq:globalsum}
+           C R^n\sum_{k\ge0} e^{-c_pk}(k+2)^{n(p-1)}
+                   \le C'_p R^n .
+\end{equation}
+The reference measures here are chart coordinate Lebesgue measures, the metric zero-volume factors having already been included in \eqref{eq:density}. The raw bound in \eqref{eq:envelope} without the exponential similarly ensures each fixed-\(R\) Kac--Rice integral of a nonnegative moment density is finite, using the finite number of center assignments. Thus Kac--Rice on configurations away from the physical diagonals extends to the full distinct-site configuration by monotone convergence for nonnegative tests. Signed bounded tests follow by domination. This proves the needed integrability without assuming in advance that all the random moments exist.
+
+\section{Actual cumulants and diagonal terms}
+For \(r<n\), the induced volume measure is almost surely nonatomic, so its product measures give zero mass to diagonals. The joint moments admit the distinct-site Kac--Rice formulas just proved, and the moment--cumulant expansion gives \eqref{eq:connected} integrated against \(\prod_i\phi_i(x_i)\) when \(q=p\). Bound \eqref{eq:globalsum} yields \eqref{eq:cum} directly.
+
+For \(r=n\), the random measure is counting measure and the actual equalities of repeated counting indices must not be discarded. Here is the precise identity. For each partition \(\mathcal K\in\Pi_p\), take \(q=|\mathcal K|\) distinct geometric sites indexed by its blocks, with test \(\phi_C=\prod_{i\in C}\phi_i\) on the site for block \(C\). Then
+\begin{equation}\label{eq:diag}
+ \cum\big(W_d(\phi_1),\ldots,W_d(\phi_p)\big)
+ =\sum_{\mathcal K\in\Pi_p}
+  \int_{\mathrm{Conf}_{\mathcal K}(M)}
+        \prod_{C\in\mathcal K}\phi_C(x_C)\,F_{|\mathcal K|},
+\end{equation}
+where each integral uses the physical density expressed in its coordinate reference measure (equivalently the corresponding density against the scaled Riemannian volume). To verify it, start with the joint cumulant expansion over an outer partition \(\pi\in\Pi_p\), which is a signed sum of products of genuine counting moments. In each moment factor expand by the actual equality partition of its indices. Together the equality blocks give a partition \(\mathcal K\le\pi\). For distinct factors the product of factorial moment densities is absolutely continuous in the full configuration variables before enforcing cross-factor distinctness; deleting those accidental cross diagonals changes no integral. Once \(\mathcal K\) is fixed, the outer partitions with \(\mathcal K\le\pi\) biject with the partitions of its \(q\) blocks and have the same cumulant coefficients. Summing them gives exactly the connected density \eqref{eq:connected}. This includes \(q=1\) genuinely repeated atoms. The local integrability already established for raw factorial densities makes all these finite manipulations legitimate. This proves \eqref{eq:diag}.
+
+Each term in \eqref{eq:diag} satisfies \eqref{eq:globalsum} with product of test sup norms bounded by \(\prod_i\|\phi_i\|_\infty\). The finite sum therefore proves \eqref{eq:cum} also in this case, completing the proof of Proposition~\ref{prop:cum}.
+
+\section{Wick asymptotics}
+For \(n\ge2\), put
+\[
+  Y_d(\phi)=R^{n/2-r}\big(\nu_d(\phi)-\E\nu_d(\phi)\big)
+           =R^{-n/2}\big(W_d(\phi)-\E W_d(\phi)\big).
+\]
+The first cumulant vanishes. By \eqref{eq:variance}, the second cumulant tends to
+\[
+ \sigma_{n,r}^2\int_M\phi\psi\,dV_g.
+\]
+By Proposition~\ref{prop:cum}, each fixed higher mixed cumulant tends to zero, with bound \(C_p R^{n(1-p/2)}\prod_i\|\phi_i\|_\infty\). The finite moment--cumulant inversion for any given \(p\) now leaves precisely the pair partitions in the limiting moment of the vector of \(Y_d\)'s, with zero sum when \(p\) is odd. Undoing the normalization yields \eqref{eq:wick}. In dimension \(n=1\) the assertion, including the covariance normalization, is \cite[Theorem 1.12]{AL}. This proves the mixed moments throughout the stated range.
+
+Finally for any finite family of tests and any real linear combination, the same moment convergence applies to that combination. The limiting one-dimensional Gaussian law is moment determinate, including the point mass when its variance is zero. The method of moments and the Cram\'er--Wold device give the stated finite-dimensional convergence. We have not assumed independence of the ensembles at different degrees. No distribution-space tightness assertion is needed here.
+
+\section*{Acknowledgments and disclosure}
+This private candidate manuscript was prepared from AI-assisted research notes. Large language models made substantial contributions to the mathematical exploration, proof development, literature searches, internal checking and drafting. The named author is responsible for assessing the arguments, attribution and publication decisions. Independent external peer review and formal verification have not been completed. In particular, the literature assessment is bounded and does not establish first priority for the moment theorem; the earlier unweighted all-model statement and the Euclidean interpolation and cumulant machinery are expressly credited.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{HDR}
+M. Ancona, \emph{Topology and geometry of random projective submanifolds},
+habilitation memoir (2025), \href{https://math.univ-cotedazur.fr/u/mancona/HDR.pdf}{author's manuscript}, Theorem 1.5.6 and \S4.2.
+\bibitem{AGLS}
+M. Ancona, L. Gass, T. Letendre and M. Stecconi,
+Zeros and critical points of Gaussian fields: cumulants asymptotics and limit theorems,
+\href{https://arxiv.org/abs/2501.10226}{arXiv:2501.10226v2} (2025).
+\bibitem{AL}
+M. Ancona and T. Letendre,
+Roots of Kostlan polynomials: moments, strong Law of Large Numbers and Central Limit Theorem,
+\emph{Ann. H. Lebesgue} \textbf{4} (2021), 1659--1703,
+\href{https://doi.org/10.5802/ahl.113}{doi:10.5802/ahl.113}.
+\bibitem{DLM}
+X. Dai, K. Liu and X. Ma,
+On the asymptotic expansion of Bergman kernel,
+\emph{J. Differential Geom.} \textbf{72} (2006), 1--41,
+\href{https://webusers.imj-prg.fr/~xiaonan.ma/mypubli/DLMjdg06.pdf}{author's PDF}.
+\bibitem{LP}
+T. Letendre and M. Puchol,
+Variance of the volume of random real algebraic submanifolds II,
+\emph{Indiana Univ. Math. J.} \textbf{68} (2019),
+\href{https://doi.org/10.1512/iumj.2019.68.7830}{doi:10.1512/iumj.2019.68.7830};
+\href{https://arxiv.org/abs/1707.09771}{arXiv:1707.09771}.
+\bibitem{MM}
+X. Ma and G. Marinescu,
+Exponential estimate for the asymptotics of Bergman kernels,
+\emph{Math. Ann.} \textbf{362} (2015), 1327--1347,
+\href{https://doi.org/10.1007/s00208-014-1137-0}{doi:10.1007/s00208-014-1137-0}.
+\end{thebibliography}
+\end{document}

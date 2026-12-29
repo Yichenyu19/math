@@ -1,0 +1,366 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\addtolength{\textheight}{22pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\logp}{\log^+}
+\title[Robust Littlewood lower bounds]{A robust logarithmic lower bound for sparse trigonometric polynomials with complex coefficients}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{29 December 2026}
+\subjclass[2020]{42A05, 42A16, 30C10, 30J99}
+\keywords{Littlewood inequality, complex coefficients, Mahler measure, outer functions, sparse trigonometric polynomial}
+\begin{document}
+\begin{abstract}
+We prove a logarithmic bound for sparse complex exponential sums, stable under $L^2$ perturbations. When the nonzero coefficients have modulus at least one and squared energy $E$, and the squared error is at most $\tau$, the bound is $\pi^{-1}\log^+(E/(1+\tau))-C$, with absolute $C$. The proof iterates the endpoint Mahler-measure inequality of Alsalem and uses a concave scalar function to preserve the bound across scales under perturbation. We also record an exact finite-polynomial consequence of Alsalem's weighted inverse-level inequality, with the weight $(j+1/2)^{-1}$ on the $j$th coefficient in frequency order, and show sharpness of its factor in the unrestricted weighted problem. The coefficient $1/\pi$ for the minimum-modulus logarithmic problem is not asserted to be optimal.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+All integrals and norms in this paper use normalized Haar measure on the circle $\TT=\{z\in\CC:|z|=1\}$; thus $\int h=(2\pi)^{-1}\int_0^{2\pi}h(e^{i\theta})\,d\theta$. Let
+\[
+ P(z)=\sum_{j=0}^{N-1}a_jz^{n_j},\qquad n_0<\cdots<n_{N-1},\quad
+ a_j\in\CC\setminus\{0\}.
+\]
+The frequencies are arbitrary integers. The classical Littlewood theorem is a lower bound $c\log N$ for $\norm{P}_1$ when all $|a_j|\geq1$ and $c>0$ is an absolute constant. It was established independently by Konyagin \cite{Kon} and McGehee, Pigno and Smith \cite{MPS}. The latter also proved a weighted lower bound with the order-of-frequency weights $1/(j+1)$. Stegeman \cite{Steg} improved the constant in the logarithmic inequality to $4/\pi^3$. The Dirichlet kernel shows that the asymptotic coefficient in the general problem cannot exceed $4/\pi^2$, which is conjectured to be optimal. We refer to the precise formulation and historical discussion in G\'omez-Serrano, Ortega-Cerd\`a and Tamura \cite[Conjecture 1.1]{GOT}.
+
+Recent improvements include several special classes. Bloom and Green \cite{BG} improved the constant for indicator coefficients; Alsalem \cite{Als1,Als2} then gave much stronger results for indicator sums, including the asserted exact all-$N$ extremal theorem. G\'omez-Serrano, Ortega-Cerd\`a and Tamura \cite[Theorems 1.2--1.3]{GOT} proved an extremal and weighted inequality for ordinary degree-$n$ polynomials with the specified hypotheses on every degree coefficient. Their extremal theorem assumes contiguous frequencies. Classical Hardy's inequality gives the coefficient $1/\pi$ for contiguous frequencies, with weights indexed by degree \cite[Remark 1.4]{GOT}; this is not the sparse-rank estimate. A recent working paper of Eriksson \cite{Erik} claims a general complex-coefficient asymptotic constant exceeding $0.2665$; its independent verification is not assumed here.
+
+Our main result gives a robust energy version of the coefficient-uniform logarithmic bound.
+\begin{theorem}\label{robust}
+Let $P$ be a finite trigonometric polynomial whose nonzero coefficients all have modulus at least one. Put
+\[
+ E=\sum_j|a_j|^2=\norm P_2^2,\qquad S=\sum_j|a_j|.
+\]
+If $h\in L^2(\TT)$ and $\tau\geq\norm{h-P}_2^2$, then
+\begin{equation}\label{main}
+ \pi\norm h_1\ \geq\
+       \logp\!\left(\frac{E}{1+\tau}\right)-11.
+\end{equation}
+Here $\logp x=\max(0,\log x)$ for $x>0$, with $\logp 0=0$. In particular for $h=P$ and $N\geq1$,
+\[
+ \norm P_1\geq\frac{1}{\pi}\log E-\frac{11}{\pi}
+      \geq\frac{1}{\pi}\log N-\frac{11}{\pi}.
+\]
+\end{theorem}
+
+The perturbation in Theorem~\ref{robust} is completely unrestricted in frequency and phase. Its strength is a coefficient-independent leading constant with an absolute additive error, even when the amplitudes grow and their energy is much larger than their number. The earlier low-constant robust inequality in Alsalem \cite[Proposition 2.8]{Als1} concerns approximation of integer coefficients on a half-line and has a different, weaker constant but a less restrictive approximation hypothesis. His Theorem 4.5 already gives a stronger robust bound, with coefficient $4/\pi^2$ and an additional structural term, for indicator coefficients. We do not subsume those distinct statements. Our proof uses his endpoint inequality \cite[Proposition 2.32]{Als1}, with a new choice of scale, an iteration down the support and a perturbation estimate.
+
+In addition, the weighted inverse-level inequality of Alsalem \cite[Lemma 2.34(ii)]{Als1}, originally stated for coefficient sequences with an eventual nonzero constant tail, has the following finite-polynomial consequence. We include it with its proof and sharpness, explicitly as a consequence of that public preprint's analytic tool rather than an independent solution of the original conjecture.
+\begin{corollary}[Finite form of Alsalem's weighted inequality]\label{weighted}
+For arbitrary finite $P$ with nonzero complex coefficients, ordered as above,
+\begin{equation}\label{half}
+ \pi\norm P_1\geq
+ \max\left\{
+   \sum_{j=0}^{N-1}\frac{|a_j|}{j+1/2},\
+   \sum_{j=0}^{N-1}\frac{|a_j|}{N-1-j+1/2}
+       \right\}.
+\end{equation}
+The factor $1/\pi$ multiplying the maximum in the equivalent lower bound for $\norm P_1$ is optimal when no minimum-modulus condition is imposed.
+\end{corollary}
+In \eqref{half} the weights depend on the rank of a nonzero coefficient, not on the actual degree. The sharpness of this weighted statement is distinct from the conjectured asymptotic coefficient $4/\pi^2$ for sums with all nonzero coefficients of modulus at least one.
+
+\section{The endpoint inequality}
+For a measurable $h\in L^2(\TT)$ and $t>0$ put
+\[
+ M_h(t)=\exp\left(\int\log(t^2+|h|^2)\right),\qquad
+ H_h(t)=t\log\frac{M_h(t)}{t^2}.
+\]
+The nonnegative function $H_h$ satisfies
+\begin{equation}\label{layer}
+ \int_0^\infty H_h(t)\frac{dt}{t}=\pi\norm h_1.
+\end{equation}
+Indeed for $x\geq0$, $\int_0^\infty\log(1+x^2/t^2)\,dt=\pi x$, by scaling and integration by parts (or differentiation in $x>0$). Tonelli's theorem gives \eqref{layer}. The normalization of circle measure is important for the stated coefficient.
+
+We use the following special case of Alsalem's Proposition~2.32 \cite{Als1}. We state only the precise case needed, and reproduce its short algebraic argument to clarify that no assumption about coefficient signs or integrality is involved.
+
+\begin{lemma}[Alsalem endpoint inequality]\label{endpoint}
+Let $p$ be a polynomial of degree $d\geq1$ with nonzero extreme coefficients $\alpha$ and $\beta$ at degrees $0$ and $d$. Write
+\[
+ A=|\alpha|,\quad B=|\beta|,\quad q=p-\alpha-\beta z^d .
+\]
+For $t>0$ select the unique $u\in(0,1)$ such that
+$t(1-u)=(A+B)\sqrt{u}$ and put $r^2=t^2(1-u)$. Then
+\begin{equation}\label{recurrence}
+ M_p(t)\geq Y(r;A,B)+uM_q(t),
+\end{equation}
+where
+\begin{equation}\label{Y}
+ Y(r;A,B)=\frac{r^2+A^2+B^2+
+      \sqrt{(r^2+A^2+B^2)^2-4A^2B^2}}{2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+This is the case of Proposition~2.32 in which its denominator polynomial is $1$, the two scale parameters coincide, and its constraint on $u$ is an equality. Here is a direct verification. Write $k=\alpha+\beta z^d$ and
+\[
+ p_1=q+\frac{k}{1-u},\qquad p_2=c_1+c_2 z^d
+\]
+with $c_1,c_2\in\CC$ chosen to satisfy
+\[
+ c_1\overline{c_2}=-\frac{u\alpha\overline{\beta}}{(1-u)^2},
+ \qquad |c_1|^2+|c_2|^2=\frac{2uAB}{(1-u)^2}.
+\]
+Such numbers exist by taking equal moduli and the prescribed phase difference. The constraint on $u$ gives the identity
+\[
+ \frac{r^2}{1-u}-\frac{u(A^2+B^2)}{(1-u)^2}
+       =\frac{2uAB}{(1-u)^2}.
+\]
+Expansion on the circle therefore gives
+\begin{equation}\label{square}
+ t^2+|p|^2
+ =u(t^2+|q|^2)+(1-u)(|p_1|^2+|p_2|^2).
+\end{equation}
+In detail, $(1-u)|p_2|^2=r^2-u|k|^2/(1-u)$, which cancels the surplus quadratic term of $p_1$.
+
+For a polynomial $v$ of degree at most $d$, write $v^\#(z)=z^d\overline{v(1/\overline z)}$, interpreted as a polynomial even at $z=0$. Form the analytic matrix
+\[
+ F(z)=
+ \begin{pmatrix}p_1(z)&p_2^\#(z)\\
+                 p_2(z)&-p_1^\#(z)\end{pmatrix}.
+\]
+On the circle it satisfies $F^*F=(|p_1|^2+|p_2|^2)I$. The mean log of this scalar is at least $\log\norm{F(0)}_{\rm op}^2$ by subharmonicity of the analytic matrix's log operator norm. Equivalently, fix unit vectors attaining the operator norm at zero, apply the scalar subharmonic inequality to the corresponding matrix coefficient, and use the norm bound on the circle.
+
+The trace of the positive matrix $(1-u)F(0)F(0)^*$ is $r^2+A^2+B^2$. Its determinant is $A^2B^2$, since
+\[
+ \det F(0)=-\frac{\alpha\overline\beta}{(1-u)^2}
+                       -c_1\overline{c_2}
+            =-\frac{\alpha\overline\beta}{1-u}.
+\]
+Its top eigenvalue is the number in \eqref{Y}. Finally the geometric mean of a sum of nonnegative functions is at least the sum of their geometric means. For positive functions this follows from Jensen's inequality for the convex function $(x,y)\mapsto\log(e^x+e^y)$ applied to their logarithms; a possible zero geometric mean is covered by monotonicity or a positive approximation. Apply this to \eqref{square} and the matrix bound to obtain \eqref{recurrence}.
+\end{proof}
+
+\section{Uniform scale estimates by peeling extreme terms}\label{scales}
+Suppose that the nonzero coefficients have modulus at least one. The following estimates are the key to obtaining the coefficient in Theorem~\ref{robust}.
+\begin{lemma}\label{scalebounds}
+If $P\ne0$, its coefficient sum $S$ and energy $E$ satisfy
+\begin{align}
+ H_P(t)&\geq 1-\frac{9}{t}-\left(\frac{t}{S}\right)^2
+                          &&(16\leq t\leq S),\label{low}\\
+ H_P(t)&\geq\frac{E}{2t} &&(t\geq S).\label{high}
+\end{align}
+The first interval may be empty.
+\end{lemma}
+\begin{proof}
+For $A,B\geq1$ as in Lemma~\ref{endpoint}, put $U=A^2+B^2$, $V=A^2B^2$. The larger root $Y$ of $Y^2-(r^2+U)Y+V=0$ satisfies $Y\geq\max(A^2,B^2)$. This follows by evaluating the quadratic at $\max(A^2,B^2)$, where its value is nonpositive. Consequently
+\begin{equation}\label{Ysource}
+ Y-r^2=U-V/Y\geq\max(A^2,B^2).
+\end{equation}
+For $t\geq8$ we claim the stronger scale-sensitive estimate
+\begin{equation}\label{source}
+ Y-r^2\geq(1-8/t)t(1-u).
+\end{equation}
+If $\max(A,B)\geq2$, then $\max(A,B)^2\geq A+B\geq t(1-u)$, proving the assertion from \eqref{Ysource}. If $1\leq A,B\leq2$, the solution of the constraint is
+\[
+ u=\exp\bigl(-2\asinh((A+B)/(2t))\bigr),
+\]
+so $\sqrt u\geq1/2$ when $t\geq8$. Then $r^2=t(A+B)\sqrt u\geq t$. By \eqref{Ysource}, $Y\geq r^2$, and
+\[
+ Y-r^2=U-\frac{V}{Y}
+   \geq A+B-\frac{16}{t}
+   \geq (1-8/t)(A+B)
+   \geq (1-8/t)t(1-u).
+\]
+Here $A+B\geq2$, and the final multiplier is nonnegative. This proves \eqref{source} for all permitted amplitudes.
+
+Every Laurent polynomial can be shifted by a monomial to have its least frequency zero, with no change in its boundary modulus. Apply Lemma~\ref{endpoint} successively to the two extreme nonzero coefficients of the remaining polynomial, shifting at each step if necessary. Subtracting $t^2$ from \eqref{recurrence} and using \eqref{source}, each step yields
+\begin{equation}\label{peel}
+ M_p(t)-t^2\geq(1-8/t)t(1-u)+u(M_q(t)-t^2).
+\end{equation}
+A final monomial of modulus $A\geq1$ is handled by taking the same parameter with $B=0$: directly $M_p(t)-t^2=A^2\geq A\geq t(1-u)$, and $q=0$ in \eqref{peel}. The empty polynomial has $M_0(t)=t^2$.
+
+Write $S_i$ for the sum of the amplitudes removed at step $i$, so that $\sum_i S_i=S$. The weights in \eqref{peel} telescope, giving
+\[
+ M_P(t)-t^2\geq (1-8/t)t\left(1-\prod_i u_i\right),
+       \qquad u_i=\exp\bigl(-2\asinh(S_i/(2t))\bigr).
+\]
+The function $\asinh$ is nonnegative, concave on $[0,\infty)$, and zero at zero, hence subadditive. Also $\exp(\asinh x)=x+\sqrt{1+x^2}\geq2x$ for $x>0$. These two facts give
+\begin{equation}\label{product}
+ \prod_i u_i\leq \exp\bigl(-2\asinh(S/(2t))\bigr)
+                          \leq(t/S)^2.
+\end{equation}
+For $16\leq t\leq S$, set $b=(1-8/t)(1-\prod_i u_i)$, with $0\leq b\leq1$. The preceding inequality implies $M_P(t)/t^2\geq1+b/t$. Using $\log(1+x)\geq x-x^2/2$ for $x\geq0$, we have
+\[
+ H_P(t)\geq b-\frac{b^2}{2t}
+       \geq1-\frac{9}{t}-(t/S)^2.
+\]
+This proves \eqref{low}. For the other estimate, when $t\geq S$, the pointwise ratio $|P|^2/t^2$ is at most one. Therefore $\log(1+x)\geq x/2$ on this range and Parseval give
+\[
+ H_P(t)=t\int\log(1+|P|^2/t^2)\geq\frac{E}{2t}.
+\]
+\end{proof}
+
+The estimate \eqref{low} supplies a scale plateau of height one up to the coefficient sum. The energy tail \eqref{high} is useful when that sum is substantially smaller than the energy, which can occur for large coefficient moduli. This is why no assumption of bounded amplitudes is needed.
+
+\section{Stability under arbitrary perturbations}
+For $x\geq0$ let
+\[
+ \psi(x)=\sqrt{\log(1+x^2)}.
+\]
+It is increasing, vanishes at zero, and is concave. For $x>0$ the sign of its second derivative is the sign of
+$(1-x^2)\log(1+x^2)-x^2$, which is nonpositive: on $[0,1]$ use $\log(1+x^2)\leq x^2$, and on $[1,\infty)$ the assertion is immediate. Concavity and the zero value imply subadditivity. Thus $|P|\leq|h|+|P-h|$ and Minkowski's inequality in $L^2$ give, for every $t>0$,
+\begin{equation}\label{triangle}
+ \sqrt{H_P(t)}\leq\sqrt{H_h(t)}+
+       \sqrt{H_{P-h}(t)}
+ \leq\sqrt{H_h(t)}+\sqrt{\tau/t}.
+\end{equation}
+The last inequality uses $\log(1+x^2)\leq x^2$. It is the scale-sensitive estimate that controls the unrestricted error.
+
+We now prove Theorem~\ref{robust}; the zero polynomial case is immediate. Since $|a_j|\geq1$ on the support, we have $E\geq S\geq1$. Set $\ell=\max(16,1+\tau)$. For $\ell\leq t\leq S$, let
+\[
+ b(t)=\max\{0,1-9/t-(t/S)^2\}.
+\]
+By Lemma~\ref{scalebounds}, $H_P(t)\geq b(t)$ and $0\leq b(t)\leq1$. For $0\leq b\leq1$ and $d\geq0$ we have $(\sqrt b-d)_+^2\geq b-2d$: if $\sqrt b\geq d$, expand the square; otherwise $b-2d\leq0$. Applying this to \eqref{triangle} yields
+\[
+ H_h(t)\geq 1-\frac{9}{t}
+              -\left(\frac{t}{S}\right)^2-2\sqrt{\tau/t}.
+\]
+The three error terms have integrals against $dt/t$ on $[\ell,S]$ bounded respectively by $9/16$, $1/2$, and $4$, whenever the interval is nonempty. Their sum is less than six. Accordingly, treating the interval as empty when $\ell>S$,
+\begin{equation}\label{lowintegral}
+ \int_{[\ell,S]} H_h(t)\frac{dt}{t}
+                 \geq\logp(S/\ell)-6.
+\end{equation}
+
+If $\tau>E/8$, the logarithm in \eqref{main} is at most $\log8$, so the desired estimate is immediate. Otherwise, for $t\geq S$ the second estimate of Lemma~\ref{scalebounds} and \eqref{triangle} give
+\[
+ \sqrt{H_h(t)}\geq\sqrt{\frac{E}{2t}}-\sqrt{\frac{\tau}{t}}
+               \geq\frac12\sqrt{\frac{E}{2t}}.
+\]
+Use this on $t\geq\max(S,\ell)$, disjoint from the first integration interval except for a possible endpoint:
+\begin{equation}\label{tailintegral}
+ \int_{\max(S,\ell)}^\infty H_h(t)\frac{dt}{t}
+                  \geq\frac{E}{8\max(S,\ell)}.
+\end{equation}
+
+For any $x>0$ the minimum of $x/8-\log x$ is $1-\log8$, so
+$x/8\geq\log x-2$. If $\ell\leq S$, summing \eqref{lowintegral} and \eqref{tailintegral} and using this inequality with $x=E/S$ gives
+\[
+ \int_0^\infty H_h(t)\frac{dt}{t}
+           \geq\log(E/\ell)-8.
+\]
+The logarithm in this case is nonnegative because $E\geq S\geq\ell$. If $\ell>S$, the tail bound alone implies at least $\logp(E/\ell)-2$ (nonnegativity suffices if $E/\ell<1$). Thus in either case the integral is at least $\logp(E/\ell)-8$. Since $\ell/(1+\tau)\leq16$, the logarithm loses at most $\log16<3$ in passing to the scale $1+\tau$. Formula \eqref{layer} gives \eqref{main}, completing the proof.
+
+\section{Finite weighted consequence and its sharp factor}
+We give the no-pole finite case of Alsalem's Lemma 2.34(ii) \cite{Als1} for completeness. This case also follows directly from his stated eventually-constant-tail result by taking the added nonzero tail amplitude to zero: for fixed $t>0$, the quantities
+\[
+ \int\log\left(1+\frac{|P(z)+\epsilon z^m/(1-z)|^2}{t^2}\right)
+\]
+converge by dominated convergence to their finite-polynomial counterpart as $\epsilon\to0$, where $m>n_{N-1}$. The same domination applies at the positive levels $t_\epsilon=\sqrt p(\sigma+\epsilon p^N/(1-p))$ tending to $\sqrt p\,\sigma$, where $\sigma=\sum_{j<N}|a_j|p^j$ and $\epsilon>0$. Lemma 2.34(ii) gives a lower bound $-\log p$ at each $t_\epsilon$, hence also at the limiting level for $P$. We spell out the elementary finite factorization instead.
+
+For nonzero $P$, write
+\[
+ L(t)=\int\log(1+|P|^2/t^2),\quad
+ L(t_P(p))=-\log p\quad(0<p<1).
+\]
+The function $L$ is continuous and strictly decreasing from infinity to zero; this follows by dominated convergence at positive $t$ and at infinity, and monotone convergence as $t\downarrow0$ since $P$ is nonzero almost everywhere. Thus the inverse-level parameter $t_P(p)$ is well-defined. Shift to $n_0=0$, and fix $p\in(0,1)$. Put
+\[
+ \sigma=\sum_{j=0}^{N-1}|a_j|p^j,\qquad t=\sqrt p\,\sigma.
+\]
+By the Fej\'er--Riesz theorem there is a polynomial $V$, with $V(0)>0$ and no zeros in the open unit disk, such that
+\[
+ 1+|P|^2/t^2=|V|^2
+\]
+on the circle. The left-hand side is strictly positive, so there are no zeros on the circle either. Define $q=1/V=\sum_{k\geq0}q_kz^k$; it is analytic past the closed disk and $q_0>0$. Jensen's formula and integration of the factorization give
+\begin{equation}\label{outer}
+ L(t)=-2\log q_0,\qquad
+       \norm q_2^2+t^{-2}\norm{qP}_2^2=1 .
+\end{equation}
+
+The coefficient of $qP$ at frequency $n_i$ is
+\[
+ c_i=a_iq_0+\sum_{j<i}a_jq_{n_i-n_j}.
+\]
+Multiply by $p^i\overline{a_i}/|a_i|$ and sum over $i$. The first weighted sum of the $c_i$ has modulus at most $\norm{qP}_2/\sqrt{1-p^2}$ by Cauchy--Schwarz and Parseval, since the $n_i$ are distinct. For each fixed $j$, the positive differences $n_i-n_j$, $i>j$, are distinct. Thus the contribution of its remaining terms has modulus at most
+\[
+ \frac{|a_j|p^{j+1}}{\sqrt{1-p^2}}
+       \sqrt{\norm q_2^2-q_0^2}.
+\]
+Summing and using Cauchy--Schwarz once more with \eqref{outer} gives
+\begin{align*}
+ q_0\sigma\sqrt{1-p^2}
+ &\leq \norm{qP}_2+p\sigma\sqrt{\norm q_2^2-q_0^2}\\
+ &\leq \sqrt{(t^2+p^2\sigma^2)(1-q_0^2)}.
+\end{align*}
+As $t^2=p\sigma^2$, squaring and rearranging yields $q_0^2\leq p$. Hence $L(t)\geq-\log p$ and, by its monotonicity,
+\begin{equation}\label{inverselevel}
+ t_P(p)\geq\sqrt p\sum_{j=0}^{N-1}|a_j|p^j.
+\end{equation}
+The measure of the interval $\{t:L(t)>u\}$ is $t_P(e^{-u})$. Integrating by layers and using \eqref{layer} and \eqref{inverselevel} therefore yields
+\[
+ \pi\norm P_1
+   =\int_0^\infty L(t)\,dt
+   =\int_0^1 t_P(p)\frac{dp}{p}
+   \geq\sum_{j=0}^{N-1}\frac{|a_j|}{j+1/2}.
+\]
+Reflection of the circle variable and monomial translation reverse the order of frequencies and preserve the norm. This proves \eqref{half}.
+
+\subsection*{Sharpness in the unrestricted weighted inequality}
+For $0<r<1$ consider the finite geometric sum
+$P_{r,N}(z)=\sum_{j=0}^{N-1}r^j z^j$. Let $r\uparrow1$ and choose, for example, $N=\lceil(1-r)^{-3}\rceil$. The tail has uniform norm at most $r^N/(1-r)=o(1)$. Also
+\[
+ \sum_{j=0}^{N-1}\frac{r^j}{j+1/2}
+       =\log\frac{1}{1-r}+O(1).
+\]
+Indeed the difference from the ordinary logarithmic series
+$\sum_{j\geq1}r^j/j$ is bounded absolutely, including the omitted tail. To evaluate the norm, write $\delta=1-r$ and use
+\[
+ |1-re^{i\theta}|^2=\delta^2+4r\sin^2(\theta/2).
+\]
+On a fixed small neighborhood of zero, this denominator squared differs from $\delta^2+\theta^2$ by $O(\delta\theta^2+\theta^4)$ and is comparable to it. Thus the difference of the reciprocal square-root integrands is bounded by a constant times
+$\delta/\sqrt{\delta^2+\theta^2}+|\theta|$, whose integral is bounded uniformly. Away from zero the integrand is bounded. Normalized integration gives
+\[
+ \norm{(1-rz)^{-1}}_1
+    =\frac{1}{\pi}\log\frac1{1-r}+O(1).
+\]
+The same holds for $\norm{P_{r,N}}_1$ by the uniform tail bound. The weighted sum above and this norm show that no larger factor than $1/\pi$ can hold in \eqref{half}; using the maximum over the two orders cannot improve this factor since it is at least the displayed weighted sum. The very small coefficients near the end of this example violate the minimum-modulus condition of Theorem~\ref{robust}. Accordingly this argument does not determine the asymptotically optimal coefficient in the original minimum-modulus problem.
+
+\section*{AI assistance}
+AI systems were used substantially in developing, checking, organizing, and typesetting the mathematical arguments in this manuscript. The author is responsible for its content. The arguments use and explicitly credit the analytic techniques of the cited work, and have not received external peer review or end-to-end formal verification.
+
+\begin{thebibliography}{99}
+\bibitem{Als1}
+A.~E. Alsalem, \emph{A proof of the inverse and strong Littlewood conjectures},
+2026, \href{https://arxiv.org/abs/2612.03970}{arXiv:2612.03970v2}.
+
+\bibitem{Als2}
+A.~E. Alsalem, \emph{The strong Littlewood conjecture for every $N$ and a simpler inverse theorem},
+2026, \href{https://arxiv.org/abs/2612.39753}{arXiv:2612.39753v1}.
+
+\bibitem{BG}
+T.~F. Bloom and B. Green, \emph{Remarks on the inverse Littlewood conjecture},
+Quart. J. Math. \textbf{77} (2026), 541--552. \href{https://arxiv.org/abs/2602.16482}{arXiv:2602.16482v2}.
+
+\bibitem{Erik}
+L. Eriksson, \emph{Improved constants in Littlewood's $L^1$ conjecture via exact $H^2$ outer-product telescoping and coupled multi-scale duality},
+unscreened working paper ARR-2026-4AAGZTPTKX9FV806, v2, 10 December 2026.
+\href{https://airr.science/papers/ARR-2026-4AAGZTPTKX9FV806/versions/v2/}{Working paper}.
+
+\bibitem{GOT}
+J. G\'omez-Serrano, J. Ortega-Cerd\`a, and Z. Tamura,
+\emph{A weighted $L^1$ lower bound for polynomials},
+2026, \href{https://arxiv.org/abs/2612.11148}{arXiv:2612.11148v1}.
+
+\bibitem{Kon}
+S.~V. Konyagin, \emph{On a problem of Littlewood},
+Math. USSR-Izv. \textbf{18} (1982), 205--225; Russian original 1981.
+
+\bibitem{MPS}
+O.~C. McGehee, L. Pigno, and B. Smith,
+\emph{Hardy's inequality and the $L^1$ norm of exponential sums},
+Ann. of Math. \textbf{113} (1981), 613--618.
+
+\bibitem{Steg}
+J.~D. Stegeman, \emph{On the constant in the Littlewood problem},
+Math. Ann. \textbf{261} (1982), 51--54.
+\end{thebibliography}
+\end{document}
