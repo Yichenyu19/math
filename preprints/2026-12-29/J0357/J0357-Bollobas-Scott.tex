@@ -1,0 +1,206 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\title[A counterexample to a mixed-hypergraph partition conjecture]{A counterexample to a mixed-hypergraph partition conjecture of Bollob\'as and Scott}
+\author{Zhen Wang}
+\address{School of Mathematics, \newline China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{05C65, 05C35, 05D40}
+\keywords{Judicious partition, mixed hypergraph, bottleneck bipartition, probabilistic method}
+\thanks{Private candidate manuscript for author and mathematical review; not submitted.}
+\hypersetup{pdftitle={A counterexample to a mixed-hypergraph partition conjecture of Bollobas and Scott},pdfauthor={Zhen Wang},pdfsubject={Private mathematical candidate manuscript},pdfkeywords={Judicious partitions, mixed hypergraphs}}
+\begin{document}
+\begin{abstract}
+In 2002 Bollob\'as and Scott proposed an asymptotic lower bound on the number of edges met by each part of a bipartition of a mixed hypergraph. We give a family of simple unweighted counterexamples with edges only of sizes three and six. In every bipartition one class induces at least $m_3/8+m_6/64+(m_3+m_6)/80000$ edges, where $m_i$ counts edges of size $i$. Thus the proposed bound fails by a fixed positive proportion of the total number of edges. The construction combines a complete triple star at one distinguished vertex with a sparse family of six-edges that has a uniform counting estimate on every vertex subset.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $H=(V,E)$ be a finite simple hypergraph of nonempty edges, with rank (maximum edge size) $r$. Write $m_j=|\{A\in E:|A|=j\}|$ and $m=\sum_jm_j$. For $X\subseteq V$, let
+\[
+       e_H(X)=|\{A\in E:A\subseteq X\}|,\qquad
+       d_H(X)=|\{A\in E:A\cap X\ne\varnothing\}|.
+\]
+A partition of $V$ into $X$ and $Y$ satisfies the identities
+\[
+                    d_H(X)=m-e_H(Y),\qquad
+                    d_H(Y)=m-e_H(X).
+\]
+Meeting many edges in both parts is thus equivalent to inducing few edges in both.
+
+In Section 3 of their 2002 paper \cite[Eq.~(19), p.~16 of the authors' manuscript]{bs2002}, Bollob\'as and Scott proposed that, for fixed maximum edge size $r$, every mixed hypergraph should admit a bipartition in which each class meets at least
+\begin{equation}\label{eq:original}
+               \sum_{j=1}^r(1-2^{-j})m_j+o(m)
+\end{equation}
+edges as $m\to\infty$. In terms of induced edges, the conjectured bound is equivalently
+\begin{equation}\label{eq:target}
+    \max(e_H(X),e_H(Y))\le \sum_{j=1}^r 2^{-j}m_j+o(m).
+\end{equation}
+The little-$o$ term allows a sublinear error for fixed $r$. A random partition gives the conjectured main term for each expected count, but not necessarily both counts simultaneously.
+
+Recent work of Lin and Zeng \cite[Conjecture 1.4 and Corollary 1.6]{linzeng} restates the problem in the form \eqref{eq:original} and proves the inequality for ranks at most three. At general fixed rank, Hu and Xu \cite[Theorem 1.4 and Remark 1]{huxu} find a bipartition with one induced count bounded by $\sum_j2^{-j}m_j$ and the other bounded by this sum plus $\Delta(H)/2$, where $\Delta(H)$ is the maximum degree. In particular, this proves the conjectured asymptotic bound for $\Delta(H)=o(m)$.
+
+We give a counterexample at rank six.
+
+\begin{theorem}\label{thm:main}
+For all sufficiently large integers $N$, there is a simple unweighted hypergraph $H_N$ on $N+1$ vertices, whose edges have sizes three and six only, such that every bipartition $V(H_N)=X\sqcup Y$ satisfies
+\begin{equation}\label{eq:main}
+ \max(e_{H_N}(X),e_{H_N}(Y))\ge
+              \frac{m_3}{8}+\frac{m_6}{64}
+                              +\frac{m_3+m_6}{80000}.
+\end{equation}
+Moreover, no edge properly contains another edge of $H_N$.
+\end{theorem}
+
+The term $m/80000$ is a genuine linear obstruction. We do not claim that six is the smallest counterexample rank.
+
+\section{Construction}
+
+Let $V_N$ be a set of $N$ vertices, and let $h$ be one additional vertex. We first include all triples of the form $\{h,u,v\}$ with distinct $u,v\in V_N$. Call these the star edges. Their total number is
+\[
+                     m_3=\bin N2.
+\]
+Fix the constant
+\[
+           g=\frac{771561}{8000000}\quad(0<g<1),
+              \qquad M=\left\lceil\frac{\bin N2}{g}\right\rceil.
+\]
+We add $M$ distinct six-edges entirely in $V_N$, with a uniform counting estimate on every subset.
+
+\begin{lemma}\label{lem:random}
+For all sufficiently large integers $N$ there exists a family $\mathcal A_N$ of exactly $M$ distinct six-element subsets of $V_N$ such that, for every $U\subseteq V_N$,
+\begin{equation}\label{eq:uniform}
+ \left|\frac{|\{A\in\mathcal A_N:A\subseteq U\}|}{M}
+                      -\left(\frac{|U|}{N}\right)^6\right|
+                  \le N^{-1/4}+\frac{15}{N}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Sample $M$ six-element subsets of $V_N$ independently and uniformly, allowing repetitions at first. For any fixed $U$, the number sampled that lie entirely in $U$ is a sum of independent Bernoulli variables with common mean
+\[
+         q_U=\frac{\bin{|U|}{6}}{\bin N6},
+\]
+where the numerator is understood as zero when $|U|<6$. By Hoeffding's inequality \cite{hoeffding}, the probability that the empirical fraction differs from $q_U$ by more than $N^{-1/4}$ is at most
+\[
+                         2\exp(-2MN^{-1/2}).
+\]
+There are $2^N$ possible subsets $U$. Since $M=\Theta(N^2)$, a union bound gives a probability at most
+\[
+                    2^{N+1}\exp(-2MN^{-1/2})=o(1)
+\]
+that the inequality fails for even one of these subsets.
+
+The probability of a repeated sample among the $M$ independent choices is at most
+\[
+                   \bin M2\bigg/\bin N6=O(N^{-2}).
+\]
+Consequently some outcome satisfies all subset estimates and has no repetitions, giving precisely $M$ distinct six-edges.
+
+It remains to compare $q_U$ and $(|U|/N)^6$ uniformly. Make six independent uniform draws of individual vertices of $V_N$, and let $D$ denote the event that all six draws are distinct. Conditional on $D$, the unordered sampled set is uniform among the six-subsets of $V_N$. Let $B$ be the event that all six draws belong to $U$. Then $\Prob(B)=(|U|/N)^6$ and $\Prob(B\mid D)=q_U$. The law of total probability gives
+\[
+           |\Prob(B\mid D)-\Prob(B)|\le\Prob(D^c)
+                        \le \bin62/N.
+\]
+This proves \eqref{eq:uniform}.
+\end{proof}
+
+Choose such a family $\mathcal A_N$ and form $H_N$ by adjoining it to the star edges. Let $e_6(U)=|\{A\in\mathcal A_N:A\subseteq U\}|$. In particular $m_6=M$, and \eqref{eq:uniform} says
+\begin{equation}\label{eq:approx}
+   \frac{e_6(U)}{M}=\left(\frac{|U|}{N}\right)^6+o(1),
+\end{equation}
+where the error tends to zero uniformly over all subsets. All edges in $H_N$ are distinct. The star triples contain $h$ whereas no six-edge does; hence the additional conclusion about proper containment in Theorem~\ref{thm:main} holds as well.
+
+\section{The obstruction for every bipartition}
+
+Take any bipartition and designate by $X$ the class containing $h$. Write $U=X\setminus\{h\}$, $p=|U|/N$, and $Y=V_N\setminus U$. The two induced counts are given exactly by
+\[
+                e_{H_N}(X)=\bin{|U|}{2}+e_6(U),
+                \qquad e_{H_N}(Y)=e_6(Y).
+\]
+The same argument using two independent draws in place of six gives
+\[
+            \left|\frac{\bin{|U|}{2}}{\bin N2}-p^2\right|
+                       \le\frac1N .
+\]
+Put $g_N=\bin N2/M$, so $g_N\to g$ and $0<g_N\le g<1$. It follows from \eqref{eq:approx} and these identities that
+\begin{align}
+  \frac{e_{H_N}(X)}{M}&=p^6+gp^2+o(1),\label{eq:profileA}\\
+  \frac{e_{H_N}(Y)}{M}&=(1-p)^6+o(1),\label{eq:profileB}
+\end{align}
+with errors uniform in the bipartition. More explicitly, the absolute errors in the first and second lines are bounded respectively by
+\[
+ N^{-1/4}+15/N+g_N/N+|g_N-g|,\qquad N^{-1/4}+15/N.
+\]
+The normalized proposed upper bound from \eqref{eq:target} is
+\[
+ T_N=\frac1{64}+\frac{g_N}{8}
+                \longrightarrow T=\frac1{64}+\frac g8.
+\]
+Our choice of $g$ gives $T=(11/20)^6=1771561/64000000$ exactly.
+
+The two functions $p^6+gp^2$ and $(1-p)^6$ are respectively increasing and decreasing on $[0,1]$. The following rational comparison proves that they cannot both stay close to $T$. At the single pivot $p_0=899/2000$ one has
+\begin{align*}
+ p_0^6+gp_0^2-T
+      &=\frac{3499630454144601}{64000000000000000000}
+                  >\frac1{20000},\\
+ (1-p_0)^6-T
+      &=\frac{9685048138156601}{64000000000000000000}
+                  >\frac1{20000}.
+\end{align*}
+These strict inequalities are obtained by integer arithmetic; the threshold $1/20000$ has numerator $3200000000000000$ over the same denominator. By monotonicity, if $p\ge p_0$ the first class profile exceeds $T+1/20000$, and if $p<p_0$ the second profile does. We conclude that
+\[
+   \max\bigl(p^6+gp^2,(1-p)^6\bigr)>T+\frac1{20000}
+                            \qquad(0\le p\le1).
+\]
+Use the uniform error estimates in \eqref{eq:profileA}--\eqref{eq:profileB}, together with $T_N\to T$. For every sufficiently large $N$, their errors, including $|T_N-T|$, are less than $1/40000$ uniformly over the bipartitions. Thus
+\[
+      \max(e_{H_N}(X),e_{H_N}(Y))
+         \ge MT_N+\frac{M}{40000}
+          =\frac{m_3}{8}+\frac{m_6}{64}+\frac{M}{40000}.
+\]
+Since $g<1$ implies $M\ge m_3$, we have $M\ge(m_3+m_6)/2$. This gives \eqref{eq:main} and proves Theorem~\ref{thm:main}.
+
+The star contributes a quadratic term to the hub class, while the six-edges give sixth-power terms to both classes. The different powers force the positive gap.
+
+For these hypergraphs, the complement of the class in \eqref{eq:main} meets at most $7m_3/8+63m_6/64-m/80000$ edges. This deficit cannot be absorbed into an $o(m)$ correction. Hence \eqref{eq:original}, namely \cite[Eq.~(19)]{bs2002}, is false.
+
+The distinguished vertex has degree $m_3$, with $m_3/m\to g/(1+g)>0$, so the example does not contradict the small-maximum-degree theorem of Hu and Xu. It even arises by deleting three vertices from a simple six-uniform hypergraph (adjoin the three new vertices to every star triple). This matches the motivation of \cite[\S3]{bs2002}. We do not address separately posed questions for uniform hypergraphs or other numbers of parts.
+
+\section*{AI use and review status}
+Generative AI was substantially used in developing and checking the mathematics, literature research, and manuscript preparation. The proof candidate has undergone internal checks, not independent human peer review or Lean formalization. It has not been submitted.
+
+\begin{thebibliography}{9}
+\bibitem{bs2002}
+B. Bollob\'as and A. D. Scott,
+\emph{Problems and results on judicious partitions},
+Random Structures Algorithms \textbf{21} (2002), 414--430.
+\href{https://doi.org/10.1002/rsa.10062}{doi:10.1002/rsa.10062};
+\href{https://people.maths.ox.ac.uk/scott/Papers/judprob.pdf}{authors' manuscript}.
+\bibitem{hoeffding}
+W. Hoeffding,
+\emph{Probability inequalities for sums of bounded random variables},
+J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+\href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+\bibitem{huxu}
+Q. Hu and B. Xu,
+\emph{A note on judicious partition of hypergraphs},
+Discrete Math. \textbf{350} (2027), 115349.
+\href{https://doi.org/10.1016/j.disc.2026.115349}{doi:10.1016/j.disc.2026.115349}.
+\bibitem{linzeng}
+S. Lin and Q. Zeng,
+\emph{On several judicious partitioning problems of graphs and hypergraphs},
+preprint (14 October 2026), \href{https://arxiv.org/abs/2610.19800v1}{arXiv:2610.19800v1}.
+\end{thebibliography}
+\end{document}
