@@ -1,0 +1,312 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\clen}[1]{\left\|#1\right\|_{\rm conj}}
+\DeclareMathOperator{\GR}{GR}
+\DeclareMathOperator{\strf}{str}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ann}{Ann}
+\DeclareMathOperator{\Frac}{Frac}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title[Arithmetic of automorphism stretch]{The arithmetic of automorphism stretch in metabelian groups: finite presentation and transcendental growth}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{20F16, 20F65, 11J81, 43A20}
+\keywords{automorphism growth, metabelian groups, algebraic units, Bieri--Strebel invariants, transcendence}
+\hypersetup{pdftitle={The arithmetic of automorphism stretch in metabelian groups},pdfauthor={Zhen Wang}}
+\begin{document}
+\begin{abstract}
+For finitely presented metabelian groups, we show that the automorphism growth exponents are precisely the real algebraic units at least one. If the exponent exceeds one, a single element attains it as an actual limit of minimum conjugacy lengths. The proof combines valuation rigidity, a nilpotent-kernel metric reduction and Wiener-algebra estimates with integral relation rounding. By contrast, a fixed finitely generated torsion-free metabelian wreath product admits explicit automorphisms with transcendental exponents. Binary-separated Laurent products and a rank-one renewal equation reduce this phenomenon to a published transcendence theorem for rotation series. We also characterize the exponents of finitely generated abelian-by-cyclic groups as all real algebraic numbers at least one. The finite-presentation assertion extends to virtually nilpotent-by-abelian groups of type \(\mathrm{FP}_2\).
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let \(G\) be a nontrivial finitely generated group with finite symmetric generating set \(\mathcal S\). Write \(|g|\) for word length and \(\clen g=\min_{h\in G}|hgh^{-1}|\). For an automorphism \(\phi\) set
+\[
+ \sigma_n=\max_{s\in\mathcal S}|\phi^n(s)|,\qquad
+ \tau_n=\min_{h\in G}\max_{s\in\mathcal S}|h\phi^n(s)h^{-1}|.
+\]
+The exponent \(\GR(\phi)=\lim_n\sigma_n^{1/n}\) exists by submultiplicativity and is independent of the generating set. The outer stretch is
+\[
+ \strf([\phi])=\sup_g\limsup_n(1+\clen{\phi^n(g)})^{1/n},
+\]
+with the harmless \(1+\) convention. Always \(\clen{\phi^n(g)}\le |g|\tau_n\) and \(\tau_n\le\sigma_n\). For trivial groups set the exponents to one.
+Bowen's Problem 143 \cite{Bowen143} asks whether automorphism growth in solvable groups is an algebraic integer. Fried \cite[Example 2]{Fried} demonstrated nonintegral algebraic growth for Laurent-module endomorphisms and asked about transcendence, including a rank-one example with the shift doubled. Fioravanti \cite[Question 2.7(5)]{Fio} asks whether outer stretch is an algebraic integer for every finitely presented group. These questions have different scopes.
+
+\begin{theorem}\label{th:fp}
+For every automorphism \(\phi\) of a finitely presented metabelian group \(G\),
+\[
+ \GR(\phi)=\strf([\phi])=\lim_n(1+\tau_n)^{1/n}
+\]
+is a real algebraic unit at least one. If this number is greater than one, some fixed element \(g\) satisfies
+\[
+ \lim_n|\phi^n(g)|^{1/n}=\lim_n\clen{\phi^n(g)}^{1/n}=\GR(\phi).
+\]
+Every real algebraic unit at least one occurs, even in a torsion-free polycyclic abelian-by-cyclic group.
+\end{theorem}
+
+\begin{theorem}\label{th:trans}
+The fixed finitely generated torsion-free metabelian group \(G=\Z^3\wr\Z^2\) has an explicit automorphism \(\phi\) with a transcendental exponent \(\lambda>5\). For a fixed origin lamp \(e_3\),
+\[
+ \clen{\phi^n(e_3)}\asymp|\phi^n(e_3)|
+ \asymp\tau_n\asymp\sigma_n\asymp\lambda^n.
+\]
+The same group admits an unbounded family of transcendental exponents.
+\end{theorem}
+
+\begin{theorem}\label{th:abc}
+Among finitely generated abelian-by-cyclic groups, the set of automorphism growth exponents is precisely the real algebraic numbers at least one. Each exponent above one is attained by a fixed element in the sense of Theorem \ref{th:fp}. The realizations may be taken torsion-free and of finite torsion-free rank.
+\end{theorem}
+
+Theorem \ref{th:fp} gives an affirmative subclass of Fioravanti's question, not a claim about all finitely presented groups. The examples of Theorem \ref{th:trans} are finitely generated but not finitely presented. Our exponents concern iteration of automorphisms, not growth of group balls.
+
+\section{A unitary-fiber theorem}
+\begin{theorem}\label{th:fiber}
+Let \(1\to M\to G\to P\to1\) be an extension with \(G\) finitely generated and \(M,P\) abelian. Suppose an automorphism \(\psi\) preserves \(M\) and fixes \(P\). Regard \(M\) as an \(R=\Z[P]\)-module and take a finite presentation and an action lift
+\[
+ R^u\xrightarrow{H}R^d\longrightarrow M\longrightarrow0,\qquad A\in M_d(R).
+\]
+For \(\chi\in\Hom(P,S^1)\), set \(M_\chi=\C^d/\operatorname{im}H(\chi)\), with induced map \(A_\chi\). Let \(r\) be the maximum modulus of eigenvalues over the nonzero fibers, or zero if there are none. Then \(\GR(\psi)=\max(1,r)\); the maximum is attained if the eigenvalue set is nonempty and is real algebraic. If \(r>1\), some \(m\in M\) satisfies \(\lim_n\clen{\psi^n(m)}^{1/n}=r\).
+\end{theorem}
+\begin{proof}
+Because the finitely generated quotient \(P\) is finitely presented, the kernel of a free finite-generator group mapping onto \(P\) is finitely normally generated. Its images in \(G\) generate the abelian \(M\) over \(R\). The ring \(R\) is a quotient of an integral Laurent polynomial ring in finitely many variables, hence Noetherian. The indicated finite presentation exists. The action of \(\psi\) is \(R\)-linear; preservation of the relation module gives \(AH=HB\) for some matrix \(B\). A complex number \(z\) is an eigenvalue of a fiber precisely when
+\[
+ \operatorname{rank}[zI-A(\chi),H(\chi)]<d .
+\]
+This is a closed condition on the pairs \((\chi,z)\), and the eigenvalues of a quotient matrix are among those of the bounded ambient matrix. Compactness gives the maximum. Express the characters by real and imaginary coordinates of unit-modulus values of generators, including torsion equations, and replace negative powers by conjugates. The rank conditions are real algebraic. Real quantifier elimination implies that the maximum squared modulus is real algebraic and so is its square root.
+
+\smallskip\noindent
+\emph{Banach-module estimate.}
+Let \(W=\ell^1(P,\C)\) be the commutative unital convolution Banach algebra and \(E=W^d/\overline{HW^u}\). The characters of \(W\) precisely evaluate at unitary characters of \(P\): each group element and its inverse have norm one, forcing unit-modulus values of any continuous character. Conversely such evaluations are characters by absolute summation. The induced bounded \(A\) on \(E\) has spectrum equal to the union of fiber spectra. A bad fiber is a nonsurjective quotient of \(zI-A\) on \(E\). Conversely, if all fibers are good, the maximal minors of \([zI-A,H]\) have no common character zero, so generate the unit ideal of \(W\), since a proper ideal is contained in a maximal ideal and each maximal ideal is a continuous character kernel. A B\'ezout combination of the adjugates of the square minors gives a right inverse of the augmented matrix. Thus \(zI-A\) is surjective on \(E\). The determinant trick for a finitely generated module over a commutative ring gives injectivity: for its generators express each as \(T\) applied to a linear combination of generators, \(T=zI-A\), and apply the adjugate to the resulting \(I-TC\) system. This gives a polynomial relation in \(T\) with constant term 1 annihilating \(E\); its inverse is a polynomial in \(T\) with bounded coefficients from \(W\). The zero module is harmless.
+
+\smallskip\noindent
+\emph{Integral rounding.}
+Fix \(R_0>\max(1,r)\). By the spectral radius formula, some fixed integer \(p>0\) gives \(\norm{\bar A^p}<R_0^p\) on \(E\), or quotient columns are zero if \(E=0\). Approximate finitely many relation correction vectors by finite supports and take coefficientwise real parts. Their strict norm margin ensures an actual finite-support real equation
+\[
+ A^p=D+HJ,\qquad \norm D_{1,\mathrm{col}}\le R_0^p
+\]
+in the maximum column coefficient \(\ell^1\)-norm. Telescoping the matrix powers, using \(AH=HB\), gives
+\[
+ A^{pk}-D^k=HL_k,\qquad L_k=\sum_{j=0}^{k-1}B^{pj}JD^{k-1-j}.
+\]
+All these supports have radius \(O_p(k+1)\) in the word metric of \(P\). Round each coefficient of \(L_k\) to an integer to obtain \(L'_k\). The integral representative
+\[
+ A^{pk}-HL'_k=D^k+H(L_k-L'_k)
+\]
+represents exactly the original integral module element. The rounding error is polynomial in \(k\) in coefficient sum and retains radius \(O_p(k+1)\), since finitely generated abelian \(P\) has polynomial volume and each coefficient changes by at most \(1/2\). Thus the representative has coefficient sum \(\le R_0^{pk}\) plus a polynomial in \(k\).
+
+A translate \(q\cdot m_i^a\) of a module generator power has actual word cost \(O(|a|+1+|q|_P)\), spelling it as a conjugate by a lifted word for \(q\). Multiplying over polynomially many sites yields a genuine word bound \(O_p(R_0^{pk})\) plus a polynomial. Fixed elements of \(M\) and residual powers obey the same root bound. For each group generator \(s\), \(\psi(s)=a_s s\) for a fixed \(a_s\in M\); iterating and summing lengths yields \(\limsup\sigma_n^{1/n}\le R_0\), since \(R_0>1\). Letting \(R_0\downarrow\max(1,r)\) proves the upper bound even for integral torsion invisible to complexification.
+
+\smallskip\noindent
+\emph{Physical conjugacy lower.}
+Assume \(r>1\) and choose a maximizing fiber. For \(\chi\ne1\), pick \(h\in G\) with \(\chi(\bar h)\ne1\). The fiber evaluation \(c(x)=[h,x]_\chi\), with \([h,x]=hxh^{-1}x^{-1}\), satisfies
+\[
+ c(xy)=c(x)+\chi(\bar x)c(y),\qquad c(m)=(\chi(\bar h)-1)m_\chi.
+\]
+All multipliers have modulus one, so \(\norm{c(x)}\le C|x|\). Conjugating an element of \(M\) multiplies its fiber vector by a unit scalar. Select a module generator with nonzero projection to a largest-modulus generalized eigenspace, possible because the generators span the fiber. Jordan form gives \(\norm{A_\chi^n m_\chi}\ge cr^n\) for all large \(n\), a lower bound on every actual conjugate's word length up to a constant.
+
+For \(\chi=1\), the fiber is \((M/[G,M])\otimes_\Z\C\). In \(G/[G,M]\), the image of \(M\) is central. Since \(\psi(x)=a_x x\) with \(a_x\in M\), \(\psi\) fixes all commutators there. Thus the kernel of \(M_1\to G_{\rm ab}\otimes\C\) is fixed pointwise. A left eigenfunctional for an eigenvalue of modulus \(r>1\) kills this fixed subspace and is nonzero on some module generator. It extends linearly to the whole complexified abelianization; applying it gives the same exponential lower in the actual word metric, independently of conjugation. With the upper bound this proves the limit. For \(r\le1\), nontriviality and the \(1+\) convention give one.
+\end{proof}
+
+If the action on \(P\) has finite order \(b\), apply Theorem \ref{th:fiber} to \(\psi=\phi^b\) and take positive \(b\)-th roots. Fixed residual powers and their inverses have uniformly bounded word and conjugacy distortion.
+
+\section{Tameness and a nilpotent normal subgroup}
+Let \(G\) be finitely presented metabelian, \(M=[G,G]\), \(Q=G/M\), \(R=\Z[Q]\), and \(I=\Ann_R M\). If \(M=0\), the abelian case is immediate from Theorem \ref{th:fiber} with abelian kernel \(G\) and trivial quotient. Otherwise the induced quotient automorphism \(\theta\) preserves \(I\).
+We use Bieri--Strebel's criterion \cite[Theorem A]{BS}: for a finitely generated extension with abelian kernel and quotient, finite presentation is equivalent to tameness of the kernel. Namely for every nonzero character \(\chi:Q\to\R\) the kernel is finitely generated over at least one of the two monoid rings \(\Z[Q_{\chi\ge0}],\Z[Q_{\chi\le0}]\).
+
+\begin{lemma}\label{lem:val}
+If \(R/I\) maps to a field \(K\), and \(w\) is a nonarchimedean real valuation nonnegative on the images of integers (with \(w(0)=+\infty\)), then its nonzero restriction \(\chi\) to \(Q\) rules out finite generation of \(M\) over \(\Z[Q_{\chi\ge0}]\).
+\end{lemma}
+\begin{proof}
+Otherwise for \(q\) with \(\chi(q)<0\), the determinant trick on finite module generators gives a monic polynomial for multiplication by \(q\) over that monoid ring. It annihilates \(M\), hence holds in \(R/I\). Evaluate in \(K\); the highest monic power has uniquely smallest valuation. This contradicts the nonarchimedean inequality.
+\end{proof}
+
+\begin{proposition}\label{prop:nil}
+There is a \(\phi\)-invariant normal nilpotent subgroup \(N\) containing \(M\) such that some positive power of \(\phi\) fixes \(G/N\).
+\end{proposition}
+\begin{proof}
+The finitely many minimal primes \(J\) over \(I\) are permuted by \(\theta\). For each let \(K=\Frac(R/J)\), \(k\) its prime field, and \(U\subset K^\times\) the image of \(Q\). The multiplicative group \(U\) is finitely generated and \(K=k(U)\). By Lemma \ref{lem:val} and tameness, the set \(\Delta(U)\) of restrictions to \(U\) of valuations trivial on \(k^\times\) contains no nonzero opposite characters. Theorem A of Bieri--Groves \cite{BG} supplies a distinguished subgroup \(B\le U\) such that \(U/B\) is torsion-free and \((U/B)^*\subset\Delta(U)\); thus \(B=U\). The full Brewster--Roseblade finite-action conclusion on \(B\) \cite[Appendix]{BG}, \cite[Theorem D]{Rose}, now implies that field automorphisms over \(k\) stabilizing \(U\) act on \(U\) through a finite group. The correction \cite{GrovesAdd} concerns general finite-rank, potentially infinitely generated groups; our \(U\) is finitely generated.
+
+A common power stabilizes all \(J\), giving field automorphisms over the prime fields; a further common power fixes every corresponding \(U\) pointwise. Let \(Q_0\) be the intersection of the kernels of \(Q\to U\) over the minimal primes and \(N\) its inverse image in \(G\). This intersection is \(\theta\)-invariant and the chosen power fixes \(G/N\). For \(q\in Q_0\), \(q-1\) is in the nilradical of \(R/I\), a nilpotent ideal by Noetherianity. Since \([N,N]\subset M\), further commutators with \(N\) on \(M\) multiply by \(q-1\) (or \(q^{-1}-1\) according to convention). Nilpotence of the ideal implies nilpotence of \(N\).
+\end{proof}
+
+\section{Reduction across a nilpotent kernel}
+The subgroup \(N\) need not be finitely generated or undistorted.
+
+\begin{lemma}\label{lem:nilker}
+Let \(N\) be a nilpotent normal subgroup of class at most \(c\) in finitely generated \(G\), with \(P=G/N\) of polynomial word growth. If \(\psi\in\operatorname{Aut}G\) preserves \(N\) and fixes \(P\), then
+\(\GR_G(\psi)=\GR_{G/[N,N]}(\bar\psi)\).
+\end{lemma}
+\begin{proof}
+The quotient lower bound is immediate. Fix a positive integer \(p\) and let \(L\ge1\) be the maximum generator length after \(\bar\psi^p\) in the quotient (maximized also with 1). Take a free group \(F\) on the finite generator list and \(U=\ker(F\to P)\). For each generator \(s\), choose \(w_s\) of length at most \(L\) representing \(\bar\psi^p(s)\). Since \(U\to N\) is onto, an exact error word \(e_s\in[U,U]\) gives \(\sigma(s)=w_s e_s\) representing \(\psi^p(s)\) in \(G\). The substitution \(\sigma\) fixes \(P\). At fixed \(p\) we prove
+\begin{equation}\label{eq:nilbound}
+ |\psi^{pk}(s)|\le C_p(1+k)^{D_p}L^k .
+\end{equation}
+Use the covering graph for \(F\to P\) with vertices \(q\in P\), positive oriented edges \((q,s)\) and their reversed traversals. Distinct edges retain labels, even for loops or multiedges. In the integral free tensor algebra on the positive-edge variables \(X_e\), truncated after degree \(c\), assign \(1+X_e\) to a positive traversal and its finite geometric inverse to the reverse. The ordered path product is invariant under backtrack cancellation and its degree-one term is the signed edge count.
+
+Substitute each edge by the corresponding translate of \(\sigma(s)\); the endpoints are unchanged. The resulting substitution on tensors sends \(X_e\) to its substituted path signature minus one. Its degree-one columns have \(\ell^1\) norm at most \(L\), because the error loop from \([U,U]\) has zero signed edge count (the signature is multiplicative on based loops). Its degree-\(j\) diagonal block has norm at most \(L^j\), and higher-degree off-diagonal blocks have uniformly bounded column norms at fixed \(p,c\), by the finite list of translate types. Iterating gives degree-\(j\) coefficient sums \(O_p((1+k)^c L^{jk})\) in the signature of \(\sigma^k(s)\): a block product has at most \(c-1\) strict degree increases, the remaining steps bounded by \(L^j\) for output degree \(j\). Append a fixed return path to form a based loop; the bounds persist. Each substitution increases the maximal distance of a visited vertex from the origin by at most a fixed amount, so the visited labels lie in a ball of radius \(O_p(1+k)\).
+
+Choose a rooted geodesic spanning tree. Collapsing tree edges identifies \(U\) with the free group on positive non-tree edges, each represented by its based tree loop. On signatures this sets tree variables to zero and gives the ordinary truncated Magnus expansion in the non-tree generators. The number of visited non-tree generators is polynomial in \(k\) by polynomial growth of \(P\); each based-loop representative costs \(O_p(1+k)\) letters. Work in the free group on these visited names.
+
+The integral Hall basis theorem and the Magnus--Witt leading tensor description \cite{Hall,MKS} identify weight-\(j\) lower-central coordinates of a residual in \(\gamma_j\) by its degree-\(j\) coefficients. Their magnitudes are bounded by a constant depending only on \(j\) times the coefficient sum, independently of the number \(m\) of letters: in a fixed multidegree at most \(j\) labels occur and at most \(j!\) tensor words occur. Up to order-preserving relabeling the Hall-to-tensor matrices belong to a finite list with independent columns, giving uniform inverse bounds. A compatible basic Hall basis may be used, and the number of commutators of weights at most \(c\) is \(O_c((1+m)^c)\).
+
+Induct over weight \(j\). The residual is in \(\gamma_j\) with coefficient bounds polynomial in \(k\) times \(L^{dk}\) in all degrees \(d\le c\). Each weight-\(j\) Hall coordinate \(a\) is bounded by a polynomial times \(L^{jk}\). It is realizable modulo \(\gamma_{j+1}\) with length \(O_j(1+|a|^{1/j})\): choose \(D\ge2\), \(D>|a|^{1/j}\), \(D\le2+|a|^{1/j}\) and write \(|a|\) in at most \(j\) base-\(D\) digits. For a term \(d_0D^i\), use the fixed commutator template with exponents \(D\) on \(i\) leaves, \(d_0\) on one other leaf, and 1 elsewhere. Multilinearity in the graded Lie ring gives the indicated multiple, even for repeated letter names; invert for negative \(a\). There are at most \(j\) such words. The polynomial number of weight-\(j\) coordinates therefore costs polynomial in \(k\) times \(L^k\) genuine letters, and correcting them leaves a residual in \(\gamma_{j+1}\). A word of length \(T\) or its inverse has degree-\(d\) Magnus coefficient sum \(O_c((1+T)^d)\) by expanding the forward or inverse factors, so the inductive estimates persist under multiplication.
+
+After weight \(c\) the loop agrees modulo \(\gamma_{c+1}U\) with a word of length polynomial times \(L^k\) in the non-tree names. Retraction onto the visited free factor legitimates all lower-central membership computations there. Replacing its names with actual based loops adds only a polynomial factor. Since \(U\to N\) and \(\gamma_{c+1}N=1\), the discarded residual is trivial in \(G\). Removing the fixed return path proves \eqref{eq:nilbound}. Take \(k\)-th roots and \(p\)-th roots, then \(p\to\infty\); fixed residual iterations alter bounds by fixed factors.
+\end{proof}
+
+\section{Algebraic-unit bounds}
+Let \(N\), \(\psi=\phi^b\) come from Proposition \ref{prop:nil}. The group \(\bar G=G/[N,N]\) is finitely presented: \([N,N]\) is an \(R\)-submodule of the Noetherian module \(M\) and thus finitely normally generated. Its kernel \(J=N/[N,N]\) over the abelian quotient \(P=G/N\) is tame by Bieri--Strebel. Lemma \ref{lem:nilker} reduces the root to Theorem \ref{th:fiber} for this tame module.
+
+\begin{proposition}\label{prop:arith}
+For a tame kernel \(J\), an active unitary character \(\chi:P\to S^1\) (one with \(J_\chi\ne0\)) takes algebraic-unit values.
+\end{proposition}
+\begin{proof}
+The evaluation of every annihilator element is zero on the nonzero fiber, so evaluation into \(K=\Q(\chi(P))\subset\C\) factors through \(\Z[P]/\Ann J\). Complex conjugation preserves \(K\) and inverts the character values. Any real nonarchimedean valuation on \(K\) nonnegative on integers gives, after composition with conjugation, the opposite character on \(P\). By Lemma \ref{lem:val} and tameness its restriction to \(P\) must vanish.
+
+If a character value \(a\) were transcendental, include it in a transcendence basis of \(K/\Q\). The discrete valuation at \(a=0\) on the rational-function field with the other basis entries as coefficients extends to \(K\), a finite algebraic extension. It remains real-valued (its value group lies in rational multiples of \(\Z\)) and has nonzero value on \(a\), contradiction. Thus \(K\) is a number field. A nonunit algebraic coordinate has nonzero valuation at some finite prime, again impossible. This proves the claim.
+\end{proof}
+
+The integral Laurent lifts of \(\bar\psi|J\) and its inverse evaluate at each active character to matrices over algebraic integers, by Proposition \ref{prop:arith}. The quotient maps on the fiber are inverse, so each eigenvalue and its inverse is an eigenvalue of a respective ambient integral matrix, hence algebraic integral. The modulus is also a unit, being the positive square root of the product with its complex conjugate. The maximum, attained by Theorem \ref{th:fiber}, its maximum with one, and its positive \(b\)-th root are likewise units. If the root exceeds one, lift a fixed conjugacy witness from \(\bar G\) provided by that theorem. Every conjugate in \(G\) projects to a quotient conjugate; the upper bound from Lemma \ref{lem:nilker} matches this lower on roots. Undo residual powers. This proves the upper and attainment parts of Theorem \ref{th:fp}, including the simultaneous outer root by the inequalities of Section 1.
+\begin{corollary}\label{cor:fp2}
+The algebraic-unit and attainment conclusions hold for virtually nilpotent-by-abelian groups of type \(\mathrm{FP}_2\) over \(\Z\).
+\end{corollary}
+\begin{proof}
+First suppose \(G\) is nilpotent-by-abelian, \(D=[G,G]\) nilpotent. Bieri--Strebel \cite[Theorem 5.5]{BS} shows that every metabelian quotient of an \(\mathrm{FP}_2\) group with no nonabelian free subgroup is finitely presented; apply to the solvable \(G\). Use Proposition \ref{prop:nil} on \(G/[D,D]\), obtaining a preimage \(N\supset D\) with \(N/[D,D]\) nilpotent and \(G/N\) fixed by some power \(\psi\). Let \(V=D/[D,D]\); the augmentation ideal \(I\) of \(\Z[N]\) satisfies \(I^h V=0\) for some \(h\) by the quotient nilpotence. Filter \(V^{\otimes j}\) by total augmentation weight; the diagonal action of \(x-1\), \(x\in N\), raises it, by expanding \(x=1+(x-1)\) in its factors. Thus \(I^{j(h-1)+1}\) kills this tensor power and its equivariant quotient \(\gamma_j D/\gamma_{j+1}D\) under iterated commutators. Successively through the finitely many layers of \(D\), this gives \([D,_{m}N]=1\) for some \(m\). Since \(N/D\) is abelian, \(N\) is nilpotent. Lemma \ref{lem:nilker} reduces to \(G/[N,N]\), which is metabelian and finitely presented by the same Bieri--Strebel theorem. The tame-kernel and arithmetic arguments above apply.
+
+In the virtual case intersect all subgroups of the index of the given finite-index subgroup to obtain a characteristic finite-index subgroup with the required type (type \(\mathrm{FP}_2\) passes to finite index). Pass to a power of \(\phi\) fixing the finite quotient. Each fixed coset representative maps to \(a s\) with \(a\) in the subgroup, so its iterates have length bounded by the sum of the lengths of the iterates of \(a\) plus a constant. Summation with any exponential base larger than the subgroup root yields the same ambient root; the opposite bound uses the finite-index metric comparison. For subgroup elements, ambient conjugacy length is comparable up to fixed factors with subgroup conjugacy length: split a conjugator into a subgroup element and a fixed coset representative, and use the finite family of conjugations by representatives and the finite-index metric comparison. This extends the lower witness. Undo the finite power.
+\end{proof}
+
+\section{Exact arithmetic spectra}
+In a finitely generated abelian-by-cyclic group, a finite cyclic quotient gives a virtually abelian group. In the infinite cyclic case, if the group is not virtually nilpotent, the abelian kernel \(M\) is unique among abelian normal subgroups with infinite cyclic quotient. If another \(M'\) lies in \(M\), the quotient surjection \(\Z\to\Z\) is an isomorphism. Otherwise their product has finite index and is of class at most two, because the mutual commutators lie in the central intersection of the two abelian factors. Thus \(M\) is characteristic; the quotient action has order at most two. Theorem \ref{th:fiber} proves Theorem \ref{th:abc}'s upper and attainment claims, or in the virtually nilpotent case Corollary \ref{cor:fp2} does so.
+\begin{proposition}\label{prop:realize}
+Every real algebraic number \(\lambda>1\) is an exponent of a torsion-free finitely generated abelian-by-cyclic group of finite torsion-free rank. If \(\lambda\) is a unit, the group can be chosen polycyclic.
+\end{proposition}
+\begin{proof}
+Let \(F=\Q(\lambda)\) with distinguished real place \(v_0\). For a unit \(\lambda>1\), \(F\ne\Q\) and Dirichlet's unit theorem gives a full lattice in the weighted norm-zero hyperplane of logarithmic archimedean moduli. The open cone of vectors negative at \(v_0\) and positive everywhere else contains lattice points (approximate large multiples of an interior direction with bounded error). Raise such a unit to a power to obtain integral \(s\) with \(|s|_{v_0}<2\), \(|s|_v>2\) at every other archimedean place. For nonunit \(\lambda\), let \(S_f\) be the finite places of \(F\) with nonzero valuation of \(\lambda\), and use weak approximation to choose \(s\in F\) satisfying the same archimedean conditions and negative valuation at each \(S_f\) place.
+
+Let \(K=F(t)\) where \(t\) is a root of \(X^2-sX+1\); irreducibility follows from absence of real roots at \(v_0\). Exactly the two embeddings above \(v_0\) have \(|t|=1\), since elsewhere \(|t+t^{-1}|>2\). At every finite place above \(S_f\), \(t\) has nonzero valuation, else \(s=t+t^{-1}\) would be integral. Let \(T\) be the set of finite places of \(K\) where \(t\) has nonzero valuation, \(M=\mathcal O_{K,T}\) its ring of \(T\)-integers, considered additively. The ideals \(\mathcal O_K+t^d\mathcal O_K+t^{-d}\mathcal O_K\) have local order \(-d|\operatorname{ord}_w(t)|\); their increasing union over \(d\ge0\) is \(M\). Thus an integral basis of \(\mathcal O_K\) generates \(M\) over \(\Z[t,t^{-1}]\). Both \(\lambda,\lambda^{-1}\) belong to \(M\). Let \(G=M\rtimes\Z\) with cursor multiplication by \(t\), and \(\phi\) multiply \(M\) by \(\lambda\), fixing the cursor. This is a finitely generated torsion-free group of rank \([K:\Q]+1\). In the unit case \(t,t^{-1}\) are integral, so \(T=\varnothing\), making \(G\) polycyclic.
+
+The complex scalar extension \(K\otimes_\Q\C\) decomposes into its embedding components, with simultaneous diagonal entries \(\eta(t),\eta(\lambda)\). Unitary fibers keep exactly the embeddings with \(|\eta(t)|=1\), namely the two over \(v_0\), at which \(\eta(\lambda)=\lambda\). Theorem \ref{th:fiber} gives the root \(\lambda\); every conjugate of the iterated element \(1\in M\) has embedding modulus \(\lambda^n\) there, which bounds actual word length below up to constants by evaluation of each lamp insertion. This gives attainment.
+\end{proof}
+The identity on \(\Z\) gives 1. This finishes Theorems \ref{th:fp} and \ref{th:abc}.
+
+
+\section{Transcendental stretch by binary separation}
+Let \(P=\Z^2\), \(R=\Z[u^{\pm1},v^{\pm1}]\), \(M=R^3\), \(G=M\rtimes P\) with the shift action. The three origin lamps and two cursor directions generate this torsion-free metabelian group. Put
+\[
+ S=\begin{pmatrix}2&1\\1&1\end{pmatrix},\quad q_0=(1,0),\quad
+ C=\begin{pmatrix}0&0&0\\1&0&-25\\0&1&6\end{pmatrix},\quad B=e_1e_3^{\mathsf T}.
+\]
+Write \(S\) also for the induced monomial automorphism of \(R\). The determinant of
+\[
+ C+uB=\begin{pmatrix}0&0&u\\1&0&-25\\0&1&6\end{pmatrix}
+\]
+is \(u\), a unit. Thus \(F(m)=(C+uB)S(m)\) is a bijective semilinear map on the integral module, and \(F(t^qm)=t^{Sq}F(m)\). Consequently \(\phi(m,q)=(F(m),Sq)\) is a genuine group automorphism.
+
+\begin{lemma}\label{lem:binary}
+The coefficient matrices for an origin lamp's \(n\)-th iterate are the ordered products of \(n\) selected factors \(C,B\), at pairwise distinct sites.
+\end{lemma}
+\begin{proof}
+Expand \((C+uB)(C+S(u)B)\cdots(C+S^{n-1}(u)B)\). Binary digits \(\varepsilon_j\in\{0,1\}\) give sites \(\sum_{j<n}\varepsilon_j S^j q_0\). The expanding eigenvalue \(d=(3+\sqrt5)/2>2\) has a left eigenfunctional \(\ell\) with \(\ell(q_0)>0\). For a highest disagreement \(h\) between two digits, the absolute projected difference is at least
+\[
+ \ell(q_0)\left(d^h-\sum_{j<h}d^j\right)>0.
+\]
+No coefficient cancellation between different products occurs.
+\end{proof}
+
+Set \(\omega=e^{i\theta}=(3+4i)/5\), \(0<\theta<\pi/2\). It is not a root of unity since its sum with its inverse is \(6/5\), not an algebraic integer. The distinct eigenvalues of \(C\) are \(0,3+4i,3-4i\), hence \(\norm{C^j}\le K5^j\) for all \(j\ge0\). The rank-one identity
+\[
+ BC^jB=s_j B,\qquad s_j=e_3^{\mathsf T} C^j e_1,\qquad s_0=s_1=0
+\]
+has solution \(s_j=5^{j-2}\sin((j-1)\theta)/\sin\theta\) for \(j\ge2\), from \(s_2=1,s_3=6\) and the recurrence with characteristic polynomial \(X^2-6X+25\). Let \(H(x)=\sum_{j\ge0}|s_j|x^j\); it is analytic in \(|x|<1/5\), and diverges as \(x\uparrow1/5\) by irrational-rotation equidistribution of \(\theta/(2\pi)\). There is a unique solution \(x_0\in(0,1/5)\) of \(xH(x)=1\); let \(\lambda=1/x_0>5\).
+
+\begin{lemma}\label{lem:renew}
+The sum of norms of all length-\(n\) products of \(C,B\) is \(O(\lambda^n)\), and the sum of norms of their actions on \(e_3\) is \(\asymp\lambda^n\).
+\end{lemma}
+\begin{proof}
+The positive zero \(x_0\) of \(1-xH(x)\) is simple by strict positivity of the derivative. There are no zeros inside its circle by the triangle inequality. Equality at a zero on that circle forces every nonzero term \(|s_j|x^{j+1}\) to have positive real phase. The nonzero terms at powers 3 and 4 force \(x=x_0\). Isolated zeros and compactness give a disk of radius \(r\in(x_0,1/5)\) containing no other zero. Subtracting the leading simple pole of
+\[
+ \frac{x}{1-xH(x)}
+\]
+and using a circle of radius \(r'\in(x_0,r)\) gives coefficients \(c\lambda^n+O((r')^{-n})\) with \(c=1/(H(x_0)+x_0H'(x_0))>0\).
+
+Words containing \(B\) decompose uniquely as
+\(C^{j_0}BC^{j_1}B\cdots BC^{j_b}\), \(b\ge1\). The internal intervals contribute the scalars \(s_{j_i}\). Words starting and ending in \(B\) have endpoint powers zero, and \(Be_3=e_1\), so the displayed series gives exactly the norm weights of these actions; this is the lower bound. For all operator norm weights \(S_n\), the endpoints cost at most \(K^25^{j_0+j_b}\), and words with no \(B\) cost at most \(K5^n\). Therefore
+\[
+ \sum_{n\ge0}S_nx^n\preceq
+ \frac{K}{1-5x}+\frac{K^2x}{(1-5x)^2(1-xH(x))},
+\]
+coefficientwise. This majorant has the same simple dominant pole.
+\end{proof}
+
+\begin{lemma}\label{lem:trlambda}
+The number \(\lambda\) is transcendental.
+\end{lemma}
+\begin{proof}
+Reindexing \(j=m+1\) in \(x_0H(x_0)=1\) gives
+\[
+ \sum_{m\ge1}|\sin(m\theta)|(5/\lambda)^m
+ =5\lambda^2\sin\theta.
+\]
+If \(\lambda\) is algebraic, then \(b=\lambda/5>1\) is algebraic. Luca, Ouaknine and Worrell \cite[Theorem 1.1(ii) and p.~2368]{LOW} prove transcendence of the positive-part sine series \(\sum_{\sin(m\theta)>0}\sin(m\theta)b^{-m}\) for algebraic \(b>1\) and algebraic nontorsion \(e^{i\theta}\). Their theorem over \(\overline{\Q}\) applies with the bases \(be^{\pm i\theta}\): equality of moduli in a multiplicative relation forces equal powers, then a root-of-unity relation. The slope \(\theta/(2\pi)\) is a ratio of logarithms of algebraic numbers (use a compatible square root of \(\omega\) and \(-1\)), and the rational cut \(1/2\) selects positive sine. The unrestricted sine series is algebraic by geometric summation. Twice the positive-part series minus the unrestricted one is therefore transcendental, contradicting the displayed equation.
+\end{proof}
+
+\begin{proof}[Completion of Theorem \ref{th:trans}]
+For a pure lamp, the total coefficient \(\ell^1\) norm is a lower bound on true word length in the five standard generators: each lamp letter changes one site coordinate by one signed unit. All conjugates of a pure lamp are global translates and preserve this sum. Lemmas \ref{lem:binary} and \ref{lem:renew} give the lower bounds on the iterated \(e_3\).
+
+For an upper bound, the digit sites \(D_n\) satisfy
+\(D_n=D_{n-1}\cup(S^{n-1}q_0+D_{n-1})\).
+A closed tour visits the first copy, travels to the translated origin and tours that copy, then returns. Its length \(T_n\) satisfies \(T_n\le2T_{n-1}+O(d^{n-1})\), where \(|S^{n-1}q_0|_{\Z^2}=O(d^{n-1})\). Thus \(T_n=O(d^n)\) since \(d>2\). Insert lamp letters at their actual visited sites. Total word cost is coefficient sum plus tour length, \(O(\lambda^n+d^n)=O(\lambda^n)\). The cursor generators have length \(O(d^n)\). This proves the same-index comparisons.
+
+Finally replace \(-25,6\) in \(C\) by \(-25a^2,6a\) for any positive integer \(a\). The determinant remains \(u\), the corresponding eigenvalues have nonzero moduli \(R_*=5a\), and the same proof gives a transcendental root \(\lambda_a>R_*\) satisfying
+\[
+ \sum_{m\ge1}|\sin(m\theta)|(R_*/\lambda_a)^m
+ =R_*\lambda_a^2\sin\theta.
+\]
+The rates on this fixed group are unbounded.
+\end{proof}
+
+The group is not finitely presented, by the Bieri--Strebel criterion: at every nonzero real direction on \(\Z^2\), a finite collection of lamps has a lower support bound preserved under the nonnegative monoid action. The free Laurent module contains lamps arbitrarily far below that bound; the same applies to the opposite direction. Hence tameness fails.
+
+\begin{remark}[A nearby endomorphism construction]
+The literal doubled-cursor question in Fried \cite[p.~541]{Fried} concerns the rank-one lamp group \(\Z\wr\Z\). A two-coordinate construction has transcendental growth: take \(\Z[t^{\pm1}]^2\rtimes\Z\), the cursor map \(t\mapsto t^2\), and lamp map
+\[
+ F(p)=(A+tB_0)p(t^2),\qquad
+ A=\begin{pmatrix}3&-4\\4&3\end{pmatrix},\quad B_0=\begin{pmatrix}1&0\\0&0\end{pmatrix}.
+\]
+It is an injective endomorphism by injectivity of substitution and \(\det(A+tB_0)=25+3t\ne0\). Binary products now occupy exactly distinct sites \(0,\ldots,2^n-1\), and \(B_0 A^j B_0=5^j\cos(j\theta)B_0\). The previous renewal proof with \(H(x)=\sum_{j\ge0}5^j|\cos(j\theta)|x^j\) applies, since the exponent one occurs in \(xH(x)\), ensuring a sole simple dominant pole. It yields \(\mu>5\) satisfying
+\[
+ \sum_{j\ge0}|\cos(j\theta)|(5/\mu)^j=\mu .
+\]
+The positive cosine theorem of \cite{LOW} and unrestricted geometric sum give transcendence as before. A cursor tour costs \(O(2^n)\), and input \(e_1\) realizes the renewal lower bound. This does not settle Fried's literal rank-one case.
+\end{remark}
+
+\section*{Scope and disclosure}
+The finite-presentation classification is a positive structural result, whereas the wreath-product construction is a finitely generated counterexample. Neither resolves the unrestricted finitely presented question of \cite{Fio}. Root equality is distinct from same-index equivalence of the top sequences, except in the explicit construction. The established valuation rigidity, algebraic and analytic tools, and the rotation-series transcendence result are credited above. OpenAI language models made substantial contributions to mathematical exploration and proof development, internal checking and exposition. These are ordinary mathematical proofs; external peer review, exhaustive priority verification and machine-checked formalization are not asserted.
+
+\begin{thebibliography}{99}
+\bibitem{BG} R. Bieri and J. R. J. Groves, \emph{A rigidity property for the set of all characters induced by valuations}, Trans. Amer. Math. Soc. \textbf{294} (1986), 425--434.
+\bibitem{BS} R. Bieri and R. Strebel, \emph{Valuations and finitely presented metabelian groups}, Proc. London Math. Soc. (3) \textbf{41} (1980), 439--464.
+\bibitem{Bowen143} R. Bowen, \emph{Notebook, Problem 143}, \href{https://bowen.pims.math.ca/problem/problem-143/}{bowen.pims.math.ca/problem/problem-143/}.
+\bibitem{Fio} E. Fioravanti, \emph{Automorphism growth and group decompositions}, \href{https://arxiv.org/abs/2603.11115}{arXiv:2603.11115}, 2026.
+\bibitem{Fried} D. Fried, \emph{Growth rate of surface homeomorphisms and flow equivalence}, Ergodic Theory Dynam. Systems \textbf{5} (1985), 539--563.
+\bibitem{GrovesAdd} J. R. J. Groves, \emph{An addendum to A rigidity property for the set of all characters induced by valuations}, \href{https://arxiv.org/abs/1305.6380}{arXiv:1305.6380}, 2013.
+\bibitem{Hall} M. Hall, Jr., \emph{A basis for free Lie rings and higher commutators in free groups}, Proc. Amer. Math. Soc. \textbf{1} (1950), 575--581.
+\bibitem{LOW} F. Luca, J. Ouaknine, and J. Worrell, \emph{On the transcendence of a series related to Sturmian words}, Ann. Sc. Norm. Super. Pisa Cl. Sci. \textbf{26} (2025), 2363--2393, DOI \href{https://doi.org/10.2422/2036-2145.202211_007}{10.2422/2036-2145.202211\_007}; \href{https://arxiv.org/abs/2204.08268}{arXiv:2204.08268}.
+\bibitem{MKS} W. Magnus, A. Karrass, and D. Solitar, \emph{Combinatorial Group Theory}, Interscience, New York, 1966.
+\bibitem{Rose} J. E. Roseblade, \emph{Prime ideals in group rings of polycyclic groups}, Proc. London Math. Soc. (3) \textbf{36} (1978), 385--447.
+\end{thebibliography}
+\end{document}
