@@ -1,0 +1,248 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,url}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Counterexamples to the factor-four flag--Mahler inequality},pdfauthor={Zhen Wang},pdfsubject={Private candidate manuscript}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\stab}{\operatorname{stab}}
+\newcommand{\Flags}{\operatorname{Flags}}
+\newcommand{\ff}{\operatorname{fn}}
+\begin{document}
+\raggedbottom
+\title[Counterexamples to the factor-four flag--Mahler inequality]{Counterexamples to the factor-four flag--Mahler inequality}
+\author{Zhen Wang}
+\address{School of Mathematics,\newline China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026}
+\thanks{Private candidate manuscript prepared for author and mathematical review; not submitted. Exact finite arithmetic certificates accompany the manuscript.}
+\subjclass[2020]{52B05, 52B11, 52A40, 05C75}
+\keywords{Hansen polytope, Mahler volume, flags of polytopes, perfect graph, chain polytope}
+\begin{abstract}
+A quantitative conjecture recorded by Kalai in 2021 asserts that the normalized flag-number excess of a centrally symmetric polytope is at least four times its normalized Mahler-volume excess. We exhibit a seven-dimensional centrally symmetric Hansen polytope with excesses $267/3360$ and $67/3360$, respectively. Its difference is exactly $-1/3360$. We determine the full face lattice and the two volumes by exact finite computations, using a clique--stable-set description of the polar, a chain-polytope integral, and a separate pulling-triangulation verification. The strict failure persists in every dimension at least seven, even in the class of Hansen polytopes of perfect graphs. The counterexample is to the factor-four comparison, and does not contradict the factor-one comparison or the two separate minimization inequalities.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For a full-dimensional origin-symmetric polytope $P\subset\R^d$ let $P^\circ=\{y:\langle x,y\rangle\leq1\text{ for all }x\in P\}$ and let $f(P)$ denote its number of full flags, that is, maximal chains from the empty face to $P$. Define the normalized excesses
+\begin{equation}\label{eq:fnm}
+ \ff(P)=\frac{f(P)}{2^d d!}-1,\qquad
+ m(P)=\frac{d!\,\vol(P)\vol(P^\circ)}{4^d}-1.
+\end{equation}
+Both are invariant under invertible linear transformations. In the update of 12 January 2021 to his open-problem post \cite{Kalai}, Kalai recorded the conjectural inequality
+\begin{equation}\label{eq:conj}
+                 \ff(P)\geq4m(P)
+\end{equation}
+for origin-symmetric polytopes. He traced it to discussions in 2009 with Ragnar Freij, Matthias Henze and G\"unter Ziegler. The formula for $m$ in the post has a typographical quotient of the two volumes, but the surrounding identification of $m\geq0$ with the Mahler inequality and the product stated earlier in the same post specify \eqref{eq:fnm}; a quotient would not be scale invariant. Here we address the intended volume product, not the typographical expression.
+
+Freij, Henze, Schmitt and Ziegler \cite[Section 5]{FHSZ} had computed a family of Hansen polytopes with equality in \eqref{eq:conj} for the graph family and dimensions studied there. The weaker comparison $\ff(P)\geq m(P)$ appears in Faifman, Vernicos and Walsh \cite[Conjecture 10.1]{FVW} and is proved in Winter's recent preprint \cite[Corollary 2]{Winter}. Our counterexample concerns the distinctly stronger factor-four statement.
+
+\begin{theorem}\label{thm:main}
+ In every dimension $d\geq7$ there is a Hansen polytope of a perfect graph with
+ \[
+ \ff(P)=\frac{267}{3360},\qquad m(P)=\frac{67}{3360}.
+ \]
+ Consequently \eqref{eq:conj} fails, with
+ \[
+               \ff(P)-4m(P)=-\frac1{3360}.
+ \]
+ In particular, any universal constant $c$ in the inequality
+ $\ff(P)\geq c\,m(P)$ is at most $267/67<4$.
+\end{theorem}
+We do not assert that dimension seven is minimal or that $267/67$ is the optimal constant.
+
+\section{A Hansen polytope and its physical polar}
+For a finite simple graph $G$ with vertex set $V=\{0,\ldots,n-1\}$, write $\chi_S\in\{0,1\}^n$ for the characteristic vector of $S$. The Hansen polytope \cite{Hansen,FHSZ} is
+\[
+ H(G)=\conv\{\pm(1,\chi_S): S\text{ stable in }G\}.
+\]
+It is full-dimensional and contains zero in its interior because the vectors for the empty and singleton stable sets span $\R^{n+1}$, and both signs occur. Each displayed vector is a vertex: its first coordinate exposes the corresponding cap, and a binary vector cannot be a nontrivial convex combination of distinct binary vectors in that cap.
+
+Take $G$ on $V=\{0,1,2,3,4,5\}$ with edges
+\begin{equation}\label{eq:edges}
+             02,\ 04,\ 05,\ 12,\ 14,\ 15,\ 24,\ 34 .
+\end{equation}
+This graph and its complement are comparability graphs of the following two partial orders, whose full strict predecessor sets are listed:
+\[
+\begin{array}{c|rrrrrr}
+ i&0&1&2&3&4&5\\\hline
+ G&\varnothing&\varnothing&\{0,1\}&\varnothing&\{0,1,2,3\}&\{0,1\}\\
+ \overline G&\varnothing&\{0\}&\{5\}&\{0,1,2,5\}&\{5\}&\varnothing
+\end{array}
+\]
+Indeed the listed relations are transitive and their undirected comparable pairs are exactly the respective edge sets. Every comparability graph is perfect: in each induced partial order, color a vertex by the maximum chain size ending there; comparable vertices receive distinct colors and the total number of colors is the maximum chain size, i.e. the clique number.
+
+For a partial order, the convex hull of the indicator vectors of antichains equals the set of nonnegative vectors with sum at most one on each chain. One elementary proof is as follows. Given such a nonnegative vector $x$, let $L_i$ be the maximum sum of $x$ on a chain ending at $i$. Assign to $i$ the subinterval $(L_i-x_i,L_i)$ of $[0,1]$. Comparable vertices have disjoint interval interiors, so almost every point of $[0,1]$ is covered by the intervals of an antichain. The average of its characteristic vector is $x$, proving the assertion. In particular for both graphs above,
+\begin{equation}\label{eq:stab}
+ \stab(G)=\{x\geq0:\textstyle\sum_{i\in C}x_i\leq1
+                 \text{ for every clique }C\}.
+\end{equation}
+
+Let $P=H(G)$. We need the exact physical vertex sets of $P$ and its polar, not only an inequality involving a selection of normal directions. The polar identity for Hansen polytopes of perfect graphs is known \cite[Lemma 5]{FHSZ}; the following argument verifies it directly in our normalization.
+
+\begin{lemma}\label{lem:polar}
+ Put
+ \[
+ A=\{\pm(1,\chi_S): S\text{ stable in }G\},\qquad
+ B=\{\pm(-1,2\chi_C): C\text{ a clique of }G\}.
+ \]
+ Then $P=\conv A$ and $P^\circ=\conv B$. All members of each list are vertices.
+\end{lemma}
+\begin{proof}
+ The slice of $P$ at first coordinate $s=2t-1$ for $0\leq t\leq1$ is
+ \[
+ t\stab(G)-(1-t)\stab(G).
+ \]
+ The inequalities arising from the vectors in $B$, including the empty clique, are equivalent to $0\leq t\leq1$ and
+ \[
+             -(1-t)\leq\sum_{i\in C}x_i\leq t
+                 \qquad(C\text{ a clique}).
+ \]
+ As all subcliques occur, these are equivalent to the positive and negative parts satisfying
+ \[
+ x_+\in t\stab(G),\qquad x_-\in(1-t)\stab(G)
+ \]
+ by \eqref{eq:stab}, with the zero-scale convention. Thus such an $x=x_+-x_-$ belongs to the displayed slice. Conversely every point of that slice satisfies the clique inequalities by \eqref{eq:stab}. Bipolarity proves the exact equality with $\conv B$ for the polar. Exposing the caps with the first coordinate shows that their distinct scaled binary vectors are extreme, as was the case for $A$.
+\end{proof}
+Hence the incidence of a primal vertex $a\in A$ and the facet corresponding to $b\in B$ is precisely $\langle a,b\rangle=1$. In fact each such pairing is either $1$ or $-1$, since a stable set and a clique intersect in at most one element. Thus $P$ and its polar are two-level polytopes.
+
+\section{The two volumes}
+The above inequality description allows the volume computation to be done independently of triangulating $P$. For a subset $U\subset V$, let $e_G(U)$ be the number of linear extensions of the partial order from the first row restricted to $U$. By the known chain/order-polytope relation of Stanley \cite{Stanley}, the chain-polytope volume of that induced graph is $e_G(U)/|U|!$. To see this, partition its order polytope (monotone coordinates in $[0,1]$) into the equal-volume coordinate-order simplices corresponding to linear extensions. The map to the chain polytope is
+ \[
+ x_i=y_i-\max_{j<i}y_j,
+ \]
+ where the maximum is over strict predecessors in the partial order and the empty maximum is zero. Its inverse is the longest weighted-chain sum ending at $i$. On each coordinate-order simplex its linear part is triangular with unit diagonal after listing the coordinates in extension order. Thus it preserves volume. Both arguments apply to the complement order.
+
+In the orthant with positive-coordinate set $U$ and negative-coordinate set $V\setminus U$, the horizontal slice of $H(G)$ at $s=2t-1$ is the product
+ \[
+       t\stab(G[U])\times -(1-t)\stab(G[V\setminus U]),
+ \]
+ by the characterization in Lemma~\ref{lem:polar}. Overlap between these orthants has zero volume. Integrating the product volumes in $s=2t-1$, with the beta integral, yields
+\begin{equation}\label{eq:vol}
+    7!\vol(H(G))=2\sum_{U\subset V} e_G(U)e_G(V\setminus U).
+\end{equation}
+The complementary graph has the same formula with its own partial order. By Lemma~\ref{lem:polar}, $P^\circ$ is the linear image of $H(\overline G)$ by $\operatorname{diag}(-1,2,\ldots,2)$, of absolute determinant $64$. Thus \eqref{eq:vol} also computes its volume.
+
+All induced linear extension counts can be obtained by the elementary recursion $e(\varnothing)=1$, $e(U)=\sum_{i\text{ minimal in }U}e(U\setminus\{i\})$. Since the ground set has six elements, there are only $2^6$ subsets. Grouping by size of $U$ gives the following exact sums in \eqref{eq:vol}:
+\[
+\begin{array}{c|rrrrrrr|r}
+ |U|&0&1&2&3&4&5&6&\text{sum}\\\hline
+ G&28&70&112&132&112&70&28&552\\
+ \overline G&26&72&126&148&126&72&26&596
+\end{array}
+\]
+These numbers are independently reproduced by enumerating every permutation of each induced subset and counting those which respect the strict order, in the accompanying \texttt{independent-rational.py}. We obtain
+\begin{equation}\label{eq:volumes}
+     7!\vol(P)=1104,\qquad 7!\vol(P^\circ)=76288 .
+\end{equation}
+For a second volume check not using the order-polytope integral, \texttt{checker.py} constructs a pulling triangulation of every actual boundary facet using the known incidence lists. Recursively, the first vertex of a face is coned to the simplices in the triangulations of facets which avoid it. The resulting boundary triangulation is coned to the interior point zero. Each seven-dimensional simplex has volume $|\det(a_1,\ldots,a_7)|/7!$. Exact elimination gives 1104 primal cones with determinant magnitudes summing to 1104 and 1192 dual cones with magnitudes summing to 76288. Each nonzero primal determinant is an integer, and each dual determinant is divisible by $2^6=64$ by the six horizontal columns. The sums thus give determinant magnitudes one and $64$, respectively, and reproduce \eqref{eq:volumes}.
+
+\section{Exact enumeration of full flags}
+For clarity we give the entire finite enumeration procedure. For a subset of the six graph vertices its characteristic mask is $\sum_{i\in S}2^i$. The stable-set masks of $G$ and the clique masks of $G$ are:
+\[
+\begin{array}{c|l}
+ \text{stable}&0,1,2,3,4,8,9,10,11,12,16,32,36,40,44,48\\
+ \text{clique}&0,1,2,4,5,6,8,16,17,18,20,21,22,24,32,33,34
+\end{array}
+\]
+Double each list with opposite signs as in Lemma~\ref{lem:polar}. There are 32 primal vertices and 34 polar vertices, and the corresponding opposite facet counts. The affine rank of the corresponding vertex list within each listed facet is exactly six; the certificates verify this directly for all facets and both polytopes.
+
+Represent any face by the set of indices of its vertices in the list $A$ (or $B$ for the polar). Each facet mask is obtained by testing which vertices have dot product one with its corresponding normal. The complete set of face masks, including the empty face and the whole polytope, can be generated by starting with the full vertex set and successively intersecting all currently obtained masks with the next facet mask, retaining all masks previously generated and all new intersections. This includes exactly all intersections of subsets of the ambient facets and nothing else, by induction on the number of processed facets. Every nonempty face is the intersection of its containing ambient facets, and the vertex set of an intersection is the intersection of the vertex sets; thus this procedure exhausts the face lattice.
+
+For a nonempty face mask $S$ its dimension is the rank over $\mathbb Q$ of the rows $x_i-x_{i_0}$ for $i\in S\setminus\{i_0\}$ with a fixed $i_0\in S$. Give the empty face dimension $-1$. For each face $F$ set $w(\varnothing)=1$ and, by increasing dimension, define
+\begin{equation}\label{eq:flag}
+ w(F)=\sum_{\substack{J\subset F\\\dim J=\dim F-1}} w(J).
+\end{equation}
+A full face chain up to $F$ chooses its immediate predecessor and a full chain up to that predecessor, so $w(F)$ counts exactly those chains. In particular $w(P)=f(P)$.
+
+Implementing these set intersections, ranks and integer additions yields:
+\[
+\begin{array}{c|rrrrrrrrr}
+ \dim &-1&0&1&2&3&4&5&6&7\\\hline
+ P&1&32&216&592&820&604&224&34&1\\
+ P^\circ&1&34&224&604&820&592&216&32&1
+\end{array}
+\]
+The recurrence \eqref{eq:flag} gives
+\begin{equation}\label{eq:flags}
+                f(P)=f(P^\circ)=696384.
+\end{equation}
+The script \texttt{independent-rational.py} reproduces this computation using rational row elimination and ordinary immutable sets.
+
+The file \texttt{independent-poset-audit.js} uses BigInt masks and ranks modulo $10^9+7$. Those ranks equal the rational ranks here, because every determinant of a square submatrix of vertex differences of order at most seven is bounded by $(4\sqrt7)^7<10^9+7$ by Hadamard's inequality (the primal entries even satisfy the stronger bound of two). Thus no nonzero minor can vanish modulo that prime. The original \texttt{checker.py} instead computes flags recursively by summing over locally maximal proper intersections with ambient facets, giving the same value without a rank-by-rank enumeration.
+
+Together \eqref{eq:volumes} and \eqref{eq:flags} give the explicit exact comparison
+\begin{align*}
+ \ff(P)&=\frac{696384}{128\cdot5040}-1
+            =\frac{89}{1120}=\frac{267}{3360},\\
+ m(P)&=\frac{1104\cdot76288}{16384\cdot5040}-1
+            =\frac{67}{3360}.
+\end{align*}
+Hence the strict violation in Theorem~\ref{thm:main} holds in dimension seven. In particular this example has 2523 nonempty faces, exceeding $3^7$, and neither the normalized flag excess nor the volume excess is negative. The inequality with coefficient one is not violated.
+
+\section{Preservation in higher dimensions}
+Write $F_d(P)=1+\ff(P)$ and $M_d(P)=1+m(P)$. Both normalized quantities are multiplicative under Cartesian products of origin-symmetric polytopes. Indeed a full flag of $P\times Q$ corresponds to an interleaving of the dimension increases of full flags of $P$ and $Q$, of dimensions $p$ and $q$, respectively. Consequently
+\[
+ f(P\times Q)=\binom{p+q}p f(P)f(Q).
+\]
+The polar of the product is the free sum of the two polars, described by
+\[
+ (P\times Q)^\circ
+ =\{(u,v): \|u\|_{P^\circ}+\|v\|_{Q^\circ}\leq1\},
+\]
+where the quantities are the gauges of the indicated polytopes. Integrating over the gauge of $u$, using $\vol(tP^\circ)=t^p\vol(P^\circ)$, gives
+\[
+ \vol((P\times Q)^\circ)
+   =\frac{p!q!}{(p+q)!}\vol(P^\circ)\vol(Q^\circ).
+\]
+These identities prove the asserted multiplicativity after normalization in \eqref{eq:fnm}. For a cube both normalized quantities are one, directly from its flag count $2^q q!$, its volume $2^q$ and its polar crosspolytope volume $2^q/q!$.
+
+The product with a cube can itself be realized as a Hansen polytope of a perfect graph. Adjoin $k=d-7$ isolated vertices to $G$; perfectness persists. In a signed cap the first coordinate $s$ is $1$ or $-1$, and each of the new coordinates $t_i$ independently ranges over $\{0,s\}$. The invertible linear transformation
+\[
+ (s,x,t_1,\ldots,t_k)\longmapsto(s,x,2t_1-s,\ldots,2t_k-s)
+\]
+sends the vertex set to that of $P\times[-1,1]^k$. This is the usual isolated-vertex product operation, cf.\ \cite[proof of Theorem 8]{FHSZ}. Thus the same normalized values occur in every $d\geq7$ with no change in the strict gap. This proves Theorem~\ref{thm:main}.
+
+\section*{Reproduction}
+The three finite arithmetic certificates accompanying this article are \texttt{checker.py}, \texttt{independent-poset-audit.js}, and \texttt{independent-rational.py}. Run the Python files with Python 3 and the JavaScript file with Node.js with BigInt support. Each reconstructs the graph, the two vertex/normal lists, and the exact strict difference. The two volume methods are respectively integer-determinant pulling and the chain-polytope integral. The flag counts use complementary exact face-lattice enumerations. They require no geometric floating-point software or approximation. The higher-dimensional conclusion is the product argument, not a finite-dimensional extrapolation.
+
+\section*{Acknowledgments and disclosure}
+This private candidate manuscript was prepared from AI-assisted research notes. Large language models made substantial contributions to mathematical exploration, proof development, literature searches, computations, internal checking and drafting. The named author is responsible for assessing the arguments, attribution and final publication decisions. Independent external peer review and formal verification have not been completed. The exact arithmetic checks are not a Lean formalization.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{FVW}
+D. Faifman, C. Vernicos and C. Walsh,
+Volume growth of Funk geometry and the flags of polytopes,
+\emph{Geom. Topol.} \textbf{29} (2025), 3773--3811.
+\href{https://doi.org/10.2140/gt.2025.29.3773}{doi:10.2140/gt.2025.29.3773}.
+\bibitem{FHSZ}
+R. Freij, M. Henze, M. W. Schmitt and G. M. Ziegler,
+Face numbers of centrally symmetric polytopes produced from split graphs,
+\emph{Electron. J. Combin.} \textbf{20} (2013), no. 2, P32.
+\href{https://doi.org/10.37236/3315}{doi:10.37236/3315}.
+\bibitem{Hansen}
+A. B. Hansen,
+On a certain class of polytopes associated with independence systems,
+\emph{Math. Scand.} \textbf{41} (1977), 225--241.
+\href{https://doi.org/10.7146/math.scand.a-11716}{doi:10.7146/math.scand.a-11716}.
+\bibitem{Kalai}
+G. Kalai,
+Open problem session of HUJI-COMBSEM: Problem \#5, Gil Kalai -- the $3^d$ problem,
+\emph{Combinatorics and more}, 10 January 2021, update 12 January 2021.
+\href{https://gilkalai.wordpress.com/2021/01/10/open-problem-session-of-huji-combsem-problem-5-gil-kalai-the-3\%E1\%B5\%88-problem/}{Author's post and comments}.
+\bibitem{Stanley}
+R. P. Stanley,
+Two poset polytopes,
+\emph{Discrete Comput. Geom.} \textbf{1} (1986), 9--23.
+\href{https://doi.org/10.1007/BF02187680}{doi:10.1007/BF02187680}.
+\bibitem{Winter}
+M. Winter,
+A relation between Mahler volume and flag number for convex polytopes,
+\href{https://arxiv.org/abs/2610.09990}{arXiv:2610.09990v1} (2026).
+\end{thebibliography}
+\end{document}

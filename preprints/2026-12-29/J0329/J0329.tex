@@ -1,0 +1,396 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.05in]{geometry}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sech}{\operatorname{sech}}
+\newcommand{\G}{\operatorname{Gamma}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\toP}{\xrightarrow{\Prob}}
+\title[The four-dimensional infinite snake]{Local times and range in genealogical balls of the four-dimensional infinite snake}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J80, 60G50, 60F05}
+\keywords{Kesten tree, branching random walk, critical dimension, local time, range}
+\begin{document}
+\begin{abstract}
+Benjamini and Curien asked about returns to the origin and range in balls of the genealogical tree of the critical infinite snake. We establish explicit asymptotics in spatial dimension four. With geometric offspring of mean one, the return variance is asymptotic to $32\pi^{-4}(\log H)^2$ in a ball of genealogical radius $H$. If $V_H$ is the volume of the ball and $R_H$ its spatial range, then $R_H\log H/V_H$ tends in probability to $\pi^2/4$, and the limiting Laplace transform of $R_H\log H/H^2$ is $\sech^2(\pi\sqrt{t}/2)$. For general critical offspring of finite positive variance $\sigma^2$, the normalized local times at finitely many fixed sites converge jointly to the same gamma variable of shape two and scale $2\sigma^2/\pi^2$. At logarithmically spaced genealogical heights the local-time increments have independent, explicitly nonstationary limits. The variance requires a third offspring moment; the distributional limit and two-sided range order do not. The proofs combine a spinal covariance calculation, a transfer from deterministic exploration blocks to height-selected blocks, and a nonlinear discrete Green-potential comparison.
+\end{abstract}
+\maketitle
+
+\section{Results}
+Let $\mu$ be a nondegenerate critical offspring distribution on $\Z_+$ with variance $0<\sigma^2<\infty$. Its Kesten tree $T_\infty$ has one infinite spine: each spine vertex has size-biased offspring and a uniformly chosen spine child; all other children start independent ordinary Galton--Watson trees. Give the edges independent nearest-neighbor simple random walk increments in $\Z^4$, rooted at $x_0$. Write $X_v$ for the resulting label, $|v|$ for the genealogical depth, and
+\[
+ L_H(z)=\sum_{|v|\le H}\ind_{\{X_v=z\}},\qquad
+ V_H=\#\{v:|v|\le H\},\qquad R_H=\#\{X_v:|v|\le H\}.
+\]
+In their four-dimensional discussion Benjamini and Curien \cite[Question 3.1]{BC} ask for the origin return variance and range in a genealogical ball (Question 7 in the author preprint). The native model has $\mu(k)=2^{-k-1}$ and $x_0=0$. This is a height truncation, not a tree conditioned on total size.
+\begin{theorem}\label{mom}
+For $x_0=0$,
+\[
+ \E L_H(0)\sim \frac{4\sigma^2}{\pi^2}\log H.
+\]
+If the third offspring moment is finite, then
+\[
+ \Var L_H(0)\sim \frac{8\sigma^4}{\pi^4}(\log H)^2.
+\]
+Otherwise this variance is infinite for every $H\ge2$. In all cases covered by the finite-variance hypothesis,
+\[
+ \E R_H\asymp H^2/\log H,
+\]
+and $R_H\log H/H^2$ is tight and bounded away from zero in probability: for every $\epsilon>0$ there are $0<a<b<\infty$ such that its probability of belonging to $[a,b]$ is at least $1-\epsilon$ for all sufficiently large $H$.
+\end{theorem}
+\begin{theorem}\label{range}
+For geometric offspring of mean one,
+\[
+ \frac{R_H\log H}{V_H}\toP \frac{\pi^2}{4},\quad
+ \frac{V_H}{H^2}\Rightarrow V,\quad
+ \frac{R_H\log H}{H^2}\Rightarrow \frac{\pi^2}{4}V,
+ \qquad \E e^{-tV}=\sech^2\sqrt t .
+\]
+In particular, $\E R_H\sim\pi^2 H^2/(4\log H)$.
+\end{theorem}
+\begin{theorem}\label{gamma}
+Put $c=2\sigma^2/\pi^2$. For any fixed finite set $K\subset\Z^4$ and any fixed starting site $x_0$,
+\[
+ (L_H(z)/\log H:z\in K)\Rightarrow (Y:z\in K),
+ \qquad Y\sim\G(2,\text{scale }c).
+\]
+For $0\le u_0<\cdots<u_k$ and $H_j=\lfloor H^{u_j}\rfloor$, the vectors of normalized increments $(L_{H_j}(z)-L_{H_{j-1}}(z))/\log H$, $z\in K$, converge jointly to vectors constant across $z$, whose common values $Y_j$ are independent with
+\[
+ \E e^{-tY_j}=\left(\frac{1+ctu_{j-1}}{1+ctu_j}\right)^2\quad(t\ge0).
+\]
+The same assertions hold for a symmetric finite-support jump law generating $\Z^4$, with covariance $\Gamma$, on replacing $c$ by $\sigma^2/(8\pi^2\sqrt{\det\Gamma})$.
+\end{theorem}
+The first two theorems answer both questions in the original critical geometric model. The exact range result uses Zhu's deterministic exploration-prefix law \cite[Theorem 5.2]{Zhu}, extending the finite-size range work of Le Gall and Lin \cite{LGL}, but changes the index set to an actual genealogical ball. Theorem \ref{gamma} is a distributional strengthening; a distributional limit alone would not yield the variance formula when third moments fail. We do not claim the exact range constant for all offspring laws, a path-space limit of the log-height process, or the separate two-snake intersection question.
+
+\section{Spinal covariance and the return variance}
+Write $p_n(x)=\Prob_0(S_n=x)$, $P$ for the spatial transition operator, $G=\sum_{n\ge0}p_n$ and $F=PG$. The periodic local central limit theorem and heat kernel estimate (see \cite[Chapter 2]{LL}) give, on the compatible parity,
+\[
+ p_n(x)=\frac{8}{\pi^2 n^2}e^{-2|x|^2/n}+o(n^{-2}),\qquad
+ p_n(x)\le C(1+n)^{-2}e^{-c_0 |x|^2/(1+n)}.
+\]
+The error in the first estimate is uniform in $x$; on incompatible parity the probability is zero. The second follows also by splitting a walk into two near-equal parts and combining the supremum bound with bounded-increment displacement tails. Summing over time gives
+\begin{equation}\label{green} F(x)\sim \frac{2}{\pi^2 |x|^2},\qquad F(x)\le C/(1+|x|^2).
+\end{equation}
+Indeed, on time scales of order $|x|^2$, half the times contribute, and the limiting integral is $(4/\pi^2)\int_0^\infty e^{-2/u}u^{-2}\,du=2/\pi^2$. The tails are bounded using the Gaussian estimate.
+
+\begin{lemma}\label{spine}
+For the spine walk started at zero, $A_H=\sum_{i=0}^{H-1}F(S_i)$ satisfies
+\[
+ \E A_H\sim(4/\pi^2)\log H,\quad \Var A_H=O(\log(H+2)),\quad
+ \sum_{i\ge0}\E F(S_i)^2<\infty .
+\]
+\end{lemma}
+\begin{proof}
+By convolution, $\E F(S_i)=\sum_{n>i}p_n(0)$. Thus $\E A_H=\sum_{n\ge1}\min(n,H)p_n(0)$, giving the mean by the even-time local limit theorem. The Green tail bound yields $P^kF(x)\le C/(1+k+|x|^2)$. For $i\ge1$, $0\le k\le i$,
+\begin{equation}\label{near} \E[F(S_i)F(S_{i+k})]\le Ci^{-2}\bigl(1+\log_+(i/(k+1))\bigr).
+\end{equation}
+To see this, sum over $|x|\le\sqrt i$ using $p_i(x)\le Ci^{-2}$ and the shell sum of $(1+|x|^2)^{-1}(1+k+|x|^2)^{-1}$. For radii beyond $\sqrt{k+1}$ the integrand including shell volume is $O(r^{-1})$; below it the integral is bounded. Outside $\sqrt i$ the product of the potentials is at most $Ci^{-2}$. In particular the diagonal terms are summable.
+
+For $k\ge i\ge1$, Fourier inversion with $\lambda(\theta)=\tfrac14\sum_{a=1}^4\cos\theta_a$ gives
+\begin{equation}\label{four} |P^kF(x)-P^kF(0)|\le C(1+|x|^2)/(k+1)^2 .
+\end{equation}
+Indeed the integral for $P^kF$ has factor $\lambda^{k+1}/(1-\lambda)$. It is justified by Abel damping; $1-\lambda$ has an integrable quadratic singularity at zero. The sine term cancels. Near zero the cosine difference is at most $C|\theta|^2|x|^2$, cancelling the singularity, and Gaussian integration gives $O(|x|^2/(k+1)^2)$. Near the other extremum where $\lambda=-1$, the denominator is bounded away from zero and the integral is $O((k+1)^{-2})$. Elsewhere it decays exponentially. Also $0\le P^kF(0)-P^{i+k}F(0)\le Ci/(k+1)^2$. By conditioning at time $i$, the absolute covariance is bounded by
+\[
+ \frac{C}{(k+1)^2}
+ \bigl((i+1)\E F(S_i)+\E[|S_i|^2F(S_i)]\bigr)\le C/(k+1)^2 .
+\]
+For each $i$, summation over near times in \eqref{near} (including the means' product) and far times gives $O(1/i)$. Summing over $i$ proves the variance bound.
+\end{proof}
+
+At spine vertex $i$, the side-child number $B_i$ has law $\widehat N-1$, where $\widehat N$ is size-biased offspring. Its mean is $\sigma^2$ and variance $v_B<\infty$ exactly when $\E N^3<\infty$. For an ordinary tree started at $x$, let $g_t(x)=\E_x L_t^{\rm ord}(0)=\sum_{n=0}^t p_n(x)$ and $u_t(x)=\E_x(L_t^{\rm ord}(0))^2$. Counting ordered pairs by their last common ancestor gives
+\begin{equation}\label{pairs}
+\begin{split}
+ u_t(x)={}&g_t(x)+2\sum_{a=0}^{t-1}p_a(x)\sum_{b=1}^{t-a}p_b(0)\\
+ &+\sigma^2\sum_{a=0}^{t-1}P^a[(Pg_{t-a-1})^2](x).
+\end{split}
+\end{equation}
+The first two terms are identical and strictly ancestor-related vertices respectively. Otherwise there are two distinct child branches at generation $a$, with expected ordered choice count $\E N(N-1)=\sigma^2$; their conditional means factor. The first two terms are $O(g_t(x))$ by transience.
+
+Condition on the entire spine path $S$. For $i<H$ put $t=H-i-1$ and let $Y_i$ be the contribution from the side subtrees of that spine vertex. Conditional independence and the compound-sum formula give
+\[
+ \E(Y_i\mid S)=\sigma^2 Pg_t(S_i),\quad
+ \Var(Y_i\mid S)=\sigma^2 P u_t(S_i)+(v_B-\sigma^2)(Pg_t(S_i))^2 .
+\]
+The spine's own returns have uniformly bounded second moments by transience. By Lemma \ref{spine}, the $v_B-\sigma^2$ term is summable in expectation; the ancestor terms of \eqref{pairs} sum to $O(\log H)$, because $\sum_{i<H}\E Pg_{H-i-1}(S_i)=\sum_{n=1}^H n p_n(0)$. In the split term set $n=i+1+a$, counting exactly $n$ choices of $(i,a)$. This yields
+\begin{equation}\label{split}
+ \E[\Var(L_H(0)\mid S)]=\sigma^4\sum_{n=1}^{H-1}n\,
+ \E\left[\left(\sum_{s=1}^{H-n}p_s(S_n)\right)^2\right]+O(\log(H+2)).
+\end{equation}
+The conditional mean differs from $\sigma^2 A_H$ by a uniformly $L^2$-bounded term: for $i<H/2$ the omitted Green tail is at most $C/H$, whereas for $i\ge H/2$ the sum of the omitted terms is bounded by $\sum_{H/2\le i<H}F(S_i)$, bounded in $L^2$ by summing \eqref{near}. Include the spine returns. Lemma \ref{spine} now gives $\Var(\E[L_H(0)\mid S])=O(\log H)$.
+
+Uniformly for $T\ge n$ as $n\to\infty$ (also for $T=\infty$), we have
+\begin{equation}\label{shellconst}
+ \E\left[\left(\sum_{s=1}^T p_s(S_n)\right)^2\right]
+ \sim \frac{16}{\pi^4}\frac{\log n}{n^2}.
+\end{equation}
+For the constant, restrict to $R\le |x|\le\epsilon\sqrt n$, then take $R$ large and $\epsilon$ small. The compatible-parity shell sum of $|x|^{-4}$ is $(\pi^2/2)\log n+O_{R,\epsilon}(1)$: the radial integral uses sphere area $2\pi^2$, the endpoint is of order $\sqrt n$, and half the lattice contributes (translation by a coordinate unit pairs the parity classes with bounded total error). The local limit coefficient $8/\pi^2$ and the squared Green coefficient $4/\pi^4$ then give $16/\pi^4$. The inner finite region and the outer region contribute $O_R(n^{-2})$ and $O_\epsilon(n^{-2})$ respectively, by the heat supremum and the Green bound. The tail omitted by $T\ge n$ is at most $C/n$, thus a relative $O(\epsilon^2)$ on the shell by \eqref{green}. This proves \eqref{shellconst}, with no further parity factor. The infinite-$T$ upper estimate applies to all $n<H$ and the finite-$T$ lower to $n\le H/2$. Since $\sum_{n\le H}(\log n)/n\sim\tfrac12(\log H)^2$, \eqref{split} and total variance prove the stated result. The mean follows directly from $\E Z_n(T_\infty)=1+\sigma^2 n$ and the even-time heat coefficient.
+
+If the third moment is infinite, each root side child has independently a positive chance of producing a return at depth two (one child taking the reverse step). Conditional on $B_0$ the number of such side branches is binomial with a fixed positive parameter. Its second moment is infinite and it is bounded by $L_H(0)$ when $H\ge2$. This proves the necessity of the moment assumption.
+
+\section{Two-sided range order}
+By Zhu \cite[Theorem 1.1]{Zhu}, the hit probability of $x$ in an entire ordinary tree is at most $C/(|x|^2\log|x|)$ for large $|x|$. This allows any finite positive offspring variance. For a height-$m$ ordinary tree, set $r=|x|$ and stop each genealogical path at its first spatial exit to $|y|\ge r/2$, up to generation $m$. The expected number of stopping-line vertices equals the probability that a single spatial walk exits that ball by time $m$, by many-to-one applied to the disjoint first-exit times. Every path reaching $x$ first crosses the line at distance at least $r/2-1$ from $x$. Conditional branching and a union bound, followed by a spatial maximal tail estimate, give the truncated hit bound
+\begin{equation}\label{hit}
+ \Prob(x\text{ reached by height }m)\le h_m(x):=
+ \frac{C e^{-c_0 |x|^2/(m+1)}}{(1+|x|^2)\log(2+|x|)} .
+\end{equation}
+Enlarging $C$ covers bounded radii and $m=0$. In the shell sum over $x$, radii $\le m^{1/4}$ contribute $O(m^{1/2})$, and on the remaining radii the logarithm is at least a constant times $\log m$, while $\sum_r r e^{-c_0 r^2/(m+1)}=O(m+1)$. Thus if $U_m$ is the ordinary height-$m$ range,
+\begin{equation}\label{ordrang} \E U_m\le C(m+1)/\log(m+2).
+\end{equation}
+Summing side ranges over the spine gives $\E R_H\le C H^2/\log(H+2)$.
+
+For the reverse order, define the collision count $C_H=\sum_z L_H(z)^2$. Deterministically $V_H^2\le R_H C_H$. We first show $\E C_H\le C H^2\log(H+2)$ under a finite third moment. Given the genealogy the probability of equality of labels of two vertices is $p_{d_T(v,w)}(0)$. Enumerate pairs by last common ancestor at generation $j$. There are in expectation $\sigma^2 j$ ordinary ancestors and one spine ancestor. At an ordinary ancestor, identical or ancestral pairs contribute $O(1)$, using generation means one and transience. Split pairs at distances $a,b\ge1$ have expected ordered count $\sigma^2$ and weighted sum at most $C\sum_{a,b\le H-j}(1+a+b)^{-2}\le C\log(H+2)$. At a spine ancestor, ancestral terms cost $O(\log(H+2))$ by its descendant mean $1+\sigma^2 b$. Split pairs in distinct side branches have bounded expected count, and pairs involving a spine child and a side child have expected count $O(1+a+b)$ by independence and the same descendant mean. Their total weighted cost is $O(H+1)$ per spine vertex. Summation over $j$ proves the collision bound.
+
+Without a third moment, retain at most one side child at each spine vertex, preserving the ordinary trees below retained children. Its side-child law is Bernoulli with positive mean $\nu=\Prob(B_i\ge1)$, so the foregoing enumeration and descendant mean now use $\nu$ in place of the mean number of side children; ordinary split pairs still use $\sigma^2$. Write $\bar V_H,\bar R_H,\bar C_H$ for this retained ball, or the original ball in the finite-third-moment case. In either case, $\E\bar V_H\asymp H^2$ and $\E\bar C_H\le C H^2\log(H+2)$. Cauchy--Schwarz twice gives
+\[
+ \E R_H\ge\E\bar R_H\ge (\E\bar V_H)^2/\E\bar C_H
+ \ge c_1 H^2/\log(H+2).
+\]
+
+For the probabilistic lower bound we show that $\bar V_H/H^2$ is bounded away from zero in probability. Ordinary critical finite-variance survival at generation $m$ has probability of order $m^{-1}$ (from the pgf recursion $q_{m+1}=q_m-\sigma^2q_m^2/2+o(q_m^2)$). As $\E Z_m=1$ and $\E Z_m^2=1+\sigma^2m$, the conditional Paley--Zygmund inequality gives $\Prob(Z_m\ge c_1m)\ge c_2/m$. A single ordinary height-$m$ volume has mean $m+1$ and second moment $O(m^3)$, because $\E Z_sZ_t=1+\sigma^2\min(s,t)$. Conditional on $Z_m=k\ge c_1m$, the $k$ independent descendant volumes over the next $m$ levels have total mean $k(m+1)$ and second moment bounded by $Ckm^3+k^2(m+1)^2$. A further Paley--Zygmund inequality gives a positive uniform chance of volume at least $c_3m^2$. Thus an ordinary tree reaches this volume through height $2m$ with probability at least $c_4/m$. At each of the first $\lfloor H/2\rfloor$ spine vertices a specified side child is present independently with probability at least $\nu>0$. With $m=\lfloor\delta H\rfloor$ and $0<\delta<1/8$, the first $2m$ levels of each such subtree are within the ball. The probability that none achieves the volume event is at most $e^{-c_5/\delta}$ for large $H$. Choose $\delta$ small, then apply Markov to $\bar C_H$. The deterministic $
+\bar R_H\ge\bar V_H^2/\bar C_H$ gives the desired lower probabilistic order; the upper follows from the mean range bound. This completes Theorem \ref{mom}.
+
+\section{The geometric range: height-selected exploration blocks}
+We work now with the geometric law. One may represent the ordered Kesten tree by its left and right halves, each containing the common spine. We show an exact law for the range of each half in the actual genealogical ball, then control their intersection.
+
+\subsection{Contour localization and modulus}
+An ordinary ordered geometric tree of $n$ vertices has probability $2^{-(2n-1)}$. Its unit-step contour, with one extra down step appended at the end, is bijective with one-dimensional symmetric random walk paths first hitting $-1$ at time $2n-1$. Both paths have probability $2^{-(2n-1)}$. Conditioning the tree to reach height $N$ therefore conditions the contour to hit $N$ before $-1$. Until hitting $N$ this is the Doob transform by the harmonic function $(j+1)/(N+1)$. The local limit of the height-conditioned GW tree is the Kesten tree: for each fixed truncated tree through level $k$, its likelihood ratio is the probability of at least one survivor from its level-$k$ vertices, divided by the unconditional survival probability to $N$. By the critical survival estimate this tends to its level-$k$ population size, which is exactly the Kesten local law. Every fixed finite contour segment is determined by finitely many levels. In the limit, depth-first exploration visits the branches to the left of the spine and continues indefinitely along it. Its contour $C$ has transitions
+\begin{equation}\label{contour}
+ p(j,j+1)=(j+2)/(2(j+1)),\qquad p(j,j-1)=j/(2(j+1)).
+\end{equation}
+The right half has the same marginal law upon reversing child order.
+
+If $W$ is one-dimensional symmetric walk from zero and $M_t=\max_{s\le t}W_s$, then $2M_t-W_t$ has law \eqref{contour}. Indeed, conditional on the history of $Y=2M-W$ up to $Y_t=j$, the variable $M_t$ is uniform on $\{0,\ldots,j\}$. This follows by induction: a down step of $W$ leaves $M$ unchanged and raises $Y$; an up step raises $Y$ and $M$ precisely at $W=M$, equivalently $M=j$. These cases give the $j+2$ equally weighted new maximum values after an upward $Y$ transition. A downward $Y$ transition leaves the $j$ possibilities $0,\ldots,j-1$. The transition probabilities and uniformity follow. Donsker's theorem and continuity of the running-maximum map yield
+\[
+ (H^{-1}C_{\lfloor H^2 t\rfloor})_{0\le t\le A}
+ \Rightarrow (2\max_{s\le t}B_s-B_t)_{0\le t\le A}
+\]
+with linear interpolation, for each fixed $A$, where $B$ is standard Brownian motion. Hence suprema and continuity moduli are tight. The limiting value at time $A>0$ has law $\sqrt A$ times a strictly positive random variable.
+
+By telescoping the Doob transform over finite first-hitting paths, the walk \eqref{contour} started above $H$ at $j$ hits $H$ with probability $(H+1)/(j+1)$. Indeed ordinary one-dimensional walk from $j>H$ hits $H$ almost surely without first hitting $-1$. At time $\lfloor AH^2\rfloor$, the preceding scaling implies that the probability of being at least $KH$ tends to one in the iterated limit $H\to\infty$, $A\to\infty$, for any fixed $K$. The chance of then returning to $H$ is at most $2/K$. Taking $K\to\infty$ shows
+\begin{equation}\label{lastvisit}
+ \lim_{A\to\infty}\limsup_{H\to\infty}
+ \Prob(\exists t\ge\lfloor AH^2\rfloor:C_t\le H)=0.
+\end{equation}
+In particular, with high probability all vertices with height at most $H$ occur within the first $\lfloor AH^2\rfloor+1$ first visits.
+
+Enumerate all vertices of the half by first visit $v_0,v_1,\ldots$, and set $D_j=|v_j|$. Their respective discovery times satisfy $t_j=2j-D_j$, since each upward step discovers one vertex and $D_j=C_{t_j}$. For $j\le AH^2$, $t_j\le2j$ and $\sup_j|t_j-2j|=O_{\Prob}(H)$ by the contour scaling. Thus for each $A,\epsilon>0$,
+\begin{equation}\label{modulus}
+ \lim_{\delta\downarrow0}\limsup_{H\to\infty}
+ \Prob\left(\max_{\substack{i,j\le AH^2\\|i-j|\le\delta H^2}}
+ |D_i-D_j|>\epsilon H\right)=0.
+\end{equation}
+
+\subsection{Deterministic blocks}
+The left-child count at a Kesten spine vertex has the adjoint law $\widetilde\mu(k)=\sum_{j>k}\mu(j)$. This is Zhu's infinite one-sided tree \cite[Section 2.1]{Zhu}. His invariant version changes only the bush rooted at the first spine vertex to an ordinary tree. Coupling both versions using the same later bushes and spine therefore changes their nonspine sequences by finite initial pieces and one finite random index offset. The difference of their range cardinalities for any deterministic interval of nonspine indices is bounded by the sizes of these initial pieces plus twice the offset: after the initial pieces the labels coincide exactly. The bound is $O_{\Prob}(1)$ uniformly over intervals. In the invariant tree the shift to the next nonspine vertex, recentering spatial labels, preserves the law and lists the same future nonspine sequence (\cite[proof of Theorem 5.2]{Zhu}). Consequently each deterministic block of $m$ nonspine vertices, even with moving deterministic starting index, has the invariant prefix range law up to one endpoint. By Zhu's theorem,
+\[
+ \frac{\log m}{m}(\text{invariant prefix range})
+ \toP 16\pi^2\frac{\sqrt{\det Q}}{\sigma^2},
+\]
+where $Q=I/4$ and $\sigma^2=2$ here, giving $\pi^2/2$. For a deterministic block of size $m\sim aH^2$, its range multiplied by $\log H/H^2$ thus tends to $a\pi^2/4$. This transfers to the Kesten half by the coupling.
+
+Among all first $AH^2$ vertices there are at most $1+\max_{j\le AH^2}D_j=O_{\Prob}(H)$ spine vertices. Deleting them in an interval and correcting its endpoints to deterministic nonspine indices costs at most three times that number in range cardinality. This error multiplied by $\log H/H^2$ vanishes. Thus, for any fixed finite collection of deterministic intervals in the \emph{all}-vertex order with respective sizes $m_j\sim a_jH^2$ ($a_j>0$), their normalized ranges jointly converge in probability to their constants $a_j\pi^2/4$. No stationarity of height-selected vertices is assumed.
+
+\subsection{Transfer to the true genealogy ball}
+Put $\kappa=\pi^2/4$. Partition the first $\lfloor AH^2\rfloor+1$ all-vertex slots into $J$ deterministic successive blocks with sizes differing by at most one. If $W_j$ denotes the vertices of block $j$ and $\mathcal R_j$ its label set, the previous sub-section implies both
+\[
+ \frac{\log H}{H^2}\sum_j|\mathcal R_j|\toP\kappa A,\qquad
+ \frac{\log H}{H^2}\left|\bigcup_j\mathcal R_j\right|\toP\kappa A
+\]
+for fixed $A,J$. Their difference before scaling is a nonnegative excess $E_H$. For every subset $I$ of the block indices the excess $\sum_{j\in I}|\mathcal R_j|-|\bigcup_{j\in I}\mathcal R_j|$ is between zero and $E_H$, by counting label multiplicities. In particular,
+\begin{equation}\label{allsub}
+ \sup_I\left|\frac{\log H}{H^2}\left|\bigcup_{j\in I}\mathcal R_j\right|
+ -\frac{\kappa}{H^2}\sum_{j\in I}|W_j|\right|\toP0.
+\end{equation}
+This is pointwise uniform over \emph{randomly} selected subsets as well.
+
+On the localization event \eqref{lastvisit}, select inner blocks whose vertices all have height $\le H$, and outer blocks having at least one such vertex. Both vertex sets and label unions sandwich the actual truncated half. By \eqref{modulus}, choosing $J$ large relative to $A$, every block in the difference lies in the height band $[H-\epsilon H,H+\epsilon H]$ with high probability. In the whole left half, the expected population at generation $j$ is $1+j$ (one spine vertex and mean one side child per previous spine vertex). The expected total number of vertices in this band is $O(\epsilon H^2+H)$. Markov's inequality, \eqref{allsub}, and the two sandwiches imply
+\begin{equation}\label{halflaw}
+ \frac{\log H}{H^2}r_H^\ell-\frac{\kappa}{H^2}\nu_H^\ell\toP0,
+\end{equation}
+where $r_H^\ell,\nu_H^\ell$ are the distinct label count and volume of the actual truncated left half. To make each error arbitrary, first choose $A$ large, next $\epsilon$ small, then $J$ large, and finally send $H$ to infinity. By symmetry the right half satisfies the same limit.
+
+\subsection{Cross overlap}
+The left and right child numbers $(I,J)$ at one geometric Kesten spine vertex have joint mass $\mu(i+j+1)=2^{-(i+j+2)}$. Hence they are independent geometric variables of mean one. Condition on the shared spine labels $S$: the off-spine forests in the two halves are independent, also across spine vertices. The common spine accounts for at most $H+1$ labels in the intersection.
+
+Apply \eqref{hit} with height $H$ to a side bush, including its independent first neighbor step. After adjusting constants the same function $h_H$ bounds the resulting hit probability relative to the spine label. Thus conditionally on $S$, each half's off-spine hit probability at $z$ is at most $\sum_{i<H}h_H(z-S_i)$. If $\mathcal R_H^\ell,\mathcal R_H^r$ are the actual truncated half-ranges, conditional independence and convolution give
+\begin{equation}\label{overlap}
+ \E |\mathcal R_H^\ell\cap\mathcal R_H^r|
+ \le H+1+\sum_{i,j<H}\langle h_H,P^{|i-j|}h_H\rangle_{\ell^2(\Z^4)} .
+\end{equation}
+The squared $\ell^2$ norm of $h_H$ is uniformly bounded because the shell integral is controlled by $\int_2^\infty dr/(r\log^2 r)$. By contraction, lags $|i-j|\le H/\log^3(H+2)$ contribute $O(H+H^2/\log^3 H)$. For larger lags $k$, split $h_H$ at radius $L=\sqrt H/\log^4 H$. Its inner $\ell^1$ norm is at most $CL^2/\log L\le CH/\log^9 H$, and its outer squared $\ell^2$ norm is bounded by
+\[
+ C\int_L^\infty \frac{e^{-c_0 r^2/H}}{r\log^2 r}\,dr
+ \le C(1+\log\log H)/\log^2 H .
+\]
+The integral bound follows by splitting at $\sqrt H$, using $\log r\asymp\log H$ below it and the Gaussian tail above it. For $m=\lfloor k/2\rfloor$ or $\lceil k/2\rceil$ the smoothed inner norm is at most $\|h_H^{\rm in}\|_1\sqrt{p_{2m}(0)}\le C/\log^6 H$. The outer norm does not increase. By symmetry of $P$ and Cauchy--Schwarz,
+\[
+ \langle h_H,P^k h_H\rangle\le
+ \|P^{\lfloor k/2\rfloor}h_H\|_2\|P^{\lceil k/2\rceil}h_H\|_2
+ \le C(1+\log\log H)/\log^2 H .
+\]
+For both parities of the lag, summing \eqref{overlap} gives an expected intersection of order $o(H^2/\log H)$. Subtract the common spine from the volume identity, and use \eqref{halflaw} in both halves. Markov's inequality yields
+\begin{equation}\label{rangevolume} (R_H\log H-\kappa V_H)/H^2\toP0 .
+\end{equation}
+
+\subsection{Volume law and uniform integrability}
+For $z=e^{-t/H^2}$ let $a_j$ be the pgf of the height-$j$ volume of an ordinary geometric tree, evaluated at $z$. Branching gives $a_0=z$, $a_{j+1}=z/(2-a_j)$. Setting $u_j=1-a_j$ gives
+\[
+ u_{j+1}-u_j=\frac{1-z-u_j^2}{1+u_j},\qquad 0\le u_j\le\sqrt{1-z};
+\]
+the bound follows from the increasing update and its fixed point. The bounded variables $w_j=Hu_j$ satisfy $w_{j+1}-w_j=H^{-1}(t-w_j^2)+O_t(H^{-2})$ with $w_0\to0$. Discrete Gronwall comparison with the solution of $w'=t-w^2$ shows uniform convergence along $0\le j\le H$ to $\sqrt t\tanh(\sqrt t,j/H)$. The side-child count pgf on the Kesten spine is $(2-s)^{-2}$, hence
+\[
+ \E z^{V_H}=z^{H+1}\prod_{j=0}^{H-1}(1+u_j)^{-2}
+ \longrightarrow\exp\left(-2\int_0^1\sqrt t\tanh(\sqrt t\,s)\,ds\right)
+ =\sech^2\sqrt t .
+\]
+The limit has no atom at zero, since its Laplace transform tends to zero at infinity, and mean one from the derivative at zero. Together with \eqref{rangevolume} this proves the ratio and distributional limits.
+
+For the mean, $\E U_m^2\le C(m+1)^3/\log^2(m+2)$ for an ordinary truncated range. Indeed, count ordered pairs of labels by choosing any visiting vertices and using their common ancestor. If one is itself an ancestor, the labels cost at most twice the corresponding descendant range per ancestor; this includes the diagonal. Otherwise the product of two child-subtree ranges bounds the number of potential label pairs. Summing these over ancestors overcounts, so taking expectations by independence, generation means one, and \eqref{ordrang} gives
+\[
+ \E U_m^2\le 2\sum_{j=0}^m\E U_j+\sigma^2\sum_{j=0}^{m-1}(\E U_j)^2
+ \le C(m+1)^3/\log^2(m+2).
+\]
+The Kesten range is bounded by $H+1$ plus the sum of side ranges, each depending in cardinality only on its own fresh side-child counts and labels relative to the spine site. These sums are independent across spine vertices; their mean sum is $O(H^2/\log H)$, and their second moment sum is $O(H^4/\log^2 H)$ by the preceding inequality and finite second moment of the geometric size-biased side count. Thus $\E R_H^2\le C H^4/\log^2(H+2)$, giving uniform integrability. The mean limit is $\kappa\E V=\kappa$. This finishes Theorem \ref{range}.
+
+\section{Local-time distribution by Green-potential comparison}
+We prove the gamma and logarithmic-increment laws through a uniform small-Laplace estimate for ordinary bushes. Fix a finite set $K$ and nonnegative weights $a_z$ with $m=\sum_{z\in K}a_z>0$. Set $b(x)=\sum_{z\in K}a_z\ind_{\{x=z\}}$,
+\[
+ g(x)=\sum_{z\in K}a_zG(x-z),\quad A_*=2m/\pi^2,\quad D_*=2A_* .
+\]
+The Green function asymptotic and coordinate differences \cite[Theorem 4.3.1, Corollary 4.3.3]{LL} give
+\[
+ g(x)=A_*|x|^{-2}+O(|x|^{-3}),\qquad
+ g(x+e)-g(x)=-2A_*\langle x,e\rangle |x|^{-4}+O(|x|^{-4})
+\]
+for every coordinate neighbor $e$. The finite source is fixed. The function is strictly positive and bounded, $g-Pg=b$, and for $r=|x|\to\infty$,
+\begin{equation}\label{diff}
+ P[(g(\cdot)-g(x))^2](x)= A_*^2r^{-6}(1+O(r^{-1})),\qquad
+ |g(x+e)-g(x)|\le Cg(x)/r .
+\end{equation}
+This uses the average of $\langle x,e\rangle^2$ over the eight coordinate neighbors, namely $r^2/4$.
+
+For a whole ordinary tree starting at $x$, write $T_b=\sum_{v\in T} b(X_v)$ and $v_s(x)=1-\E_x e^{-sT_b}$ for $s>0$. Since $\E_x T_b=g(x)$, we have $0\le v_s\le sg$ and $v_s/(sg)\to1$ pointwise as $s\downarrow0$. Let $f$ be the offspring pgf and $F_0(u)=1-f(1-u)$. The map $F_0$ is increasing and 1-Lipschitz on $[0,1]$, and finite offspring variance implies, uniformly as $u\downarrow0$,
+\begin{equation}\label{pgf}
+ F_0(u)=u-\frac{\sigma^2}2u^2+o(u^2),\qquad
+ \log f'(1-u)=-\sigma^2 u+o(u).
+\end{equation}
+By branching, $v_s=F_0(Pv_s)$ on the complement of the finite source.
+
+\begin{lemma}\label{barrier}
+Fix $B\ge\sup g$ and $0<\epsilon<1/4$. Put $A_\pm=1\pm\epsilon$ and $c_\pm=(1\mp\epsilon)\sigma^2 A_\pm A_*$. For all sufficiently small $s>0$, simultaneously for all $x\in\Z^4$,
+\[
+ \frac{A_-s g(x)}{1+c_-s\log(B/g(x))}
+ \le v_s(x)\le
+ \frac{A_+s g(x)}{1+c_+s\log(B/g(x))}.
+\]
+\end{lemma}
+\begin{proof}
+For fixed positive $A,c'$ let $D(z)=1+c's\log(B/z)$ and $H_s(z)=Asz/D(z)$ on $0<z\le B$. Its derivatives are
+\[
+ H_s'(z)=As(D^{-1}+c'sD^{-2}),\qquad
+ H_s''(z)=Ac's^2 z^{-1}D^{-2}(1+2c's/D).
+\]
+Also $|H_s'''(z)|\le C H_s''(z)/z$ for $s$ bounded, directly by differentiating this last expression. Write $w_s=H_s\circ g$. In the neighboring values of $g$ at large $r$, their ratios to $g(x)$ differ from one by $O(r^{-1})$, so the second derivative is comparable and the third-order remainder relative to the quadratic term is $O(r^{-1})$. The first derivative term vanishes exactly since $Pg=g$ outside the source. By \eqref{diff},
+\[
+ Pw_s-w_s=\tfrac12 H_s''(g)A_*^2r^{-6}(1+O(r^{-1})),\qquad
+ \frac{Pw_s-w_s}{w_s^2}=\frac{c'}{2AA_*}(1+O(s)+O(r^{-1})).
+\]
+Cancellation of the factors $D^{-2}$ is important here: no upper restriction on $s\log r$ is needed. Also $Pw_s/w_s=1+O(w_s)$ and $Pw_s=O(s)$ uniformly. Therefore \eqref{pgf} implies
+\[
+ w_s-F_0(Pw_s)=w_s^2\left(\frac{\sigma^2}2-\frac{c'}{2AA_*}+o(1)\right)
+\]
+with a uniform vanishing error when $s$ is small and $r$ large. The indicated choices of $(A_+,c_+)$ and $(A_-,c_-)$ give strict super- and subsolutions respectively outside a fixed sufficiently large ball. On its finite boundary and interior the desired comparisons hold for small $s$ by pointwise convergence of $v_s/(sg)$ and $w_s/(sg)\to A$. Both functions vanish at infinity. Any positive maximum of $v_s-w_s^+$ is attained at an exterior vertex; the increasing 1-Lipschitz property of $F_0$ and the strict supersolution inequality contradict maximality there. The lower comparison is analogous. This establishes the uniform estimate.
+\end{proof}
+
+\subsection{A logarithmic functional along the spine}
+For the walk started at fixed $x_0$, symmetry and convolution with the heat kernel yield
+\begin{equation}\label{gmean}
+ \E g(S_i)\sim D_*/i,\qquad
+ \sup_x P^j g(x)\le (D_*+o(1))/j,\quad P^j g(x)\le C/(1+j+|x|^2).
+\end{equation}
+In the first identity the sum for each source is $\sum_{n\ge i}p_n(z-x_0)$; one time parity contributes and cancels the factor two in the local limit. For the supremum, at even times $p_{2n}(x)\le p_{2n}(0)$ by convolution and Cauchy--Schwarz, and odd times have bound $\sqrt{p_{2n}(0)p_{2n+2}(0)}$. Summing the compatible parity for each fixed $x-z$ gives the same sharp constant. The coarser estimate follows from the heat-tail bound and $P^j g\le g$.
+
+\begin{lemma}\label{weighted}
+For any $U>0$ and any deterministic triangular array $0\le w_{i,H}\le1$, the sum $\sum_{i=1}^{\lfloor H^U\rfloor}w_{i,H}(g(S_i)-\E g(S_i))/\log H$ tends to zero in $L^2$.
+\end{lemma}
+\begin{proof}
+For $j\ge i\ge1$, the argument of \eqref{near} with \eqref{gmean} gives
+\[
+ \E[g(S_i)g(S_j)]\le Ci^{-2}(1+\log(1+i/(1+j-i))).
+\]
+For fixed $L>2$, summing over $i\le j\le Li$ costs $O_L(\log H)$; the same is valid for the diagonal. Nonnegative weights bound the corresponding covariance above by the product expectation. For $j>Li$ and both indices sufficiently large,
+\[
+ \E[g(S_i)g(S_j)]\le\E g(S_i)\frac{D_*+o(1)}{j-i}
+ \le \E g(S_i)\E g(S_j)\frac{1+o(1)}{1-1/L}.
+\]
+Thus these covariances are bounded above by $(O(1/(L-1))+o(1))C/(ij)$. A fixed number of small $i$ costs $O(\log H)$ by the coarser heat-tail bound. Divide by $\log^2 H$, increase the minimum large $i$ to remove the uniform little-o, and send $L$ to infinity. This proves the variance bound for the centered weighted sum, without any claim of an absolute far-time covariance bound.
+\end{proof}
+
+For fixed $c',t>0$ put $s=t/\log H$ and $W_s(x)=g(x)/(1+c's\log(B/g(x)))$. We claim for $u\ge0$
+\begin{equation}\label{logerg}
+ s\sum_{i=1}^{\lfloor H^u\rfloor} W_s(S_i)\toP
+ \frac{D_*}{c'}\log(1+c'tu).
+\end{equation}
+Because $g(x)\asymp(1+|x|^2)^{-1}$, its logarithm differs from $-\log((1+|x|)^2)$ by a bounded amount. We have
+\[
+ \E[g(S_i)|\log(B/g(S_i))-\log i|]\le C/i .
+\]
+On $|x|\le\sqrt i$, this follows by the heat supremum and the shell integral of $(1+r^2)^{-1}$ times $1+|\log((1+r)^2/i)|$, which is $O(i)$ before the $i^{-2}$ factor. Outside the region the product is pointwise $O(i^{-1})$. Thus in \eqref{logerg} replacing $\log(B/g(S_i))$ by $\log i$ costs $O(s^2\log H)=o(1)$ in $L^1$, since both denominators are at least one. Lemma \ref{weighted} gives concentration after this replacement. The mean is the logarithmic Riemann sum, using \eqref{gmean}, and converges to $D_*t\int_0^u (1+c'tv)^{-1}\,dv$. This proves the claim, including $u=0$; any fixed initial terms are negligible.
+
+Apply Lemma \ref{barrier} and \eqref{logerg}, then send $\epsilon\downarrow0$. We obtain for $s=t/\log H$
+\begin{equation}\label{vsum}
+ \sum_{i< H^u}v_s(S_i)\toP \frac{2}{\sigma^2}\log(1+\sigma^2 A_*tu).
+\end{equation}
+The same reasoning by subtracting endpoints gives the interval limit for $H^u\le i<H^v$; integer rounding contributes $O(s)$, since $v_s\le sg$ and $g$ is bounded.
+
+\subsection{Conditional product and removal of the whole-bush error}
+Let $A_i$ now denote the weighted occupation in \emph{all} off-spine descendants immigrating at spine vertex $i$, without a height cutoff. Conditional on the spine, these occupations are independent and have conditional Laplace factors $f'(1-Pv_s(S_i))$: there are $\widehat N-1$ side children with pgf $f'$, each independently displaced and then carrying its own ordinary tree. For $s=t/\log H$ and the interval $H^u\le i<H^v$, the logarithm of the product tends in probability to
+\begin{equation}\label{laplace}
+ -2\log\frac{1+\sigma^2 A_*tv}{1+\sigma^2 A_*tu}.
+\end{equation}
+In detail, outside the finite source $|Pv_s-v_s|=O((Pv_s)^2)$ by \eqref{pgf}, with $Pv_s\le sg$ and $\sup Pv_s=O(s)$. Its total expectation over $i<H^v$ is $O(s^2\log H)=o(1)$ by \eqref{gmean}. Inside the finite source, transience bounds the expected total number of visits, and the difference is $O(s)$. Consequently \eqref{vsum} applies also to $Pv_s$. The uniform error in the log-pgf expansion \eqref{pgf} is $o(1)$ after summation, since $\sum Pv_s=O_{\Prob}(1)$. This proves \eqref{laplace}. Products of conditional Laplace factors are bounded between zero and one, so their deterministic probability limits are also limits of expectations.
+
+To return to actual genealogical balls, set $\widetilde L_N=\sum_{i=0}^{N-1}A_i$ and $L_N^b=\sum_{z\in K}a_z L_N(z)$. The former includes extra descendants beyond depth $N$ but omits the spine. The spine's expected occupation is bounded by transience. The expected extra weighted count is at most
+\[
+ \sigma^2\sum_{i=0}^{N-1}\sum_{k>N-i}\sum_z a_zp_{i+k}(z-x_0)
+ \le CN\sum_{j>N}(1+j)^{-2}\le C .
+\]
+This uses the exact expected generation size $\sigma^2$ at each positive distance $k$ in the side subtrees born at spine index $i$ and the spatial heat supremum. Therefore $\E|\widetilde L_N-L_N^b|\le C$ uniformly in $N$, under only finite offspring variance. After dividing by $\log H$ the error vanishes simultaneously at all finitely many height endpoints $N=\lfloor H^u\rfloor$.
+
+For the first prefix the product limit at height $H$ is $(1+\sigma^2 A_*t)^{-2}$. Since $\sigma^2 A_*=cm$, varying all nonnegative weights identifies precisely the joint Laplace transform of one gamma variable shared by all sites. On disjoint logarithmic-height intervals, use a separate weight vector and Laplace parameter in each. Conditional independence of the groups of $A_i$ gives the product of the deterministic limits \eqref{laplace}; the endpoint $L^1$ cutoff bound transfers it to true genealogical increments. The resulting factors identify both the spatial collapse and the independence across intervals. When $u_0=0$, the finite tree of height one contributes a quantity tending to zero after normalization, so the endpoint convention does not affect the law.
+
+\subsection{Other symmetric finite-range steps}
+For a symmetric finite-support law generating $\Z^4$ with covariance $\Gamma$, put $r=|\Gamma^{-1/2}x|$ and $a=m/(2\pi^2\sqrt{\det\Gamma})$. The Green and first-difference formulas of \cite[Theorem 4.3.1, Corollary 4.3.3]{LL} give
+\[
+ g(x)=ar^{-2}+O(r^{-3}),\quad
+ g(x+e)-g(x)=-2ar^{-4}\langle\Gamma^{-1}x,e\rangle+O(r^{-4})
+\]
+uniformly over the finite support (for a noncoordinate increment, telescope finitely many coordinate differences). The neighbor squared average is now $4a^2r^{-6}(1+O(r^{-1}))$, because the increment covariance is $\Gamma$. The ratio $(Pw_s-w_s)/w_s^2$ in Lemma \ref{barrier} becomes $2c'/(Aa)(1+O(s)+O(r^{-1}))$. Use $c_\pm=(1\mp\epsilon)\sigma^2 A_\pm a/4$ in the barrier and a boundary collar of width the maximum step length. The symmetry and generating assumption give an irreducible walk of period one or two. Its local CLT contributes period times the heat coefficient $(4\pi^2\sqrt{\det\Gamma})^{-1}$ on the compatible time class; summation cancels this period. Thus in \eqref{gmean} the mean and sharp tail supremum constant is $a/2$. The Green bound and weighted covariance estimates use only equivalent norms and the heat supremum, so remain valid. Equations \eqref{logerg}--\eqref{laplace} now give exponent $(\sigma^2 a/2)/(\sigma^2 a/4)=2$ and scale $\sigma^2 a/(4m)=\sigma^2/(8\pi^2\sqrt{\det\Gamma})$. Conditional products and the cutoff error likewise require only these heat bounds. This proves the final assertion of Theorem \ref{gamma}.
+
+For clarity, the limiting logarithmic-height process admits a Poisson representation: on $(0,\infty)$ take a Poisson measure of times of intensity $2\,dw/w$ and independent exponential marks of mean $cw$. The sum up to $u$ is finite almost surely since its expectation is $2cu$. The Laplace exponent on $(u,v]$ is $-\int_u^v (2/w)(1-(1+ctw)^{-1})\,dw$, yielding precisely the displayed increments. This realizes the finite-dimensional limit, without asserting path convergence of the discrete process.
+
+\section*{Relation to previous results}
+The hitting estimate and exploration-prefix range law used here are due to Zhu \cite{Zhu}, with the geometric finite-tree range established earlier by Le Gall and Lin \cite{LGL}. They do not in their statements give the randomly height-selected two-sided Kesten range. In the local-time direction, Angel, Hutchcroft and J\'arai \cite{AHJ} study tails for an ordinary, almost surely finite tree. Chen and Lin \cite{CL} obtain a critical exponential occupation limit and spatial collapse for an ordinary tree started far away, conditional on hitting a fixed set. That is a different law and conditioning from the present Kesten gamma limit. Bai and Hu \cite{BH} investigate range fluctuations for depth-first exploration in higher dimensions; Le Gall \cite{LG} addresses avoidance of a point by total-size-conditioned trees. Neither is the genealogical-ball problem in dimension four. Legrand, Sabot and Schapira \cite[Section 1]{LSS} explicitly discuss analogous variance and range questions in random conductances, outside the homogeneous setting of this paper. The present arguments use no conditional Yaglom input.
+
+\section*{AI assistance}
+OpenAI language models materially assisted the mathematical exploration, development and checking of the arguments, literature work, and preparation of the manuscript. The author is responsible for the content and for all claims. No end-to-end formal verification or external peer review is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{BC} I. Benjamini and N. Curien, Recurrence of the $\Z^d$-valued infinite snake via unimodularity, Electron. Commun. Probab. \textbf{17} (2012), no. 1, 1--10. doi:10.1214/ECP.v17-1700. Author preprint arXiv:1107.1226.
+\bibitem{LL} G. F. Lawler and V. Limic, \emph{Random Walk: A Modern Introduction}, Cambridge Studies in Advanced Mathematics 123, Cambridge University Press, 2010.
+\bibitem{Zhu} Q. Zhu, On the critical branching random walk III: The critical dimension, arXiv:1701.08917v1 (2017).
+\bibitem{LGL} J.-F. Le Gall and S. Lin, The range of tree-indexed random walk, J. Inst. Math. Jussieu \textbf{15} (2016), 271--317.
+\bibitem{AHJ} O. Angel, T. Hutchcroft and A. J\'arai, On the tail of the branching random walk local time, Probab. Theory Related Fields \textbf{180} (2021), 467--494.
+\bibitem{CL} X. Chen and S. Lin, Yaglom theorem for critical branching random walk on $\Z^d$, arXiv:2512.24047v2 (July 2026).
+\bibitem{BH} T. Bai and Y. Hu, A central limit theorem for the range of random walk indexed by an infinite tree, arXiv:2511.17101v3 (October 2026).
+\bibitem{LG} J.-F. Le Gall, The probability that a branching random walk does not hit a point, arXiv:2611.09503v1 (November 2026).
+\bibitem{LSS} A. Legrand, C. Sabot and B. Schapira, Recurrence and transience of the critical random walk snake in random conductances, arXiv:2406.17622 (2024).
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,487 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\D}{\mathrm D}
+\newcommand{\reg}{\mathrm{reg}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title[Exact fractional nonlinear Weyl asymptotics]{Exact Weyl asymptotics for fractional $p$-eigenvalues on finite-volume open sets and a joint local limit}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026 --- private review draft}
+\subjclass[2020]{35P30, 35P15, 35R11, 47J30, 46E35}
+\keywords{Weyl law, fractional $p$-Laplacian, cohomological index, genus, nonlocal energy, Bourgain--Brezis--Mironescu limit}
+\begin{document}
+\begin{abstract}
+We establish a Weyl law with a single universal leading coefficient for the variational Dirichlet spectrum of the fractional $p$-Laplacian, for every $1<p<\infty$, $0<s<1$, and every open subset of Euclidean space of positive finite measure. The coefficient is the asymptotic density of a regional counting problem on cubes. The argument applies separately to the cohomological index and the Krasnosel'ski\u{\i} genus. Its main device is to subtract the counting contribution of the complement from a containing cube, using regional restrictions and a mass-preserving pair of cutoffs with an arbitrarily small relative energy loss. For the upper estimate, a small-volume support bound allows the removal of all thinly occupied cubes; no boundary regularity or boundedness is required. We also obtain the joint high-index and Bourgain--Brezis--Mironescu limit as the fractional order approaches one, without any constraint on the relative rates of the two limits. The result concerns variational eigenvalues rather than the full set of nonlinear eigenfunctions.
+\end{abstract}
+\maketitle
+
+\section{Introduction and statements}
+Let $d\ge 1$, $1<p<\infty$, and $0<s<1$. We use the unhalved Gagliardo energy
+\begin{equation}\label{eq:global}
+ \mathcal{E}_{\D,s}(u)
+ =\int_{\R^d}\int_{\R^d}
+       \frac{\abs{u(x)-u(y)}^p}{\abs{x-y}^{d+sp}}\,dy\,dx .
+\end{equation}
+For an open set $\Omega\subset\R^d$ of positive finite measure, we consider either of the closed subspaces
+\begin{align*}
+ X_s(\Omega)&=\{u\in W^{s,p}(\R^d): u=0\ \text{a.e. on }\R^d\setminus\Omega\},\\
+ X_{s,0}(\Omega)&=\overline{C_c^\infty(\Omega)}^{\,W^{s,p}(\R^d)} .
+\end{align*}
+The two conventions need not coincide on irregular open sets. We retain them separately throughout. All functions are real-valued. On a cube $Q$ we also use the regional problem, with space $W^{s,p}(Q)$ and energy
+\begin{equation}\label{eq:regional}
+ \mathcal{E}_{\reg,s}(u;Q)=\int_Q\int_Q
+        \frac{\abs{u(x)-u(y)}^p}{\abs{x-y}^{d+sp}}\,dy\,dx .
+\end{equation}
+This is the internal-interaction auxiliary problem; it is not defined using a nonlocal Neumann flux in the exterior.
+
+The mass of a function is its $p$th power integral over the relevant region (over $\R^d$ for a zero-exterior function). For a symmetric subset of a Sobolev mass-one sphere, let $i$ denote either the Fadell--Rabinowitz $\mathbb Z_2$-cohomological index or the Krasnosel'ski\u{\i} genus defined by odd maps to spheres. We use the normalization $i(S^{k-1})=k$. We likewise fix one convention for admissible families: all closed symmetric subsets of the sphere, or all compact symmetric subsets. Closedness and compactness refer to the strong Sobolev topology. Write $\mathcal{A}$ for that class, including the empty family, whose index is zero. For an energy $\mathcal{E}$ in any of the indicated spaces, set
+\begin{align}
+ \lambda_k&=\inf_{\substack{A\in\mathcal{A}\\ i(A)\ge k}}\;\sup_{u\in A}\mathcal{E}(u),\label{eq:minmax}\\
+ N(t)&=\sup_{\substack{A\in\mathcal{A}\\ \sup_A\mathcal{E}<t}}i(A)
+      =\#\{k\in\N:\lambda_k<t\},\qquad t>0.\label{eq:count}
+\end{align}
+The equality in \eqref{eq:count} follows from the definition of an infimum and monotonicity in $k$; a strict bound on the supremum is essential here. The Dirichlet count and the regional count will be denoted by $N_{\D,s}(\Omega,t)$ and $N_{\reg,s}(Q,t)$ respectively. Fix both $i$ and the family convention; all the constants below refer to that choice.
+
+\begin{theorem}[Exact fractional Weyl law]\label{thm:weyl}
+For each $d,p,s$ and each fixed choice of index and family convention there exists $c_s\in(0,\infty)$ such that
+\begin{equation}\label{eq:weyl}
+   N_{\D,s}(\Omega,t)\sim c_s\abs{\Omega}t^{d/(sp)}
+           \qquad(t\to\infty)
+\end{equation}
+for every open set $\Omega$ with $0<\abs{\Omega}<\infty$, for either Dirichlet convention. For $Q_L=(0,L)^d$, the same coefficient is characterized by
+\begin{equation}\label{eq:c}
+ c_s=\lim_{L\to\infty}L^{-d}N_{\reg,s}(Q_L,1)
+     =\inf_{a>0}a^{-d}N_{\reg,s}(Q_a,1).
+\end{equation}
+In particular $\lambda_k(s;\Omega)\sim(k/(c_s\abs{\Omega}))^{sp/d}$.
+\end{theorem}
+
+At $s=1$ use the two analogous spaces in $W^{1,p}(\R^d)$, the regional space $W^{1,p}(Q)$, and the local energies $\int\abs{\nabla u}^p$. Use the same index and family convention.
+
+\begin{theorem}[Local limit at arbitrary high indices]\label{thm:joint}
+Let $c_1$ be the coefficient of the local counting law with the chosen conventions (the local analogue of \eqref{eq:c}). Put
+\[
+ K=K(d,p)=\frac1p\int_{S^{d-1}}\abs{e\cdot\omega}^p\,d\sigma(\omega),
+       \qquad e\in S^{d-1}.
+\]
+Then
+\begin{equation}\label{eq:coeflim}
+ (1-s)^{-d/(sp)}c_s\longrightarrow K^{-d/p}c_1\qquad(s\uparrow1).
+\end{equation}
+For each fixed open $\Omega$ of positive finite measure and every pair of sequences $s_j\uparrow1$, $k_j\to\infty$,
+\begin{equation}\label{eq:joint}
+ \frac{(1-s_j)\lambda_{k_j}(s_j;\Omega)}
+      {k_j^{s_jp/d}}\longrightarrow K(c_1\abs{\Omega})^{-p/d}.
+\end{equation}
+Both statements apply separately to the two Dirichlet conventions.
+\end{theorem}
+
+The original question of Iannizzotto and Squassina \cite[Eq.\ (1.6)]{IS} asked for upper and lower counting bounds of order $\abs{\Omega}t^{d/(sp)}$ on bounded Lipschitz domains, with possibly unequal universal coefficients. Their work identified nonadditivity of the zero-extension energy as a difficulty. Subsequent order estimates, including the two-sided estimate of Hasanov \cite[Prop.\ 4.1]{Hasanov2026}, establish the correct growth exponent in that setting. The content of Theorem \ref{thm:weyl} is the matching leading coefficient and the arbitrary finite-volume domain statement, rather than the exponent alone. When $p=2$, exact fractional Weyl laws are classical, including the finite-volume result of Geisinger \cite{Geisinger}. For the local $p$-Laplacian, the cohomological-index Weyl law was established by Mazurowski \cite{Mazurowski} on regular domains and closed manifolds. The local variant here is proved as part of the same argument and supplies the reference coefficient for the joint limit. The fixed-index convergence of fractional eigenvalues in the local limit is due to Brasco, Parini and Squassina \cite[Thm.\ 1.2]{BPS}; the assertion \eqref{eq:joint} allows the variational index to diverge at any rate. Its varying exponent $s_jp/d$ is part of the conclusion.
+
+We use only upper subadditivity of index, rather than any lower index formula for nonlinear joins. On a large cube, the regional counting density exists by partitioning. To extract a Dirichlet lower bound from it, we isolate the interior of the domain with a cutoff and charge the remaining counting contribution to the complement. The cost of the nonlocal transition can be made arbitrarily small.
+
+\section{A localization inequality and regional counting}
+We use the following standard properties of either index: monotonicity under continuous odd maps, normalization on spheres, and
+\[
+ i(A)\le\sum_{\ell=1}^m i(A_\ell)
+\]
+for a finite cover of $A$ by relatively closed symmetric subsets $A_\ell$. For the cohomological index these are the usual $\mathbb Z_2$-index properties \cite{FR,IS}; subadditivity uses the relative cup product of powers of the characteristic class vanishing on the covered pieces. For the genus, odd maps on the closed pieces extend by odd continuous maps to neighborhoods, and a partition of unity combines their coordinate vectors without a common zero. These properties refer to closed pieces of the given family, not necessarily closed images in a different function space.
+
+\begin{lemma}[Localization by positive deficit]\label{lem:deficit}
+Suppose $A$ is an admissible family in a mass-one sphere. Let $(L_\ell)$ be linear continuous maps into spaces equipped with continuous nonnegative $p$-homogeneous energies $\mathcal{E}_\ell$ and masses $m_\ell$. Suppose that, possibly for countably many maps,
+\[
+   \sum_\ell m_\ell(L_\ell u)=1,\qquad
+   \sum_\ell \mathcal{E}_\ell(L_\ell u)\le M<t\qquad(u\in A).
+\]
+Assume a finite set $I$ of retained indices has been chosen such that
+$\mathcal{E}_\ell(L_\ell u)\ge t\,m_\ell(L_\ell u)$ for $\ell\notin I$ and all $u\in A$. Then
+\[
+ i(A)\le\sum_{\ell\in I}N_\ell(t),
+\]
+where each $N_\ell$ is defined by \eqref{eq:count} in its target space.
+\end{lemma}
+\begin{proof}
+Choose $t'$ strictly between $M$ and $t$ and set $\rho=t'-M>0$. The sum of the retained deficits
+$t'm_\ell(L_\ell u)-\mathcal{E}_\ell(L_\ell u)$ is at least $\rho$, since every omitted deficit is nonpositive. If $A$ is nonempty, $I$ cannot be empty. The closed symmetric sets defined by the inequalities
+\[
+  t'm_\ell(L_\ell u)-\mathcal{E}_\ell(L_\ell u)
+                  \ge \rho/\abs{I},\qquad \ell\in I,
+\]
+cover $A$. On each piece, the mass is bounded below by $\rho/(\abs{I}t')$, so normalization of $L_\ell u$ gives a continuous odd map into the target sphere, with energy at most $t'<t$. Compact families have compact images. In the closed-family case take the closure of the image in the strong target sphere; energy continuity preserves the bound. Each resulting family has index at most $N_\ell(t)$. Subadditivity proves the assertion.
+\end{proof}
+
+The energy and mass have exact scaling: for any $T>0$,
+\begin{equation}\label{eq:scaling}
+ N_{\D,s}(T\Omega,t)=N_{\D,s}(\Omega,T^{sp}t),
+ \qquad
+ N_{\reg,s}(TQ,t)=N_{\reg,s}(Q,T^{sp}t).
+\end{equation}
+Indeed $u(x/T)$ has mass $T^d m(u)$ and energy $T^{d-sp}\mathcal{E}(u)$. Normalized dilation is an odd homeomorphism of spheres.
+
+If a cube is partitioned into finitely many cubes up to null interfaces, its masses split additively and the sum of regional energies is at most its regional energy, because the inter-cube terms are nonnegative. Continuous restriction maps and Lemma \ref{lem:deficit} give
+\begin{equation}\label{eq:regionalsubadd}
+ N_{\reg,s}(Q,t)\le\sum_\ell N_{\reg,s}(Q_\ell,t).
+\end{equation}
+No Dirichlet energy additivity is asserted by this inequality.
+
+\begin{lemma}[Regional density]\label{lem:regional}
+For each $t>0$ the regional cube counts are finite and
+\begin{equation}\label{eq:regionallimit}
+ \lim_{L\to\infty}L^{-d}N_{\reg,s}(Q_L,t)
+   =\inf_{a>0}a^{-d}N_{\reg,s}(Q_a,t)
+   =c_st^{d/(sp)},\qquad 0<c_s<\infty.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For a cube $B$ of side $h$, Jensen's inequality gives
+\[
+ \int_B\abs{u-u_B}^p
+ \le\frac1{\abs B}\int_{B^2}\abs{u(x)-u(y)}^p\,dy\,dx
+ \le d^{(d+sp)/2}h^{sp}\mathcal{E}_{\reg,s}(u;B),
+\]
+where $u_B$ is the mean value. Partition a fixed cube $Q$ into sufficiently small equal cubes so that $d^{(d+sp)/2}h^{sp}t<1$. On a mass-one function of energy below $t$, not all of these means can be zero. Thus their vector, normalized, gives an odd continuous map into the sphere of a fixed finite-dimensional Euclidean space. Either index is finite and bounded by this dimension, uniformly over the admissible families.
+
+For each $a>0$, partition $Q_L$ using $\lceil L/a\rceil$ intervals per coordinate, all of equal length. The resulting cubes have side at most $a$, so \eqref{eq:regionalsubadd} and \eqref{eq:scaling} give
+\[
+ N_{\reg,s}(Q_L,t)\le\lceil L/a\rceil^d N_{\reg,s}(Q_a,t).
+\]
+The limsup of the normalized left-hand side is at most the infimum in \eqref{eq:regionallimit}; the liminf is at least that infimum by definition. Scaling identifies the limit at $t$ in terms of the limit at $1$.
+
+For positivity choose one nonzero smooth compactly supported test function, dilated and mass-normalized so its full-space energy is strictly below $2^{1-p}$. In $Q_L$ place $j_L$ disjoint translated copies with $j_L\ge c'L^d$ for all sufficiently large $L$, on a fixed sufficiently separated lattice. If the copies are $w_\nu$, then at every pair $(x,y)$ at most two differences $w_\nu(x)-w_\nu(y)$ are nonzero. Consequently
+\[
+ \mathcal{E}_{\D,s}\Big(\sum_\nu b_\nu w_\nu\Big)
+  \le 2^{p-1}\sum_\nu\abs{b_\nu}^p\mathcal{E}_{\D,s}(w_\nu).
+\]
+Mass splits exactly, and regional energy is no larger. The mass sphere of their $j_L$-dimensional span is a compact family of index $j_L$ with uniform energy strictly below one. Hence the limiting density is positive.
+\end{proof}
+
+\section{Upper estimate: discarding thinly occupied cubes}
+The key observation here is a uniform obstruction to a low regional Rayleigh quotient when the occupied volume is too small, regardless of its geometry.
+
+\begin{lemma}[Small support]\label{lem:occupancy}
+Given a side $a>0$ and $t>0$, there is $m_0\in(0,a^d)$ such that every regional function $u$ on a cube $Q$ of side $a$ which vanishes a.e. outside a subset of $Q$ of measure at most $m_0$ satisfies
+\[
+            \mathcal{E}_{\reg,s}(u;Q)\ge 2t\,m(u).
+\]
+\end{lemma}
+\begin{proof}
+For $x\in Q$ and $0<R<a/2$, the portion of $B(x,R)$ in $Q$ has volume at least $2^{-d}\omega_d R^d$, where $\omega_d$ is the volume of the unit ball. Indeed the coordinate orthant pointing from $x$ toward the midpoint in every coordinate is contained in the cube up to radius $R$. Choose $R$ so small that $2^{-d-1}\omega_d R^{-sp}\ge2t$ and choose $m_0<2^{-d-1}\omega_d R^d$. For almost every $x$ where $u\ne0$, the subset of $B(x,R)\cap Q$ where $u=0$ has measure at least $2^{-d-1}\omega_d R^d$. Integrating against it gives
+\[
+ \int_Q\frac{\abs{u(x)-u(y)}^p}{\abs{x-y}^{d+sp}}\,dy
+          \ge 2^{-d-1}\omega_d R^{-sp}\abs{u(x)}^p.
+\]
+Integration over $x$ proves the claim.
+\end{proof}
+
+Tile $\R^d$ by cubes of side $a$, ignoring their null interfaces, and consider the space on $T\Omega$. Retain just the $M_T$ cubes for which $\abs{Q\cap T\Omega}>m_0$. The retained set is finite because $\abs{T\Omega}<\infty$. In every other cube the energy of the restriction of a Dirichlet function is at least $2t$ times its mass. All the masses sum to the parent mass, and the countable sum of regional energies is bounded by the full-space energy. The hypotheses of Lemma \ref{lem:deficit} therefore hold on every admissible family with energy supremum below $t$. We get
+\begin{equation}\label{eq:upperM}
+ N_{\D,s}(T\Omega,t)\le M_T N_{\reg,s}(Q_a,t).
+\end{equation}
+
+For completeness, the count $M_T$ satisfies
+\begin{equation}\label{eq:occlim}
+            T^{-d}M_T\longrightarrow a^{-d}\abs{\Omega}.
+\end{equation}
+In the original, undilated coordinates, let $f_T$ be the average of $\ind_\Omega$ on every grid cube of side $a/T$. These averaging operators are contractions on $L^1(\R^d)$ and converge strongly to the identity: this first follows for continuous compactly supported functions by uniform continuity and then for arbitrary $L^1$ functions by density. Write $\delta=m_0/a^d\in(0,1)$. The measure of the symmetric difference between $\{f_T>\delta\}$ and $\Omega$ is at most $\norm{f_T-\ind_\Omega}_{L^1}/\min(\delta,1-\delta)$, which tends to zero. The measure of the first set is exactly $(a/T)^d M_T$, giving \eqref{eq:occlim}. This argument allows unbounded $\Omega$.
+
+Divide \eqref{eq:upperM} by $T^d$, let $T\to\infty$, and then use the infimum in Lemma \ref{lem:regional}. The result is
+\begin{equation}\label{eq:limsup}
+ \limsup_{T\to\infty}T^{-d}N_{\D,s}(T\Omega,t)
+                       \le c_s t^{d/(sp)}\abs{\Omega}.
+\end{equation}
+The bound also implies finiteness of the Dirichlet counts at every fixed $t$, by \eqref{eq:upperM} with $T=1$.
+
+\section{Lower estimate: subtracting the complement}
+First suppose $\Omega$ is bounded, $\abs{\partial\Omega}=0$, and $\overline\Omega$ lies strictly inside an open cube $C$. Write $U=TC$ and $V=T\Omega$. We compare the regional count on $U$ with the Dirichlet count on $V$ and the regional counts of those cubes which meet its complement.
+
+Fix a small number $\eta>0$ and a collar width $b>0$. Let $\theta,\varphi:U\to[0,1]$ be Lipschitz functions satisfying
+\begin{equation}\label{eq:masspartition}
+ \theta^p+\varphi^p=1,\qquad
+ \theta=0\ \text{if }\dist(x,V^c)\le b,\quad
+ \theta=1\ \text{if }\dist(x,V^c)\ge2b.
+\end{equation}
+They can be obtained by taking a pair $(z,1-z)$, where $z$ is the truncated linear interpolation in the distance to $V^c$ between $b$ and $2b$, and normalizing it in $\ell^p_2$. Its norm before normalization is bounded away from zero. With $v=(\theta,\varphi)$ we have
+\begin{equation}\label{eq:cutofflip}
+ \norm{v(x)-v(y)}_{\ell^p_2}\le C_p\min(1,\abs{x-y}/b).
+\end{equation}
+The mass of $\theta u$ and $\varphi u$ splits exactly into that of $u$.
+
+The following bound preserves the leading coefficient to within $1+\eta$:
+\begin{equation}\label{eq:cutoffenergy}
+ \mathcal{E}_{\D,s}(\theta u)+\mathcal{E}_{\reg,s}(\varphi u;U)
+ \le(1+\eta)\mathcal{E}_{\reg,s}(u;U)
+       +C_{d,p,s,\eta}b^{-sp}m(u).
+\end{equation}
+Here $\theta u$ is extended by zero outside $U$. To prove the estimate, split
+\[
+ v(x)u(x)-v(y)u(y)=v(x)(u(x)-u(y))+u(y)(v(x)-v(y)).
+\]
+Use $\norm{v(x)}_{\ell^p_2}=1$, the triangle inequality, and the scalar inequality
+$(A+B)^p\le(1+\eta)A^p+C_{p,\eta}B^p$ for $A,B\ge0$. The error in the regional double integral is bounded by
+\[
+ C m(u)\int_{\R^d}\frac{\min(1,\abs h/b)^p}{\abs h^{d+sp}}\,dh
+   =C m(u)b^{-sp}\abs{S^{d-1}}
+                 \left(\frac{1}{p-sp}+\frac{1}{sp}\right).
+\]
+The additional interactions in the full-space energy of $\theta u$ between $U$ and $U^c$ are at most another $C_{d,p,s}b^{-sp}m(u)$: wherever $\theta u$ can be nonzero, the distance to $V^c$, hence to $U^c$, is at least $b$. This proves \eqref{eq:cutoffenergy}. In particular multiplication and the zero-extension map used here are continuous into their respective Sobolev spaces. Moreover $\theta u$ has support in a compact subset of $V$ at distance at least $b$ from $V^c$. Its zero extension belongs to both Dirichlet spaces, by smoothing with mollifiers of sufficiently small support. This argument does not require an extension operator for the boundary of $V$.
+
+Choose $b$ large enough that the last coefficient in \eqref{eq:cutoffenergy} is at most $\eta/2$. Keep this $b$ fixed as $T$ increases. Partition $U$ into equal cubes $Q_\ell$ of side $a_T\le a$ using $\lceil \operatorname{side}(U)/a\rceil$ intervals per coordinate. Thus $a_T\to a$ for fixed $a>0$. For each regional mass-one parent function with energy below one use the Dirichlet output $\theta u$ and the regional outputs $\varphi u|_{Q_\ell}$. Their masses sum to one. By \eqref{eq:cutoffenergy} the sum of their energies is at most $1+3\eta/2<1+2\eta$. Omit the identically zero regional maps. Only cubes with some point at distance less than $2b$ from $V^c$ need be retained.
+
+Let $J_T$ denote their number. In undilated coordinates their union is contained in the $(2b+\sqrt d\,a)/T$ neighborhood of the compact set $\overline C\setminus\Omega$. The measure of this neighborhood tends to $\abs{C\setminus\Omega}$ by continuity of measure from above, since the boundary of $C$ has measure zero. It follows that
+\begin{equation}\label{eq:compcount}
+ \limsup_{T\to\infty}T^{-d}J_T\le a^{-d}\abs{C\setminus\Omega}.
+\end{equation}
+Lemma \ref{lem:deficit}, including the Dirichlet target, and scaling of the regional counts give
+\begin{equation}\label{eq:subtract}
+ N_{\reg,s}(TC,1)\le N_{\D,s}(T\Omega,1+2\eta)
+                             +J_T N_{\reg,s}(Q_a,1+2\eta).
+\end{equation}
+Divide by $T^d$ and apply Lemma \ref{lem:regional} and \eqref{eq:compcount}. Since the inequality holds for every $a>0$, infimizing the coefficient of the complement yields
+\[
+ \liminf_{T\to\infty}T^{-d}N_{\D,s}(T\Omega,1+2\eta)
+       \ge c_s\abs C-c_s(1+2\eta)^{d/(sp)}\abs{C\setminus\Omega}.
+\]
+By \eqref{eq:scaling} its left side is $(1+2\eta)^{d/(sp)}$ times the liminf with frequency one. Letting $\eta$ tend to zero shows that this latter liminf is at least $c_s\abs{\Omega}$.
+
+For an arbitrary finite-volume open $\Omega$, inner approximation using a finite union of open cubes with closures in $\Omega$ gives bounded open subsets $G\subset\Omega$ with null boundary and measure arbitrarily close to $\abs{\Omega}$. Such an approximation follows, for instance, by taking sufficiently many interior dyadic cubes, since almost every point of $\Omega$ lies in one whose closure is in $\Omega$. The spaces of functions on $G$ embed by inclusion into the corresponding spaces on $\Omega$, with the same mass and global energy; the embeddings preserve the admissibility of closed or compact families because their ranges are closed. Hence $N_{\D,s}(TG,1)\le N_{\D,s}(T\Omega,1)$. The lower bound on $G$ gives the lower bound on $\Omega$ by taking its volume to $\abs{\Omega}$. Combined with \eqref{eq:limsup}, this proves the scaled limit at frequency one. Equation \eqref{eq:scaling} gives \eqref{eq:weyl}. Since the density is positive, strict counting and monotone inversion yield the stated eigenvalue asymptotic, and Theorem \ref{thm:weyl} follows.
+
+\begin{remark}
+For fixed $s\in(0,1)$ the Dirichlet mass embedding is compact on finite-volume open sets. To see the tail control directly, choose $0<R<1$ and $L$ so large that $\abs{\Omega\setminus B(0,L)}<\omega_d R^d/2$. For $x\in\Omega\setminus B(0,L+1)$, the ball $B(x,R)$ is outside $B(0,L)$ and at least half its volume lies outside $\Omega$. The argument of Lemma \ref{lem:occupancy} gives
+\[
+ \int_{\abs x>L+1}\abs{u(x)}^p\,dx
+ \le \frac{2}{\omega_d}R^{sp}\mathcal{E}_{\D,s}(u).
+\]
+Choosing $R$ small and using local Rellich compactness proves the assertion. A similar estimate with a single radius chosen so that $\abs{B(0,R)}=2\abs{\Omega}$ gives Poincar\'e coercivity. Thus the usual variational critical-level interpretation is available for the mass-one sphere: the compact embedding and uniform convexity of the energy norm give the Palais--Smale property, and odd deformation preserves either family convention in \eqref{eq:minmax}. More explicitly, a bounded sequence with tangential derivative tending to zero has bounded Lagrange multipliers (test against its own mass-one vectors); after weak convergence in the energy space and strong convergence in $L^p$, the energy derivative paired with the difference tends to zero. H\"older's inequality and uniform convexity then give strong convergence in the energy norm. This concerns the prescribed variational sequences, not all possible eigenvalues of a nonlinear equation.
+\end{remark}
+
+\section{The local comparison and joint limit}
+We supply the local counting law and a uniform comparison as the order tends to one. The constant $K$ in Theorem \ref{thm:joint} agrees with the unhalved normalization in \eqref{eq:global}.
+
+\subsection{The local counting law}
+Use the local energy $\int\abs{\nabla u}^p$, with dilation exponent $p$ in place of $sp$. Lemma \ref{lem:deficit} applies unchanged. The regional cube count is finite by the cube-mean Poincar\'e inequality and the same map of cell means. Its density exists by \eqref{eq:regionalsubadd} and the subdivision argument, and is positive by disjoint translated bumps. In the proof of the Dirichlet upper bound, a local counterpart of Lemma \ref{lem:occupancy} follows by compactness on each fixed cube $Q$: if functions of mass one had supports of measures tending to zero and gradient energy at most $2t$, Rellich compactness would give a strong $L^p$ limit of mass one. The functions converge to zero in measure, a contradiction.
+
+In the complement estimate keep \eqref{eq:masspartition} and use the product rule $\nabla(vu)=v\nabla u+u\nabla v$ with the $\ell^p$ norm over the two factors (Euclidean norm on each gradient). Young's inequality proves
+\[
+ \int_{\R^d}\abs{\nabla(\theta u)}^p+\int_U\abs{\nabla(\varphi u)}^p
+          \le (1+\eta)\int_U\abs{\nabla u}^p
+                       +C_{p,\eta}b^{-p}m(u).
+\]
+The extension of $\theta u$ by zero has no boundary contribution since its support stays away from $U^c$, and it belongs to both Dirichlet spaces by mollification. The partition, volume subtraction and interior approximation arguments of Sections 3--4 now apply without change. We obtain
+\begin{equation}\label{eq:local}
+ \begin{split}
+ c_1&=\inf_{a>0}a^{-d}N_{\reg,1}(Q_a,1)\in(0,\infty),\\
+ \lim_{T\to\infty}T^{-d}N_{\D,1}(T\Omega,t)
+       &=c_1t^{d/p}\abs{\Omega}\qquad(t>0).
+ \end{split}
+\end{equation}
+
+\subsection{A uniform lower count}
+Write $\widehat{\mathcal{E}}_s=(1-s)\mathcal{E}_s$ and use $\widehat N_s$ for counts with this normalized energy. We first prove a scale-invariant interpolation inequality on $\R^d$. For $u\in W^{1,p}(\R^d)$,
+\[
+ \norm{u(\cdot+r\omega)-u}_{L^p}^p
+     \le r^p\norm{\partial_\omega u}_{L^p}^p
+\]
+by integration along line segments and Jensen's inequality, initially for smooth functions and then by approximation. The same difference is at most $2^p m(u)$ for all $r$. Splitting the polar integral for $\widehat{\mathcal{E}}_{\D,s}$ at radius $R>0$ gives
+\begin{equation*}
+ \widehat{\mathcal{E}}_{\D,s}(u)
+ \le K R^{p(1-s)}\mathcal{E}_{\D,1}(u)
+    +\frac{2^p\abs{S^{d-1}}}{sp}(1-s)R^{-sp}m(u).
+\end{equation*}
+For nonzero $u$, $\mathcal{E}_{\D,1}(u)>0$ because a constant in $L^p(\R^d)$ must be zero. With $R^p=m(u)/\mathcal{E}_{\D,1}(u)$ this becomes
+\begin{equation}\label{eq:interpolate}
+ \widehat{\mathcal{E}}_{\D,s}(u)
+ \le \left(K+C_{d,p}\frac{1-s}{s}\right)
+                 \mathcal{E}_{\D,1}(u)^s m(u)^{1-s},
+ \quad C_{d,p}=\frac{2^p\abs{S^{d-1}}}{p}.
+\end{equation}
+It also holds trivially for $u=0$.
+
+Local test functions embed continuously in the appropriate fractional space: the exterior-zero convention is immediate, while in the closure convention use smooth compactly supported approximants and \eqref{eq:interpolate} on differences. For a fixed $\eta\in(0,1)$ and $s$ sufficiently close to $1$, the mass-one local families with energy supremum below $(1-\eta)/K$ have normalized fractional energies uniformly below $1$. For the closed-family convention take closure in the strong fractional sphere, preserving this strict bound. By odd-map monotonicity,
+\[
+ \widehat N_{\D,s}(T\Omega,1)\ge
+                       N_{\D,1}(T\Omega,(1-\eta)/K)
+\]
+uniformly in $T$ and $\Omega$. Equation \eqref{eq:local} and then $\eta\downarrow0$ imply that for every joint sequence $T\to\infty$, $s\uparrow1$,
+\begin{equation}\label{eq:jointlower}
+ \liminf T^{-d}\widehat N_{\D,s}(T\Omega,1)
+                      \ge c_1K^{-d/p}\abs{\Omega}.
+\end{equation}
+
+\subsection{Regional compactness on a fixed cube}
+The needed upper comparison takes place only on fixed cubes. We give the compactness and sharp lower-semicontinuity argument in detail to handle the topology of the variational families.
+
+\begin{lemma}[Regional BBM estimate]\label{lem:BBM}
+Let $Q$ be a fixed cube, $s_j\uparrow1$, and $u_j\in W^{s_j,p}(Q)$. If $m(u_j)+\widehat{\mathcal{E}}_{\reg,s_j}(u_j;Q)$ is bounded, then the sequence is precompact in $L^p(Q)$. Every strong $L^p$ limit $u$ belongs to $W^{1,p}(Q)$ and obeys
+\[
+ K\int_Q\abs{\nabla u}^p
+         \le\liminf_j\widehat{\mathcal{E}}_{\reg,s_j}(u_j;Q)
+\]
+along the convergent subsequence.
+\end{lemma}
+\begin{proof}
+Translate $Q$ to $(0,a)^d$. Extend $u_j$ to $(-a,2a)^d$ by folding coordinates at $0$ and $a$, and denote the extension by $\widetilde u_j$. The coordinate folding maps are $1$-Lipschitz and on each of the $3^d$ reflected cubes are isometries onto $Q$ a.e. Thus the extended internal fractional integral is at most $3^{2d}\mathcal{E}_{\reg,s_j}(u_j;Q)$: partition the pair domain by reflected cubes, change variables on each piece, and use the fact that distances cannot increase under folding. In particular
+\[
+ (1-s_j)\int_{\abs h<r_0}\!
+   \norm{\widetilde u_j(\cdot+h)-u_j}_{L^p(Q)}^p
+       \frac{dh}{\abs h^{d+s_jp}}\le C
+             \qquad(0<r_0<a/2).
+\]
+Put $r_{0,j}=\min(1-s_j,a/4)$ and
+\[
+ A_j(r)=r^{-d-p}\int_{\abs h<r}
+       \norm{\widetilde u_j(\cdot+h)-u_j}_{L^p(Q)}^p\,dh .
+\]
+The integral of $A_j$ against the measure
+\[
+                     p(1-s_j)r^{p(1-s_j)-1}\,dr
+\]
+on $(0,r_{0,j})$ is uniformly bounded. Indeed Fubini reduces the radial inner integral to
+\[
+ \int_{\abs h}^{r_{0,j}}r^{-d-s_jp-1}\,dr
+                      \le \frac{\abs h^{-d-s_jp}}{d+s_jp},
+\]
+which is controlled by the preceding fractional bound after multiplication by $p(1-s_j)$. Since $r_{0,j}^{p(1-s_j)}\to1$, a radius $r_j\le r_{0,j}$ exists with $A_j(r_j)\le C'$. In particular $r_j\to0$.
+
+Let $\rho$ be a fixed smooth nonnegative mollifier of integral one and support in the unit ball, with $\rho_r(h)=r^{-d}\rho(h/r)$, and set $w_j=\rho_{r_j}*\widetilde u_j$ on $Q$. Jensen's inequality bounds the approximation error by
+\[
+ \norm{w_j-u_j}_{L^p(Q)}^p
+              \le C r_j^p A_j(r_j).
+\]
+For each derivative use $\int\partial_\ell\rho_{r_j}=0$, subtract the value $u_j(x)$ inside its convolution, and apply H\"older's inequality to the integral. It gives
+$\norm{\nabla w_j}_{L^p(Q)}^p\le C A_j(r_j)$. The smoothings are bounded in $W^{1,p}(Q)$ and approach $u_j$ in $L^p(Q)$. Rellich compactness and reflexivity give precompactness and show that every limit belongs to $W^{1,p}(Q)$.
+
+For the sharp constant, take smaller cubes $Q''\Subset Q'\Subset Q$ and a fixed $\epsilon>0$ smaller than the clearance of $Q'$ from $Q^c$. Let $v_j=\rho_\epsilon*u_j$ on $Q'$. Jensen's inequality and translation show
+\[
+ \mathcal{E}_{\reg,s_j}(v_j;Q')\le\mathcal{E}_{\reg,s_j}(u_j;Q).
+\]
+After strong $L^p$ convergence of $u_j$ to $u$, the fixed smoothings converge in $C^1$ on $Q'$ to $v=\rho_\epsilon*u$ and have uniform second derivative bounds. Choose a fixed $r_*>0$ below the clearance of $Q''$ from $(Q')^c$. For $x\in Q''$ and $r<r_*$, the difference quotient
+$(v_j(x+r\omega)-v_j(x))/r$ is $\partial_\omega v_j(x)+O(r)$ uniformly. The measure $p(1-s_j)r^{p(1-s_j)-1}\,dr$ on $(0,r_*)$ has total mass tending to one and concentrates at zero. Integrating the $p$th powers of these quotients first in $r$, then over directions and $x\in Q''$, gives
+\[
+ \liminf_j\widehat{\mathcal{E}}_{\reg,s_j}(u_j;Q)
+     \ge \frac1p\int_{Q''}\int_{S^{d-1}}
+            \abs{\partial_\omega v(x)}^p\,d\sigma(\omega)\,dx
+     =K\int_{Q''}\abs{\nabla v}^p.
+\]
+The restriction to these short pairs is permissible because the original energy has nonnegative integrand. Since $u$ belongs to $W^{1,p}(Q)$, first let $\epsilon$ decrease to zero for fixed interior cubes and then exhaust $Q$ by $Q''$. Strong local approximation of the gradients (or lower semicontinuity) proves the stated liminf.
+\end{proof}
+
+\subsection{Index transfer and uniform occupancy}
+For a fixed cube $Q$ define
+\[
+ H=\left\{v\in W^{1,p}(Q):
+             \norm{v}_{L^p(Q)}=1,\ K\int_Q\abs{\nabla v}^p\le1\right\}.
+\]
+It is a nonempty compact symmetric set in the $L^p$ topology by Rellich compactness, reflexivity and weak lower semicontinuity. Lemma \ref{lem:BBM} implies that the mass-one sublevels of $\widehat{\mathcal{E}}_{\reg,s}$ at most one are contained, for $s$ sufficiently close to one, in the $\epsilon$-neighborhood of $H$ in $L^p(Q)$, for every $\epsilon>0$. Otherwise a sequence contradicting this containment would converge in $L^p$ to an element of $H$.
+
+Let $(v_i)_{i=1}^m$ be a finite symmetric $\epsilon$-net of $H$ in $L^p(Q)$, with distinct centers paired under negation. For $u$ in that neighborhood use the weights
+\[
+ \alpha_i(u)=\frac{(3\epsilon-\norm{u-v_i}_{L^p(Q)})_+}
+                 {\sum_{\ell=1}^m(3\epsilon-\norm{u-v_\ell}_{L^p(Q)})_+}.
+\]
+The denominator is positive by the net and neighborhood properties. Put $w(u)=\sum_i\alpha_i(u)v_i$. This map is odd, and
+\[
+ \norm{w(u)-u}_{L^p(Q)}\le3\epsilon,\qquad
+                  K^{1/p}\norm{\nabla w(u)}_{L^p(Q)}\le1.
+\]
+The second assertion uses convexity of the gradient norm. Importantly, $w$ has range in a fixed finite-dimensional subspace of $W^{1,p}(Q)$; continuity of its scalar weights gives continuity in the strong local Sobolev topology, not just in $L^p$. For $\epsilon<1/3$, normalize $w$ by its mass norm. Its image has compact closure in the local sphere (the original convex hull is compact and the denominator is bounded away from zero). Every image and limit point has local energy at most $K^{-1}(1-3\epsilon)^{-p}$.
+
+For any $\eta>0$ choose $\epsilon$ so small that $(1-3\epsilon)^{-p}<1+\eta$. Odd-map monotonicity in the two admissible-family conventions gives, on that fixed cube and for all $s$ sufficiently close to one,
+\begin{equation}\label{eq:uppertransfer}
+ \widehat N_{\reg,s}(Q,1)\le N_{\reg,1}(Q,(1+\eta)/K).
+\end{equation}
+
+There is also a uniform version of Lemma \ref{lem:occupancy} for the normalized energies at frequency one. Namely, for each fixed side $a>0$, some $m_0\in(0,a^d)$ and $s_0<1$ satisfy
+\[
+ \widehat{\mathcal{E}}_{\reg,s}(u;Q_a)\ge2m(u)\quad (s>s_0)
+\]
+whenever the support measure is at most $m_0$. Otherwise one could choose $s_j\uparrow1$ and mass-one functions of support measure tending to zero and normalized energy below two. A subsequence would converge in $L^p(Q_a)$ by Lemma \ref{lem:BBM}, retaining mass one, but would also tend to zero in measure. This contradiction proves the assertion. Translation gives the same threshold for every grid cube of side $a$.
+
+\subsection{Passage to the simultaneous limit}
+Fix $a>0$ and $\eta>0$. For every sufficiently large $s$, apply Lemma \ref{lem:deficit} to the upper-bound partition of Section 3, using the preceding uniform support threshold. The retained count $M_T$ now depends only on $\Omega,T,a,m_0$ and not on $s$; \eqref{eq:occlim} still holds. Combining the partition bound and \eqref{eq:uppertransfer} gives
+\[
+ \widehat N_{\D,s}(T\Omega,1)
+           \le M_T N_{\reg,1}(Q_a,(1+\eta)/K).
+\]
+Therefore along every joint sequence $T\to\infty$, $s\uparrow1$,
+\[
+ \limsup T^{-d}\widehat N_{\D,s}(T\Omega,1)
+       \le\abs{\Omega}a^{-d}N_{\reg,1}(Q_a,(1+\eta)/K).
+\]
+Infimize over $a$, using the local regional density and scaling, and let $\eta\downarrow0$. Together with \eqref{eq:jointlower} this proves the simultaneous limit
+\begin{equation}\label{eq:jointdensity}
+ T^{-d}\widehat N_{\D,s}(T\Omega,1)
+                \longrightarrow A:=c_1K^{-d/p}\abs{\Omega}
+                 \quad(T\to\infty,\ s\uparrow1).
+\end{equation}
+Neither the lower nor the upper bound imposes a relation between $T$ and $s$.
+
+On the fixed $\Omega$, scaling gives
+$\widehat N_{\D,s}(\Omega,T^{sp})=\widehat N_{\D,s}(T\Omega,1)$.
+Given $k_j\to\infty$ and $s_j\uparrow1$, use
+$T_j^\pm=((1\pm\delta)k_j/A)^{1/d}$ with $0<\delta<1$.
+By \eqref{eq:jointdensity} the counts at $(T_j^-)^{s_jp}$ and $(T_j^+)^{s_jp}$ are respectively below and above $k_j$ for all sufficiently large $j$. Strict counting then gives
+\[
+ (T_j^-)^{s_jp}\le (1-s_j)\lambda_{k_j}(s_j;\Omega)
+                      <(T_j^+)^{s_jp}.
+\]
+Divide by $k_j^{s_jp/d}$, let $j\to\infty$ and then $\delta\downarrow0$. The answer is $A^{-p/d}=K(c_1\abs{\Omega})^{-p/d}$, proving \eqref{eq:joint}.
+
+For each fixed $s<1$, Theorem \ref{thm:weyl} gives
+\[
+ \lim_{T\to\infty}T^{-d}\widehat N_{\D,s}(T\Omega,1)
+                       =(1-s)^{-d/(sp)}c_s\abs{\Omega}.
+\]
+Along any sequence $s_j\uparrow1$, choose $T_j\ge j$ so large that its scaled count differs from this fixed-$s_j$ limit by at most $1/j$. Apply \eqref{eq:jointdensity} to the resulting simultaneous sequence and divide by $\abs{\Omega}$. This proves \eqref{eq:coeflim} and completes Theorem \ref{thm:joint}.
+
+\begin{remark}
+We do not identify the numerical value of $c_s$ for general $p$ and $s$, nor assert equality of the leading constants belonging to different index or family conventions. For any single fixed convention, the two exterior Dirichlet spaces do have the same coefficient by Theorem \ref{thm:weyl}. No second-term asymptotics are asserted. A different prefactor in the fractional energy requires the corresponding rescaling throughout.
+\end{remark}
+
+\section*{Disclosure and status}
+This research was initiated and directed by the author. Generative AI systems contributed substantially to the mathematical exploration, construction of the localization and complement-subtraction argument, derivation and checking of the joint limit, examination of the literature, and preparation and revision of this manuscript. Separate internal AI-assisted mathematical and source reviews were used in preparing this draft. These are not external peer review, and no end-to-end formal proof verification is claimed. The manuscript has not been externally released; the scope and attribution are stated explicitly so that the proposed arguments can be assessed on their mathematical merits.
+
+\begin{thebibliography}{99}
+\bibitem{BBM}
+J. Bourgain, H. Brezis and P. Mironescu, Another look at Sobolev spaces, in \emph{Optimal Control and Partial Differential Equations}, IOS Press (2001), 439--455.
+
+\bibitem{BPS}
+L. Brasco, E. Parini and M. Squassina, Stability of variational eigenvalues for the fractional $p$-Laplacian, \emph{Discrete Contin. Dyn. Syst.} \textbf{36} (2016), 1813--1845.
+\href{https://doi.org/10.3934/dcds.2016.36.1813}{doi:10.3934/dcds.2016.36.1813}.
+
+\bibitem{FR}
+E. R. Fadell and P. H. Rabinowitz, Generalized cohomological index theories for Lie group actions with an application to bifurcation questions for Hamiltonian systems, \emph{Invent. Math.} \textbf{45} (1978), 139--174.
+
+\bibitem{Geisinger}
+L. Geisinger, A short proof of Weyl's law for fractional differential operators, \emph{J. Math. Phys.} \textbf{55} (2014), 011504.
+\href{https://doi.org/10.1063/1.4861935}{doi:10.1063/1.4861935}.
+
+\bibitem{Hasanov2025}
+M. Hasanov, Weyl-type eigenvalue bounds for the fractional $p$-Laplacian, \emph{Boundary Value Problems} (2025), Article 94.
+\href{https://doi.org/10.1186/s13661-025-02094-8}{doi:10.1186/s13661-025-02094-8}.
+
+\bibitem{Hasanov2026}
+M. Hasanov, Two-sided Weyl-type eigenvalue bounds for nonlinear and fractional operators via a general variational-approximation framework, \emph{Electron. J. Differential Equations} \textbf{2026} (2026), No. 94, 1--28.
+\href{https://doi.org/10.58997/ejde.2026.94}{doi:10.58997/ejde.2026.94}.
+
+\bibitem{IS}
+A. Iannizzotto and M. Squassina, Weyl-type laws for fractional $p$-eigenvalue problems, \emph{Asymptot. Anal.} \textbf{88} (2014), 233--245.
+\href{https://doi.org/10.3233/ASY-141223}{doi:10.3233/ASY-141223}.
+
+\bibitem{Mazurowski}
+L. Mazurowski, A Weyl law for the $p$-Laplacian, \emph{J. Funct. Anal.} (2025), Article 110734.
+\href{https://arxiv.org/abs/1910.11855}{arXiv:1910.11855}.
+\end{thebibliography}
+\end{document}

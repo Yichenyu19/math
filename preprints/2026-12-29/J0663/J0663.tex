@@ -1,0 +1,400 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\Tor}{\mathbb T}
+\newcommand{\Klein}{\mathbb K}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathcal E}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\m}{\mathrm m}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Area}{\operatorname{Area}}
+\newcommand{\id}{\operatorname{Id}}
+\title[Sharp Steklov deficit asymptotics]{Sharp Steklov-to-Laplace deficit asymptotics on five surface topologies}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{58J50, 35P15, 53A10, 35B27}
+\keywords{Steklov eigenvalue, spectral optimization, Green kernel, capacity, perforated surface, Bolza surface}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Let $M$ be a closed surface, let $N_b$ be obtained by removing $b$ disks, and denote the optimal area-normalized first Laplace eigenvalue and length-normalized first Steklov eigenvalue by $\Lambda_1(M)$ and $\Sigma_1(N_b)$. We prove that the limit of $b(\Lambda_1(M)-\Sigma_1(N_b))/\log b$ equals $\Lambda_1(M)^2/(4\pi)$ for the sphere, real projective plane, torus, Klein bottle and closed orientable surface of genus two. This gives five instances of Open Question 2 of Karpukhin and Stern, including the sphere coefficient predicted by Chen and Osting, and establishes the previously missing lower bound of order $\log b/b$ on the genus-two deficit in their Open Question 1. The universal bound on competing metrics follows from a capacity test with the exact polarized Rayleigh form, with a separate treatment of branch points on genus two. A centered Green discretization constructs almost optimal metrics on exactly $b$-punctured smooth closed surfaces with a specified leading coefficient. On genus two we instead lift round spherical holes to the Bolza double cover, and use its strict odd spectral gap to exclude antisymmetric modes. We do not address arbitrary closed topologies or the next coefficient of the optimal deficit.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For a compact connected surface with smooth metric $g$, write $\lambda_1$ for the first positive Laplace eigenvalue in the closed case, and $\sigma_1$ for the first positive Steklov eigenvalue in the boundary case. If $M$ is closed and $N_b$ is obtained from it by removing $b$ disjoint disks, put
+\begin{align*}
+ \Lambda&=\Lambda_1(M)=\sup_g\lambda_1(M,g)\Area_g(M),\\
+ \Sigma_b&=\Sigma_1(N_b)=\sup_g\sigma_1(N_b,g)L_g(\partial N_b).
+\end{align*}
+Both suprema are over smooth metrics on the stated topology. The Dirichlet energy convention throughout is $\E(u)=\int |du|^2\,dv$, with no factor $1/2$. We use the positive Laplacian $-\Delta_g$.
+
+The general convergence $\Sigma_b\to\Lambda$ and strict inequality $\Sigma_b<\Lambda$ are known; see \cite[relations (1.1)--(1.2)]{KS}. The homogenization result of Girouard and Lagac\'e \cite{GL} produces approximations to the spectrum on closed manifolds by spectra of domains with small holes. Karpukhin and Stern \cite[Theorem 1.8]{KS} established an upper bound of order $\log b/b$ on the deficit for closed surfaces admitting a maximizing Laplace metric, and a matching lower bound of that order for the sphere, projective plane, torus, and Klein bottle. In their Open Question~1 they ask whether the lower bound on the deficit extends to all closed surfaces, and single out genus two as a useful test case where their methods do not apply. Open Question~2 asks for existence and value of the normalized deficit limit.
+
+\begin{theorem}\label{thm:main}
+Let $M$ be any of the sphere $\Sph^2$, real projective plane $\RP^2$, torus $\Tor^2$, Klein bottle $\Klein$, or a closed orientable surface of genus two. Then
+\begin{equation}\label{eq:main}
+ \lim_{b\to\infty}\frac{b}{\log b}(\Lambda_1(M)-\Sigma_1(N_b))
+ =\frac{\Lambda_1(M)^2}{4\pi}.
+\end{equation}
+The five constants are, respectively,
+\[
+ 16\pi,\quad36\pi,\quad\frac{16\pi^3}{3},\quad
+ 36\pi E(2\sqrt{2}/3)^2,\quad64\pi,
+\]
+where $E(k)=\int_0^{\pi/2}(1-k^2\sin^2 t)^{1/2}\,dt$.
+\end{theorem}
+\begin{corollary}\label{cor:genus2}
+For the orientable genus-two topology there is a constant $c>0$ such that
+\[
+ \Lambda_1(M)-\Sigma_1(N_b)\geq c\frac{\log b}{b}
+ \quad(b\geq2).
+\]
+\end{corollary}
+The known maximizing Laplace metrics in the first four cases are smooth, with values $8\pi,12\pi,8\pi^2/\sqrt3,12\pi E(2\sqrt2/3)$ (see the introduction of \cite{KS} and \cite{EGJ} for the Klein bottle). In genus two, the maximum is $16\pi$ and has a branched realization on the Bolza surface by the theorem of Nayatani and Shoda \cite{NS}. The sharp rate for the sphere was predicted in \cite[Sections 5.4 and 6]{CO} by formal multipole asymptotics and numerical data. The higher-order expansions of Huang and Venkatraman \cite{HV} apply to specified perforations of a fixed background, with a local mass-balance requirement, and give additional interactions beyond the leading order. Their Theorem 1.3 is formulated for a simple limiting eigenvalue and Section 5 treats the higher-multiplicity expansion mechanism. We need a particular leading-order comparison for trial domains and a matching bound on the supremum over arbitrary smooth metrics, not a higher-order expansion for a prescribed family.
+
+Here is the construction estimate used for the nonbranched topologies.
+\begin{theorem}\label{thm:construction}
+Let $(M,g)$ be any fixed smooth connected closed surface, orientable or not, of area $V$, and put $\alpha=\lambda_1(M,g)V$. For all sufficiently large integers $b$, one can remove exactly $b$ disks and choose a smooth metric conformal to $g$ on the resulting surface such that
+\begin{equation}\label{eq:construct}
+ \sigma_1 L\geq\alpha-\frac{\alpha^2}{4\pi}\frac{\log b}{b}-O_g(b^{-1}).
+\end{equation}
+The constants in the construction depend on the fixed metric, including its spectral gap. No uniformity over degenerating families of metrics is asserted.
+\end{theorem}
+
+Sections~\ref{sec:capacity} and \ref{sec:genusupper} establish the requisite bound for arbitrary competitors. Sections~\ref{sec:cells}--\ref{sec:inverse} prove Theorem~\ref{thm:construction}, including a spherical array with equal holes. Section~\ref{sec:lift} uses a double cover to obtain the matching construction for genus two.
+
+\section{An exact capacity inequality}\label{sec:capacity}
+For every smooth metric on $N_b$, circle uniformization \cite[Theorem 2.1]{KS} identifies it conformally with a domain $\Omega=M\setminus\bigcup_{i=1}^b B_i$ in a constant-curvature representative $g$ on the closed surface, with $B_i$ embedded geodesic disks with pairwise disjoint closures. The metric arclength determines a smooth positive measure on the circles; normalize it to a probability $\mu$. We may use the closed metric $g$ for the energy because of conformal invariance in dimension two. The normalized Steklov eigenvalue $\lambda$ is the infimum of $\E_\Omega(v)/\Cov_\mu(v,v)$ over functions in $H^1(\Omega)$ with nonconstant trace. Set
+\[
+ q(v,w)=\int_\Omega\langle dv,dw\rangle_g\,dv_g
+ -\lambda\Cov_\mu(v,w).
+\]
+This form is nonnegative, where $\Cov_\mu(v,w)=\int vw\,d\mu-\int v\,d\mu\int w\,d\mu$.
+
+\begin{lemma}\label{lem:capacity}
+Suppose $u:M\to\Sph^d$ is smooth and $\int u\,d\mu=0$, with closed energy $\int_M|du|^2\,dv_g\leq\Lambda$. Put $\delta=\Lambda-\lambda$. Then the omitted energy is bounded by $\delta$, and for any $\psi\in H^1(\Omega)$ with $0\leq\psi\leq1$ and boundary trace one,
+\begin{equation}\label{eq:capineq}
+ \left(\lambda-\int_\Omega\psi |du|^2\,dv_g\right)^2
+ \leq \delta\left(\E_\Omega(\psi)+\int_\Omega\psi^2|du|^2\,dv_g-\lambda\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Writing $u=(u_a)$, use $\sum_a u_a^2=1$ and $\sum_a u_a du_a=0$. Centering gives zero boundary mean of all $u_a$ and $u_a\psi$. Consequently,
+\begin{align*}
+ \sum_a q(u_a,u_a)&=\int_\Omega |du|^2\,dv_g-\lambda
+ \leq\delta-\int_{M\setminus\Omega}|du|^2\,dv_g,\\
+ \sum_a q(u_a,u_a\psi)&=\int_\Omega\psi |du|^2\,dv_g-\lambda,\\
+ \sum_a q(u_a\psi,u_a\psi)&=\E_\Omega(\psi)
+   +\int_\Omega\psi^2|du|^2\,dv_g-\lambda.
+\end{align*}
+The first line is nonnegative; Cauchy--Schwarz for the direct sum of copies of the positive semidefinite form $q$ proves \eqref{eq:capineq}. The exact mixed form is important for its leading constant.
+\end{proof}
+
+We record the cutoff estimate needed in applying this lemma. Suppose the background metrics under consideration have uniformly bounded curvature, positive injectivity radius bounded below, and a family of round holes with radii satisfying $\sum_i r_i^2=O(\log b/b)$. For those with $r_i\leq b^{-1}(\log b)^2$, choose a radial cutoff equal to one on their disk, zero outside radius
+\[
+ R=b^{-1/2}/\log b,
+\]
+minimizing radial Dirichlet energy in between. The polar length function at small radius $s$ is $2\pi s(1+O(s^2))$ in the constant-curvature case used here. The energy equals the reciprocal of the integral of the reciprocal polar length from $r_i$ to $R$. Thus it is at most $(4\pi+o(1))/\log b$, uniformly, since $\log(R/r_i)\geq\tfrac12\log b-3\log\log b$. The number of remaining radii is $O(b/\log^3 b)$, and for those use a doubled-radius cutoff with bounded energy. Take the pointwise maximum of all cutoffs. This lies in $H^1$, has trace one, and has energy at most the sum of their energies, since almost everywhere its weak gradient equals that of an active member (the gradients agree almost everywhere on a tie set). Its support has area at most the sum of the support areas. We therefore obtain
+\begin{equation}\label{eq:cutoffs}
+ \E_\Omega(\psi)\leq(4\pi+o(1))\frac b{\log b},\qquad
+ \Area_g(\operatorname{supp}\psi)=o(1).
+\end{equation}
+The area bound is $O(bR^2+\sum_{\rm large}r_i^2)$. There is no mutual separation assumption on the outer supports of these cutoffs.
+
+\subsection{The four smooth maximizing topologies}
+We prove
+\begin{equation}\label{eq:liminf}
+ \liminf_{b\to\infty}\frac b{\log b}(\Lambda-\Sigma_b)
+ \geq\frac{\Lambda^2}{4\pi}.
+\end{equation}
+It is enough to treat sequences of metrics with $\delta=\Lambda-\lambda$ having bounded $b\delta/\log b$; in particular $\lambda\to\Lambda$. To apply this to suprema choose metrics with eigenvalue within $o(\log b/b)$ of $\Sigma_b$. If \eqref{eq:liminf} failed, such a sequence with bounded normalized deficit could be chosen.
+
+On the sphere use the round unit sphere for the circle representation and apply a target M\"obius transformation to balance its three coordinate functions with respect to $\mu$. It preserves the property of being a complement of disjoint round caps. Take $u$ in Lemma~\ref{lem:capacity} to be the identity embedding of that sphere, so that $|du|^2=2$ and $\int_M |du|^2=8\pi$. The omitted energy bound gives total hole area at most $\delta/2$. The exact spherical cap area then gives $\sum r_i^2=O(\log b/b)$ (all radii tend uniformly to zero).
+
+For the other three topologies, use the unit-area canonical representative supplied by uniformization. We recall the particular test map furnished by the proof of \cite[Proposition 5.4, equations (5.7)--(5.11)]{KS}. If $\lambda$ is sufficiently near $\Lambda$, after a change of markings there is a conformal sphere-valued map $u$ in this canonical metric, balanced for the actual measure $\mu$, with
+\begin{equation}\label{eq:balancecontrol}
+ \int_M|du|^2\,dv_g\leq\Lambda,
+ \qquad 0<c_M\leq |du|_g^2\leq C_M.
+\end{equation}
+For clarity, the proof of that proposition first gives a conformal map $F$ in the canonical conformal class, whose close-to-maximal conformal images satisfy their stability estimate (5.9). The Hersch-centered conformal image $u=G_a\circ F$ has energy at least $\lambda$ by its Rayleigh test. Their (5.11) then gives squared $C^1$-distance of the canonical metric to an extremal canonical metric, and squared $C^2$-distance of $u$ to a smooth extremal immersion, bounded by $C(\Lambda-2\Area(u(M)))\leq C\delta$; area is counted with multiplicity. These estimates use the energy normalization of this paper as twice their map energy. The extremal metrics of the three specified topologies are smooth, unique up to scaling and isometry, and have uniformly positive conformal density relative to their unit-area canonical metrics. Thus the upper and lower bounds on $|du|^2$ follow by pointwise comparison. The injectivity radius of the canonical metric is uniformly positive: in the flat torus and Klein bottle cases this follows from the metric comparison and the systole of the fixed extremal flat representative; on the projective plane the unit-area canonical metric is fixed up to isometry. This imports precisely the available three-topology nondegeneration result and no assertion for changing higher-genus conformal classes.
+
+In these three cases the omitted energy bound in Lemma~\ref{lem:capacity} gives total hole area at most $C\delta$. A hole of nonvanishing radius would, by the uniform geometry, contain a fixed-sized small embedded disk, a contradiction. Thus their radii tend uniformly to zero and the small-disk area estimate gives $\sum_i r_i^2\leq C\delta$. In all four topologies we now apply \eqref{eq:cutoffs}. Because the energy density of $u$ is uniformly bounded, both integrals in \eqref{eq:capineq} with factors $\psi$ and $\psi^2$ tend to zero. It follows that
+\[
+ \Lambda^2-o(1)\leq \delta\,(4\pi+o(1))\frac b{\log b}.
+\]
+This proves \eqref{eq:liminf} for the four smooth maximizing topologies, independently of the geometry of any putative maximizing punctured metric.
+
+\section{Arbitrary competitors on genus two}\label{sec:genusupper}
+We now let $M$ be orientable of genus two. Here $\Lambda=16\pi$ and the maximizing Laplace metrics can have branch points, so the uniform lower density in \eqref{eq:balancecontrol} is not valid. We again consider an arbitrary sequence with bounded $b\delta_b/\log b$, after normalizing each metric to boundary mass one. Let $g_b$ be its closed unit-area canonical metric and $\mu_b$ the actual boundary probability after circle uniformization. The filled-surface weighted first eigenvalue satisfies
+\begin{equation}\label{eq:filled}
+ \lambda_b\leq\lambda_1(M,[g_b],\mu_b)\leq16\pi.
+\end{equation}
+Indeed restricting a closed test function to $\Omega_b$ decreases its energy without changing the trace norm or mean, and the right inequality for admissible measures is part of the framework of \cite[(2.2)]{KS}; a smooth circle measure is admissible by compactness of the trace embedding. By the genus-two gap condition \cite[Remark 1.2]{KS}, their Theorem~3.1 and Remark~3.3 apply to \eqref{eq:filled}. After passing to a subsequence and changing markings, $g_b\to g$ in $C^1$ and $\mu_b$ converges weakly to a nonatomic probability having smooth density on $M$. The removed disks are still geodesic disks in the pulled-back metrics. The convergence of the measures follows from the stated $W^{-1,2}$ convergence, by testing smooth functions and then using probability and uniform approximation of continuous functions.
+
+We explain the compactness of the balanced maps used here, without using uniqueness of the maximizing genus-two metric.
+\begin{lemma}\label{lem:canonical}
+Under these hypotheses there are degree-two conformal maps from $(M,g_b)$ to $\Sph^2$ that are balanced for $\mu_b$. Along a further subsequence, these maps $u_b$ converge in $C^1$ to a degree-two conformal map $u$ of the limiting surface.
+\end{lemma}
+\begin{proof}
+First choose a basis $\omega_1,\omega_2$ of the holomorphic one-forms of the limiting Riemann surface and fix the cohomology classes of their real parts. The $g_b$-harmonic representatives of these real cohomology classes have the form $\operatorname{Re}\omega_j+df_{j,b}$, where $f_{j,b}$ is a mean-zero solution to the scalar co-closedness equation. Uniform ellipticity and $C^1$ control of its coefficients give uniform $W^{2,p}$ estimates for every fixed finite $p>2$. In detail the harmonic energy minimization and Poincar\'e inequality bound $f_{j,b}$ in $H^1$, the Sobolev embedding in dimension two bounds its $L^p$ norm, and the elliptic estimate for the scalar equation uses a uniformly bounded right-hand side and uniformly Lipschitz principal coefficients. Compactness and uniqueness for the limiting equation give convergence of the harmonic representatives in $C^0$. Taking their holomorphic forms via the Hodge star therefore gives a basis converging in $C^0$, with the appropriate sign convention for the star. They determine the degree-two hyperelliptic canonical map $F_b$ by their projective ratio. To see there is no common zero, Riemann--Roch gives $h^0(K-x)=h^0(x)=1$ for each point $x$ on genus two, whereas $h^0(K)=2$; a nonconstant meromorphic function of degree one is impossible. The maps have degree two because the base-point-free canonical linear system has degree $\deg K=2$. The projective ratios converge uniformly to the corresponding limit $F$.
+
+This convergence improves to $C^1$ in the markings. Since the metrics have constant negative curvature and converge in $C^1$, geodesic normal charts with convergent orthonormal frames converge in $C^1$ on sufficiently small uniform balls. Indeed their geodesics and parallel transport converge by convergence of the Christoffel symbols, and their chart differentials are controlled by the constant-curvature Jacobi formula, which is identical in the moving orthonormal frames. Use the fixed radial hyperbolic change of variables to turn these into isothermal coordinates. On smaller disks of a finite chart cover, the $F_b$ are holomorphic in these coordinates. Uniform convergence and the ordinary Cauchy estimates in a local affine projective coordinate improve their convergence to $C^1$, also at maps' ramification points. This does not require a convergence rate in moduli.
+
+Center $F_b$ by target conformal dilations $G_{a_b}$, as in Hersch's argument. Their parameters stay in a compact subset of the open unit ball: the pushforwards $(F_b)_*\mu_b$ converge weakly to $F_*\mu_\infty$, which is nonatomic since $F$ is finite-to-one. If a subsequence of dilations degenerated, they would converge uniformly to a constant unit vector off a neighborhood of one exceptional target point. The mass of that neighborhood can be made arbitrarily small in the limit by nonatomicity and weak convergence (choose a radius with boundary of zero limit mass). The integrals of the dilated maps would then converge to that unit vector, contradicting centering. Passing to a further subsequence gives smooth convergence of the dilations to a nondegenerate one. This proves the claim for $u_b=G_{a_b}\circ F_b$.
+\end{proof}
+
+All these maps have total Dirichlet energy $16\pi$ exactly: they are conformal of degree two into the unit sphere, so the integral of $|du_b|^2$ is twice the area counted with degree. Lemma~\ref{lem:capacity} gives
+\[
+ \int_{M\setminus\Omega_b}|du_b|^2\,dv_{g_b}\leq\delta_b.
+\]
+In particular all hole radii tend uniformly to zero. Otherwise a hole contains a fixed-radius small disk in the convergent background geometry. The limiting holomorphic map is nonconstant on every open disk, so its energy measure has a positive mass on every such disk. This lower bound is uniform in the center by compactness, and $C^1$ convergence transfers a positive lower bound for those holes, contradicting $\delta_b\to0$.
+
+Fix $\eps>0$ small and collect the holes whose centers are within $\eps$ (in the limit metric) of any ramification point of $u$. By the Riemann--Hurwitz formula there are six ramification points for a degree-two map from genus two to the sphere, all simple. Since all radii tend uniformly to zero, these holes are contained, for large $b$, in six balls of radius $C\eps$ with a common fixed comparison constant. Put one cutoff equal to one on each entire such ball, zero outside a slightly larger ball. Their total energy is $O(1)$ and their support area is $O(\eps^2)$ uniformly in $b$ for fixed sufficiently small $\eps$. Away from the ramification points, $|du|^2$ is positive. On all holes not in this group it is bounded below by $c_\eps>0$ for $b$ large, by the $C^1$ convergence and the small radii. The omitted-energy bound therefore gives
+\[
+ \sum_{\text{other holes}}r_i^2\leq C_\eps\delta_b.
+\]
+Apply the cutoff construction of Section~\ref{sec:capacity} to these other holes, and take the maximum with the six cutoffs just described. The total energy satisfies the first bound in \eqref{eq:cutoffs}, now with $o_\eps(1)$ error at fixed $\eps$, since only $O(1)$ energy was added. The support area is $O(\eps^2)+o_\eps(1)$. By Lemma~\ref{lem:canonical} the energy densities $|du_b|^2$ are uniformly bounded. Thus
+\[
+ \int_{\Omega_b}\psi_b |du_b|^2,\quad
+ \int_{\Omega_b}\psi_b^2 |du_b|^2
+ \leq C\eps^2+o_\eps(1),
+\]
+with volume $dv_{g_b}$ understood. Inserting this into \eqref{eq:capineq} gives, for fixed $\eps$ and after taking the liminf along the chosen sequence, a lower bound for the normalized defect of $(16\pi-C\eps^2)^2/(4\pi)$. Letting $\eps\downarrow0$ proves \eqref{eq:liminf} with value $64\pi$. This argument applies to every offending bounded-deficit subsequence, and does not assume separation or any prediction about the location of the actual holes.
+
+\section{Cells and the centered Green matrix}\label{sec:cells}
+We turn to the construction side. Throughout the next two sections $(M,g)$ is fixed, smooth, closed, and connected, with $V=\Area_g(M)$ and $d\m=dv_g/V$. Write $\ell=b^{-1/2}$. We will construct $b$ cells $C_i$ of masses $w_i$, and marked centers $p_i$, with the following estimates (all constants may depend on the fixed metric):
+\begin{equation}\label{eq:cells}
+ \begin{gathered}
+ \m(C_i)=w_i=b^{-1}+O_g(b^{-2}),\quad
+ \operatorname{diam}(C_i)\leq C_g\ell,\\
+ d(p_i,\partial C_i)\geq c_g\ell,\qquad
+ \EE_i[\exp_{p_i}^{-1}x]=0.
+ \end{gathered}
+\end{equation}
+Here $\EE_i$ is the normalized $\m$-average on $C_i$. Cells have disjoint interiors, cover $M$ up to null boundaries, and each $p_i$ lies in its own interior.
+
+Take a finite smooth triangulation of $M$ and on each parameter triangle split it into three quadrilaterals using its barycenter and its side midpoints. Each resulting convex quadrilateral has a regular bilinear chart from a square (its Jacobian is affine in the parameters and positive at the corners). Composing with the original smooth simplex chart gives a finite collection of square patches with smooth positive area density up to their boundaries. On every patch reparameterize the square by the inverse marginal area distribution for its first coordinate and the inverse conditional area distribution for its second coordinate. The new coordinate map is smoothly bi-Lipschitz on the closed square, with constant density for $\m$ on the square. These construction steps are local and apply on nonorientable surfaces as well.
+
+If the masses of the finitely many patches are $a_j>0$, choose integers $N_j$ summing to $b$ with $|N_j-ba_j|\leq1$, by rounding down and distributing the remainder. For large $b$ each $N_j$ is positive. For $N=N_j$, put $l=\lfloor\sqrt N\rfloor$ and choose $l$ integers $k_s$, each $\lfloor N/l\rfloor$ or one more, summing to $N$. In the parameter square of that patch, put row $s$ of height $k_s/N$ and divide it into $k_s$ equal columns. All $N$ rectangles have area $1/N$ and both side lengths comparable to $\ell$. Their images have weights $w_i=a_j/N_j=b^{-1}+O_g(b^{-2})$. The image $q_i$ of each rectangle midpoint is at least $c_g\ell$ from its cell boundary. This follows from the bi-Lipschitz control on the closed chart, also when the cell meets a chart edge, since a path leaving the cell must first reach its boundary.
+
+Choose $p_i$ as a minimizer of $\Phi_i(p)=\tfrac12\EE_i[d(p,x)^2]$ in a closed normal ball $B(q_i,K\ell)$ with $K$ a sufficiently large fixed constant. For $b$ large the balls of this radius are convex normal neighborhoods. The triangle inequality shows that the boundary values of $\Phi_i$ exceed its value at $q_i$ if $K>2$ times a uniform cell radius constant. Thus a minimizer is interior, and its first variation gives the exact mean-zero identity in \eqref{eq:cells}. In normal coordinates at $q_i$, Taylor expansion in the equal-area parameters of the rectangle cancels the linear term and yields $|\nabla\Phi_i(q_i)|=O_g(\ell^2)$. In this small ball the Hessian of the squared distance divided by two is $g+O_g(\ell^2)$ for all cell points. Integrating that Hessian along the short geodesic from $q_i$ to $p_i$ gives $d(p_i,q_i)=O_g(\ell^2)$. Thus $p_i$ remains in its cell with the asserted boundary margin. The balls of radius $c_g\ell$ about the centers are disjoint, so the centers have pairwise separation on that scale and the packing count
+\begin{equation}\label{eq:packing}
+ \#\{j:d(p_i,p_j)\leq t\}\leq C_g b t^2\quad(t\geq c_g\ell)
+\end{equation}
+holds, using the fixed background small-ball area bounds and increasing the constant for larger radii. Set $S_i=\EE_i[\xi_i\otimes\xi_i]$ where $\xi_i(x)=\exp_{p_i}^{-1}x$; then $|S_i|=O_g(\ell^2)$.
+
+\subsection{Green discretization}\label{subsec:green}
+Normalize the symmetric Green kernel $G(x,y)$ of the closed positive Laplacian to have zero $\m$-mean in either variable. In the measure convention of $dv_g$ it satisfies\[ -\Delta_xG(x,y)=\delta_y-V^{-1}.\] The integral operator on $L^2(d\m)$ is the inverse Laplacian divided by $V$ on mean-zero functions, and kills constants. In a fixed isothermal coordinate chart $z$, in a smaller disk, the kernel has the form
+\begin{equation}\label{eq:greenlocal}
+ G(x,y)=-\frac1{2\pi}\log|z(x)-z(y)|+H(x,y)
+\end{equation}
+with $H$ jointly smooth. In fact the conformal local equation has flat right-hand side $\delta_{z(y)}-e^{2\varphi(x)}/V$. After subtracting the displayed fundamental solution and smooth local particular solutions in each variable, the remainder is distributionally harmonic separately in both variables. Their Laplacian sum is elliptic on the product, which gives the joint smoothness. Consequently derivatives of total order $j=1,2,3$ off the diagonal satisfy bounds $C_g d(x,y)^{-j}$ in uniformly controlled local frames. Outside fixed diagonal neighborhoods they have uniform bounds by compactness.
+
+Identify vectors with cell-constant functions in $L^2(d\m)$, endowed with inner product $\langle u,v\rangle_w=\sum_i w_i u_i v_i$. Let $P$ denote the orthogonal projection onto the cell-constant space. The compression $C=PGP$ has kernel entries given by averages on pairs of cells, with the integration weights $w_j$. Define the weighted center matrix $A$ by
+\begin{equation}\label{eq:A}
+ (Av)_i=\sum_{j\ne i} w_jG(p_i,p_j)v_j
+       +w_i\frac{\log b}{4\pi}v_i.
+\end{equation}
+Both $A$ and $C$ are self-adjoint for $\langle\cdot,\cdot\rangle_w$. We do not assert that $A$ preserves the mean-zero subspace.
+
+\begin{lemma}\label{lem:D}
+Let $D=C-A$. Then
+\begin{equation}\label{eq:D}
+ \|D\|\leq C_g\frac{\log b}{b},\qquad
+ |\langle Pf,DPf\rangle_w|\leq \frac{C_g}{b}\|f\|_{L^2(d\m)}^2
+\end{equation}
+for $f$ in the first positive eigenspace of $-\Delta_g$.
+\end{lemma}
+\begin{proof}
+We use $d_{ij}=d(p_i,p_j)$ and write $D_{ij}=w_j e_{ij}$ for matrix entries. On the diagonal, and for $d_{ij}\leq K\ell$ with a sufficiently large fixed constant $K$, the common singular scale in \eqref{eq:greenlocal} is $-(2\pi)^{-1}\log\ell=(4\pi)^{-1}\log b$. The normalized cell density with respect to $\m$ is $O_g(\ell^{-2})$, so the average absolute residual in the logarithm is bounded uniformly, by integration of $|\log(d(x,y)/\ell)|$ over a disk of radius $O(\ell)$ at each $x$. For distinct nearby centers the pointwise residual is bounded by their separation. The diagonal of \eqref{eq:A} uses exactly the common singular scale. Consequently $e_{ij}=O_g(1)$ for all these pairs. By \eqref{eq:packing} there are boundedly many such neighbors per row, so the corresponding error has norm $O_g(b^{-1})$ by weighted Schur.
+
+For farther cells, Taylor expand the smooth kernel at $(p_i,p_j)$ along the normal coordinates of the two cells; the expansion stays a distance comparable to $d_{ij}$ from the diagonal. The exact first-moment cancellation in \eqref{eq:cells} eliminates the linear terms, and independence of the two cell averages eliminates the mixed quadratic term. We obtain
+\begin{equation}\label{eq:expansion}
+ e_{ij}=\tfrac12 S_i:\nabla_x^2G(p_i,p_j)
+        +\tfrac12 S_j:\nabla_y^2G(p_i,p_j)
+        + O_g(\ell^3 d_{ij}^{-3}).
+\end{equation}
+The weighted shell sums of $d_{ij}^{-1},d_{ij}^{-2},d_{ij}^{-3}$ are $O_g(1),O_g(\log b),O_g(\ell^{-1})$, respectively, by \eqref{eq:packing}. Since $|S_i|=O_g(\ell^2)$, the absolute weighted row sums of the leading terms in \eqref{eq:expansion} are $O_g(\ell^2\log b)$ and those of the remainder are $O_g(\ell^2)$. Symmetry gives the weighted column estimate in the same Schur bound. This proves the first estimate in \eqref{eq:D}.
+
+The improved quadratic estimate needs cancellation in the leading Hessian terms. Put $f_i=\EE_i f$, so $w_i f_i=\int_{C_i} f\,d\m$ exactly. By symmetry of the Green kernel the two displayed Hessian contributions in the quadratic form of \eqref{eq:expansion} agree after exchanging indices. It is sufficient to bound, uniformly in $i$, the tensor
+\begin{equation}\label{eq:hesssum}
+ \sum_{j:d_{ij}>K\ell} w_j f_j\nabla_x^2G(p_i,p_j)
+\end{equation}
+by $C_g\|f\|_{C^1}$. Replacing the sample in each far cell by the integral of the kernel Hessian against $f(y)$ on that cell incurs total error at most
+\[
+ C_g\|f\|_\infty\ell \sum_{d_{ij}>K\ell} w_j d_{ij}^{-3}
+ \leq C_g\|f\|_\infty.
+\]
+The union of those cells differs from the complement of the round geodesic ball of radius $K\ell$ only in an annulus with radii $(K\pm C_g)\ell$. Take $K>2C_g$; there is bounded absolute Hessian integral in that annulus, since the singularity has order $d^{-2}$ and the radius ratio is bounded.
+
+At $x=p_i$, in a fixed-size local isothermal chart with $z(p_i)=0$, the covariant $x$-Hessian of the singular part of \eqref{eq:greenlocal}, in the coordinate tangent basis, is
+\[
+ -\frac1{2\pi}\frac{I-2\widehat z\otimes\widehat z}{|z|^2}
+     +O_g(|z|^{-1}),\qquad \widehat z=\frac{z(y)}{|z(y)|}.
+\]
+The connection term is in the indicated remainder, since the gradient of the logarithm has order $|z|^{-1}$. The leading tensor has angular integral zero on centered coordinate circles. The multiplier $f(y)$ times the density of $\m$ differs from its value at $p_i$ by $O_g(\|f\|_{C^1}|z(y)|)$; multiplying this difference by the leading tensor gives an integrable error. The small geodesic cutoff can be exchanged for a coordinate-circle cutoff at only bounded cost, using local metric equivalence and absolute integration over an annulus with bounded radius ratio. The same holds for the fixed outer cutoff of the local chart. Outside that chart the kernel Hessian is bounded. It follows that the truncated tensor integral is uniformly bounded by $C_g\|f\|_{C^1}$, proving the asserted bound on \eqref{eq:hesssum}. This reasoning concerns an already differentiated kernel with a cutoff in the $y$ variable; no differentiation of the cutoff domain is used.
+
+The resulting quadratic contribution is bounded by\[C_g\ell^2\|f\|_{C^1}\sum_i w_i|f_i|.\] The first eigenspace is fixed and finite-dimensional. Since its members are smooth,\[\|f\|_{C^1}\leq C_g\|f\|_{L^2(d\m)},\qquad \sum_i w_i|f_i|\leq\|f\|_{L^2(d\m)}.\] The near-pair errors and Taylor remainders have norm $O_g(\ell^2)$ as above. This proves the second estimate in \eqref{eq:D}.
+\end{proof}
+
+The Green operator has largest eigenvalue $t_*=(\lambda_1 V)^{-1}=\alpha^{-1}$ on the mean-zero space, with a strictly positive spectral gap down to the next distinct eigenvalue. If $v$ is a unit mean-zero cell vector, decompose it in the ambient $L^2(d\m)$ as $v=f+w$, where $f$ is in the first positive eigenspace and $w$ is orthogonal to that eigenspace and constants. Since $v=Pf+Pw$, Lemma~\ref{lem:D} yields
+\begin{align}
+ \langle Av,v\rangle_w
+ &=\langle Gv,v\rangle-\langle Dv,v\rangle_w\notag\\
+ &\leq t_*-c_g\|w\|^2+O_g(b^{-1})
+       +O_g((\log b)/b)(\|w\|+\|w\|^2)\notag\\
+ &\leq t_*+O_g(b^{-1}).\label{eq:Amatrix}
+\end{align}
+The last step completes the square using the fixed gap. The squared error is $o(b^{-1})$. We need neither simplicity of the first eigenvalue nor preservation of the mean-zero subspace by $A$.
+
+\section{From the Green matrix to actual Steklov metrics}\label{sec:inverse}
+Around each $p_i$ use a chart from a finite isothermal atlas with uniform positive chart margin and bounded smooth geometry, translating its parameter origin to $p_i$. Remove the coordinate disk $B_i$ of radius $r=b^{-1}$. By separation, the enlarged disks of coordinate radius $2r$ are disjoint. Let $\mu_i$ be uniform probability measure in the coordinate angle on $\partial B_i$ and put $\mu=\sum_i w_i\mu_i$. This is an actual smooth metric arclength probability on $\Omega=M\setminus\bigcup_i B_i$: the boundary restriction of the conformal length factor at $r e^{it}$ can be chosen as $w_i/(2\pi r e^{\varphi(re^{it})})$, where $g=e^{2\varphi}|dz|^2$ in the chart. Extend its logarithm smoothly from the boundary into disjoint collars, and beyond as a smooth real function. The resulting positive conformal factor produces exactly this measure and preserves the physical Dirichlet energy. All boundaries are smooth; no weighted surrogate is used in the supremum.
+
+Let $G_\mu$ denote the same closed Green kernel but integrated on $L^2(\mu)$. The next lemma relates it to the inverse normalized Steklov eigenvalue, including arbitrary varying circle traces.
+\begin{lemma}\label{lem:inverse}
+For the above separated circle array, with $w_i\asymp b^{-1}$ and $r\asymp b^{-1}$ (the radius may vary between fixed multiples on different charts), the first normalized Steklov eigenvalue $\lambda$ satisfies
+\begin{equation}\label{eq:invform}
+ \lambda^{-1}\leq
+ \sup_{\substack{h\in L^2(\mu),\ \int h\,d\mu=0\\\|h\|_{L^2(\mu)}=1}}
+ \langle G_\mu h,h\rangle_{L^2(\mu)}+O_g(b^{-1}).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the closed homogeneous energy space $H^1(M)/\R$, with inner product $\langle v,w\rangle_\E=\int_M\langle dv,dw\rangle_g\,dv_g$. The harmonic extension of functions in $H^1(\Omega)/\R$ into the holes identifies that quotient with the closed subspace $\mathcal H$ of functions harmonic in all holes. Let $T$ be the positive energy operator on $\mathcal H$ representing the total energy of those extensions in the holes, so that the exterior energy has the form $I-T$ in the closed energy inner product.
+
+There is a uniform gap $\|T\|\leq\theta<1$ from one. To see this, conformally parametrize the annulus between radii $r_i$ and $2r_i$ by the cylinder $[0,\log2]\times\Sph^1$. For a given inner Fourier mode of nonzero integer frequency $n$, the energy-minimizing annular extension with free outer boundary is the solution of $v''-n^2v=0$ with zero derivative at the outer endpoint. Its energy divided by the harmonic disk energy for the same inner trace is $\tanh(|n|\log2)$, by direct integration of the hyperbolic cosine solution. The constant mode costs no disk energy. Hence exterior energy on that annulus is at least $\tanh(\log2)$ times the disk energy. Summing these disjoint annuli gives $\E_\Omega\geq\tanh(\log2)\E_{\rm holes}$, so one may take $\theta=(1+\tanh(\log2))^{-1}$.
+
+For mean-zero $h\in L^2(\mu)$, the functional $v\mapsto\int vh\,d\mu$ is continuous on the closed energy quotient by the circle trace theorem and Poincar\'e inequality. Its closed energy representative is $k=G(h\mu)$. The Green identity verifies this distributionally, and the total charge is zero, so that $k$ is harmonic inside each hole and lies in $\mathcal H$. The closed squared energy norm of $k$ is precisely $\langle G_\mu h,h\rangle$. This identity holds for all $L^2$ charges on the circles: the logarithmic singularity restricted to a smooth circle is integrable and its Fourier convolution on the circle is bounded on $L^2$; approximation by smooth angular data and continuity of the trace gives the identity in the energy space.
+
+The mean-free trace map from $\mathcal H$ with exterior energy to $L^2_0(\mu)$ has squared norm $\lambda^{-1}$, by the variational principle. Its adjoint, with this exterior norm, sends $h$ to $(I-T)^{-1}k$. Thus the squared adjoint norm is the supremum of $\langle k,(I-T)^{-1}k\rangle_\E$ over unit mean-zero $h$. Positive functional calculus gives
+\begin{equation}\label{eq:T}
+ \langle k,(I-T)^{-1}k\rangle_\E
+ \leq\langle k,k\rangle_\E+(1-\theta)^{-1}\E_{\rm holes}(k),
+\end{equation}
+since $(1-t)^{-1}\leq1+t/(1-\theta)$ for $0\leq t\leq\theta$.
+
+It remains to bound the hole energy in \eqref{eq:T} uniformly for arbitrary $h$. Write $h_i=h|_{\partial B_i}$ and $H_i=\|h_i\|_{L^2(\mu_i)}$. For its own circle, the potential from the planar logarithm in \eqref{eq:greenlocal} has nonzero Fourier coefficient at the boundary $w_i\widehat h_i(n)/(4\pi|n|)$; at fractional interior radius $s$ it is multiplied by $s^{|n|}$. This follows by expanding the planar logarithm into angular Fourier modes. Its disk energy is
+\[
+ 2\pi\sum_{n\ne0}|n|\left|\frac{w_i\widehat h_i(n)}{4\pi|n|}\right|^2
+ \leq C w_i^2 H_i^2.
+\]
+The constant Fourier mode has zero derivative for the inside logarithmic potential. The own smooth remainder in \eqref{eq:greenlocal} gives energy at most $C_g r^2 w_i^2 H_i^2$. The other circles contribute a combined gradient at any point of hole $i$ bounded by $C_g\sum_{j\ne i}w_j H_j/d_{ij}$. This uses the derivative estimates and $r\ll\ell$. Weighted Schur and the $d_{ij}^{-1}$ shell sum bound this matrix on $\ell^2(w)$ by a fixed constant. Integrating over disks of area $O_g(r^2)$ and summing, the other-circle energy is at most
+\[
+ C_g r^2\sum_i\left(\sum_{j\ne i}\frac{w_j H_j}{d_{ij}}\right)^2
+ \leq C_g b r^2\sum_i w_i H_i^2.
+\]
+Indeed $w_i\asymp b^{-1}$. Combining own and other parts with the elementary squared triangle bound, and using $r\asymp b^{-1}$, gives $\E_{\rm holes}(k)\leq C_g b^{-1}\|h\|_{L^2(\mu)}^2$. Substitution in \eqref{eq:T} proves \eqref{eq:invform}.
+\end{proof}
+
+We compare the boundary Green operator in \eqref{eq:invform} to $A$. Let $\Pi$ be the orthogonal projection onto functions constant on each circle, identified with the cell vector space of weights $w_i$. For distinct circles, replacing $G(x,y)$ by $G(p_i,p_j)$ incurs an error of absolute size at most $C_g r/d_{ij}$. The weighted Schur bound for the corresponding kernel is $O_g(r)=O_g(b^{-1})$. For the own circle the coordinate chord in \eqref{eq:greenlocal} is $r|e^{it}-e^{is}|$. The log kernel splits into the constant $-(2\pi)^{-1}\log r$ times the circle mean projection, plus a circular logarithmic convolution of bounded operator norm (its angular kernel is integrable). The smooth remainder has bounded block norm. Multiplying by $w_i$ and subtracting the diagonal of $A$ leaves $w_i(\log b)/(4\pi)$ times the mean projection plus an $O_g(b^{-1})$ norm error. Since $w_i=b^{-1}+O_g(b^{-2})$ and $r=b^{-1}$, we have, as an operator on $L^2(\mu)$,
+\begin{equation}\label{eq:transfer}
+ G_\mu=\Pi A\Pi+\frac{\log b}{4\pi b}\Pi+O_g(b^{-1}).
+\end{equation}
+Here $\Pi A\Pi$ means lift the matrix action on the projected circle-constant functions. The same estimate holds if radii differ by fixed factors from $b^{-1}$, since the variation in the logarithm is bounded. For mean-zero $h$, its vector of circle averages has weighted mean zero, and $\|\Pi h\|\leq\|h\|$. The numerical-range estimate \eqref{eq:Amatrix}, \eqref{eq:transfer}, and \eqref{eq:invform} now imply
+\[
+ \lambda^{-1}\leq\alpha^{-1}+\frac{\log b}{4\pi b}+O_g(b^{-1}).
+\]
+Inverting (the squared logarithmic correction is $o(b^{-1})$) gives \eqref{eq:construct}, as asserted in Theorem~\ref{thm:construction}.
+
+For the four smooth maximizing topologies choose the corresponding maximizing background $g$, so $\alpha=\Lambda$. This proves the matching limsup inequality to \eqref{eq:liminf} on those topologies, for all integers $b$ sufficiently large. It does not use monotonicity or interpolation in $b$.
+
+\section{A Bolza double-cover construction}\label{sec:lift}
+We prove the matching bound on the genus-two surface. We first note a special spherical choice that fits all the geometric and matrix estimates above. On the unit sphere, radially project the six cube faces to the sphere. Each patch has mass $1/6$, and its chart density in centered face coordinates is proportional to $(1+s^2+t^2)^{-3/2}$. Reparameterize by the inverse area distributions as in Section~\ref{sec:cells} and take an $m\times m$ square grid on each face, with $m$ even. Then $b=6m^2$, all weights are $1/b$, and all cells satisfy \eqref{eq:cells} with the intrinsic means constructed there. The midpoint of the equal-area parameter square maps to the face center by the even coordinate symmetries of the density. Because $m$ is even, the six face centers are grid vertices, and all marked centers are at distance at least $c\ell$ from them. Indeed the point $q_i$ is at this distance by the bi-Lipschitz control, and $d(p_i,q_i)=O(\ell^2)$. Take round spherical disks of geodesic radius $r=b^{-1}$ at the marked centers. They are centered coordinate disks in stereographic charts at the centers, with radii $\tan(r/2)\asymp b^{-1}$, and normalized arclength on their union equals the uniform weights times the circular angular measures. The proof of Theorem~\ref{thm:construction}, including \eqref{eq:transfer}, applies unchanged with these radii and $\alpha=8\pi$. Thus for the actual round restricted metric on the perforated sphere $\Omega_b$ we have
+\begin{equation}\label{eq:spherical}
+ \bar\sigma_1(\Omega_b)\geq 8\pi-16\pi\frac{\log b}{b}-O(b^{-1}).
+\end{equation}
+It is at most $8\pi$ by the balanced sphere-coordinate test. We also have pairwise disjoint enlarged round disks of radii $R=c'\ell$, with $c'>0$ sufficiently small, all avoiding the six face centers.
+
+Let $M_B$ be the Bolza double cover $\pi_B:M_B\to\Sph^2$, branched at the six octahedral points. Its conic metric $g_B$ is the pullback of the unit round metric, with area $8\pi$. Rotate the branch values to the cube-face centers. By \cite[Proposition 4 and Theorem 6]{NS}, the positive eigenvalue $2$ for $g_B$ is the first positive one and has multiplicity three (their parameter $\theta=\pi/4$ lies strictly between the two exceptional values). Its eigenspace consists of the pullbacks of the linear spherical harmonics. The conic eigenproblem is equivalently the conformal energy of a smooth background paired with its area density, which is smooth, bounded, and vanishes only at the finitely many ramification points. Compactness of the resulting weighted energy problem follows from Rellich compactness for the smooth reference. Thus on functions odd for the deck involution, with probability volume $d\m_B=dv_{g_B}/(8\pi)$, the closed first normalized Rayleigh value is strictly larger than $16\pi$:
+\begin{equation}\label{eq:oddgap}
+ \Lambda_{\mathrm{odd}}:=\inf_{v\ne0,\ v\ \mathrm{odd}}
+ \frac{\E_{M_B}(v)}{\|v\|_{L^2(d\m_B)}^2}>16\pi.
+\end{equation}
+For the infimum use $H^1$ of a smooth reference. Odd functions have zero mean in a deck-invariant reference and in $d\m_B$. Compactness ensures that equality with the lowest nonzero full eigenvalue could occur only in its eigenspace, whose members are even, proving the strict inequality.
+
+The preimage of each spherical removed disk and its enlargement consists of two disjoint isometric copies for the conic metric. Remove these preimages, making a punctured surface $\widetilde\Omega_b$ with $k=2b$ boundary circles. On a collar of these boundaries retain the conic metric, and replace it near the ramification points in the interior by a smooth positive conformal metric. More explicitly, use a smooth conformal reference globally and choose a smooth positive conformal factor equal to the conic length factor near the boundary, where it is strictly positive; extend the logarithm into the remaining region. This leaves the energy and the normalized boundary measure unchanged, making the resulting metric admissible for $\Sigma_k$. Each lifted circle has mass $1/(2b)$ under the normalized measure, denoted $\widetilde\mu_b$.
+
+Even functions descend to the perforated sphere and have double its energy and the same normalized trace norm. Descent and pullback also hold for $H^1$ functions across branch points: off these points this is the ordinary two-sheeted local isometry, so energy and local area integrals transform exactly. In a smooth reference upstairs, the conic area has bounded density, which ensures the descended function is locally $L^2$ and has finite energy. Isolated points have zero $H^1$ capacity in dimension two, so the finite-energy, locally $L^2$ function extends in $H^1$ across the punctured points. Conversely, even pullbacks of base $H^1$ functions have finite conic energy and local $L^2$ in a smooth reference. For the latter assertion near a simple branch the reference-area pushforward has density $O(|z|^{-1})$ against base area, integrable to the power $p<2$; the local Sobolev embeddings in dimension two give integrability against this density from H\"older's inequality. It follows that the even first normalized positive eigenvalue is exactly $2\bar\sigma_1(\Omega_b)$.
+
+We next exclude odd modes at this leading scale via the strict inequality \eqref{eq:oddgap}.
+\begin{lemma}\label{lem:odd}
+The lower limit of the first normalized Rayleigh value for odd functions on $\widetilde\Omega_b$, with trace norm measured using $\widetilde\mu_b$, is at least $\Lambda_{\mathrm{odd}}$.
+\end{lemma}
+\begin{proof}
+It suffices to consider any sequence of odd functions $v_b$ of trace norm one with bounded energy $E_b=\E_{\widetilde\Omega_b}(v_b)$. In all $2b$ separate sheeted round collars between radii $r=b^{-1}$ and $R=c'\ell$, use a common dyadic radius $s_b$ between $2r$ and $R/8$ at which the total energy in the annuli $[s_b,2s_b]$ is $O(E_b/\log b)$. Such a radius exists because there are at least $c\log b$ distinct levels and the annuli at all these levels in all collars have disjoint interiors. In every enlarged hole of radius $s_b$, replace the function by the harmonic disk extension of its trace at that radius to get $\widehat v_b\in H^1(M_B)$. The annulus-energy calculation of Lemma~\ref{lem:inverse} applies here using the stereographic radii $\tan(s_b/2)$ and $\tan(s_b)$. Their ratio is at least two, so the disk extension energy is at most $(\tanh(\log2))^{-1}$ times the annular energy. Consequently
+\[
+ \E_{M_B}(\widehat v_b)\leq (1+O(1/\log b)) E_b.
+\]
+The common level and uniqueness of the disk extensions preserve deck oddness. Using a deck-invariant smooth conformal reference on $M_B$, energy and its Poincar\'e inequality for odd functions bound $\widehat v_b$ in the ordinary $H^1$ norm. Pass to a subsequence weakly convergent there and strongly convergent in reference $L^2$ to an odd function $v$.
+
+To prove the limit has norm one with respect to $d\m_B$, smear each lifted boundary circle into its outer annulus $[R/2,R]$ using normalized round area, preserving the angular coordinate and assigning equal mass $1/(2b)$ to each annulus. Let $\nu_b$ denote the resulting probability measure. The coupling between its annular radial coordinate and the original boundary angular coordinate gives, by radial Cauchy--Schwarz in the conformal radius $\rho=\tan(s/2)$, a local expected squared difference between $v_b(r,\theta)$ and $v_b(s,\theta)$ at most $C\log b$ times the local collar energy. In detail integrate the estimate
+\[
+ |v_b(\rho_1,\theta)-v_b(\rho_0,\theta)|^2
+ \leq \log(\rho_1/\rho_0)
+       \int_{\rho_0}^{\rho_1}|\partial_\rho v_b|^2\rho\,d\rho
+\]
+over the uniform angle and normalized annular radial variable; the logarithmic ratio is $O(\log b)$ and the right hand side is bounded by local energy. Weighting each collar by $1/(2b)$ and summing their disjoint energies bounds the squared coupling error by $CE_b\log b/b$. On outer annuli $\widehat v_b=v_b$, because $s_b\leq R/8$. The triangle inequality in the coupling space gives
+\[
+ \left|\|\widehat v_b\|_{L^2(\nu_b)}-1\right|
+ \leq (CE_b\log b/b)^{1/2}\longrightarrow0.
+\]
+
+The densities of $\nu_b$ with respect to $d\m_B$ are uniformly bounded since every annulus has area comparable to $1/b$. Moreover $\nu_b\rightharpoonup\m_B$: for a continuous test function on the Bolza surface, the average over its two lifts defines a continuous function on the sphere, including at the branch values. The marks and annuli are at distance $O(\ell)$ from the corresponding mass-$1/b$ base cells, each with exactly one base annulus, and so their average converges to spherical area average by uniform continuity. This gives precisely the claimed limit for the two-sheeted probability measure. Since conic area has bounded density relative to the smooth reference, the $L^2$ convergence of $\widehat v_b$ implies $\|\widehat v_b-v\|_{L^2(\nu_b)}\to0$. Approximate $|v|^2$ by continuous functions in conic-area $L^1$, using again the common density bound, to see that $\int |v|^2\,d\nu_b\to\int|v|^2\,d\m_B$. Together the preceding assertions give $\|v\|_{L^2(d\m_B)}=1$. Lower semicontinuity of energy in the smooth reference now yields
+\[
+ \liminf_b E_b\geq\E_{M_B}(v)\geq\Lambda_{\mathrm{odd}}.
+\]
+For possible violations of the claimed lower limit, take near-minimizers of the odd Rayleigh quotient with bounded energy and repeat this argument. This proves the lemma.
+\end{proof}
+
+The even and odd spaces are orthogonal in both the energy form and the trace inner product, by the invariant energy and boundary measure. Odd functions have zero boundary mean. The full first positive eigenvalue is the smaller of the two branch variational minima (with boundary mean zero in the even branch). By Lemma~\ref{lem:odd}, \eqref{eq:oddgap}, and the spherical upper bound $2\bar\sigma_1(\Omega_b)\leq16\pi$, the even branch is the smaller for all sufficiently large $b$ in our array. Combining with \eqref{eq:spherical}, we obtain for $k=2b$
+\begin{align*}
+ \Sigma_k &\geq 2\bar\sigma_1(\Omega_b)\\
+ &\geq 16\pi-32\pi\frac{\log b}{b}-O(b^{-1})\\
+ &=16\pi-64\pi\frac{\log k}{k}-O(k^{-1}).
+\end{align*}
+This is along $k=12m^2$ for even $m$. The weak monotonicity of the topological normalized Steklov supremum upon adding a boundary component is \cite[Proposition 4.3]{FS}. The ratios of consecutive members of this subsequence tend to one, so for any large integer $k$, choosing the greatest array value $k'\leq k$ gives
+\[
+ \frac{k}{\log k}(16\pi-\Sigma_k)
+ \leq \frac{k}{\log k}\left(64\pi\frac{\log k'}{k'}+O(1/k')\right)
+.
+\]
+The right-hand side converges to $64\pi$.
+This proves the required limsup. The liminf from Section~\ref{sec:genusupper} completes Theorem~\ref{thm:main} in genus two, and the earlier four cases were treated after Theorem~\ref{thm:construction}. Corollary~\ref{cor:genus2} follows for large $b$ from the positive limit and for the remaining finitely many $b\geq2$ by the strict inequality $\Sigma_b<\Lambda$ recalled in \cite[(1.1)]{KS}.
+
+\section*{Acknowledgments and disclosure}
+AI-assisted mathematical research, argument development, internal proof checks and manuscript preparation substantially contributed to this work. The author acknowledges the circle uniformization and stability theory of Karpukhin and Stern and the preceding authors; the prediction of the sphere coefficient is due to Chen and Osting, and the Bolza spectral input to Nayatani and Shoda. The additional arguments here are the exact capacity bound, centered Green comparison, and separate treatment of branched geometry and odd modes. The proof has not undergone external peer review or formal proof-assistant verification. No next-order coefficient, convergence result for actual optimal configurations, or all-topology solution of Questions 1 and 2 is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{CO}
+H. Chen and B. Osting, \emph{A spectral zoo of genus-zero free boundary minimal surfaces with many boundary components}, preprint, 2026. \href{https://arxiv.org/abs/2611.31936v1}{arXiv:2611.31936v1}.
+\bibitem{EGJ}
+A. El Soufi, H. Giacomini and M. Jazar, \emph{A unique extremal metric for the least eigenvalue of the Laplacian on the Klein bottle}, Duke Math. J. \textbf{135} (2006), 181--202. \href{https://arxiv.org/abs/math/0701773}{arXiv:math/0701773}; original value in \href{https://arxiv.org/abs/math/0506585}{arXiv:math/0506585}.
+\bibitem{FS}
+A. Fraser and R. Schoen, \emph{Sharp eigenvalue bounds and minimal surfaces in the ball}, Invent. Math. \textbf{203} (2016), 823--890.
+\href{https://doi.org/10.1007/s00222-015-0604-x}{doi:10.1007/s00222-015-0604-x}.
+\bibitem{GL}
+A. Girouard and J. Lagac\'e, \emph{Large Steklov eigenvalues via homogenisation on manifolds}, Invent. Math. \textbf{226} (2021), 1011--1056.
+\href{https://doi.org/10.1007/s00222-021-01058-w}{doi:10.1007/s00222-021-01058-w}.
+\bibitem{HV}
+Z. Huang and R. Venkatraman, \emph{An indefinite Coulomb interaction from the Steklov spectrum of perforated manifolds}, preprint, 2026.
+\href{https://arxiv.org/abs/2607.25211v2}{arXiv:2607.25211v2}.
+\bibitem{KS}
+M. Karpukhin and D. Stern, \emph{From Steklov to Laplace: Free boundary minimal surfaces with many boundary components}, Duke Math. J. \textbf{173} (2024), 1557--1629.
+\href{https://doi.org/10.1215/00127094-2023-0041}{doi:10.1215/00127094-2023-0041}.
+\bibitem{NS}
+S. Nayatani and T. Shoda, \emph{Metrics on a closed surface of genus two which maximize the first eigenvalue of the Laplacian}, C. R. Math. \textbf{357} (2019), 84--98.
+\href{https://doi.org/10.1016/j.crma.2018.11.008}{doi:10.1016/j.crma.2018.11.008}.\newline Proof version: \href{https://arxiv.org/abs/1704.06384v4}{arXiv:1704.06384v4}.
+\end{thebibliography}
+\end{document}
