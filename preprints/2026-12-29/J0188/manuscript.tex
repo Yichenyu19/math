@@ -1,0 +1,335 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\spanR}{\operatorname{span}_{\R}}
+\newcommand{\covol}{\operatorname{covol}}
+\newcommand{\norm}[1]{\lVert #1\rVert_2}
+\DeclareMathOperator{\dist}{dist}
+\title[The discrete slicing constant]{The optimal order of Koldobsky's discrete slicing constant}
+\hypersetup{pdftitle={The optimal order of Koldobsky's discrete slicing constant},pdfauthor={Zhen Wang},pdfsubject={Geometry of numbers and discrete convex geometry},pdfkeywords={Discrete slicing; lattice points; lattice width; covering radius; convex bodies}}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{Primary 52C07, 52A40; Secondary 11H06, 11H60.}
+\keywords{Discrete slicing, lattice points, lattice width, covering radius, transference, convex bodies}
+\begin{document}
+\begin{abstract}
+We prove that Koldobsky's discrete slicing constant is of linear order in the dimension. More precisely, if $n\ge2$, $\Lambda\subset\R^n$ is a full-rank lattice and $K\subset\R^n$ is an origin-symmetric compact convex set whose lattice points span $\R^n$, then some central lattice hyperplane $H$ satisfies
+\[
+ \#(K\cap\Lambda)
+ \le C n\left(\frac{\vol_n(K)}{\covol(\Lambda)}\right)^{1/n}
+ \#(K\cap H\cap\Lambda),
+\]
+where $C$ is an absolute constant. The known cross-polytope example shows that the order $n$ cannot be improved. The proof selects a primitive dual lattice vector minimizing the support function of $K$. A transference bound for the lattice in its kernel controls the lattice-point counts in all parallel slices when the width is large. For small width, a parity argument suffices at large volume; a discrete Gaussian estimate completes the remaining volume range. We also derive bounds for central sections of every dimension between $1$ and $n-1$.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+If $\Lambda$ is a full-rank lattice in $\R^n$ and $A\subset\R^n$ is bounded, write
+\[
+ G_\Lambda(A)=\#(A\cap\Lambda).
+\]
+The covolume $\covol(\Lambda)$ is the volume of a fundamental domain of $\Lambda$. A central lattice hyperplane is a linear hyperplane whose intersection with $\Lambda$ is a lattice of rank $n-1$ in that hyperplane. Equivalently, it has the form $y^\perp$ for a nonzero vector of the dual lattice $\Lambda^*$.
+
+At the 2013 AIM workshop on sections of convex bodies, Koldobsky raised the problem of relating the lattice-point count of a convex body to that of one of its central hyperplane sections \cite{AIM}. The dimension-dependent version studied by Alexander, Henk and Zvavitch \cite{AHZ}, Regev \cite{Regev}, and Freyer and Henk \cite{FH} asks for the least constant $d_n$ such that every origin-symmetric compact convex set $K\subset\R^n$ with $\spanR(K\cap\Z^n)=\R^n$ satisfies
+\begin{equation}\label{eq:kn}
+ G_{\Z^n}(K)\le d_n\,\vol_n(K)^{1/n}
+       \max_{H}G_{\Z^n}(K\cap H),
+\end{equation}
+where the maximum is taken over all linear hyperplanes in $\R^n$. The spanning hypothesis is necessary: for $K=tB_2^n$ with $0<t<1$, the only lattice point is the origin, while $\vol_n(K)$ tends to zero with $t$. Moreover, the formulation in the workshop report that asks for a dimension-independent constant cannot hold, even for origin-symmetric lattice polytopes, as the cross-polytope example below shows.
+
+Alexander, Henk and Zvavitch proved exponential bounds for $d_n$, and established the linear order for unconditional bodies \cite{AHZ}. Regev \cite[Question~1.1 and Theorem~3.1]{Regev} raised the question whether the reciprocal constant could be taken of order $n^{-1}$ for all origin-symmetric bodies. He proved a discrete Gaussian estimate yielding $d_n=O(n)$ for bodies of volume at most $A^{n^2}$, for any fixed $A>1$ (with the implied constant depending on $A$). Freyer and Henk \cite[Corollary~1.2]{FH} subsequently obtained
+\[
+ d_n=O\left(\frac{n^2\omega(n)}{\log(n+1)}\right),
+\]
+where $\omega(n)$ is the flatness constant, namely the supremum of the lattice widths of convex bodies in $\R^n$ free of integer points. In particular, their result gives $d_n=O(n^3\log^2 n)$ via the flatness bound used there. The linear order remained the target of the question as stated in these works.
+
+\begin{theorem}\label{thm:main}
+There exists an absolute constant $C>0$ with the following property. Let $n\ge2$, let $\Lambda\subset\R^n$ be a full-rank lattice, and let $K\subset\R^n$ be an origin-symmetric compact convex set such that
+\[
+ \spanR(K\cap\Lambda)=\R^n.
+\]
+Then there is a central lattice hyperplane $H$ such that
+\begin{equation}\label{eq:main}
+ G_\Lambda(K)\le C n
+ \left(\frac{\vol_n(K)}{\covol(\Lambda)}\right)^{1/n}
+ G_\Lambda(K\cap H).
+\end{equation}
+\end{theorem}
+
+In particular, $d_n=\Theta(n)$. To see the lower bound, take $K=B_1^n=\operatorname{conv}\{\pm e_1,\ldots,\pm e_n\}$ and $\Lambda=\Z^n$. This body has volume $2^n/n!$ and exactly $2n+1$ lattice points. A central hyperplane contains at most $n-1$ of the coordinate axes and hence at most $2n-1$ of these lattice points. A coordinate hyperplane attains this maximum. Thus the classical example of \cite{AHZ,Regev} gives
+\begin{equation}\label{eq:lower}
+ d_n\ge\frac{2n+1}{2n-1}\frac{(n!)^{1/n}}{2}
+       \sim \frac{n}{2e}.
+\end{equation}
+We make no claim about the optimal numerical coefficient or the classification of extremizers.
+
+The difficulty in passing from affine to central sections is discrete: large affine sections need not have comparably large parallel central sections. The method of Freyer and Henk \cite[Sections~3--4]{FH} uses covering radii and obtains polynomial bounds by comparing an affine section to a suitable central section. Here we choose the slicing direction before making such a comparison. The minimality of the support function on the dual lattice controls the Euclidean covering radius of the lattice in the selected kernel. It then permits a constant-factor comparison with the parallel central section at sufficiently large width. At smaller width, an exponential counting estimate can be absorbed at large volume. For the complementary range, the Gaussian estimate of Regev suffices. This separates the two obstructions without requiring a restriction on the volume.
+
+\section{Preliminaries}
+
+For a compact convex set $K$ with interior, let
+\[
+ h_K(u)=\max_{x\in K}\langle x,u\rangle,\qquad
+ K^\circ=\{u\in\R^n:h_K(u)\le 1\}.
+\]
+For origin-symmetric $K$, the function $h_K$ is the gauge of the polar body $K^\circ$ and is a norm. The dual of $\Lambda$ is
+\[
+ \Lambda^*=\{y\in\R^n:\langle y,x\rangle\in\Z
+                                  \text{ for every }x\in\Lambda\}.
+\]
+For a lattice $L$ of full rank in an $m$-dimensional Euclidean space $E$, let
+\[
+ \lambda_1(L)=\min_{z\in L\setminus\{0\}}\norm{z},
+ \qquad \mu(L)=\max_{x\in E}\dist(x,L)
+\]
+denote, respectively, the Euclidean first minimum and covering radius.
+
+The ratio $\vol_n(K)/\covol(\Lambda)$ and all relevant lattice counts are invariant under simultaneous nonsingular linear changes of coordinates on $K$ and $\Lambda$. The spanning condition ensures that $K$ has interior. Throughout the proof of Theorem~\ref{thm:main}, normalize $\covol(\Lambda)=1$ and write
+\[
+ R=\vol_n(K)^{1/n},\qquad G(A)=G_\Lambda(A).
+\]
+By the symmetric form of John's ellipsoid theorem \cite{Ball}, a further determinant-one linear change of coordinates gives
+\begin{equation}\label{eq:john}
+ rB_2^n\subseteq K\subseteq \sqrt n\,rB_2^n
+\end{equation}
+for some $r>0$. Indeed, one sends the centered John ellipsoid to a Euclidean ball of the same volume.
+
+Define the minimum lattice half-width
+\begin{equation}\label{eq:width}
+ w=\min_{y\in\Lambda^*\setminus\{0\}} h_K(y).
+\end{equation}
+The lattice width of $K$ is $2w$. The minimum exists since $h_K$ is a norm and $\Lambda^*$ is discrete. Minkowski's first theorem, applied to dilates of $K^\circ$ with dilation parameter tending to $w$ from below, gives
+\[
+ w^n\vol_n(K^\circ)\le 2^n
+\]
+because $\covol(\Lambda^*)=1$. Kuperberg's reverse volume-product inequality \cite[Corollary~1.6]{Kuperberg} gives
+\[
+ \vol_n(K)\vol_n(K^\circ)\ge\frac{\pi^n}{n!}.
+\]
+The same volume-product estimate is used in \cite[(2.1)]{FH}. Therefore
+\begin{equation}\label{eq:w-v}
+ w\le\frac{2}{\pi}(n!)^{1/n}R\le nR.
+\end{equation}
+On the other hand, choosing $n$ linearly independent vectors $v_1,\ldots,v_n$ in $K\cap\Lambda$, we find that $K$ contains their symmetric cross-polytope. Since the determinant of the $v_i$ has absolute value at least $1$,
+\begin{equation}\label{eq:R-lower}
+ R\ge\frac{2}{(n!)^{1/n}},\qquad nR\ge 2.
+\end{equation}
+
+We shall use two established estimates. In Euclidean dimension $m$, Banaszczyk's transference theorem \cite[Theorem~2.2]{Banaszczyk} asserts that
+\begin{equation}\label{eq:transference}
+ \mu(L)\lambda_1(L^*)\le \frac{m}{2}.
+\end{equation}
+In addition, Regev's discrete Gaussian estimate \cite[Theorem~3.1]{Regev}, transported by a linear map from $\Z^n$ to any lattice of covolume $1$, guarantees a nonzero $u\in\Lambda^*$ with
+\begin{equation}\label{eq:regev}
+ \frac{G(K\cap u^\perp)}{G(K)}
+ \ge \min\left\{1,\frac{c}{n}\,R^{-n/(n-1)}\right\},
+\end{equation}
+where $c>0$ is absolute. The nonzero requirement on the normal follows from the proof of that theorem. The determinant-one change of coordinates preserves the volume and sends a dual normal by the inverse transpose.
+
+\section{The lattice in the minimum-width hyperplane}
+
+Fix a minimizer $y$ in \eqref{eq:width}. It is primitive in $\Lambda^*$, since otherwise division by an integer greater than one gives a nonzero vector with strictly smaller support function. Put
+\[
+ E=y^\perp,\qquad L=\Lambda\cap E,\qquad K_0=K\cap E,
+ \qquad m=n-1.
+\]
+Denote by $P_E$ the orthogonal projection onto $E$ and by $B_E$ the Euclidean unit ball in $E$.
+
+\begin{lemma}\label{lem:quotient}
+With the above choices, $L$ has rank $m$ and
+\begin{equation}\label{eq:quotient}
+ L^*=P_E\Lambda^*.
+\end{equation}
+For every nonzero $z\in L^*$,
+\begin{equation}\label{eq:gauge}
+ h_K(z)\ge \tfrac12 w.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:cover}
+ \frac{\mu(L)}{r}\le \frac{m\sqrt n}{w}\le \frac{n^{3/2}}{w}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Primitivity implies that there is $v\in\Lambda$ with $\langle v,y\rangle=1$. Every $x\in\Lambda$ has the unique decomposition
+\[
+ x=x_0+jv,\qquad x_0\in L,\quad j=\langle x,y\rangle\in\Z.
+\]
+Hence $L$ has rank $m$. For a vector in $P_E\Lambda^*$ its pairings with $L$ are integral, proving one inclusion in \eqref{eq:quotient}. Conversely, if $z\in L^*$, choose $\alpha\in\R$ such that $\langle z+\alpha y,v\rangle\in\Z$. By the above decomposition, $z+\alpha y\in\Lambda^*$, proving equality.
+
+Now suppose $z\ne0$. Replace the chosen lift by a lift differing from it by an integer multiple of $y$, so that $|\alpha|\le 1/2$. Because $z\perp y$ and $z\ne0$, the lift $z+\alpha y$ is nonzero. Minimality of $w$, subadditivity of the support function and symmetry imply
+\[
+ w\le h_K(z+\alpha y)
+ \le h_K(z)+|\alpha|h_K(y)\le h_K(z)+w/2.
+\]
+This proves \eqref{eq:gauge}. The outer inclusion in \eqref{eq:john} gives $h_K(z)\le\sqrt n\,r\norm{z}$. Hence
+\[
+ \lambda_1(L^*)\ge\frac{w}{2\sqrt n\,r}.
+\]
+Combining this with \eqref{eq:transference} yields \eqref{eq:cover}.
+\end{proof}
+
+The importance of this estimate is that it concerns the lattice in a prescribed hyperplane. It depends on the minimum value of the support function on the whole dual lattice, not on a Euclidean shortest vector or on the volume of an arbitrary affine section.
+
+\section{Counting the parallel slices}
+
+For $j\in\Z$ define
+\[
+ H_j=\{x:\langle x,y\rangle=j\},\qquad
+ t_j=\frac{j}{\norm{y}^2}y,\qquad A_j=(K\cap H_j)-t_j\subset E.
+\]
+By the decomposition in the proof of Lemma~\ref{lem:quotient}, the lattice points of $H_j$, translated by $-t_j$, form a coset of $L$ in $E$. Only the layers with $|j|\le w$ can contribute to $G(K)$. In particular,
+\begin{equation}\label{eq:layers}
+ G(K)=\sum_{|j|\le w}G(K\cap H_j),
+ \qquad \#\{j\in\Z:|j|\le w\}\le 2w+1.
+\end{equation}
+
+\begin{lemma}\label{lem:relative}
+Let $\varepsilon=\mu(L)/r$. If $\varepsilon<1$, then, for every integer $j$,
+\begin{equation}\label{eq:relative}
+ G(K\cap H_j)\le
+ \left(\frac{1+\varepsilon}{1-\varepsilon}\right)^m G(K_0).
+\end{equation}
+Without a restriction on $\varepsilon$ one has
+\begin{equation}\label{eq:parity}
+ G(K\cap H_j)\le 2^mG(K_0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Empty sections may be omitted. Write $\mu=\mu(L)$ and let $\Delta_L=\covol(L)$, which is measured in $E$. The Euclidean Voronoi cells of any coset of $L$ tile $E$ with disjoint interiors, have volume $\Delta_L$, and lie within distance $\mu$ of their respective centers. The cells with centers among the translated lattice points of $K\cap H_j$ consequently give
+\begin{equation}\label{eq:outer}
+ G(K\cap H_j)\,\Delta_L\le\vol_m(A_j+\mu B_E).
+\end{equation}
+This remains true for lower-dimensional sections. As $K=-K$ and $K$ is convex,
+\[
+ \tfrac12(A_j-A_j)\subset K_0.
+\]
+For $D=A_j+\mu B_E$, the Brunn--Minkowski inequality implies $\vol_m(D)\le\vol_m((D-D)/2)$. Since $rB_E\subset K_0$, it follows that
+\begin{align}
+ \vol_m(A_j+\mu B_E)
+ &\le \vol_m(K_0+\mu B_E) \notag\\
+ &\le (1+\varepsilon)^m\vol_m(K_0).\label{eq:upper}
+\end{align}
+On the other side, every point $x\in(1-\varepsilon)K_0$ has a nearest point $p\in L$ with $\norm{x-p}\le\mu$. Such a point belongs to
+\[
+ (1-\varepsilon)K_0+\mu B_E\subset
+ (1-\varepsilon)K_0+\varepsilon K_0=K_0.
+\]
+Thus the Voronoi cells with centers in $K_0\cap L$ cover $(1-\varepsilon)K_0$, giving
+\begin{equation}\label{eq:inner}
+ G(K_0)\,\Delta_L\ge (1-\varepsilon)^m\vol_m(K_0).
+\end{equation}
+The central section contains $rB_E$, so it has positive $m$-dimensional volume. Combining \eqref{eq:outer}--\eqref{eq:inner} proves \eqref{eq:relative}.
+
+For \eqref{eq:parity}, partition the points of $K\cap H_j\cap\Lambda$ by their classes modulo $2L$ in the affine lattice $jv+L$. There are $2^m$ classes. Choose a largest class and fix $p$ in it. The map
+\[
+ q\longmapsto (q-p)/2
+\]
+injects this class into $K_0\cap L$: the difference is in $2L$; its half lies in $K$ since it is the midpoint of $q$ and $-p$. This proves the bound.
+\end{proof}
+
+\begin{remark}
+Both the use of covering radii for comparing lattice counts and the exponential loss in affine-to-central comparisons are classical features of the problem; see \cite{AHZ,FH}. The additional input here is the simultaneous control \eqref{eq:cover} of the specific central lattice associated with the direction of minimum half-width. Estimate \eqref{eq:relative} needs no lower bound on the inradius of an individual affine slice.
+\end{remark}
+
+\section{Completion of the proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+
+We divide the normalized situation into three ranges.
+
+\smallskip
+\noindent\textit{Large width.}
+Suppose $w\ge4n^{5/2}$. Lemma~\ref{lem:quotient} gives $\varepsilon\le1/(4n)$. Since
+\[
+ \log\frac{1+s}{1-s}\le 4s\qquad(0\le s\le 1/2),
+\]
+we have $((1+\varepsilon)/(1-\varepsilon))^m\le e$. Equations \eqref{eq:layers}, \eqref{eq:relative}, \eqref{eq:w-v} and \eqref{eq:R-lower} give
+\begin{equation}\label{eq:large-w}
+ G(K)\le e(2w+1)G(K_0)\le 3enR\,G(K_0).
+\end{equation}
+
+\smallskip
+\noindent\textit{Small width and large volume.}
+Suppose $w<4n^{5/2}$ but $R\ge n^2 2^n$. Now \eqref{eq:layers} and \eqref{eq:parity} yield
+\begin{align}
+ G(K)&\le (2w+1)2^{n-1}G(K_0)\notag\\
+     &\le 5 n^3 2^n\,G(K_0)\le 5 n R\,G(K_0).
+ \label{eq:large-R}
+\end{align}
+Here $(8n^{5/2}+1)2^{n-1}\le5n^3 2^n$ for $n\ge2$.
+
+\smallskip
+\noindent\textit{The remaining volume range.}
+It remains to treat $R<n^2 2^n$. By \eqref{eq:regev}, there is a central lattice hyperplane $H$ with
+\[
+ \frac{G(K)}{G(K\cap H)}
+ \le \max\{1,c^{-1}nR^{n/(n-1)}\}.
+\]
+For $n\ge2$, $n\le2^{n-1}$ and $n/(n-1)\le 2$, whence
+\[
+ R^{1/(n-1)}
+ \le (n^2 2^n)^{1/(n-1)}
+ \le16.
+\]
+Combining this with $nR\ge2$ proves $G(K)\le C_0 nR\,G(K\cap H)$ for an absolute constant $C_0$. Together with \eqref{eq:large-w} and \eqref{eq:large-R}, this covers all $w$ and $R$. The normalizing linear transformations preserve lattice hyperplanes and restore $R=(\vol_n(K)/\covol(\Lambda))^{1/n}$. This proves \eqref{eq:main}, and the lower bound \eqref{eq:lower} establishes the asserted optimal order.\end{proof}
+
+\section{Sections of higher codimension}
+
+The hyperplane result implies a count-only bound for every intermediate dimension, even when the lattice points do not span the ambient space. In contrast, the volume-normalized version below continues to require the spanning condition. We state both results to distinguish their scopes.
+
+\begin{corollary}\label{cor:lowerdim}
+There exists an absolute constant $C_1\ge1$ such that if $\Lambda\subset\R^n$ is a full-rank lattice, $K\subset\R^n$ is a nonempty origin-symmetric compact convex set, and $1\le k<n$, then some $k$-dimensional linear lattice subspace $F$ satisfies
+\begin{equation}\label{eq:count-only}
+ G_\Lambda(K)^{k/n}\le (C_1 n)^{n-k}G_\Lambda(K\cap F).
+\end{equation}
+If additionally $\spanR(K\cap\Lambda)=\R^n$, a choice of $F$ satisfies
+\begin{equation}\label{eq:normalized}
+ G_\Lambda(K)\le (C_2n^2)^{n-k}
+ \left(\frac{\vol_n(K)}{\covol(\Lambda)}\right)^{(n-k)/n}
+ G_\Lambda(K\cap F)
+\end{equation}
+for an absolute constant $C_2$. We do not assert optimal order when $k<n-1$.
+\end{corollary}
+
+\begin{proof}
+First let $A$ be a nonempty origin-symmetric compact convex set in a $d$-dimensional Euclidean space with full-rank lattice $M$. The elementary averaging argument of Blichfeldt shows that some translate of $A/2$ contains at least $2^{-d}\vol_d(A)/\covol(M)$ points of $M$. Indeed, average the lattice count of the translate over a fundamental domain. If this quantity is positive, choose a lattice point in the translate and subtract it from the others. The resulting distinct differences belong to $A\cap M$, using $\tfrac12 A-\tfrac12 A=A$. The conclusion also holds if $A$ is lower-dimensional, since its $d$-dimensional volume is zero. Thus
+\begin{equation}\label{eq:averaging}
+ \frac{\vol_d(A)}{\covol(M)}\le 2^dG_M(A).
+\end{equation}
+When $A\cap M$ spans the ambient space, Theorem~\ref{thm:main} and \eqref{eq:averaging} give a central lattice hyperplane containing at least $G_M(A)^{(d-1)/d}/(C_1d)$ of its points, for an absolute $C_1\ge1$. If $A\cap M$ does not span the ambient space, choose a central lattice hyperplane containing its span. Such a hyperplane exists because the span of lattice vectors is rational with respect to $M$, and can be extended to a rational hyperplane. This choice contains every point of $A\cap M$ and so also satisfies the stated bound.
+
+Iterate the hyperplane conclusion using the restricted full-rank lattice in each subspace, down to dimension $k$. With $G_i$ the successive lattice counts, $G_i\ge1$ and
+\[
+ G_k\ge G_n^{k/n}
+    \prod_{d=k+1}^n(C_1d)^{-k/(d-1)}
+ \ge (C_1n)^{-(n-k)}G_n^{k/n}.
+\]
+This is \eqref{eq:count-only}.
+
+For the additional normalized estimate, choose independent $v_1,\ldots,v_n\in K\cap\Lambda$. Every point of $\R^n$ is within gauge distance $n/2$, measured in the norm with unit ball $K$, of the sublattice generated by the $v_i$. Indeed, rounding the coefficients in the basis $(v_i)$ leaves a vector in $\sum_i[-1/2,1/2]v_i\subset (n/2)K$. Consequently the covering radius of the full lattice in the $K$-gauge is also at most $n/2$.
+
+Choose a measurable fundamental domain of $\Lambda$ consisting of the points for which the origin is a selected nearest lattice point in this gauge. If there are ties, select the lexicographically least of the finitely many nearest points in fixed lattice basis coordinates. This rule is equivariant under lattice translations, and the associated cells are measurable, have disjoint translates and each has volume $\covol(\Lambda)$. Each such cell is contained in its center plus $(n/2)K$. The union of the cells centered at points of $K\cap\Lambda$ is contained in $(1+n/2)K$. Taking volumes gives
+\[
+ G_\Lambda(K)^{1/n}\le (1+n/2)
+ \left(\frac{\vol_n(K)}{\covol(\Lambda)}\right)^{1/n}.
+\]
+Multiply \eqref{eq:count-only} by $G_\Lambda(K)^{(n-k)/n}$ and apply this last estimate to obtain \eqref{eq:normalized}.
+\end{proof}
+
+\section*{AI use declaration}
+Generative AI systems made substantive contributions to the development of this research. In particular, they participated in formulating the minimum-width approach and deriving the dual-lattice lifting and covering-radius argument (Section~3), the parallel-slice estimates (Section~4), the combination of width and volume ranges with Regev's estimate (Section~5), and the corollary for lower-dimensional sections (Section~6). They also assisted with literature identification and comparison (Sections~1--2), drafting, restructuring and revising the manuscript, and checking the mathematical arguments and cited statements. The proof presented here is an ordinary mathematical proof and uses established external theorems; it has not been formally verified in a proof assistant. The AI systems are not authors, and their checks do not constitute independent human verification or peer review. Responsibility for the correctness of the mathematical content and the integrity of the citations rests with the human author.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
