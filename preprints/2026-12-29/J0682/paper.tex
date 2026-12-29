@@ -1,0 +1,183 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ep}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\title[Ballisticity of excited random walks]{The ballisticity threshold for excited random walks with unbounded positive cookie stacks}
+\author{Zhen Wang}
+\address{School of Mathematics, \newline China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60K37, 60J80, 60J05}
+\keywords{Excited random walk, cookie environment, ballisticity, branching process, stationary drift}
+\begin{document}
+\begin{abstract}
+Kosygina and Zerner asked whether the classical velocity threshold at total expected drift $2$ for one-dimensional excited random walks survives when the uniform bound on cookie-stack length is replaced by nonnegative excitation. We prove that it does, under precisely the original independence and weak ellipticity assumptions. The new argument couples the backward branching chain with a smaller chain obtained by frontloading a random number $K$ of forced successes, with $\Ep K$ equal to the total expected drift. A convex truncation of the quadratic drift rules out every invariant probability of finite first moment when $\Ep K\le2$, including equality, without imposing a second moment. We also prove continuity of the speed on the unbounded positive-stack class and on the fixed-length signed-stack class.
+\end{abstract}
+\maketitle
+\section{Introduction}
+Consider a nearest-neighbor excited random walk $X=(X_n)_{n\ge0}$ on $\Z$, started at zero. At each site $x\in\Z$ draw a random infinite stack $(p_{x,j})_{j\ge1}$ with common law $\mu$, independently between sites. Conditional on the environment, the $j$-th departure from $x$ goes right with probability $p_{x,j}$ and left with probability $1-p_{x,j}$. In the positive-stack model $p_{x,j}\in[1/2,1]$; dependence of cookie strengths inside one stack is unrestricted. Write $\Pp$ and $\Ep$ for averaged probability and expectation, and set
+\[
+ \delta=\Ep\sum_{j\ge1}(2p_{0,j}-1)\in[0,\infty].
+\]
+In this setting weak ellipticity (WEL) means
+\[
+ \mu\{p:p_j<1\text{ for every }j\}>0.
+\]
+Indeed the opposite-direction condition in the original definition of (WEL) is automatic because $p_j\ge1/2$.
+
+The strong law for stationary ergodic positive stacks is due to Zerner \cite{Zer05}; see also \cite[Theorem~4.1]{KZ13}. In particular, $X_n/n$ converges almost surely to a deterministic $v\in[0,1]$. Basdevant and Singh \cite{BS08} and Kosygina and Zerner \cite{KZ08}, together with the earlier results cited in \cite[Theorem~5.2]{KZ13}, give the threshold $v>0$ if and only if $\delta>2$ when all non-placebo cookies occur in the first $M$ positions for a deterministic $M$. The survey \cite[Problem~5.3]{KZ13} asks whether bounded length can instead be replaced by nonnegative excitation, retaining independence of the stacks and weak ellipticity. We establish this assertion.
+\begin{theorem}\label{main}
+Let the cookie stacks be independent and identically distributed with law $\mu$ on $[1/2,1]^{\N}$ satisfying (WEL). For every $\delta\in[0,\infty]$,
+\[
+ v=0\quad(\delta\le2),\qquad v>0\quad(\delta>2).
+\]
+No restriction on the number or positions of non-placebo cookies is needed.
+\end{theorem}
+The implication from $\delta>2$ follows from the classical monotonicity principle. Truncating after $M$ cookies and replacing subsequent cookies by fair ones yields a drift $\delta_M\uparrow\delta$. For large enough $M$, $\delta_M>2$, and that bounded-stack environment has positive speed by \cite[Theorem~5.2]{KZ13}. It is dominated coordinatewise by the original environment, so \cite[Proposition~4.2]{KZ13} gives positive speed for the latter. This includes $\delta=\infty$. The new part of the theorem is the converse, particularly the endpoint $\delta=2$.
+
+\section{A comparison by forced successes}
+Assume $\delta\le2$. For a random stack let $\beta_j=2p_j-1$. Conditional on this stack, flag position $j$ independently with probability $\beta_j$. A flagged position is a right step with certainty. At the remaining positions use successive tosses of an independent fair coin sequence. Conditional on the flags the fair tosses used at distinct positions are independent, and averaging the independent flags shows that the resulting departure coins have the required conditional joint law. Repeat the construction independently at each site. Put $K=\sum_{j\ge1}I_j$, where $I_j$ are the flags. By Tonelli, $\Ep K=\delta$, so $K<\infty$ almost surely.
+
+We also have
+\begin{equation}\label{noFlag}
+ \Pp(K=0)>0.
+\end{equation}
+In fact, on a positive-measure set of stacks every $\beta_j<1$, by weak ellipticity. Since $\Ep\sum_j\beta_j=\delta<\infty$, the sum is finite almost surely. On this set the product $\prod_j(1-\beta_j)$ is strictly positive: there are finitely many $\beta_j>1/2$, and $-\log(1-\beta_j)\le2\beta_j$ for the remainder. This product is the conditional probability of no flags, proving \eqref{noFlag}.
+
+For $r\in\N\cup\{0\}$ let $F(r)$ count the failures before the $r$-th success in the mixed departure sequence, and let $G(r)$ count failures before the $r$-th success in the independent fair stream alone; define both counts to be zero at $r=0$. The mixed sequence has infinitely many successes almost surely. At its $r$-th success it has consumed at least $(r-K)_+$ successes from the fair stream, and all failures are fair failures. Therefore, simultaneously for all $r$,
+\begin{equation}\label{compare}
+ F(r)\ge G((r-K)_+).
+\end{equation}
+The right side is the failure map of the arrangement in which every forced success occurs before the fair stream. In particular $G$ is independent of $K$.
+
+Let $(F_k,K_k,G_k)$ be independent copies of the random maps and count, and define chains
+\begin{equation}\label{chains}
+ \begin{gathered}
+ V_0=W_0=0,\\
+ V_{k+1}=F_k(V_k+1),\qquad
+ W_{k+1}=G_k((W_k+1-K_k)_+).
+ \end{gathered}
+\end{equation}
+Both maps in the comparison are nondecreasing in the requested number of successes. Hence $W_k\le V_k$ for every $k$. For given $W_k=w$ and $K_k=K$, the next state of $W$ has a negative binomial law: the number of failures before $(w+1-K)_+$ fair successes. If this number of successes is zero the next state is zero. Since $\Pp(K=0)>0$, every transition from $w$ to any nonnegative integer has positive probability. Thus $W$ is irreducible and aperiodic.
+
+\section{A stationary obstruction at the critical drift}
+\begin{lemma}\label{stationary}
+Let $K$ be any nonnegative integer-valued random variable with $\Ep K\le2$ and $\Pp(K=0)>0$. The chain $W$ of \eqref{chains} has no invariant probability of finite first moment.
+\end{lemma}
+\begin{proof}
+Suppose such an invariant probability $\pi$ exists. Let $w$ have law $\pi$, independently of fresh $K$ and fair stream, and let $w'$ be the next state. Put $Q=\min(K,w+1)$, $R=w+1-Q$. Conditional on $(w,K)$ the mean and variance of $w'$ are $R$ and $2R$. Stationarity and finite first moments imply $\Ep Q=1$, because $\Ep w'=\Ep w+1-\Ep Q$.
+
+Define the statewise expected increment (without assuming unconditional integrability of the squared states) by
+\[
+ h(w)=\Ep[(w')^2-w^2\mid w]
+     =\Ep[2w(2-Q)+(1-Q)^2+2(1-Q)\mid w].
+\]
+The right side is integrable under $\pi$: independence gives $\Ep(wQ)\le\Ep(wK)=\Ep w\,\Ep K$, and $Q^2\le(w+1)Q$. It follows that
+\begin{align*}
+ \Ep h(w)&=2\Ep[w(2-Q)]+\Ep(1-Q)^2\\
+ &\ge2(2-\Ep K)\Ep w+\Pp(K=0)>0.
+\end{align*}
+This argument does not require $\Ep w^2$ to be finite.
+
+For positive integers $N$ use the convex differentiable function
+\[
+ f_N(x)=
+ \begin{cases}x^2&0\le x\le N,\\2Nx-N^2&x>N.\end{cases}
+\]
+It is bounded above by $2Nx$, so stationarity gives $\Ep[f_N(w')-f_N(w)]=0$. For each fixed $w$ the conditional expectation of the increment converges to $h(w)$ by dominated convergence, since the next state is bounded stochastically by the negative binomial law for $w+1$ fair successes. By the tangent inequality,
+\begin{align*}
+ \Ep[f_N(w')-f_N(w)\mid w]
+ &\ge2\min(w,N)(1-\Ep[Q\mid w])\\
+ &\ge-2w(\Ep K-1)_+.
+\end{align*}
+The lower bound is integrable. Fatou's lemma applied after subtracting it yields $\Ep h(w)\le0$, contrary to the strict lower bound.
+\end{proof}
+
+In an irreducible chain on the nonnegative integers, absence of an invariant probability with finite first moment implies
+\begin{equation}\label{occupation}
+ \frac1n\sum_{k=1}^n W_k\longrightarrow\infty
+ \qquad\text{almost surely}.
+\end{equation}
+In the positive recurrent case the invariant probability then has infinite mean, so the ergodic theorem applied to $\min(W_k,A)$ for every integer $A$ gives the assertion. In the transient case each finite set is visited only finitely often. In the null recurrent case the visit frequency to each state is zero, by infinite-mean renewal of return times. Indeed after first hitting the state one applies the law of large numbers to bounded truncations of its successive independent return times; their truncated means increase without bound. Thus the number of returns by time $n$, divided by $n$, tends to zero. In either latter case the fraction of time spent outside any fixed finite set tends to one, proving \eqref{occupation}.
+
+\section{Application to the walk}
+For positive stacks all positive integers are hit almost surely. One may realize departures by fresh independent uniform variables in chronological order; the step of the walk dominates the fair step from the same uniform. Thus the walk dominates a simple symmetric walk whose supremum is infinite. Write $T_n$ for the first visit to $n$. Let $D_{n,x}$ and $U_{n,x}$ count left and right departures from $x$ before $T_n$. Net edge crossings give
+\[
+ U_{n,x}=D_{n,x+1}+1\quad(0\le x<n),\qquad D_{n,n}=0.
+\]
+The last departure from each $0\le x<n$ is right. Consequently
+\[
+ D_{n,x}=F_x(D_{n,x+1}+1),
+\]
+where $F_x$ is the full departure-coin failure map at site $x$. This is the classical backward branching identity \cite[Section~5.1, equation~(5.1)]{KZ13}; it requires no bound on the stack length. By independence of the site maps the vector $(0,D_{n,n-1},\ldots,D_{n,0})$ has the law of $(V_0,\ldots,V_n)$. Since
+\[
+ T_n=n+2\sum_{x\in\Z}D_{n,x}
+      \ge n+2\sum_{x=0}^{n-1}D_{n,x},
+\]
+the random variable $T_n$ stochastically dominates $n+2\sum_{k=1}^n W_k$. From Lemma~\ref{stationary} and \eqref{occupation}, $T_n/n$ tends to infinity in probability. But if $v>0$, the strong law and $X_{T_n}=n$ imply $T_n/n\to1/v$ almost surely. This contradiction proves $v=0$, concluding the proof of Theorem~\ref{main}.
+
+\section{Continuity and truncation of the velocity}
+Convergence of cookie-stack laws here means weak convergence in the product topology.
+\begin{theorem}\label{continuity}
+On the space of weakly elliptic laws of independent positive stacks, the speed is continuous. For any such law $\mu$, if $\mu^{(M)}$ is obtained by making cookies after $M$ fair, then $v(\mu^{(M)})\uparrow v(\mu)$.
+
+The speed is also continuous on the laws of independent, possibly signed, weakly elliptic stacks with a common deterministic bound $M$ on non-placebo positions.
+\end{theorem}
+The signed bounded-stack case is the extension of the deterministic positive bounded-stack continuity theorem of \cite[Theorem~1.2]{BS08} suggested in \cite[Remark~4.4]{KZ13}.
+
+We first record the velocity representation. For any positive law (possibly unbounded) satisfying (WEL), the backward kernel $V$ is irreducible and aperiodic: the positive-probability set of stacks where every $p_j<1$ allows every prescribed finite succession of failures followed by successes. When $v>0$, the hitting-time lower bound in the preceding section and irreducible-chain occupation argument show that $V$ must have an invariant probability $\pi_\mu$ with finite mean $m_\mu$. Conversely such a probability implies $\delta>2$, by comparison with $W$ when $\delta\le2$; hence it implies $v>0$ by Theorem~\ref{main}. For positive speed the walk tends to $+\infty$, so the number of departures at negative sites is finite almost surely. The full hitting-time identity and the ergodic theorem for $V$ give $T_n/n\to1+2m_\mu$ in probability. Comparing with the strong law gives
+\begin{equation}\label{velocity}
+ v(\mu)=(1+2m_\mu)^{-1}\quad(v(\mu)>0).
+\end{equation}
+Only equality of the finite vector laws was used; the backwards site labels need not be coupled across different $n$.
+
+Every backward transition from $w$ to $k$ is determined by the first $w+1+k$ departure coins. Its conditional probability is a polynomial in those cookie strengths. Thus weak convergence of laws implies entrywise kernel convergence. If along a converging sequence the velocities converge to $b>0$, \eqref{velocity} gives a uniform bound on invariant first moments and hence tightness. Any subsequential limit of invariant probabilities is invariant for the limiting kernel: in the invariance equation for a fixed state, pass to the limit first on finitely many summands and use tightness for the remainder. Its mean is at most the lower limit of the means, by Fatou. The representation at the limit implies $v(\mu)\ge b$. Therefore the positive-stack speed is upper semicontinuous.
+
+For a fixed positive law with $v(\mu)>0$, choose $M_0$ with $\delta_{M_0}>2$. For $M\ge M_0$ the truncated backward chains can be coupled by common uniforms in each stack. Increasing $M$ makes their maps $F$ pointwise nonincreasing, and these maps are nondecreasing in their argument. Their chains started at zero are ordered accordingly. Taking the averaged occupation distributions gives stochastic order of their invariant probabilities $\pi_{\mu^{(M)}}$, all dominated by $\pi_{\mu^{(M_0)}}$. In particular their first moments are uniformly integrable. Entrywise kernel convergence and the preceding invariance argument give convergence to the unique invariant probability $\pi_\mu$, and uniform integrability gives convergence of means. Thus \eqref{velocity} yields monotone recovery $v(\mu^{(M)})\uparrow v(\mu)$. If $v(\mu)=0$, all truncated speeds are zero by monotonicity and nonnegativity.
+
+For completeness we establish bounded signed-stack continuity. Here weak ellipticity is as in \cite[Section~1.1]{KZ13}, requiring positive probability of a stack allowing each direction at every position (the two positive-probability events may differ). For fixed $M$ the drift $\delta=\Ep\sum_{j=1}^M(2p_j-1)$ is a continuous function of the law. For $\delta>1$ the walk is right transient by \cite[Theorem~3.10]{KZ13}. The backward chain is irreducible: any state can reach zero by a finite string of successes, allowed on the all-right-permitting event; from zero, on the all-left-permitting event one can arrange $M$ initial failures and then enough fair failures to reach any state at least $M$. From a state $w\ge M$, the all-right-permitting event allows $M$ initial successes, followed by fair coins, giving access to any nonnegative state. These arguments also cover $M=0$. Thus in the right-transient regime the full hitting-time identity and the same occupation argument prove that finite invariant first moment is equivalent to positive speed, with \eqref{velocity}.
+
+Near a bounded signed law with $\delta>2$, choose a constant $\delta_0>2$ which is a lower bound on drifts in some neighborhood. Fix $2<a<\min(3,\delta_0)$. At any state $w\ge M$, the chain uses all $M$ initial departure coins. Let $S$ be their number of successes and let $G$ be an independent fair failure map. Then
+\[
+ w'=M-S+G(w+1-S).
+\]
+For $\Delta=w'-w$, uniformly in the laws in this neighborhood,
+\begin{gather*}
+ \Ep(\Delta\mid w)=1-\delta,\qquad
+ \Ep(\Delta^2\mid w)=2w+O_M(1),\\
+ \Ep(|\Delta|^a\mid w)=O_{M,a}(w^{a/2}+1).
+\end{gather*}
+For the last estimate, write $G(r)$ as a sum of $r$ independent geometric failure counts with mean one, variance two, and finite fourth moment. The centered sum has fourth moment $O(r^2+r)$, and hence absolute $a$-th moment $O(r^{a/2}+1)$ by H\"older. The conditional mean shift is bounded in terms of $M$. The second estimate follows by conditioning on $S$ and adding its squared conditional mean shift to conditional variance $2(w+1-S)$.
+
+The second derivative of $x^a$ is H\"older continuous of order $a-2$ on $[0,\infty)$. Taylor expansion with remainder bounded by a constant times $|\Delta|^a$ now gives uniformly
+\[
+ \Ep[(w')^a-w^a\mid w]=a(a-\delta)w^{a-1}+o(w^{a-1}).
+\]
+Indeed $a/2<a-1$, so the remainder has smaller order. There are uniform $C,c>0$ such that the drift is at most $C-cw^{a-1}$ at every state; at the finitely many $w<M$ the next-state moments are bounded uniformly by those of $M+G(M+1)$. Apply stationarity to $\min(w^a,B)$: at $w^a\le B$ its drift is at most the untruncated drift, and elsewhere its drift is nonpositive. Therefore
+\[
+ c\sum_{w^a\le B} w^{a-1}\pi_\mu(w)\le C.
+\]
+Letting $B\to\infty$ gives uniform integrability of first moments. Entrywise convergence and the invariance argument prove continuity of $m_\mu$ and thus of $v$ in the neighborhood. For $|\delta|<2$, nearby speeds are zero by the classical bounded theorem. At $\delta=2$, a sequence with speeds bounded below away from zero would, by the representation, have a tight family of invariant probabilities of uniformly bounded first moment. Its limit would be an invariant probability with finite mean, and the limiting walk is right transient since $\delta=2>1$. This would force positive speed, contrary to the bounded theorem. Nearby negative speed is impossible since their drifts are eventually positive. Reflection proves the corresponding assertions for $\delta\le-2$.
+
+Finally let $\mu_j\to\mu$ in the unbounded positive class. If $v(\mu)=0$, upper semicontinuity and nonnegativity give continuity. Otherwise, for each sufficiently large $M$, the truncated bounded laws converge to $\mu^{(M)}$ and remain weakly elliptic. Their speeds converge by the bounded continuity result. Monotonicity of $v$ yields $\liminf_j v(\mu_j)\ge v(\mu^{(M)})$. Sending $M\to\infty$ and using monotone recovery completes Theorem~\ref{continuity}.
+
+\section*{Scope}
+The conclusions cover all positive unbounded independent stacks under the original weak ellipticity assumption, not arbitrary signed unbounded or spatially dependent environments. They do not identify rates of scaling limits. The distinction from periodic or Markovian cookie-stack models, spatial Markovian environments, and recurrence/transience for deterministic signed finite-drift stacks \cite{Trav,Let} is material.
+
+\section*{Acknowledgment and AI-use disclosure}
+OpenAI language models substantially assisted in developing the proof, checking its mathematical steps, reviewing the literature, and preparing this manuscript. The author is responsible for the statements and arguments. The proofs are presented in ordinary mathematical form; no claim of Lean formalization or independent peer review is made.
+
+\begin{thebibliography}{99}
+\bibitem{BS08} A.-L. Basdevant and A. Singh, On the speed of a cookie random walk, \emph{Probab. Theory Related Fields} \textbf{141} (2008), 625--645.
+\bibitem{KZ08} E. Kosygina and M. P. W. Zerner, Positively and negatively excited random walks on integers, with branching processes, \emph{Electron. J. Probab.} \textbf{13} (2008), 1952--1979.
+\bibitem{KZ13} E. Kosygina and M. P. W. Zerner, Excited random walks: results, methods, open problems, \emph{Bull. Inst. Math. Acad. Sin. (N.S.)} \textbf{8} (2013), 105--157. \href{https://arxiv.org/abs/1204.1895}{arXiv:1204.1895}.
+\bibitem{Let} Z. Letterhos, Recurrence/transience criteria for excited random walks with finite-drift cookie stacks, 2021. \href{https://arxiv.org/abs/2103.05570}{arXiv:2103.05570}.
+\bibitem{Trav} N. F. Travers, Excited random walk in a Markovian environment, \emph{Electron. J. Probab.} \textbf{23} (2018), no.~43, 60 pp. \href{https://doi.org/10.1214/18-EJP155}{doi:10.1214/18-EJP155}.
+\bibitem{Zer05} M. P. W. Zerner, Multi-excited random walks on integers, \emph{Probab. Theory Related Fields} \textbf{133} (2005), 98--122.
+\end{thebibliography}
+\end{document}
