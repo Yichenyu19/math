@@ -1,0 +1,223 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\GW}{\mathsf{GW}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\one}{\mathbf{1}}
+\title{Nonergodic consistent flows with stationary Galton--Watson law}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J80, 60J10, 37A50}
+\keywords{Galton--Watson tree, consistent flow, stationary measure, ergodic decomposition, endogenous coloring}
+\hypersetup{pdftitle={Nonergodic consistent flows with stationary Galton--Watson law},pdfauthor={Zhen Wang}}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Lyons, Pemantle and Peres asked in 1995 whether the existence of a stationary measure equivalent to the Galton--Watson law forces a consistent flow to be ergodic. We give a negative answer in which the Galton--Watson law itself is stationary. For every integer $r\geq2$, we construct a bounded, nonconstant, positive offspring distribution and a consistent flow rule on unmarked trees having exactly $r$ ergodic components of positive Galton--Watson mass. A recursive coloring determined by the rooted tree, with no independent marks, partitions the state space into these components. Contraction of the disagreement probability between successive finite-depth colorings gives the measurable coloring. Uniform selection among children of the parent's color makes each conditional tree law stationary and ergodic. All stationary probability measures absolutely continuous with respect to the original tree law are classified as mixtures of those conditional laws.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $\GW$ be the law of a supercritical Galton--Watson tree conditioned on survival. A consistent flow rule assigns a unit flow to each infinite rooted tree and is compatible with the restriction of that flow to subtrees reached with positive mass. It induces a Markov chain whose state is the rooted tree seen from the current vertex of a random descending ray. Lyons, Pemantle and Peres \cite[Proposition~5.2]{LPP} proved an ergodicity result for such a chain when the flow gives strictly positive weight to every child almost surely. They asked whether ergodicity still follows without this positivity hypothesis if a stationary measure equivalent to $\GW$ exists \cite[Section~10(iii), p.~618]{LPP}. This is also Question~17.18 in Lyons and Peres \cite{LP}.
+
+The example following Proposition~5.2 in \cite{LPP} yields a nonergodic flow with an absolutely continuous stationary measure. Its stationary measure is supported on trees having rays along which the offspring number is constantly three or constantly four, however. The union of those two events does not have full $\GW$ measure: in the old offspring law, a root of degree three whose three children all have degree four has positive probability and cannot start a constant-degree ray. Thus that example does not give equivalence.
+
+We obtain equivalence in the strongest elementary sense: the original tree law is stationary, with no change of density. Moreover, the number of ergodic components in the construction can be prescribed.
+
+\begin{theorem}\label{thm:main}
+For each integer $r\geq2$, there exist a nonconstant offspring distribution with finite support in $\{2,3,\ldots\}$ and a Borel, rooted-isomorphism-equivariant consistent flow rule on infinite locally finite rooted trees with the following properties.
+\begin{enumerate}
+\item The Galton--Watson law $\GW$ for this distribution is stationary for the flow's subtree-shift Markov chain.
+\item This stationary chain has exactly $r$ ergodic components, with disjoint Borel state classes of positive $\GW$ measure.
+\item All stationary probabilities absolutely continuous with respect to $\GW$ are precisely the convex combinations of the conditional tree laws on these classes. Such a probability is equivalent to $\GW$ if and only if every coefficient is positive.
+\end{enumerate}
+\end{theorem}
+
+In particular, no stationary probability equivalent to $\GW$ for this rule is ergodic. The construction uses only the unmarked tree structure and permits zero flow into some child subtrees.
+
+The main idea is to assign a preferred color to each possible offspring number and then to propagate a color up from the children, retaining the preferred color whenever it occurs. This is a finite-state tree recursion. The question of when a recursive distributional fixed point is realizable by a deterministic function of the Galton--Watson tree is an established topic; see Aldous and Bandyopadhyay \cite{AB} and Johnson, Podder and Skerman \cite{JPS}. For the specific recursion here, a direct contraction yields an endogenous coloring in a common coupling on the original tree. Its use for a stationary nonergodic consistent flow is the focus of this article.
+
+\section{A recursive coloring of unmarked trees}
+
+We write $K(T)$ for the number of children of the root of a rooted tree $T$, and $T_x$ for the descendant subtree rooted at a vertex $x$. On the space of isomorphism classes of locally finite rooted trees we use the Borel structure generated by finite rooted truncations. Its truncation cylinders form a countable determining family for probability measures. All finite-depth operations below depend on the multiset of child subtrees, not on their enumeration.
+
+Fix $r\geq2$ and put $a=1/(2r)$. Choose distinct integers $d_1,\ldots,d_r\geq2$ so large that
+\begin{equation}\label{eq:degrees}
+ (1-a)^{d_i}\leq \tfrac12,\qquad
+ \kappa:=\max_{1\leq i\leq r}2d_i(1-a)^{d_i-1}<1.
+\end{equation}
+This is possible since $d(1-a)^{d-1}$ tends to zero as $d$ tends to infinity. Let $K$ be uniform on $\{d_1,\ldots,d_r\}$. There is no extinction, so the unconditioned Galton--Watson law is the law $\GW$ under consideration.
+
+Call $i$ the preferred color of a vertex with $d_i$ children. For other offspring numbers, which have zero probability here, define the preferred color to be $1$. Given a preferred color $i$ and a nonempty multiset of child colors, the update rule returns $i$ if that color is present and otherwise returns the least occurring color in the fixed order $1,\dots,r$. For an empty multiset it returns the preferred color.
+
+Let $C_0(T)$ be the preferred color of the root. Define $C_{n+1}(T)$ by applying the update rule to the preferred root color and to the colors $C_n(T_x)$ of all its children $x$. This definition applies to finite trees as well. It is permutation invariant. Each $C_n$ only uses a finite rooted truncation, to depth $n+1$.
+
+\begin{lemma}\label{lem:marginal}
+For all $n\geq0$ and $1\leq i\leq r$,
+\[
+ p_{n,i}:=\GW(C_n=i)\ \geq a.
+\]
+\end{lemma}
+\begin{proof}
+The initial probabilities are $p_{0,i}=1/r$. Conditional on $K=d_i$, the child subtrees are independent with law $\GW$. If some child has color $i$, the update chooses $i$. Consequently
+\[
+ p_{n+1,i}\geq \frac1r\bigl[1-(1-p_{n,i})^{d_i}\bigr].
+\]
+If $p_{n,i}\geq a$, the right side is at least $1/(2r)$ by \eqref{eq:degrees}, allowing induction.
+\end{proof}
+
+\begin{lemma}\label{lem:contraction}
+In the common coupling on a single Galton--Watson tree, put
+\[
+ D_n=\GW\bigl(C_n(T)\ne C_{n+1}(T)\bigr).
+\]
+Then $D_{n+1}\leq\kappa D_n$ for every $n\geq0$. In particular, $C_n(T)$ is eventually constant almost surely.
+\end{lemma}
+\begin{proof}
+Condition on the root having $d_i$ children. Temporarily enumerate them as $1,\ldots,d_i$ for the calculation. Compare the two child-color vectors formed from $C_n$ and $C_{n+1}$ on the same subtrees.
+
+If all pairs of colors coincide, the two root outputs coincide. They also coincide if both vectors contain the preferred color $i$. A discrepancy of the root outputs thus requires a mismatched child and the absence of color $i$ from at least one of the two vectors.
+
+For a fixed child $j$ and a fixed choice $m\in\{n,n+1\}$, the event that its pair mismatches and none of the other $d_i-1$ children has color $i$ at depth $m$ has probability
+\[
+ D_n(1-p_{m,i})^{d_i-1}.
+\]
+Here the mismatch uses both truncations of child $j$; it is independent of the truncations of different children. We impose no further condition on its own color. The union bound over $j$ and the two choices of $m$, together with Lemma~\ref{lem:marginal}, gives
+\[
+ \PP(C_{n+1}(T)\ne C_{n+2}(T)\mid K=d_i)
+ \leq 2d_i(1-a)^{d_i-1}D_n.
+\]
+Averaging and using \eqref{eq:degrees} proves the contraction. Since $\sum_n D_n<\infty$, the first Borel--Cantelli lemma gives the eventual constancy.
+\end{proof}
+
+For every locally finite rooted tree, define $C(T)$ to be the eventual color if the sequence stabilizes, and $1$ otherwise. This is Borel, since eventual agreement with any specified color is a countable union of countable intersections of finite-depth events. It depends only on the rooted tree up to isomorphism.
+
+Let $S_i=\{T:C(T)=i\}$ and $p_i=\GW(S_i)$. By Lemmas~\ref{lem:marginal} and \ref{lem:contraction}, bounded convergence gives
+\begin{equation}\label{eq:mass}
+ p_i=\lim_{n\to\infty}p_{n,i}\geq a,\qquad
+ \sum_{i=1}^r p_i=1.
+\end{equation}
+The stabilization holds simultaneously at all descendant vertices of a $\GW$-typical tree: at each possible genealogical address, conditional on the vertex's existence, the descendant tree has law $\GW$. There are only countably many addresses. Hence outside a $\GW$-null set every vertex and all its children have eventual colors. The child set is finite, so the recursion passes to those eventual colors at every vertex. In particular,
+\begin{equation}\label{eq:matching}
+ \{x:|x|=1,\ C(T_x)=C(T)\}\ne\varnothing
+ \quad\text{for }\GW\text{-almost every }T.
+\end{equation}
+The conclusion applies simultaneously in every descendant subtree. The invariant lower bound in \eqref{eq:mass} ensures that no color is lost.
+
+\section{The flow and the unchanged stationary law}
+
+A unit flow $\Theta_T$ on an infinite rooted tree gives mass one to the root, assigns a nonnegative mass to every other vertex, and conserves mass down the tree. Equivalently it specifies the masses of ray cylinders on the boundary of $T$. It is a consistent flow rule if, whenever $\Theta_T(x)>0$, the masses inside the subtree at $x$ satisfy
+\begin{equation}\label{eq:consistency}
+ \Theta_{T_x}(y)=\frac{\Theta_T(xy)}{\Theta_T(x)}
+\end{equation}
+for its descendant vertices $y$; $xy$ denotes the corresponding vertex in $T$.
+
+For an infinite locally finite rooted tree $T$, let $I(T)$ be the set of children with infinite descendant trees. This is nonempty by local finiteness. Define
+\[
+ M(T)=\{x\in I(T):C(T_x)=C(T)\}.
+\]
+If $M(T)$ is nonempty, give equal transition weight to its members and zero weight to every other child. Otherwise, give equal weight to the members of $I(T)$. Write $w_T(x)$ for the resulting child weight. Apply the same rule at every infinite subtree, and multiply the step weights along ancestral paths, with zero mass for finite descendant subtrees. This defines $\Theta_T$.
+
+Every infinite subtree used in this construction has a nonempty set of eligible children. The weights sum to one; consequently the path products give a unit flow and satisfy \eqref{eq:consistency} by their very definition. Infinitude of a subtree is a Borel property, since it is equivalent to having arbitrarily large depth. The weight rule is Borel and invariant under all rooted isomorphisms. Thus the rule is defined on all infinite locally finite rooted trees, not merely on a chosen full-measure set. Under $\GW$, \eqref{eq:matching} ensures that it always selects a child of its own color.
+
+Let $P$ be the Markov transition kernel on rooted tree classes associated with this rule:
+\[
+ P(T,A)=\sum_{|x|=1} w_T(x)\one_{\{T_x\in A\}} .
+\]
+The sum is over actual children, so repeated isomorphism classes are counted with their respective weights. For $1\leq i\leq r$, define $\mu_i=\GW(\,\cdot\,\vert S_i)$.
+
+\begin{lemma}\label{lem:stationary}
+For each $i$, $\mu_iP=\mu_i$. Consequently $\GW P=\GW$.
+\end{lemma}
+\begin{proof}
+Condition under $\GW$ on the root degree and the ordered vector of eventual child colors $c_1,\ldots,c_K$. Enumeration again serves only for probability calculations. The children are independent trees before conditioning, so their conditional laws are independent, with child $j$ having law $\mu_{c_j}$. By the almost sure limiting recursion, the root color is a deterministic function of the conditioned data.
+
+On the event that this root color is $i$, condition \eqref{eq:matching} guarantees at least one eligible child, and all eligible children have conditional law $\mu_i$. The selection weights depend only on the data just conditioned on. Thus for every Borel set $A$ the conditional probability of choosing a subtree in $A$ is $\mu_i(A)$, regardless of those data. Averaging with root color $i$ gives $\mu_iP(A)=\mu_i(A)$. Finally,
+\[
+ \GW P=\sum_{i=1}^r p_i\mu_iP=\sum_{i=1}^r p_i\mu_i=\GW.
+\]
+\end{proof}
+
+\section{The exact ergodic decomposition}
+
+A Borel state set $A$ is invariant for a stationary law $\nu$ if $P(T,A)=\one_A(T)$ for $\nu$-almost every $T$. For a consistent flow, ergodicity is equivalent to every such set having probability zero or one; see the discussion preceding Proposition~5.2 of \cite{LPP}. This also follows from the stationary Markov property, as recalled below.
+
+\begin{lemma}\label{lem:ergodicity}
+The stationary chain started in $\mu_i$ is ergodic for every $i$.
+\end{lemma}
+\begin{proof}
+Suppose a Borel set $A$ is invariant under $\mu_i$, with $q=\mu_i(A)\in(0,1)$. Under the original $\GW$ law, consider the event that the root has degree $d_i$, its first two children both have color $i$, the first child's subtree lies in $A$, and the second's does not. By branching independence this event has probability
+\begin{equation}\label{eq:split}
+ \frac1r\,p_i^2q(1-q)>0.
+\end{equation}
+The first and second labels refer to an auxiliary enumeration; the event implies the isomorphism-invariant event that two children of color $i$ have subtrees on opposite sides of $A$. All limiting recursions hold almost surely on this event. The preferred root color is $i$ and a child of that color is present, so the root itself has color $i$. Both of the specified children have strictly positive selection weight. Therefore $P(T,A)$ is strictly between zero and one throughout this event outside the null exceptional set. The latter isomorphism-invariant event has positive $\mu_i$ probability, by \eqref{eq:split} and $p_i>0$. This contradicts invariance. Every invariant set must have measure zero or one, proving the claim.
+\end{proof}
+
+For completeness, the Markov criterion used here can be justified on the ray bundle as follows. For a shift-invariant path event $B$, let $h(T)$ be its conditional probability given the initial tree. Consistency and invariance imply $Ph=h$. Stationarity gives
+\[
+ \int (Ph^2-(Ph)^2)\,d\nu
+ =\int h^2\,d\nu-\int h^2\,d\nu=0.
+\]
+The conditional variance is nonnegative, so $h$ has the same value along almost every transition. It follows that all threshold sets of $h$ are invariant modulo $\nu$. If invariant state sets are trivial, $h$ is almost surely constant. Given the initial tree and the first $n$ ray steps, invariance and consistency identify the conditional probability of $B$ as $h$ of the current subtree. By martingale convergence this tends to $\one_B$, so the constant is zero or one. This argument works with the actual ray steps even when several children have isomorphic subtrees.
+
+Each class $S_i$ is preserved almost surely by the chain under $\mu_i$. The stationary path law from $\GW$ is the mixture of the $r$ path laws from $\mu_i$, with coefficients $p_i>0$. They are mutually singular because they have different initial colors, and all are ergodic by Lemma~\ref{lem:ergodicity}. These are exactly the $r$ ergodic components: every invariant path event, modulo the mixture, restricts on each component to a null or a full event.
+
+\begin{lemma}\label{lem:classification}
+If $\nu$ is a stationary probability for this kernel and $\nu\ll\GW$, then
+\[
+ \nu=\sum_{i=1}^r b_i\mu_i,\qquad b_i=\nu(S_i).
+\]
+\end{lemma}
+\begin{proof}
+The path law from $\nu$ is absolutely continuous with respect to the path law from $\GW$, by integrating the same conditional ray law against the initial law. Choose a countable measure-determining family of bounded Borel functions on tree classes, for instance the indicators of all finite-truncation cylinders. By Lemma~\ref{lem:ergodicity} and the pointwise ergodic theorem, along almost every path of the stationary $\mu_i$ chain the time average of every such $f$ equals $\int f\,d\mu_i$. The same simultaneous assertions, on the corresponding initial color classes, hold for $\GW$ paths and hence by absolute continuity for $\nu$ paths.
+
+Stationarity of $\nu$ implies that the expectation of the finite time average of $f$ is $\int f\,d\nu$. Passing to the limit by bounded convergence gives
+\[
+ \int f\,d\nu=\sum_{i=1}^r \nu(S_i)\int f\,d\mu_i.
+\]
+The determining family proves the equality of measures.
+\end{proof}
+
+Conversely every such convex combination is stationary by Lemma~\ref{lem:stationary}. Since the classes are disjoint and all have positive $\GW$ mass, the mixture is equivalent to $\GW$ precisely when every coefficient is positive. Lemmas~\ref{lem:stationary}--\ref{lem:classification} prove Theorem~\ref{thm:main}.
+
+\begin{remark}
+The older two-ray construction \cite[following Proposition~5.2]{LPP} is also presented as Exercise~17.22 in \cite{LP}. The difference here is that the color classes exhaust the $\GW$ state space up to null sets, and each is invariant and ergodic for the same flow. No pointwise positive-weight condition is asserted. We address the stationary-ergodicity question, not the separate question concerning dimension drop.
+\end{remark}
+
+\section*{Acknowledgments and AI-use disclosure}
+Generative AI tools were used substantially in developing and checking the mathematical argument, searching the literature, and preparing the manuscript. The underlying recursive-tree framework and earlier absolutely continuous example are credited above. This manuscript has not undergone external peer review, and no formal proof verification is claimed.
+
+\begin{thebibliography}{10}
+\raggedright
+\bibitem{AB}
+D.~J. Aldous and A. Bandyopadhyay,
+\emph{A survey of max-type recursive distributional equations},
+Ann. Appl. Probab. \textbf{15} (2005), 1047--1110.
+
+\bibitem{JPS}
+T. Johnson, M. Podder and F. Skerman,
+\emph{Random tree recursions: Which fixed points correspond to tangible sets of trees?},
+Random Structures Algorithms \textbf{56} (2020), 796--837.
+\href{https://doi.org/10.1002/rsa.20895}{doi:10.1002/rsa.20895}.
+
+\bibitem{LPP}
+R. Lyons, R. Pemantle and Y. Peres,
+\emph{Ergodic theory on Galton--Watson trees: Speed of random walk and dimension of harmonic measure},
+Ergodic Theory Dynam. Systems \textbf{15} (1995), 593--619.
+\href{https://rdlyons.pages.iu.edu/pdf/dimgw8.pdf}{Author version}.
+
+\bibitem{LP}
+R. Lyons and Y. Peres,
+\emph{Probability on Trees and Networks},
+Cambridge Series in Statistical and Probabilistic Mathematics, vol.~42,
+Cambridge University Press, Cambridge, 2016.
+\href{https://rdlyons.pages.iu.edu/prbtree/book_corr.pdf}{Corrected author edition}.
+\end{thebibliography}
+\end{document}
