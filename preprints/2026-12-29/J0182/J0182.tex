@@ -1,0 +1,440 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\inter}{\operatorname{int}}
+\newcommand{\ext}{\operatorname{ext}}
+
+\title[Nonconvex Chebyshev sets in Banach spaces]{Nonconvex Chebyshev sets in the given norms of strictly convex reflexive Banach spaces}
+\author{Zhen Wang}
+\address{School of Mathematics,\newline China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{Primary 41A50; Secondary 46B10, 46B20, 46B26}
+\keywords{Chebyshev sets, metric projection, reflexive Banach spaces, strictly convex norms, convex potentials}
+\date{December 29, 2026}
+
+\begin{document}
+\begin{abstract}
+Let $X$ be any infinite-dimensional strictly convex reflexive real Banach space. For each $\varepsilon>0$ we construct an open convex neighborhood $G$ of the origin, contained between the open balls of radii $1$ and $1+\varepsilon$, such that both its boundary and its complement are nonconvex Chebyshev sets in the given norm of $X$. In particular, the boundary gives a bounded example. The construction replaces the orthogonal ball tests of the recent Hilbert-space construction by translated dual unit balls and dyadic directions in a basic sequence. A convex potential on the dual ball has a flat segment to the sphere at every interior point; its midpoint inequality is strict whenever distinct spherical points have an interior midpoint. These properties suffice for actual attainment and uniqueness of the primal nearest point even if the norm is not smooth and the space is not separable. As consequences, we characterize when the Chebyshev sets in an arbitrary real Banach space coincide with its nonempty closed convex sets, both with and without a boundedness restriction.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A nonempty subset $C$ of a real Banach space $X$ is \emph{Chebyshev} if, for every $x\in X$, there is a unique $p\in C$ such that
+\[
+     \|x-p\|=\dist(x,C):=\inf_{c\in C}\|x-c\|.
+\]
+Every Chebyshev set is norm closed: if $\dist(x,C)=0$, its minimizing point must be $x$. A nonempty closed convex subset of a reflexive strictly convex Banach space is Chebyshev, by weak compactness and strict convexity. The converse is far more delicate; see the survey of Fletcher and Moors~\cite{FM}. In particular, Efimov and Stechkin \cite[\S\S1--2]{ES} posed the convexity question with a boundedness convention; the problem in the rotund reflexive class is also discussed by Borwein \cite[\S5]{Bor}. 
+
+Bardamov and Skvortsov \cite[Theorem 1.1 and Corollary 5.1]{BS}, in their preprint of December 8, 2026, construct nonconvex Chebyshev sets in real infinite-dimensional Hilbert spaces by means of convex potentials; their two explicit examples have bounded open convex complements. Earlier, Balaganskii~\cite[Theorem 1]{Bal} proved that reflexivity and strict convexity are equivalent to density of the points with a unique nearest point for every nonempty closed set with nonempty convex complement. Such a density assertion does not give an everywhere-defined projection. Here we prove the following extension from Hilbert geometry to arbitrary strictly convex reflexive Banach geometry, in the prescribed norm.
+
+Write $B_X(x,r)$ for an open ball and $\overline B_X(x,r)$ for a closed ball. For a normed space $Y$, abbreviate the closed unit ball by $B_Y$ and its sphere by $S_Y$.
+
+\begin{theorem}\label{main}
+Let $X$ be an infinite-dimensional, reflexive, strictly convex real Banach space. For each $\varepsilon>0$ there exists an open convex set $G\subset X$ such that
+\[
+ B_X(0,1)\subseteq G\subseteq B_X(0,1+\varepsilon).
+\]
+Both $\partial G$ and $X\setminus G$ are nonconvex Chebyshev sets.
+\end{theorem}
+
+The first set is bounded, whereas the second is unbounded. The hypotheses encompass nonsmooth and nonseparable norms and do not require uniform convexity or a Schauder basis of the whole space. No equivalent renorming is performed.
+
+\subsection*{Proof strategy}
+The proof begins with a dual-to-primal transfer principle (Proposition~\ref{transfer}). Its Hilbert analogue is \cite[Proposition 2.1]{BS}. It requires neither a unique maximizer of the conjugate objective nor a strictly convex dual sphere. Instead, all spherical maximizers must have the same primal normer. Strict convexity of $X$ supplies uniqueness of this vector.
+
+The recursive detector and midpoint-lifting scheme are adapted from \cite[\S4, especially (4.1)--(4.7)]{BS}. There are three essential changes. First, dyadic tents in a shrinking basic sequence of $X^*$ replace orthogonal indicator functions; this gives a precise one-dimensional quadratic kernel and a norm-dense collection of dual tests. Second, intersecting the dual ball with small translates of itself supplies a direction-sensitive test in an arbitrary norm. Success persists to the forward end of a chord, but the backward end fails. Shrinking the translations ensures eventual success without Bessel's inequality. Third, a strictly convex penalty on the quotient by the basic span eliminates unwanted difference directions, including in nonseparable spaces. An explicit construction of this auxiliary penalty is given in the appendix. Together these ingredients yield the potential needed for Proposition~\ref{transfer}.
+
+We then apply Theorem~\ref{main} to two-sided class coincidence in Section~\ref{sec:class}, using classical finite-dimensional results and James's reflexivity criterion. The one-sided convexity question in arbitrary nonreflexive or non-strictly-convex spaces is not classified here.
+
+\section{A dual-to-primal transfer principle}\label{sec:transfer}
+
+\begin{proposition}\label{transfer}
+Let $X$ be a reflexive strictly convex real Banach space of positive dimension, $Y=X^*$, $B=B_Y$, and $\varepsilon>0$. Suppose that $F:B\to\R$ is continuous and convex, $F(0)=0$, and $0\le F<\varepsilon$. Assume:
+\begin{enumerate}
+\item[(i)] For each $y\in\inter B$ there are $e\ne0$ and $t>0$ such that $\|y+te\|=1$, $F(y+te)=F(y)$, and the two-sided directional derivative of $F$ at $y$ along $e$ is zero.
+\item[(ii)] For distinct $v,w\in S_Y$ with $(v+w)/2\in\inter B$,
+\[
+ F((v+w)/2)<\frac{F(v)+F(w)}2.
+\]
+\end{enumerate}
+Then there is a set $G$ with the ball inclusions and both Chebyshev and nonconvexity conclusions of Theorem~\ref{main}.
+\end{proposition}
+\begin{proof}
+Define $W(x)=\max_{y\in B}(y(x)-F(y))$. The maximum is attained, since $B$ is weakly compact and the sublevel sets of the continuous convex $F$ on $B$ are weakly closed. As a supremum of affine functions with slopes of norm at most one, $W$ is convex and 1-Lipschitz, and $\|x\|-\varepsilon<W(x)\le\|x\|$. Since $F(0)=0$, we have $W(0)=0$. A maximizer in $\inter B$ also yields a spherical maximizer: the derivative at an interior maximum must vanish, so (i) forces $e(x)=0$, and one may move to the spherical endpoint.
+
+For each $y\in S_Y$, reflexivity gives a unit vector $u_y\in X$ such that $y(u_y)=1$, and strict convexity of $X$ makes it unique. We call $u_y$ the normer of $y$. Two distinct spherical maximizers at the same $x$ have midpoint on the sphere, since otherwise condition (ii) gives an objective larger than $W(x)$. The normer of the midpoint then takes value one at each endpoint. Thus all spherical maximizers at $x$ have the same normer, say $u_x$; uniqueness of the maximizer itself is neither asserted nor necessary.
+
+Set $G=\{W<1\}$, which is open and convex. The estimates on $W$ give the claimed inclusions. Its closure is $\{W\le1\}$: points of that sublevel set are limits of $tx\in G$ as $t\uparrow1$, since $W(tx)\le tW(x)$. Consequently $\partial G=\{W=1\}$. If $x\in G$, write $d=1-W(x)>0$. Every point outside $G$ is at distance at least $d$ from $x$, by Lipschitz continuity. Pairing $x+d u_x$ with a spherical maximizer at $x$, and using the Lipschitz upper bound, gives $W(x+d u_x)=1$. For any other point $z$ of the complement at distance $d$, necessarily $W(z)=1$. Take a spherical maximizer $y$ at $z$; in
+\[
+ 1=y(x)-F(y)+y(z-x)\le W(x)+d=1
+\]
+both inequalities are equalities. Hence $y$ maximizes at $x$ and norms $(z-x)/d$, so $z=x+d u_x$. This proves the Chebyshev property for $X\setminus G$ and for $\partial G$ as seen from inside $G$. From outside $\overline G$ the nearest point of the closed convex set $\overline G$ exists by reflexivity and is unique by strict convexity. It cannot be interior since a short step toward the exterior point would improve it. Boundary points, and complement points projected to the complement, project to themselves. Since $G$ is bounded and contains a neighborhood of zero, the line $\R v$ for any $v\ne0$ meets $\partial G$ on both sides of the origin. Both points are in the complement, while their intervening segment contains zero, which belongs to $G$. This proves both nonconvexity assertions.
+\end{proof}
+
+
+\section{Dyadic selectors and their quadratic kernels}\label{selectors}
+For the remainder of the construction, let $X$ have the hypotheses of Theorem~\ref{main}. Write $Y=X^*$, identify $Y^*$ with $X$, and put $B=B_Y$. Choose a normalized basic sequence $(u_i)$ in $Y$, and denote its closed span by $Y_0$. For completeness, choose the sequence inductively: after choosing $u_0,\ldots,u_n$, take a finite family of unit functionals on $Y$ whose absolute values norm the initial span within a factor of two (using compactness of its unit sphere and Hahn--Banach). Choose the next unit vector in the common kernel of these and all preceding families, which is infinite dimensional. For any finite linear combination the norm of a prefix is then at most twice the norm of the whole combination. Thus the prefix projections extend to $Y_0$ with norms at most two and converge strongly to the identity. The coordinate functionals have norm at most four on $Y_0$ and extend to functionals of that norm on $Y$ by Hahn--Banach. The basis in $Y_0$ is shrinking, because $Y_0$ is reflexive. Here is the direct argument. If the restrictions of a functional to the closed tail spans do not tend to zero in norm, after changing signs it has value at least some fixed positive number on unit vectors in arbitrarily late tails. The nested weakly closed sets in the weakly compact ball of $Y_0$ given by these tail conditions and the positive functional lower bound would have a common point, whose every coordinate is zero. This is impossible because a basic sequence has separating coordinates. Since the prefix projections are uniformly bounded, the vanishing of these tail restriction norms implies the required norm-approximation by finite coordinate sums.
+Reserve a scalar coordinate indexed by $0$ and assign all other vectors to labels $(j,l,k)$, $j\ge1,\ l\ge0,\ 1\le k\le2^l$, by a bijection. Write $y_{jlk}$ for the value of the extended coordinate functional at $y\in Y$; when a coordinate denotes the functional itself, we use the notation $u_{jlk}^*$. Denote the scalar coordinate value by $y_0$. For $s\in[0,1]$ set (where $r_+=\max(r,0)$)
+\begin{gather*}
+ h_{lk}(s)=(1-|2^ls-k|)_+,\qquad w_l=2^{-al},\qquad 0<a<1,\\
+ e_j(s)=\kappa\sum_{l,k} w_l h_{lk}(s)u_{jlk}.
+\end{gather*}
+Take $\kappa>0$ small enough that the absolutely convergent sums have norm at most one. On each level at most two hats have nonzero height. The sum over a level of the absolute coefficient changes is at most $4\min(1,2^l|s-t|)$. Splitting the series at $2^l|s-t|=1$ gives a uniform H\"older bound of order $a$. We have $e_j(0)=0$, and $e_j(s)\ne0$ for $s>0$ by its level-zero coordinate. In fact $e_j(s)\in Y_0$ for all $j,s$. Put $e_0(s)=u_0$.
+
+Let $\delta_N=2^{-N-1}$ for $N\ge0$ and define
+\[
+ V_N=\{x\in S_X:e_j(t)(x)=0\text{ for all }j\ge1,\ 0\le t\le\delta_N\}.
+\]
+\begin{lemma}[Density of testing directions]\label{testdensity}
+The union $\bigcup_{N\ge0}V_N$ is norm dense in $S_X$.
+\end{lemma}
+\begin{proof}
+Fix $x\in S_X$. Approximate $x|_{Y_0}$ by a finite sum of coordinates and lift that sum to $m\in Y^*$. Extend the small error on $Y_0$ with the same norm, leaving $x=m+g+k'$ with $\|g\|$ small and $k'|_{Y_0}=0$. On each of the finitely many rows touched by $m$, the evaluation $m(e_j(t))$ equals $b_jt$ near zero. Subtract from $m$ the coordinate functional
+\[
+ \frac{b_j\delta_N}{\kappa w_{N+1}}\,u_{j,N+1,1}^*
+\]
+on each such row. For all sufficiently large $N$ it cancels the evaluation on the entire interval $[0,\delta_N]$, at a total norm cost $O(\delta_N^{1-a})$. The correction is valid throughout $[0,\delta_N]$, since $h_{N+1,1}(t)=t/\delta_N$ on this interval. Adding $k'$ and normalizing, and letting the approximation error tend to zero, gives the assertion.
+\end{proof}
+
+We now give a positive quadratic form whose kernel in one row is known exactly. Fix positive weights $\lambda_{lk}$ with sum one and let $I_{lk}$ be the closed support of $h_{lk}$. With $c_{lk}=y_{jlk}/w_l$ (for a fixed row $j\ge1$), and extending coefficients by zero outside the positive grid, define
+\begin{align*}
+ U_{lk}(y)&=w_{l+1}\left(c_{lk}-
+       \sum_m h_{lk}(m2^{-l-1})c_{l+1,m}\right),\\
+ L_j(s,y)&=\sum_{l,k}\lambda_{lk}
+       \left[U_{lk}(y)^2+\dist(s,I_{lk})^2 y_{jlk}^2\right],
+ &H_j(y)&=\sum_{l,k}\lambda_{lk}y_{jlk}^2 .
+\end{align*}
+There are at most three children in each relation; the norms of all the observables are uniformly bounded. Set $L_0=0$ and $H_0(y)=y_0^2$.
+\begin{lemma}[Exact row kernel]\label{kernel}
+For $j\ge1$, the equation $L_j(s,y)=0$ forces $c_{lk}=c h_{lk}(s)$ for one scalar $c$ when $s>0$, and all $c_{lk}=0$ when $s=0$. Conversely these arrays give zero. Adding a multiple of $e_j(s)$ leaves $L_j(s,\cdot)$ unchanged.
+\end{lemma}
+\begin{proof}
+The refinement equation is the three-term relation
+\[
+ c_{lk}=\tfrac12c_{l+1,2k-1}+c_{l+1,2k}+\tfrac12c_{l+1,2k+1},
+\]
+with zero extension outside the positive grid. At a closed-support endpoint $|2^ls-k|=1$, only one child can be within the support. Following this unique child at successively finer levels doubles its coefficient each time. Since the coefficient bound is $4\|y\|2^{al}$ with $a<1$, the endpoint coefficient must vanish. Thus if $s=0$ no positive grid node remains.
+
+For $s>0$ and sufficiently fine levels, put $a_l=\lfloor2^ls\rfloor$,
+$\theta_l=2^ls-a_l$, $A_l=c_{l,a_l}$ and $B_l=c_{l,a_l+1}$.
+Only these two nodes can have nonzero mass, with the zero-extension convention at $s=1$ and with vanishing neighboring coefficients at dyadic $s$. If $\theta_l<1/2$ the
+relations are $A_l=A_{l+1}+B_{l+1}/2$, $B_l=B_{l+1}/2$;
+otherwise $A_l=A_{l+1}/2$, $B_l=A_{l+1}/2+B_{l+1}$.
+In both cases $A_l+B_l=c$ is constant and
+$B_{l+1}-c\theta_{l+1}=2(B_l-c\theta_l)$.
+The same growth bound forces $B_l=c\theta_l$, hence
+$A_l=c(1-\theta_l)$. All coarser levels follow backwards by the
+three-term refinement. The tent identity
+$h(x)=h(2x+1)/2+h(2x)+h(2x-1)/2$, $h(x)=(1-|x|)_+$,
+also proves the converse. Each individual squared observable then vanishes on $e_j(s)$, proving translation invariance.
+\end{proof}
+\section{Translated-ball detectors and the potential}\label{sec:potential}
+For $j\ge0$ put $\rho_j=2^{-j-2}$. The test set at row $j$ and parameter $s\in[0,1]$ is
+\[
+ K_j(s)=B\cap\bigl(B+\rho_je_j(s)\bigr).
+\]
+Membership says exactly that $y\in B$ and $y-\rho_je_j(s)\in B$. This test deliberately uses the original dual norm. For $x\in V_N$ define
+\[
+ b_{j,x}(t,y)=c\,[y(x)-1-\rho_j e_j(t)(x)]_+ .
+\]
+Using the uniform H\"older estimate for the selectors and their norm bound, choose $c>0$ small enough that $0\le b_{j,x}\le1$ and $|b_{j,x}(t,y)-b_{j,x}(s,y)|\le |t-s|^a$ on $B$ uniformly in $j,x$. Each $b$ is convex and uniformly Lipschitz in $y$. Put $R_{-1}=1$, fix an integer $M\ge2/a$, and for $j\ge0$ define on $B$
+\[
+ R_j(y)=\sup_{\substack{N\ge0,\,x\in V_N\\0\le t\le1}}
+ \frac{\delta_N}{2}\left[b_{j,x}(t,y)^M-(R_{j-1}(y)-t)^2\right]_+^2 .
+\]
+\begin{lemma}[Exact detector and termination]\label{detector}
+For $y\in B$ and $j\ge0$,
+\[
+ R_j(y)=0\quad\Longleftrightarrow\quad y\in K_j(R_{j-1}(y)).
+\]
+Moreover $0\le R_0\le1/4$ and $0\le R_j\le R_{j-1}/2$ for $j\ge1$. At every $y\in\inter B$, there is a first zero among the rows.
+\end{lemma}
+\begin{proof}
+Fix $s=R_{j-1}(y)$. If $y\in K_j(s)$, $b(s,y)=0$ for every test, and the H\"older bound makes $b(t,y)^M\le |t-s|^2$. Otherwise some unit normal detects $\|y-\rho_je_j(s)\|>1$ strictly and can be approximated by one in the union of the $V_N$. Taking $t=s$ gives a positive output. For $j\ge1$, all tests with $\delta_N\ge s$ have $b(s,y)=0$ by the defining annihilations and hence every positive part for these tests vanishes. All other terms contribute at most $\delta_N/2<s/2$. Thus $0\le R_j\le R_{j-1}/2$ for $j\ge1$; $R_0\le1/4$. Every interior $y$ belongs to $K_j(s)$ for all $s$ and all sufficiently large $j$, because $\|y\|+\rho_j<1$. Hence $m=\min\{j:R_j(y)=0\}$ exists there.
+\end{proof}
+
+\subsection{Convexity with a quantitative midpoint estimate}
+For positive constants $A,\tau$ to be chosen define
+\[
+ F_0(y)=\sum_{j\ge0}\tau^j
+ \left[A(R_j+R_j^2)+L_j(R_{j-1},y)+R_j^2H_j(y)\right].
+\]
+For any fixed $A$, all bracketed summands are uniformly bounded on $B$ in view of the uniformly bounded observables and the preceding detector estimates. The supremum formula is uniformly Lipschitz in its independent scalar inputs and its physical argument on their bounded domains. Induction gives continuity of each $R_j$, and uniform convergence for $0<\tau<1$ gives continuity of $F_0$.
+
+We now prove the estimate that both establishes convexity and characterizes its equality cases. The lifting of a scalar parameter together with its square is adapted from \cite[\S4.2]{BS}; the estimates below work in our Banach-space setting. For $v,w\in B$ let $\Delta f=(f(v)+f(w))/2-f((v+w)/2)$ and $d_j=|\Delta R_j|+|\Delta(R_j^2)|$. In the detector replace $-(s-t)^2$ by $-S+2st-t^2$. With $s,S$ independent in $[0,1]$, the positive part squared is jointly convex in $(y,s,S)$. The supremum and its square remain convex, nonnegative, and uniformly Lipschitz in $s,S$. Let $s$ and $S$ at the endpoints be the values of $R_{j-1}$ and $R_{j-1}^2$. Joint convexity at their averages, followed by the Lipschitz bound when replacing these averages by their true midpoint values, gives $\Delta R_j,\Delta(R_j^2)\ge-Cd_{j-1}$; consequently
+\[
+ \Delta(R_j+R_j^2)\ge d_j-4Cd_{j-1},\qquad d_{-1}=0 .
+\]
+Likewise, $L_j(s,y)+C'(s^2-S)$ and $s^2H_j(y)+C'(s^2-S)$ are jointly convex in $(s,S,y)$ for a sufficiently large row-independent constant $C'$.  For clarity this requires no differentiability. Let $g\ge0$ be convex and 1-Lipschitz in the scalar parameter, and $\ell$ an affine observable bounded by $M_0$ in absolute value. Write $\bar g,d$ for the mean and half-difference of the two endpoint values of $g$, and $x,b$ for those of $\ell$. The exact identity
+\[
+ \tfrac12[(\bar g+d)^2(x+b)^2+(\bar g-d)^2(x-b)^2]-\bar g^2x^2
+ = (\bar g b+2dx)^2+(db)^2-3d^2x^2
+\]
+gives the joint midpoint inequality after adding $3M_0^2s^2$, since the midpoint value of $g$ is at most its endpoint mean and $|d|\le|s_1-s_2|/2$. Apply this to the distance to each interval $I_{lk}$ and to $g(s)=s$ on $[0,1]$. Summing the weights gives the stated correction and uniform scalar Lipschitz bounds; continuity upgrades midpoint convexity to convexity. Enlarging constants, the two quadratic terms in $F_0$ therefore have midpoint defects at least $-C'd_{j-1}$ and $-C'd_j$ respectively. Choose $A>C'+1$ and $0<\tau<1$ so that $A-C'-\tau(4CA+C')>0$. We obtain
+\begin{equation}\label{eq:gap}
+ \Delta F_0\ge c_1\sum_{j\ge0}\tau^j d_j,\qquad c_1>0.
+\end{equation}
+In particular $F_0$ is convex, and zero midpoint gap forces identical scalar parameters at the two endpoints and their midpoint, by the variance identity.
+
+\subsection{Quotient correction and the directed escape}\label{sec:escape}
+The quotient $Y/Y_0$ is reflexive. By Lemma~\ref{penalty} below it admits a continuous strictly convex function $\Psi$ with $0\le\Psi(v)\le\|v\|^2$ and $\Psi(0)=0$. Add $\Psi(y+Y_0)$ to $F_0$, and multiply by a small positive constant to obtain $0\le F<\varepsilon$ on $B$. At zero all the tests pass, since $\rho_j\|e_j(s)\|\le1$, and every quadratic and the quotient penalty vanish. Hence $F(0)=0$. No renorming is required. All unit balls, chords and distances continue to use the original norm.
+
+\begin{lemma}[Escape and strictness]\label{potential}
+At each $u\in\inter B$ there is a nonzero $e$ such that $F$ is constant from $u$ to the positive spherical endpoint of $u+\R e$ and its two-sided directional derivative at $u$ along $e$ is zero. Moreover if two distinct spherical points have interior midpoint, the midpoint inequality for $F$ is strict.
+\end{lemma}
+\begin{proof}
+Take the first zero $m$ from Lemma~\ref{detector}, $s_*=R_{m-1}(u)>0$ and $e=e_m(s_*)$. For $u+he\in B$, each parameter preceding row $m$ stays constant. Inductively, tests with $\delta_N\ge s_*$ annihilate $e$ when $m>0$, while the other tests are bounded by $s_*/2$ on both sides and cannot affect the old value $R_i(u)\ge s_*$. When $m=0$ there are no earlier parameters. At row $m$ all old positive parts vanish; uniform Lipschitz control of $b^M$ gives $R_m(u+he)=O(h^2)$ as $h\to0$ on both sides, and the tail is bounded by the same quantity.
+
+The physical chord interval is $[t_-,t_+]$ in the coordinate $u+te$, with $t_-<0<t_+$. Since $u\in K_m(s_*)$, the parameter $-\rho_m$ belongs to this interval; thus $t$ and $t-\rho_m$ both belong to it for every $0\le t\le t_+$. Row $m$ stays zero along the full forward segment. Earlier parameters are fixed and all later ones zero. The active-row cost is unchanged by Lemma~\ref{kernel} (or by $L_0=0$), all inactive-row coordinates are unaffected, and the quotient is unchanged. This proves flatness. For either sign near zero, the same facts for earlier rows and the $O(h^2)$ control of the remaining parameters show $F(u+he)-F(u)=O(h^2)$, by uniform scalar Lipschitz bounds and summability; the active $R_m^2H_m$ term also satisfies that estimate.
+
+Suppose now that two spherical points with interior midpoint have zero gap. The strictly convex quotient penalty puts their difference in $Y_0$. The estimate \eqref{eq:gap} fixes every $R_i$ at both endpoints and their midpoint. With parameters fixed, the remaining summands are quadratic forms with nonnegative individual gaps. Let $m$ be the first zero row of the midpoint and set $s_*=R_{m-1}$ there. For rows $i<m$, the positive factor $R_i^2$ forces the value of $H_i$ on the difference to vanish, so all those coordinates vanish. For $i>m$, vanishing of $L_i(0,\cdot)$ on the difference forces every coordinate in the row to vanish by Lemma~\ref{kernel}. At $i=m$ only the direction $e_m(s_*)$ survives. Indeed the coordinates separate $Y_0$, and the surviving array is exactly that of a multiple of $e_m(s_*)$ (including the scalar case). Both endpoints must pass $K_m(s_*)$ because $R_m=0$ at both. They are the two actual exits of this chord: a point strictly between an interior point and a further ball point is interior. The backward exit cannot pass, since $t_--\rho_m<t_-$. This proves strictness.
+\end{proof}
+
+\subsection{End of the proof of Theorem~\ref{main}}
+The function $F$ is continuous and convex on $B$, is nonnegative and strictly bounded by $\varepsilon$, and vanishes at zero. Lemma~\ref{potential} verifies properties (i) and (ii) of Proposition~\ref{transfer}. Applying the proposition gives $G$ and both Chebyshev sets, with all distances in the original norm of $X$.
+
+\section{Two class-coincidence criteria}\label{sec:class}
+\begin{corollary}\label{coincidence}
+Let $X$ be a real Banach space. 
+\begin{enumerate}
+\item[(a)] The Chebyshev sets coincide with the nonempty closed convex sets if and only if $X$ is finite dimensional, strictly convex and smooth.
+\item[(b)] The bounded Chebyshev sets coincide with the nonempty bounded closed convex sets if and only if $X$ is finite dimensional and strictly convex, and $\ext B_{X^*}$ is norm dense in $S_{X^*}$.
+\end{enumerate}
+The geometric conditions refer to the given norm.
+\end{corollary}
+\begin{proof}
+First, if the space is not reflexive, James's theorem~\cite{James} gives a norm-one functional $f$ not attaining its norm. The nonempty closed bounded convex slice $\{x:f(x)=1,\ \|x\|\le2\}$ has distance $1$ from zero but has no nearest point: scale unit vectors $x_i$ with $f(x_i)\to1$ by $1/f(x_i)$ for sufficiently large $i$. If strict convexity fails, a nontrivial segment on the unit sphere has no unique best approximant to zero. Conversely any nonempty norm-closed convex set in a reflexive strictly convex space is Chebyshev, by weak compactness of bounded minimizing sequences, weak lower semicontinuity and the strict midpoint inequality. In infinite dimension, Theorem~\ref{main} now rules out both equalities.
+
+In positive finite dimension we give the unrestricted argument. For a Chebyshev set $C$ the nearest-point map $P$ is continuous: along any convergent sequence the images are bounded, and all subsequential limits equal the unique nearest point to its limit. For $0<t<1$, $(1-t)I+tP$ is onto: the maps $T_s=(1-s)I+sP$ for $0\le s\le t$ form a proper homotopy to the identity since for fixed $c\in C$,
+$\|T_s x\|\ge(1-t)\|x\|-t\|c\|$, since $\|x-P(x)\|\le\|x-c\|$. Finite-dimensional degree is one. Write $x=T_tw$ for $x\notin C$. The segment from $w$ to $P(w)$ shows $P(w)=P(x)=p$. Setting $R=1/(1-t)$ gives $\|v+(p-y)/R\|\ge\|v\|$ for $v=x-p$ and all $y\in C$. Smoothness means that each nonzero point has a unique norming functional. In finite dimension the norm is then differentiable away from the origin. Letting $R\to\infty$ shows that the derivative at $v$ has value nonnegative on $p-y$, so the corresponding half-space contains $C$ and separates $x$. Thus $C$ is convex. If strict convexity holds but smoothness fails, choose distinct norm-one $f,g$ both norming $e\in S_X$. The set $D=\{f\ge0\}\cup\{g\ge0\}$ is nonconvex: since $(f,g):X\to\R^2$ is onto, the values $(0,-1)$ and $(-1,0)$ can be realized by two points of $D$ whose midpoint lies outside. For $x\notin D$ the distance is $d=\min(-f(x),-g(x))$, attained at $x+de$; a second minimizer must norm $f$ or $g$ in the same direction and strict convexity makes that direction $e$. This supplies the unrestricted converse. This finite criterion is classical; see Vlasov~\cite{Vlasov}.
+
+For bounded sets in positive finite dimension apply Tsar'kov's theorem~\cite{Tsarkov} (see also \cite[p.~27]{AT}): every bounded Chebyshev set is convex if and only if the extreme points of the dual ball are dense in its sphere. Combine with the preceding reverse inclusion, keeping strict convexity as a separate requirement. For the zero-dimensional space both coincidences hold directly, with the indicated sphere conditions vacuous.
+\end{proof}
+
+
+The corollary concerns two-sided equality. The finite-dimensional ingredients were known: the unrestricted criterion is classical, and the bounded criterion is the theorem of Tsar'kov together with the reverse projection implication for strictly convex spaces. The infinite-dimensional exclusion in both parts follows from Theorem~\ref{main}. Outside the reflexive strictly convex class this does not settle the infinite-dimensional one-sided convexity question. In the finite-dimensional one-sided problem (which does not assume strict convexity of the space), Alimov, Ryutin and Tsar'kov~\cite[Theorem 1.1]{ART} recently proved the Berdyshev--Br\o ndsted--Brown criterion: every Chebyshev set is convex precisely when every exposed point of the primal unit ball is smooth. This is distinct from the two-sided class coincidence addressed here, whose reverse inclusion requires strict convexity.
+
+\begin{remark}[The two finite criteria really differ]
+The boundedness convention in \cite[\S1]{ES} is significant: their Theorem 2 stated a smoothness necessity for bounded class coincidence. The later criterion \cite{Tsarkov} distinguishes the bounded problem from the unrestricted one. Here is an illustrative norm showing that strict convexity and density of dual extreme points need not imply smoothness of the primal norm.
+
+Define $K^*\subset\R^3$ as the sublevel set $\{(x,y,z):H(x,y,z)\le1\}$, where
+\[
+ H(x,y,z)=x^2(1+y^2)+z^2+256\bigl(|y|-1/4\bigr)_+^4.
+\]
+Its sublevel lies in $|y|\le1/2$. With $\phi(y)=256(|y|-1/4)_+^4$ the $(x,y)$ Hessian block on this slab has leading entry $2(1+y^2)$ and determinant
+\[
+ 4x^2(1-3y^2)+2(1+y^2)\phi''(y)\ge0.
+\]
+The $z$ block has entry $2$. Hence $K^*$ is convex; it is compact, centrally symmetric, and contains zero in its interior. Its boundary is regular and differentiable: if both $x=z=0$ on the level $H=1$, then $|y|=1/2$ and $\phi'(y)\ne0$; otherwise either $H_x$ or $H_z$ is nonzero. Each boundary point has a unique supporting hyperplane, so the polar unit ball $K$ defines a strictly convex primal norm. But $K^*$ contains the segment $\{(0,y,1):|y|\le1/4\}$ in its boundary, so the primal norm is not smooth. Points of $\partial K^*$ with $x\ne0$ are dense (radially normalize arbitrarily close perturbations) and the Hessian of $H$ is positive definite there. The supporting plane at each such point exposes that point: any other point in the supporting face would yield a nontrivial boundary segment through it, contradicting the locally positive definite Hessian. Thus the extreme points of $K^*$ are dense on the sphere, and the norm satisfies part (b), but not part (a), of Corollary~\ref{coincidence}.
+\end{remark}
+
+
+
+\appendix
+\section{A strictly convex penalty on an arbitrary reflexive space}\label{app:penalty}
+\begin{lemma}\label{penalty}
+Every real reflexive Banach space $E$ admits a continuous strictly convex
+function $\Psi:E\to\mathrm R$ such that $0\le\Psi(x)\le\|x\|^2$.
+In particular $\Psi(0)=0$.
+\end{lemma}
+\begin{proof}
+We give the construction because this is the only auxiliary strict convexity
+required in the paper. It uses the usual mutually norming subspace method
+for reflexive spaces and works with the given norm throughout. Troyanski's
+stronger locally uniformly convex renorming theorem~\cite{Troy} is not needed.
+
+First consider closed subspaces $V\subset E$, $W\subset E^*$ that norm
+one another, meaning
+\[
+ \|v\|=\sup_{f\in B_W}f(v),\qquad
+ \|f\|=\sup_{v\in B_V}f(v).
+\]
+For each $x\in E$ there is a unique $v\in V$ with $\|v\|\le\|x\|$
+and $f(v)=f(x)$ for all $f\in W$. Indeed, for any finite list
+$f_1,\ldots,f_l\in W$, the evaluation image of $\|x\|B_V$ is compact
+and convex, by reflexivity. If $(f_1(x),\ldots,f_l(x))$ were outside this
+image, finite-dimensional separation would give a linear combination
+$f\in W$ with $f(x)>\|x\|\sup_{u\in B_V} f(u)=\|x\|\|f\|$, impossible.
+The finite intersection property in the weakly compact ball yields $v$.
+Uniqueness follows because $W$ norms $V$. Thus $P_{V,W}:x\mapsto v$ is a
+linear projection of norm at most one. If both entries in one norming pair
+are contained in those of another, then the corresponding projections
+satisfy $P_1P_2=P_2P_1=P_1$.
+
+Given sets of density at most an infinite cardinal $\mu$ in $E$ and $E^*$,
+they can be included in such a pair of density at most $\mu$:
+take closed spans, adjoin unit normers in $E^*$ for a dense subset of the
+first span's sphere and unit vectors in $E$ approximately norming a dense
+subset of the second span's sphere, for every positive rational accuracy.
+Repeat countably many times and take closed spans. The limiting spaces
+norm each other. The cardinal bound follows because only $\mu\cdot\aleph_0$
+vectors have been adjoined.
+
+Now argue by induction on the density cardinal of $E$. In the separable
+case choose countably many unit functionals $f_n$ that separate points
+(by taking normers of a dense subset of the unit sphere).
+Then $\sum_{n\ge1}2^{-n} f_n(x)^2$ has the desired properties.
+The zero space is immediate. For an uncountable density $\kappa$,
+regard it as its initial ordinal and enumerate a dense subset of $E$ by
+$(x_\alpha)_{\alpha<\kappa}$. Starting with the zero pair, construct
+nested mutually norming pairs $(V_\alpha,W_\alpha)$ for
+$0\le\alpha\le\kappa$. At successor stages adjoin $x_\alpha$ and use the
+preceding countable construction. At limit stages take closures of unions.
+For $\alpha<\kappa$ both densities are at most
+$\max(\aleph_0,|\alpha|)$; this also holds when $\kappa$ is singular.
+At the last stage $V_\kappa=E$. Write $P_\alpha$ for the associated projections,
+so $P_0=0$, $P_\kappa=I$.
+
+At each limit ordinal $\lambda$, $P_\alpha x\to P_\lambda x$ in norm as
+$\alpha\uparrow\lambda$: approximate $P_\lambda x$ by some vector in an
+earlier $V_\beta$ and use $P_\alpha P_\lambda=P_\alpha$, $\|P_\alpha\|\le1$.
+Set $D_\alpha=P_{\alpha+1}-P_\alpha$. Each is a projection of norm at most
+two onto a closed reflexive subspace $E_\alpha$ contained in $V_{\alpha+1}$. The density of $E_\alpha$ is less than $\kappa$ (subspaces of metric spaces inherit this density bound).
+For each $x$ and $t>0$ only finitely many $\alpha$ satisfy
+$\|D_\alpha x\|\ge t$: otherwise choose a strictly increasing sequence
+of such indices; the norm convergence at its limiting ordinal gives a
+contradiction. The family separates points, since $D_\alpha x=0$ for all
+$\alpha$ implies $P_\alpha x=0$ by transfinite induction including limit
+stages, and hence $x=0$.
+
+By the density induction each $E_\alpha$ has a penalty $\Psi_\alpha$ as
+in the statement. Let $q_\alpha(x)=\Psi_\alpha(D_\alpha x)$ and, for
+integers $k\ge1$, put
+\[
+ S_k(x)=\sup_{|A|\le k}\sum_{\alpha\in A}q_\alpha(x),\qquad
+ \Psi(x)=\frac14\sum_{k\ge1}\frac{2^{-k}}{k+1}S_k(x),
+\]
+where $A$ ranges over finite subsets of the ordinal index set. This is a
+nonnegative convex function bounded by $\|x\|^2$, since $S_k(x)\le4k\|x\|^2$.
+It is continuous: a convex function $0\le g(x)\le\|x\|^2$ is locally Lipschitz.
+For $x,z$ in a ball of radius $r>0$ with $0<\|z-x\|<r$, extend the line
+from $x$ through $z$ to distance $r$ from $x$; convexity and the bound on
+the radius-$2r$ ball give $g(z)-g(x)\le4r\|z-x\|$. Interchange $x,z$.
+
+It remains to prove strictness. For any nonnegative family $q=(q_i)$
+with finite positive superlevel sets, write $S_k(q)=\sup_{|A|\le k}\sum_A q_i$.
+For $t>0$, $E_t=\{i:q_i\ge t\}$, the elementary threshold estimate is
+\[
+ S_k(q)\le \sum_{E_t}q_i+(k-|E_t|)t .
+\]
+Indeed each sum is at most $kt+\sum_{i\in E_t}(q_i-t)$. Equality holds
+when $k=|E_t|$ by choosing $A=E_t$.
+
+Suppose equality holds in the midpoint inequality for $\Psi$, at
+$x,z$ with midpoint $h$. By positivity of the weights every $S_k$ has
+zero midpoint gap. Put $a_i=q_i(x)$, $b_i=q_i(z)$, $c_i=q_i(h)$.
+They are nonnegative, and $c_i\le(a_i+b_i)/2$. The positive superlevel
+sets of $c$ are finite because $q_i(h)\le\|D_i h\|^2$.
+If $c_i>0$, use $t=c_i$ and $k=|E_t|$. Equality for $S_k$ and the
+threshold formula force
+$\sum_{E_t}c_j=\sum_{E_t}(a_j+b_j)/2$: the latter is at least the former
+and at most the common midpoint value. Every summand has nonnegative
+gap, so $c_i=(a_i+b_i)/2$. Strictness on that block yields
+$D_i x=D_i z$ and $a_i=b_i=c_i$.
+
+If some $c_i=0$ but, say, $a_i>0$, take $t=a_i/2$, $k=|E_t|+1$.
+On $E_t$ the three families agree, whereas using $E_t\cup\{i\}$ yields
+$S_k(a)\ge\sum_{E_t}c_j+a_i>S_k(c)$. Also $S_k(b)\ge S_k(c)$, since
+$b_j\ge c_j$ everywhere (equality on all positive midpoint blocks; nonnegativity on the others). This contradicts zero midpoint gap. The same
+argument applies if $b_i>0$. Consequently $c_i=(a_i+b_i)/2$ also on
+zero midpoint blocks, and their strict convexity again gives
+$D_i x=D_i z$. Since the $D_i$ separate points, $x=z$.
+This completes the density induction.
+\end{proof}
+
+
+
+\section*{AI use declaration}
+Generative artificial intelligence was used substantively in developing the mathematical ideas and proofs in this work: the projection argument in Section~\ref{sec:transfer}, the dyadic selector and kernel in Section~\ref{selectors}, the translated-ball detector and convex potential in Section~\ref{sec:potential}, and the quotient penalty in Appendix~\ref{app:penalty}. AI tools also assisted the exploration of the class-coincidence criteria in Section~\ref{sec:class}, preparation of the Lean formalization, and drafting and revision of the manuscript.
+
+\section*{Formalization and reproducibility}
+The accompanying Lean 4 source archive contains an end-to-end formalization of the existence assertion of Theorem~\ref{main}. Its original-norm endpoint is
+\begin{center}
+\small\texttt{Chebyshev.DualToWall.}\linebreak
+\texttt{given\_norm\_Chebyshev\_cavern}
+\end{center}
+in \texttt{CavernOriginal.lean}. The supplied historical compiler log records successful compilation under Lean 4.34.1 with exactly the following axioms:\par\medskip\centerline{\small\texttt{propext, Classical.choice, Quot.sound}}\medskip\noindent The archive contains the 32 local modules, build order, pinned Mathlib revision and recorded logs. This report describes the archived successful build, not a new compilation of the formalization at the time of manuscript revision. Corollary~\ref{coincidence}, which uses classical finite-dimensional results, and the illustrative example are not claimed to be separately formalized. No claim of external peer review is made.
+
+\begin{thebibliography}{99}
+
+\bibitem{ART}
+A.~R.~Alimov, K.~S.~Ryutin and I.~G.~Tsar'kov,
+\emph{Finite-dimensional spaces where each Chebyshev set is convex},
+preprint, 23 December 2026,
+\href{https://arxiv.org/abs/2612.39305v1}{arXiv:2612.39305v1}.
+
+\bibitem{AT}
+A.~R.~Alimov and I.~G.~Tsar'kov,
+\emph{Connectedness and solarity in problems of best and near-best approximation},
+Russian Math. Surveys \textbf{71} (2016), no.~1, 1--77.
+\href{https://doi.org/10.1070/RM9698}{DOI: 10.1070/RM9698}.
+
+\bibitem{Bal}
+V.~S.~Balaganskii,
+\emph{On approximation properties of sets with convex complement},
+Mat. Zametki \textbf{57} (1995), no.~1, 20--29 (Russian);
+English translation, Math. Notes \textbf{57} (1995), 15--20.
+\href{https://doi.org/10.1007/BF02309389}{DOI: 10.1007/BF02309389}.
+
+\bibitem{BS}
+I.~Bardamov and Y.~Skvortsov,
+\emph{Nonconvex Chebyshev sets in real Hilbert spaces},
+preprint, arXiv:2612.13653v1, 8 December 2026.
+\href{https://arxiv.org/abs/2612.13653v1}{arXiv:2612.13653v1}.
+
+\bibitem{Bor}
+J.~M.~Borwein,
+\emph{Proximality and Chebyshev sets},
+author's lecture notes, Prague Spring School in Analysis, 2006.
+\href{https://carmamaths.org/resources/jon/cheb.pdf}{Author's manuscript}.
+
+\bibitem{ES}
+N.~V.~Efimov and S.~B.~Stechkin,
+\emph{Some properties of Chebyshev sets},
+Dokl. Akad. Nauk SSSR \textbf{118} (1958), no.~1, 17--19 (Russian).
+\href{https://www.mathnet.ru/eng/dan22637}{Math-Net.Ru record}.
+
+\bibitem{FM}
+J.~Fletcher and W.~B.~Moors,
+\emph{Chebyshev sets},
+J. Aust. Math. Soc. \textbf{98} (2015), no.~2, 161--231.
+\href{https://doi.org/10.1017/S1446788714000561}{DOI: 10.1017/S1446788714000561}.
+
+\bibitem{James}
+R.~C.~James,
+\emph{Characterizations of reflexivity},
+Studia Math. \textbf{23} (1964), 205--216.
+\href{https://doi.org/10.4064/sm-23-3-205-216}{DOI: 10.4064/sm-23-3-205-216}.
+
+\bibitem{Troy}
+S.~Troyanski,
+\emph{On locally uniformly convex and differentiable norms in certain non-separable Banach spaces},
+Studia Math. \textbf{37} (1971), 173--180.
+\href{https://doi.org/10.4064/sm-37-2-173-180}{DOI: 10.4064/sm-37-2-173-180}.
+
+\bibitem{Tsarkov}
+I.~G.~Tsar'kov,
+\emph{Bounded Chebyshev sets in finite-dimensional Banach spaces},
+Mat. Zametki \textbf{36} (1984), no.~1, 73--87 (Russian);
+English translation, Math. Notes \textbf{36} (1984), 530--537.
+\href{https://doi.org/10.1007/BF01139554}{DOI: 10.1007/BF01139554}.
+\href{https://www.mathnet.ru/eng/mzm5843}{Math-Net.Ru record}.
+
+\bibitem{Vlasov}
+L.~P.~Vlasov,
+\emph{Approximative properties of sets in normed linear spaces},
+Russian Math. Surveys \textbf{28} (1973), no.~6, 1--66.
+\href{https://doi.org/10.1070/RM1973v028n06ABEH001624}{DOI: 10.1070/RM1973v028n06ABEH001624}.
+\end{thebibliography}
+
+\end{document}
