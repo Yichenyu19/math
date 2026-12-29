@@ -1,0 +1,290 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Geom}{\operatorname{Geom}}
+\newcommand{\calL}{\mathcal L}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\Ups}{\Upsilon_2}
+\newcommand{\dom}{\succeq_{\mathrm{st}}}
+\hypersetup{pdftitle={The sharp order of the critical density of planar activated random walk at small sleep rate},pdfauthor={Zhen Wang}}
+\title[Sharp planar low-sleep critical density]{The sharp order of the critical density of planar activated random walk at small sleep rate}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60K35, 60J10, 82C22}
+\keywords{activated random walk, critical density, dormitory hierarchy, geometric domination, planar recurrence}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+For simple symmetric nearest-neighbor activated random walk on the square lattice, we prove that its critical density at sleep rate $\lambda$ is at most $C\lambda\log(1/\lambda)$ as $\lambda\downarrow0$. Together with the lower bound of Kaufman and Meisel, this gives the sharp order $\lambda\log(1/\lambda)$, the order anticipated by Asselah, Forien and Gaudillière. We use their comparison and hierarchical dormitory machinery, initializing it with large bounded-diameter clusters and analyzing the renewal of a distinguished particle at the base level. The hierarchy incurs an additive $o(1)$ loss in the activity exponent per vertex; the resulting exponent exceeds the entropy of candidate settlement sets at the stated density. We do not identify a leading asymptotic constant.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+An activated random walk is an interacting particle system with active and sleeping particles. Active particles perform continuous-time independent nearest-neighbor random walks at rate one, attempt sleep at rate $\lambda$ when alone, and immediately awaken sleeping particles at sites they visit. We consider the simple symmetric kernel on $\Z^2$, with independent Poisson initial occupations of mean~$\rho$ and all particles initially active. Denote by $\rho_c(\Z^2,\lambda)$ the critical density for fixation in this model, in the convention of \cite{AFG}.
+
+Asselah, Forien and Gaudillière \cite[Theorem 1.2]{AFG} proved in dimension two that
+\[
+ \rho_c(\Z^2,\lambda)\leq \lambda\bigl(\log(1/\lambda)\bigr)^a
+\]
+for some $a>0$ and all sufficiently small positive $\lambda$. They described the expected order $\lambda\log(1/\lambda)$ in their discussion of the small-sleep regime \cite[Section 1.3]{AFG}. Kaufman and Meisel \cite[Theorem 3(i), Lemma 4]{KM} established the matching lower bound of this predicted order and explicitly identified the remaining planar logarithmic gap in \cite[Section 1.2.1]{KM}. Here we close that gap.
+\begin{theorem}\label{thm:main}
+There exist absolute constants $C<\infty$ and $\lambda_0>0$ such that
+\[
+ \rho_c(\Z^2,\lambda) < C\lambda\log(1/\lambda)
+ \qquad(0<\lambda<\lambda_0).
+\]
+Consequently there are absolute constants $0<c<C<\infty$ for which
+\[
+ c\lambda\log(1/\lambda)\leq \rho_c(\Z^2,\lambda)
+ < C\lambda\log(1/\lambda)
+\]
+for all sufficiently small positive $\lambda$.
+\end{theorem}
+The lower estimate is entirely due to Kaufman and Meisel; only the upper estimate is proved here. The theorem concerns the order as $\lambda\downarrow0$, not the precise leading constant, other jump kernels, or the high-sleep regime.
+
+The proof modifies the base initialization and the analysis of base-level activity in the existing hierarchy of \cite{AFG}. Rather than start from singleton dormitories, we partition any candidate settlement set into clusters of size at least of order $\log^2(1/\lambda)$ and diameter of order $1/\lambda$, at negligible relative density cost. The root in one such cluster can be awakened with conditional probability at least a constant times $1/\log(1/\lambda)$ per elementary toppling whenever it is asleep and other particles are active. A renewal bound then converts the existing geometric return estimate into a geometric bound on the number of sleeps of the root, with a loss in the exponent per vertex bounded by one. These changes permit application of the existing multilevel induction with summable losses totaling $o(1)$. In particular the final exponent retains, with bounded additive error, both the leading $\log(1/\lambda)$ term and the correction $-\log\log(1/\lambda)$ needed in the entropy comparison.
+
+\section{The dormitory comparison and induction}\label{sec:tools}
+We use explicitly the dormitory process of \cite[Sections 2.3--2.6]{AFG}, which suppresses certain wakes of the original process and works with random-walk return loops on $\Z_n^2=(\Z/n\Z)^2$. The following statements, including lemma numbers, refer to the published version and its corresponding preprint revision specified in the bibliography. We record only the ingredients invoked below; the construction at levels above the base level is unchanged from that reference.
+
+Write $X\dom Y$ for first-order stochastic domination and let $\Geom(p)$ have support $\{1,2,\ldots\}$ and tail probability $(1-p)^{k-1}$ at $k$. Let $\Ups(R)$ be the excursion-probability infimum in \cite[Lemma 2.5]{AFG}, taken over finite square tori and over distinct pairs of sites at distance at most $R$. There is an absolute $K>0$ such that
+\begin{equation}\label{eq:rec}
+ \Ups(R)\geq \frac{K}{\log R}\qquad(R\geq3).
+\end{equation}
+
+\subsection{Hierarchies}
+The hierarchy in \cite{AFG} starts with a subset $A_0$ of a candidate settling set $A\subseteq\Z_n^2$ and a partition $\calC_0$ of $A_0$ into base clusters. Its quantitative size parameter is $v>1$, and its distance parameters are integers $D_j=6^jD_0$. We invoke their Lemma~5.1: if each base cluster has cardinality at least $v$ and is $\lfloor D_0/(12v)\rfloor$-connected, and
+\begin{equation}\label{eq:hier-criterion}
+ |A_0|\geq 8v(6n/D_0)^2,
+\end{equation}
+then the partition extends to a hierarchy ending in a single cluster $A_J$, with
+\begin{equation}\label{eq:hier-loss}
+ |A_J|\geq |A_0|-4v(6n/D_0)^2 .
+\end{equation}
+Here $s$-connected means connected in the graph joining cluster vertices at mutual distance at most $s$. Our sets will satisfy the hypotheses with strict size inequalities.
+
+Every cluster $C$ at every level has a distinguished vertex, chosen according to the hierarchy construction. In a base cluster $C$, the modified process always chooses the distinguished vertex $x_C^*$ when it is active. When an active vertex is selected, it either sleeps with probability $\lambda/(1+\lambda)$ or performs a random-walk loop with probability $1/(1+\lambda)$. The loop begins at that vertex and stops at its first return. Its independent color $j\geq0$ has probability $2^{-j-1}$. With the waking permissions of \cite[(2.5)]{AFG}, every vertex of $C$ visited by a loop from a nondistinguished vertex of $C$ may be awakened, whereas loops from $x_C^*$ do not awaken vertices of $C$. Subsequent base topplings use fresh independent instruction stacks. Only the activity in $C$ is relevant to this base stabilization. We use these precise permissions, rather than a comparison for an arbitrary choice of modified evolution.
+
+\subsection{The base-cluster return estimate}
+Let $r\geq1$, $0<\beta<1$, $\alpha>0$. Suppose every base cluster satisfies $|C\cap B(x,4r)|\geq v$ for all $x\in C$, and
+\begin{equation}\label{eq:base-condition}
+ \lambda(e^\alpha-1)
+ \leq \Ups(16r)\bigl(1-e^{\alpha(1-(1-\beta)v)}\bigr).
+\end{equation}
+In a fixed base cluster of size $m$, write $R$ for the current active set in $C$ and
+\[
+ \mathcal B=\{R:\ |R|>\beta m\}.
+\]
+Lemma~6.2 of \cite{AFG} provides a deterministic root-priority base toppling procedure for which the number of visits to $\mathcal B$, counted as one plus the number of returns from outside $\mathcal B$, dominates
+\begin{equation}\label{eq:base-geom}
+ \Geom(g_m),\qquad g_m=e^{-\alpha\lfloor\beta m\rfloor}.
+\end{equation}
+Importantly, the proof of that lemma gives the same bound for one plus the subsequent number of returns started from any deterministic exit-boundary state with $\lfloor\beta m\rfloor$ active vertices and the distinguished vertex asleep. Indeed the supermartingale estimate in their proof starts from precisely such an arbitrary boundary state. Thus the bound can be used conditionally at each successive exit time by the Markov property. Exits occur by a sleep instruction; the root is asleep at the exit, since it has priority and its own loops do not wake any part of $C$.
+
+Let $S(C)$ count the sleeps at the root before base stabilization, and let $\calL(C,0)$ count its color-zero loops. Lemmas~2.3 and 2.4 of \cite{AFG} give
+\begin{equation}\label{eq:compound}
+ \calL(C,0)\stackrel{d}{=}\sum_{i=1}^{S(C)}(X_i-1),
+ \qquad X_i\text{ iid }\Geom(b),\quad
+ b=\frac{2\lambda}{1+2\lambda},
+\end{equation}
+with $(X_i)$ independent of $S(C)$. This independence is part of their construction: the loops of the distinguished vertex do not modify its own base-cluster activity. In particular, if $S(C)\dom\Geom(\delta)$, then
+\begin{equation}\label{eq:compound-dom}
+ 1+\calL(C,0)\dom
+ \Geom\!\left(\frac{b\delta}{1-b+b\delta}\right).
+\end{equation}
+No independence of the successive root-waking events will be needed.
+
+\subsection{Multilevel activity and entropy}
+For the prescribed hierarchical stabilization of \cite{AFG}, let $\calL(C,j)$ count the level-$j$ loops as in that reference, and let
+\begin{equation}\label{eq:Pj}
+ \mathcal P_j:\quad
+ 1+\calL(C,j)\dom\Geom(e^{-\alpha_j |C|})
+ \quad\text{for all }C\in\calC_j.
+\end{equation}
+By \cite[Lemma 3.1]{AFG}, if $(\alpha_j)_{j\geq0}$ is positive and
+\begin{equation}\label{eq:induction}
+ \frac{4v(1+\lambda)2^{3j/2}}
+ {(1-e^{-\alpha_jv})\Ups(D_j)}
+ \leq \exp\bigl((\alpha_j-\alpha_{j+1})2^{j/2}v\bigr),
+\end{equation}
+then $\mathcal P_j$ propagates to $\mathcal P_{j+1}$. Write $H(A_J)$ for the total number of sleeps and loops used to stabilize the final cluster in their comparison process. It satisfies $H(A_J)\geq 1+\calL(A_J,J)$; there is at least one sleep because the final cluster is nonempty.
+
+Finally, for $0<\mu<1$ put
+\[
+ \psi(\mu)=-\mu\log\mu-(1-\mu)\log(1-\mu).
+\]
+The entropy criterion of \cite[Lemma 2.2]{AFG} asserts that if there is a fixed $\kappa>\psi(\mu)$ such that for every sufficiently large $n$ and every $A\subseteq \Z_n^2$ of size $\lceil\mu n^2\rceil$ one has a hierarchy and admissible procedures with
+\begin{equation}\label{eq:entropy}
+ H(A_J)\dom\Geom(e^{-\kappa n^2}),
+\end{equation}
+then $\mu>\rho_c(\Z^2,\lambda)$. This criterion incorporates the comparison to actual activated random walk and the union over settling sets. In particular the suppressed-wake process is used only through this comparison.
+
+\section{Initialization by large clusters}\label{sec:init}
+Put $L=\log(1/\lambda)$ and assume $L$ is large. Take
+\begin{equation}\label{eq:scales}
+ v=\lceil L^2\rceil,\qquad r=\lceil\lambda^{-1}\rceil,
+ \qquad D_0=24vr,\qquad D_j=6^jD_0.
+\end{equation}
+We will prove that the density $\mu=C_*\lambda L$ exceeds the critical density, where $C_*$ is a sufficiently large absolute constant, chosen at the end.
+
+For every $n\geq r$, partition the coordinate square of the torus into boxes with integer side lengths at most $r$. There are at most $(n/r+1)^2\leq4n^2/r^2$ boxes. Given any $A$ of the required size, retain its intersection with a box as a whole base cluster exactly when that intersection has more than $v$ vertices. Discard all remaining intersections. Denote the resulting union by $A_0$. Then
+\[
+ |A_0|\geq (\mu-4v/r^2)n^2.
+\]
+Every retained cluster has diameter at most $2r$, so is $\lfloor D_0/(12v)\rfloor=2r$-connected. For every $x$ in it, its entire vertex set lies in $B(x,4r)$.
+
+Since $v/r^2=O(\lambda^2L^2)$, the hierarchy condition \eqref{eq:hier-criterion} holds for sufficiently small $\lambda$, uniformly over $n\geq r$ and the choice of $A$: its right side is $n^2/(2vr^2)$. The loss in \eqref{eq:hier-loss} is $n^2/(4vr^2)$. In particular the final single cluster satisfies
+\begin{equation}\label{eq:mass}
+ |A_J|\geq(\mu-w_\lambda)n^2,\qquad
+ w_\lambda=\frac{4v}{r^2}+\frac1{4vr^2}
+ =O(\lambda^2L^2).
+\end{equation}
+This construction uses no assumption that the candidate set is spatially homogeneous. All constants are independent of the finite torus after $\lambda$ is fixed.
+
+\section{An improved base exponent}\label{sec:base}
+Choose a positive constant $C_0$ so large that $e^{-C_0}<K/4$, and put
+\[
+ \alpha=L-\log L-C_0,\qquad
+ \beta=1-2/v.
+\]
+Both satisfy the required ranges for large $L$. The left side of \eqref{eq:base-condition} is at most $e^{-C_0}/L$, whereas the right side, using $(1-\beta)v=2$ and \eqref{eq:rec}, is at least $K/(4L)$ for large $L$ because $\log(16r)=L+O(1)$. Thus \eqref{eq:base-geom} is available for all our base clusters.
+
+\begin{proposition}\label{prop:base}
+For all sufficiently large $L$, every base cluster $C$ from Section~\ref{sec:init} satisfies
+\[
+ 1+\calL(C,0)\dom\Geom\!\left(e^{-(\alpha-1)|C|}\right).
+\]
+\end{proposition}
+\begin{proof}
+Fix one such cluster of size $m>v$ and the base toppling procedure of Lemma~6.2 in \cite{AFG}. Work first from any deterministic exit-boundary state, so the root is asleep and $\lfloor\beta m\rfloor$ particles are active. Let $T_{\rm s}$ be the first time of full stabilization, $T_*$ the first awakening time of the root, and $T_{\mathcal B}^{t}$ the next visit to $\mathcal B$ strictly after time $t$, with value $\infty$ if there is none. Time here counts elementary topplings. The empty state is absorbing. Stabilization is almost sure since from every nonempty state the conditional probability of successive sleeps until stabilization within $m$ steps is at least $(\lambda/(1+\lambda))^m>0$.
+
+Whenever the root is asleep and at least one other particle is active, the next toppling is at a nondistinguished vertex. Its conditional probability of awakening the root is at least
+\[
+ \frac{\Ups(2r)}{1+\lambda}\geq \frac{c_2}{L}
+\]
+for some fixed $c_2>0$: the cluster diameter is at most $2r$, and a nondistinguished loop has permission to wake each base vertex it visits. This estimate is conditional on the full past and requires no independence among individual visits or successive awakening trials.
+
+With $K_1$ chosen so that $K_1c_2\geq2$, define
+\[
+ t_0=\lceil K_1\alpha mL\rceil .
+\]
+The events of no awakening and no stabilization up to a given time are decreasing in that time. Applying the conditional wake estimate at each step gives
+\begin{equation}\label{eq:wake}
+ \PP(T_*>t_0,\ T_{\rm s}>t_0)
+ \leq (1-c_2/L)^{t_0}\leq e^{-2\alpha m}.
+\end{equation}
+
+Adapt the renewal scheme of \cite[Section 6.3]{AFG} by taking the event
+\[
+ E=\{T_*\leq t_0,\ T_{\mathcal B}^{T_*}<T_{\rm s}\}.
+\]
+Its complement is contained in the union of the following three events:
+\[
+ \{T_{\rm s}\leq t_0\},\qquad
+ \{T_*>t_0,\ T_{\rm s}>t_0\},\qquad
+ \{T_{\mathcal B}^{t_0}=\infty,\ T_{\rm s}>t_0\}.
+\]
+In fact on the complement, if $T_{\rm s}>t_0$ and $T_*\leq t_0$, no visit after $t_0$ can occur, since such a visit before stabilization would certify $E$. On the first and third events, one plus the total number of returns to $\mathcal B$ is at most $t_0+2$. The exit-boundary version of \eqref{eq:base-geom}, together with $\PP(\Geom(g)\leq k)\leq kg$ for $k\geq1$, and \eqref{eq:wake}, therefore gives
+\begin{equation}\label{eq:renewal}
+ \PP(E^c)\leq 2(t_0+2)e^{-\alpha\lfloor\beta m\rfloor}
+                +e^{-2\alpha m}.
+\end{equation}
+This bound holds uniformly in the exit-boundary state.
+
+We next count root sleeps from the fully active initialization. The initial exit from $\mathcal B$ occurs almost surely, with the root asleep and at least one root sleep already counted. From that exit-boundary state run the experiment defining $E$. On success, the root has awakened and $\mathcal B$ has been visited subsequently. Stop at the first exit from $\mathcal B$ after that visit; this is finite almost surely. The root has slept at least once after its awakening before this new boundary is reached, since the root is asleep at every exit. More precisely, stop the experiment at $T_{\rm s}$ on failure, or at the indicated new exit on success. This is a stopping time: the condition on the awakening time is decided at that awakening, a subsequent visit certifies success immediately, and failure is resolved by stabilization if no qualifying visit occurs. At a successful new boundary, repeat with fresh instructions. The Markov property and the uniform bound \eqref{eq:renewal} imply inductively that the probability of at least $k-1$ successful renewals is at least $(1-\delta_m)^{k-1}$, where
+\[
+ \delta_m=2(t_0+2)e^{-\alpha\lfloor\beta m\rfloor}
+              +e^{-2\alpha m}.
+\]
+Each successful segment pays at least one root sleep, in addition to the initial one. Hence $S(C)\dom\Geom(\delta_m)$ whenever $\delta_m\leq1$. This is a uniform conditional-renewal argument, not an assumption that the experiments are independent.
+
+To bound the parameter, use $\alpha\leq L$, $1-\beta=2/v$ and $\lfloor\beta m\rfloor\geq\beta m-1$. Since $t_0\leq K_2mL^2$ for a constant $K_2$ and $L$ large,
+\begin{align*}
+ \log(\delta_m)+\alpha m
+ &\leq \frac{2\alpha m}{v}+\alpha+\log(2(t_0+2)+1),\\
+ \frac{\log(\delta_m)+\alpha m}{m}
+ &\leq \frac{3}{L}
+       +O\!\left(\frac{\log L}{L^2}\right)<1
+\end{align*}
+uniformly for $m>v$. For the logarithmic term use that $(\log m)/m$ decreases for $m\geq L^2$ when $L$ is large. It follows that $0<\delta_m\leq e^{-(\alpha-1)m}<1$ for all our clusters.
+
+Now \eqref{eq:compound-dom} bounds the geometric parameter for $1+\calL(C,0)$ by
+\[
+ \frac{b\delta_m}{1-b+b\delta_m}
+ \leq \frac{b}{1-b}\delta_m
+ =2\lambda\delta_m
+ \leq\delta_m
+\]
+when $\lambda\leq1/2$. The smaller-parameter geometric law dominates the larger-parameter one. This proves the proposition.
+\end{proof}
+
+\section{Summable hierarchical losses and the entropy margin}
+Set $\alpha_0=\alpha-1$, and define
+\begin{equation}\label{eq:losses}
+ \alpha_j-\alpha_{j+1}
+ =\frac{K_3(\log v+\log L+j+1)}{v2^{j/2}}
+ \qquad(j\geq0).
+\end{equation}
+Here $K_3$ is a fixed positive constant to be chosen. For every fixed $K_3$ the losses sum to $O(\log L/L^2)=o(1)$. In particular for sufficiently large $L$ all $\alpha_j\geq\alpha_0-1>1$, so $1-e^{-\alpha_jv}\geq1/2$. Also, by \eqref{eq:scales},
+\[
+ \log D_j=\log(24vr)+j\log6\leq C_1(L+j+1)
+\]
+with an absolute $C_1$. By \eqref{eq:rec}, the logarithm of the left side of \eqref{eq:induction} is at most
+\begin{align*}
+ &\log(4v(1+\lambda))+\tfrac32j\log 2+\log 2
+      +\log(\log D_j/K)\\
+ &\hspace{3em}\leq K_4(\log v+\log L+j+1),
+\end{align*}
+uniformly for $j\geq0$ with an absolute $K_4$. Choose $K_3\geq K_4$, and then take $L$ sufficiently large for the preceding positivity and denominator estimates. Equation \eqref{eq:losses} now ensures exactly \eqref{eq:induction}. There is no extra loss depending on the number of hierarchy levels.
+
+Proposition~\ref{prop:base} proves $\mathcal P_0$; the cited multilevel induction proves $\mathcal P_j$ up to the final cluster, for every candidate settling set. With
+\[
+ \alpha_\infty=\inf_j\alpha_j\geq L-\log L-C_0-2
+\]
+and \eqref{eq:mass}, we obtain
+\[
+ H(A_J)\dom\Geom(e^{-\alpha_\infty|A_J|})
+          \dom\Geom(e^{-\kappa n^2}),
+ \qquad \kappa=\alpha_\infty(\mu-w_\lambda).
+\]
+For the sufficiently small $\lambda$ under consideration, $\mu-w_\lambda>0$. All parameters in $\kappa$ depend on $\lambda$ and fixed absolute constants, and are independent of $n$ and $A$.
+
+To finish, $\alpha_\infty\leq L$ and \eqref{eq:mass} give
+\[
+ \kappa\geq \mu(L-\log L-C_0-2)-O(\lambda^2L^3).
+\]
+For $\mu=C_*\lambda L\in(0,1)$,
+\begin{align*}
+ \psi(\mu)&\leq\mu(\log(1/\mu)+1)\\
+ &=\mu(L-\log L-\log C_*+1).
+\end{align*}
+The error $O(\lambda^2L^3)$ is $o(\mu)$ since $\lambda L^2\to0$. Thus
+\[
+ \kappa-\psi(\mu)
+ \geq \mu\bigl(\log C_*-C_0-3-o(1)\bigr).
+\]
+Fix $C_*$ with $\log C_*>C_0+4$. The strict entropy criterion \eqref{eq:entropy} applies for each sufficiently small $\lambda$: first fix $\lambda$, then let $n$ tend to infinity. It gives $\rho_c(\Z^2,\lambda)<C_*\lambda L$, completing the new upper bound. The lower bound from \cite[Theorem 3(i)]{KM} now proves Theorem~\ref{thm:main}. \qed
+
+\section*{Acknowledgments and AI-use disclosure}
+This work relies essentially on the dormitory construction, comparison, and induction of Asselah, Forien and Gaudillière and on the lower bound of Kaufman and Meisel. The proposed changes concern the base cluster initialization, the renewal estimate and the resulting choice of induction and entropy parameters. Generative AI tools substantially assisted the mathematical research and development of the proof, internal checking, literature examination, and manuscript preparation. Their contribution is disclosed to make the provenance of the work transparent. This manuscript has not been externally peer reviewed or verified in a proof assistant.
+
+\begin{thebibliography}{9}
+\bibitem{AFG}
+A. Asselah, N. Forien and A. Gaudillière,
+\emph{The critical density for activated random walks is always less than $1$},
+Ann. Probab. \textbf{52} (2024), 1607--1649, \href{https://doi.org/10.1214/23-AOP1674}{doi:10.1214/23-AOP1674}.
+The corresponding preprint revision is
+\href{https://arxiv.org/abs/2210.04779v2}{arXiv:2210.04779v2} (12 July 2024).
+\bibitem{KM}
+H. Kaufman and J. Meisel,
+\emph{Asymptotic behavior of the critical density of activated random walk},
+preprint, \href{https://arxiv.org/abs/2512.00720v1}{arXiv:2512.00720v1} (30 November 2025).
+\end{thebibliography}
+\end{document}

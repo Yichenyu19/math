@@ -1,0 +1,232 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\one}{\mathbf 1}
+
+\begin{document}
+\title[The two-dimensional FA-1f spectral gap]{The logarithmic spectral gap of the two-dimensional one-spin-facilitated Fredrickson--Andersen model}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60K35, 60J27, 82C20}
+\keywords{Kinetically constrained model, FA-1f, spectral gap, relaxation time, vacancy components}
+\date{}
+\begin{abstract}
+For the one-spin-facilitated Fredrickson--Andersen model on the infinite square lattice at equilibrium vacancy density \(q\), we prove the upper bound \(Cq^2/\log(1/q)\) for the spectral gap as \(q\downarrow0\). In conjunction with the lower bound of Cancrini, Martinelli, Roberto and Toninelli, this establishes the conjectured logarithmic correction to the relaxation time. Our test function averages vacancy-component counts over a range of graph distances. A vacancy created next to an existing vacancy can merge distinct components only through witnesses in a single distance shell for each witness. Inverse shell-size weights and a covariance estimate then yield a general variational upper bound on amenable vertex-transitive graphs.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+In the FA-1f model on \(\Z^d\), each site has a rate-one Poisson clock. An update is allowed precisely when at least one nearest neighbour is vacant. At a legal ring the site is resampled, independently vacant with probability \(q\) and occupied with probability \(p=1-q\). The equilibrium law is the independent Bernoulli law with vacancy density \(q\). As \(q\) tends to zero the kinetic constraint slows the dynamics.
+
+For small \(q\), Cancrini, Martinelli, Roberto and Toninelli \cite[Theorem~6.4]{CMRT} established
+\[
+ c\,\frac{q^2}{\log(1/q)}
+ \le \gap(\mathcal L_{\Z^2}) \le Cq^2
+\]
+with positive constants \(c,C\). In dimensions \(d\ge3\) the analogous remaining gap in the bounds was closed by Shapira \cite[Theorem~1.1]{Shapira}, using a test function counting connected vacancy components. Shapira also established an upper bound on finite graphs in the regime with a bounded expected number of vacancies. The case of square tori with side of order \(q^{-1/2}\) has the logarithmic correction, but the corresponding bound on the infinite lattice was explicitly left open in \cite[Remark~1.3]{Shapira}. It is also the content of \cite[Conjecture~4.3]{HT} and \cite[Conjecture~2.10]{Martinelli}.
+
+Our result gives the remaining bound directly in infinite volume.
+\begin{theorem}\label{thm:main}
+For all sufficiently small \(q>0\), the spectral gap of the FA-1f model on \(\Z^2\) satisfies
+\[
+ c\,\frac{q^2}{\log(1/q)}
+ \le \gap(\mathcal L_{\Z^2})
+ \le C\,\frac{q^2}{\log(1/q)}
+\]
+for absolute constants \(0<c\le C<\infty\).
+Consequently its equilibrium relaxation time satisfies
+\[
+ T_{\rm rel}(q)\asymp \frac{\log(1/q)}{q^2}.
+\]
+\end{theorem}
+
+To see where the logarithm arises, consider a finite set of vacancies and connect every pair at graph distance at most \(r\). A legal addition of a vacancy \(y\) can change the component count only by merging the component already containing a vacant neighbour \(x\) with one or more other components. Each additional component has a witness which is at distance at most \(r\) from \(y\) and strictly greater than \(r\) from \(x\). Because \(x\) and \(y\) are neighbours and graph distances are integers, this witness must lie at distance exactly \(r\) from \(y\). Thus the changes of component counts across ranges are controlled by disjoint distance shells. A weighted combination of these counts is the test function below. The component count at one range comes from Shapira's construction \cite[Eq.~(3.1)]{Shapira}; the use of all ranges and the shell estimate provide the logarithmic improvement.
+
+We prove a more general upper bound. For an infinite connected locally finite vertex-transitive graph \(G=(V,E)\), write \(d_G\) for graph distance and, using any \(y\in V\), define
+\[
+ s_r=\#\{z\in V:d_G(y,z)=r\},\quad
+ V_L=\sum_{r=1}^L s_r,\quad
+ S_L=\sum_{r=1}^L\frac1{s_r}.
+\]
+Transitivity makes these quantities independent of \(y\). All \(s_r\) are positive and finite. We say \(G\) is amenable here if there are nonempty finite sets \(\Lambda_n\) with
+\[
+ \frac{|\partial\Lambda_n|}{|\Lambda_n|}\longrightarrow0,\qquad
+ \partial\Lambda=\{y\in\Lambda:\exists\,x\notin\Lambda,\ x\sim y\}.
+\]
+\begin{theorem}\label{thm:general}
+Let \(G\) be an infinite connected amenable graph of finite degree \(D\), and suppose it is vertex-transitive. Consider the rate-one FA-1f model at density \(q\in(0,1)\). For every integer \(L\ge1\) with \(qV_L\le 1/2\),
+\[
+ \gap(\mathcal L_G)\le \frac{6Dq^2}{S_L}.
+\]
+\end{theorem}
+
+\section{A multiscale component count}
+Write \(B_y=1\) if \(y\) is vacant and \(B_y=0\) otherwise, with independent \(B_y\sim{\rm Bernoulli}(q)\) under \(\mu_q\). For a finite-cylinder function \(F\), denote by \(\Delta_y F\) its value with \(B_y=1\) minus its value with \(B_y=0\), all other variables fixed. Put
+\[
+ c_y=\one\{\exists\,x\sim y:\ B_x=1\}.
+\]
+The generator on cylinder functions is
+\(\mathcal L_GF=\sum_{y\in V}c_y(\E_yF-F)\), where \(\E_y\) averages the coordinate at \(y\). The constraint is independent of \(B_y\), so the reversible Dirichlet form is
+\begin{equation}\label{eq:dir}
+ \calD_G(F)=\sum_{y\in V}\E_{\mu_q}[c_y\Var_y(F)]
+ =pq\sum_{y\in V}\E_{\mu_q}[c_y(\Delta_y F)^2].
+\end{equation}
+In particular, for every local \(F\) with positive variance the Rayleigh quotient \(\calD_G(F)/\Var_{\mu_q}(F)\) bounds the equilibrium spectral gap from above. This expression uses the true infinite-volume constraint, even when the support of \(F\) is finite.
+
+Fix \(L\) as in Theorem~\ref{thm:general}. Given a finite nonempty set \(\Lambda\subset V\), put
+\[
+ A=\{y\in\Lambda:B_y=1\}.
+\]
+For each integer \(1\le r\le L\), let \(C_r(A)\) be the number of connected components of the graph on \(A\) with an edge between distinct sites at ambient graph distance at most \(r\), and \(C_r(\varnothing)=0\). No occupied vertices are included, and the auxiliary edges are not restricted to nearest-neighbour edges or to paths inside \(\Lambda\).
+
+Define
+\[
+ w_r=\frac1{s_rS_L},\qquad
+ F_\Lambda=\sum_{r=1}^L w_r C_r(A).
+\]
+These weights are positive and sum to one. For an insertion \(y\in\Lambda\setminus A\), let \(k_r(y,A)\) be the number of old components with a vertex at distance at most \(r\) from \(y\). Then
+\begin{equation}\label{eq:count}
+ C_r(A\cup\{y\})-C_r(A)=1-k_r(y,A).
+\end{equation}
+Indeed, the new vertex and all the old components it meets form a single component, with all other components unaffected.
+
+\begin{lemma}[Shell estimate]\label{lem:shell}
+Let \(y\in\Lambda\setminus A\) and fix \(x\in A\) with \(x\sim y\). Then
+\[
+ \bigl|F_\Lambda(A\cup\{y\})-F_\Lambda(A)\bigr|
+ \le
+ \sum_{\substack{z\in A\setminus\{x\}\\1\le d_G(y,z)\le L}}
+ w_{d_G(y,z)}.
+\]
+\end{lemma}
+\begin{proof}
+For each \(r\ge1\), the insertion meets the component containing \(x\); hence \(k_r\ge1\). For any of the other \(k_r-1\) components that it meets, choose a vertex \(z\) in that component with \(d_G(y,z)\le r\). Since \(z\) and \(x\) belong to different old components, they are not adjacent in the range-\(r\) graph. Thus \(d_G(x,z)>r\). The inequalities
+\[
+ r<d_G(x,z)\le 1+d_G(y,z)\le r+1
+\]
+force \(d_G(y,z)=r\). Distinct components have distinct witnesses. By \eqref{eq:count},
+\[
+ |1-k_r(y,A)|\le \#\{z\in A\setminus\{x\}:d_G(y,z)=r\}.
+\]
+Multiply by \(w_r\) and sum over \(r\). Each witness is counted at only its own distance from \(y\).
+\end{proof}
+
+\section{Dirichlet form and variance}
+We estimate the contribution of a site in \eqref{eq:dir}. For \(y\in\Lambda\) and a fixed \(x\sim y\) in \(\Lambda\), condition only on \(B_x=1\) and consider \(\Delta_y F_\Lambda\). The variables \(B_z\) with \(z\ne x,y\) remain independent Bernoulli variables. Lemma~\ref{lem:shell} bounds the absolute difference by
+\[
+ W=\sum_{\substack{z\in\Lambda\setminus\{x,y\}\\1\le d_G(y,z)\le L}}
+        w_{d_G(y,z)}B_z.
+\]
+There are at most \(s_r\) sites in the \(r\)-th shell. By independence,
+\begin{align*}
+ \E[W^2\mid B_x=1]
+ &\le q\sum_{r=1}^L s_rw_r^2
+      +q^2\Bigl(\sum_{r=1}^L s_rw_r\Bigr)^2\\
+ &=\frac q{S_L}+\frac{q^2L^2}{S_L^2}
+ \le \frac{3q}{2S_L}.
+\end{align*}
+The final inequality uses \(L^2\le V_L S_L\) by Cauchy--Schwarz and \(qV_L\le 1/2\).
+
+The event of an internal facilitating vacancy is the union over the at most \(D\) fixed neighbours \(x\in\Lambda\) of \(y\). Multiplying the conditional bound by \(q\) and summing gives
+\begin{equation}\label{eq:internal}
+ \E[\one\{\exists x\in\Lambda:\ x\sim y,\ B_x=1\}
+                 (\Delta_yF_\Lambda)^2]
+ \le \frac{3Dq^2}{2S_L}.
+\end{equation}
+This argument does not require any independence of the component counts.
+
+The other legal updates have an outside facilitator, possible only for \(y\in\partial\Lambda\). Set
+\[
+ N_y=\sum_{\substack{z\in\Lambda\\1\le d_G(y,z)\le L}}B_z.
+\]
+Even without an internal facilitator, \eqref{eq:count} implies \(|\Delta_y F_\Lambda|\le 1+N_y\). Here \(m=\E N_y\le qV_L\le1/2\), and \(\Var(N_y)\le m\), so \(\E(1+N_y)^2\le1+3m+m^2\le3\). The outside facilitating event depends only on spins outside \(\Lambda\); it is independent of the difference and its probability is at most \(Dq\). We may count this event even when an internal facilitator is also present. Consequently
+\begin{equation}\label{eq:boundary}
+ \E[\one\{\exists x\notin\Lambda:\ x\sim y,\ B_x=1\}
+             (\Delta_yF_\Lambda)^2]\le3Dq .
+\end{equation}
+For \(y\notin\Lambda\), \(\Delta_yF_\Lambda=0\). Equations \eqref{eq:dir}, \eqref{eq:internal} and \eqref{eq:boundary} now give
+\begin{equation}\label{eq:energy}
+ \calD_G(F_\Lambda)\le
+ pq\left(\frac{3Dq^2}{2S_L}|\Lambda|
+             +3Dq|\partial\Lambda|\right).
+\end{equation}
+
+For the variance, set \(N_\Lambda=\sum_{y\in\Lambda}B_y\), so
+\(\Var(N_\Lambda)=pq|\Lambda|\). Conditioning on all coordinates except \(B_y\) gives the exact identity
+\[
+ \Cov(F_\Lambda,N_\Lambda)
+ =pq\sum_{y\in\Lambda}\E[\Delta_yF_\Lambda].
+\]
+Equation \eqref{eq:count} implies \(\Delta_y C_r\ge 1-N_y\), and hence \(\E\Delta_yF_\Lambda\ge1-qV_L\ge1/2\). Thus
+\[
+ \Cov(F_\Lambda,N_\Lambda)\ge \frac{pq|\Lambda|}{2}.
+\]
+By Cauchy--Schwarz,
+\begin{equation}\label{eq:variance}
+ \Var(F_\Lambda)\ge\frac{pq|\Lambda|}{4}.
+\end{equation}
+The calculation is at fixed \(q\), so the choice of \(L\) and the weights causes no differentiation or parameter-dependence issue.
+
+\section{Infinite-volume gap and the lattice asymptotics}
+Combining \eqref{eq:energy} with \eqref{eq:variance} gives
+\[
+ \gap(\mathcal L_G)
+ \le\frac{\calD_G(F_\Lambda)}{\Var(F_\Lambda)}
+ \le \frac{6Dq^2}{S_L}
+      +12Dq\frac{|\partial\Lambda|}{|\Lambda|}.
+\]
+The denominator is strictly positive for every nonempty \(\Lambda\). Keeping \(q\) and \(L\) fixed, take a sequence of finite sets with boundary-to-volume ratio tending to zero. The left side is the same infinite-volume gap for all the test functions. Theorem~\ref{thm:general} follows.
+
+For \(G=\Z^2\) with nearest-neighbour edges, \(D=4\), \(s_r=4r\), \(V_L=2L(L+1)\), and \(S_L=H_L/4\), with \(H_L=\sum_{r=1}^L1/r\). Set \(L=\lfloor1/(10\sqrt q)\rfloor\). For sufficiently small \(q\), \(L\ge1\) and \(qV_L\le1/2\). The integral comparison for harmonic sums shows \(H_L\asymp\log(1/q)\), giving
+\[
+ \gap(\mathcal L_{\Z^2})\le \frac{96q^2}{H_L}
+ \le C\,\frac{q^2}{\log(1/q)}.
+\]
+The matching lower bound is precisely the two-dimensional part of \cite[Theorem~6.4]{CMRT}. This proves Theorem~\ref{thm:main}.
+
+More generally, on \(\Z^d\) one may choose \(L\asymp_d q^{-1/d}\) with \(qV_L\le 1/2\). The shell sizes satisfy \(s_r\asymp_d r^{d-1}\). Thus the same variational argument gives upper bounds of order \(q^3\) when \(d=1\), \(q^2/\log(1/q)\) when \(d=2\), and \(q^2\) when \(d\ge3\). The orders for \(d=1\) and \(d\ge3\) were established in \cite{CMRT,Shapira}. For general amenable transitive graphs, we assert only the upper bound of Theorem~\ref{thm:general}.
+
+By Cauchy--Schwarz, \(w_r\propto 1/s_r\) minimises \(\sum_{r=1}^L s_rw_r^2\) among weights with sum one. In two dimensions the logarithm comes from this harmonic weighting, with no approximation of the dynamics.
+
+\section*{Acknowledgment and AI disclosure}
+OpenAI language models contributed substantially to the mathematical arguments, literature searching, internal proof checks, and manuscript preparation. The full argument is given for independent verification. No external peer review or formal machine verification is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{CMRT}
+N.~Cancrini, F.~Martinelli, C.~Roberto and C.~Toninelli,
+\emph{Kinetically constrained spin models},
+Probab. Theory Relat. Fields \textbf{140} (2008), 459--504.
+\href{https://doi.org/10.1007/s00440-007-0072-3}{doi:10.1007/s00440-007-0072-3}.
+
+\bibitem{HT}
+I.~Hartarsky and C.~Toninelli,
+\emph{Kinetically Constrained Models},
+SpringerBriefs in Mathematical Physics, vol.~53, Springer, Cham, 2025.
+\href{https://doi.org/10.1007/978-3-031-93115-4}{doi:10.1007/978-3-031-93115-4};
+\href{https://arxiv.org/abs/2412.13634}{arXiv:2412.13634}.
+
+\bibitem{Martinelli}
+F.~Martinelli,
+\emph{Kinetically constrained spin models: a short survey},
+Proc. Int. Congr. Math. 2026, vol.~5, 497--515.
+\href{https://doi.org/10.1137/25M180425X}{doi:10.1137/25M180425X}.
+
+\bibitem{Shapira}
+A.~Shapira,
+\emph{A note on the spectral gap of the Fredrickson--Andersen one spin facilitated model},
+J. Stat. Phys. \textbf{181} (2020), 2346--2351.
+\href{https://doi.org/10.1007/s10955-020-02666-1}{doi:10.1007/s10955-020-02666-1}.
+\end{thebibliography}
+\end{document}
