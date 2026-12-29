@@ -1,0 +1,463 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,lmodern}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={Failure of joint Naïm-kernel convergence along independent random walks},pdfauthor={Zhen Wang},pdfsubject={Random walks and potential theory}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\title[Failure of joint Na\"im-kernel convergence]{Failure of joint Na\"im-kernel convergence along independent random walks}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60G50, 60J10, 05C81, 31C20}
+\keywords{Na\"im kernel, random walk, transient graph, electrical network, joint limit}
+\date{December 29, 2026}
+\begin{document}
+\begin{abstract}
+We construct a connected, locally finite, simple transient graph on which
+the Na\"im kernel evaluated along two independent simple random walks
+from a common root fails, with positive probability, to have a joint
+limit as the two time indices tend independently to infinity. This gives
+a negative answer to Problem 4.1 of Georgakopoulos (2015). The construction
+uses two spines with long finite excursions, linked by low-conductance
+bridges; a difference of killed Green kernels controls the effect of the
+bridges. A logarithmic gain in the probability of two sufficiently deep
+excursions provides infinitely many separated kernel values. An exact
+trace construction turns the weighted network into a simple graph.
+Our result concerns the joint two-parameter limit, not the limit at equal
+time indices.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $\mathcal G$ be a connected locally finite transient graph, let $o$ be
+a vertex of $\mathcal G$, and let $X,Y$ be independent simple random walks
+starting from $o$. Write
+\[
+ G(x,y)=\sum_{n\geq0}\Prob_x(X_n=y),\qquad
+ F(x,y)=\Prob_x(\tau_y<\infty),
+\]
+where $\tau_y$ includes time zero. The Na\"im kernel at interior vertices is
+\begin{equation}\label{naim}
+ \Theta_o(x,y)=\frac{G(x,y)}{G(x,o)G(o,y)}
+   =\frac{1}{G(o,o)}\frac{F(x,y)}{F(x,o)F(o,y)}.
+\end{equation}
+We work with the rescaled kernel
+\begin{equation}\label{defH}
+ H_o(x,y)=G(o,o)\Theta_o(x,y)=\frac{F(x,y)}{F(x,o)F(o,y)}.
+\end{equation}
+Existence of a limit is unchanged by this positive constant scaling.
+The second equality in \eqref{naim} follows from the strong Markov
+property, $G(x,y)=F(x,y)G(y,y)$.
+
+The boundary Na\"im kernel arises in the fine-topological potential theory
+of Martin boundaries~\cite{Naim}. In order to formulate a discrete
+probabilistic analogue, Georgakopoulos~\cite[Problem 4.1]{Georg} asked
+whether $\Theta_o(X_n,Y_m)$ has a joint limit almost surely as
+$n,m\to\infty$ independently, for an arbitrary transient graph.
+The same question is explicit in his Athens slides~\cite[slide entitled
+``Convergence of the Naim Kernel'', PDF p.~47]{Slides}. These slides
+confirm the usual $G(o,y)$ in the second denominator of \eqref{naim},
+which appears with $x$ instead of $y$ in the May 2015 preprint's display
+in Section~4. The published version uses $y$.
+
+A different formulation, Question~8 of the Warwick problem list
+\cite{Warwick}, asks whether $H_o(X_n,Y_n)$ converges almost surely at the
+\emph{same} time index. The joint assertion is strictly stronger as a
+form of convergence; we address the joint assertion only.
+
+\begin{theorem}\label{main}
+There exist a connected, locally finite, simple transient graph
+$\mathcal G$ and a vertex $o$ for which two independent simple random
+walks $X,Y$ from $o$ satisfy
+\begin{equation}\label{claim}
+ \Prob\left(\liminf_{n,m\to\infty}H_o(X_n,Y_m)<2<3
+           \leq\limsup_{n,m\to\infty}H_o(X_n,Y_m)\right)>0.
+\end{equation}
+Here both lower and upper limits are taken over all pairs of times
+$n,m\geq N$ as $N\to\infty$. In particular, the joint limit need not
+exist even as an extended-real limit.
+\end{theorem}
+
+The mechanism is a separation of deterministic Green estimates from
+random excursion lengths. First we construct a network in which most
+paths can ignore all bridges, while sufficiently deep simultaneous-in-level
+but not necessarily simultaneous-in-time excursions increase the kernel.
+We then show that independent paths make such excursions at infinitely
+many levels. Finally, the weighted network is realized exactly by a
+simple graph.
+
+\section{The two-spine network}
+The core vertices comprise a root $o$ and two half-spines $v_k^\sigma$,
+$k\geq1$, $\sigma\in\{+,-\}$. Set $v_0^\sigma=o$.
+Give the edge from $v_k^\sigma$ to $v_{k+1}^\sigma$ conductance $C_k$,
+with $C_0=1$. Attach to $v_k^\sigma$ a finite path of $L_k$ edges,
+all of conductance $C_k$, and write $w_{k,i}^\sigma$ for its vertex of
+depth $1\leq i\leq L_k$ and $a_k^\sigma=w_{k,L_k}^\sigma$ for its tip.
+Connect $a_k^+$ to $a_k^-$ by an edge of conductance $b_k$.
+The network without the latter edges will be called the base network.
+The level of either a spine vertex or a corridor vertex attached at
+$v_k^\sigma$ is $k$.
+
+Take integers and conductances
+\begin{equation}\label{pars}
+ \begin{aligned}
+ J_k&=\lceil 10^8 k\log^2(k+2)\rceil,& b_k&=J_k^{-1},\\
+ L_k&=J_k^2,& C_k&=\max\{2C_{k-1},2^{k+10}(L_k+2)\}.
+ \end{aligned}
+\end{equation}
+The important properties of the bridge conductances are
+\begin{equation}\label{series}
+ B:=\sum_{k\geq1}b_k<10^{-6},\qquad
+ \sum_{k\geq1}b_k\log(1/b_k)=\infty.
+\end{equation}
+Indeed, the first series is bounded by $10^{-8}$ times the convergent
+series $\sum_k 1/(k\log^2(k+2))$. Its sum is less than $4$, by separating
+$k=1$ and using the integral comparison with $1/(t\log^2 t)$ on
+$[2,\infty)$. For $k\geq2$, using the ceiling and
+$\log(k+2)\leq2\log k$ gives
+$b_k\log(1/b_k)\geq c/(k\log k)$ for an absolute $c>0$.
+
+Write
+\begin{equation}\label{resistance}
+ R_k=\sum_{j\geq k}C_j^{-1},\qquad
+ C_k^{-1}\leq R_k\leq2C_k^{-1},\qquad 1\leq R_0\leq2.
+\end{equation}
+Both networks are transient since sending a unit flow out along one
+spine has finite energy $R_0$; see the energy criterion for transience
+in~\cite[Chapter 2]{LP}. All walks on weighted networks below are
+discrete-time walks with transition probability proportional to incident
+conductance. Let $c(y)$ denote the sum of the conductances incident to $y$,
+and let $g(x,y)=G(x,y)/c(y)$. Reversibility gives symmetry of $g$.
+Using \eqref{defH} we have
+\begin{equation}\label{greenH}
+ H_o(x,y)=\frac{g(o,o)g(x,y)}{g(x,o)g(o,y)}.
+\end{equation}
+Use a subscript $0$ for quantities in the base network.
+
+\section{Green estimates}
+\subsection*{The voltage of the root}
+For every level-$k$ vertex $x$ of the base network,
+\[
+ h(x):=\Prob_x(\tau_o<\infty)=R_k/R_0.
+\]
+This is the voltage on a line from a unit potential at $o$ to zero at
+infinity. The corridor has constant voltage, because a walk that enters
+a finite dead end must return to its attachment before leaving it.
+Equivalently, the stated function is harmonic away from $o$ and tends
+to zero off finite sets, so optional stopping at $\tau_o\wedge n$ and
+transience verify the hitting formula.
+
+Each newly added bridge joins two vertices having the same $h$ value.
+It therefore preserves harmonicity. The full network is transient too,
+so the same optional-stopping argument gives exactly this $h$ for the
+full network. The total outward current from $o$ under this voltage is
+$2/R_0$. Since $g(x,o)=h(x)g(o,o)$ and the normalized Green function
+solves the discrete unit-source equation, we obtain in both networks
+\begin{equation}\label{rootG}
+ g(o,o)=g_0(o,o)=R_0/2,\qquad
+ g(x,o)=g_0(x,o)=R_k/2\quad(x\text{ at level } k).
+\end{equation}
+In the base network the root separates the sides. Thus for $x$ at level
+$k$ on the positive side and $y$ at level $l$ on the negative side,
+\begin{equation}\label{baseG}
+ g_0(x,y)=\frac{R_kR_l}{2R_0},\qquad H_{o,0}(x,y)=1.
+\end{equation}
+
+\subsection*{Killed kernels on one side}
+Identify the two side copies. Let $K$ be the normalized Green kernel
+for the one-sided base network killed at $o$. It has the usual decay
+condition at infinity, as obtained by finite Dirichlet truncations.
+On the spine, resistance-coordinate interpolation gives
+\begin{equation}\label{Kspine}
+ K(v_k,v_j)=\frac{(R_0-R_k)R_j}{R_0}\quad (k\leq j),
+ \qquad K(v_k,v_k)\geq R_k/2\quad(k\geq1).
+\end{equation}
+For clarity, the voltage of a unit source at $v_j$ is linear in the
+resistance coordinate on both intervals separated by $v_j$. It vanishes
+at $o$ and at infinity and has total outward current one at $v_j$;
+these conditions produce the first formula. The inequality uses
+$R_k\leq R_1=R_0-1\leq R_0/2$. In particular
+$K(v_k,v_j)\leq\min(R_k,R_j)$ for all $k,j$.
+
+For arguments in different levels, moving an argument from a spine
+vertex onto its corridor does not change $K$: the finite branch has
+constant harmonic voltage when there is no source in it. At the same
+level the source at $a_k$ sends unit current back along the whole
+corridor, so
+\begin{equation}\label{Kcorr}
+ \begin{aligned}
+ K(w_{k,i},a_k)&=K(v_k,v_k)+i/C_k,\\
+ K(a_k,a_k)&=K(v_k,v_k)+L_k/C_k.
+ \end{aligned}
+\end{equation}
+Let $K_b$ denote the kernel obtained from the one-sided killed network
+by adding a killing conductance $2b_k$ at $a_k$. It satisfies
+$0\leq K_b\leq K$ entrywise. The factors $2b_k$ result from the odd
+part of the reflection across the two sides, as follows.
+
+\begin{lemma}\label{resolvent}
+For opposite-side vertices $x,y$ at levels $k,l$, respectively, using
+their one-side copies in $K$ and $K_b$,
+\begin{equation}\label{odd}
+ H_o(x,y)=1+\frac{R_0}{R_kR_l}(K(x,y)-K_b(x,y)).
+\end{equation}
+Moreover, for any pair of one-side arguments,
+\begin{equation}\label{resid}
+ K(x,y)-K_b(x,y)=\sum_{s\geq1}2b_sK(x,a_s)K_b(a_s,y).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Truncate both spines after the same level and kill the walk on exiting
+this finite network, retaining all incident killing conductances.
+The inverse of its symmetric Dirichlet conductance Laplacian is its
+normalized Green matrix. Reflection interchanges the two copies.
+On the even subspace the bridge terms cancel exactly, so the inverse
+coincides with its base-network counterpart. On the odd subspace the
+root has voltage zero; the bridge contributes $2b_s f(a_s)$ at each
+positive tip when the value at its negative tip is $-f(a_s)$.
+The induced odd inverse is precisely the one-sided Dirichlet inverse
+with killing conductances $2b_s$. Decomposing a unit source on the
+negative side into even and odd halves therefore gives
+$g(x,y)-g_0(x,y)=(K(x,y)-K_b(x,y))/2$ on opposite sides, at every
+finite truncation. Killed Green functions increase to their infinite
+counterparts by monotone convergence of visits. Pass to the limit and
+insert \eqref{rootG}--\eqref{baseG} into \eqref{greenH} to obtain
+\eqref{odd}.
+
+For the second assertion the finite-dimensional inverse identity
+$L^{-1}-(L+D)^{-1}=L^{-1}D(L+D)^{-1}$ applies, where $D$ is diagonal
+with entries $2b_s$ at the included tips. Each term is nonnegative;
+adding levels increases each Green factor (the killed walk is the same
+until it reaches the new boundary). Monotone convergence of the sums
+proves \eqref{resid} at infinity. The normalized kernels at each fixed
+vertex use its original conductance degree, which is retained when a
+transition goes to the cemetery. No infinite-operator inversion or
+assumed convergence of a signed series is needed.
+\end{proof}
+
+\subsection*{Spine values and corridor spikes}
+For opposite main vertices, \eqref{resid} and \eqref{Kspine} give
+$K(v_k,a_s)\leq R_k$ and $K_b(a_s,v_l)\leq R_l$ for every $s$. Hence
+\begin{equation}\label{spine}
+ H_o(v_k^+,v_l^-)\leq1+2R_0B<2.
+\end{equation}
+For same-level corridor vertices, use \eqref{resid} with $x=a_k$ and
+$y=w_{k,j}$ to estimate
+\begin{align*}
+ K(a_k,w_{k,j})-K_b(a_k,w_{k,j})
+  &\leq 2b_k K(a_k,a_k)K(a_k,w_{k,j})\\
+  &\quad+\sum_{s\ne k}2b_s R_k^2.
+\end{align*}
+Here the off-level factors are at most $R_k$ and $K_b\leq K$.
+By \eqref{Kspine}--\eqref{Kcorr}, division by the positive
+$K(a_k,w_{k,j})\geq R_k/2$ gives the relative error bound
+\begin{equation}\label{loss}
+ 2b_k(R_k+L_k/C_k)+4R_k B<1/2.
+\end{equation}
+Indeed $R_k+L_k/C_k\leq (L_k+2)/C_k\leq 2^{-k-10}$;
+$R_k\leq 2/C_k$, and \eqref{series} is more than sufficient.
+It follows that $K_b(a_k,w_{k,j})\geq K(a_k,w_{k,j})/2\geq j/(2C_k)$.
+Keep the $s=k$ term in \eqref{resid} and use \eqref{Kcorr} again:
+\[
+ K(w_{k,i},w_{k,j})-K_b(w_{k,i},w_{k,j})
+ \geq b_k ij/C_k^2.
+\]
+Together with \eqref{resistance} and \eqref{odd}, this yields the
+second deterministic estimate
+\begin{equation}\label{spike}
+ H_o(w_{k,i}^+,w_{k,j}^-)\geq1+b_k ij/4.
+\end{equation}
+In particular, visiting depths with product at least $8/b_k$ on opposite
+corridors of the same level makes the kernel at least $3$.
+
+\section{Independent excursions}
+A base walk visits the root finitely often and hence has an eventual
+side. On that side it eventually leaves every finite collection of
+levels and visits each main vertex of that side. These facts follow
+from transience, since the set of vertices in finitely many levels is
+finite and the base walk must traverse the main spine to leave it.
+Reflection gives equal probabilities $1/2$ for the two eventual sides.
+
+Condition on escape along a specified side. This is the Markov law
+obtained by the harmonic transform with the positive harmonic function
+$x\mapsto\Prob_x(\text{eventual escape along the specified side})$.
+The function is constant on each dead-end corridor, since its finite
+path returns to the attachment almost surely. In particular transition
+probabilities from a main vertex into its corridor and throughout the
+corridor are unaffected by this conditioning.
+
+Let $\sigma_k$ denote the first visit to $v_k$ on the specified side;
+these times are finite and strictly increasing under the conditional law.
+The path segments from $\sigma_k$ up to $\sigma_{k+1}$ are independent,
+by the strong Markov property at these stopping times and their
+deterministic initial vertices. Define $D_k$ from the first step at
+$\sigma_k$: if it enters the attached corridor, let $D_k$ be the greatest
+depth attained before the next return to $v_k$. Otherwise let $D_k=0$.
+This variable depends only on the segment up to $\sigma_{k+1}$, since any
+entered corridor must be left before reaching the next main vertex.
+The probability of corridor entry is
+\[
+ \frac{C_k}{C_{k-1}+2C_k}\geq1/3.
+\]
+Within the corridor the walk is the ordinary nearest-neighbour symmetric
+walk on $\{0,1,\ldots,L_k\}$ until return to zero, with reflection at its
+far tip. Gambler's ruin from one gives
+\begin{equation}\label{tail}
+ \Prob(D_k\geq d\mid\text{entry})=1/d\quad (1\leq d\leq L_k),
+\end{equation}
+and subtracting consecutive tails gives mass $1/(d(d+1))$ for
+$1\leq d<L_k$.
+
+Consider two independent base walks conditioned on specified opposite
+sides, with depth maxima $D_k^+,D_k^-$. Their pairs are independent in
+$k$, and the two depths in each pair are independent. Set
+$T_k=\lceil8/b_k\rceil=8J_k$, so $L_k=J_k^2\geq T_k$.
+For $1\leq d<T_k$, \eqref{tail} implies
+\begin{align*}
+ \Prob(D_k^+=d,\ D_k^-\geq\lceil T_k/d\rceil)
+ &\geq\frac1{9d(d+1)\lceil T_k/d\rceil}\\
+ &\geq\frac1{18T_k(d+1)}.
+\end{align*}
+The events for different $d$ are disjoint and all imply
+$D_k^+D_k^-\geq T_k$. Consequently
+\begin{equation}\label{bc}
+ \Prob(D_k^+D_k^-\geq T_k)
+ \geq \frac{1}{18T_k}\sum_{d=1}^{T_k-1}\frac1{d+1}
+ \geq c b_k\log(1/b_k)
+\end{equation}
+for an absolute $c>0$. The sum of these probabilities over all levels
+diverges by \eqref{series}. Independence and the second Borel--Cantelli
+lemma give infinitely many such levels almost surely under the specified
+opposite-side conditioning. Each attained depth has an actual visit
+time at least $\sigma_k$ for its own walk; these times both tend to
+infinity. They need not be the same time.
+
+\section{The full network and positive probability}
+Couple a full network walk and a base walk starting at $o$. At each
+visit of the base walk to the tip $a_k^\sigma$, independently toss a coin
+with success probability $b_k/(C_k+b_k)$. Until the first success the full
+walk follows the base walk exactly; on the first success it crosses the
+new bridge instead of taking the base step back down the corridor,
+and from then on is continued with the full network law. At all
+nontip states the transition probabilities coincide. This construction
+has exactly the full network walk as one marginal.
+
+By \eqref{rootG}, the expected number of visits to a given tip by the
+base walk started from the root is
+\[
+ G_0(o,a_k^\sigma)=C_k g_0(o,a_k^\sigma)=C_kR_k/2\leq1.
+\]
+The union bound in expectation over all tip visits on both sides thus
+bounds the probability of any successful coin by $2\sum_k b_k/C_k$.
+For two independently coupled pairs, a union bound bounds the probability
+of any successful coin for either pair by $4\sum_k b_k/C_k\leq4B<1/4$.
+The base walks have opposite eventual sides with probability $1/2$,
+and on that event \eqref{bc} gives infinitely many matching-level
+large depth products almost surely, using either orientation.
+Intersect the latter event with no successful coins in both pairs.
+The probability of this intersection is at least
+\[
+ 1/2-4\sum_k b_k/C_k>1/4.
+\]
+On this event both full walks are identical to their base walks forever.
+They visit successive main levels on their opposite sides, where
+\eqref{spine} bounds the kernel uniformly by $1+2R_0B<2$. They also
+have, by \eqref{bc}, infinitely many levels at which their own visit
+times attain a depth product at least $8/b_k$, where \eqref{spike}
+bounds the kernel below by $3$. The times in each of these two sequences
+of pairs tend independently to infinity. Thus \eqref{claim} holds
+for the weighted network's independent walks.
+
+\section{Realization by simple random walk}
+It remains to remove the weights. Replace each skeleton edge of
+integer conductance $C$ (spines and corridor edges included) by $2C$
+paths of length two, with pairwise distinct fresh internal vertices.
+Each bridge of conductance $b_k=1/J_k$ is replaced by a single path
+of length $J_k$, also with fresh internal vertices. All edges of the
+new graph have unit conductance. This graph is simple and connected;
+it is locally finite because every core vertex was incident to finitely
+many skeleton edges and every replacing bundle or path is finite.
+Sending a unit flow along one spine, split equally among each bundle
+of length-two paths, has energy $\sum_k (2C_k)\cdot2/(2C_k)^2=R_0$;
+the new graph is transient.
+
+Consider simple random walk on this graph from the root. At a core
+vertex it chooses one of the incident paths uniformly (each contributes
+exactly one incident edge). Conditional on that choice, it hits the
+other endpoint before returning to its starting endpoint with probability
+$1/L$ for a path of length $L$, by gambler's ruin. A return to the
+starting endpoint is a retry. Each attempted excursion has finite
+duration almost surely, and the probability of eventual successful exit
+is one because there are finitely many paths and their exit probabilities
+are positive. Recording only the successive \emph{distinct} visited core
+vertices therefore gives exactly a walk with transition probabilities
+proportional to the total weights $1/L$ of each endpoint's paths.
+For a $2C$-bundle these sum to $C$; for a bridge they equal $1/J_k$.
+The embedded walk is the skeleton conductance walk.
+
+Hitting probabilities $F(x,y)$ between core vertices agree in the two
+models, since visiting such a vertex during an attempted excursion is
+possible only at one of its endpoints. Thus by \eqref{defH} the rescaled
+kernel $H_o(x,y)$ agrees exactly on core vertices. The two embedded
+walks are independent since their original simple random walks are
+independent. Their successive core-jump times in the unweighted graph
+are finite, strictly increasing and tend to infinity. The two sequences
+of pairs that witnessed nonconvergence on the skeleton consequently
+lift to sequences of pairs of actual simple-random-walk times. This
+proves Theorem~\ref{main} on a simple graph.
+
+\begin{remark}
+This construction refutes the joint limit in Georgakopoulos's Problem 4.1.
+It does not address the synchronized-time limit in the Warwick list,
+or assert failure along all deterministic time sequences. The visit
+times used above depend on the sample paths. The argument is also not
+an assertion about the fine-topological boundary limit of Na\"im.
+\end{remark}
+
+\section*{Disclosure of AI assistance}
+OpenAI language models were used substantially for the research,
+including development of the two-spine construction, Green-kernel
+estimates and stopping-time argument, internal mathematical checking,
+literature search, and preparation of this English \LaTeX{} manuscript.
+The proof is conventional; it has not undergone formal proof verification
+or independent human peer review.
+
+\begin{thebibliography}{99}
+\bibitem{Georg}
+A.~Georgakopoulos,
+\emph{Group-Walk Random Graphs}, in Groups, Graphs and Random Walks,
+T.~Ceccherini-Silberstein, M.~Salvatori and E.~Sava-Huss (eds.),
+Cambridge University Press, 2017, pp.~190--204;
+Problem 4.1, p.~197;
+\href{https://arxiv.org/abs/1506.02697}{arXiv:1506.02697} (2015),
+\href{https://doi.org/10.1017/9781316576571.009}{DOI}.
+
+\bibitem{Slides}
+A.~Georgakopoulos,
+\emph{Group Walk Random Graphs}, Athens conference slides,
+9 May 2015, PDF p.~47,
+\href{https://aproc.gr/APC3/AGs.pdf\#page=47}{slides}.
+
+\bibitem{LP}
+R.~Lyons and Y.~Peres, \emph{Probability on Trees and Networks},
+Cambridge University Press, 2016, Chapter~2;
+\href{https://rdlyons.pages.iu.edu/prbtree/}{online edition}.
+
+\bibitem{Naim}
+L.~Na\"im, \emph{Sur le r\^ole de la fronti\`ere de R.~S.~Martin dans la
+th\'eorie du potentiel}, Ann. Inst. Fourier \textbf{7} (1957), 183--281,
+\href{https://doi.org/10.5802/aif.70}{DOI}.
+
+\bibitem{Warwick}
+J.~Sylvester (ed.),
+\emph{Open problems from Random walks on graphs and potential theory},
+University of Warwick, 18--22 May 2015, Question~8, p.~5;
+\href{https://warwick.ac.uk/fac/sci/maths/research/events/2014-15/nonsymposium/random/Openprobs.pdf\#page=5}{problem list}.
+\end{thebibliography}
+\end{document}
