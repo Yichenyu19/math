@@ -1,0 +1,274 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hmargin=1.06in,vmargin=0.96in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\tv}{\mathrm{TV}}
+\newcommand{\D}{D_\infty}
+\newcommand{\Law}{\operatorname{Law}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\title[Noise sensitivity on regular dihedral wreath products]{Total variation noise sensitivity on regular finite-lamp wreath products over the infinite dihedral group}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026 --- private review draft}
+\subjclass[2020]{60B15, 60G50, 60F17, 20E22}
+\keywords{Noise sensitivity, wreath product, infinite dihedral group, lamplighter, total variation, local times, coupling}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+For every nontrivial finite lamp group, we construct a symmetric finitely supported generating law on its regular wreath product with the infinite dihedral group and prove total variation noise sensitivity. This answers a question of Benjamini and Brieussel, giving a noise-sensitive walk on a group of exponential growth. For this particular law the precise variable-noise criterion is that the expected number of refreshed steps tend to infinity. Two ingredients are a lattice smoothing argument for the joint extrema, endpoints and terminal orientations of the coupled base walks, and a conditional graph of shared lamp coins: every component with a fresh coin has an independent uniform output. A stopping-time strip exploration proves that all components become marked even in the sparse-noise regime. The proof is valid for noncommutative finite lamp groups.
+\end{abstract}
+\maketitle
+
+\section{Statement and context}
+
+For a probability law $\mu$ on a countable group $G$, let $X_n=g_1\cdots g_n$, where the $g_t$ have independent law $\mu$. Independently at each step, replace $g_t$ with an independent sample of $\mu$ with probability $\rho$ (otherwise keep $g_t$). Let $Y_n^{\rho}$ denote the resulting product and let $X'_n$ be an independent copy of $X_n$. We use total variation distance
+\[
+ \norm{P-Q}_{\tv}=\tfrac12\sum_z\abs{P(z)-Q(z)}
+\]
+on countable spaces; in particular convergence in total variation is equivalent to convergence in $\ell^1$.
+
+Benjamini and Brieussel \cite[Section 8, item 1]{BB} ask whether a wreath product of a finite group with the infinite dihedral group admits an $\ell^1$-noise-sensitive measure. This question already appears on p.~18 of the first version of arXiv:1901.03617 (2019) and on p.~1162 of the published version (2023). Their Theorem 6.1 treats the lazy base walk on the dihedral group, while their Theorem 7.1 treats entropy sensitivity for the ordinary binary lamplighter over $\Z$. The subsequent results of Tanaka \cite{Tanaka} on affine Weyl groups and Brieussel--Tanaka \cite{BT} on virtually abelian groups do not cover the exponentially growing regular wreath group considered here.
+
+\begin{theorem}\label{main}
+Let $\Lambda$ be any nontrivial finite group and $G=\Lambda\wr\D$ its regular wreath product with $\D=\Z\rtimes\{\pm1\}$, where the sign acts by inversion. There is an explicit symmetric finitely supported generating probability measure $\mu$ on $G$ such that for every deterministic sequence $\rho_n\in[0,1]$,
+\[
+ \norm{\Law(X_n,Y_n^{\rho_n})-\Law(X_n,X'_n)}_{\tv}\longrightarrow0
+ \quad\Longleftrightarrow\quad n\rho_n\longrightarrow\infty .
+\]
+In particular, $G$ has exponential word growth and admits a total variation noise-sensitive walk for every fixed $\rho\in(0,1]$.
+\end{theorem}
+
+The sharp threshold here concerns only the measure we construct. It is not a universal assertion for other measures or base groups, nor a resolution of the general questions on Liouville, nilpotent or automaton groups in \cite{BB}. We prove a stronger base-statistic result in the course of the argument.
+
+\section{A two-site switch law and its base paths}\label{sec:law}
+Write elements of $\D$ as $(b,\sigma)$, with
+\[
+ (b,\sigma)(u,e)=(b+\sigma u,\sigma e).
+\]
+The regular wreath product is $\Lambda^{(\D)}\rtimes\D$: finitely supported lamp configurations are indexed by individual elements of $\D$, on which $\D$ acts by left multiplication. For each $b\in\Z$ the two distinct actual sites $(b,+1),(b,-1)$ form a column. Let the switch law be the uniform law on $\Lambda\times\Lambda$ placed at the two origin-column sites, leaving the base position fixed. Let the base law be $(U,E)$, where $U$ is uniform on $\{-1,0,1\}$ and $E$ is an independent uniform sign. The law $\mu$ is the product of independent switch, base and switch factors in that order. Both the switch law and the base law are symmetric (the inverse of $(U,E)$ is $(-EU,E)$), so reversing the order shows that $\mu$ is symmetric. It has finite support. Selecting identity switches gives translations and the reflection, and taking the identity base move and just one nonidentity switch gives all origin-column switches. Conjugation by the base group gives switches at every site. Thus the support generates $G$. In particular the walk starts at the identity and satisfies the hypotheses of the original question.
+
+The base position at time $t$ is $(B_t,\sigma_t)$ with
+\[
+ B_t=B_{t-1}+\sigma_{t-1}U_t,\qquad \sigma_t=\sigma_{t-1}E_t.
+\]
+The pre-switch applies its two independent uniform multipliers to column $B_{t-1}$, and the post-switch applies new independent uniform multipliers to column $B_t$. The base sign may permute which multiplier is applied at each site; conditional on the base path this is a known permutation. The visited columns form exactly the interval
+\[
+ [m_n,M_n]\cap\Z,\qquad m_n=\min_{0\le t\le n}B_t,\quad M_n=\max_{0\le t\le n}B_t.
+\]
+Every site in these columns receives some uniform switch for $n\ge1$. Within a walk the switch variables allocated to different sites are disjoint. The final lamp values, conditional on the base path, are therefore independent uniform elements of $\Lambda$ at both sites of every visited column, and the other lamps are identity. For a noncommutative group a product having an independent uniform factor is uniform, so the same assertion holds.
+
+Use a Bernoulli refresh mask $J_t$ with parameter $\rho=\rho_n$ in the $n$th experiment. At a time with $J_t=0$ both copies use the same entire three-factor sample, whereas at a time with $J_t=1$ the second copy uses an independently sampled three-factor increment. This has exactly the required group-increment resampling law, regardless of whether some increments have more than one factor decomposition. In particular all primitive switch coins are independent of the mask and primitive base factors, except for the specified sharing of whole increments. Conditioned on the mask, each marginal's full sequence of primitive increment factors has the original iid law.
+
+For the pair use superscripts $1,2$. Write $\alpha_t=\sigma_t^1\sigma_t^2$. At unrefreshed times $\alpha_t=\alpha_{t-1}$; at refreshed times it is resampled to a fair sign independently of the past. The translation increments of each marginal are iid uniform on $\{-1,0,1\}$, even conditional on the mask: the known past sign times the symmetric independent $U_t$ has this law. Conditional on the joint past both translation increments are centered with covariance matrix
+\[
+ v\begin{pmatrix}
+ 1&(1-\rho)\alpha_{t-1}\\
+ (1-\rho)\alpha_{t-1}&1
+ \end{pmatrix},\qquad v=2/3.
+\]
+Assume for now $n\rho_n\to\infty$. In the $n$th row, the sign refresh chain satisfies $\abs{\E\alpha_t}\le(1-\rho)^t$ and $\abs{\Cov(\alpha_s,\alpha_t)}\le (1-\rho)^{t-s}$ for $t\ge s$. The expectation of its sum over any deterministic interval of length at most $n$, divided by $n$, is $O((n\rho)^{-1})$, and the variance is $O((n\rho)^{-1})$. By a finite deterministic time grid and the bounded per-step contributions, the cross-brackets divided by $n$ tend uniformly in probability to zero. The diagonal brackets are exactly $vt$ in normalized time up to rounding. The bounded-jump martingale functional central limit theorem \cite[Theorem 2.1(ii)]{Whitt} thus gives
+\begin{equation}\label{fclt}
+ \big(n^{-1/2}B^1_{\lfloor nt\rfloor},n^{-1/2}B^2_{\lfloor nt\rfloor}\big)
+ \ \Longrightarrow\ (\sqrt v W^1_t,\sqrt v W^2_t)
+\end{equation}
+in the continuous-path limit, with independent standard Brownian motions. We use linear interpolation; its uniform discrepancy from the step path is at most $n^{-1/2}$.
+
+In addition the terminal signs are asymptotically independent fair signs, jointly independent of the limiting paths. Indeed set $l_n=\lceil n/\sqrt{n\rho_n}\rceil$ for sufficiently large $n$. Then $l_n/n\to0$ and $\rho_n l_n\to\infty$. Stop observing translations at time $n-l_n$, keeping the observed paths constant afterward. The maximal translation displacement from this stopping cutoff on the terminal interval divided by $\sqrt n$ tends to zero in probability, by the marginal Doob bound $O(l_n/n)$. The probability of no refresh in that interval tends to zero. Conditional on the joint past through the cutoff and on the mask in the terminal interval, the first refresh makes the orientation pair uniform on $\{\pm1\}^2$ independently of its previous value. Subsequent multiplication by a common or independent fair sign preserves that uniform law. This proves the joint assertion for truncated paths, hence also for actual paths. The independent comparison pair of base walks has the same joint Brownian and terminal sign limit by the iid invariance principle and the same terminal argument (a fresh base sign in either walk already makes its orientation fair).
+
+Define the six-dimensional integer statistic and its terminal signs by
+\[
+ V_n=(m_n^1,M_n^1,B_n^1,m_n^2,M_n^2,B_n^2),\qquad
+ \Sigma_n=(\sigma_n^1,\sigma_n^2).
+\]
+Let $P_n^b$ be their law under the noisy coupling, $Q_n^b$ that of independent copies. By continuity of the extrema and endpoint functionals, $(V_n/\sqrt n,\Sigma_n)$ has a common weak limit under both laws.
+
+\section{A translation-smoothing lemma for extrema and endpoints}\label{sec:smooth}
+
+\begin{proposition}\label{base}
+For the base walks above, if $n\rho_n\to\infty$, then
+\[
+ \norm{P_n^b-Q_n^b}_{\tv}\longrightarrow0 .
+\]
+\end{proposition}
+We prove the following stronger smoothing property for either law $\nu_n=P_n^b,Q_n^b$:
+\begin{equation}\label{trans}
+ \norm{\tau_{z_n}\nu_n-\nu_n}_{\tv}\longrightarrow0
+ \quad\text{whenever }z_n\in\Z^6,\quad \abs{z_n}_\infty=o(\sqrt n).
+\end{equation}
+Here $\tau_z$ adds $z$ to $V$ and leaves $\Sigma$ unchanged. This is not a consequence of weak convergence alone.
+
+\subsection*{Deterministically labelled extrema.}
+For both limiting Brownian paths the minimum and maximum are attained at unique times strictly between 0 and 1 almost surely. Their argmax and argmin laws are nonatomic by the arcsine law. Thus the four extremal times are pairwise distinct almost surely, including across the independent paths. Given $\epsilon>0$, choose a deterministic subdivision of $[0,1]$ so fine that, with probability at least $1-\epsilon$, the four times belong to distinct nonadjacent interior intervals, with unused intervals before the first and after the last. One may take an equally spaced grid: almost surely the times avoid all its endpoints, and their minimum separation from one another and from 0 and 1 is positive. There are finitely many labels $c$ assigning the four extrema (two paths, min and max) to such intervals. Denote their number by $K$. For each assigned extremum its value differs strictly from all values outside its assigned interval, since the extremal time lies in that interval's interior. Compactness of the exterior and uniqueness give positive gaps. Choose a deterministic $a>0$ so small that the labels with all four gaps $>4a$ have total probability at least $1-2\epsilon$. Rounding to lattice time costs at most a bounded displacement, and the min/max over fixed intervals and their exteriors are continuous in the uniform path topology. Thus for large $n$ the discrete label events $E_c$ (each extremum attained only inside its assigned interval) have disjoint robust subevents $E_c^*$ on which the four gaps are at least $3a\sqrt n$, with $\sum_c\Pp(E_c^*)\ge1-3\epsilon$ under either law. Disjointness is unaffected by ties within an interval.
+
+For each fixed deterministic label choose ten deterministic windows, disjoint from the four assigned intervals and from one another. Four pairs of windows immediately before and after their respective extrema intervals will impose and restore constant spatial shifts; two terminal windows after all extrema intervals will adjust the endpoints separately. All windows may have a common small fixed length $b>0$ in normalized time; the unused intervals guarantee room, including for two windows in a gap. Their placement depends only on the chosen label, never on the particular sampled path. Round to integer time indices.
+
+\subsection*{Exact window shifts.}
+Condition on the complete mask, both copies' primitive orientation factors, and all unaffected translation primitive samples. This fixes the signs and the indices in the designated window. Among refreshed indices the target-coordinate signed translations are iid uniform lazy steps, independent of all remaining arrays under this conditioning. At unrefreshed times the pair's signed increments are $(W,W)$ when $\alpha_{t-1}=+1$, and $(W,-W)$ when $\alpha_{t-1}=-1$, with $W$ iid uniform lazy steps within each of the two disjoint arrays. These arrays and all refreshed arrays are conditionally independent, since signs are determined independently of the $U$ samples.
+
+We use a simple fact about a sum of $m$ independent uniform lazy integer steps. Its law $\lambda^{*m}$ is symmetric unimodal: convolution of symmetric unimodal laws on $\Z$ preserves this property, for example by expressing each as a mixture of uniform laws on centered integer intervals. Its maximal atom is bounded by $C/\sqrt m$ for $m\ge1$, by Fourier inversion of the span-one characteristic function $(1+2\cos t)/3$: outside a neighborhood of zero its absolute value is bounded away from one, and near zero it is bounded by $e^{-ct^2}$. The total variation distance to its unit translate equals its maximal atom by unimodality. The triangle inequality gives
+\begin{equation}\label{sumshift}
+ \norm{\tau_h\lambda^{*m}-\lambda^{*m}}_{\tv}
+ \le C\abs h/\sqrt m.
+\end{equation}
+Consequently two arrays, each having its prescribed iid law, can have sums differing exactly by $h$ with probability at least $1-C|h|/\sqrt m$: maximally couple the sums with a translate, and conditionally sample the individual arrays according to their respective sum fibers. This construction never requires either altered array to be iid conditional on coupling success.
+
+We seek a net change $h=o(\sqrt n)$ in one coordinate and zero in the other over a fixed window of length $bn+O(1)$. If $\rho\ge1/2$, the window has $\Omega(bn)$ refreshed indices with probability tending to one, by binomial concentration. Apply \eqref{sumshift} to the target's refreshed array alone. If $\rho<1/2$, the two shared sign classes in the window both have $\Omega(bn)$ terms with probability tending to one. To see this, the normalized mean of $\alpha_{t-1}$ over the window tends in probability to zero by the sign-chain estimate from Section~\ref{sec:law}. Replacing the indicator of a sign by its product with $1_{J_t=0}$ multiplies its empirical sum by $1-\rho$ up to a martingale difference of variance $O(n)$, since the fresh mask bit is independent of the past. Also the number of refreshed terms tends to infinity in probability since $bn\rho_n\to\infty$. Decompose $h=h_e+h_o$ with $h_e$ even and $h_o\in\{0,1\}$. To change just the first coordinate by $h_e$, shift both shared array sums by $h_e/2$; to change just the second, shift their sums by $h_e/2$ and $-h_e/2$, respectively. For $h_o=1$, shift the target's independent refreshed array sum by one. The shared shifts succeed with probability $1-o(1)$ by \eqref{sumshift} and their order-$n$ sample counts, and the odd correction succeeds with probability $1-o(1)$ by its diverging count. Thus the exact intended net vector change is achieved with probability $1-o(1)$ in both regimes. The mixed case still changes the nontarget coordinate during a window, but its net change there is zero on success. All signs and masks are preserved. For the independent comparison walks, use simply the full target-coordinate array in every window.
+
+Across disjoint windows use independent conditional couplings of the relevant arrays. Each modified full path-system has exactly the original law, including the conditioned data, because each array retains its joint iid marginal conditional law. The conditional maximal discrepancy within a window, relative to the two starting positions, is bounded by the sum of at most six maxima of centered lazy partial sums (two for each changed array). By Doob's $L^2$ inequality for each marginal and a union bound,
+\begin{equation}\label{within}
+ \Pp\big(\text{maximum discrepancy in a window}>a\sqrt n/4\big)
+ \le C b/a^2+o(1).
+\end{equation}
+This estimate is unconditional on success of the scalar-sum coupling. Conditional on the common mask and signs, each array has at most $bn+O(1)$ independent bounded centered entries, so the bound holds uniformly.
+
+\subsection*{Coupled subprobabilities.}
+For a fixed label $c$, in each before-window implement the desired component of $z_n$ for that assigned extremum, and in its after-window restore its negative, in the same coordinate. Between the two windows, including the assigned interval, the path shift is exactly the specified component. No other window intervenes in that interval. The last two terminal windows add the desired endpoint shifts. On success of all sum couplings, the shifts outside windows are prescribed and $o(\sqrt n)$ uniformly. Take the fixed $b$ so small that the sum of the ten failure bounds in \eqref{within} is at most $\epsilon/K+o(1)$, using the already chosen $a$. On $E_c^*$ when all sum shifts and within-window controls succeed, the full path discrepancy is $<a\sqrt n$ for large $n$. The original $3a\sqrt n$ gaps then ensure every modified extremum is still in its assigned interval. It follows that the two outputs differ by exactly $z_n$, have the same signs and both belong to the label $E_c$.
+
+This couples the translate of the subprobability law $\nu_n$ restricted to paths in $E_c$ with that same subprobability law from the second path-system. The masses coincide since both full systems have the original law. The matched mass is at least $\Pp(E_c^*)-\epsilon/K-o(1)$. The total variation distance for two equal-mass subprobabilities is at most their unmatched mass: take the common pushforward of successful pairs and bound the residual masses. Summing the distances for the finite label decomposition, and bounding the omitted mass on the complement by $1-\sum_c\Pp(E_c)$, gives
+\[
+ \limsup_n\norm{\tau_{z_n}\nu_n-\nu_n}_{\tv}\le C\epsilon .
+\]
+We have used a separate coupling for each deterministic $c$, not conditioned any iid array on an adaptively selected extremal interval. As $\epsilon$ was arbitrary, \eqref{trans} follows.
+
+\subsection*{Lattice smoothing and conclusion.}
+The sequential property \eqref{trans} implies
+\begin{equation}\label{uniform}
+ \lim_{\delta\downarrow0}\limsup_{n\to\infty}
+ \sup_{\abs z_\infty\le\delta\sqrt n}
+ \norm{\tau_z\nu_n-\nu_n}_{\tv}=0.
+\end{equation}
+Otherwise a diagonal subsequence of $n$ and $\delta\downarrow0$ supplies a violating $o(\sqrt n)$ sequence. For fixed $\delta>0$ let $K_{n,\delta}$ be the uniform measure on the integer cube $[-\lfloor\delta\sqrt n\rfloor,\lfloor\delta\sqrt n\rfloor]^6$. Convolution on $V$ alone changes each law by at most the supremum in \eqref{uniform}. The common weak limit of $(V/\sqrt n,\Sigma)$ under $P_n^b,Q_n^b$ permits a coupling whose scaled $V$ discrepancy tends to zero in probability and whose sign discrepancy has probability tending to zero (couple to the common limit by Skorokhod representation and glue along that limit). On such a coupling, the distance between the two translated uniform cubes is at most $C\min(1,\abs{V-\bar V}_\infty/(\delta\sqrt n))$ if signs agree, and at most one otherwise; the first bound is the elementary overlap of integer boxes. Its expectation tends to zero for fixed $\delta$ by boundedness. The smoothed laws therefore approach one another. Triangle inequality and \eqref{uniform}, then $\delta\downarrow0$, prove Proposition~\ref{base}.
+
+\section{Shared lamp coins and interior local times}\label{sec:coins}
+
+The following deterministic graph principle will convert the base-statistic result into a theorem for the whole regular wreath product.
+
+\begin{lemma}\label{tree}
+Condition on both full base paths and the refresh mask. Construct a finite bipartite multigraph whose vertices are the visited actual lamp sites of the two copies, and whose edges are the unrefreshed shared switch coins, one edge between the two sites receiving each shared coordinate. Refreshed (independent) switch coins are attached just to their own vertices. Mark a component if it contains at least one such fresh coin. If all components are marked, the final values of all visited lamps in both copies are mutually independent uniform elements of $\Lambda$.
+\end{lemma}
+\begin{proof}
+For each component choose a spanning tree of shared edges and one fresh variable at a root vertex. Condition on every other switch coin. The remaining random uniform variables are independent, with exactly one per tree edge and one at the root. Prescribe an arbitrary target output at each vertex. For a nonroot leaf of the current tree, its incident not-yet-solved tree coin occurs exactly once in its ordered product of lamp multipliers; all other multipliers there are fixed or already solved. Left and right cancellation in the finite group give exactly one solution for that coin, regardless of noncommutativity. Eliminate the leaf and continue. Finally solve the root's fresh variable in its ordered product. This yields a bijection from the remaining input tuple to the output tuple, both indexed by the vertices of the component. For an isolated root, that bijection just solves its fresh variable. Independent uniform input therefore gives uniform output on all vertex tuples. Different components use disjoint coins. Taking off the conditioning on the unused coins preserves this product law.
+\end{proof}
+
+For each marginal let $L_n(x)=\#\{0\le t<n:B_t=x\}$ be the pre-step local time. We will use the following consequence of the finite-variance random-walk local-time invariance principle.
+\begin{lemma}\label{loc}
+Fix $a_0>0$ and $\eta>0$. There are constants $d>0$ and $R>0$ such that, for large $n$, with probability at least $1-\eta$ both translation paths are in $[-R\sqrt n,R\sqrt n]$, and every integer column in either marginal interval $[m_n+a_0\sqrt n,M_n-a_0\sqrt n]$ has $L_n(x)\ge d\sqrt n$. This holds uniformly over the present triangular family of noise parameters.
+\end{lemma}
+\begin{proof}
+Each marginal's path has the same iid aperiodic span-one lazy step law of variance $v$, for all $\rho$. Borodin's finite-variance lattice local-time invariance principle \cite[Theorem 1.1]{Bor} gives joint convergence of the rescaled continuous interpolated spatial-field local time to Brownian local time, uniformly on compact spatial intervals in the continuous limit. The cited theorem in fact constructs a joint coupling with the path. Alternatively, take any subsequential joint limit using separate tightness. For every compactly supported continuous $f$, the lattice occupation identity and vanishing mesh give
+\[
+ \int f(x)L(1,x)\,dx=\int_0^1 f(\sqrt v W_t)\,dt .
+\]
+Here Brownian local time is the occupation density with respect to time (not the semimartingale normalization). The continuous spatial density is unique, so the joint limit is the Brownian path and its local time. Counting pre-step rather than endpoint-inclusive visits costs at most one. This proves the required joint implication from the cited spatial-field limit.
+
+Almost surely Brownian time-one local time is positive simultaneously at all points strictly between its two extrema. Indeed, for any rational subinterval strictly within the range, the path has traversed it in one direction before time one. The strong Markov property from the first hitting of one endpoint to the hitting of the other and the first Ray--Knight theorem \cite{RY} identify its local-time field on the open traversed interval with the positive-parameter part of a squared Bessel process of dimension two, which is strictly positive there almost surely. Countable rational intervals and reflection for the opposite traversal direction give the assertion. Continuity gives a strictly positive minimum on any nonempty compact subset strictly within the random range. Applying joint convergence, using a slightly smaller positive interior margin if necessary, and choosing small $d$ and large $R$ gives the one-marginal event with probability at least $1-\eta/2$. An empty interior creates no condition. Take a union bound for both marginals; no joint local-time convergence of the correlated pair is assumed.
+\end{proof}
+
+\section{Marking all components with sparse noise}\label{sec:mark}
+Assume again $n\rho_n\to\infty$. First consider noise bounded below by a positive constant. Conditional on its own full base path, the marginal mask remains iid Bernoulli($\rho$); indeed its law of primitive base increments conditional on a prescribed mask is unchanged. At a bulk column with $k$ pre-step visits the probability of no fresh pre-switch is $(1-\rho)^k$. Lemma~\ref{loc} and the union bound over at most $n+1$ columns show that with probability tending to one all columns of distance at least a fixed $a_0\sqrt n$ from their extrema are marked in both copies. We used a fixed lower bound for $\rho$, and can let the exceptional probability in Lemma~\ref{loc} be arbitrarily small.
+
+This direct argument is insufficient for small $\rho$. We now show how a single refresh creates fresh-coin connections throughout a strip of order $\rho^{-1/2}$ columns, and how to propagate this at every bulk column even if $n\rho_n$ diverges very slowly.
+
+\subsection*{A local trial.}
+In the case of sufficiently small positive $\rho$, put
+\[
+ L=\lfloor 1/\rho\rfloor,\qquad r=\lfloor c_0\sqrt L\rfloor,\qquad N=n/L,
+\]
+for a fixed $c_0>0$ and a sufficiently large fixed lower bound $L\ge L_0$ ensuring $r\ge2$. In these rows $N\to\infty$; $N$ is comparable to $n\rho$. Fix a designated target copy and a column $x$. At any joint stopping time with the target at $x$ and at least $L$ steps remaining, perform a trial over the next $L$ increments. The future primitive increments have the correct laws and are independent of the stopping-time past. The following event has conditional probability at least $p_0>0$, uniformly in the past and $L\ge L_0$.
+
+Require exactly one refresh in the $L$-step window, in its middle third. The probability is at least $\lfloor L/3\rfloor\rho(1-\rho)^{L-1}$ up to endpoint rounding, uniformly bounded below for sufficiently large $L$. Conditional on the location of this refresh, require the target's first unrefreshed segment to visit $x-r$ and $x+r$ and finish in $[x-r/4,x+r/4]$. This has uniformly positive probability: divide the segment into three comparable length subblocks, require their cumulative displacement endpoints to lie in short intervals near $-2r,2r,0$, using integer rounding. Equivalently impose each subblock's sum to be in a suitable interval of positive width comparable to $\sqrt L$. Each subblock has independent lazy increments and length comparable to $L$; the ordinary central limit theorem gives uniform positive probabilities for their sums in these intervals. By nearest-neighbor motion all intermediate columns are visited. At the unique refresh require zero signed displacement in the target, signed displacement $+1$ in the other copy, and no change in the relative sign $\alpha$. These events have a uniform positive probability since both base increments are independently sampled and their orientation factors are independent fair signs. The target remains at a column $x_0$ within $r/4$ of $x$. Require that the second unrefreshed segment again explores $[x-r,x+r]$. The same block construction, now allowing any starting point within $r/4$, has a uniform positive lower probability. These bounds hold independently of the starting orientation because signed translation samples in each segment have iid lazy law conditional on the primitive signs; the refreshed steps use fresh samples. The segment lengths are comparable to $L$ with constants independent of the mask's chosen refresh time. Their product supplies $p_0$.
+
+\begin{lemma}\label{strip}
+On a successful trial all the target lamps at columns in $[x-r,x+r]\cap\Z$ belong to marked components in the graph of Lemma~\ref{tree}.
+\end{lemma}
+\begin{proof}
+Take the target to be copy 1 without loss of generality, with current translation coordinate $x'$. During an unrefreshed segment the relative sign $\alpha$ stays fixed, and copy 2's coordinate has the form $y'=\alpha x'+c$ for integer $c$; this follows by subtracting $\alpha$ times the first signed translation from the second. At any visited column in this segment, a shared switch connects its sites as
+\[
+  (x',\tau)\text{ in copy 1}
+  \ \longleftrightarrow\ (\alpha x'+c,\alpha\tau)\text{ in copy 2},
+  \qquad\tau=\pm1 .
+\]
+Indeed the relative orientation of the two left translations is $\alpha$ and both origin sites receive a switch. All columns visited at the segment endpoints also receive a pre- or post-switch during that unrefreshed segment. The sole refresh preserves $\alpha$ and increases the offset $y'-\alpha x'$ by one, since the target displacement is zero and the other one is $+1$. The second segment therefore supplies both shared connections with offset $c+1$. Both matchings occur throughout the designated interval by the two exploration requirements. For each fixed target orientation $\tau$, the second connection at $x'$ joins the same opposite vertex as the first connection at $x'+\alpha$. As $\alpha=\pm1$, this joins all consecutive columns within the strip, for each orientation track separately. At the refreshed step the target pre-switch attaches independent fresh coins to both sites of its column $x_0$ in the strip. Consequently both tracks lie in marked components. Exchanging the copies proves the same conclusion with copy 2 as target.
+\end{proof}
+
+\subsection*{Many trials on an interior grid.}
+Let $\eta>0$ and $a_0>0$ be fixed, and use $d,R$ from Lemma~\ref{loc}, with error $\eta$. Choose a deterministic grid of integer columns of spacing $\max(1,\lfloor r/2\rfloor)$ spanning $[-R\sqrt n-r,R\sqrt n+r]$ with nearby endpoints. The number is $O_R(1+\sqrt n/r)=O_R(\sqrt N)$ for large $n$. For every grid column and each copy, take disjoint trial windows recursively: start the first at the first pre-step occurrence of that column, run the next $L$ increments if possible, and after the end wait for the next pre-step occurrence. Include a final partial window if the remaining number of steps is less than $L$. Each start is a stopping time with respect to the joint path/mask filtration. Every pre-step visit to that column lies in one of its windows, as otherwise the next window would already have begun. There are at most $\lfloor n/L\rfloor+1$ windows per copy and grid column.
+
+\begin{lemma}\label{visits}
+The conditional number of pre-step visits to a trial's designated column in any such window (including the partial final window) has an exponential upper tail on scale $r$:
+\[
+ \Pp\big(\text{visits}>u r\mid\text{past at start}\big)\le C e^{-cu}\quad(u\ge0).
+\]
+The constants do not depend on $n,\rho$, the column or its starting state.
+\end{lemma}
+\begin{proof}
+Given the entire joint past at any stopping time, the target's future signed translations have the original iid lazy law: successive primitive $U$ variables in that marginal are independent of the past, and multiplication by the known current sign preserves their symmetric law. Starting at the designated column, the conditional expected number of visits over at most $L$ remaining steps is bounded by
+\[
+ \sum_{j=0}^{L}\lambda^{*j}(0)\le C_1\sqrt L
+\]
+by the elementary atom bound used in \eqref{sumshift}. The same bound holds at any visit stopping time with at most $L$ steps remaining. Each additional block of $\lceil 2C_1\sqrt L\rceil+1$ visits is attained before the window ends with conditional probability at most $1/2$, by Markov's inequality and the fresh-future property at the visit completing the preceding block. Repeating gives an exponential tail on $\sqrt L$, hence on $r\asymp\sqrt L$. Truncating the window only reduces the count.
+\end{proof}
+
+Union bounding this conditional estimate over the deterministic grid, both copies and at most $N+O(1)$ windows per designated column, we find that with probability $1-o(1)$ every window has at most $C_2r\log(N+2)$ visits to its column, for a fixed sufficiently large $C_2$. For a random window this is the conditional bound at its start, integrated on its existence event. This union bound depends on $N$, not on $n$.
+
+On the good event of Lemma~\ref{loc}, every grid column in its copy's interval with margin $a_0\sqrt n$ has $d\sqrt n$ pre-step visits. Hence on the two good events, after discarding the possible final partial window, it must admit at least
+\[
+ k_n=\left\lfloor c_1 d\frac{\sqrt N}{\log(N+2)}\right\rfloor
+\]
+full trials, for a sufficiently small fixed $c_1>0$ and large $n$. In particular $k_n\to\infty$. At the start of each full trial its success probability is at least $p_0$ given the joint past, by the construction. For any fixed grid column/copy the event that there are at least $k_n$ full trials all of which fail has probability at most $(1-p_0)^{k_n}$ (condition at each next start on the existence of that trial and all earlier failures). We do not claim independence across grid columns or condition success on the good local-time event. Union bounding over $O_R(\sqrt N)$ columns and two copies gives a probability tending to zero, since
+\[
+ \sqrt N\exp\big(-c\sqrt N/\log(N+2)\big)\longrightarrow0 .
+\]
+Thus with probability at least $1-\eta-o(1)$ every such interior grid column has a successful trial. By Lemma~\ref{strip}, both orientation tracks of its whole radius-$r$ strip are marked. Every actual column of distance at least $2a_0\sqrt n$ from its own extrema lies within $r/2+1$ of a grid column with distance at least $a_0\sqrt n$ from the extrema, for large $n$ since $r/\sqrt n=O(N^{-1/2})\to0$. This proves that all actual bulk lamps are in marked components with probability at least $1-\eta-o(1)$. The conclusion for the noise-bounded-below rows was already proved directly. Restricting to either regime as necessary therefore gives the bulk conclusion along the full sequence $n\rho_n\to\infty$.
+
+\subsection*{Frontier sites.}
+By the independent-pair Brownian limit \eqref{fclt} and the deterministic separated label construction of Section~\ref{sec:smooth}, choose $a_0$ sufficiently small that with probability at least $1-\eta-o(1)$ the four frontier bands of width $2a_0\sqrt n$ at the two minima and maxima are visited only during their respective pairwise separated extremum intervals. Explicitly, choose a finite mesh with gaps between the four extremum intervals on an event of probability $>1-\eta/2$. Uniqueness of the Brownian extrema gives positive gaps between their values and all values outside those intervals; choose a common deterministic width small enough that those gaps exceed the frontier width by a strict margin on an event of probability $>1-\eta$. Weak convergence then gives the discrete assertion with rounding absorbed. Fix this $a_0$ before choosing the interior grid's constants above. On the simultaneous good bulk and frontier events, an unmarked component could contain only frontier vertices. However no shared switch edge joins frontier sites of the two different copies: a shared coin is a particular pre-switch or post-switch coordinate at the same time in both walks, and their frontier time intervals are disjoint. Nor can an unmarked component be a singleton with no edge, since every visited site received some switch; absence of a fresh coin would force an incident shared edge. Therefore every component is marked. As $\eta$ was arbitrary, we have proved
+\begin{equation}\label{allmarked}
+ \Pp(\text{every shared-coin component is marked})\longrightarrow1
+ \qquad(n\rho_n\to\infty).
+\end{equation}
+This is the step that makes sparse refresh sufficient; merely demanding a fresh visit to every site would fail in that regime.
+
+\section{Conclusion and the threshold}\label{sec:concl}
+For the recorded base-statistic pair $(V,\Sigma)$ define a common Markov kernel $K$ which assigns the given base endpoints and independently samples both actual lamps of each integer column of each recorded interval from uniform $\Lambda$, with identity outside. The independent pair of wreath endpoints has exactly law $Q_n^b K$ by Section~\ref{sec:law}. By Lemma~\ref{tree} and \eqref{allmarked}, conditioned on the full coupled base paths and mask the lamp law is precisely the one specified by $K$ whenever every component is marked. Else total variation distance is at most one. Averaging gives distance $o(1)$ between the noisy pair of wreath endpoints and $P_n^b K$. Contraction of total variation under a common Markov kernel and Proposition~\ref{base} then give
+\[
+ \norm{\Law(X_n,Y_n^{\rho_n})-\Law(X_n,X'_n)}_{\tv}
+ \le o(1)+\norm{P_n^b-Q_n^b}_{\tv}\longrightarrow0 .
+\]
+
+For necessity, if $n\rho_n$ does not diverge, along a subsequence it is bounded and $\rho_n\to0$. The event of no refresh has probability $(1-\rho_n)^n$ bounded below by a positive constant on this subsequence. Then the two coupled base endpoints coincide (indeed the entire words coincide). For independent copies the probability that their translation coordinates coincide is at most $C/\sqrt n$, since each is an iid lazy sum with the maximal atom bound. The difference of these probabilities witnesses a positive lower bound for total variation of the base-statistic pair, and of the full wreath endpoints by projection. This proves necessity and completes the equivalence of Theorem~\ref{main}. The same threshold holds for the base statistic in Proposition~\ref{base}.
+
+Finally, traversing $r$ consecutive columns and choosing any value at a distinguished actual site in each produces at least $|\Lambda|^r$ distinct elements of word length $O(r)$ for a fixed finite generating set. Thus the regular wreath product has exponential growth. We have not replaced the regular action by the action of $\D$ on one translation coordinate.
+
+\begin{remark}[Entropy heuristic]
+The result also bears on the variable-noise question in \cite[Section 8, item 2]{BB}. The suggestion there that a necessary refresh entropy scale is $\rho_n n H(\mu)\ge H(\mu^{*n})$ is not valid as a necessary condition for endpoint total variation decorrelation in this example. Indeed, writing $H$ for Shannon entropy, conditional on the base path the lamp values give
+\[
+ H(\mu^{*n})\ge 2\log|\Lambda|\,\E(M_n-m_n+1)\ge c\sqrt n
+\]
+for large $n$ by the marginal central limit theorem. Yet with $\rho_n=\log\log(n+3)/n$ (clipped to $[0,1]$ for small $n$), $n\rho_n\to\infty$ while $n\rho_n H(\mu)=O(\log\log n)$. Even including the binary mask entropy $n H_{\rm bin}(\rho_n)$ gives only $O(\log n\log\log n)=o(\sqrt n)$. The mechanism is that conditioning on one endpoint is not conditioning on its entire word: hidden shared coins can be rearranged by the changed base alignment. This concerns the proposed necessary entropy scale for endpoint total variation, not a claim that an entropy bound conditional on the full word is false.
+\end{remark}
+
+\section*{Disclosure and scope}
+The original existence problem and proposed quantitative question are due to Benjamini and Brieussel; the cited martingale and local-time limit theorems, Brownian local-time facts, and elementary coupling machinery are established results. The contributions of this manuscript are the joint base-extrema smoothing, shared-coin marking and sparse-noise strip argument for this explicit measure. The author directed the research and used generative AI substantially in mathematical exploration, construction and checking of these arguments, literature research and preparation of the manuscript. This is a private ordinary-proof candidate with internal checks; no end-to-end Lean verification, external peer review or exhaustive priority verification is claimed. The author is responsible for examining the mathematics and attributions before submission.
+
+\begin{thebibliography}{99}
+\bibitem{BB} I. Benjamini and J. Brieussel, \emph{Noise sensitivity of random walks on groups}, ALEA Lat. Am. J. Probab. Math. Stat. \textbf{20} (2023), 1139--1164. \href{https://doi.org/10.30757/ALEA.v20-42}{doi:10.30757/ALEA.v20-42}; first version \href{https://arxiv.org/abs/1901.03617v1}{arXiv:1901.03617v1} (2019).
+\bibitem{Bor} A. N. Borodin, \emph{An asymptotic behaviour of local times of a recurrent random walk with finite variance}, Theory Probab. Appl. \textbf{26} (1982), 758--772; Russian original, 1981. \href{https://doi.org/10.1137/1126082}{doi:10.1137/1126082}.
+\bibitem{BT} J. Brieussel and R. Tanaka, \emph{Noise sensitivity on virtually abelian groups}, preprint, \href{https://arxiv.org/abs/2512.08151v1}{arXiv:2512.08151v1}, 2025.
+\bibitem{RY} D. Revuz and M. Yor, \emph{Continuous Martingales and Brownian Motion}, third edition, Springer, 1999, Chapter XI (Ray--Knight theorems).
+\bibitem{Tanaka} R. Tanaka, \emph{Noise sensitivity on affine Weyl groups}, Combin. Probab. Comput. \textbf{34} (2025), 754--779. \href{https://doi.org/10.1017/S0963548325100126}{doi:10.1017/S0963548325100126}.
+\bibitem{Whitt} W. Whitt, \emph{Proofs of the martingale FCLT}, Probab. Surv. \textbf{4} (2007), 268--302. \href{https://doi.org/10.1214/07-PS122}{doi:10.1214/07-PS122}.
+\end{thebibliography}
+\end{document}
