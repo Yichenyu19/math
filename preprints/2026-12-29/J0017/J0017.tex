@@ -1,0 +1,430 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\begin{document}
+\raggedbottom
+\title[Brownian noise sensitivity of continuum percolation]{Brownian noise sensitivity of the Poisson Boolean model}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60K35,82B43,60G55,60J65}
+\keywords{Continuum percolation, Gilbert model, noise sensitivity, Brownian motion, Poisson processes, resolvent comparison}
+\date{}
+\begin{abstract}
+We establish noise sensitivity of occupied crossings in the critical planar Poisson Boolean model when each center moves by an independent Brownian motion, answering the question at the end of Section~9.3 of Ahlberg, Broman, Griffiths and Morris. The result holds for any fixed positive time and at times tending to zero at a sufficiently small polynomial rate. It extends to bounded independent random radii in the plane and, in all dimensions, to any intensity with no unbounded occupied component. The key is a local comparison between variance under Poisson resampling and variance under a position refresh conserving the entire radius multiset: a randomly placed filler connects the first and last clipped balls of a crossing in a block, while a positive-volume storage pocket has no effect on the event. Neumann Poincar\'e and resolvent inequalities transfer the resulting block estimate to independent Brownian motion. A count-weighted variant gives a direct two-time comparison with ordinary Poisson birth--death noise, valid also for radial one-arm events. A normalized rare-event correlation estimate can thus be transferred when available; no assertion about infinite-cluster exceptional times is made.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}
+Let \(d\ge2\), \(\lambda>0\), and let \(\eta\) be a Poisson point process on \(\R^d\times[0,R_*]\) with intensity \(\lambda\dd x\,Q(\dd r)\), where \(0<R_*<\infty\) and \(Q\) is a probability distribution. We assume \(Q([r_0,R_*])>0\) for some \(r_0>0\); the all-zero radius model has identically zero crossing indicators. The occupied set is
+\[
+ D(\eta)=\bigcup_{(x,r)\in\eta}\overline B(x,r).
+\]
+Put \(R_n=[-n/2,n/2]^d\). Write \(f_n(\eta)\) for the indicator that the occupied set restricted to \(R_n\) contains a continuous path joining its two opposite faces perpendicular to the first coordinate. Thus the union is clipped to the cube; in particular, balls centered outside the cube may contribute. Write \(a_n(\eta)\) for the indicator of an occupied path within \(R_n\) from the origin to \(\partial R_n\).
+
+Consider the stationary process \(X\) obtained by moving every initial center independently by a standard \(d\)-dimensional Brownian motion, with its original radius unchanged. We also use the stationary Poisson birth--death process \(Z\): each atom is deleted at rate one and new atoms immigrate with intensity \(\lambda\dd x\,Q(\dd r)\) per unit time. Both processes have the same marked Poisson law at each time. For either process \(V\) and a real observable \(h\) in equilibrium, write
+\[
+ C_V(h,t)=\E[h(V_0)h(V_t)],\qquad
+ \Cov_V(h,t)= C_V(h,t)-(\E h)^2 .
+\]
+The two-time marginal of genuine birth--death noise at time \(t\) is obtained by independently deleting existing atoms with probability \(1-e^{-t}\) and adding a fresh Poisson process with intensity \((1-e^{-t})\lambda\dd x\,Q(\dd r)\).
+
+Ahlberg, Broman, Griffiths and Morris \cite[Theorem~1.1]{ABGM} established critical noise sensitivity of planar Gilbert crossings under the latter deletion and immigration noise, with deterministic unit discs. The last paragraph of their Section~9.3 (arXiv version 2, p.~40) asks for the analogue when the centers perform independent Brownian motions. This is a different, conservative dynamics. The question is distinct from their preceding Conjecture~9.4 about infinite-cluster exceptional times. Further results on the Poisson resampling case, including marked models, were given by Last, Peccati and Yogeshwaran \cite{LPY}; see also Bhattacharjee and O'Clarey \cite{BO} for related Poisson Ornstein--Uhlenbeck chaos estimates. For the related colored Voronoi model, Ahlberg and Baldasso \cite{AB} studied nonlocal relocation and posed a Brownian relocation problem. The Voronoi problem is not considered here.
+
+\begin{theorem}\label{thm:NS}
+For the bounded-radius Poisson Boolean model in any dimension \(d\ge2\), suppose the occupied set almost surely has no unbounded component at intensity \(\lambda\). Then for every fixed \(t>0\),
+\[
+ \lim_{n\to\infty}\Cov_X(f_n,t)=0 .
+\]
+If the probability of an occupied arm from a fixed ball to distance \(m\) admits a polynomial upper bound tending to zero, then there is \(b>0\) such that
+\[
+ \lim_{n\to\infty}\Cov_X(f_n,n^{-b})=0.
+\]
+The constants and exponent may depend on the dimension, intensity and radius law.
+\end{theorem}
+
+\begin{corollary}\label{cor:planar}
+For \(d=2\), any bounded radius distribution with positive mass on positive radii, and its critical intensity \(\lambda_c\), both conclusions of Theorem~\ref{thm:NS} hold. In particular the Brownian motion analogue requested in \cite[Section~9.3]{ABGM} holds for deterministic unit discs and the original clipped crossing event, including some positive polynomial short-time exponent.
+\end{corollary}
+
+Our proof also gives the following direct comparison, without the nonpercolation assumption.
+
+\begin{theorem}\label{thm:transfer}
+For fixed \(d,\lambda,Q,R_*\) as above, there are constants \(\gamma,c>0\), independent of \(n\), such that the following holds. For all sufficiently large \(n\), let \(h=f_n\) or \(h=a_n\); alternatively replace either indicator by its centered version \(h-\E h\). For every \(t>0\),
+\begin{equation}\label{eq:transfer}
+ C_X(h,t)\le \frac{1}{1-e^{-1}}
+       \int_0^\infty e^{-v}
+       C_Z\bigl(h,c(1-e^{-\gamma tv})\bigr)\dd v .
+\end{equation}
+In particular this is an upper bound on the Brownian covariance in terms of the ordinary Poisson birth--death covariance, with the centered choice of \(h\).
+\end{theorem}
+
+As one application, if a uniform normalized radial correlation estimate is established for the birth--death process, \eqref{eq:transfer} gives its Brownian analogue. See Corollary~\ref{cor:radial} below. Such a normalized estimate is not assumed in the proof of noise sensitivity of macroscopic crossings.
+
+Our method is inspired by the block comparison and resolvent strategy of Li \cite[Lemmas~2--3 and Propositions~4--5]{Li}, in the discrete nearest-neighbor exclusion setting. In that work the extremal configurations of a fixed finite block have the same particle count and work for all exterior configurations. A finite continuum filler cannot simply replace all possible arbitrarily near-tangent exterior contacts. We instead keep the first and last actual balls of a witnessing crossing, connect them through a robust random filler, and use a storage event and Poisson moment estimates to establish the needed variance comparison. This local comparison is the new geometric ingredient. We give all parts of the argument below, including the precise dependence on conserved marks and the resolvent inequality.
+
+\section{The local geometric comparison}
+Fix \(L\ge32R_*\) and take \(n\ge L\). Put \(m_n=\lfloor n/L\rfloor\), \(\ell=n/m_n\in[L,2L]\). Tile \(\R^d\) by half-open cubes of side \(\ell\) with centers
+\[
+ (-n/2+i_1\ell,\dots,-n/2+i_d\ell),\qquad i_j\in\mathbb Z .
+\]
+The cube faces of \(R_n\) pass through the centers of tile layers. The only tiles which can contain centers whose radius-\(R_*\) balls meet \(R_n\) have each index in \(\{0,\dots,m_n\}\); call these relevant tiles. The intersection \(J=\overline B\cap R_n\) of the closure of a relevant tile \(B\) with the cube is an axis-parallel box with side lengths either \(\ell\) or \(\ell/2\).
+
+For a finite configuration of contributing balls, form a graph with a vertex for each nonempty clipped ball and an edge when the two clipped balls intersect. For the crossing indicator add left and right terminal vertices, joined to balls that meet the corresponding face. For the radial indicator add instead terminals for the origin and the outer boundary. Since clipped balls are compact convex sets, the path event is exactly the event of a graph connection between the appropriate terminals: each finite connected chain gives a continuous path, and distinct graph components form disjoint compact subsets, so no continuous path can move from one to another. Local finiteness and bounded radii make the relevant graph finite almost surely. All geometric arguments below can be read deterministically for finite configurations and all radii at most \(R_*\).
+
+\subsection{A storage event}
+Choose a storage pocket \(W\subset B\) as follows, so that the choice works for both observables. If \(o_B\) is the center of the tile, one of \(o_B\pm(\ell/4)e_1\) is at distance at least \(\ell/4\) from the origin. Take that point as the center of an open ball \(W\) of radius \(R_*/4\). Its distance from the exterior of \(B\) exceeds \(2R_*\), and it is so far from the origin that no radius-\(R_*\) ball centered in \(W\) contains the origin. Its volume fraction in \(B\) is bounded below by a positive constant independent of \(n,B\).
+
+If all centers in a tile lie in \(W\), their balls cannot intersect any ball whose center belongs to another tile. They occupy a region of diameter at most \(5R_*/2<n\). Thus these balls cannot create a face-to-face crossing in the absence of a crossing through the exterior alone. They also cannot supply a radial connection since they cannot contain the origin and have no edge to another tile. For either observable \(f=f_n\) or \(a_n\), and any exterior configuration \(\xi\),
+\begin{equation}\label{eq:store}
+ f(x,\xi)=f(\varnothing,\xi)
+ \quad\text{when all centers of the tile configuration }x\text{ lie in }W.
+\end{equation}
+
+\subsection{A random filler}
+Subdivide each coordinate interval of \(J\) into equal pieces with lengths between \(r_0/(8\sqrt d)\) and \(r_0/(4\sqrt d)\). This is possible by rounding up its length divided by the latter number, since every side exceeds that number. Around each midpoint of the resulting rectangular grid choose an open ball of radius \(r_0/(32\sqrt d)\). The small balls are disjoint, lie in the interior of \(B\cap R_n\), and have fixed positive volumes. Draw one location uniformly in every small ball, and independently a radius with law \(Q\) conditioned on \([r_0,R_*]\). Let \(F\) denote this random filler configuration, and let \(b_B\) be the number of its atoms. There is a finite uniform bound \(b_B\le b_*\) depending only on the fixed parameters. Every realization of \(F\) covers all of \(J\): any point in \(J\) lies within \(r_0/8\) of a grid midpoint, and the location shift costs at most \(r_0/(32\sqrt d)\). All filler radii are at least \(r_0\). Its clipped union therefore contains the connected box \(J\).
+
+Every nonempty clipped ball of a center \(x\in B\), of any radius in \([0,R_*]\), meets \(J\). Indeed the coordinatewise projection \(\pi_{R_n}(x)\) of \(x\) onto \(R_n\) lies in \(\overline B\cap R_n\), and belongs to its closed ball whenever the clipped ball is nonempty. This observation includes arbitrarily small clipped boundary caps. It follows that any two such clipped balls can be connected within the cube by the clipped filler union.
+
+\begin{lemma}\label{lem:reconnect}
+Let \(f=f_n\) or \(a_n\), fix the exterior configuration \(\xi\), and let \(x=(x_1,\dots,x_K)\) list the marked atoms of a tile \(B\). Then
+\begin{equation}\label{eq:reconnect}
+ 0\le f(x,\xi)-f(\varnothing,\xi)\le
+ \sum_{i,j\le K}\E_F
+       [f(\{x_i,x_j\}\cup F,\xi)-f(\varnothing,\xi)] .
+\end{equation}
+The same inequality and \eqref{eq:store} hold for a function \(h(x,\xi)\) formed by averaging \(f(x,\xi')\) over an exterior configuration \(\xi'\) with a law independent of \(x\), and by subtracting a fixed constant.
+\end{lemma}
+\begin{proof}
+Monotonicity gives nonnegativity. If the left-hand difference is one, there is a witnessing terminal-to-terminal graph path using some tile vertices. Keep its first and last vertices belonging to \(B\), possibly the same vertex. The initial path portion up to the first retained vertex and the final portion after the last retained vertex use no other vertices from \(B\). The retained original clipped balls meet \(J\), so adding the filler connects them inside the cube, without changing those exterior path portions or any terminal contacts. Thus for this particular pair, every realization of the filler gives the event. This proves \eqref{eq:reconnect}, including the case \(K=0\) where both sides vanish. Integration with respect to an exterior law independent of \(x\) preserves the inequality and the storage identity, and subtracting constants cancels from all differences.
+\end{proof}
+
+\section{A variance estimate conserving the radius multiset}
+Write \(\mu_B\) for the equilibrium marked Poisson law in a relevant tile. Its atom count \(K\) has mean \(\lambda |B|\); conditioned on \(K\), the atoms have iid uniform locations in \(B\) and iid radius marks of law \(Q\). Let \(\mathcal M\) denote the unordered multiset of marks, including its count. Conditioned on \(\mathcal M\), its atoms have independent uniform locations in \(B\), assigned to any measurable enumeration of the marks. Ties can be ordered arbitrarily since our functions are permutation invariant.
+
+For a function \(h\) as in Lemma~\ref{lem:reconnect}, hold its exterior argument fixed and set
+\[
+ D(x)=h(x,\xi)-h(\varnothing,\xi)\ge0.
+\]
+The functions \(h\) are bounded even after subtracting a constant, and the differences \(D\) lie in \([0,1]\).
+
+\begin{lemma}\label{lem:variance}
+There exist finite constants \(A_0,A_1\ge1\), depending only on the fixed parameters, such that for \(q=0,1\),
+\begin{equation}\label{eq:weighted}
+ \E_{\mu_B}[K^q D^2]\le
+       A_q\E_{\mathcal M}\Var(h\mid\mathcal M,\xi)
+\end{equation}
+uniformly over relevant tiles, \(n\), exterior configurations and exterior averages of the indicated observables.
+\end{lemma}
+
+\begin{proof}
+Cauchy--Schwarz and Jensen's inequalities applied to \eqref{eq:reconnect} give
+\[
+ D(x)^2\le K^2\sum_{i,j\le K}\E_F D(\{x_i,x_j\}\cup F)^2.
+\]
+Conditioned on \(K\), a repeated index contributes the expectation for a single iid marked atom plus filler, and distinct indices contribute two iid marked atoms plus filler. Write \(U_j\), \(j=1,2\), for these iid samples, independent of \(F\). Consequently
+\[
+ \E_{\mu_B}[K^q D^2]\le
+ \E[K^{q+4}]\max_{j=1,2}\E_{U_j,F}D(U_j\cup F)^2.
+\]
+The labelled filler law has bounded density relative to \(b_B\) iid uniform positions in \(B\) with independent marks of law \(Q\). Indeed each location density ratio is the volume of \(B\) divided by the volume of its selected small ball, and each mark density ratio is bounded by \(Q([r_0,R_*])^{-1}\). Their finite product has a uniform bound because \(b_B\le b_*\) and \(\ell\le2L\). Thus the last maximum is bounded by a uniform constant times the sum of \(\E[D^2\mid K=k]\) for the two values \(k=b_B+1,b_B+2\).
+
+For fixed \(\mathcal M\) with \(K=k\), take two independent position samples \(x,x'\) with these marks. With probability \((|W|/|B|)^k\) all positions of \(x'\) lie in the storage pocket, so its \(h\) value is precisely \(h(\varnothing,\xi)\), regardless of the marks. By the conditional variance identity and independence,
+\[
+ \Var(h\mid\mathcal M,\xi)
+ =\tfrac12 \E[(h(x,\xi)-h(x',\xi))^2\mid\mathcal M]
+ \ge\tfrac12(|W|/|B|)^k\E[D^2\mid\mathcal M,\xi].
+\]
+Average this bound over the marks given \(K=k\). The two possible \(k\)'s belong to a fixed finite set, all with Poisson probabilities bounded below by a positive constant uniformly over \(\lambda|B|\in[\lambda L^d,\lambda(2L)^d]\). The storage volume fraction also has a uniform positive lower bound. Finally \(\E[K^{q+4}]\) is uniformly bounded for \(q=0,1\). Combining proves \eqref{eq:weighted}.
+\end{proof}
+
+In particular,
+\begin{equation}\label{eq:var}
+ \Var_{\mu_B}(h)\le\E_{\mu_B}D^2\le
+    A_0\E_{\mathcal M}\Var(h\mid\mathcal M,\xi).
+\end{equation}
+It is essential that this estimate is only asserted for the connection observables and their exterior averages. A general function depending solely on the conserved multiset would violate it.
+
+\section{Comparison of block semigroups}
+All relevant tiles have independent Poisson configurations at equilibrium. On each tile denote by \(Q_B\) the conditional expectation operator which refreshes all its locations independently, conserving \(\mathcal M\), and by \(P_B\) the conditional expectation that refreshes the entire Poisson configuration, including both count and marks. These are orthogonal projections on the equilibrium \(L^2\) space. Let \(U\) be the process refreshing tile locations at rate \(\gamma>0\), and let \(Y\) refresh whole Poisson tile configurations at rate one. They update relevant tiles independently and leave other tiles fixed. Their single-tile time operators are
+\[
+ K_B(t)=(1-\delta(t))I+\delta(t)Q_B,\qquad
+ L_B(s)=(1-\delta'(s))I+\delta'(s)P_B,
+\]
+where \(\delta(t)=1-e^{-\gamma t}\) and \(\delta'(s)=1-e^{-s}\). We choose \(A_0>1\) by increasing it if needed and set
+\[
+ s_Y(t)=-\log(1-\delta(t)/A_0).
+\]
+Integrating over the exterior in \eqref{eq:var} gives
+\begin{equation}\label{eq:quadraticY}
+ \langle h,(I-K_B(t))h\rangle\ge
+       \langle h,(I-L_B(s_Y(t)))h\rangle
+\end{equation}
+for the class of functions \(h\) in Lemma~\ref{lem:reconnect}.
+
+Fix \(g=f\) or \(f-\E f\), where \(f\) is either connection indicator. Starting with the product of the \(K_B(t)\) factors in the form \(\langle g,\prod_B K_B(t)g\rangle\), replace them one at a time by the \(L_B(s_Y(t))\) factors. At a replacement of tile \(B\), let \(S\) be the product of the positive self-adjoint square roots of all the other factors. Since they are on different tiles, the factors commute with those for \(B\); their square roots are precisely the corresponding half-time Markov semigroups. The compared forms are \(\langle Sg,K_B(t)Sg\rangle\) and \(\langle Sg,L_B(s_Y(t))Sg\rangle\). At fixed exterior, \(Sg\) is an average of \(f\) minus the indicated constant over exterior configurations independent of the variables in \(B\). Thus \eqref{eq:quadraticY} applies at every replacement. It follows that
+\begin{equation}\label{eq:compareY}
+ 0\le C_U(g,t)\le C_Y(g,s_Y(t)).
+\end{equation}
+
+\subsection{Ordinary Poisson birth--death noise}
+Let \(B_B\) be the nonnegative generator of the ordinary birth--death process restricted to tile \(B\) with intensity \(\lambda\dd x\,Q(\dd r)\) for births and unit death rates. Its reversible Dirichlet form is
+\[
+ \langle h,B_B h\rangle
+ =\lambda\int_B\int\E\bigl[(h(\eta+\delta_{(x,r)},\xi)
+                    -h(\eta,\xi))^2\bigr]Q(\dd r)\dd x
+\]
+when the exterior is fixed. This follows from the jump-process form with one-half the sum of birth and death squared differences, and the Mecke identity identifying the two contributions. When a function is merely in the form domain, the expression denotes its quadratic form. Our bounded connection functions and their exterior averages have finite form energy.
+
+Monotonicity and the definition of \(D\) give
+\[
+ 0\le h(\eta+\delta_{(x,r)},\xi)-h(\eta,\xi)
+       \le D(\eta+\delta_{(x,r)}).
+\]
+Using Mecke again and then \eqref{eq:weighted} for \(q=1\), we obtain
+\begin{equation}\label{eq:BDform}
+ \langle h,B_B h\rangle\le\E_{\mu_B}[KD^2]
+       \le A_1\E_{\mathcal M}\Var(h\mid\mathcal M,\xi).
+\end{equation}
+Spectral calculus gives the quadratic form inequality
+\(
+ I-e^{-s B_B}\le sB_B
+\)
+since \(1-e^{-sx}\le sx\) for \(x\ge0\). Taking
+\(
+ s_Z(t)=\delta(t)/A_1
+\)
+in this inequality after integration over the exterior gives
+\[
+ \langle h,(I-e^{-s_Z(t)B_B})h\rangle\le
+ \langle h,(I-K_B(t))h\rangle .
+\]
+The same successive replacement argument as above applies, with half-time birth--death semigroups on the other tiles. Therefore
+\begin{equation}\label{eq:compareZ}
+ 0\le C_U(g,t)\le C_Z(g,s_Z(t)).
+\end{equation}
+Here the process \(Z\) restricted to the collection of relevant tiles is exactly the product of the ordinary single-tile birth--death processes, not the whole-block resampling process \(Y\). Both time changes satisfy, with a fixed \(c_0>0\),
+\begin{equation}\label{eq:times}
+ s_Y(t),s_Z(t)\ge c_0\min(t,1)\qquad(t>0).
+\end{equation}
+
+\section{Brownian motion and the resolvent}
+We first run the Brownian model on a sufficiently large flat torus whose fundamental cube is a union of whole tiles and contains the determining center region \(D_n=R_n+\overline B(0,R_*)\) away from its seam. Use the ordinary Euclidean clipped-ball event depending on centers in \(D_n\). At equilibrium the torus process is a marked Poisson process, with precisely the same laws on all relevant tiles as the Euclidean process.
+
+Let \(A\) be the nonnegative generator of the independent Brownian motions on the torus. On sectors of fixed count and fixed marks we can describe the process by symmetric functions of the independent labelled locations. Its closed quadratic form is given, on the spatial Sobolev form domain, by
+\[
+ \mathcal E_A(h,h)=\tfrac12\E\sum_{(x,r)\in\eta}
+                                  |\nabla_x h|^2 .
+\]
+The half factor is from standard Brownian motion. This description follows from the independent torus Laplacians on each count sector and direct integration over the fixed marks at equilibrium.
+
+Condition on the exterior of a relevant tile \(B\) and its conserved multiset \(\mathcal M\). Its \(k\) locations have independent uniform laws on the cube. The Neumann Poincar\'e inequality has constant \(\ell^2/\pi^2\) for one cube; expanding in the one-dimensional cosine basis and tensorizing gives the same constant on the product of \(k\) copies, independently of \(k\). Thus
+\[
+ \E\Var(h\mid\mathcal M,\text{exterior of }B)
+ \le\frac{\ell^2}{\pi^2}
+       \E\sum_{(x,r)\in\eta:\,x\in B}|\nabla_x h|^2 .
+\]
+This is trivial at count zero. It suffices initially to check it on spatially smooth symmetric sector functions, and then pass to the closed form domain; the conditional variance terms are bounded quadratic forms. Summing over the disjoint relevant tiles and using \(\ell\le2L\) gives
+\[
+ \mathcal E_A(h,h)\ge\frac{\pi^2}{8L^2}
+           \sum_B\langle h,(I-Q_B)h\rangle .
+\]
+Choose \(\gamma=\pi^2/(8L^2)\). The right-hand side is the form of the bounded nonnegative generator
+\(
+ H=\gamma\sum_B(I-Q_B)
+\)
+of the conservative tile process \(U\). We have \(A\ge H\) in quadratic form order, not an asserted order of their heat semigroups.
+
+For any real \(g\in L^2\), the resolvent variational formula
+\[
+ \langle g,(I+tA)^{-1}g\rangle
+ =\sup_{h\in\mathrm{Dom}(A^{1/2})}
+ \left\{2\langle g,h\rangle-\|h\|^2-t\mathcal E_A(h,h)\right\}
+\]
+and the corresponding formula for the bounded operator \(H\) imply
+\(\langle g,(I+tA)^{-1}g\rangle\le\langle g,(I+tH)^{-1}g\rangle\).
+The spectral representation of the former is
+\(
+ \int_0^\infty e^{-v}\langle g,e^{-tv A}g\rangle\dd v.
+\)
+The function of \(v\) being averaged is nonnegative and nonincreasing, by the spectral theorem. Restrict the first integral to \([0,1]\) and compare the two resolvents to deduce
+\[
+ (1-e^{-1})C_X(g,t)\le
+       \int_0^\infty e^{-v} C_U(g,tv)\dd v .
+\]
+In combination with \eqref{eq:compareY} and \eqref{eq:compareZ}, this gives the bounds
+\begin{align}
+ (1-e^{-1})C_X(g,t)&\le
+       \int_0^\infty e^{-v} C_Y(g,s_Y(tv))\dd v,\label{eq:XY}\\
+ (1-e^{-1})C_X(g,t)&\le
+       \int_0^\infty e^{-v} C_Z(g,s_Z(tv))\dd v.\label{eq:XZ}
+\end{align}
+
+\subsection{The Euclidean limit}
+For fixed \(n,t\) take torus fundamental cubes \(T\) increasing to all of \(\R^d\), each made of whole tiles. Couple the initial torus configuration to the restriction of the plane or full-space Poisson process to \(T\). Run the same Brownian increments and marks, reducing the torus center positions modulo the torus lattice. The two restrictions to the determining region \(D_n\) at time zero agree. At time \(t\), discrepancy can arise if a center initially outside \(T\) enters \(D_n\) in Euclidean space, or if an extra periodic image of an initially inside center enters \(D_n\). The first discrepancy probability is at most
+\[
+ \lambda\int_{T^c}\PP(x+B_t\in D_n)\dd x
+\]
+by a first moment bound, where \(B_t\) is standard Brownian displacement. Translating the integral over \(T\) by each nonzero torus period vector and summing gives the identical bound for the possible wrapped copies. The bound tends to zero as \(T\) grows because the integral over all space of \(\PP(x+B_t\in D_n)\) is \(|D_n|\). This argument is unchanged by marks, all radii being bounded by \(R_*\). Therefore the two-time correlation for the bounded observables converges to that of the full Euclidean Brownian process, and is nonnegative as a limit of torus correlations. The right sides of \eqref{eq:XY} and \eqref{eq:XZ} do not depend on the torus size since they involve only relevant tile laws. The inequalities consequently hold for the desired Euclidean process. Taking \(c=1/A_1\) in \eqref{eq:XZ} proves Theorem~\ref{thm:transfer}.
+
+\section{Noise sensitivity of whole-tile resampling}
+For clarity we give the revealment argument in the finite product space of entire tile configurations rather than discretizing the locations.
+
+\subsection{A product-space level bound}
+Let \(f\) be a square-integrable real function of finitely many independent coordinates. Write its orthogonal Efron--Stein decomposition as \(f=\sum_S f_S\), where \(f_S\) depends on the coordinate set \(S\) and has zero mean in each of these coordinates separately. For instance these terms are obtained by expanding the product of one-coordinate mean projections and their complements. Let a randomized decision algorithm, with independent initial randomness, determine \(f\) exactly by querying a random coordinate set \(J\). Every choice is made from previously queried coordinates and the initial randomness. Write \(\Delta=\max_i\PP(i\in J)\) for the revealment. For \(k\ge1\) put \(f^{=k}=\sum_{|S|=k}f_S\).
+
+\begin{lemma}\label{lem:revealment}
+\[
+ \|f^{=k}\|_2^2\le k\Delta\|f\|_2^2 .
+\]
+\end{lemma}
+\begin{proof}
+Let \(q=f^{=k}\) and condition on the full transcript \(\mathcal T\), including the independent initial randomness. By the product structure and adaptedness of the query sequence, the coordinates not queried retain their independent original distributions. This conditional property follows inductively by exposing one coordinate at a time; stopping and the chosen coordinate set are determined by the exposed data.
+
+For a fixed transcript, on the unqueried coordinates each term \(f_S\) with \(S\cap J=\varnothing\) remains a pure degree-\(k\) term with its original norm. All other terms have degree at most \(k-1\) after fixing their exposed coordinates. Orthogonality therefore gives
+\[
+ \E[q^2\mid\mathcal T]
+ \ge (\E[q\mid\mathcal T])^2
+    +\sum_{|S|=k:\,S\cap J=\varnothing}\|f_S\|_2^2.
+\]
+Averaging and using \(\PP(S\cap J\ne\varnothing)\le k\Delta\), we get
+\[
+ \E[(\E[q\mid\mathcal T])^2]\le k\Delta\|q\|_2^2.
+\]
+As \(f\) is determined by \(\mathcal T\), orthogonality and Cauchy--Schwarz give
+\[
+ \|q\|_2^2=\E[fq]=\E[f\E(q\mid\mathcal T)]
+       \le\|f\|_2\sqrt{k\Delta}\|q\|_2 .
+\]
+This proves the assertion, including \(q=0\). It is the Schramm--Steif level-revealment bound \cite{SS} in the product-space form needed here.
+\end{proof}
+
+\subsection{Exact exploration of clipped crossings}
+Use the relevant tiles as the finite independent coordinates. To decide \(f_n\), choose a hyperplane perpendicular to the first coordinate, with its position uniform in the middle half of \(R_n\) in that coordinate. First reveal every relevant tile which can contain a ball touching the hyperplane within \(R_n\). Next explore each clipped occupied component touching the hyperplane. Whenever a ball in such an explored component is discovered, reveal each unrevealed relevant tile capable of containing a center at distance at most \(2R_*\) from the discovered center. Read all atoms of a revealed tile and check actual clipped-ball intersections. Add to the exploration only those balls connected to an explored component, continuing until no further such balls are found. Already revealed but previously inactive balls are added if a connection to the explored set is discovered. The finite algorithm discovers exactly all clipped components touching the hyperplane. A horizontal crossing exists precisely if one of these components touches both designated faces, because every continuous face-to-face crossing passes through the hyperplane. The algorithm therefore determines the exact clipped event. This is a block version of the random-cut exploration used for Poisson stopping sets in \cite[proof of Theorem~8.3]{LPY}.
+
+Let \(\Delta_n\) be its maximum revealment. For each relevant tile \(B\) and a distance \(m\) much larger than the fixed tile size and \(R_*\), the probability that the chosen hyperplane lies within first-coordinate distance \(m\) of \(B\) is at most \(Cm/n\), capped at one. In the complementary case a query of \(B\) cannot be an initial query. It follows a discovered ball whose center is within \(2R_*\) of \(B\) and whose clipped component touches the hyperplane. Enlarge \(B\) by a fixed amount (depending only on \(R_*\) and the tile size bound). Such a component then provides a global occupied connection from this enlarged tile to distance at least \(m-CL\) from its center. Ignoring the clipping only enlarges the global event. By stationarity and the bound \(\ell\le2L\), there is a fixed-size ball from which the global arm probability \(\theta(m)\) bounds this event uniformly. Thus, changing fixed constants as necessary,
+\begin{equation}\label{eq:revealdelta}
+ \Delta_n\le C m/n+\theta(m-CL).
+\end{equation}
+At a nonpercolating intensity, the finitely many balls that meet a fixed-size ball belong almost surely to bounded occupied components. Their union of components cannot reach arbitrarily far, so \(\theta(m)\to0\). Taking \(n\to\infty\) and then \(m\to\infty\) in \eqref{eq:revealdelta} gives \(\Delta_n\to0\). If \(\theta(m)\le C m^{-\kappa}\) for some \(\kappa>0\), taking \(m=\sqrt n\) gives
+\begin{equation}\label{eq:polydelta}
+ \Delta_n\le C n^{-a}
+       \quad\text{for some }a>0.
+\end{equation}
+
+\subsection{The covariance bound and completion of the proof}
+For independent rate-one whole-tile refreshment, the degree-\(k\) part \(f^{=k}\) is an eigenfunction of the time-\(s\) semigroup with factor \(e^{-ks}\), because a term with coordinate set \(S\) is annihilated by the mean projection in any coordinate of \(S\). Hence the whole-block covariance is
+\[
+ \Cov_Y(f_n,s)=\sum_{k\ge1}e^{-ks}\|f_n^{=k}\|_2^2 .
+\]
+By Lemma~\ref{lem:revealment}, the boundedness of \(f_n\), and total variance at most one,
+\begin{equation}\label{eq:Ycov}
+ \Cov_Y(f_n,s)\le\min\left(1,
+       \frac{C\Delta_n}{\min(s,1)^2}\right).
+\end{equation}
+Indeed the sum of \(k e^{-ks}\) over positive integers is \(e^{-s}/(1-e^{-s})^2\), which has the stated bound. Applying \eqref{eq:XY} with \(g=f_n-\E f_n\), using \eqref{eq:times} and \(\Delta_n\to0\), proves the first conclusion of Theorem~\ref{thm:NS} by dominated convergence.
+
+For the quantitative conclusion consider \(0<t\le1\). Combining \eqref{eq:XY}, \eqref{eq:times}, and \eqref{eq:Ycov} gives
+\begin{equation}\label{eq:quant}
+ \Cov_X(f_n,t)\le
+       C\min\bigl(1,{\sqrt{\Delta_n}}/{t}\bigr)+C\Delta_n .
+\end{equation}
+When \(u_0=\sqrt{\Delta_n}/t<1\), split the integral at \(v=u_0\) and \(v=1/t\). The range \([0,u_0]\) contributes at most \(u_0\); on \([u_0,1/t]\) the bound is at most \(C\Delta_n/(tv)^2\), whose integral is at most \(C\sqrt{\Delta_n}/t\); after \(1/t\) it is at most \(C\Delta_n\). If \(u_0\ge1\), the trivial variance bound suffices. The zero-revealment case is immediate. Thus under \eqref{eq:polydelta} any fixed \(0<b<a/2\) gives the result at \(t=n^{-b}\). This proves Theorem~\ref{thm:NS}, with no assertion of the optimal value of the exponent.
+
+\begin{proof}[Proof of Corollary~\ref{cor:planar}]
+For the positive radius law, the critical planar model has no unbounded occupied component by \cite[Theorem~1.1(ii)]{ATT}. Their stronger moment assumption for \cite[Theorem~1.3(i)]{ATT} holds for bounded radii, giving a polynomial bound on the occupied arm probability from the origin.
+
+The same polynomial upper bound, up to a fixed constant, holds for arms from a fixed ball. To see this, take finitely many small disjoint location neighborhoods, exactly as in the filler construction, and require at least one atom with mark at least \(r_0\) in each to cover the fixed ball by occupied balls. This defines an increasing event of positive probability \(p_0\), independent of the target arm distance. Its intersection with an occupied arm from that ball to distance \(m\) supplies an occupied path from the origin to distance \(m\). The positive association of increasing Poisson events therefore bounds the probability of the fixed-ball arm by \(p_0^{-1}\) times the origin arm probability. This is the required hypothesis of the second part of Theorem~\ref{thm:NS}.
+
+If there is positive mass at radius zero, remove the independent process of zero-radius atoms and use the positive radius law at the thinned intensity. At each fixed time a locally finite family of singleton zero-radius balls cannot join separate positive-radius occupied components. No two centers coincide almost surely, so a singleton not already covered is isolated; one already covered adds nothing to that component. Thus all face-to-face crossings, and the critical intensity after the obvious thinning change of scale, are unaffected. This gives the same conclusions for the original mark law. The deterministic unit-disc case is the original Gilbert event. Critical nonpercolation and the arm estimate also follow in that case from the RSW theory used in \cite[Theorem~2.2 and the discussion of one-arm bounds following it]{ABGM}.
+\end{proof}
+
+\section{A conditional radial correlation transfer}
+Let \(p_n=\E a_n\) be the equilibrium one-arm probability. Taking the uncentered observable \(a_n\) in Theorem~\ref{thm:transfer} gives the following consequence.
+
+\begin{corollary}\label{cor:radial}
+Suppose for a given bounded radius law and intensity there exist \(M<\infty\) and \(0\le\beta<1\) such that the birth--death model satisfies
+\[
+ C_Z(a_n,s)\le M p_n^2 s^{-\beta}
+       \quad(0<s\le1)
+\]
+uniformly in all sufficiently large \(n\). Then the Brownian model satisfies
+\[
+ C_X(a_n,t)\le M' p_n^2 t^{-\beta}
+       \quad(0<t\le1)
+\]
+with \(M'\) independent of \(n,t\).
+\end{corollary}
+\begin{proof}
+With the constant \(A_1\ge1\) in Theorem~\ref{thm:transfer}, \(s_Z(u)=(1-e^{-\gamma u})/A_1\in(0,1]\), and \eqref{eq:times} gives \(s_Z(tv)\ge c_0\min(tv,1)\). For \(t\le1\) and \(0\le\beta<1\),
+\[
+ \int_0^\infty e^{-v}\min(tv,1)^{-\beta}\dd v
+ \le t^{-\beta}\int_0^\infty e^{-v}(1+v^{-\beta})\dd v
+ =C_\beta t^{-\beta},\quad C_\beta<\infty.
+\]
+Substitution in \eqref{eq:transfer} proves the bound.
+\end{proof}
+
+This is an unconditional comparison theorem and a conditional implication for rare-event correlations. It does not establish the assumed normalized bound for ordinary Poisson birth--death percolation. In particular, it does not by itself imply existence of Brownian times with an unbounded occupied component, nor does it resolve the distinct birth--death infinite-cluster conjecture. Results on the times when bounded-scale crossing indicators change, as in \cite[Theorems~7.1 and 8.3]{LPY}, should not be confused with that infinite-cluster problem. We also do not establish critical nonpercolation in arbitrary dimension, which is an explicit assumption of the higher-dimensional noise-sensitivity conclusion, or extend Brownian comparison to unbounded radius laws.
+
+\section*{Acknowledgment and AI disclosure}
+OpenAI language models contributed substantially to the mathematical derivations, literature searching, internal proof checks and manuscript preparation. The discrete block and resolvent strategy, revealment estimates, and planar percolation inputs are prior work credited above. The continuum geometric variance comparison and Brownian transfer are presented in full for independent scrutiny. No external peer review or formal machine verification is claimed.
+
+\begin{thebibliography}{10}
+\bibitem{ABGM}
+D. Ahlberg, E. Broman, S. Griffiths and R. Morris,
+\emph{Noise sensitivity in continuum percolation},
+Israel J. Math. \textbf{201} (2014), 847--899.
+\href{https://doi.org/10.1007/s11856-014-1038-y}{doi:10.1007/s11856-014-1038-y};
+\href{https://arxiv.org/abs/1108.0310v2}{arXiv:1108.0310v2}.
+
+\bibitem{ATT}
+D. Ahlberg, V. Tassion and A. Teixeira,
+\emph{Sharpness of the phase transition for continuum percolation in \(\R^2\)},
+Probab. Theory Related Fields \textbf{172} (2018), 525--581.
+\href{https://arxiv.org/abs/1605.05926}{arXiv:1605.05926}.
+
+\bibitem{AB}
+D. Ahlberg and R. Baldasso,
+\emph{Noise sensitivity and Voronoi percolation},
+Electron. J. Probab. \textbf{23} (2018), no.~108.
+\href{https://arxiv.org/abs/1708.03054v2}{arXiv:1708.03054v2}.
+
+\bibitem{LPY}
+G. Last, G. Peccati and D. Yogeshwaran,
+\emph{Phase transitions and noise sensitivity on the Poisson space via stopping sets and decision trees},
+Random Structures Algorithms \textbf{63} (2023), 457--511.
+\href{https://doi.org/10.1002/rsa.21136}{doi:10.1002/rsa.21136};
+\href{https://arxiv.org/abs/2101.07180v3}{arXiv:2101.07180v3}.
+
+\bibitem{BO}
+C. Bhattacharjee and R. O'Clarey,
+\emph{Chaos and superconcentration for Poisson functionals with applications in stochastic geometry},
+\href{https://arxiv.org/abs/2603.23053}{arXiv:2603.23053} (2026).
+
+\bibitem{Li}
+S. Li,
+\emph{Exceptional times for nearest-neighbour exclusion percolation on the triangular lattice},
+\href{https://hexagonmath.org/pdf/2612.04643v1}{hexagon:2612.04643v1} (2026).
+
+\bibitem{SS}
+O. Schramm and J. E. Steif,
+\emph{Quantitative noise sensitivity and exceptional times for percolation},
+Ann. of Math. (2) \textbf{171} (2010), 619--672.
+\href{https://doi.org/10.4007/annals.2010.171.619}{doi:10.4007/annals.2010.171.619}.
+
+\end{thebibliography}
+\end{document}
