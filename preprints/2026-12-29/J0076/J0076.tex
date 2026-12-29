@@ -1,0 +1,500 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Int}{int}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\tiM}{\widetilde M}
+\title[Centroid-constrained Funk--Mahler volume]{Functional counterexamples and small-radius convex-body maximality for centroid-constrained Funk--Mahler volume}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{52A40, 46E35, 53C60, 60H07}
+\keywords{Funk geometry, Funk--Mahler volume, functional Santal\'o inequality, Hermite expansions, spherical harmonics}
+\date{}
+\begin{document}
+\begin{abstract}
+Faifman's functional conjectures for the centered Funk--Mahler volume predict Gaussian maximizers. We disprove both conjectures in every dimension at least two for all coupling parameters at least $0.99$ and less than one. The counterexamples are smooth strongly convex Legendre pairs, with an exact centroid constraint, arbitrarily close to the Gaussian. The mechanism is a mismatch between the ordinary centroid measure and the larger-variance Gaussian measure governing the coupled Hessian. We determine the exact threshold for positivity of the centroid-tangent Gaussian Hessian, including its high-dimensional asymptotics. The geometric centroid-zero conjecture behaves differently: in every fixed dimension we prove global ellipsoidal maximality at sufficiently small positive radii, and strict local maximality, without boundary smoothness, uniformly over each bounded interval of finite radii. These geometric results are not an all-radius global assertion and the functional counterexamples do not settle the geometric conjecture.
+\end{abstract}
+\maketitle
+
+\section{The two centered problems}
+Let $\varphi^*(y)=\sup_x\{\langle x,y\rangle-\varphi(x)\}$ be the Legendre transform, and for $0\le\rho<1$ put
+\[
+ \mathcal J_\rho(\varphi,\psi)
+ =\int_{\R^n\times\R^n}
+ \exp(-\varphi(x)-\psi(y)+\rho\langle x,y\rangle)\,dx\,dy.
+\]
+In his study of Funk geometry \cite[Conjecture 8.7]{Fa}, Faifman proposed the bound
+\begin{equation}\label{eq:conjecture}
+ \mathcal J_\rho(\varphi,\psi)\le (2\pi)^n(1-\rho^2)^{-n/2}
+\end{equation}
+for Borel potentials with $\varphi(x)+\psi(y)\ge\langle x,y\rangle$ and $\int x e^{-\varphi(x)}dx=0$. He also formulated the corresponding functional volume assertion \cite[Conjecture 8.9]{Fa}. For $f=e^{-\varphi}$ the modified volume at center zero is
+\[
+ \tiM_\rho(f,0)=\frac{\rho^n}{n!}\mathcal J_\rho(\varphi,\varphi^*)
+ \qquad(0<\rho<1)
+\]
+by \cite[Definition 8.3]{Fa}. The conjectured bound for this volume is obtained by multiplying \eqref{eq:conjecture} by $\rho^n/n!$. Both conjectures are centered at the ordinary centroid; neither asserts a bound for the infimum over translations.
+
+Our first main result is as follows.
+\begin{theorem}\label{thm:counter}
+For every $n\ge2$ and every $99/100\le\rho<1$ there exist smooth finite strongly convex Legendre-dual potentials $\varphi,\varphi^*$ on $\R^n$ with
+\[
+ \int_{\R^n}x e^{-\varphi(x)}\,dx=0
+ \quad\hbox{and}\quad
+ \mathcal J_\rho(\varphi,\varphi^*)>(2\pi)^n(1-\rho^2)^{-n/2}.
+\]
+The Hessians of both potentials may be chosen uniformly positive and bounded. The potentials can be taken from families converging locally smoothly to $|x|^2/2$. They can also be chosen real analytic. Thus Conjectures 8.7 and 8.9 of \cite{Fa} are false in their stated universal form.
+\end{theorem}
+
+We do not claim failure for every coupling parameter, in dimension one, for even or unconditional functions, or for functionals minimized over centers. In particular the unconditional theorem \cite[Theorem 8.11]{Fa} is not contradicted. Section~\ref{sec:threshold} gives a more precise threshold for Gaussian Hessian instability.
+
+For comparison, the original geometric problem \cite[Conjecture 8.2]{Fa} concerns a convex body $K\subset\R^n$ of centroid zero and its polar $K^\circ=\{y:\langle x,y\rangle\le1\text{ for all }x\in K\}$. At forward Funk radius $R$ and $\tau=1-e^{-R}$ its modified volume is
+\begin{equation}\label{eq:geomdef}
+ \tiM_\tau(K,0)=\int_{\tau K}|(K-z)^\circ|\,dz.
+\end{equation}
+The conjectured maximizer, for positive finite radii, is the centered ellipsoid. The functional and geometric bounds are not equivalent: the functional Gaussian value is not the characteristic-function value of the ball. Our second result treats the geometric question directly.
+\begin{theorem}\label{thm:body}
+Let $n\ge2$. There is $\tau_n>0$ such that for every full-dimensional convex body $K\subset\R^n$ with centroid zero,
+\[
+ \tiM_\tau(K,0)\le\tiM_\tau(B^n,0)\qquad(0<\tau\le\tau_n),
+\]
+with equality precisely for the origin-centered ellipsoids.
+
+Moreover, for each $\tau_0<1$ there is an affine Hausdorff neighborhood of the centered ellipsoids in which the same statement holds simultaneously for every $0<\tau\le\tau_0$. No smoothness or strict convexity of the boundary is assumed. The affine normalization in this assertion consists of invertible linear maps, which preserve the centroid.
+\end{theorem}
+We prove this theorem in Sections~\ref{sec:geom}--\ref{sec:global}; Section~\ref{sec:moments} gives a local result for individual symmetric polar moments. Dimension one is trivial for the geometric problem because centered intervals are ellipsoids. We make no global all-radius claim, and at $\tau=0$ use only the normalized volume product limit, not a uniqueness statement for the identically zero modified volume in \eqref{eq:geomdef}.
+
+\section{The coupled Gaussian Hessian}\label{sec:hessian}
+Fix $0<\rho<1$ and let $s=(1-\rho^2)^{-1}$, $q(x)=|x|^2/2$. Write $\gamma_s$ for the centered Gaussian probability of covariance $sI$. Normalizing the joint Gaussian density
+$\exp(-q(x)-q(y)+\rho\langle x,y\rangle)$ gives a pair $(X,Y)$ with marginals $\gamma_s$ and covariance $\rho sI$ between them. Its normalizing integral is $J_0=(2\pi)^n(1-\rho^2)^{-n/2}$.
+
+For $F\in C_c^\infty(\R^n)$ real, put $\varphi_t=q+tF$. For sufficiently small $|t|$ its Hessian is uniformly positive and bounded. Strong convexity and coercivity give a smooth globally invertible gradient map, so its conjugate is finite smooth strongly convex with bounded Hessian. The maximizer $x_t(y)$ in the conjugate solves $x_t+t\nabla F(x_t)=y$. As $\nabla F$ and its derivative are bounded,
+$x_t=y-t\nabla F(y)+O(t^2)$ uniformly in $y$. Completing the square and Taylor expanding gives, uniformly in $y$,
+\[
+ \varphi_t^*(y)=q(y)-tF(y)+\tfrac12 t^2|\nabla F(y)|^2+O(t^3).
+\]
+In the coupled Gaussian integral the first variation is zero because the marginals are identical; bounded perturbations justify integrating the uniform remainder. Thus
+\begin{align}
+ \frac{\mathcal J_\rho(\varphi_t,\varphi_t^*)}{J_0}
+ &=1+t^2D_\rho(F)+O(t^3),\label{eq:secondvar}\\
+ D_\rho(F)&=\norm{F}_{L^2(\gamma_s)}^2
+ -\langle F,T_\rho F\rangle_{\gamma_s}
+ -\tfrac12\norm{\nabla F}_{L^2(\gamma_s)}^2.\notag
+\end{align}
+Here $T_\rho F(x)=\E F(\rho x+\sqrt{1-\rho^2}\,Z)$ and $Z\sim\gamma_s$ independent. Indeed the second coefficient before simplification is one half of $\E[(F(Y)-F(X))^2-|\nabla F(Y)|^2]$.
+
+Let $\mathrm{He}_j$ be the probabilists' Hermite polynomials, with generating function $\exp(tu-t^2/2)$, and set
+\[
+ e_\alpha(x)=\prod_{i=1}^n
+  \frac{\mathrm{He}_{\alpha_i}(x_i/\sqrt s)}{\sqrt{\alpha_i!}} .
+\]
+These form an orthonormal basis in $L^2(\gamma_s)$. The generating functions give $T_\rho e_\alpha=\rho^{|\alpha|}e_\alpha$; the derivative rule and orthogonality give the Dirichlet eigenvalue $|\alpha|/s$. Consequently, writing $F_\alpha=\langle F,e_\alpha\rangle$, the quadratic form extends continuously to $W^{1,2}(\gamma_s)$ as
+\begin{equation}\label{eq:chaos}
+ D_\rho(F)=\sum_\alpha d_{|\alpha|}|F_\alpha|^2,\qquad
+ d_l=1-\rho^l-\frac l2(1-\rho^2).
+\end{equation}
+Here $d_0=d_2=0$, $d_1=(1-\rho)^2/2>0$, and $d_l<0$ for $l>2$, the last by strict convexity of $u\mapsto u^{l/2}$. The extension can also be obtained by the Gaussian derivative Parseval identity on the Hermite basis. The centroid constraint for the variation is different: it is
+\begin{equation}\label{eq:centroidtan}
+ \int_{\R^n}x F(x)\,d\gamma_1(x)=0
+\end{equation}
+rather than the corresponding constraint with $\gamma_s$. We will exploit this difference.
+
+\section{A positive direction with an exact centroid correction}
+Consider polynomials odd in coordinate $x_1$ and even in every other coordinate. Only the first centroid component in \eqref{eq:centroidtan} can be nonzero. Set $c_\alpha=\int x_1 e_\alpha(x)d\gamma_1(x)$ and $\alpha_0=(1,0,\dots,0)$, $c_0=s^{-1/2}$. The Gaussian generating identity
+\[
+ \E_{\gamma_1}\!\left[X_1\exp(t\cdot X/\sqrt s-|t|^2/2)\right]
+ =\frac{t_1}{\sqrt s}\exp(-\rho^2|t|^2/2)
+\]
+implies that the nonzero coefficients have indices $\alpha=(2k_1+1,2k_2,\dots,2k_n)$. For $k=\sum_i k_i$ the coefficients are
+\[
+ c_\alpha=s^{-1/2}
+ \frac{\sqrt{(2k_1+1)!\prod_{i>1}(2k_i)!}\,(-\rho^2/2)^k}
+ {\prod_i k_i!}.
+\]
+The two power series
+$\sum_{j\ge0}\binom{2j}{j}z^j/4^j=(1-z)^{-1/2}$ and
+$\sum_{j\ge0}(2j+1)\binom{2j}{j}z^j/4^j=(1-z)^{-3/2}$
+give by multiplication
+\begin{equation}\label{eq:degreesum}
+ \sum_{|\alpha|=2k+1}\frac{c_\alpha^2}{c_0^2}
+ =\rho^{4k}\frac{((n+2)/2)_k}{k!},
+\end{equation}
+where $(a)_k=a(a+1)\cdots(a+k-1)$.
+
+Let $I$ comprise these parity indices in the five degrees from $3$ to $11$. Put
+\[
+ S=\sum_{\alpha\in I}\frac{c_\alpha^2}{|d_{|\alpha|}|}.
+\]
+Then the polynomial
+\begin{equation}\label{eq:poly}
+ P=e_{\alpha_0}-\frac{c_0}{S}
+             \sum_{\alpha\in I}\frac{c_\alpha}{|d_{|\alpha|}|}e_\alpha
+\end{equation}
+satisfies all the tangency constraints and
+$D_\rho(P)=d_1-c_0^2/S$. We next check strict positivity in the claimed range.
+
+For $l\ge4$ Taylor expansion of $u^{l/2}$ at $u=1$, with integral remainder and $u=\rho^2$, gives
+\[
+ |d_l|\le\frac{l(l-2)}8(1-\rho^2)^2
+ \le \frac{l(l-2)}2(1-\rho)^2.
+\]
+For $l=3$ use $|d_3|=(1-\rho)^2(\rho+1/2)$ to obtain the same bound. Hence $d_1/|d_l|\ge 1/(l(l-2))$. Since $n\ge2$ and $\rho\ge99/100$, \eqref{eq:degreesum} gives
+\begin{align*}
+ \frac{d_1S}{c_0^2}
+ &\ge\sum_{k=1}^5
+ \frac{(k+1)(99/100)^{4k}}{(2k+1)(2k-1)}\\
+ &>\frac{640+184+101+67+49}{1000}
+ =\frac{1041}{1000}>1 .
+\end{align*}
+Each of the five strict rational comparisons follows by multiplying positive denominators. This supplies a finite, degree-eleven certificate of a strictly positive constrained quadratic form.
+
+The polynomial cannot be inserted unmodified into $q+tP$: global convexity would not follow. Let $\chi_R$ be a smooth radial cutoff equal to one on $|x|\le R$, supported on $|x|\le2R$, with gradient bounded by a constant times $R^{-1}$. Then $\chi_R P\to P$ in $W^{1,2}(\gamma_s)$ and in $L^2(\gamma_1)$. Choose $\zeta(x)=x_1\chi_1(x)$ with nonnegative cutoff, and define
+\[
+ F_R=\chi_R P-
+   \frac{\int x_1\chi_R P\,d\gamma_1}{\int x_1\zeta\,d\gamma_1}\zeta.
+\]
+The denominator is positive and the coefficient tends to zero. Parities are preserved, \eqref{eq:centroidtan} is exact, and $F_R\to P$ in $W^{1,2}(\gamma_s)$. Since $T_\rho$ is a contraction, $D_\rho$ is continuous on that space. Fix a sufficiently large $R$; then $F=F_R$ is smooth compactly supported with positive quadratic form.
+
+It remains to impose the true centroid, not merely its tangent constraint. Let
+\[
+ a(t)=\frac{\int x e^{-q(x)-tF(x)}dx}{\int e^{-q(x)-tF(x)}dx}.
+\]
+By bounded perturbation and \eqref{eq:centroidtan}, $a(0)=a'(0)=0$, hence $a(t)=O(t^2)$. Use the translated potential $\widehat\varphi_t(x)=\varphi_t(x+a(t))$, whose centroid is zero. Its conjugate is $\widehat\varphi_t^*(y)=\varphi_t^*(y)-a(t)\cdot y$. Changing variables in $\mathcal J_\rho$ gives the original uncentered integrand multiplied by $\exp((1-\rho)a(t)\cdot y)$. Under the coupled Gaussian probability the uncentered perturbation factor is $1+O(t)$ uniformly, because $F$ is bounded and $|\varphi_t^*-q|\le |t|\norm{F}_\infty$. The first-order expectation of the tilt against the unperturbed Gaussian vanishes; against its $O(t)$ perturbation it is $O(t|a(t)|)=O(t^3)$. The remaining tilt error is $O(|a(t)|^2)$ by Gaussian exponential integrability. Thus
+\[
+ \frac{\mathcal J_\rho(\widehat\varphi_t,\widehat\varphi_t^*)}{J_0}
+ =1+t^2D_\rho(F)+O(t^3)>1
+\]
+for sufficiently small nonzero $t$. All integrals are finite, the pair is exactly dual, and both Hessians remain positive and bounded. This establishes the smooth case of Theorem~\ref{thm:counter}. The definition of $\tiM_\rho$ then gives the strict counterexample to Conjecture 8.9.
+
+For the analytic assertion, smooth the fixed $F$ and $\zeta$ by convolution with a sufficiently narrow centered Gaussian. This gives real analytic functions with bounded derivatives of every fixed order and preserves the coordinate parities. They converge, with their first derivatives uniformly and in the relevant weighted Sobolev spaces, to the originals. Readjust the coefficient of the smoothed $\zeta$ exactly as above; the denominator remains positive and the adjustment tends to zero, preserving the positive quadratic form. Bounded derivatives through order three suffice for the same Taylor and translation argument. The strongly convex analytic gradient has an everywhere invertible Hessian, hence the inverse is analytic locally everywhere and globally well defined. Thus the conjugate too is real analytic.
+
+\section{The exact Gaussian Hessian threshold}\label{sec:threshold}
+Define
+\begin{equation}\label{eq:Sn}
+ S_n(\rho)=\sum_{k\ge1}\frac{((n+2)/2)_k}{k!}
+ \rho^{4k}\frac{d_1}{|d_{2k+1}|}.
+\end{equation}
+The series converges for each fixed $\rho<1$: the factorial ratio has polynomial growth and the denominator grows linearly in the degree.
+\begin{theorem}\label{thm:threshold}
+On the subspace of $W^{1,2}(\gamma_s)$ defined by \eqref{eq:centroidtan}, modulo the constant and degree-two Hermite modes, the quadratic form $D_\rho$ is strictly negative on every nonzero element if $S_n(\rho)<1$. If $S_n(\rho)=1$, it is nonpositive and has exactly $n$ additional independent null directions. If $S_n(\rho)>1$, it has a positive tangent direction and there exist exactly centered smooth strongly convex (also real analytic) counterexamples to \eqref{eq:conjecture}.
+
+For every $n\ge2$ there is a unique $\rho_c(n)\in(0,1)$ such that $S_n(\rho_c(n))=1$. The critical parameter strictly decreases with $n$, and
+\[
+ \rho_c(n)\sim (2\alpha_*/n)^{1/4},
+ \qquad \sum_{k\ge1}\frac{\alpha_*^k}{k!(2k-1)}=1,
+\]
+where $\alpha_*$ is the unique positive solution. In dimension one, $S_1(\rho)<1$ throughout $0<\rho<1$.
+\end{theorem}
+\begin{proof}
+The coefficient vectors of the $n$ centroid constraints occupy disjoint parity sectors. In the $i$-th sector the degree-one coefficient $A_i$ is linked only to higher odd degrees via $c_0A_i+\sum c_\alpha F_\alpha=0$. Weighted Cauchy--Schwarz bounds the magnitude of the possible negative penalty from below by
+$c_0^2 A_i^2/(\sum c_\alpha^2/|d_{|\alpha|}|)$.
+Equality is attained by taking coefficients proportional to $c_\alpha/|d_{|\alpha|}|$ with sign chosen to cancel $c_0A_i$. This optimizer belongs to $W^{1,2}(\gamma_s)$ by the geometric coefficient decay in \eqref{eq:degreesum}. Thus the optimal sector value is $d_1(1-1/S_n)A_i^2$. The remaining parity sectors contain no degree-one mode, and all degrees other than zero and two have negative weights. This proves the quadratic-form assertions, including the precise nullity and strictness. In the positive case a finite truncation already yields a positive direction, and the preceding cutoff and centroid correction apply.
+
+For $l\ge3$ the exact polynomial identity
+\begin{equation}\label{eq:polydenom}
+ \frac{|d_l|}{(1-\rho)^2}
+ =P_l(\rho)=\frac l2-1+\sum_{j=1}^{l-2}(l-1-j)\rho^j
+\end{equation}
+follows by expanding $\rho^l-1+l(1-\rho)$ in powers after division by $(1-\rho)^2$, then subtracting $l/2$. Its coefficients are positive, and its degree is $l-2$. Consequently $\rho^{4k}/P_{2k+1}(\rho)$ is strictly increasing: its logarithmic derivative times $\rho$ is at least $4k-(2k-1)>0$. The sum in \eqref{eq:Sn} is locally uniformly convergent, so it is continuous strictly increasing, tends to zero at zero, and by monotone convergence has at $\rho\uparrow1$ the limit
+\[
+ \sum_{k\ge1}\frac{((n+2)/2)_k}{k!(2k+1)(2k-1)}.
+\]
+For $n\ge2$ the numerator ratio is at least $k+1$, so the sum diverges. For $n=1$ it is
+$\sum_{k\ge1}\binom{2k}{k}/(4^k(2k-1))=1$ by the binomial expansion of $1-\sqrt{1-z}$ at $z=1$. Each summand strictly increases with $n$ at fixed $\rho$, proving the monotonicity of $\rho_c(n)$.
+
+For fixed $\alpha>0$ take $\rho=(2\alpha/n)^{1/4}$ for sufficiently large $n$. Then the coefficients
+$((n+2)/2)_k\rho^{4k}/k!$ converge pointwise to $\alpha^k/k!$, and their sum including $k=0$ is
+$(1-2\alpha/n)^{-(n+2)/2}\to e^\alpha$, so the nonnegative sequences converge in discrete $\ell^1$. By \eqref{eq:polydenom}, $d_1/|d_{2k+1}|\to1/(2k-1)$ for each $k$, and these ratios are bounded by one. Hence $S_n((2\alpha/n)^{1/4})\to\sum_{k\ge1}\alpha^k/[k!(2k-1)]$. The limit function is continuous strictly increasing from zero to infinity. Bracketing its unique level-one solution and using monotonicity proves the asymptotic.
+\end{proof}
+The theorem classifies the sign of a quadratic form at the Gaussian, not global maximizers below the threshold. At equality it asserts null directions in the tangent Sobolev space only. For an equivalent scalar description of $\alpha_*$, termwise integration and integration by parts give
+\[
+ \sum_{k\ge1}\frac{\alpha^k}{k!(2k-1)}
+ =\int_0^1\frac{e^{\alpha t^2}-1}{t^2}dt
+ =1-e^\alpha+2\alpha\int_0^1 e^{\alpha t^2}dt .
+\]
+In particular, for every fixed positive coupling less than one, the functional inequality fails in all sufficiently large dimensions.
+
+
+\section{A polar kernel for convex bodies}\label{sec:geom}
+Throughout the geometric argument $n\ge2$, $B=B^n$, $\omega_n=|B|$, and $\sigma$ is probability measure on the unit sphere. For $z\in\Int K$ the map $y\mapsto y/(1-z\cdot y)$ takes $K^\circ$ bijectively to $(K-z)^\circ$. Its inverse takes $w$ to $w/(1+z\cdot w)$; the denominators are positive in the respective domains. Differentiating and using the matrix determinant lemma gives Jacobian $(1-z\cdot y)^{-n-1}$. Thus \eqref{eq:geomdef} is $\tau^n J_\tau(K)$, where
+\begin{equation}\label{eq:kernel}
+ J_\tau(K)=\int_{K\times K^\circ} k_\tau(x\cdot y)\,dx\,dy,\qquad
+ k_\tau(t)=(1-\tau t)^{-n-1}.
+\end{equation}
+The kernel identity is also in \cite[Lemma 2.1]{FVW}; the normalization is invariant under invertible linear maps, since polarity transforms contragrediently and both Jacobians cancel. For $y\in K^\circ$ only $x\cdot y\le1$ is automatic, not $|x\cdot y|\le1$. All our estimates of negative values will use bounds on the normalized bodies.
+
+We normalize a body near the ball to remove its constant and degree-two support modes. Write $h$ for its support function and $r_K$ for its radial function on the sphere. Let $\mathcal H_l$ be the spherical harmonics of degree $l$, and $\Pi_l$ their orthogonal projections in $L^2(\sigma)$. Suppose a linear normalization has made $\norm{\log h}_\infty\le\epsilon$. Let $\Pi$ project onto $\mathcal H_0\oplus\mathcal H_2$. For a real symmetric matrix $C$ near zero, the map
+$G(C)=\Pi\log|e^C u|$ has derivative at zero $C\mapsto u^tCu$, an isomorphism onto this space. Its local inverse satisfies $\norm{G^{-1}(v)}\le C_n\norm{v}$. If $h_0$ denotes the original support, the continuous map
+\[
+ C\longmapsto G^{-1}\left(-\Pi
+      \left[\log h_0(e^C u/|e^Cu|)\right]\right)
+\]
+maps a sufficiently large constant multiple of the closed $\epsilon$-ball in the symmetric matrices into itself when $\epsilon$ is small. Brouwer's fixed point theorem produces a linear normalization with
+\begin{equation}\label{eq:gauge}
+ f=\log h,\quad \E_\sigma f=0,\quad \Pi_2 f=0,\quad
+ \norm{f}_\infty\le\delta.
+\end{equation}
+Indeed the transformed support is $|e^C u|h_0(e^Cu/|e^Cu|)$. This normalization is valid for a merely continuous support and does not translate the centroid.
+
+In this gauge write $g=\log r_K$, $d=f-g$, and $D=\int d\,d\sigma$. The inclusions $e^{-\delta}B\subset K\subset e^\delta B$ give $\norm{g}_\infty\le\delta$. The support description of a convex body yields the exact formula
+\begin{equation}\label{eq:inf}
+ g(u)=\inf_{v\cdot u>0}\{f(v)-\log(u\cdot v)\}.
+\end{equation}
+In particular $0\le d\le2\delta$, $\int g=-D$, and
+\begin{equation}\label{eq:gcompare}
+ \norm{g}_2^2\le\norm{f}_2^2+4\delta D
+\end{equation}
+by expanding $(f-d)^2$ and using $d^2\le2\delta d$. All sphere norms below refer to $\sigma$.
+
+\section{A spectral gap for the full Funk kernel}
+Let $T_\tau$ be the zonal integral operator with kernel $k_\tau(u\cdot v)$ on the sphere. It is diagonal on $\mathcal H_l$ by Funk--Hecke, with eigenvalues $J_l$ (depending on $\tau$ and $n$). Set
+\[
+ A=J_0,\qquad
+ M=\int_0^1 a^{n-1}\int k_\tau(a u\cdot v)\,d\sigma(v)\,da,
+ \qquad \lambda_l=l(l+n-2).
+\]
+Here $M\ge1/n$ by the convexity of $k_\tau$ and the symmetry of the distribution of $u\cdot v$. We need a strict gap including odd degrees.
+
+\begin{lemma}\label{lem:gap}
+For $0\le\tau<1$,
+\[
+ A-J_2=nM,\qquad
+ n\le b_l:=\frac{A-J_l}{M}<\frac{\lambda_l}{2}
+ \quad(l\ge3).
+\]
+For each fixed $\tau_0<1$ there exists $\eta>0$ such that
+$2b_l/\lambda_l\le1-\eta$ simultaneously for all $l\ge3$ and $0\le\tau\le\tau_0$.
+\end{lemma}
+\begin{proof}
+We give details of the zonal calculations. For $p>-1$, let
+$c_{p,n}=\int|u\cdot v|^p\,d\sigma(v)$. The normalized even kernel $|t|^p/c_{p,n}$ has eigenvalue on degree $2m$ equal to
+\begin{equation}\label{eq:moment-eigen}
+ r_{p,2m}=\prod_{j=0}^{m-1}\frac{p-2j}{p+n+2j}.
+\end{equation}
+Indeed, put $\beta=(n-3)/2$ and let $P_l$ be the normalized Jacobi polynomial with $P_l(1)=1$ and parameters $(\beta,\beta)$, including $n=2$. Its Rodrigues formula is
+\[
+ (1-t^2)^\beta P_l(t)
+ =\frac{(-1)^l}{2^l((n-1)/2)_l}
+   \frac{d^l}{dt^l}(1-t^2)^{\beta+l}.
+\]
+Funk--Hecke and integration by parts for $p>2m-1$, followed by division by the constant-mode integral, give
+\[
+ r_{p,2m}=
+ \frac{p(p-1)\cdots(p-2m+1)}{2^{2m}}
+ \frac{\Gamma((p-2m+1)/2)}{\Gamma((p+1)/2)}
+ \frac{\Gamma((p+n)/2)}{\Gamma((p+n+2m)/2)}.
+\]
+The Gamma ratios cancel the odd factors and give \eqref{eq:moment-eigen}. Analyticity on the half-plane $\Re p>-1$ (the original integrals converge there) extends the product identity. In particular $r_{p,2}=p/(p+n)$.
+
+Expand $k_\tau(t)=\sum_{p\ge0}\binom{n+p}{p}\tau^p t^p$ for fixed $\tau<1$. Only even $p$ contribute to $A$ and $J_2$. Using \eqref{eq:moment-eigen}, their difference is the sum of their constant-mode terms multiplied by $n/(p+n)$, precisely $nM$ by the integral in $a$.
+
+For all modes, the kernel is a positive mixture
+\[
+ k_\tau(t)=\frac1{\Gamma(n+1)}\int_0^\infty z^n e^{-z}e^{\tau zt}\,dz .
+\]
+For $\kappa>0$ the kernel $e^{\kappa t}$, normalized to constant-mode eigenvalue one, has eigenvalue $R_l=I_{\nu+l}(\kappa)/I_\nu(\kappa)$, where $\nu=(n-2)/2$ and $I_\alpha$ is the modified Bessel function of the first kind. This follows from the same Rodrigues formula by integrating by parts $l$ times and applying its integral representation
+\[
+ I_\alpha(\kappa)=
+ \frac{(\kappa/2)^\alpha}{\sqrt\pi\,\Gamma(\alpha+1/2)}
+ \int_{-1}^1 e^{\kappa t}(1-t^2)^{\alpha-1/2}\,dt
+ \qquad(\alpha>-1/2).
+\]
+For $\alpha\ge0$, the ratio $I_{\alpha+1}/I_\alpha$ equals the mean of $t$ under the positive tilted density proportional to $e^{\kappa t}(1-t^2)^{\alpha-1/2}$, by integration by parts or differentiation. It lies strictly between zero and one by symmetry of the untilted measure. Thus $R_l$ strictly decreases in $l$ and is positive, proving $J_l\le J_2$ for $l\ge2$.
+
+The stronger inequality follows from the Bessel recurrence
+\[
+ R_{l-1}-R_{l+1}
+ =\frac{2(\nu+l)}{\kappa}R_l
+ =\frac{\lambda_{l+1}-\lambda_{l-1}}{2\kappa}R_l.
+\]
+In particular $1-R_2=\lambda_2R_1/(2\kappa)$. For any even $l\ge4$, telescoping over the even degrees, and using strict decrease of the other odd $R_j$, gives
+$1-R_l<\lambda_l R_1/(2\kappa)$.
+
+For odd degrees it suffices to start the analogous telescoping at $3$. Since
+$R_3=R_1-(n+2)R_2/\kappa$ and $R_2=1-nR_1/\kappa$, the inequality
+$1-R_3<3(n+1)R_1/(2\kappa)$ is equivalent to
+\[
+ R_1>L(\kappa):=
+ \frac{\kappa^2+(n+2)\kappa}{\kappa^2+\frac32(n+1)\kappa+n(n+2)}.
+\]
+The ratio $R_1$ obeys the Riccati equation
+$R_1'=1-R_1^2-(n-1)R_1/\kappa$. With
+$P=2\kappa^2+2(n+2)\kappa$ and
+$Q=2\kappa^2+3(n+1)\kappa+2n(n+2)$, direct multiplication gives
+\[
+ Q^2-P^2-\frac{n-1}{\kappa}PQ-(P'Q-PQ')
+ =\kappa(n+1)(n+3)(2n+3\kappa+4)>0.
+\]
+Thus $L=P/Q$ is a strict subsolution. Near zero $R_1=\kappa/n+O(\kappa^3)$ whereas $L$ has the same linear term and quadratic coefficient $-(n+3)/(2n^2(n+2))<0$. The strict differential inequality forbids a first contact from above. Hence $R_1>L$ for all $\kappa>0$. For odd $l\ge5$ telescope the recurrence starting at $3$, using $R_j<R_1$ at the subsequent even indices. This establishes
+\[
+ \frac{1-R_l}{\lambda_l}<\frac{1-R_2}{2n}
+ \quad(l\ge3).
+\]
+Multiply by the positive constant-mode mass of the exponential kernel and integrate against the mixture to obtain $A-J_l<\lambda_l(A-J_2)/(2n)=\lambda_l M/2$ for $\tau>0$. At $\tau=0$ one has $A=1$, $J_l=0$ for $l\ge1$ and $M=1/n$, so the result holds then as well. Finally $A$ is uniformly bounded and $M\ge1/n$ for $\tau\le\tau_0<1$. Thus $b_l$ is uniformly bounded independently of $l$ and $\tau$ in that interval. At high degrees the ratio $2b_l/\lambda_l$ tends uniformly to zero, and at each of finitely many remaining degrees continuity and compactness give a common strict gap.
+\end{proof}
+
+\section{A transport estimate without smoothness}\label{sec:transport}
+Fix $0<\tau_0<1$ for the rest of the local analysis and take $\tau\in[0,\tau_0]$. Define the bounded self-adjoint operator
+$\mathcal B=(AI-T_\tau)/M$, with eigenvalues $b_l$. It annihilates constants, and is bounded on continuous functions uniformly for these parameters. Let $f_{\rm hi}=f-\Pi_1 f$ in the gauge \eqref{eq:gauge}, so $f_{\rm hi}$ only contains degrees $l\ge3$. Write
+\[
+ Q_f=\langle f_{\rm hi},\mathcal B f_{\rm hi}\rangle
+     =\sum_{l\ge3}b_l\norm{f_l}_2^2
+ \qquad (f_l=\Pi_lf).
+\]
+By Lemma~\ref{lem:gap}, $Q_f\ge n\norm{f_{\rm hi}}_2^2$. We show that $D$ strictly dominates $Q_f$.
+
+\begin{lemma}\label{lem:transport}
+For sufficiently small $\delta$ depending only on $n,\tau_0$,
+\[
+ D\ge(1+\eta/2)Q_f
+\]
+where $\eta>0$ is the gap in Lemma~\ref{lem:gap}.
+\end{lemma}
+\begin{proof}
+Set $w=2\mathcal B f_{\rm hi}$. It is continuous, has mean zero and $\norm w_\infty=O(\delta)$ uniformly; here and below the constants may depend on $n,\tau_0$. We construct a coupling of $\sigma$ with $(1-w)\sigma$.
+
+First suppose $w$ smooth, and solve $\Delta\Psi=w$ with zero mean on the sphere, with sign convention $\Delta|_{\mathcal H_l}=-\lambda_l$. Move the density $\mu_t=(1-tw)\sigma$ for $0\le t\le1$ using the velocity $v_t=\nabla\Psi/(1-tw)$. The continuity equation holds:
+$\partial_t(1-tw)+\operatorname{div}((1-tw)v_t)=-w+\Delta\Psi=0$.
+The smooth flow therefore transports $\sigma$ to $(1-w)\sigma$. Standard elliptic estimates on the sphere give $\norm{\nabla\Psi}_\infty\le C_n\norm w_\infty$ (for instance the zero-mean inverse Laplacian is bounded from $L^p$ to $W^{2,p}$ and $W^{1,p}$ embeds into continuous functions when $p>n-1$). Hence all transport trajectories have length $O(\delta)$. For the resulting joint distribution $(U,V)$ the spherical distance $d_S(U,V)$ is uniformly small and
+\[
+ \E d_S(U,V)^2\le\int_0^1\E_{\mu_t}|v_t|^2dt
+ \le(1-\norm w_\infty)^{-1}
+       \langle w,(-\Delta)^{-1} w\rangle .
+\]
+We used Cauchy--Schwarz along each unit-time trajectory, then the change of variables for the flow and integration by parts for the last energy identity. Also
+$-\log(U\cdot V)=-\log\cos d_S(U,V)\le(1+O(\delta^2))d_S(U,V)^2/2$.
+For continuous $w$, approximate uniformly by smooth heat regularizations, retaining zero mean and the bounds. Weak compactness of measures on the sphere product gives a limiting coupling with the same marginals, uniformly small-distance support and energy bound. Indeed the cost is continuous on that closed support, and the inverse Laplacian is continuous on zero-mean $L^2$.
+
+Using \eqref{eq:inf} along this coupling and integrating gives
+\begin{align*}
+ D&\ge\langle f,w\rangle
+     -\frac{1+O(\delta)}2\langle w,(-\Delta)^{-1}w\rangle\\
+  &=2Q_f-2(1+O(\delta))\sum_{l\ge3}
+             \frac{b_l^2}{\lambda_l}\norm{f_l}_2^2 .
+\end{align*}
+Because $2b_l/\lambda_l\le1-\eta$ and $b_l>0$, this is at least
+$[2-(1+O(\delta))(1-\eta)]Q_f\ge(1+\eta/2)Q_f$ for small $\delta$. This is the desired inequality.
+\end{proof}
+
+We next remove the exceptional first harmonic by the genuine centroid constraint, without recentering. Polar coordinates give
+$\int u\,e^{(n+1)g(u)}\,d\sigma(u)=0$.
+Since $\norm g_\infty\le\delta$ and $\int u=0$, expansion to first order shows
+$\norm{\Pi_1g}_2\le C_n\norm g_2^2$. Also $\norm{\Pi_1d}_2\le C_nD$ because $d\ge0$ and the first harmonics are linear coordinate functions. Hence $\norm{f_1}_2\le C(D+\norm g_2^2)$. Using $D\le2\delta$, $\norm g_2^2\le\delta^2$ and \eqref{eq:gcompare} gives
+\[
+ \norm{f_1}_2^2\le C\delta(D+\norm{f_1}_2^2+\norm{f_{\rm hi}}_2^2).
+\]
+By Lemma~\ref{lem:transport} and $Q_f\ge n\norm{f_{\rm hi}}_2^2$, we can absorb the first-harmonic term for small $\delta$:
+\begin{equation}\label{eq:centroidbody}
+ \norm{f_1}_2^2\le C\delta D,\qquad
+ \norm f_2^2+\norm g_2^2\le CD .
+\end{equation}
+This estimate is the reason the proof works for the entire centroid-zero class.
+
+\section{The strict local maximum and the global small-radius maximum}\label{sec:global}
+Set
+\[
+ \Phi_\tau(a,b;t)=\int_0^{e^a}\int_0^{e^b}
+      u^{n-1}v^{n-1} k_\tau(uvt)\,dv\,du .
+\]
+By polar coordinates, the normalized integral $J_\tau(K)/(n\omega_n)^2$ is the expectation of $\Phi_\tau(g(x),-f(y);x\cdot y)$ over independent sphere points $x,y$. For $\delta$ sufficiently small that $\tau_0e^{2\delta}<1$, the derivatives of $\Phi_\tau$ through order three in $a,b$ are uniformly bounded in the parameter ranges at hand. At $(a,b)=(0,0)$, $\Phi_a=\Phi_b=\int_0^1 v^{n-1}k_\tau(vt)\,dv$, whose sphere average is $M$. Also $\Phi_{ab}=k_\tau(t)$ and
+\[
+ \Phi_{aa}=\int_0^1 v^{n-1}
+       [n k_\tau(vt)+vt k_\tau'(vt)]\,dv
+   =[v^n k_\tau(vt)]_0^1=k_\tau(t)
+\]
+with the same formula for $\Phi_{bb}$. Thus Taylor expansion gives
+\begin{multline*}
+ \frac{J_\tau(K)-J_\tau(B)}{(n\omega_n)^2}\\
+ =-MD+\frac A2(\norm g_2^2+\norm f_2^2)-\langle g,T_\tau f\rangle
+                  +O(\delta(\norm g_2^2+\norm f_2^2)).
+\end{multline*}
+Replacing $g=f-d$ in the quadratic terms changes them by $O(\delta D)$, because $\norm f_\infty,\norm g_\infty\le\delta$, $d\ge0$ and $T_\tau$ is uniformly bounded on continuous functions. Using \eqref{eq:gauge} and \eqref{eq:centroidbody}, we arrive at
+\[
+ \frac{J_\tau(K)-J_\tau(B)}{(n\omega_n)^2}
+ =-M(D-Q_f)+M b_1\norm{f_1}_2^2+O(\delta D).
+\]
+Lemma~\ref{lem:transport} gives $D-Q_f\ge c_\eta D$ with $c_\eta>0$, and $M\ge1/n$. The remaining terms are $O(\delta D)$ by \eqref{eq:centroidbody} and the uniform boundedness of $M,b_1$. For small enough $\delta$, the right-hand side is therefore at most $-c_{n,\tau_0}D$. If $D=0$, the same estimates imply $f=0$ by the gauge, so $K=B$. This proves strict local maximality modulo linear maps, with a local deficit controlling both squared log-support and log-radial deviations by \eqref{eq:centroidbody}. It is uniform over all $0\le\tau\le\tau_0$ for the normalized integral.
+
+For the global small-radius statement use compactness in a centroid-preserving affine normalization. John's theorem \cite{John} gives, after invertible linear transformation, an inscribed maximal-volume ellipsoid $c+B$, with
+$c+B\subset K\subset c+nB$. No translation of $K$ is needed. Its centroid is zero and in particular $0\in K$, so $|c|\le n$ and $K\subset2nB$. For every unit $u$, with $h=h_K(u)$, the centroid yields
+\[
+ h|K|=\int_K(h-u\cdot x)\,dx
+   \ge\int_{c+B}(h-u\cdot x)\,dx
+   =\omega_n(h-u\cdot c)\ge\omega_n .
+\]
+Since $|K|\le n^n\omega_n$, one has $h_K(u)\ge n^{-n}$; hence $n^{-n}B\subset K$. The family with these inner and outer bounds and centroid zero is compact in the Hausdorff topology by Blaschke selection. Polarity and volume are continuous on it, and for every such body and $(x,y)\in K\times K^\circ$ we have $|x\cdot y|\le2n^{n+1}$ in addition to $x\cdot y\le1$.
+
+Use the proved local statement with $\tau_0=1/2$. This gives a fixed open affine neighborhood $\mathcal U$ of centered ellipsoids with a common local bound for all $0<\tau\le1/2$. The classical Blaschke--Santal\'o inequality for bodies of centroid zero says $|K||K^\circ|\le\omega_n^2$, with equality only for ellipsoids \cite{Santalo,Schneider}. To see why the centroid convention is valid, the centroid-zero condition makes zero the Santal\'o point of $K^\circ$ (the derivative of translated polar volume equals a positive constant times the centroid moment of the translated polar). Applying the usual Santal\'o inequality to $K^\circ$ gives the stated result. Compactness yields an $\epsilon_n>0$ gap in the volume product outside $\mathcal U$ in the normalized family. Indeed otherwise a sequence with volume product tending to the ball value would converge to a centered ellipsoid, and a fixed map sending that limit to the ball would eventually place the sequence inside $\mathcal U$.
+
+For sufficiently small $\tau$, uniformly for $t\in[-2n^{n+1},1]$,
+\[
+ k_\tau(t)=1+(n+1)\tau t+O_n(\tau^2 t^2).
+\]
+The centroid condition gives $\int_{K\times K^\circ}x\cdot y\,dx\,dy=0$. It follows, uniformly in the compact normalized family, that
+\[
+ |J_\tau(K)-|K||K^\circ||\le C_n\tau^2|K||K^\circ|
+ \le C_n\tau^2\omega_n^2.
+\]
+The same estimate holds for $B$. Choose $\tau_n>0$, no larger than $1/2$, so small that $2C_n\tau_n^2\omega_n^2<\epsilon_n$. Outside $\mathcal U$ the gap remains strict for all $0<\tau\le\tau_n$, and inside $\mathcal U$ strict local maximality is already proved. Multiplication by $\tau^n$ in \eqref{eq:geomdef} proves Theorem~\ref{thm:body}. We do not determine the optimal global radius, nor a radius-independent affine neighborhood as $\tau_0\uparrow1$.
+
+\section{Individual symmetric polar moments}\label{sec:moments}
+For an origin-symmetric body and fixed $p\ge0$, put
+\[
+ I_p(K)=\int_{K\times K^\circ}|x\cdot y|^p\,dx\,dy.
+\]
+For $p=0$ interpret the kernel as one. The result for $p=0$ is classical by Blaschke--Santal\'o, and the stronger global result for $p=2$ is established in the 2026 preprint of B\"or\"oczky, Patsalos and Saroglou \cite[Theorem 1.2]{BPS}. We give a uniform method of proving a rough local maximum for each fixed $p\ge0$. The $p=0,2$ cases are therefore not claims of new inequalities.
+\begin{theorem}
+For each $n\ge2$ and each fixed $p\ge0$, there is an affine Hausdorff neighborhood of the origin-centered ellipsoids in the class of origin-symmetric bodies such that $I_p(K)\le I_p(B)$ there, with equality exactly for ellipsoids.
+\end{theorem}
+\begin{proof}
+Put $q=n+p$ and let $T_p$ be the normalized zonal operator for $|t|^p$, whose eigenvalues are \eqref{eq:moment-eigen}. All log-support and log-radial functions now have only even harmonics. The operator $\mathcal B_p=q(I-T_p)$ on the high even degrees $l=2m\ge4$ has eigenvalues $b_{p,l}=q(1-r_{p,l})$. Because each absolute factor of the product after the initial $p/(p+n)$ is at most one, $b_{p,l}\ge n$.
+
+If $p\ge2(m-1)$, the factors lie in $[0,1]$. Using $1-\prod_j a_j\le\sum_j(1-a_j)$,
+\[
+ b_{p,l}\le\sum_{j=0}^{m-1}\frac{q(n+4j)}{q+2j}
+         <\sum_{j=0}^{m-1}(n+4j)=\frac{\lambda_l}2,
+\]
+strictly since $m\ge2$. If $p<2(m-1)$, use
+$b_{p,l}\le q+p=n+2p<n+4(m-1)<m(n+2m-2)=\lambda_l/2$.
+For fixed $p$, the operator is bounded and the ratios $2b_{p,l}/\lambda_l$ tend to zero at large $l$, so the strict gap is uniform over high even degrees.
+
+Repeat Lemma~\ref{lem:transport} with $\mathcal B_p$ and in the gauge \eqref{eq:gauge}; here $f_{\rm hi}=f$ because symmetry eliminates all odd degrees. It gives $D\ge(1+\eta_p/2)\langle f,\mathcal B_p f\rangle$. The exact polar-coordinate formula is
+\[
+ \frac{I_p(K)}{I_p(B)}=
+ \E_{x,y}\left[
+    \frac{|x\cdot y|^p}{c_{p,n}}\,e^{q(g(x)-f(y))}
+ \right].
+\]
+Expanding the exponential to second order gives
+\[
+ \frac{I_p(K)}{I_p(B)}-1
+ =-qD+q\langle f,\mathcal B_p f\rangle
+ +O_{n,p}(\delta(D+\norm f_2^2+\norm g_2^2)).
+\]
+This follows by replacing $g=f-d$ in the quadratic terms, just as for the Funk kernel; the marginal kernel averages are one. The transport lower bound gives $\norm f_2^2+\norm g_2^2=O(D)$ using \eqref{eq:gcompare}. Therefore for sufficiently small $\delta$ the final expression is strictly negative unless $D=0$, in which case the gauge and the transport estimate yield the ball. Undoing the linear normalization proves the assertion.
+\end{proof}
+This moment theorem is local for fixed $p$ and in the symmetric class, not a global moment inequality or a result for all nonsymmetric bodies.
+
+\section*{Scope and antecedents}
+The functional counterexamples concern the exact centered Conjectures 8.7 and 8.9 of \cite{Fa}, representing one common failure mechanism. They do not refute the original geometric Conjecture 8.2 or the unconditional Theorem 8.11 there. The geometric results partly establish Conjecture 8.2 and do not assert its full global range. Classical polar-product and projective identities and the zero-radius and infinite-radius programs are credited to the prior literature. In particular the separate recent result about minimizing symmetric Funk volumes by Hanner polytopes \cite{FL} addresses the minimization program of Faifman--Vernicos--Walsh \cite{FVW}, not our maximization problem. No result is asserted for the general Mahler minimum conjecture.
+
+\section*{Acknowledgment of AI assistance}
+Generative AI systems contributed substantially to the derivation, checking and drafting of this work. This manuscript is an internally checked mathematical candidate; neither external peer review nor end-to-end Lean formalization is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{Fa} D. Faifman, A Funk perspective on billiards, projective geometry and Mahler volume, \emph{J. Differential Geom.} \textbf{127} (2024), 161--212. \href{https://arxiv.org/abs/2012.12159}{arXiv:2012.12159}.
+\bibitem{FVW} D. Faifman, C. Vernicos and C. Walsh, Volume growth of Funk geometry and the flags of polytopes, \emph{Geom. Topol.} \textbf{29} (2025), 3773--3811. \href{https://doi.org/10.2140/gt.2025.29.3773}{doi:10.2140/gt.2025.29.3773}.
+\bibitem{FL} M. Fradelizi and C. Lin, On the symmetric Mahler conjecture in Funk geometry, December 2026 preprint. \href{https://arxiv.org/abs/2612.35348}{arXiv:2612.35348}.
+\bibitem{BPS} K. J. B\"or\"oczky, K. Patsalos and C. Saroglou, On Ball's conjectured Santal\'o-type inequality, 2026 preprint. \href{https://arxiv.org/abs/2602.20325}{arXiv:2602.20325v3}.
+\bibitem{John} F. John, Extremum problems with inequalities as subsidiary conditions, in \emph{Studies and Essays Presented to R. Courant on his 60th Birthday}, Interscience, New York, 1948, 187--204.
+\bibitem{Santalo} L. A. Santal\'o, Un invariante af\'in para los cuerpos convexos del espacio de $n$ dimensiones, \emph{Portugaliae Math.} \textbf{8} (1949), 155--161.
+\bibitem{Schneider} R. Schneider, \emph{Convex Bodies: The Brunn--Minkowski Theory}, expanded second ed., Cambridge University Press, 2014.
+\end{thebibliography}
+\end{document}
