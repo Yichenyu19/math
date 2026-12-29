@@ -1,0 +1,299 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\T}{\mathcal T}
+\newcommand{\ct}{t_{\mathrm{cov}}}
+\newcommand{\norm}[1]{\lVert #1\rVert_\infty}
+\DeclareMathOperator{\diam}{diam}
+\title[Planar cover-time constants]{Counterexamples to the conjectured planar cover-time constants in degrees three, four and six}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{}
+\subjclass[2020]{60J10, 05C81, 05C10}
+\keywords{cover time, planar graphs, simple random walk, torus quotient, Green kernel}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Dembo, Peres, Rosen and Zeitouni conjectured in 2004 that the optimal universal asymptotic lower bound for the cover time of an $N$-vertex planar graph of maximum degree at most $d$ is $C_dN(\log N)^2$, with $C_d=\frac{d}{4\pi}\tan(\pi/d)$ for $d=3,4,6$. We construct finite connected simple planar graphs of each of these three maximum degrees for which the worst-start expected cover time, divided by $N(\log N)^2$, has limit superior at most $4\sqrt5/(7\pi)$, $9\sqrt3/(16\pi)$ and $2/(3\pi)$, respectively. Each is strictly smaller than the corresponding prediction. The constructions use half-turn quotients of square and honeycomb tori with attached pendant paths. A uniform Green-kernel estimate, a target count stratified by distance between the two lifts, and elementary hitting-time and clock identities give the upper bounds directly for the discrete simple random walk.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For a finite connected simple graph $G$, write $X_j$ for discrete-time simple random walk, $T_v=\min\{j\geq 0:X_j=v\}$ and $C=\max_{v\in V(G)}T_v$. Its cover time is
+\[
+\ct(G)=\max_{x\in V(G)}\E_x C.
+\]
+All graph walks below are unweighted and all logarithms are natural. Jonasson and Schramm \cite[Theorem~1.1]{JS} proved that, for planar graphs of bounded maximum degree, $\E_x C\ge c_dN(\log N)^2$ for every starting vertex, for a positive constant $c_d$ depending only on the degree bound. In their work on two-dimensional cover times, Dembo, Peres, Rosen and Zeitouni \cite[\S9(3), p.~462]{DPRZ} proposed the optimal constants
+\begin{equation}\label{eq:prediction}
+  C_d=\frac{d}{4\pi}\tan\frac\pi d,\qquad d\in\{3,4,6\},
+\end{equation}
+for the corresponding universal asymptotic lower bound over all planar graphs with maximum degree at most $d$. (The triangular and honeycomb degree names are interchanged in the source; the degree parameter and formula themselves are explicit.) This question is distinct from the square-torus theorem established in \cite{DPRZ}. Mendon\c ca \cite{Mend} reported numerical evidence against \eqref{eq:prediction} in degree three, using periodic graphs; the toroidal simulation graphs are acknowledged in that paper to be nonplanar.
+
+We disprove each of the three proposed constants by a planar family of actual maximum degree $d$.
+
+\begin{theorem}\label{thm:main}
+For each $d\in\{3,4,6\}$ there is a sequence of finite connected simple planar graphs $G_{d,L}$, with $L\to\infty$ through even integers, having maximum degree exactly $d$ and $N_{d,L}=|V(G_{d,L})|\to\infty$, for which
+\begin{equation}\label{eq:bounds}
+\limsup_{L\to\infty}\frac{\ct(G_{d,L})}{N_{d,L}(\log N_{d,L})^2}
+\leq
+\begin{cases}
+\dfrac{4\sqrt5}{7\pi}, & d=3,\\[2pt]
+\dfrac{9\sqrt3}{16\pi}, & d=4,\\[2pt]
+\dfrac{2}{3\pi}, & d=6.
+\end{cases}
+\end{equation}
+Every right-hand side is strictly smaller than $C_d$ in \eqref{eq:prediction}.
+\end{theorem}
+The point of the construction is that quotienting by the half-turn typically changes a target into a pair of well-separated lifts. There are few pairs whose lifts lie unusually close together. Attaching short paths then increases the number of required vertices at a smaller relative cost to the time needed for the walk to visit them. The resulting walks are genuine simple random walks on planar graphs, even though the kernels used to analyze them live on tori.
+
+\section{From stratified hitting estimates to cover time}\label{sec:cover}
+We record a finite-state cover estimate. It allows target-dependent mean hitting times rather than using the single largest mean throughout.
+
+\begin{lemma}\label{lem:shell}
+Let $G_L$ be finite connected graphs, $L\to\infty$. Suppose each vertex $w$ has a parameter $\beta(w)\in[0,1]$, and for some $a>0$ and constants independent of $L,w$,
+\begin{align}
+h_w:=\max_x\E_x T_w &\le a L^2\log L\,(2-\beta(w))+O(L^2),\label{eq:h}\\
+\#\{w:\beta(w)\le b\}&\le K L^{2b}\qquad(0\le b\le1).\label{eq:count}
+\end{align}
+Then
+\[
+\limsup_{L\to\infty}\frac{\ct(G_L)}{L^2(\log L)^2}\le 2a.
+\]
+\end{lemma}
+\begin{proof}
+Give the jump chain independent holding times of exponential law with mean one, and let $\tau_w$ and $\mathcal C$ be the resulting continuous hitting and cover times. Since the holding times are independent of the jump chain, conditioning on the chain yields $\E_x\tau_w=\E_xT_w$ and $\E_x\mathcal C=\E_x C$. By induction on $k\ge1$,
+\[
+\E_x\tau_w^k\le k!h_w^k .
+\]
+Indeed the identity $\tau_w^k=k\int_0^{\tau_w}(\tau_w-s)^{k-1}\,ds$ and the Markov property at each deterministic time $s$ give the induction by Tonelli's theorem. Expanding the exponential by nonnegative terms yields for $0<\epsilon<1$,
+\begin{equation}\label{eq:tail}
+\PP_x(\tau_w>t)\le\epsilon^{-1}\exp[-(1-\epsilon)t/h_w].
+\end{equation}
+The estimate is uniform in the starting site. Fix $\eta>0$, and let $t_L=2a(1+\eta)L^2(\log L)^2$. Choose $\epsilon$ and a mesh $\delta=1/M$ such that $(1-\epsilon)(1+\eta)>1+4\delta$. In the bin $b\le\beta(w)\le b+\delta$, with $b=j\delta$, $0\le j<M$, the union bound and \eqref{eq:tail} give an upper bound, up to a constant factor, of
+\[
+L^{2(b+\delta)-2(1-\epsilon)(1+\eta)/(2-b+O(1/\log L))}
+\]
+for the event that some target of the bin remains unvisited at time $t_L$. The exponent is strictly negative, uniformly in these finitely many bins for large $L$: use $b(2-b)\le1$ and $(1-\epsilon)(1+\eta)>1+4\delta$. Hence $\PP_x(\mathcal C>t_L)=O(L^{-c})$ for some $c>0$. To control expectation, integrate the individual exponentials in the union bound over $[t_L,\infty)$; each contributes at most its bound at $t_L$ times $h_w/(1-\epsilon)=O(L^2\log L)$. Consequently
+\[
+\E_x C=\E_x\mathcal C\le t_L+o(L^2(\log L)^2)
+\]
+uniformly in $x$. Letting $\eta\downarrow0$ proves the lemma.
+\end{proof}
+
+\begin{lemma}\label{lem:clock}
+Let $u,v$ be adjacent in a finite connected simple graph with $M$ edges. Then $\E_uT_v\le 2M$. If a path of $m$ edges is attached at a vertex, the mean duration of an excursion that starts with the step into that path and ends on first return to the attachment vertex is $2m$.
+\end{lemma}
+\begin{proof}
+Put $f(x)=\E_x T_v$. The finite hitting-time equations are
+\[
+\deg(x) f(x)-\sum_{y\sim x}f(y)=\deg(x)\quad(x\ne v),
+\qquad f(v)=0.
+\]
+Sum over $x\ne v$ to obtain $\sum_{y\sim v} f(y)=2M-\deg(v)$. All summands are nonnegative. In the second assertion, apply this equality to the isolated $m$-edge path, with $v$ its endpoint and root of attachment. The hitting time of the root from the adjacent path vertex is $2m-1$, and the initial step takes one unit. The behavior before return is unaffected by the other edges at the root.
+\end{proof}
+
+In particular a vertex at graph distance at most a fixed $r$ from an owner $u$ can be hit from $u$ at expected cost at most $2Mr$, by the strong Markov property. If that path is only used to specify successive targets, it need not consist of bridges.
+
+\section{Uniform logarithmic kernels}\label{sec:kernels}
+Let $L\ge6$ be even and put $\T_L=(\Z/L\Z)^2$. Centered coordinate representatives have coordinates in $[-L/2,L/2)$, and $\norm z$ denotes the maximum of their absolute values. Write $\theta_k=2\pi k/L$ for the centered frequencies.
+
+\begin{lemma}\label{lem:fourier}
+Let $A$ be a fixed real symmetric positive definite $2\times2$ matrix. Uniformly in $z\in\T_L$,
+\[
+\sum_{\substack{k\in[-L/2,L/2)^2\cap\Z^2\\k\ne0}}
+ \frac{e^{i\theta_k\cdot z}}{k^{\mathsf T}Ak}
+=\frac{2\pi}{\sqrt{\det A}}\log\frac{L}{1+\norm z}+O_A(1).
+\]
+\end{lemma}
+\begin{proof}
+Set $r=\norm z$ and $R=\min(L/2,L/(1+r))$. On $0<\norm k\le R$, replacing the phase by $1$ costs at most
+$O_A((r/L)\sum_{0<\norm k\le R}|k|^{-1})=O_A(1)$.
+The unweighted sum on this square is
+\[
+\frac{2\pi}{\sqrt{\det A}}\log(1+R)+O_A(1).
+\]
+Indeed comparison with the integral over unit boxes gives a bounded error, since the gradient of $(x^{\mathsf T}Ax)^{-1}$ is $O_A(|x|^{-3})$ away from the origin. Replacing a centered square annulus by circular cutoffs changes the integral by a bounded quantity. The angular integral of $(u^{\mathsf T}Au)^{-1}$ over the unit circle is $2\pi/\sqrt{\det A}$, as follows by orthogonal diagonalization and integrating with the tangent substitution.
+
+If $r>0$, split the remaining frequencies into dyadic square annuli $M<\norm k\le2M$, intersected with the centered frequency set. Along the coordinate $j$ with $|z_j|=r$, partial sums of the phase over any interval are bounded by $1/|\sin(\pi z_j/L)|\le L/(2r)$. Each slice of the annulus is a union of at most two intervals of integers; on each such interval $(k^{\mathsf T}Ak)^{-1}$ has size and total variation at most $O_A(M^{-2})$, since the quadratic has at most one minimum there. Summation by parts on the $O(M)$ slices gives a bound $O_A(L/(rM))$ for the annulus. Summing over $M\ge R$ is $O_A(1)$. The case $r=0$ needs only the unweighted sum. Finally $\log(1+R)=\log(L/(1+r))+O(1)$; omissions on the boundary of the centered square, if any, cost $O_A(1)$.
+\end{proof}
+
+For an irreducible symmetric transition matrix $P$ on a finite set of size $n$, let $G_P$ be the inverse of $I-P$ on the subspace of functions of mean zero, extended by zero on constants. Thus its kernel satisfies
+\[
+(I-P)G_P(\cdot,y)=\mathbf1_{\{y\}}-1/n.
+\]
+No aperiodicity is needed.
+
+\begin{lemma}\label{lem:green}
+The following two kernels satisfy uniform estimates.
+\begin{enumerate}
+\item For nearest-neighbor simple random walk on the square torus $\T_L$, $G_P(x,y)=g(x-y)$, where
+\[
+g(z)=\frac2\pi\log\frac{L}{1+\norm z}+O(1).
+\]
+\item On the two-sheet torus $\{A,B\}\times\T_L$, let $Q$ go from $A_x$ to $B_{x-e_i}$ with probabilities $q_i>0$, $i=0,1,2$, where $\sum_iq_i=1$, $e_0=0$ and $e_1,e_2$ are the coordinate basis. Use the reverse edges with the same probabilities from $B$ to $A$. For $P=(1-\xi)I+\xi Q$, $0<\xi\le1$, one has uniformly for $s,s'\in\{A,B\}$ and $x,y\in\T_L$,
+\begin{equation}\label{eq:twosheet}
+G_P(s_x,s'_y)=\gamma\log\frac L{1+\norm{x-y}}+O_{q,\xi}(1),
+\qquad \gamma=\frac{1}{2\pi\xi\sqrt{q_0q_1q_2}}.
+\end{equation}
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first walk the Fourier multiplier of $I-P$ is $\sin^2(\theta_1/2)+\sin^2(\theta_2/2)$. On the nonzero centered frequencies, its reciprocal differs from $L^2/(\pi^2|k|^2)$ by $O(1)$, by Taylor's estimate and $|\sin(\pi k_j/L)|\ge2|k_j|/L$. Fourier inversion, with factor $L^{-2}$, and Lemma~\ref{lem:fourier} with $A=I$ give the estimate.
+
+For the second walk put $b(\theta)=\sum_iq_i e^{-i\theta\cdot e_i}$. The Fourier block of $Q$ is
+$\left(\begin{smallmatrix}0&b\\\overline b&0\end{smallmatrix}\right)$.
+On each nonzero spatial frequency the Poisson multiplier is therefore
+\[
+\frac{1}{\xi(1-|b|^2)}
+\begin{pmatrix}1&b\\\overline b&1\end{pmatrix}.
+\]
+The zero spatial mode contributes $O_{\xi}(L^{-2})$ to each entry of the kernel, from its antisymmetric subspace. With
+\[
+D=\operatorname{diag}(q_1,q_2)-(q_1,q_2)^{\mathsf T}(q_1,q_2),
+\quad \det D=q_0q_1q_2>0,
+\]
+one has
+\[
+ 1-|b(\theta)|^2=2\sum_{i<j}q_iq_j(1-\cos(\theta\cdot(e_i-e_j)))
+ =\theta^{\mathsf T}D\theta+O_q(|\theta|^4).
+\]
+The two terms with $i=0$ give the lower bound $1-|b(\theta)|^2\ge c_q|\theta|^2$ throughout the centered square, while $D$ is positive definite. Thus replacing the reciprocal denominator by $(\theta^{\mathsf T}D\theta)^{-1}$ changes the spatially inverted kernel by $O_{q,\xi}(1)$. Replacing the off-diagonal numerators by $1$ costs $O_{q,\xi}(1)$ as well: $b-1=O(|\theta|)$, so the error after multiplying by $L^{-2}$ is $O_{q,\xi}(1/(L|k|))$ per frequency. Lemma~\ref{lem:fourier} now applies with $A=D$ and prefactor $(4\pi^2\xi)^{-1}$, giving \eqref{eq:twosheet}.
+\end{proof}
+
+\begin{lemma}\label{lem:pair}
+If a symmetric irreducible walk on $n$ sites commutes with an involution $J$, then for the orbit $\{a,a'\}$, $a'=Ja$ (possibly $a'=a$),
+\[
+\E_z T_{\{a,a'\}}=\frac n2
+\bigl[G_P(a,a)+G_P(a,a')-G_P(z,a)-G_P(z,a')\bigr].
+\]
+\end{lemma}
+\begin{proof}
+The displayed right-hand side vanishes on the orbit, because the kernel is symmetric and invariant under $J$. Applying $I-P$ in the starting variable gives $1$ off the orbit. These are the finite killed-walk Dirichlet equations, with unique solution by irreducibility. For a singleton orbit the two identical terms give the same statement.
+\end{proof}
+
+\section{The degree-six graphs}\label{sec:d6}
+Take the square nearest-neighbor grid on the flat torus of period $L$, and identify $x$ with $-x$. The topological quotient is an orientable sphere: the four fixed points have disk neighborhoods modulo a half-turn, which are disks again, and the Euler-characteristic relation $0=2\chi-4$ gives $\chi=2$ (for instance, choose an equivariant triangulation with the fixed points among its vertices).
+
+Let $S_L$ be the vertex-orbit graph. Distinct edge orbits have disjoint interiors in the quotient. There are no quotient loops: $2x=\pm e_i$ is impossible for even $L$. If the neighbors $x+e$ and $x+f$ for two distinct unit directions have the same orbit, then $2x=-e-f$; this is impossible for perpendicular directions by parity. For opposite directions it holds exactly at the four fixed vertices. At such a vertex the opposite outgoing edges form one edge orbit. It follows that $S_L$ is simple, connected and planar, with four degree-two vertices and all other vertices of degree four. The projection of the torus simple random walk is precisely the simple random walk on $S_L$, including at fixed vertices, where the two distinct neighbors each have two lifts among the four choices.
+
+At each vertex $v$ of $S_L$ of degree $k$, attach $k/2$ distinct new leaves. The resulting graph $G_{6,L}$ remains simple, connected and planar, has maximum degree exactly six, and
+\[
+N_{6,L}=\tfrac32 L^2+2,\qquad |E(G_{6,L})|=2L^2.
+\]
+Indeed $S_L$ has $(L^2+4)/2$ vertices and $L^2$ edges; the number of new leaves is $L^2$.
+
+Record the walk only when it takes an edge of $S_L$. From any old vertex the probability of such a step is $2/3$, while a leaf choice makes a two-step excursion back. The mean time per recorded step is consequently $1+2(1/2)=2$, and the recorded walk is the ordinary walk on $S_L$. For hitting an old target its expected time from an old start is twice the expected time for the recorded walk. This follows by conditioning just before each recorded move on the event of not having reached the target; independence of successive clocks from subsequent moves is not required. A start on a leaf costs at most one extra step.
+
+For an orbit $v=[x]$, put $\beta(v)=\log(1+\norm{2x})/\log L$. This is in $[0,1]$ and independent of the lift. Lemmas~\ref{lem:green} and \ref{lem:pair}, with $n=L^2$, yield
+\begin{equation}\label{eq:squarehit}
+\max_z\E_z T_v\ \text{in }S_L
+\le \frac{L^2}{\pi}(2-\beta(v))\log L+O(L^2).
+\end{equation}
+Here and below we use the uniform lower bound $G_P(z,a)\ge-O(1)$ from the logarithmic formula. Give each vertex of $G_{6,L}$ the parameter of its old owner (itself or its leaf attachment). Lemma~\ref{lem:clock} makes the additional expected hitting cost from an owner to a leaf $O(L^2)$. Thus \eqref{eq:h} holds for $a=2/\pi$.
+
+Multiplication by two on $\T_L$ has fibers of size four on its image. At most $O(L^{2b})$ centered vectors have $1+\norm z\le L^b$; hence there are $O(L^{2b})$ lifts $x$ with $\beta([x])\le b$. Each owner accounts for at most three target vertices. This proves \eqref{eq:count}. Lemma~\ref{lem:shell} gives
+\[
+\ct(G_{6,L})\le (4/\pi+o(1))L^2(\log L)^2 .
+\]
+Since $N_{6,L}(\log N_{6,L})^2\sim6L^2(\log L)^2$, the degree-six bound is $2/(3\pi)$.
+
+\section{The honeycomb quotient and the other two degrees}\label{sec:honey}
+Use the honeycomb graph on the flat torus with labels $A_x,B_x$ for $x\in\T_L$. Its three edges from $A_x$ go to $B_{x-e_i}$, $i=0,1,2$. To specify the embedding, choose three unit vectors $b,a_1,a_2$ at mutual angles $120^\circ$, take period vectors $L(b-a_1)$ and $L(b-a_2)$, and embed $A_x$ at $x_1(b-a_1)+x_2(b-a_2)$, with $B_x=A_x+b$. This is the usual honeycomb tiling modulo its periods. The half-turn about $b/2$ interchanges $A_x$ and $B_{-x}$; its topological quotient is again a sphere. The original vertex orbits are indexed by their $A$ representative $[A_x]$, and the three incident directions lead to $[A_{-x+e_i}]$. These labels are distinct. There is no loop in the $e_1,e_2$ directions by parity. There are precisely four invariant edges in direction $e_0$, at $2x=0$. Their physical midpoints are the four branch points. They fold to half-intervals under the quotient rather than embedded loops. We now treat them in two different ways.
+
+\subsection{Degree four}
+Delete the four invariant physical edges, then take the quotient. The remaining edge interiors project injectively modulo the edge-orbit identification. This gives a connected simple planar graph on $L^2$ old vertices: the four former invariant-edge vertices have degree two, and all other vertices have degree three. Connectivity follows already from the connected original honeycomb torus after projecting walks and deleting holding transitions.
+
+At each degree-three vertex attach a path of $m$ edges with $m$ new vertices, where $m=3$ will be used. At the other four sites add nothing. The resulting simple connected planar graph $G_{4,L}$ has maximum degree exactly four and $N_{4,L}=(m+1)L^2-4m$.
+
+Suppress the excursions into new paths in the walk on $G_{4,L}$. At an ordinary old vertex each recorded move is uniform over the three old neighbors, after an expected $1/3$ failures into the pendant path. By Lemma~\ref{lem:clock} the mean duration of a recorded move is $\alpha=1+2m/3$. At one of the four exceptional sites insert fictitious time-zero holding trials with probability $1/3$, making the two real moves have probability $1/3$ each. Erasing the time-zero holds gives exactly the actual old-edge walk there. This insertion is an auxiliary clock coupling, not an extra graph edge; the expected duration of a trial there is $2/3\le\alpha$.
+
+The resulting attempt chain on the old orbits is the projection of $Q$ in Lemma~\ref{lem:green}(2) with $q_0=q_1=q_2=1/3$, $\xi=1$. To hit an old target, the expected real time from an old start is at most $\alpha$ times the mean attempt count: sum the conditional expected time of each trial over the event that the target has not been reached before that trial. If the start is a new vertex, the time to its old owner has bounded expectation depending only on fixed $m$. Indeed throughout a path there is a uniformly positive probability of reaching the root within $m$ steps, and repeated blocks give a geometric tail.
+
+For $v=[A_x]$, the two lifts are $A_x,B_{-x}$. Lemmas~\ref{lem:green} and \ref{lem:pair}, with $n=2L^2$, bound the largest projected hitting time by
+\begin{equation}\label{eq:honeyhit}
+\gamma L^2(2-\beta(v))\log L+O(L^2),\qquad
+\beta(v)=\frac{\log(1+\norm{2x})}{\log L},\quad
+\gamma=\frac{3\sqrt3}{2\pi}.
+\end{equation}
+All new targets have distance at most $m$ from their owner; there are $O_m(L^2)$ edges in all. Lemma~\ref{lem:clock} adds only $O_m(L^2)$ to each actual expected hitting time. There are at most $m+1$ targets per owner and the same doubling count as in the degree-six case. Thus Lemma~\ref{lem:shell} applies with $a=\alpha\gamma$, giving
+\[
+ \limsup_{L\to\infty}\frac{\ct(G_{4,L})}{N_{4,L}(\log N_{4,L})^2}
+ \le\frac{\alpha\gamma}{2(m+1)}
+ =\frac{9\sqrt3}{16\pi}\quad(m=3).
+\]
+
+\subsection{Degree three}
+Instead of deleting invariant edges, subdivide \emph{every} honeycomb edge of direction $e_0$ at its physical midpoint $M_x$ before taking the sphere quotient. Under the half-turn, $M_x\mapsto M_{-x}$. At a fixed midpoint the two half-edges are paired, giving a literal edge to a degree-one midpoint vertex, and not a loop. Every nonfixed midpoint orbit has two distinct old neighbors. Old $A/B$ orbits have exactly three distinct neighbors: two old orbits and one midpoint orbit. The $e_1,e_2$ edge orbits are as before. These facts verify the simplicity, connectivity and planarity of the subdivided graph.
+
+At each nonfixed midpoint orbit attach a pendant path of $m$ edges with $m$ fresh vertices, and attach none at the four fixed midpoint orbits. We take $m=4$. The resulting graph $G_{3,L}$ has maximum degree exactly three. There are $(L^2+4)/2$ midpoint orbits, of which four are fixed; hence
+\[
+ N_{3,L}=L^2+\tfrac12(m+1)(L^2+4)-4m
+        =\tfrac12(m+3)L^2+2-2m.
+\]
+
+From an old orbit record the next arrival at an old orbit (possibly the same one). Each direct edge is traversed with probability $1/3$. With probability $1/3$ the walk first enters a midpoint. At a nonfixed midpoint, its eventual exit to the old level is uniform over the two old endpoints; any intervening path excursions return to the midpoint. At a fixed midpoint the only exit returns to its own old neighbor. Consequently the trace chain is the projection of the symmetric two-sheet kernel $(1-\xi)I+\xi Q$ with
+\[
+\xi=5/6,\qquad (q_0,q_1,q_2)=(1/5,2/5,2/5).
+\]
+That is, the two direct directions each have probability $1/3$, the completed midpoint passage has probability $1/6$, and an unsuccessful midpoint passage has holding probability $1/6$ (these last two events both hold at a fixed midpoint). At a nonfixed midpoint the number of pendant excursions before exit has mean $1/2$. A full passage therefore has expected duration $2+m$, by Lemma~\ref{lem:clock}; at a fixed midpoint it has duration two. The mean time per trace trial at any old vertex is at most
+\[
+\alpha=\tfrac23+\tfrac13(2+m)=\tfrac{m+4}{3}.
+\]
+As in the degree-four case, conditioning before each trial proves the corresponding expected hitting-time upper bound for any old target. A start at a midpoint or on its path takes expected time $O_m(1)$ to hit the old level, since from any such start there is a path of length at most $m+1$ to the old level with each step of probability at least $1/3$.
+
+The kernel estimate \eqref{eq:honeyhit} now holds with $\gamma=3\sqrt5/(2\pi)$, by Lemma~\ref{lem:green}(2) and Lemma~\ref{lem:pair}. Assign each midpoint and its attached path to one of its old neighbors as owner. Each old vertex is adjacent to exactly one midpoint orbit and consequently owns at most $m+2$ vertices including itself. Graph distance from owner to target is at most $m+1$ and the total number of edges is $O_m(L^2)$. Lemma~\ref{lem:clock} controls the additional expected time by $O_m(L^2)$, even when the initial midpoint edge is not a bridge. Again Lemma~\ref{lem:shell} applies with $a=\alpha\gamma$. The normalization is now $N_{3,L}(\log N_{3,L})^2\sim 2(m+3)L^2(\log L)^2$, so
+\[
+\limsup_{L\to\infty}\frac{\ct(G_{3,L})}{N_{3,L}(\log N_{3,L})^2}
+\le\frac{\alpha\gamma}{m+3}
+=\frac{4\sqrt5}{7\pi}\quad(m=4).
+\]
+
+\section{Comparison with the conjecture}\label{sec:comparison}
+In degree three, $4\sqrt5/(7\pi)<3\sqrt3/(4\pi)$ because $1280<1323$ upon squaring $16\sqrt5<21\sqrt3$. In degree four, $9\sqrt3/(16\pi)<1/\pi$ because $243<256$. In degree six, $2/(3\pi)<\sqrt3/(2\pi)$ because $16<27$. This completes the proof of Theorem~\ref{thm:main}.
+
+If graphs indexed by every integer $N$ are desired, complete each of the three sequences by connected $N$-vertex paths at the other indices; the liminf of the normalized cover time of such a completed sequence is still strictly below the proposed bound. The same universal lower assertion formulated as a lower bound in probability would imply the corresponding lower bound on the normalized nonnegative expectations, and is therefore ruled out by the uniform expected bounds above.
+
+The sequences constructed here do not identify the optimal replacement constants. The lower bound of order $N(\log N)^2$ from \cite{JS} remains valid, and no claim is made that all bounded-degree planar graphs have cover time of that order. Benjamini \cite{Benj} recovers the planar lower bound with an unspecified constant times $N(\log N)^2/d$. The wired-domain results of \cite{LS} concern a unit-edge-rate walk with a contracted boundary.
+
+\section*{Declaration of AI assistance}
+Generative AI contributed substantively to the mathematics and writing, including the quotient graph constructions and walk clocks (Sections~\ref{sec:d6}--\ref{sec:honey}), the Fourier Green-kernel estimates and two-point identity (Section~\ref{sec:kernels}), and the stratified expected cover estimate (Section~\ref{sec:cover}). AI was also used to check the interpretation of the original conjecture, compare related literature, audit constants and edge cases, and prepare the English exposition (Sections~1 and~\ref{sec:comparison}). The result is presented as an ordinary analytic proof, not as a formally verified or computer-assisted enumeration theorem.
+
+\enlargethispage{3\baselineskip}
+\begin{thebibliography}{9}
+\bibitem{Benj}
+I.~Benjamini,
+\emph{A spectral criterion for recurrence of local limits} (2026), \href{https://arxiv.org/abs/2612.18293v1}{arXiv:2612.18293v1}.
+
+
+\bibitem{DPRZ}
+A.~Dembo, Y.~Peres, J.~Rosen and O.~Zeitouni,
+\emph{Cover times for Brownian motion and random walks in two dimensions},
+Ann. of Math. (2) \textbf{160} (2004), no.~2, 433--464.
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v160-n2-p02.pdf}{Publisher PDF}.
+
+\bibitem{JS}
+J.~Jonasson and O.~Schramm,
+\emph{On the cover time of planar graphs},
+Electron. Commun. Probab. \textbf{5} (2000), 85--90.
+\href{https://arxiv.org/abs/math/0002034}{arXiv:math/0002034}.
+
+\bibitem{LS}
+O.~Louidor and S.~Saglietti,
+\emph{Tightness for the Cover Time of Wired Planar Domains},
+preprint, 2024.
+\href{https://arxiv.org/abs/2406.11034v1}{arXiv:2406.11034v1}.
+
+\bibitem{Mend}
+J.~R.~G.~Mendon\c ca,
+\emph{Numerical evidence against a conjecture on the cover time of planar graphs},
+Phys. Rev. E \textbf{84} (2011), 022103.
+\href{https://doi.org/10.1103/PhysRevE.84.022103}{doi:10.1103/PhysRevE.84.022103}.
+\end{thebibliography}
+\end{document}
