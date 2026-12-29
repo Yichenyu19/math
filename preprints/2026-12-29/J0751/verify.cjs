@@ -1,0 +1,10 @@
+'use strict';
+const assert = require('node:assert/strict');
+const colored = require('./check-colored-deck-z135.cjs')();
+const lat = require('./check-latitudes-z135.cjs')();
+assert.deepEqual([colored.N,colored.total,colored.nonzero,colored.dihedralMapsTested,colored.equivalent],[135,13824,6046,270,[]]);
+const expected={marks:48,mixedFourSets:164115,exactlyAntipodalPlanar:135};
+assert.deepEqual(lat,[expected,expected]);
+console.log('Colored deck:', JSON.stringify(colored));
+console.log('Exact latitude coplanarity:', JSON.stringify(lat));
+console.log('PASS: both Z135 fixtures, including all actual mixed four-point sets.');
