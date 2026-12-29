@@ -1,0 +1,277 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Ellipsoids from projectively equivalent sections and projections},
+pdfauthor={Zhen Wang},
+pdfsubject={Convex geometry and projective equivalence},
+pdfkeywords={ellipsoid, convex body, Scottish Book, projective equivalence, structure group reduction}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Gr}{Gr}
+\DeclareMathOperator{\PGL}{PGL}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\Int}{int}
+\newcommand{\R}{\mathbb R}
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\lieg}{\mathfrak g}
+\newcommand{\lieh}{\mathfrak h}
+\title[Projectively equivalent sections and projections]{Ellipsoids from projectively equivalent sections and projections}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{52A20, 52A21; 51N15, 22E15, 55R25}
+\keywords{ellipsoid, projective equivalence, convex body, sections and projections, structure group reduction, Scottish Book}
+\begin{document}
+\begin{abstract}
+We prove that a convex body in $\R^N$, $N\geq3$, is an ellipsoid if its two-dimensional sections through a fixed interior point are pairwise projectively equivalent. This answers Auerbach's Problem 84 in the Scottish Book, without assuming central symmetry, boundary regularity or that the equivalences preserve the distinguished point. More generally, for $2\leq k<N$, the same conclusion holds for $k$-dimensional sections or orthogonal projections when $k$ is even, and when $k$ is odd and $N\geq3k-2$. The key step is a local lifting theorem for continuous families in a projective orbit of convex bodies. Finitely many volume moments give a normalization whose image on the orbit is countable, so that a connected parameter neighborhood has a continuous lift even without an embedded-orbit hypothesis. Compact reduction of the resulting principal bundle produces an orthogonal reduction of the corresponding vector bundle. Classical topological obstructions then force the common projective model to be an ellipsoid.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Characterizations of ellipsoids through their planar sections connect convex geometry with the topology of vector bundles. The theorem of Auerbach, Mazur and Ulam \cite{AMU} states that a convex body in three dimensions whose plane sections through an interior point are mutually affinely equivalent must be an ellipsoid; see also Theorem~6.1 of Soltan's survey \cite{Soltan}. Auerbach asked in Problem~84 of the Scottish Book whether \emph{projective} equivalence suffices \cite[Problem~84, p.~24]{Ulam}. In this formulation the point is an arbitrary fixed interior point, not a center of symmetry. The problem was explicitly recorded as open in \cite[Problem~6.1]{Soltan}. Auerbach's 1940 paper \cite{Auerbach40} concerns a different hypothesis, namely projective transitivity on the boundary of the entire surface. It does not supply equivalences between distinct sections.
+
+The affine formulation is closely related to the isometric subspace problem of Banach. Gromov's work \cite{Gromov} uses reductions of the structure group of the tautological bundle and exploits restrictions on those reductions. Burton's section theorem \cite[Theorem~3]{Burton} gives the affine characterization for even-dimensional sections through an arbitrary interior point (see \cite[Theorem~6.2]{Soltan}); for a broader account of affine and linear section and projection results see Montejano \cite{Montejano}. On the other hand, local linear-equivalence theorems under smoothness and curvature assumptions address another setting, as in the results of Ivanov \cite{Ivanov}. In the projective problem there is no evident bounded family of equivalences: a projective map can move the distinguished interior point and its group need not be compact.
+
+For a real affine space $A$ of dimension $k$, its projective completion is denoted by $\overline A^{\,p}$, the projective space obtained by adjoining a hyperplane at infinity. Two convex bodies in affine $k$-spaces are \emph{projectively equivalent} if an isomorphism between their projective completions carries one body onto the other. A convex body is compact, convex and has nonempty relative interior of full dimension in its specified affine space. An ellipsoid is a nonsingular affine image of the closed Euclidean ball.
+
+\begin{theorem}\label{thm:main}
+Let $K\subset\R^N$ be a convex body, $2\leq k<N$, and suppose that either
+\begin{enumerate}
+\item $k$ is even, or
+\item $k$ is odd and $N\geq 3k-2$.
+\end{enumerate}
+Then each of the following conditions is equivalent to $K$ being an ellipsoid:
+\begin{enumerate}
+\item[(a)] for some $p\in\Int K$, the sections $K\cap(p+L)$, $L\in\Gr_k(\R^N)$, are pairwise projectively equivalent;
+\item[(b)] the orthogonal projections $\pi_LK$, $L\in\Gr_k(\R^N)$, are pairwise projectively equivalent.
+\end{enumerate}
+\end{theorem}
+
+In particular, the case $N=3$, $k=2$ of (a) is precisely Auerbach's problem. No smoothness, strict convexity, central symmetry, pointed equivalence, measurable choice of projective maps or continuity of such a choice is imposed. The theorem makes no claim for odd $k$ with $k<N<3k-2$.
+
+The step that permits a topological argument in this setting is developed in Section~\ref{sec:lift}. We cannot assume that the orbit of a convex model in the Hausdorff space of convex bodies is an embedded homogeneous manifold. We instead use differentiable moments in the transformation variables alone and countability in the natural homogeneous-space topology. Section~\ref{sec:reduction} reduces the resulting projective frame bundle to a compact group, whose action in a suitable affine chart has a fixed point. Section~\ref{sec:topology} derives the required ellipsoidal model, and Section~\ref{sec:finish} reconstructs the ambient ellipsoid.
+
+\section{Local lifts of a family in one projective orbit}\label{sec:lift}
+We work in the standard affine chart $\R^k\subset\RP^k$ with its Hausdorff metric on convex bodies (the metric between their closed subsets of $\R^k$). The projective group $G=\PGL(k+1,\R)$ acts on compact subsets of $\RP^k$. Fix a convex body $D\subset\R^k$. Its stabilizer
+\[
+H=\{g\in G:gD=D\}
+\]
+is closed, since the action on compact subsets of projective space is continuous. Thus $H$ is a Lie subgroup and $G/H$ a second-countable homogeneous manifold. Its topology need not be the subspace topology of the collection of translates of $D$.
+
+\begin{lemma}[Local lifting]\label{lem:lift}
+Let $X$ be a locally connected topological space and $(D_s)_{s\in X}$ a Hausdorff-continuous family of convex bodies in $\R^k$, each projectively equivalent to $D$. For every $s_0\in X$ there exist a neighborhood $V$ of $s_0$ and a continuous map $s\mapsto g_s\in G$ such that $g_s D=D_s$ for $s\in V$.
+\end{lemma}
+
+\begin{proof}
+By replacing $D$ with $D_{s_0}$ and composing at the end with a fixed projective isomorphism, suppose $D_{s_0}=D$. For a smooth test function $\varphi$ on a neighborhood of a compact ball containing $D$, put
+\[
+M_\varphi(L)=\int_L\varphi(x)\,\dd x .
+\]
+For $L$ near $D$ in the Hausdorff metric and $g$ near the identity, the sets $L$ and $gL$ are contained in a fixed compact subset of the affine chart. The formula
+\[
+ M_\varphi(gL)=\int_L \varphi(gx)|\det Dg(x)|\,\dd x
+\]
+shows that these moments are continuous in $L$, smooth in $g$, and that their derivatives in $g$ are jointly continuous in $(g,L)$. Indeed the integrands, including each fixed-order derivative in a local group coordinate, are continuous and uniformly bounded on the relevant compact subsets. Hausdorff convergence of convex bodies implies convergence of their indicator functions away from the boundary of the limiting body: points in its interior eventually belong to the approaching bodies by convexity and convergence of support functions, whereas exterior points eventually do not. The boundary of a full-dimensional convex body has measure zero. Dominated convergence gives the assertions.
+
+\smallskip
+\noindent\emph{The infinitesimal stabilizer.}
+Write $\lieg=\operatorname{Lie}(G)$ and $\lieh=\operatorname{Lie}(H)$. For $Y\in\lieg$, let $V_Y$ be the smooth vector field in the affine chart induced by $t\mapsto\exp(tY)$. The linear map
+\begin{equation}\label{eq:moment-linear}
+Y\longmapsto
+\left.\frac{\dd}{\dd t}\right|_{t=0} M_\varphi(\exp(tY)D)
+=\int_D \operatorname{div}(\varphi V_Y)\,\dd x
+\end{equation}
+is defined for every smooth test function $\varphi$. We claim that the intersection of its kernels is $\lieh$.
+
+For $Y\in\lieh$ the maps $\exp(tY)$ preserve $D$, so the integrals vanish. Conversely suppose they vanish for all smooth tests and write $g_t=\exp(tY)$. For small $t$, let $J_t(x)=\det Dg_t(x)>0$ on a neighborhood of $D$. If $\psi$ is smooth with compact support in the chart, the flow identity $g_{t+h}=g_t\circ g_h$ gives
+\[
+\frac{\partial}{\partial t}\big(\psi(g_t x)J_t(x)\big)
+ =\operatorname{div}_x\big(\psi(g_t x)J_t(x)V_Y(x)\big).
+\]
+The function $x\mapsto\psi(g_t x)J_t(x)$ is smooth near $D$ and can be cut off to a smooth test without changing it in that neighborhood. Our assumption and the change-of-variables formula imply
+\[
+\frac{\dd}{\dd t}\int_{g_tD}\psi(y)\,\dd y=0
+\]
+for each sufficiently small $t$. Consequently the indicators of $g_tD$ and $D$ agree almost everywhere. Both sets are compact and equal to the closures of their interiors, so they coincide. This implies $Y\in\lieh$ and proves the claim.
+
+\smallskip
+\noindent\emph{Normalization by finitely many moments.}
+Choose a linear complement $E$ to $\lieh$ in $\lieg$ and put $d=\dim E=\dim(G/H)$. By the kernel claim, the linear functionals in \eqref{eq:moment-linear} restricted to $E$ span its dual. There are therefore $d$ tests $\varphi_1,\ldots,\varphi_d$ such that, writing $M=(M_{\varphi_1},\ldots,M_{\varphi_d})$, the derivative at $Y=0$ of $Y\mapsto M(\exp(Y)D)$ is an isomorphism $E\to\R^d$. If $d=0$ take the empty collection of tests and $E=\{0\}$.
+
+For all bodies $L$ in a sufficiently small Hausdorff neighborhood $U$ of $D$, the equation
+\begin{equation}\label{eq:normalization}
+ M(\exp(Y)L)=M(D)
+\end{equation}
+has a unique solution $Y=X(L)$ in a fixed small closed ball in $E$, with the solution in the interior of that ball, and $X$ is continuous on $U$. To justify the parameter dependence despite the roughness of $L$, put $A=D_Y M(\exp(Y)D)|_{Y=0}$. When $d>0$, the maps
+\[
+ Y\longmapsto Y-A^{-1}\big(M(\exp(Y)L)-M(D)\big)
+\]
+are uniform contractions on a small ball about zero by joint continuity of the derivative. After shrinking $U$, their values at zero are uniformly small enough that they map the ball into itself and all fixed points are interior. A uniform contraction has a unique fixed point depending continuously on a continuous parameter. Moreover, by further shrinking the ball if necessary, the derivative in $Y$ of the left side of \eqref{eq:normalization} is invertible throughout the ball. For $d=0$ the claim holds trivially. Define the continuous normalization
+\[
+ \mathcal N(L)=\exp(X(L))L,\qquad L\in U .
+\]
+We have $X(D)=0$ and $\mathcal N(D)=D$.
+
+\smallskip
+\noindent\emph{Countability of the normalized orbit.}
+Consider the natural orbit map $\omega:G/H\to\{gD:g\in G\}$, $gH\mapsto gD$. On the open subset whose images lie in the fixed affine chart it is continuous for the affine Hausdorff metric. Indeed the image of a compact body inside that chart stays away from the hyperplane at infinity under all sufficiently small perturbations of the projective map. In particular $\omega^{-1}(U)$ is open in $G/H$.
+
+We show that $\mathcal N\circ\omega$ is locally constant on $\omega^{-1}(U)$. Fix $L=g_0D\in U$, put $Y_0=X(L)$ and $S=\mathcal N(L)$. The map
+\[
+ f:E\longrightarrow G/H,\qquad
+ f(Y)=\exp(-Y)\exp(Y_0)g_0H
+\]
+satisfies $f(Y_0)=g_0H$. Its derivative at $Y_0$ is injective. To see this, suppose $\dd f_{Y_0}(Z)=0$. Near $(Y_0,g_0H)$, the map $(Y,aH)\mapsto M(\exp(Y)aD)$ is smooth: one can choose a smooth local section of $G\to G/H$ and use the change-of-variables formula with the fixed domain $D$. The identity
+\[
+ M\big(\exp(Y)\omega(f(Y))\big)=M(S)
+\]
+then shows, by differentiation at $Y_0$ in the direction $Z$, that the derivative of $Y\mapsto M(\exp(Y)L)$ annihilates $Z$. That derivative is invertible by the normalization construction. Hence $Z=0$. Since source and target have the same dimension, the inverse function theorem applies to $f$ at $Y_0$ (with the evident interpretation for dimension zero).
+
+For any natural orbit point $aH$ sufficiently near $g_0H$, $\omega(aH)=\exp(-Y)S$ for some $Y$ near $Y_0$ in the normalization ball. We have $\omega(aH)\in U$ and $M(S)=M(D)$. Uniqueness in \eqref{eq:normalization} forces $X(\omega(aH))=Y$, hence $\mathcal N(\omega(aH))=S$. This proves local constancy in the natural homogeneous-space topology, regardless of whether that topology agrees with the Hausdorff orbit topology.
+
+A locally constant function on a second-countable space has at most countably many values: its nonempty fibers are disjoint open sets. We conclude that
+\begin{equation}\label{eq:countable}
+\mathcal N(U\cap G D)\quad\text{is countable}.
+\end{equation}
+By local connectedness and continuity of the family, choose a connected neighborhood $V$ of $s_0$ on which all $D_s$ belong to $U$. Its image under $s\mapsto\mathcal N(D_s)$ is a connected subset of a countable metric space, so it consists of one point. (The distance from one of two distinct proposed points would have to take every value in a nondegenerate interval.) Since $\mathcal N(D_{s_0})=D$, this gives $\mathcal N(D_s)=D$ on $V$. The required continuous projective maps are $g_s=\exp(-X(D_s))$.
+\end{proof}
+
+\section{From projective families to compact reductions}\label{sec:reduction}
+Let $E\to B$ be a rank-$k$ real vector bundle over a connected finite CW complex $B$. We will apply this construction to a tangent bundle on a sphere or the tautological bundle on a real Grassmannian. Suppose a family of convex bodies $C_b\subset E_b$ is continuous in local linear coordinates, and all its members are projectively equivalent to a fixed model $D\subset\R^k$.
+
+The projective completion in each fiber is $\PP(E_b\oplus\R)$, with $E_b$ identified with the chart $[v:1]$. Let $\mathcal P_b$ be the set of projective isomorphisms $\phi:\RP^k\to\PP(E_b\oplus\R)$ taking $D$ onto $C_b$. These sets form a right $H=\Aut_{\rm proj}(D)$-torsor in each fiber by composition. In local linear coordinates, $\mathcal P$ is the subspace of $B\times G$ consisting of the corresponding maps. By Lemma~\ref{lem:lift} it has continuous local sections; these give local trivializations with right structure group $H$, by $\phi=\phi_b h$. Thus $\mathcal P\to B$ is an actual locally trivial principal $H$-bundle.
+
+We recall the classical maximal compact subgroup theorem for Lie groups with finitely many connected components: such a group $F$ has a compact subgroup $J$ for which $F/J$ is diffeomorphic to a Euclidean space (see \cite[\S6.1.1]{LeeRaymond}). We use it only after ensuring that the relevant group has finitely many components.
+
+\begin{lemma}[Compact reduction]\label{lem:reduce}
+If $B$ has finite fundamental group, the bundle $\mathcal P$ admits a reduction to a compact subgroup $J$ of $H$.
+\end{lemma}
+\begin{proof}
+Let $H^\circ$ denote the identity component, an open normal subgroup of $H$, and put $\Gamma=H/H^\circ$. The quotient $\mathcal P/H^\circ\to B$ is a principal discrete $\Gamma$-covering. Fix a point of the covering over a basepoint. The monodromy of $\pi_1(B)$ has finite image $\Delta$ in $\Gamma$; the connected component of that point is a principal $\Delta$-covering. More explicitly, the component meets the fiber over the basepoint in a single orbit under the image of monodromy; the chosen point identifies the orbit with $\Delta$, and local trivializations transport this description over $B$. Its preimage in $\mathcal P$ is a reduction to $H_1$, the inverse image of $\Delta$ in $H$. Thus $H_1$ is a Lie group with finitely many components. Choose its maximal compact subgroup $J$ as above. The associated bundle with fiber $H_1/J$ admits a continuous section: over the finite CW complex one can extend cell by cell, since the fiber is contractible. A section of this quotient bundle is equivalent to a reduction of the principal $H_1$-bundle to $J$, as required.
+\end{proof}
+
+\begin{lemma}[A compact projective action in affine coordinates]\label{lem:chart}
+Let $J\subset H$ be compact. There is a bounded affine realization $D'\subset\R^k$ of $D$, projectively equivalent to it, in which $J$ acts linearly and orthogonally (with origin an interior point). The resulting compact group of orthogonal transformations is denoted by $J'\subset O(k)$.
+\end{lemma}
+\begin{proof}
+In homogeneous coordinates let
+\[
+ \mathcal C=\{t(x,1):t>0,\ x\in\Int D\},\qquad
+ \overline{\mathcal C}=\{t(x,1):t\geq0,\ x\in D\}.
+\]
+The closed cone is pointed, because $D$ is bounded. For any projective transformation preserving $D$, each representative matrix maps $\mathcal C$ either onto $\mathcal C$ or onto $-\mathcal C$. In the group of matrices with absolute determinant one, every projective class has exactly two representatives, with opposite signs. The projection from this group to $G$ is a finite covering. Its preimage over $J$ is compact, and the matrices preserving $\mathcal C$ form a closed subgroup of this preimage, projecting bijectively onto $J$: exactly one of the two representatives preserves the cone. The sign is continuous, for it is determined by the sign of the last coordinate of the image of a fixed interior cone vector. Denote the compact cone-preserving lift by $\widetilde J$.
+
+Average an interior cone vector over $\widetilde J$ with respect to Haar probability measure. The resulting vector $v_0\in\mathcal C$ is fixed by $\widetilde J$. It remains interior because the convex hull of a compact set of interior points of a convex set is compact and contained in its interior. The last-coordinate functional is strictly positive on $\overline{\mathcal C}\setminus\{0\}$. Averaging it under the dual action gives a fixed covector $\lambda$ still strictly positive there. In particular we can rescale $v_0$ to satisfy $\lambda(v_0)=1$. The positive minimum of $\lambda$ on the compact unit-sphere intersection with $\overline{\mathcal C}$ shows that the section
+\[
+ D_\lambda=\overline{\mathcal C}\cap\{\lambda=1\}
+\]
+is compact. Its projectivization is the original model $D$. In this affine chart each element of $\widetilde J$ acts affinely and fixes $v_0$. Translate $v_0$ to the origin in the space $\ker\lambda$ and average an inner product there. In orthonormal coordinates for this invariant metric the translated body is $D'$, and $\widetilde J$ acts on it through the compact subgroup $J'$ of $O(k)$.
+\end{proof}
+
+\begin{proposition}[Derivative reduction]\label{prop:derivative}
+Under the hypotheses of Lemma~\ref{lem:reduce}, the structure group of $E$ reduces to the compact group $J'\subset O(k)$ preserving $D'$ from Lemma~\ref{lem:chart}. In particular, if every such orthogonal reduction of $E$ must act transitively on the unit sphere in $\R^k$, then the model $D$ is projectively equivalent to a round ball.
+\end{proposition}
+\begin{proof}
+Choose local sections $\phi_i$ of the $J$-reduced projective frame bundle, and compose each with the fixed projective isomorphism $\beta$ from the affine model $D'$ of Lemma~\ref{lem:chart} to $D$. On intersections,
+\[
+ \phi_j\circ\beta=(\phi_i\circ\beta)\circ j_{ij}',
+\]
+where $j_{ij}'\in J'$ acts orthogonally on the source affine chart and fixes its origin. For every base point the map $\phi_i\circ\beta$ is finite on a neighborhood of that origin and its derivative there gives a linear isomorphism from $\R^k$ to $E_b$. These derivatives vary continuously and their transition maps are precisely $j_{ij}'$. They therefore give a reduction of the vector bundle to $J'$.
+
+For clarity, the derivative frames need not be orthonormal in a previously chosen metric on $E$. The frames define a continuous metric in which they are orthonormal. Given any original metric, the unique fiberwise positive square root of the operator relating the two metrics gives a continuous isometry between them. Thus the reduction can be viewed inside the frame bundle for either metric.
+
+If $J'$ is transitive on the unit sphere, the positive radial function of $D'$ about zero is constant by invariance under $J'$. Hence $D'$ is a round ball.
+\end{proof}
+
+A projective image of a ball that is a compact convex body in an affine chart is an ellipsoid in that chart. One way to see this is to write the projective sphere as the zero locus of a homogeneous quadratic form of signature $(k,1)$. After a projective transformation the form has the same signature, and the transformed quadric has no point on the target hyperplane at infinity. Its restriction to the linear hyperplane representing infinity is therefore definite. For $k\geq2$ it must be positive definite, since the negative index is one. In target affine coordinates the body is the bounded region cut out by the resulting quadratic inequality, which is an ellipsoid after completing the square.
+
+\section{Topological restrictions on the orthogonal action}\label{sec:topology}
+We give the two topological inputs in the ranges of Theorem~\ref{thm:main}.
+
+\begin{lemma}[Even-dimensional sphere]\label{lem:sphere}
+Let $k\geq2$ be even. If the structure group of $TS^k$ reduces to $J'\subset O(k)$, a closed subgroup, then $J'$ acts transitively on the unit sphere $S^{k-1}$.
+\end{lemma}
+\begin{proof}
+Over each of the two hemispherical disks the reduced principal bundle is trivial. Restriction of these trivializations to the equator produces a clutching function $h:S^{k-1}\to J'$. For a fixed unit vector $e$, the map
+\[
+ S^{k-1}\longrightarrow S^{k-1},\qquad x\longmapsto h(x)e
+\]
+has degree equal, up to sign, to the Euler number of the tangent bundle. This is the clutching description of the Euler obstruction: take the constant unit section on one hemisphere, express it in the other trivialization along the equator, and compute the obstruction to extension over the second disk. The chosen trivializations determine the sign. The Euler number of $TS^k$ has absolute value $\chi(S^k)=2$ when $k$ is even.
+
+If $J'$ were not transitive, the map would have image contained in the proper orbit $J'e$, and would miss a point of $S^{k-1}$. Such a map has degree zero. This contradiction proves transitivity.
+\end{proof}
+
+In the other range we use the real Grassmannian result of Gromov.
+
+\begin{lemma}[Gromov]\label{lem:gromov}
+Let $k\geq3$ be odd and $N\geq3k-2$. The orthogonal structure group of the tautological rank-$k$ bundle on $\Gr_k(\R^N)$ admits no reduction to a proper closed subgroup of $O(k)$.
+\end{lemma}
+\begin{proof}
+This is \cite[Proposition~1(2), p.~1060]{Gromov}, with $n=N$ and the real Grassmann manifold $G_{n,k}$ in that paper. In particular the range includes the equality $N=3k-2$.
+\end{proof}
+
+For the application of Lemma~\ref{lem:reduce}, recall also that $\Gr_k(\R^N)$ has finite fundamental group in this range. In fact the oriented double cover is the quotient of $SO(N)$ by $SO(k)\times SO(N-k)$. This subgroup is connected. The map $\pi_1(SO(k))\to\pi_1(SO(N))$ is onto for $k\geq3$, by the usual fibrations $SO(m)\to SO(m+1)\to S^m$ and their homotopy sequences. The oriented Grassmannian is simply connected, so the unoriented Grassmannian has fundamental group of order two.
+
+\section{Completion of the convex-geometric proof}\label{sec:finish}
+In case~(a) translate the fixed interior point to zero. The radial function $\rho_K$ is positive and continuous on the ambient unit sphere: for example it is the reciprocal of the gauge of $K$ restricted to that sphere, and the gauge is continuous because $K$ contains a neighborhood of zero. In local orthonormal coordinates on a varying $k$-plane $L$, the radial function of $K\cap L$ is obtained by restricting $\rho_K$ to the corresponding moving unit sphere. It varies uniformly in those coordinates. Thus the sections are Hausdorff-continuous and full-dimensional within their respective planes. In case~(b), the support function of $\pi_L K$ on $L$ is the restriction of the continuous support function of $K$. The same reasoning using support functions shows Hausdorff continuity in local orthonormal coordinates; each projection has nonempty interior in $L$.
+
+If $k$ is even, first consider $N=k+1$. On $S^k\subset\R^{k+1}$ the planes $u^\perp=T_uS^k$ form the tangent bundle. Use $C_u=K\cap u^\perp$ in case~(a) or $C_u=\pi_{u^\perp}K$ in case~(b). By assumption they are projectively equivalent. Since $S^k$ is simply connected, Proposition~\ref{prop:derivative} gives a compact orthogonal reduction of $TS^k$. Lemma~\ref{lem:sphere} forces transitivity, so $D$ is projectively equivalent to a round ball. It follows that all the $C_u$ are ellipsoids in their respective affine planes.
+
+For even $k$ and general $N>k+1$, apply the preceding conclusion to every $(k+1)$-dimensional section through zero in case~(a), or every $(k+1)$-dimensional orthogonal projection in case~(b). In the second case we use $\pi_L\pi_V K=\pi_L K$ for $L\subset V$. Every $k$-plane is contained in such a subspace $V$, so all the sections, respectively projections, in the hypothesis are ellipsoids.
+
+For odd $k$ and $N\geq3k-2$, take the tautological bundle on the full unoriented real Grassmannian $B=\Gr_k(\R^N)$ with the same families. The fundamental group of $B$ is finite as observed in Section~\ref{sec:topology}. Proposition~\ref{prop:derivative} provides an orthogonal reduction to a compact group $J'\subset O(k)$. Lemma~\ref{lem:gromov} implies $J'=O(k)$, hence transitivity. Therefore again every section or every projection is an ellipsoid.
+
+In all cases, taking two-dimensional sections of these ellipsoidal sections, or two-dimensional projections of these ellipsoidal projections, shows that all the corresponding two-dimensional sections or projections of $K$ are ellipses. We finish with the following explicit reconstruction, which also records why the section point need not be a center.
+
+\begin{lemma}[Reconstruction from planar data]\label{lem:reconstruct}
+Let $K\subset\R^N$ be a convex body with $N\geq3$.
+\begin{enumerate}
+\item If every plane through a fixed interior point meets $K$ in a solid ellipse, then $K$ is an ellipsoid.
+\item If every two-dimensional orthogonal projection of $K$ is a solid ellipse, then $K$ is an ellipsoid.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For the first assertion translate the interior point to zero. For a unit vector $v$, write $r_+(v)=\rho_K(v)$ and $r_-(v)=\rho_K(-v)$. Define
+\begin{equation}\label{eq:qell-section}
+ q(v)=\frac{1}{r_+(v)r_-(v)},\qquad
+ \ell(v)=\frac{1}{r_+(v)}-\frac{1}{r_-(v)}.
+\end{equation}
+Extend $q$ and $\ell$ to all vectors by degree-two and degree-one homogeneity, respectively, and set them to zero at zero. Their even and odd parities make these extensions consistent with real scalar multiplication.
+
+For any two-dimensional linear subspace $P$, the ellipse $K\cap P$ has the equation
+\[
+ q_P(x)+\ell_P(x)\leq1
+\]
+for a positive definite quadratic form $q_P$ and a linear form $\ell_P$ on $P$, because zero is an interior point. Substitution of the two boundary points $r_+(v)v$ and $-r_-(v)v$ yields
+\[
+ r_+(v)^2 q_P(v)+r_+(v)\ell_P(v)=1,\qquad
+ r_-(v)^2 q_P(v)-r_-(v)\ell_P(v)=1.
+\]
+Solving gives exactly \eqref{eq:qell-section} for $v\in P\cap S^{N-1}$. Hence $q|_P=q_P$ and $\ell|_P=\ell_P$. Since every pair of vectors belongs to a two-dimensional subspace, $\ell$ satisfies additivity and $q$ satisfies the parallelogram identity on all of $\R^N$. Positive homogeneity and continuity show that $\ell$ is globally linear and $q$ is a positive definite quadratic form by polarization. The set $\{x:q(x)+\ell(x)\leq1\}$ has exactly the same radial endpoints as $K$. It is consequently equal to $K$, and completing the square proves the first assertion.
+
+For the second assertion let $h=h_K$ be the support function of $K$, and define for all $v\in\R^N$
+\[
+ \ell(v)=\frac{h(v)-h(-v)}{2},\qquad
+ q(v)=\left(\frac{h(v)+h(-v)}{2}\right)^2.
+\]
+On every two-dimensional subspace these are the linear center term and the positive definite quadratic shape term of the support function of the projected ellipse, since the support function of an orthogonal projection is the restriction of $h$. The same additivity and parallelogram argument shows that $\ell$ is linear and $q$ is a positive definite quadratic form globally. In particular $h(v)=\ell(v)+\sqrt{q(v)}$, the support function of a solid ellipsoid. A compact convex body is determined by its support function, proving the claim.
+\end{proof}
+
+Lemma~\ref{lem:reconstruct} proves the forward implications in Theorem~\ref{thm:main}. The converse in each case is immediate because every section through an interior point and every full-dimensional orthogonal projection of a solid ellipsoid is a solid ellipsoid; any two ellipsoids of the same dimension are affinely equivalent.
+
+Finally, the boundary formulation used in Problem~84 is equivalent to the formulation in terms of bodies. Given a convex body of dimension $k\geq2$ in an affine chart, its boundary separates $\RP^k$ into its contractible interior and the exterior. The exterior deformation retracts to the hyperplane at infinity by radial motion away from an interior point: in each ray coordinate send $x$ outside the body continuously to its projective direction at infinity, fixing the points at infinity. It is therefore homotopy equivalent to $\RP^{k-1}$, which is not contractible. A projective map carrying one such boundary onto another must carry the contractible component to the contractible component, hence maps the closed bodies as well. For a section through an ambient interior point, the relative boundary is just the intersection of the ambient boundary with the section plane. This confirms that the case $N=3$, $k=2$ of Theorem~\ref{thm:main}(a) answers the original problem in its boundary formulation.
+
+\section*{AI USE DECLARATION}
+Generative AI tools were used substantially in developing the mathematical argument and preparing and revising this manuscript. In particular, they contributed to the finite-moment stabilizer and countable-normalization argument in Section~\ref{sec:lift}, the compact projective-group and derivative-bundle arguments in Section~\ref{sec:reduction}, and the topological and convex-geometric deductions in Sections~\ref{sec:topology}--\ref{sec:finish}. AI assistance was also used to check proof steps, examine the cited source statements, and rewrite the earlier research notes into the present exposition. No AI tool is listed as an author. These checks are internal mathematical and literature checks, not independent human peer review or formal proof-assistant verification. Responsibility for the mathematical content and for the integrity and accuracy of the citations rests with the human author.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
