@@ -1,0 +1,345 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={Strong solutions for one-dimensional coarsening by protected gap blocks},pdfauthor={Zhen Wang},pdfsubject={Private candidate manuscript}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\dd}{\mathrm d}
+\begin{document}
+\raggedbottom
+\title[Strong solutions for coarsening]{Strong solutions for one-dimensional coarsening by protected gap blocks}
+\author{Zhen Wang}
+\address{School of Mathematics,\newline China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026}
+\thanks{Private candidate manuscript prepared for author and mathematical review; not submitted.}
+\subjclass[2020]{60G55, 60K05, 34A12, 82C21}
+\keywords{Coarsening, strong solutions, renewal processes, Poisson point processes, coalescence}
+\begin{abstract}
+We prove almost-sure convergence of the full sequence of finite-volume coarsening evolutions of Lazar and Pemantle to a continuous infinite trajectory, in their attached-simplex configuration topology. This answers their strong-solution Conjecture 8.1 for Poisson initial conditions. The convergence holds uniformly on compact time intervals in every bounded spatial projection. In fact the proof requires only a strictly positive finite-mean stationary renewal law. Two ingredients control the effect of distant boundary conditions despite different collision histories: the existence of long blocks of nearly constant gaps which stay positive, and a one-sided weighted $\ell^1$ stability estimate across those blocks. The result concerns strong existence; it does not establish the universal Poisson attraction asserted in Conjecture 8.2.
+\end{abstract}
+\maketitle
+
+\section{Introduction and result}
+
+Let $x_i$ denote consecutive particles on the line. The coarsening model introduced and studied by Lazar and Pemantle \cite{LP} prescribes the motion
+\begin{equation}\label{eq:ode}
+ \dot x_i=2x_i-x_{i-1}-x_{i+1}.
+\end{equation}
+Particles coalesce when they meet, and in \eqref{eq:ode} the neighbors are the nearest distinct surviving particles. In a finite interval $[-L,L]$, one starts with the initial particles lying strictly inside the interval, puts stationary particles at the two endpoints, and absorbs any particle that reaches an endpoint. Denote this evolution by $\Phi^L_t$.
+
+Lazar and Pemantle \cite[Theorem 2.1 and Corollary 2.2]{LP} proved the finite-volume Poisson evolution law: initial Poisson intensity $\lambda$ becomes intensity $\lambda e^{-2t}$ in that interval. Their Theorem 2.3 established existence of a weak infinite solution by tightness. Conjecture 8.1 in Section 8 of \cite{LP} asks for an almost-sure limit of the finite-volume maps as $L\to\infty$, yielding a strong trajectory from the initial configuration in their configuration topology. The problem persists even though all one-time Poisson marginals of the finite systems are known, because they alone do not give pathwise convergence under a common initial configuration.
+
+The proof below establishes a stronger statement for stationary renewal inputs. We use the topology of \cite[\S7]{LP}: configurations on a bounded interval are ordered simplices with their collision and endpoint faces identified with the appropriate lower-dimensional simplices. The infinite configuration space is the inverse limit of bounded projections; convergence of trajectories means uniform convergence of each such projection on compact time intervals. This is not vague convergence of counting measures with particle multiplicities retained.
+
+\begin{theorem}\label{thm:main}
+Let $F$ be a probability law on $(0,\infty)$ with finite mean $\mu>0$. Let the initial configuration be a simple stationary renewal point process on $\R$ with gap law $F$. There is an event of probability one on which the finite-volume trajectories $\Phi^L$ converge as $L\to\infty$ through all real cutoffs, uniformly on compact time intervals in every bounded spatial projection of the Lazar--Pemantle space.
+
+The limit is a continuous trajectory, has the prescribed initial configuration, coalesces without splitting, and obeys \eqref{eq:ode} at all times at which the particle in question does not coalesce. The trajectory is a measurable function of the initial configuration.
+\end{theorem}
+
+\begin{corollary}\label{cor:poisson}
+In particular, Conjecture 8.1 of Lazar and Pemantle holds for every Poisson intensity $\lambda>0$. For the resulting strong map $\Phi_t$, its time-$t$ pushforward of the Poisson law of intensity $\lambda$ is the Poisson law of intensity $\lambda e^{-2t}$.
+\end{corollary}
+
+The last marginal assertion follows from the earlier finite-volume marginal law after convergence of the trajectories. The new issue is the pathwise limit, rather than the marginal law or a new construction of a weak Poisson solution. Our treatment of finite-mean renewal processes gives the existence part of Conjecture 8.2 for genuine positive gap laws, but not its universal convergence assertion. We return to the distinction in Section~\ref{sec:scope}.
+
+\section{Labeled gaps and deterministic localization}
+
+Temporarily consider an arbitrary ordered, bi-infinite initial list $(x_i)_{i\in\Z}$, with $x_i$ strictly increasing, tending to both infinities, and initial gaps $g_i=x_{i+1}-x_i>0$. In a cutoff write $X_i^L(t)$ for the position of a true initial particle, retaining its original label after coalescence. Extend the finite list of included labels by one label on either side, belonging to the nearest initial particles outside the open cutoff interval; these labels are assigned the stationary boundary positions $\pm L$ instead of their initial positions. If an initial site is exactly at the boundary, this convention assigns it the corresponding boundary label. We work with large enough cutoffs to contain the interior labels under discussion.
+
+The finite list of gap labels retains its original order. For each such label put
+\[
+ y_i^L=X_{i+1}^L-X_i^L\ge0.
+\]
+When a gap becomes zero, it remains zero, since coalesced labels have identical trajectories. When a gap label $i$ is positive, let $i^-$ and $i^+$ denote the nearest positive labels to its left and right, if they exist. When the clusters on both ends of the gap are unfrozen, they have velocities $y_{i^-}^L-y_i^L$ and $y_i^L-y_{i^+}^L$ respectively. Thus
+\begin{equation}\label{eq:gap}
+ \dot y_i^L=2y_i^L-y_{i^-}^L-y_{i^+}^L
+\end{equation}
+as long as the gap is positive and both adjoining clusters are unfrozen. If one adjoining cluster is frozen, its velocity is instead zero. If both are frozen the gap is constant. These piecewise rules imply $\dot y_i^L\le2y_i^L$ almost everywhere, including when the gap is zero. The initial gaps at the two boundaries may be shortened, but not increased. Therefore
+\begin{equation}\label{eq:growth}
+ 0\le y_i^L(t)\le e^{2t}g_i,\qquad
+ e^{-2t}y_i^L(t)\ \text{is nonincreasing}.
+\end{equation}
+This is the labeled form of the elementary gap-growth observation in \cite[Proposition 7.4, proof]{LP}.
+
+\begin{lemma}[Ancestral bound]\label{lem:ancestor}
+Fix $T<\infty$ and a cutoff. If at some time $t\le T$ a cluster contains exactly the consecutive true labels $a,\ldots,b$, possibly together with a frozen endpoint, then
+\begin{align}
+ x_b-x_a&\le 2T e^{2T}
+                \max_{a-1\le i\le b}g_i,\label{eq:span}\\
+ |X_j^L(t)-x_j|&\le T e^{2T}
+                \max_{a-1\le i\le b}g_i\quad(a\le j\le b).
+ \label{eq:disp0}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Before time $t$, all ancestral clusters of any of its labels have true label intervals contained in $[a,b]$; coalescence never loses a label or splits a cluster. Their adjacent positive gaps, when present, have labels in $[a-1,b]$, including shortened boundary gaps if applicable. The velocity of an unfrozen cluster is the difference of its two adjacent positive gaps, bounded in magnitude by their maximum. The velocity of a cluster containing a frozen endpoint is zero. By \eqref{eq:growth}, all ancestral velocities of the labels $a,\ldots,b$ are consequently bounded in magnitude by $e^{2T}\max_{a-1\le i\le b}g_i$. Integrating gives \eqref{eq:disp0}. At time $t$ the extreme true labels have the same position; summing their respective displacement bounds proves \eqref{eq:span}.
+\end{proof}
+
+\begin{lemma}[Sublinear localization]\label{lem:local}
+Suppose that, as $|i|\to\infty$,
+\begin{equation}\label{eq:sublinear}
+ x_i=\mu i+o(|i|),\qquad g_i=o(|i|),\qquad \mu>0.
+\end{equation}
+For every finite $T$ the span of the cluster containing a given true label $j$ is uniformly bounded over all cutoffs containing $j$ and all times $t\in[0,T]$. As $|j|\to\infty$ this bound is $o(|j|)$, and
+\[
+ \sup_{\substack{L:\,j\text{ true}\\0\le t\le T}}
+             |X_j^L(t)-x_j|=o(|j|).
+\]
+In particular only a fixed finite set of true labels can visit a prescribed bounded spatial interval before time $T$, uniformly over all sufficiently large cutoffs.
+\end{lemma}
+
+\begin{proof}
+For every $\varepsilon>0$, choose a finite $C_\varepsilon$ such that
+\[
+ |x_i-\mu i|\le\varepsilon |i|+C_\varepsilon,\qquad
+ g_i\le\varepsilon |i|+C_\varepsilon
+ \quad(i\in\Z).
+\]
+Let $m=b-a$ in Lemma~\ref{lem:ancestor} for the cluster containing $j$, and set $C_T=2Te^{2T}$. Since $|a|,|b|\le |j|+m$ and all the indices in that maximum have absolute value at most $|j|+m+1$, \eqref{eq:span} implies
+\[
+ \mu m\le 2\varepsilon(|j|+m)+2C_\varepsilon+
+ C_T\bigl(\varepsilon(|j|+m+1)+C_\varepsilon\bigr).
+\]
+Choose $\varepsilon$ small enough to absorb the coefficient of $m$ on the right. The resulting bound has the form $m\le A_\varepsilon |j|+B_{\varepsilon,T}$, where $A_\varepsilon\to0$ as $\varepsilon\downarrow0$. This gives the fixed-label and sublinear bounds on the span. Apply \eqref{eq:disp0} with the same estimate on initial gaps, divide by $|j|$ and then send $\varepsilon\downarrow0$ to obtain the displacement assertion. Since $|x_j|/|j|\to\mu$, the last assertion follows.
+\end{proof}
+
+For a bi-infinite independent sequence of strictly positive gaps with finite mean $\mu$, \eqref{eq:sublinear} holds almost surely: the first assertion is the strong law, and the second follows by Borel--Cantelli from $\sum_{i\ge1}\Pp(g_i>\varepsilon i)<\infty$ for every $\varepsilon>0$, which in turn follows from integrability. The same holds in the negative direction.
+
+\section{Protected blocks with arbitrary positive finite-mean gaps}
+
+For a finite horizon $T$ we need runs of consecutive initial gap labels whose gaps never vanish throughout $[0,T]$, uniformly in the cutoff once it contains a fixed enlargement of the run. We construct such blocks using exterior envelopes rather than a uniform upper bound on all initial gaps.
+
+For the moment let $(g_i)_{i\in\Z}$ be independent with law $F$ as in Theorem~\ref{thm:main}. Fix an integer $T\ge1$ and choose $a_*>0$ in the support of $F$. Let $C_T=2Te^{2T}$ and $b_*=\mu/4$. Choose $\rho>0$ with $C_T\rho<b_*/2$. For a one-sided independent sequence $q_1,q_2,\ldots$ of gaps with law $F$, consider the envelope conditions
+\begin{equation}\label{eq:envelope}
+ q_\ell\le M+\rho\ell,\qquad
+ \sum_{k=1}^\ell q_k\ge b_*\ell-M
+ \quad(\ell\ge1).
+\end{equation}
+By the strong law and the sublinear one-gap bound just proved, the probability of this event tends to one as $M\to\infty$. Fix a deterministic finite $M\ge a_*+1$ large enough that the event has probability at least $1/2$. The parameters depend on $F,T$ but will not depend on the length of the block.
+
+Given a block of consecutive gap labels $B=[h,h+N-1]\cap\Z$, impose
+\begin{equation}\label{eq:block}
+ |g_i-a_*|\le\epsilon\quad(i\in B),\qquad
+ \epsilon\le a_*/2,
+\end{equation}
+and require \eqref{eq:envelope} on each of its two exterior gap half-lines, enumerated outwards from $B$. We next derive a deterministic bound valid whenever these conditions hold.
+
+\begin{lemma}\label{lem:blocklocal}
+There is an integer $J$ depending only on $F,T,a_*,\rho,M$, not on $N$ or $\epsilon$ in \eqref{eq:block}, with the following property. Any cluster at a time $t\le T$ containing a true label in $[h,h+N]$, in any cutoff containing these true labels, has at most $J$ internal true gaps. If the cutoff contains $J+3$ additional true labels on each side of this interval, such clusters are not frozen. For every positive gap in $B$, both its nearest positive neighbors then have lengths at most
+\[
+ e^{2T}\bigl(M+\rho(J+2)\bigr)
+\]
+throughout $[0,T]$.
+\end{lemma}
+
+\begin{proof}
+For the cluster in question, let $a,b$ be its true label extremes and write $b-a=s+\ell$, where $s$ counts the internal initial gaps belonging to $B$ and $\ell$ those outside $B$. Because its true label interval intersects the particle interval $[h,h+N]$, the exterior internal gaps on either side form initial prefixes of the corresponding exterior gap sequences. Consequently
+\[
+ x_b-x_a\ge (a_*/2)s+b_*\ell-2M
+\]
+by \eqref{eq:block} and \eqref{eq:envelope}. Also every initial gap in $[a-1,b]$ is bounded above by $M+\rho(\ell+1)$: an outside adjacent gap can only be the next index after these prefixes, and gaps inside $B$ are at most $3a_*/2$. If this latter bound exceeds $M$, enlarge $M$ at the outset. Apply \eqref{eq:span} to conclude
+\[
+ (a_*/2)s+(b_*-C_T\rho)\ell
+         \le(2+C_T)M+C_T\rho.
+\]
+Both coefficients on the left are positive. This bounds $s+\ell$ by a deterministic integer $J$. A cluster meeting the indicated particle interval cannot contain a frozen endpoint once the cutoff includes the stated additional true labels: otherwise it contains more than $J$ internal true gaps on that side. For any positive gap in $B$, the clusters on its two sides each contain one of the true block particles. Their outer adjacent gap labels lie within $B$ or at most $J+2$ labels beyond it. Their lengths are bounded by the displayed quantity using \eqref{eq:envelope} and \eqref{eq:growth}.
+\end{proof}
+
+\begin{lemma}[Uniformly protected interior]\label{lem:protect}
+There is a deterministic $\epsilon>0$ and an integer $N_0$ depending only on $F,T$, with the following property. Whenever \eqref{eq:block} and the exterior envelopes hold for a block of length $N\ge N_0$, its central subblock of gap labels at distance at least $\lfloor N/4\rfloor$ from the complement of $B$ remains in
+\[
+ [a_*/2,3a_*/2]
+\]
+throughout $[0,T]$, in every cutoff containing the block and $J+3$ additional true particle labels on each side.
+\end{lemma}
+
+\begin{proof}
+Put $\delta=a_*/2$. For a finite trajectory in such a cutoff, set
+\[
+ A_i(t)=
+ \begin{cases}
+ \min\{\delta,\sup_{0\le s\le t}|y_i^L(s)-a_*|\},&i\in B,\\
+ \delta,&i\notin B.
+ \end{cases}
+\]
+These functions are absolutely continuous on the time interval and nondecreasing; the running maximum of a Lipschitz function on a compact interval is Lipschitz. We claim that a deterministic constant $D_0\ge1$, independent of $N$ and the cutoff, satisfies
+\begin{equation}\label{eq:clipped}
+ A_i'\le D_0(2A_i+A_{i-1}+A_{i+1})
+\end{equation}
+for all $i$ and almost every time. Outside $B$ or after the clipping level is reached the derivative is zero. Otherwise the gap $i$ is strictly positive. If both its immediate neighbors have clipped values below $\delta$, they are positive too, so they are its actual nearest positive neighbors. Equation~\eqref{eq:gap} gives the bound $2A_i+A_{i-1}+A_{i+1}$ on the magnitude of its velocity, because their deviations from $a_*$ have these bounds. The derivative of the running absolute deviation is bounded by this magnitude when the running maximum increases, and is zero almost everywhere otherwise. If either neighbor is at level $\delta$, Lemma~\ref{lem:blocklocal} provides the magnitude bound
+\[
+ 3a_*+2e^{2T}\bigl(M+\rho(J+2)\bigr)
+\]
+for the gap velocity before clipping. Choose $D_0$ so that $D_0\delta$ dominates this last expression. This proves \eqref{eq:clipped}.
+
+Let $D$ be the nonnegative operator on bounded sequences given by
+$(Df)_i=2f_i+f_{i-1}+f_{i+1}$. Its norm on $\ell^\infty$ is four. Iterating the integral form of \eqref{eq:clipped}, coordinatewise, yields
+\[
+ A(t)\le e^{D_0tD}A(0).
+\]
+The $k$th integral remainder has sup norm at most $\delta(4D_0T)^k/k!$, which tends to zero. If label $i$ has distance at least $k$ from the complement of $B$, the first $k-1$ powers of $D$ do not reach any label outside $B$. Hence
+\begin{equation}\label{eq:tail}
+ A_i(t)\le\epsilon e^{4D_0T}
+          +\delta\sum_{m\ge k}\frac{(4D_0T)^m}{m!},
+ \qquad 0\le t\le T.
+\end{equation}
+Choose $\epsilon=(\delta/4)e^{-4D_0T}>0$, and then $N_0$ so that the tail in \eqref{eq:tail}, with $k=\lfloor N/4\rfloor$, is less than $\delta/4$ for $N\ge N_0$. Thus $A_i(t)<\delta/2$ for these interior labels. In particular their gaps never reach zero and have the asserted length bounds. All estimates are uniform over the cutoffs.
+\end{proof}
+
+\begin{proposition}\label{prop:manyblocks}
+Almost surely for every integer $T\ge1$ there are arbitrarily long protected blocks arbitrarily far in both directions.
+\end{proposition}
+
+\begin{proof}
+For each fixed length $N\ge N_0(T)$, the event of \eqref{eq:block} and the two exterior envelopes has probability at least
+\[
+ \frac14 F([a_*-\epsilon,a_*+\epsilon])^N>0.
+\]
+Here the two half-lines and the central block are independent sets of gap variables, and positivity of the interval probability follows from the choice of the support point $a_*$. This remains true if the law has atoms or no density. The event is measurable (only countably many envelope inequalities occur). The two-sided independent gap shift is ergodic; the ergodic theorem for the indicator of this event gives infinitely many occurrences in both directions. Independence between shifted events is not needed. Intersect the probability-one events over the countably many $T$ and $N$. Lemma~\ref{lem:protect} then gives the desired protected interiors with lengths tending to infinity. For each integer $T$, the bounds on the surviving gap lengths are the same deterministic constants for all of these blocks.
+\end{proof}
+
+\section{A stability estimate across collision histories}
+
+We compare two finite evolutions, with different cutoffs and possibly different collision times. Denote their labeled gaps by $y_i,z_i$ on a common interval of labels $[l,r]\cap\Z$. Suppose $y_l,z_l,y_r,z_r$ stay positive throughout $[0,T]$, and all positive gaps in this interval have unfrozen adjoining clusters. Let $w_i>0$ be weights with consecutive ratios in $[1/2,2]$. Assume that a weight transition $w_i\ne w_{i+1}$ is permitted only when both $i,i+1$ are positive in both trajectories throughout $[0,T]$. Define
+\[
+ \mathcal D(t)=\sum_{i=l}^r w_i |y_i(t)-z_i(t)|.
+\]
+
+\begin{lemma}[Weighted one-sided estimate]\label{lem:stability}
+Under these assumptions,
+\begin{equation}\label{eq:stability}
+ \mathcal D'\le6\mathcal D+
+ w_l(y_{l^-}+z_{l^-})+
+ w_r(y_{r^+}+z_{r^+})
+\end{equation}
+almost everywhere. The external neighbors $l^-,r^+$ refer to the respective nearest positive gap labels in each trajectory, and are not required to have the same index in the two trajectories.
+\end{lemma}
+
+\begin{proof}
+All gap differences and their absolute values are absolutely continuous. Almost everywhere the derivative of $|y_i-z_i|$ is the signed difference derivative, using sign zero when $y_i=z_i$ (the derivative of an absolutely continuous function is zero almost everywhere on its zero set). The $2y_i,2z_i$ terms from \eqref{eq:gap} contribute exactly $2\mathcal D$, also for exclusive positive labels since the derivative of a vanished gap is zero.
+
+It remains to bound the predecessor and successor contributions in that equation. We do the predecessor terms first. At the leftmost label $l$, the absolute cost of its two external predecessors is bounded by $w_l(y_{l^-}+z_{l^-})$.
+
+Fix a time at which the indicated derivatives exist. Call a label common if it is positive in both trajectories, and exclusive if it is positive in just one. Partition the rest of $[l,r]$ into intervals between consecutive common labels $j<i$, including the right endpoint $i$ but not the left endpoint $j$. Labels of zero gaps in both arrays contribute nothing. Let $A$ be the exclusive $y$ labels in $(j,i)$ and $B$ the exclusive $z$ labels. Each $h\in A$ contributes $-w_h y_{\operatorname{prev}(h)}$ to the predecessor sum, with the actual predecessor in the $y$ trajectory; similarly each $h\in B$ contributes $-w_h z_{\operatorname{prev}(h)}$. The common endpoint contribution is bounded by
+\[
+ w_i|y_{\operatorname{prev}(i)}-z_{\operatorname{prev}(i)}|.
+\]
+The three possibilities are as follows.
+
+If $A,B$ are both empty, the common endpoint cost is
+$w_i|y_j-z_j|\le2w_j|y_j-z_j|$. Indeed either $j,i$ are adjacent initial labels, or there can be no weight transition between them.
+
+If there are exclusive labels, the weights on $[j,i]$ are all the same, say $w$, since a weight transition would require two adjacent common labels in an interval between consecutive common labels. If $A$ is nonempty and $B$ empty, the common endpoint cost is at most $w(y_{\max A}+z_j)$. The first exclusive $y$ label contributes $-wy_j$ to the oriented predecessor terms, and we may discard the remaining nonpositive exclusive contributions. The sum for this interval is at most
+\[
+ w\bigl(y_{\max A}+|z_j-y_j|\bigr).
+\]
+The opposite case is symmetric, interchanging the arrays.
+
+If both exclusive sets are nonempty, the endpoint cost is at most
+$w(y_{\max A}+z_{\max B})$, and all the exclusive terms are nonpositive and may be discarded.
+
+Every common predecessor $j$ can be charged only once, and the last exclusive labels charged in these bounds lie in disjoint intervals. Their positive masses equal their absolute differences because the other trajectory is zero there. Summing all internal predecessor contributions therefore costs at most $2\mathcal D$. Reversing the label order gives the same bound on the successor contributions, together with the rightmost boundary flux. Adding the diagonal term produces \eqref{eq:stability}. The subtraction at the first exclusive label in the one-sided case is essential; no lower bound on the separation of collision times is needed.
+\end{proof}
+
+\section{Full convergence}
+
+Work on the probability-one event of the preceding propositions and Lemma~\ref{lem:local}. Fix an integer $T$ and choose a pair of protected runs tending to the left and right, with lengths tending to infinity. From these select $K+2$ consecutive gap labels on each side, where $K\to\infty$, indexed as
+\[
+ l-1,l,\ldots,l+K,\qquad r-K,\ldots,r,r+1,
+\]
+with the central interval $[l+K,r-K]$ containing each prescribed fixed label eventually. The four surrounding particle neighborhoods of the runs are contained in any sufficiently large cutoff, so their protected gaps stay positive and have length at most $3a_*/2$ in every such cutoff. In particular all positive gaps between $l$ and $r$ have unfrozen adjoining clusters: the permanently positive outer gaps $l-1,r+1$ separate them from either boundary.
+
+Take two arbitrary sufficiently large cutoffs so that they contain these entire protected windows and all the true labels in between. Define
+\[
+ w_i=
+ \begin{cases}
+ 2^{i-l-K},&l\le i\le l+K,\\
+ 1,&l+K\le i\le r-K,\\
+ 2^{r-K-i},&r-K\le i\le r.
+ \end{cases}
+\]
+The weights satisfy the hypotheses of Lemma~\ref{lem:stability}; in particular tapering happens only across consecutive protected gaps. Initially both trajectories have precisely the same true gaps on $[l,r]$, so $\mathcal D(0)=0$. The actual external neighbors for the left and right boundary labels are $l-1,r+1$ in both trajectories. Their length bounds imply $\mathcal D'\le6\mathcal D+6a_*2^{-K}$, and hence
+\begin{equation}\label{eq:conv}
+ \sup_{0\le t\le T}\mathcal D(t)
+ \le a_*(e^{6T}-1)2^{-K}.
+\end{equation}
+This is uniform over the two sufficiently large cutoffs. Boundaries may therefore be sent to infinity without knowing either trajectory's central collision history.
+
+We must also control absolute positions: gap comparison alone could leave an unknown translation. Let the true particle with label $j=l+K$ be an anchor; its two adjacent gaps $j-1,j$ are permanently positive. Its initial positions agree and its velocity difference in the two trajectories is bounded by
+$|y_{j-1}-z_{j-1}|+|y_j-z_j|\le2\mathcal D$, because their weights are at least $1/2$. Thus the absolute position discrepancy of the anchor is at most $2T\sup\mathcal D$. For each true particle label $q\in[j,r-K]$,
+\begin{equation}\label{eq:anchor}
+ X_q^L-X_q^{L'}=X_j^L-X_j^{L'}
+              +\sum_{i=j}^{q-1}(y_i-z_i).
+\end{equation}
+This identity holds even for coalesced labels, with the zero gaps retained. All weights in the sum are one. Combining \eqref{eq:conv} and \eqref{eq:anchor} proves a uniform central position bound
+\[
+ \sup_{0\le t\le T}\max_{j\le q\le r-K}
+ |X_q^L(t)-X_q^{L'}(t)|
+ \le(2T+1)a_*(e^{6T}-1)2^{-K}.
+\]
+As the two runs recede and $K\to\infty$, this proves the uniform Cauchy property in every fixed finite set of labels, along all sufficiently large real cutoffs. Intersect over the integer horizons $T$ to define continuous limits $X_q(t)$ for every label and every $t\ge0$. For each fixed label and horizon, the ancestral velocity bound and the uniform cluster-span bound give one finite Lipschitz constant for all approximating position paths; it is inherited by the limiting path.
+
+\subsection{The trajectory topology and the differential equation}
+
+Lemma~\ref{lem:local} implies that for any closed bounded spatial interval $[A,B]$ and $T$, all sufficiently large finite trajectories and the limiting labeled trajectories have only a fixed finite set of labels that can visit the interval during $[0,T]$. Frozen endpoints lie outside the interval when the cutoff is sufficiently large. Clamp the positions of this fixed finite ordered list to $[A,B]$ and apply the simplex projection of \cite[\S7]{LP}: repeated entries are identified, as are entries at the endpoints with the prescribed endpoint faces. This is a continuous map of a compact ordered simplex to its finite attachment quotient. On that quotient one may use the Hausdorff metric on finite sets including the two fixed endpoints; the compact quotient topology is precisely the topology of this image, since the set map from the simplex is continuous and has exactly the attachment identifications. Thus uniform convergence of the clamped finite list gives uniform convergence of the projected configurations throughout $[0,T]$. This argument does not need a distance on the entire union of all simplices. The compatible projected limits form a continuous trajectory in the original topology.
+
+The growth monotonicity in \eqref{eq:growth} passes to each limiting gap, so a gap that vanishes stays zero. Local boundedness of labels, and the localized displacement bounds, imply that all limiting clusters contain finitely many labels. For completeness we verify the differential equation directly, including the possibility of slight delays of finite-volume collisions.
+
+Consider a limiting cluster with labels $a,\ldots,b$ at a time $t$ when it does not coalesce. Its two exterior gaps are positive. Its label interval is constant on a sufficiently short time interval $[s,u]$ containing $t$ in the interior (use a right interval at $t=0$), since each label's cluster span is bounded on a slightly larger horizon and each internal gap can vanish only once. On $[s,u]$ its internal limiting gaps vanish identically, and its exterior gaps are bounded below by some $c>0$. For sufficiently large cutoffs the exterior gaps $y_{a-1}^L,y_b^L$ are at least $c/2$, and the total internal gap mass
+\[
+ H^L=\sum_{i=a}^{b-1} y_i^L
+\]
+tends to zero uniformly. As long as $H^L>0$, summing \eqref{eq:gap} over its positive constituent gaps gives
+\[
+ (H^L)'=\text{first positive internal gap}
+      +\text{last positive internal gap}
+      -y_{a-1}^L-y_b^L
+ \le 2H^L-c .
+\]
+The formula remains true with one positive internal gap, counted twice in the first two terms. All these clusters are unfrozen, because the exterior positive gaps separate them from farther labels and the cutoff lies outside the fixed local list. For large $L$ the inequality implies $(H^L)'\le-c/2$ while $H^L>0$. Its total internal mass therefore reaches zero at most $2H^L(s)/c$ after $s$, then stays zero. If $a=b$, there is no internal gap to remove. Thus on a slightly shortened interval containing $t$ the approximating cluster has exactly the same labels, and its velocity converges uniformly to the difference of the limiting exterior gaps. Integration proves \eqref{eq:ode} at $t$. The same argument on a right interval following an own collision shows the right derivative, by integrating from times decreasing to the collision. This also makes explicit why delayed approximate collisions do not obstruct the equation. The argument is consistent with the closure property in \cite[Proposition 7.4]{LP}.
+
+\subsection{Measurability and stationary renewal inputs}
+
+The full-probability initial events above are Borel events in the indexed gap sequence, being described by the countable sublinearity, envelope and occurrence conditions. Finite-volume labeled trajectories are measurable functions of the finitely many initial coordinates and the cutoff (the finite piecewise linear system evolves continuously until a hitting time, whose first occurrence is measurable; continue through its finitely many mergers). The enumeration of the initial configuration from the origin is measurable, for example using counts and ordered points on bounded intervals. For an integer-cutoff sequence and each label, extend its trajectory arbitrarily for the finitely many cutoffs not containing the label. On the good event the limiting labeled paths are measurable as uniform limits in the separable metric space of continuous functions on each integer time horizon.
+
+To be explicit about the configuration space, use the countable projections onto $[-m,m]$ and time intervals $[0,N]$ for integers $m,N$. For each, the path can on a countable measurable partition be expressed as the continuous simplex-quotient image of a finite list of limiting labeled paths. The partition may be chosen by the least label bound such that every remaining label stays outside the spatial interval, using infima or suprema of continuous labeled paths on the time interval and countably many labels. In particular these projections are measurable on each finite attachment skeleton of configurations and their continuous path spaces. The projected paths range in the union of the path spaces with bounded configuration cardinality; each such path space is separable metrizable, since it is the continuous path space of a compact metrizable finite simplex quotient. Their union has a countable network given by the bases of these countably many subspaces. Preimages of these network sets are Borel on each piece of the finite-list partition: cardinality bounds are closed on a finite skeleton, and a relatively open set on a smaller bounded-cardinality path space is Borel in a larger one. A countable product of the resulting networks is again a countable network on the inverse-limit trajectory subspace. Hence preimages of every open set in that subspace are measurable. The countable exhaustion also determines convergence in the prescribed trajectory topology. An exceptional initial configuration may be assigned its constant trajectory to preserve the initial value. This proves measurability without a claim that the unrestricted attached configuration space is metrizable.
+
+We established the full almost-sure event first for bi-infinite independent gaps of law $F$, with arbitrary finite initial translation. Under the standard equilibrium renewal construction (see \cite[Chapter 2, \S9; Chapter 8]{Thorisson}), the gap containing the origin has size-biased law $xF(\dd x)/\mu$, the other gaps are independent with law $F$, and the origin is uniformly placed in the biased gap. The gap-sequence law is absolutely continuous relative to the independent product law, with density given by that one gap's length divided by $\mu$. Therefore the same probability-one event holds under the equilibrium law. Initial origin placement does not affect the deterministic conditions, which depend on gaps and sublinear growth up to a finite shift. This proves Theorem~\ref{thm:main}.
+
+For Poisson input of intensity $\lambda$, the equilibrium renewal gap law is exponential of mean $1/\lambda$. Theorem~\ref{thm:main} establishes in particular the full limit in Conjecture 8.1 and the strong solution of \cite[Definition 7.2 and Lemma 7.5(ii), arXiv version]{LP}. For every fixed bounded projection and time~$t$, the finite-cutoff law after restriction is exactly the Poisson law of intensity $\lambda e^{-2t}$ once the spatial projection is strictly inside the cutoff, by \cite[Corollary 2.2]{LP}. Almost-sure convergence in the attached-simplex topology gives the same marginal law in the limit. Compatibility of the spatial projections proves Corollary~\ref{cor:poisson}.
+
+\section{Scope and conditional pathwise uniqueness}\label{sec:scope}
+
+The same proof gives a uniqueness assertion within a natural labeled class. Specify a candidate as a bi-infinite ordered family of continuous, locally absolutely continuous original-label trajectories from the initial positions, with no splitting, all clusters finite, no birth of interior labels, all labels finite on compact time intervals, and the stated nearest-distinct-neighbor velocity rule almost everywhere. For such a trajectory positive gaps have \eqref{eq:gap}, and no gap becomes positive after vanishing.
+
+\begin{proposition}
+On the good initial configurations of the proof, there is at most one trajectory in this globally labeled class.
+\end{proposition}
+
+\begin{proof}
+For any trajectory in the class, the upper gap growth and ancestral displacement estimates have exactly the same proofs, since they use only the original finite cluster of each label at a specified time and its ancestral adjacent gaps. Thus the exterior-envelope localization and clipped-deviation proof give the same protected blocks, with the same deterministic length bounds, in every trajectory in the class. For two such trajectories, the finite-label weighted estimate compares their restrictions between paired protected runs. There are actual exterior positive neighbors, and the weights change only across permanently positive common labels. Initial gap discrepancies vanish. Apply the same taper and anchor bounds to show equality of their absolute position paths on any fixed set of labels before any fixed time. The runs recede and their lengths tend to infinity, forcing equality on every label and time.
+\end{proof}
+
+In particular the equally spaced stationary renewal process (constant spacing with uniform random translation in one spacing interval) has a static trajectory in this class. The limiting trajectory of Theorem~\ref{thm:main} belongs to the class, by the local differential rule and bounded labeled velocities on compact times, so it must be this static solution. The rescaled static lattice with spacing $\mu e^{-2t}$ does not tend to a Poisson point process of intensity $1/\mu$: its number of distinct sites in any fixed positive-length spatial interval diverges. This excludes a universal Poisson attractor for the canonical strong-truncation evolution on all positive finite-mean renewal laws.
+
+Conjecture 8.2 of \cite{LP} states existence and universal attraction using the weak-solution formulation. We have established strong existence in its genuine positive finite-mean renewal setting, and identified the obstruction to the claimed attractor within the labeled class or for the canonical evolution. We have not proved that every trajectory allowed by the bare topology-only weak definition necessarily lies in that globally labeled class. No general uniqueness relative to such a broader definition, or disproof of every possible existential weak-attraction interpretation of Conjecture 8.2, is asserted here.
+
+\section*{Acknowledgments and disclosure}
+This private manuscript was prepared from AI-assisted research notes. Large language models contributed substantively to exploration, proof development, literature searches, independent internal checking, and drafting. The named author is responsible for assessing the arguments and any decision to submit the work. Independent external peer review and end-to-end formal verification have not been completed.
+
+\begin{thebibliography}{9}
+\bibitem{LP} E. A. Lazar and R. Pemantle, Coarsening in one dimension: invariant and asymptotic states, \emph{Israel J. Math.} \textbf{221} (2017), 59--84. \href{https://doi.org/10.1007/s11856-017-1543-6}{doi:10.1007/s11856-017-1543-6}; arXiv:1505.07893v2 (2015), \url{https://arxiv.org/abs/1505.07893}.
+\bibitem{Thorisson} H. Thorisson, \emph{Coupling, Stationarity, and Regeneration}, Springer, 2000.
+\end{thebibliography}
+\end{document}

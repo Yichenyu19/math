@@ -1,0 +1,267 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\addtolength{\textheight}{22pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\NN}{\mathbb N}
+\title[The rational-polynomial problem of Mazur and Orlicz]{Universal blow-up of rational-line polynomials: the Mazur--Orlicz problem in the Scottish Book}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{29 December 2026}
+\subjclass[2020]{46G25, 39B52, 46B25}
+\keywords{Scottish Book, polynomial functional, discontinuous polynomial, scalar extension, Hamel basis}
+\begin{document}
+\begin{abstract}
+Problem 56 of the Scottish Book asks whether a discontinuous functional that is a polynomial on every affine \emph{rational} line admits a null sequence along which all translates diverge in modulus, or at least have infinite upper limit. We prove the full-divergence conclusion whenever the functional is not an ordinary real algebraic polynomial, in any real normed space. In particular it holds in every finite real dimension. The proof extends scalars algebraically and exploits a translate-independent coefficient in a direction belonging to the kernel of the natural projection. In the opposite direction, every infinite-dimensional real Banach space and every degree at least two admit a discontinuous ordinary homogeneous polynomial for which the full-divergence assertion fails. The construction in ZFC uses enough Hamel directions to handle all independent null sequences. The weaker upper-limit clause holds for all discontinuous rational-line polynomials. We distinguish the original rational-line question from earlier results on ordinary polynomials, notably Plichko and Zagorodnyuk (1998).
+\end{abstract}
+\maketitle
+\enlargethispage{6pt}
+
+\section{Introduction}
+We consider the following question of Mazur and Orlicz in Problem 56 of the Scottish Book \cite[p.~132]{SB}. A functional on a space of type (B) is assumed discontinuous and of bounded polynomial degree along lines with \emph{rational} parameters. Is there a null sequence for which the modulus of every translated evaluation diverges, or failing this, has infinite upper limit? The problem specifically highlights finite-dimensional spaces.
+
+The rational-field condition in this question is indispensable. On a real normed space an ordinary algebraic polynomial means a finite sum of diagonal evaluations of real multilinear forms, without a continuity assumption on the forms. In finite real dimension every such polynomial is continuous. By contrast, a polynomial along rational lines may be discontinuous even on $\RR$, as discontinuous additive functions show.
+
+Theorem 1 of \cite{PZ} establishes common unbounded translates for ordinary polynomial operators. Their Theorem 2 states the existence of a discontinuous quadratic counterexample to full divergence on real normed spaces of Hamel dimension $\aleph_1$. These results are important predecessors.
+
+In \cite[p.~483, Remark 1]{PZ} they further propose transferring their counterexample under the continuum hypothesis to $\RR$ considered as a vector space over $\QQ$. The continuity of the restriction to a finite-dimensional subspace, used in their real-field construction, need not hold for finite-dimensional \emph{rational} subspaces with the inherited real norm. We show that over $\RR$ the conclusion in that remark is in fact reversed, without any additional set-theoretic hypothesis. We also extend the counterexample construction to all infinite-dimensional real Banach spaces using an explicit cardinal bound. The upper-limit conclusion for ordinary polynomials is pre-existing; our short rational-line proof uses the finite-block method of the same authors in their 2001 study of group polynomials \cite{PZ01}.
+
+Write $\mathbb K=\RR$ or $\CC$. Let $E$ be a real normed space. We say that $F:E\to\mathbb K$ is a rational-line polynomial of degree at most $m$ if, for each $x,h\in E$, the map $t\mapsto F(x+th)$ for $t\in\QQ$ agrees with a polynomial of degree at most $m$ in one variable over $\mathbb K$. An ordinary polynomial in this paper is always formed from real multilinear maps (even if the target is complex). We use the real vector space underlying a complex normed space if necessary.
+
+\begin{theorem}\label{thm:main}
+Let $m\geq1$ be an integer.
+\begin{enumerate}
+\item If a rational-line polynomial $F:E\to\mathbb K$ of degree at most $m$ is not an ordinary real algebraic polynomial, there exists a sequence $h_n\to0$ in $E$ such that
+\begin{equation}\label{full}
+ |F(x+h_n)|\longrightarrow\infty\qquad(x\in E).
+\end{equation}
+In particular, every discontinuous rational-line polynomial in finite real dimension has this property.
+\item If $E$ is an infinite-dimensional real Banach space and $m\geq2$, there is a discontinuous ordinary real homogeneous polynomial $p_m$ of exact degree $m$ such that for every null sequence $(h_n)$ in $E$ there is an $x\in E$ with
+\begin{equation}\label{negative}
+ \liminf_{n\to\infty}|p_m(x+h_n)|=0.
+\end{equation}
+\item Every discontinuous rational-line polynomial $F$ of degree at most $m$ on any real normed space has a null sequence $(z_n)$ with
+\begin{equation}\label{upper}
+ \limsup_{n\to\infty}|F(x+z_n)|=\infty\qquad(x\in E).
+\end{equation}
+For degree at most one the stronger conclusion \eqref{full} holds on every real normed space.
+\end{enumerate}
+\end{theorem}
+
+Part (2) asserts failure of universal validity of the full-divergence clause in each infinite-dimensional Banach space; it does not assert that every individual discontinuous ordinary polynomial there fails to have a sequence satisfying \eqref{full}. The finite-dimensional case, the infinite-dimensional existence of counterexamples, and the universal weaker clause therefore have distinct answers.
+
+\section{Rational polynomial representation}
+We first establish the algebraic representation needed to use the original rational hypothesis.
+
+\begin{lemma}\label{lem:polarize}
+Every rational-line polynomial $F:E\to\mathbb K$ of degree at most $m$ has a unique representation
+\[
+ F(x)=F_0+\sum_{k=1}^m B_k(x,\ldots,x),
+\]
+where $F_0\in\mathbb K$ and $B_k:E^k\to\mathbb K$ is a symmetric $\QQ$-multilinear map. The maps need not be continuous.
+\end{lemma}
+\begin{proof}
+Restrict $F$ to the span over $\QQ$ of a finite independent list $e_1,\dots,e_d$. In coordinates $q=(q_1,\ldots,q_d)\in\QQ^d$, fixing all but one coordinate gives a polynomial of degree at most $m$ in the remaining variable. Interpolate it at the fixed rational nodes $0,1,\ldots,m$. Iterating the interpolation in each coordinate yields a polynomial in $d$ variables, of degree at most $m$ in each variable, which agrees with $F(\sum_i q_i e_i)$ on $\QQ^d$. Its total degree is at most $m$: otherwise its homogeneous components of degree greater than $m$ would vanish on every rational direction, by the hypothesis on the line from zero. A polynomial vanishing on $\QQ^d$ is identically zero, by the one-variable root bound successively in each variable.
+
+The resulting homogeneous components agree on intersections of rational subspaces, since they are recovered by fixed Vandermonde interpolation from the evaluations $F(tx)$ at $m+1$ distinct rational $t$. Let $F_k$ be the globally defined components. The formula
+\[
+ B_k(x_1,\ldots,x_k)
+ =\frac{1}{k!}\sum_{I\subseteq\{1,\ldots,k\}}
+     (-1)^{k-|I|}F_k\!\left(\sum_{i\in I}x_i\right)
+\]
+is the usual polarization of a homogeneous polynomial on any finite rational subspace containing the arguments. There it is symmetric and multilinear over $\QQ$, with diagonal equal to $F_k$. Applying this observation to every finite list of vectors proves the global properties. Interpolation on rays gives uniqueness of the components, and polarization gives uniqueness of the forms.
+\end{proof}
+
+Let $E_{\QQ}$ denote $E$ regarded as a vector space over $\QQ$. Form the algebraic tensor product
+\[
+ W=E_{\QQ}\otimes_{\QQ}\RR,\qquad
+ j(x)=x\otimes1,\qquad L(x\otimes t)=t x.
+\]
+The map $j:E_{\QQ}\to W$ is a rational-linear injection; $L:W\to E$ is a real-linear surjection and $Lj$ is the identity. Every $B_k$ in Lemma \ref{lem:polarize} extends uniquely to a real-multilinear form $\widetilde B_k$ on $W$ via
+\[
+ \widetilde B_k(x_1\otimes t_1,\ldots,x_k\otimes t_k)
+   =t_1\cdots t_k B_k(x_1,\ldots,x_k).
+\]
+The map exists by the multilinearity and balancing identities over $\QQ$; the target $\mathbb K$ is viewed as a real vector space. Thus the real algebraic polynomial
+\[
+ \widetilde F(w)=F_0+\sum_{k=1}^m\widetilde B_k(w,\ldots,w)
+ \quad (w\in W)
+\]
+satisfies $\widetilde F(jx)=F(x)$. Only algebraic scalar extension is involved, with no topology or completed tensor product on $W$.
+
+The polynomial $\widetilde F$ is constant along the fibers of $L$ precisely when $F$ is an ordinary polynomial on $E$. Indeed, if it is fiber-constant, choose an algebraic real-linear section $A$ of $L$. The composition $\widetilde F\circ A$ is an ordinary polynomial and equals $F$, since $j(x)$ and $A(x)$ lie in the same fiber. Conversely, if $F$ arises from real multilinear forms, their restrictions to $E_{\QQ}$ are the unique forms from Lemma \ref{lem:polarize}. Their scalar extensions are the original forms composed with $L$ in each slot, so $\widetilde F$ is fiber-constant.
+
+\section{Full divergence in a kernel direction}
+Assume that $\widetilde F$ is not constant on the fibers of $L$. There is a $v\in\ker L$ such that the directional derivative $D_v\widetilde F$ is a nonzero polynomial. In fact the restriction to some real affine line parallel to $\ker L$ is nonconstant, and hence has nonzero derivative.
+
+Let $r$ be the highest nonzero homogeneous degree of $D_v\widetilde F$, where $0\leq r\leq m-1$, and let $H_r$ be this highest homogeneous component. Choose $u\in W$ with $H_r(u)\ne0$. For arbitrary $w\in W$, consider the two-variable polynomial
+\[
+ Q_w(t,s)=\widetilde F(w+t v+s u).
+\]
+Its coefficient of $ts^r$ is the coefficient of $s^r$ in $(D_v\widetilde F)(w+s u)$, namely $H_r(u)$. This coefficient is the same nonzero scalar for every translate $w$, including those where other coefficients vanish.
+
+Choose any irrational $\alpha>m$ and set
+\[
+ z_N=N^\alpha v+N^{-1}u,\qquad N=1,2,\ldots.
+\]
+For fixed $w$, expansion of the two-variable polynomial yields a finite sum
+\[
+ \widetilde F(w+z_N)
+  =\sum_{k,\ell\geq0,\ k+\ell\leq m}
+       c_{k,\ell}(w) N^{k\alpha-\ell}.
+\]
+Distinct pairs $(k,\ell)$ give distinct exponents, since $\alpha$ is irrational. Every term with $k\geq1$ has positive exponent. In particular the guaranteed nonzero coefficient $c_{1,r}(w)=H_r(u)$ gives a nonzero term of positive exponent. The largest nonzero exponent is therefore positive, and after division by its corresponding power of $N$ the sum converges to its nonzero coefficient. It follows that
+\begin{equation}\label{Wdiv}
+ |\widetilde F(w+z_N)|\longrightarrow\infty
+ \qquad\text{for every }w\in W.
+\end{equation}
+
+Our sequence must be in $E$, not just $W$. Choose $a_1,\ldots,a_d\in E$ so that the real span of their images under $j$ contains both $v$ and $u$. Such a list exists by the algebraic tensor-product definition. We can write
+\[
+ z_N=\sum_{i=1}^d r_{i,N}j(a_i),\qquad
+ r_{i,N}=O(N^\alpha).
+\]
+Choose rational numbers $q_{i,N}$ satisfying
+$|q_{i,N}-r_{i,N}|\leq e^{-N}$ and put
+$h_N=\sum_i q_{i,N} a_i$. Because $v\in\ker L$,
+\[
+ \|h_N\|
+ \leq N^{-1}\|L(u)\|+e^{-N}\sum_i\|a_i\|
+ \ \longrightarrow\ 0.
+\]
+For every fixed $w\in W$, the function
+\[
+ (c_1,\ldots,c_d)\longmapsto
+       \widetilde F\!\left(w+\sum_i c_i j(a_i)\right)
+\]
+is an ordinary fixed polynomial on $\RR^d$. Its derivatives on boxes of size $O(N^\alpha)$ are bounded by a fixed power of $N$, with constants depending on $w$. The coefficient changes $r_{i,N}\mapsto q_{i,N}$ therefore change the polynomial's value by $o(1)$. Rational linearity of $j$ gives $j(h_N)=\sum_i q_{i,N}j(a_i)$. Taking $w=j(x)$ in \eqref{Wdiv}, we obtain $|F(x+h_N)|\to\infty$ for every $x$ with the same sequence $(h_N)$. This proves Theorem \ref{thm:main}(1).
+
+\begin{remark}
+The argument works in any real normed space, complete or not. In finite real dimension the premise holds for every discontinuous rational-line polynomial, because an ordinary algebraic polynomial is necessarily continuous. In particular, the finite-dimensional real case does not admit the rational-field counterexample suggested in \cite[Remark 1]{PZ}. The proof step in the preceding real-field construction concerning finite-dimensional restrictions cannot simply be transferred to rational dimension: in the space $\QQ+\sqrt2\,\QQ$ with the inherited real norm, the rational coordinate map $q_1+q_2\sqrt2\mapsto q_2$ is discontinuous. Rational approximants $q_1$ to $-\sqrt2$ with $q_2=1$ give a null sequence with coordinate value one.
+\end{remark}
+
+\section{Hamel dimensions and full-limit counterexamples}
+The following cardinal argument allows a counterexample built on an arbitrary infinite-dimensional Banach space rather than a particular dimension under a continuum hypothesis.
+
+\begin{lemma}\label{lem:card}
+If $E$ is an infinite-dimensional real Banach space, then, writing $\lambda=|E|$,
+\[
+ \lambda^{\aleph_0}=\lambda=\dim_{\RR}E.
+\]
+In particular the family of all countable sequences in $E$ has cardinality $\lambda$.
+\end{lemma}
+\begin{proof}
+Let $\kappa=\operatorname{dens}(E)$, the least cardinality of a dense set. There is a $1/2$-separated subset of the unit ball of size $\kappa$. For $\kappa>\aleph_0$, choose unit vectors by transfinite recursion using Riesz's lemma outside the closed span of the earlier vectors. At stage $\beta<\kappa$, that span has density at most $\max(\aleph_0,|\beta|)<\kappa$, by rational finite combinations of the earlier vectors, and is proper. For $\kappa=\aleph_0$ use the same argument along finite spans.
+
+Let $(w_n)_{n\geq1}$ be the positive sequence $w_n=10^{-n}$. Assign to every countable sequence $(x_n)$ in the separated subset the sum $\sum_{n\geq1}w_nx_n$, which exists by completeness. Two unequal sequences, first differing at position $j$, have distinct sums: the difference at that position has norm at least $w_j/2$, whereas the norm of the sum of later differences is at most $2\sum_{n>j}w_n<w_j/2$. Thus $|E|\geq\kappa^{\aleph_0}$. Choosing for every point a sequence of approximants from a dense set gives the other inequality, so $|E|=\kappa^{\aleph_0}$. It follows that $(|E|)^{\aleph_0}=|E|$.
+
+We also have $\dim_{\RR}E\geq|\RR|$. For completeness, choose unit vectors $x_n$, $n\geq0$, and continuous real functionals $f_n$ recursively with $f_n(x_k)=\delta_{nk}$. At each stage choose $x_n$ in the common kernel of the earlier functionals, then extend the functional taking value one at $x_n$ and vanishing on all earlier vectors by Hahn--Banach. The earlier common kernel meets their span only at zero, so the prescriptions are consistent; later vectors lie in the new kernel. For $0<t<1$, the vectors
+\[
+ x(t)=\sum_{n=0}^{\infty}2^{-n}t^n x_n
+\]
+are linearly independent as a family. A relation among $\ell$ distinct values of $t$ gives, after applying $f_0,\ldots,f_{\ell-1}$, a Vandermonde system with only the zero solution. This proves the dimension lower bound.
+
+An infinite-dimensional real vector space of Hamel dimension $\nu$ has cardinality $\max(\nu,|\RR|)$, since its elements are finite combinations of basis vectors. Applying this with the dimension lower bound just obtained yields $\dim_{\RR}E=|E|$.
+\end{proof}
+
+Fix $m\geq2$ and a nonzero continuous real functional $\ell$ on $E$. Choose $x_*$ with $\ell(x_*)=1$, and a real-linearly independent null sequence $(v_n)_{n\geq1}$ in the infinite-dimensional subspace $\ker\ell$. Define a symmetric bilinear form on their initial real span, together with $x_*$, by
+\[
+ B(v_n,v_n)=n,\qquad B(x_*,x_*)=0,
+\]
+and set all other pairings of these basis vectors equal to zero. The basis vectors are independent because $\ell(x_*)=1$ and $\ell(v_n)=0$.
+
+By Lemma \ref{lem:card}, the independent null sequences in $E$ can be enumerated using an ordinal of cardinal at most $\lambda=\dim_{\RR}E$. Write $(h_n^{(\beta)})_{n\geq1}$ for the sequence at stage $\beta$. Use its initial ordinal, so every proper stage $\beta<\lambda$ has cardinal $<\lambda$. Suppose a partial symmetric bilinear form has been defined. First extend it to the span $V_\beta$ of its existing domain and the new sequence $(h_n^{(\beta)})$, preserving all preceding pairings; this is done by extending a Hamel basis and assigning arbitrary values to new pairs. At this stage,
+\[
+ \dim V_\beta\leq \max(\aleph_0,|\beta|)<\lambda.
+\]
+This estimate remains valid at every proper stage, even for singular $\lambda$, since each preceding stage added at most countably many vectors. Hence choose a fresh vector $e_\beta$ outside $V_\beta$.
+
+Prescribe
+\begin{equation}\label{anchor}
+ B(e_\beta,h_n^{(\beta)})
+   =-\frac12 B(h_n^{(\beta)},h_n^{(\beta)})
+ \quad(n\geq1),\qquad B(e_\beta,e_\beta)=0.
+\end{equation}
+Independence of the $h_n^{(\beta)}$ makes these values a consistent linear functional on their span. Extend that functional arbitrarily to $V_\beta$ and use it symmetrically as the new pairings with $e_\beta$. This defines a symmetric bilinear extension to $V_\beta+\RR e_\beta$. At a limit stage take the union of the forms. Finally extend the resulting form to all of $E$. The recursion uses only the axiom of choice and standard cardinal arithmetic, not the continuum hypothesis.
+
+Let $p(x)=B(x,x)$ and define the homogeneous polynomial
+\[
+ p_m(x)=p(x)\ell(x)^{m-2},
+\]
+where the factor is identically one for $m=2$. The initial pairings give $p_m(x_*)=0$ and $p_m(x_*+v_n)=n$. Thus $p_m$ is discontinuous, nonzero, and of exact degree $m$. For any real-linearly independent null sequence in the enumeration, \eqref{anchor} gives
+\[
+ p(e_\beta+h_n^{(\beta)})=0\qquad(n\geq1),
+\]
+and hence also $p_m(e_\beta+h_n^{(\beta)})=0$.
+
+Now take any null sequence $(h_n)$ in $E$. If its real-linear span is finite-dimensional, $p_m$ restricted to that subspace is continuous and homogeneous of positive degree. Thus $p_m(h_n)\to0$, giving \eqref{negative} with $x=0$. If the span is infinite-dimensional, there is an independent subsequence, obtained by successively choosing a later vector outside the span of the already selected ones. This subsequence occurs in the enumeration. For its corresponding $e_\beta$, the translated evaluations of $p_m$ vanish throughout that subsequence. This proves \eqref{negative} and Theorem \ref{thm:main}(2).
+
+The anchor construction is in the spirit of the earlier quadratic construction in \cite{PZ}. The role of completeness here is to establish the cardinal capacity in Lemma \ref{lem:card}, which guarantees that a fresh anchor is always available for every independent null sequence. The conclusion is uniform over all infinite-dimensional real Banach spaces and over all degrees at least two.
+
+\section{Universal upper-limit divergence}
+We finish with an elementary rational-line version of the weaker assertion. First, local boundedness implies continuity.
+
+\begin{lemma}\label{bounded}
+A rational-line polynomial $F$ which is bounded on one neighborhood in $E$ is continuous everywhere.
+\end{lemma}
+\begin{proof}
+Suppose that $F$ is bounded on a neighborhood of $x_0$. Fix $x\in E$ and choose $m+1$ distinct, sufficiently small rational numbers $t_i$. For all small $h$, the points $x_0+t_i(x-x_0+h)$ lie in the given neighborhood. Interpolation at those nodes in the rational-variable polynomial $F(x_0+t(x-x_0+h))$ expresses its value $F(x+h)$ at $t=1$ as a fixed linear combination of bounded quantities. Thus $F$ is locally bounded at every $x$.
+
+For a fixed $x$ with bounded neighborhood of radius $\rho>0$, and for small nonzero $h$, choose a positive integer $N_h$ tending to infinity with $mN_h\|h\|<\rho$. For example the integer part of $\|h\|^{-1/2}$ works for small $h$. The degree-at-most-$m$ polynomial in $t$ which equals $F(x+tN_h h)$ at rational $t$ has uniformly bounded values at $0,1,\ldots,m$. Inverting the fixed Vandermonde matrix shows that all coefficients are uniformly bounded. Evaluating at $1/N_h$ and at zero gives $F(x+h)-F(x)=O(1/N_h)\to0$. This proves continuity at $x$.
+\end{proof}
+
+Let $F=\sum_{j=0}^m F_j$ be the decomposition into rational homogeneous components from Lemma \ref{lem:polarize} and assume that $F$ is discontinuous. There must be a discontinuous component; let $k\geq1$ be the largest index of one. Since $F_k$ is itself a rational-line polynomial, Lemma \ref{bounded} implies that it is unbounded on every neighborhood of zero. Choose $h_n\to0$ with $|F_k(h_n)|\to\infty$ and put $G=\sum_{j=0}^kF_j$.
+
+For each fixed $x\in E$, the rational-line polynomial $G(x+t h_n)$ has coefficient of $t^k$ exactly $F_k(h_n)$, by rational multilinearity. Its $k$th finite difference at zero consequently yields
+\[
+ F_k(h_n)=\frac{1}{k!}\sum_{j=0}^k
+   (-1)^{k-j}\binom{k}{j}G(x+j h_n).
+\]
+Hence
+\[
+ \max_{0\leq j\leq k}|G(x+j h_n)|
+   \ \geq\ \frac{k!}{2^k}|F_k(h_n)|
+   \ \longrightarrow\infty.
+\]
+The $j=0$ term is fixed. The removed components of $F$ of degree greater than $k$ are continuous; their values at $x+jh_n$, $1\leq j\leq k$, are bounded for fixed $x$. It follows that the stronger finite-block statement holds:
+\begin{equation}\label{blocks}
+ \max_{1\leq j\leq k}|F(x+j h_n)|
+   \longrightarrow\infty\qquad(x\in E).
+\end{equation}
+Concatenating the $k$-term blocks $(h_n,2h_n,\ldots,kh_n)$ gives a single null sequence $(z_n)$ satisfying \eqref{upper}. If $m=1$ then $k=1$, so \eqref{blocks} is the full limit \eqref{full}. This proves Theorem \ref{thm:main}(3). The upper-limit result for ordinary real polynomials was established in \cite[Theorem 1]{PZ}. Their later group-polynomial argument \cite[Theorem 4, Corollary 11]{PZ01} already uses the highest discontinuous homogeneous component, translated Vandermonde identity and a finite list of integer multiples to obtain pointwise isotropy. Our scalar-valued version records the divergent finite-block bound from local unboundedness; no novelty is claimed for this method or the weaker clause.
+
+\section{Concluding scope}
+For rational-line polynomials the scalar-extension obstruction to real multilinearity turns into a universal full-divergence sequence, even in finite real dimension. For ordinary discontinuous polynomials on infinite-dimensional Banach spaces the full-limit question cannot be affirmed for all functionals of degree at least two. The universal upper-limit clause remains affirmative. This classification distinguishes the original rational-line question, the pre-existing ordinary-polynomial upper-limit theorem, and the two stronger full-limit conclusions.
+
+\section*{AI assistance}
+AI systems were used substantially in developing, checking, organizing, and typesetting the mathematical arguments in this manuscript. The author is responsible for its content. The proof is in ordinary mathematical form and has not received external peer review or end-to-end formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{SB}
+R.~D. Mauldin, ed.,
+\emph{The Scottish Book: Mathematics from The Scottish Caf\'e, with Selected Problems from The New Scottish Book},
+2nd ed., Birkh\"auser/Springer, 2015, p.~132, Problem~56.
+\href{https://doi.org/10.1007/978-3-319-22897-6}{DOI}.
+
+\bibitem{PZ}
+A. Plichko and A. Zagorodnyuk,
+\emph{On automatic continuity and three problems of The Scottish Book concerning the boundedness of polynomial functionals},
+J. Math. Anal. Appl. \textbf{220} (1998), 477--494.
+\href{https://doi.org/10.1006/jmaa.1997.5826}{DOI}.
+
+\bibitem{PZ01}
+A. Plichko and A. Zagorodnyuk,
+\emph{Isotropic mappings and automatic continuity of polynomials, analytic and convex operators},
+in T. Banakh (ed.), General Topology in Banach Spaces,
+Nova Science Publishers, Huntington, NY, 2001, pp.~1--13.
+\href{https://aplichko.orgfree.com/pdf/83.pdf}{Author PDF}.
+\end{thebibliography}
+\end{document}

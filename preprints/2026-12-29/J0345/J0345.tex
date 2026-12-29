@@ -1,0 +1,515 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Global regularity of strictly positive periodic solutions of dissipative scalar stretching equations},pdfauthor={Zhen Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\abs}[1]{\left|#1\right|}
+\DeclareMathOperator*{\avg}{avg}
+\DeclareMathOperator{\supp}{supp}
+\title[Global regularity of positive scalar stretching]{Global regularity of strictly positive periodic solutions of dissipative scalar stretching equations}
+\author{Zhen Wang}
+\address{School of Mathematics,\hfill\break China University of Mining and Technology,\hfill\break Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{35B65, 35Q35, 42B25, 46E35}
+\keywords{scalar stretching, global regularity, Moser--Trudinger inequality, weighted maximal function, critical energy}
+\begin{document}
+\begin{abstract}
+We prove global smoothness for strictly positive smooth initial data for
+the dissipative scalar stretching equation $\partial_t\omega=\omega
+R_1^2\omega$ on the two-dimensional torus, answering the periodic question
+of Bianchini and Elgindi. In fact, we treat $\partial_t\omega=-\omega
+A\omega$ for every bounded nonnegative self-adjoint Fourier multiplier
+$A$ preserving real functions, without assumptions of ellipticity or
+symbol regularity. An energy for the logarithmic increment, expressed
+using $A^{1/2}$, has an exact endpoint identity: at any candidate finite
+maximal time the increment converges strongly in $H^1$. The uniform
+$A_2$ weight bound furnished by the Moser--Trudinger inequality is essential
+in passing to that identity. Strong convergence then permits a local
+small-oscillation interpolation inequality with the evolving weight,
+which absorbs the fourth-power gradient term in a second-derivative
+energy estimate. Continuation follows without a pointwise lower bound
+for the weight uniform up to the candidate endpoint.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Bianchini and Elgindi \cite{BE} studied the two-dimensional scalar
+stretching model
+\begin{equation}\label{eq:native}
+ \partial_t\omega=\omega R_1^2\omega.
+\end{equation}
+Their Theorem 3.1 gives finite-time singularity formation for some
+nonnegative smooth, compactly supported initial data on $\R^2$.
+In their Section 3.4 they ask whether strictly positive data can
+instead form a singularity, specifically proposing the torus as a
+setting for that question. They also note a crucial distinction:
+for a positive solution, $f=\log\omega$ obeys
+$f_t=R_1^2(e^f)$, and
+\begin{equation}\label{eq:old}
+ \frac12\frac{d}{dt}\norm{\nabla f}_2^2
+ =-\int_{\T^2}e^f\abs{\partial_1 f}^2 .
+\end{equation}
+The mean of $f$ is constant, so the Moser--Trudinger inequality yields
+uniform finite $L^p$ bounds on $\omega$ in two dimensions. Bianchini
+and Elgindi leave the deduction of global regularity open.
+
+The broader scalar model had previously been considered by Constantin
+and Sun \cite[Section 6]{CS}. They established an important global class
+of large periodic data, under a Fourier-coefficient dominance
+condition: the constant coefficient is at least the sum of the
+absolute values of the other coefficients. Their Proposition 4 in
+the author preprint imposes this condition, which is stronger than
+pointwise nonnegativity. Our proof needs no such restriction.
+
+We work on $\T^2=(\R/2\pi\Z)^2$, with normalized Lebesgue measure.
+Write $\widehat u(k)$ for the Fourier coefficients in the basis
+$e^{ik\cdot x}$; all $L^p$ and Sobolev norms below are for this torus.
+Consider a multiplier with
+\begin{equation}\label{eq:mult}
+ \widehat{Au}(k)=a(k)\widehat u(k),\quad
+ a(-k)=a(k)\in[0,\infty),\quad
+ C_A=\sup_{k\in\Z^2} a(k)<\infty.
+\end{equation}
+The sign in this definition is deliberate: the evolution will
+contain $-A$. We do not require $a(0)=0$.
+
+\begin{theorem}\label{th:main}
+Let $A$ satisfy \eqref{eq:mult}. For every
+$\omega_0\in C^\infty(\T^2)$ with $\omega_0(x)>0$ everywhere,
+\begin{equation}\label{eq:PDE}
+ \partial_t\omega=-\omega A\omega,\qquad \omega(0)=\omega_0
+\end{equation}
+has a unique global smooth solution, which is strictly positive
+at every point for all finite times.
+\end{theorem}
+
+\begin{corollary}\label{cor:native}
+For every strictly positive smooth periodic datum on $\T^2$,
+\eqref{eq:native} has a unique global smooth positive solution.
+This answers the periodic strictly-positive question in
+\cite[Section 3.4]{BE}: no finite-time singularity occurs in this class.
+\end{corollary}
+
+Indeed, the periodic Riesz transform $R_1$ has symbol
+$ik_1/\abs{k}$ for $k\ne0$ (the opposite convention has the same
+square) and zero at $k=0$. Thus $-R_1^2$ satisfies \eqref{eq:mult}.
+More generally Theorem \ref{th:main} includes every multiplier
+\[
+ a(k)=\frac{k^{\mathsf T}Qk}{k^{\mathsf T}Pk}\quad(k\ne0),\qquad
+ a(0)=0,
+\]
+where $P,Q$ are real symmetric $2\times2$ matrices with $P$ positive
+definite and $Q$ positive semidefinite. In particular rank one
+$Q$ with an irrational null direction is allowed.
+
+The critical step is not the finite $L^p$ control alone. We first
+exclude a possible loss of $H^1$ norm in a finite-time weak limit.
+We then exploit the resulting uniform small local gradient energy.
+Both steps use weighted estimates rather than an assumed uniform
+$L^\infty$ bound for $\omega$.
+
+\section{Logarithmic increment and bounded low-order energies}
+Set
+\[
+ b=\log\omega_0,\qquad h=f-b,\qquad f=\log\omega,\qquad
+ w=\omega_0e^h=e^{b+h}.
+\]
+As $\omega_0$ is positive on a compact space, $b$ is smooth and
+bounded, and $\omega_0$ is bounded away from zero. We solve
+\begin{equation}\label{eq:h}
+ h_t=-Aw,\qquad h(0)=0 .
+\end{equation}
+The multiplier is bounded on every $H^s$ by Plancherel. The
+space $H^2(\T^2)$ is a Banach algebra and embeds continuously
+in $L^\infty$. Therefore the right side of \eqref{eq:h} is
+locally Lipschitz from $H^2$ to itself, giving a unique maximal
+$H^2$-solution on $[0,T)$ by the Banach-space ODE theorem.
+If $T<\infty$, the $H^2$-norm must become unbounded. For smooth
+initial values the solution remains smooth on every compact
+subinterval of $[0,T)$: the usual tame composition inequality
+for the smooth function $e^f$ gives, for integer $s\ge2$,
+\[
+ \norm{e^f}_{H^s}\le
+ C_s(\norm f_\infty)(1+\norm f_{H^s}).
+\]
+Apply the same $H^s$ local ODE theory and Gronwall's inequality,
+using the already bounded $H^2$ norm on compact time subintervals.
+All differentiations below are consequently justified at times
+$t<T$. Conversely, for any smooth positive solution of
+\eqref{eq:PDE}, its logarithmic increment solves \eqref{eq:h}.
+Every smooth solution starting at $\omega_0>0$ stays positive
+on its time interval by the scalar pointwise identity
+$\omega(t,x)=\omega_0(x)\exp(-\int_0^t A\omega(s,x)\,ds)$.
+
+We will assume $T<\infty$ and derive a contradiction. The total
+mass satisfies
+\begin{equation}\label{eq:mass}
+ M(t):=\int w(t),\qquad
+ M'(t)=-\langle w,Aw\rangle\le0,\qquad M(t)\le M_0:=\int\omega_0 .
+\end{equation}
+Here the brackets denote the real $L^2$ pairing. Nonnegativity of
+the operator, rather than positivity preservation of its kernel,
+is what gives the mass inequality.
+
+Define
+\[
+ v(t)=-\int_0^t w(s)\,ds,\qquad q(t)=A^{1/2}v(t).
+\]
+The bounded multiplier $A^{1/2}$ has symbol $\sqrt{a(k)}$.
+Then $h=Av=A^{1/2}q$ and $q_t=-A^{1/2}w$. The following
+energies avoid division by any small or zero symbol:
+\[
+ E_0=\tfrac12\norm q_2^2,\qquad
+ E_1=\tfrac12\norm{\nabla q}_2^2,\qquad
+ E_2=\tfrac12\norm{D^2q}_2^2 .
+\]
+Hessian norms count all ordered entries, with the Euclidean
+Hilbert--Schmidt pointwise norm. Plancherel gives
+\begin{equation}\label{eq:increment}
+ \norm h_2^2\le 2C_A E_0,\quad
+ \norm{\nabla h}_2^2\le 2C_A E_1,\quad
+ \norm{D^2h}_2^2\le 2C_A E_2 .
+\end{equation}
+These assertions include $A=0$, in which case the solution is
+stationary. Inverse-$A$ weights on the positive-symbol frequencies
+would give the same energies, but the definitions here need no
+inverse domain hypothesis.
+
+Since spatial derivatives commute with $A^{1/2}$, self-adjointness
+gives
+\begin{align}
+ E_0'&=-\int wh\le M_0/e,\label{eq:E0}\\
+ E_1'&=-\int w\nabla h\cdot(\nabla h+\nabla b)
+ \le-\tfrac12\int w\abs{\nabla h}^2
+       +\tfrac12 M_0\norm{\nabla b}_\infty^2 .\label{eq:E1}
+\end{align}
+The first inequality uses $-u e^u\le1/e$ with $u=h$
+and the fixed prefactor $\omega_0$; the second is Young's
+inequality. All energies start at zero. It follows that, for
+some finite $K$ depending on $T,A,\omega_0$,
+\begin{equation}\label{eq:low}
+ \sup_{t<T}\bigl(\norm h_{H^1}+\norm q_{H^1}\bigr)\le K,\qquad
+ \int_0^T\!\!\int w\abs{\nabla h}^2<\infty .
+\end{equation}
+For example, integrate \eqref{eq:E1} and use $E_1\ge0$.
+The mass bound also implies
+\begin{equation}\label{eq:bothweighted}
+ \int_0^T\!\!\int w\abs{\nabla b+\nabla h}^2<\infty .
+\end{equation}
+
+\section{Uniform weights and the endpoint identity}
+The classical subcritical Moser--Trudinger inequality, applied to
+\eqref{eq:low}, gives
+\begin{equation}\label{eq:exp}
+ \sup_{t<T}\int e^{p\abs{h(t)}}<\infty\qquad(1\le p<\infty).
+\end{equation}
+For clarity, the mean-zero ball version needed below follows
+already from the zero-boundary inequality \cite{Moser}.
+Rescale a ball to the Euclidean unit ball; extend a function of
+zero mean to a slightly larger ball by a bounded $H^1$ extension
+and cut it off there. Poincar\'e bounds its full $H^1$ norm by
+its gradient norm on the unit ball. The zero-boundary inequality
+then supplies a universal positive constant $c$ such that
+\[
+ \avg_B\exp\left(c\,\frac{\abs{u-u_B}^2}
+                           {\norm{\nabla u}_{L^2(B)}^2}\right)\le C
+\]
+for coordinate balls, with the zero-gradient case understood
+separately. Here $\avg_B$ denotes the normalized integral on $B$. The constants are independent of the ball because
+the gradient energy is invariant under rescaling in dimension
+two. Fixed coordinate cutoffs covering the compact torus give
+the global $H^1$ form of the same inequality. Completing the
+square yields \eqref{eq:exp}.
+
+\begin{lemma}\label{lem:weight}
+For $w=e^{b+h}$ there is a constant $C_W$, independent of
+$t<T$, such that the local centered maximal operator
+$\mathcal M_{\le r_c}$ satisfies
+\[
+ \int w(t)\bigl(\mathcal M_{\le r_c}g\bigr)^2
+ \le C_W\int w(t)\abs{g}^2
+\]
+for a fixed coordinate radius $r_c>0$.
+\end{lemma}
+\begin{proof}
+For a small ball $B$, the mean-zero exponential estimate and
+completion of the square yield
+\[
+ \avg_B e^{\pm(h-h_B)}\le C(K).
+\]
+Thus $(\avg_B e^h)(\avg_B e^{-h})$ is uniformly bounded, as
+the opposite factors $e^{\pm h_B}$ cancel. For large torus
+balls their volumes are bounded below, and \eqref{eq:exp}
+controls the two averages. Multiplication by the fixed
+$\omega_0$ preserves this bound because it has fixed positive
+minimum and finite maximum. Hence $w$ is uniformly $A_2$:
+\[
+ \sup_B(\avg_B w)(\avg_B w^{-1})\le C(K,b).
+\]
+This statement does not assert a uniform pointwise bound for
+$w$ or $w^{-1}$.
+
+To apply the Euclidean weighted maximal theorem
+\cite{Muckenhoupt,Grafakos}, extend $w$ periodically to $\R^2$.
+For small Euclidean balls the previous bound applies, and for
+balls of radius bounded below the number of fundamental squares
+they meet is at most a fixed constant times their area.
+Integrating $w$ and $w^{-1}$ over those squares proves the global
+Euclidean $A_2$ bound, uniformly in $t$. For a local maximal
+function on the torus, extend $g$ periodically and set it to
+zero outside the finite union of fundamental squares meeting
+the coordinate-radius neighborhoods of one fundamental square.
+Over this one square, the local maximal function is bounded by
+the Euclidean one of the truncated extension. The Euclidean
+$L^2(w)$ estimate and the finite number of copies give the
+assertion; all constants depend only on the uniform $A_2$
+bound and the geometry.
+\end{proof}
+
+Since \eqref{eq:exp} and boundedness of $\omega_0$ imply a
+uniform $L^2$ bound on $w$, the integral defining $v$ converges
+as $t\uparrow T$ in $L^2$. Write its limit as $v_T$ and put
+\[
+ q_T=A^{1/2}v_T,\qquad h_T=A^{1/2}q_T.
+\]
+Thus $q(t)\to q_T$ and $h(t)\to h_T$ strongly in $L^2$.
+The uniform $H^1$ bound and weak compactness imply $q_T\in H^1$
+and $q(t)\rightharpoonup q_T$ in $H^1$ as $t\uparrow T$.
+We must rule out loss of the derivative norm at the endpoint.
+
+Let $\rho_\epsilon$ be an even, nonnegative smooth periodic
+approximation of the identity of mass one, supported in a ball
+of radius $\epsilon$, and with supremum at most $C\epsilon^{-2}$.
+Writing $z=\nabla h$, differentiate the mollified energy:
+\begin{align}
+ \frac12\frac{d}{dt}\norm{\nabla(\rho_\epsilon*q)}_2^2
+ &=-\int \bigl(\rho_\epsilon*z\bigr)
+                \cdot(\rho_\epsilon*\nabla w)\notag\\
+ &=-\int w(z+\nabla b)\cdot
+                  (\rho_\epsilon*\rho_\epsilon*z).
+ \label{eq:moll}
+\end{align}
+Indeed $\nabla q_t=-A^{1/2}\nabla w$; move $A^{1/2}$ to
+$\nabla q$ in the pairing and use self-adjointness of convolution
+by the even kernel. The identities hold before $T$ with smooth
+fields and do not require regularity of the symbol.
+
+For $2\epsilon\le r_c$ the double convolution has absolute value
+at most $C\mathcal M_{\le r_c}(\abs{z})$. By Lemma
+\ref{lem:weight}, \eqref{eq:low} and \eqref{eq:bothweighted},
+\[
+ \rho_\epsilon*\rho_\epsilon*z\longrightarrow z
+ \quad\hbox{strongly in }L^2(w\,dx\,dt;(0,T)\times\T^2).
+\]
+To see this, for each fixed $t<T$ the spatial functions
+$z,w$ are smooth, so ordinary approximation gives convergence
+in $L^2(w(t))$. The squared error is bounded by a constant
+times $\int w(t)\abs{z(t)}^2$, integrable in time by
+\eqref{eq:low}. Dominated convergence proves the assertion.
+
+Integrate \eqref{eq:moll} from zero to $t<T$, then let
+$t\uparrow T$. For fixed $\epsilon$, convolution with
+$\nabla\rho_\epsilon$ is bounded on $L^2$, so strong
+convergence of $q$ justifies the endpoint on the left.
+The right side is integrable up to $T$ by weighted
+Cauchy--Schwarz. Next let $\epsilon\downarrow0$. The same
+weighted Cauchy--Schwarz and the preceding approximation
+justify the limit of the right side. As $q_T\in H^1$,
+ordinary $H^1$ mollification gives
+\begin{equation}\label{eq:endpoint}
+ \tfrac12\norm{\nabla q_T}_2^2
+ =-\int_0^T\!\!\int w(z+\nabla b)\cdot z .
+\end{equation}
+This is the exact energy identity at the candidate endpoint.
+
+Integrate the equality in \eqref{eq:E1}. By
+\eqref{eq:low} and \eqref{eq:bothweighted}, $E_1(t)$
+converges to the right side of \eqref{eq:endpoint}. The derivative norms therefore
+converge to their endpoint norm, and weak $H^1$ convergence
+is strong. Applying $A^{1/2}$, bounded in $H^1$, proves
+\begin{equation}\label{eq:strong}
+ h(t)\longrightarrow h_T\quad\hbox{strongly in }H^1,\qquad
+ t\uparrow T.
+\end{equation}
+
+\section{A weighted local interpolation inequality}
+Fix a small parameter $\eta>0$, to be chosen using the uniform
+constant of Lemma \ref{lem:weight}. The absolute continuity
+of the integral of $\abs{\nabla h_T}^2$ and \eqref{eq:strong}
+give $t_0<T$ and $r_0\in(0,r_c]$ such that
+\[
+ \sup_{t_0\le t<T}\sup_{x,\;0<r\le r_0}
+       \norm{\nabla h(t)}_{L^2(B(x,r))}\le\eta/2 .
+\]
+Indeed balls of sufficiently small radius have uniformly
+small integral for the fixed limit and then the strong
+global derivative error is small. Shrink $r_0$ again using
+$\norm{\nabla b}_\infty$ to obtain
+\begin{equation}\label{eq:small}
+ \sup_{t_0\le t<T}\sup_{x,\;0<r\le r_0}
+       \norm{\nabla f(t)}_{L^2(B(x,r))}\le\eta .
+\end{equation}
+In dimension two the scaled ball Poincar\'e inequality gives
+\[
+ \avg_{B(x,r)}\abs{f-f_{B(x,r)}}\le C\eta
+\]
+for these radii.
+
+\begin{lemma}\label{lem:interp}
+Under \eqref{eq:small}, for $t_0\le t<T$ one has
+\begin{equation}\label{eq:interp}
+ \int w\abs{\nabla f}^4\le
+ C_I\eta^2\int w\abs{D^2 f}^2+
+ C\eta^4r_0^{-4}M_0 .
+\end{equation}
+Here $C_I$ may depend on the uniform weight bound but is
+independent of $t,\eta,r_0$.
+\end{lemma}
+\begin{proof}
+Fix a smooth nonnegative mollifier $\rho_r$ as in the
+previous section, now scaled to radius $r\le r_0$ with
+$\norm{\nabla\rho_r}_\infty\le Cr^{-3}$.
+With $f_r=\rho_r*f$ and $\int\nabla\rho_r=0$, the local mean
+oscillation bound gives
+\[
+ \abs{\nabla f_r(x)}
+ \le Cr^{-3}\int_{B(x,r)}\abs{f-f_{B(x,r)}}\le C\eta/r .
+\]
+By the fundamental theorem of calculus,
+\begin{align*}
+ \abs{\nabla f(x)-\nabla f_r(x)}
+ &\le\int\rho_r(y)\abs y\int_0^1
+                   \abs{D^2 f(x-\theta y)}\,d\theta\,dy\\
+ &\le Cr\,\mathcal M_{\le r_c}(\abs{D^2 f})(x).
+\end{align*}
+In the last step, bound $\rho_r\le Cr^{-2}$ and
+$\abs y\le r$, then change variable $\theta y$ in the
+inner spatial integration for $0<\theta\le1$.
+The resulting average on radius $\theta r$ is bounded
+by the maximal function, with the Jacobian canceling
+the change in the ball area.
+
+Let $m=\mathcal M_{\le r_c}(\abs{D^2 f})(x)$. If $m>0$,
+choose $r=\min(r_0,\sqrt{\eta/m})$; if $m=0$ take $r=r_0$.
+The two estimates imply
+\[
+ \abs{\nabla f(x)}^4\le
+       C\eta^2 m^2+C\eta^4r_0^{-4}.
+\]
+Multiply by $w$, integrate, and use Lemma \ref{lem:weight}
+and the mass bound \eqref{eq:mass}. This is \eqref{eq:interp}.
+\end{proof}
+
+\section{Absorption and continuation}
+Set $H=D^2f$, $B=D^2b$ and
+$U=D^2h=H-B$. We can differentiate $E_2$
+using its direct definition in terms of $q$
+and $q_t=-A^{1/2}w$. No inverse multiplier is used.
+Symmetry and commutation of $A^{1/2}$ give
+\begin{align}
+ E_2'
+ &=-\int U:D^2w
+   =-\int w(H-B):(H+\nabla f\otimes\nabla f)\notag\\
+ &\le -\tfrac12\int w\abs{H}^2+
+       C_2\int w\abs{\nabla f}^4+
+       C_2\norm{B}_\infty^2 M_0 .
+ \label{eq:E2}
+\end{align}
+Here $:$ is the Hilbert--Schmidt matrix pairing. To check
+the inequality, expand the pairing and bound each of
+$\abs{H}\abs{\nabla f}^2$ and $\abs{H}\abs{B}$
+by $\frac14\abs{H}^2$ plus the corresponding square;
+bound $\abs{B}\abs{\nabla f}^2$ by half the sum of its
+squares. The identity $D^2w=w(D^2f+\nabla f\otimes\nabla f)$
+is the ordinary chain rule.
+
+First choose $\eta>0$ with $C_2 C_I\eta^2\le1/4$.
+Then choose $t_0,r_0$ from \eqref{eq:strong} as above.
+Substituting \eqref{eq:interp} into \eqref{eq:E2} shows
+\[
+ E_2'(t)\le -\tfrac14\int w\abs{D^2 f}^2
+       +C\eta^4r_0^{-4}M_0+C_2\norm{D^2b}_\infty^2 M_0
+ \qquad(t_0\le t<T).
+\]
+The additive constants may be large but are finite and
+independent of $t$. Therefore $E_2$ is bounded up to $T$.
+Together with \eqref{eq:increment} and \eqref{eq:low}, this
+bounds $\norm h_{H^2}$ uniformly on $[0,T)$ (on $[0,t_0]$
+the classical solution is bounded by continuity).
+
+This contradicts finite maximal time for the locally Lipschitz
+$H^2$ ODE \eqref{eq:h}. Thus $T=\infty$. Persistence at higher
+Sobolev orders as in Section 2 gives spatial smoothness for
+all finite time intervals, and the smooth right side and
+commutation in $H^s$ give time smoothness. The function
+$\omega=e^{b+h}$ is strictly positive and smooth and solves
+\eqref{eq:PDE}. The ODE uniqueness and the pointwise
+positivity formula prove uniqueness in the smooth solution
+class. This proves Theorem \ref{th:main} and hence Corollary
+\ref{cor:native}.
+
+\section*{Scope and mechanism}
+The two-dimensional critical exponential integrability
+provides a uniform weight estimate, which eliminates the
+possible defect of the endpoint derivative energy. Only the
+resulting strong $H^1$ convergence, not its boundedness alone,
+yields arbitrarily small local gradient energy near the
+endpoint. This local smallness is sufficient for absorption,
+regardless of the size of the total initial data.
+Using the increment rather than the whole logarithm also
+allows degenerate multipliers and nonzero constant-mode
+symbols. These arguments concern strictly positive smooth
+periodic data on the two-torus and nonnegative operators as
+in \eqref{eq:mult}. They do not cover initial data with zeros,
+sign-changing data, unrestricted positive data decaying on
+the plane, higher dimensions, or scalar or vector
+stretching with advection. In particular there is no
+contradiction with the nonnegative compact-support
+singularities of \cite{BE}.
+
+\subsection*{AI use declaration}
+Generative AI contributed substantially to mathematical idea
+development, proof derivation and refinement, literature
+retrieval, manuscript preparation and internal proof
+checking. The established logarithmic identity and finite
+$L^p$ observations and earlier special Fourier-cone theorem
+are credited to the original literature. Complete proofs
+are provided for independent examination. No external
+refereeing or formal verification is claimed.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BE}
+R. Bianchini and T. M. Elgindi,
+\emph{Finite-time singularity formation for scalar stretching equations},
+Nonlinearity \textbf{38} (2025), 075003, 11 pp.;
+doi:\href{https://doi.org/10.1088/1361-6544/addcae}{10.1088/1361-6544/addcae};
+arXiv:2407.16450v1.
+
+\bibitem{CS}
+P. Constantin and W. Sun,
+\emph{Remarks on Oldroyd-B and related complex fluid models},
+Commun. Math. Sci. \textbf{10} (2012), 33--73;
+arXiv:1009.0249;
+doi:\href{https://doi.org/10.4310/CMS.2012.v10.n1.a3}{10.4310/CMS.2012.v10.n1.a3}.
+
+\bibitem{Grafakos}
+L. Grafakos, \emph{Classical Fourier Analysis}, third edition,
+Graduate Texts in Mathematics 249, Springer, 2014, Theorem 7.1.9.
+
+\bibitem{Moser}
+J. Moser, \emph{A sharp form of an inequality by N. Trudinger},
+Indiana Univ. Math. J. \textbf{20} (1971), 1077--1092.
+
+\bibitem{Muckenhoupt}
+B. Muckenhoupt, \emph{Weighted norm inequalities for the Hardy maximal function},
+Trans. Amer. Math. Soc. \textbf{165} (1972), 207--226.
+\end{thebibliography}
+\end{document}
