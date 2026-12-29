@@ -1,0 +1,503 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\addtolength{\textheight}{22pt}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\calH}{\mathcal H}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\normo}[1]{\norm{#1}_{H^1}}
+\newcommand{\normt}[1]{\norm{#1}_{L^2}}
+\title[Steklov spectra and Gevrey boundary regularity]{The Steklov spectrum determines intrinsic Gevrey boundary regularity on orientable surfaces}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{29 December 2026}
+\subjclass[2020]{58J50, 35P20, 35R30, 46F05}
+\keywords{Steklov spectrum, Gevrey class, inverse spectral regularity, Hardy projection, spectral moments}
+\begin{document}
+\begin{abstract}
+For a compact smooth orientable Riemannian surface with boundary, we characterize the Roumieu Gevrey regularity of boundary arclength in conformal collar coordinates by ordinary Steklov eigenvalues alone. For a fixed order $s\geq1$, this regularity is equivalent to an error $O(e^{-c j^{1/s}})$ in the comparison with the union of the spectra of disks having the respective boundary lengths. Even a one-sided upper bound suffices. The inverse estimate follows from nonnegative diagonal spectral moments, calibrated by Stokes' theorem, and a Hardy projection identity with a derivative-order-shifted induction. In a bounded smooth planar domain the criterion is equivalent to actual Gevrey boundary regularity, including analyticity at $s=1$. The result applies to all connectivities and, in its intrinsic form, all orientable genera. It does not determine the interior metric or extend by this argument to nonorientable surfaces.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $(M,g)$ be a compact connected smooth Riemannian surface with nonempty boundary. Its Dirichlet-to-Neumann operator $A$ maps a smooth boundary function to the outward normal derivative of its harmonic extension. Write its eigenvalues, repeated with multiplicity, as
+\[
+ 0=\sigma_0<\sigma_1\leq\sigma_2\leq\cdots .
+\]
+For a surface with $J$ boundary components of lengths $L_1,\ldots,L_J$, put $v_i=2\pi/L_i$. We use the increasing sequence $(\mu_j)_{j\geq0}$ obtained by sorting the multiset
+\[
+ \bigsqcup_{i=1}^J\bigl\{0,v_i,v_i,2v_i,2v_i,\ldots\bigr\}.
+\]
+In particular, the model has $J$ zeros, even when $M$ is connected. Girouard, Parnovski, Polterovich and Sher \cite[Theorems 1.4 and 1.7]{GPPS} established that this model approximates the Steklov eigenvalues with superpolynomial accuracy on smooth surfaces and that the lengths, including their multiplicities, are spectral invariants. The simply connected version goes back to Rozenblyum and Guillemin--Melrose, as discussed in \cite{GPPS}. For real-analytic surfaces the forward error is exponentially small by \cite[Remark 1.3.3 and Proposition 3.1.3]{PST}.
+
+We ask what this error reveals in the other direction. There is a conformally invariant boundary notion of Gevrey arclength density, which is weaker than a requirement of a Gevrey metric in the interior. It agrees in flat plane domains with the usual geometric boundary regularity. We show that its set of Roumieu orders is determined by the eigenvalue error. Our proof exploits that positive moment defects, arising from a Stokes calibration on individual boundary components, yield Gevrey bounds for the iterates of a fixed complex arclength mode. These bounds can be transferred to the unknown boundary density by a one-sided Fourier projection.
+
+The inverse-regularity question has attracted related work. In the simply connected setting, Jollivet and Sharafutdinov \cite{JS}, following Edward and subsequent developments, studied Steklov zeta-invariants expressed as traces of differences of powers of weighted circle operators, and obtained a fixed-order Sobolev lower bound. We use the trace framework but prove a different all-order estimate with explicit factorial growth, without assuming any asymptotic control of the constants in their fixed-order inequalities. More recent announcements by Deleporte, Lagac\'e and Parnovski describe the boundary regularity question and a two-way Sobolev relation involving weighted spectral summation; see \cite{DLP1,DLP2}. We distinguish that related program from the precise Gevrey threshold and the multi-component intrinsic conclusion proved here. Our theorem concerns only eigenvalues and is not a claim about boundary or interior eigenfunction amplitudes.
+
+\subsection*{Intrinsic regularity}
+Write $\T=\RR/(2\pi\ZZ)$. A function on a circle belongs to the Roumieu class $G^s$ if there are constants $C,K>0$ such that its derivatives of order $m$ are bounded by $CK^m(m!)^s$ for all integers $m\geq0$. This is the real-analytic class for $s=1$. Each boundary component has a conformal collar, with periodic coordinate $\theta\in\T$ and inward coordinate $t\geq0$; its metric has the form
+\[
+ g=\rho_i(t,\theta)^2(dt^2+d\theta^2).
+\]
+Write $r_i(\theta)=\rho_i(0,\theta)>0$, so the boundary measure is $r_i\,d\theta$. We construct these collars below and show that $r_i\in G^s$ is independent of the choice of such coordinate. Thus we obtain an intrinsic condition on the conformal structure with its physical arclength.
+
+\begin{theorem}\label{main}
+Let $(M,g)$ be a compact connected \emph{orientable} smooth Riemannian surface with $J\geq1$ smooth boundary components. Fix $1\leq s<\infty$. The following are equivalent:
+\begin{enumerate}
+\item All boundary arclength densities $r_i$ in conformal collar coordinates belong to $G^s$.
+\item There are $C,c>0$ such that
+\begin{equation}\label{twosided}
+ |\sigma_j-\mu_j|\leq C e^{-c j^{1/s}}\qquad(j\geq0).
+\end{equation}
+\item There are $C,c>0$ such that
+\begin{equation}\label{onesided}
+ \sigma_j-\mu_j\leq C e^{-c j^{1/s}}\qquad(j\geq0).
+\end{equation}
+\item The moment defects
+\begin{equation}\label{Zm}
+ Z_m=\sum_{j\geq0}(\sigma_j^{2m}-\mu_j^{2m}),\qquad m\geq1,
+\end{equation}
+which are absolutely convergent and nonnegative, satisfy
+\begin{equation}\label{mom}
+ Z_m\leq C H^{2m}(m!)^{2s}\qquad(m\geq1)
+\end{equation}
+for some $C,H>0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{planar}
+For a bounded connected planar domain with smooth compact embedded boundary, condition (1) in Theorem \ref{main} is equivalent to every boundary component admitting a regular $G^s$ parametrization. In particular its ordinary Steklov spectrum determines whether its boundary is real analytic, and determines the set of all Gevrey orders shared by the boundary components.
+\end{corollary}
+
+The claim is about simultaneous regularity of all components, not the assignment of individual orders to separate components. For an abstract surface it concerns the intrinsic conformal collar density, not a choice of Gevrey structure on the entire metric. Since conformal changes inside a surface that equal one on the boundary preserve its Dirichlet-to-Neumann operator in dimension two, these distinctions are necessary.
+
+\section{Conformal collars and their boundary data}\label{collars}
+
+\begin{lemma}\label{collar}
+Each boundary component of a smooth orientable surface admits a smooth conformal collar $[0,\delta_i]\times\T$ with $t$ inward. The transition maps between such conformal collar charts have real-analytic restrictions to the boundary. Consequently membership of the boundary density in $G^s$ does not depend on the chosen collar.
+\end{lemma}
+\begin{proof}
+Take a smooth closed annular neighborhood of a boundary component, with its other boundary strictly inside the surface. Solve the harmonic Dirichlet problem on this annulus with value zero on the original boundary and value one at the inner curve. Denote the solution by $\tau$. The maximum principle and Hopf lemma imply that $\tau$ has nonzero inward normal derivative along the original boundary. Its gradient is nonzero in a sufficiently small collar, which is foliated by its level circles (use the flow of $\nabla\tau/|\nabla\tau|^2$). On the oriented surface the Hodge dual $*d\tau$ is closed, with nonzero period around the annulus. Scale $\tau$ by a positive constant to obtain $t$ such that the absolute period of $*dt$ is $2\pi$. Integrating $*dt$ modulo $2\pi$, with the choice of sign compatible with orientation, defines the angular coordinate $\theta$. On each level circle $d\theta$ never vanishes and has period of absolute value $2\pi$, so it parametrizes that circle once. The two differentials are orthogonal and have equal norms. They define the asserted conformal collar.
+
+Conformal charts in the interior have holomorphic transition maps for a consistent complex orientation. In local lifts, a transition map takes the straight real boundary to a real boundary, has a smooth extension to it, and is a local diffeomorphism there. Schwarz reflection gives a holomorphic extension across this boundary. Thus its boundary restriction is a real-analytic local diffeomorphism; the conclusion is also valid if the angular orientation is reversed. Arclength densities in two such coordinates differ by analytic reparametrization and multiplication by its positive Jacobian. For $s\geq1$, composition with analytic diffeomorphisms and multiplication preserve $G^s$, proving the claim.
+\end{proof}
+
+In the planar case the intrinsic condition is equivalent to geometric regularity, for which we give the details separately.
+
+\begin{lemma}\label{geometric}
+In a bounded smooth plane domain, a boundary component has a regular $G^s$ parametrization if and only if its density $r_i$ in a conformal collar is $G^s$.
+\end{lemma}
+\begin{proof}
+Suppose the component has a regular $G^s$ parametrization. A smooth small inward offset curve can be approximated in $C^1$ by a regular real-analytic simple closed curve: truncate a smooth periodic parametrization's Fourier series. Sufficiently close approximations remain embedded and in the same tubular neighborhood; this follows, for example, because the normal projection to the smooth offset is then a diffeomorphism of degree one. Choose this inner curve so that the resulting annulus lies in the domain and has one boundary the original component. Both boundaries of this annulus are $G^s$. The harmonic Dirichlet solution $\tau$ above is $G^s$ up to the boundary by Gevrey boundary regularity \cite[Chapter 8, Corollary 1.1, pp.~28--29]{LM}; it applies to the Laplacian, the $G^s$ annular boundary and the componentwise constant Dirichlet data, including the analytic endpoint. The scaled harmonic function $t$ is therefore also $G^s$.
+
+By the collar construction, at the original boundary the density equals $|\nabla t|^{-1}$, with the argument expressed in the angular coordinate. More explicitly, for a regular $G^s$ parametrization $\gamma(a)$ of the boundary,
+\[
+ |\theta'(a)|=|\nabla t(\gamma(a))|\,|\gamma'(a)| .
+\]
+Both factors are $G^s$ and strictly positive. The angular change of variable and its local inverse are $G^s$, so the density $r_i$ in that coordinate is $G^s$. Lemma \ref{collar} gives the conclusion in any conformal collar. Here we used the usual $G^s$ product, analytic composition and inverse rules. They follow from the one-dimensional Taylor composition and inverse bounds (see also Section \ref{gevrey-facts} below), and their multivariable versions for restriction along a curve.
+
+Conversely use a conformal collar in the plane with complex variable $z=\theta+it$, choosing orientation appropriately, and write $F(z)$ for its planar position. The map is holomorphic in the collar, smooth up to the boundary, and its derivative is nonzero there. The function $H=\log|F'|$ is a real, periodic harmonic function on a smaller collar. At $t=0$ its trace is $\log r_i$, which is $G^s$ by hypothesis. The harmonic interpolation formula on a collar of width $\delta>0$ gives, for nonzero integer $k$,
+\[
+ \widehat{-H_t(0)}(k)=
+ |k|\coth(|k|\delta)\widehat H(0,k)
+ -|k|\operatorname{csch}(|k|\delta)\widehat H(\delta,k).
+\]
+The zero mode is affine in $t$. The difference between the first multiplier and $|k|$ has exponential decay, and the second multiplier has exponential decay; the interior trace is smooth. Since $|D|$ preserves the Gevrey class of a periodic function (by the Fourier characterization recalled below), $H_t(0)$ belongs to $G^s$. The Cauchy--Riemann equations for a local logarithm of $F'$ give $\partial_\theta\arg F'=-H_t(0)$, up to the harmless angular orientation sign. Integrating this equation locally and exponentiating recovers the actual boundary trace of $F'$ as a $G^s$ function; any winding of a local argument causes no problem. Integrating in $\theta$ then shows that $\theta\mapsto F(\theta)$ is a regular $G^s$ parametrization of the actual component.
+\end{proof}
+
+\section{The operator in angular coordinates}\label{operator}
+In the collars of Lemma \ref{collar}, conformal invariance of the harmonic equation in dimension two gives
+\[
+ (\partial_t^2+\partial_\theta^2)U=0,
+ \qquad \partial_\nu U=-r_i^{-1}\partial_t U
+          \quad\text{at }t=0.
+\]
+All harmonic extensions considered here are the actual solutions on $M$, not extensions decoupled on the individual collars. Define $D=-i\partial_\theta$ componentwise on the union of circles. On the boundary Hilbert space
+\[
+ \calH=\bigoplus_{i=1}^J L^2(\T,r_i\,d\theta)
+\]
+the physical operator is
+\begin{equation}\label{op}
+ A=r^{-1}(|D|+S),
+\end{equation}
+where $r$ denotes componentwise multiplication by $r_i$. The operator $S$ has an analytic smoothing kernel in the angular variables in the following precise sense.
+
+\begin{lemma}\label{analyticS}
+In the unweighted Fourier bases on the union of circles the matrix of $S$ satisfies
+\begin{equation}\label{Skernel}
+ |S_{i k,j\ell}|\leq C e^{-a(|k|+|\ell|)}
+ \qquad(k,\ell\in\ZZ)
+\end{equation}
+with some positive constants $C,a$. In particular, for $u$ in the unweighted $L^2$ space,
+\begin{equation}\label{Sder}
+ \normo{\partial_\theta^m Su}\leq C_0 T_0^m m!\,\normt{u}
+ \qquad(m\geq0).
+\end{equation}
+All Sobolev norms without a weight in this proof are angular norms.
+\end{lemma}
+\begin{proof}
+Suppose that the harmonic extension of a boundary vector $f$ has trace $h_i$ on the inner circle at $t=\delta_i$. These traces satisfy
+$\normt{h_i}\leq C\normt{f}$, because the Poisson kernel of the smooth compact manifold is smooth when its interior point stays on that fixed circle away from the boundary. Solving the equation for each Fourier mode in the collar gives
+\[
+ \widehat{-U_t(0)}(k)=
+ |k|\coth(|k|\delta_i)\widehat f_i(k)
+ -|k|\operatorname{csch}(|k|\delta_i)\widehat h_i(k)
+ \quad(k\ne0),
+\]
+and the zero mode is $(\widehat f_i(0)-\widehat h_i(0))/\delta_i$. Subtracting $|D|f_i$ yields the remainder $Sf$ in \eqref{op}. Both nonzero-mode multipliers of this remainder decrease exponentially, yielding a uniform output estimate for every $L^2$ input; the zero mode is bounded as well. Therefore the matrix coefficients are bounded by $Ce^{-a_0|k|}$.
+
+Green's identity makes $A$ self-adjoint in $\calH$; hence the physical factor $r$ in \eqref{op} converts the operator $r A$ into a symmetric operator for the unweighted angular inner product. Since $|D|$ is symmetric there, $S$ is symmetric, and the same bound holds with $|\ell|$ in place of $|k|$. Taking the smaller bound yields \eqref{Skernel}, with a smaller exponent. Formula \eqref{Sder} follows from this estimate and the elementary supremum bound for $t^m e^{-a_1t}$, retaining sufficient exponential decay to sum the Fourier modes and the $H^1$ factor.
+\end{proof}
+
+Define the physical arclength phases $\varphi_i$ by
+\[
+ \varphi_i'=\frac{2\pi}{L_i}r_i=v_i r_i,\qquad
+ \varphi_i(\theta+2\pi)=\varphi_i(\theta)+2\pi,
+\]
+and use the unit vectors
+\[
+ f_{i,n}=L_i^{-1/2}e^{in\varphi_i(\theta)}
+ \quad\text{on component }i,\qquad f_{i,n}=0\quad\text{elsewhere}.
+\]
+They form an orthonormal basis of $\calH$, by change of variables to $\varphi_i$. The self-adjoint arclength derivative $T=r^{-1}D$ satisfies $T f_{i,n}=v_i n f_{i,n}$. Put $B=|T|$. Then the ordered eigenvalues of $B$ are exactly $(\mu_j)$, and $A,B$ have the common first-order Sobolev domain $H^1$. The finite number of zero modes of $B$ will always be included when taking low spectral subspaces.
+
+\section{Fourier phases and Gevrey estimates}\label{gevrey-facts}
+For completeness we specify the Gevrey estimates on which the spectral comparison rests. A smooth periodic function has a $G^s$ derivative bound if and only if
+\begin{equation}\label{fourierG}
+ |\widehat u(k)|\leq C e^{-a|k|^{1/s}}\qquad(k\in\ZZ).
+\end{equation}
+For the forward implication integrate by parts $m$ times and optimize the integer $m$ in $CK^m(m!)^s |k|^{-m}$. For the reverse implication, split the exponential into two factors, sum one factor and use
+\[
+ \sup_{x\geq0}x^m e^{-c x^{1/s}}
+   =\left(\frac{sm}{ec}\right)^{sm}\leq C_s^m(m!)^s
+\]
+(with constants adjusted for $m=0$). Derivative and fixed Sobolev factors may be absorbed into a smaller exponential rate. These facts also show that the same derivative estimates in any fixed $H^a$ norm suffice.
+
+Products, analytic composition and composition of Gevrey functions are stable at the same order. For the one-dimensional case, at any center the Taylor coefficients of a $G^s$ function have bounds $C K^j(j!)^{s-1}$. In the finite-jet formula for composition, a term with outer degree $p$ and ordered inner degrees $\ell_1+\cdots+\ell_p=j$, $\ell_q\geq1$, has factorial weight bounded by
+\[
+ \bigl(p!\,\ell_1!\cdots\ell_p!\bigr)^{s-1}\leq(j!)^{s-1}.
+\]
+The inequality uses the fact that the multinomial coefficient is at least $p!$. The possible compositions contribute at most an exponential factor. This proves the claimed bounds from Taylor coefficients, including the analogous product estimate. The multivariable version is obtained in the same finite-jet manner with multiindices; only a fixed dimension is used in the planar geometric step.
+
+We also need a parameter-uniform inverse rule for circle diffeomorphisms. If an increasing lifted diffeomorphism $\Psi$ has a common positive lower bound on $\Psi'$ and common $G^s$ bounds on all positive derivatives, the inverse derivatives have common $G^s$ bounds. To see this, write the finite-jet expansion at an arbitrary center $x$ as
+\[
+ \frac{\Psi(x+z)-\Psi(x)}{z}
+   =a+\sum_{\ell\geq1}h_\ell z^\ell,\qquad a\geq a_*>0.
+\]
+The coefficients satisfy $|h_\ell|\leq C K^\ell(\ell!)^{s-1}$ after increasing $K$ to absorb the shift by one derivative. The finite-jet Lagrange inversion formula gives
+\[
+ (\Psi^{-1})^{(m)}(\Psi(x))
+ =(m-1)![z^{m-1}]
+   \left(a+\sum_{\ell\geq1}h_\ell z^\ell\right)^{-m}.
+\]
+This identity is algebraic in the first $m$ derivatives, so no convergence of the Taylor series is required. Expanding the negative power, each ordered composition of $m-1$ into positive integers contributes factorial product at most $((m-1)!)^{s-1}$. The number of compositions and the binomial coefficient from the negative power are at most exponential in $m$; all remaining factors are also at most exponential, using $a\geq a_*$. Thus the inverse derivative is bounded by $C_1^m(m!)^s$ uniformly in the center and in the family. The derivative itself has Gevrey bounds after increasing the radius constant once more.
+
+\begin{lemma}\label{columns}
+Let $R=A-B$. In the smooth setting, $R$ maps every negative Sobolev space continuously into every positive Sobolev space. If all $r_i$ are $G^s$, then the arclength basis satisfies
+\begin{equation}\label{tail}
+ \norm{R f_{i,n}}_{\calH}\leq C e^{-c |n|^{1/s}}
+ \qquad(n\ne0).
+\end{equation}
+In the smooth setting the left side, and indeed each fixed Sobolev norm of the column, decreases faster than any power of $|n|$.
+\end{lemma}
+\begin{proof}
+Fix a component and consider $n>0$. Write $\varphi=\varphi_i$. For $k=-\ell<0$ the angular Fourier coefficient of its phase is the integral of $e^{i(n\varphi+\ell\theta)}$ times a fixed normalizing constant. Set
+\[
+ \Psi(\theta)=\frac{n\varphi(\theta)+\ell\theta}{n+\ell}.
+\]
+This lifted diffeomorphism has derivative bounded below uniformly, and all its derivatives satisfy common bounds (smooth or Gevrey according to $r_i$). Substituting $\Psi(\theta)$ for $\theta$ converts the integral into a Fourier coefficient of the derivative of the inverse, at frequency of modulus $n+\ell$. The inverse rule above and \eqref{fourierG} give
+\[
+ |\widehat f_{i,n}(-\ell)|\leq C e^{-c(n+\ell)^{1/s}}.
+\]
+For smooth coefficients repeated integration by parts gives arbitrary negative powers instead, with common constants of each fixed order. The same argument with normalized phase
+\[
+ \Psi(\theta)=\frac{n\varphi(\theta)-k\theta}{n-k}
+\]
+works for $|k|\leq\eta n$, for a fixed
+$0<\eta<\min(1,\inf\varphi')/2$. Here the derivative is again uniformly positive and the frequency comparable to $n$. Negative $n$ is treated by conjugation.
+
+For $n>0$, since $Bf_{i,n}=Tf_{i,n}$, formula \eqref{op} gives the exact relation
+\begin{equation}\label{difference}
+ Rf_{i,n}=r^{-1}\bigl(2|D|P_-f_{i,n}+Sf_{i,n}\bigr),
+\end{equation}
+where $P_-$ is the strict negative-frequency projection on each circle. The first term is bounded by the forbidden-frequency estimate just proved, in any fixed Sobolev norm. For $Sf_{i,n}$, use the small-$|k|$ estimate on the input Fourier coefficients for $|k|\leq\eta n$, and the joint exponential matrix \eqref{Skernel} in the other input frequencies; fixed polynomial summation factors can be absorbed in a smaller stretched-exponential rate. The same reasoning works with arbitrary power rates in the smooth case. Multiplication by fixed smooth $r^{-1}$ is bounded on fixed Sobolev spaces. These observations prove \eqref{tail} and its smooth higher-norm version. The finitely many $n=0$ modes are smooth and irrelevant for tails.
+
+In the smooth case the rapid column estimates imply that the matrix operator extends from any negative Sobolev space to any positive one, by summation and Cauchy--Schwarz in the arclength basis. Arclength and angular Sobolev norms are equivalent at each fixed integer order and by duality/interpolation at other fixed orders. On smooth functions the column operator agrees with $A-B$, and their common domain extends the identity. Thus $R$ is a bounded symmetric smoothing operator on $\calH$.
+\end{proof}
+
+\section{Comparison of the true sorted spectra}\label{forward}
+In particular Lemma \ref{columns} proves the forward implication in Theorem \ref{main} without a separation hypothesis between frequencies from different components. To see this, for a large $\lambda>0$ let $P$ project onto the full model spectral subspace $\{\mu\leq\lambda/2\}$, and $Q=1-P$. From \eqref{tail}, the square sum of the high columns, hence $\norm{RQ}$, is at most $C_1 e^{-c_1\lambda^{1/s}}$. In the smooth class the same bound holds with every negative algebraic order instead. Indeed $v_i|n|$ grows linearly in $|n|$ on each component, with finitely many $i$.
+
+Consider the self-adjoint comparison operator $PAP\oplus QBQ$. Its difference from $A$ is the sum of $PRQ,QRP,QRQ$, up to sign. Since $R$ is symmetric, the norm of this difference is bounded by $3\norm{RQ}$. All eigenvalues of the finite block $PAP$ are at most $\lambda/2+\norm R<\lambda$ for large $\lambda$. The block has precisely the same dimension as $PBP$ and replaces only model eigenvalues below $\lambda$. Taking $\lambda=\mu_j$, the $j$th ordered eigenvalue of $PAP\oplus QBQ$ is therefore exactly $\mu_j$; the count of eigenvalues below that value and its entire multiplicity are unchanged by the low-block replacement. The bounded perturbation min--max principle gives
+\[
+ |\sigma_j-\mu_j|\leq C_2 e^{-c_2\mu_j^{1/s}}.
+\]
+Since $\mu_j$ is comparable to $j$ for large $j$, this is \eqref{twosided}, after absorbing a finite prefix. The same argument in the smooth class yields $O(j^{-N})$ for every $N$, consistent with \cite{GPPS}. This proves (1)$\Rightarrow$(2), and also the rapid error estimate needed for absolute summability of moment differences. The argument allows all multiplicities and arbitrarily close values in the sorted multi-component sequence.
+
+\section{Positive diagonal moments and the trace identity}\label{moments}
+The next step uses orientability in an essential way. It avoids a comparison of the Dirichlet-to-Neumann operator and the model as positive operators, which is not needed.
+
+\begin{lemma}\label{stokes}
+For every arclength test vector $f=f_{i,n}$, with $\nu_{i,n}=v_i|n|$,
+\begin{equation}\label{rayleigh}
+ \langle Af,f\rangle_{\calH}\geq \nu_{i,n}.
+\end{equation}
+Hence for every integer $m\geq1$,
+\begin{equation}\label{positive}
+ d_m(i,n)=\langle A^{2m} f_{i,n}, f_{i,n}\rangle_{\calH}
+                     -\nu_{i,n}^{2m}\geq0.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $U=u+iv$ be the complex harmonic extension of $f$ (the use of $v$ here for the imaginary part is local to this proof). The real and imaginary parts are globally defined smooth functions. By Green's identity and the pointwise inequality of $1$-forms on oriented tangent planes,
+\begin{align*}
+ \langle Af,f\rangle_{\calH}
+ &=\int_M (|du|^2+|dv|^2)\,d\operatorname{vol}_g\\
+ &\geq 2\left|\int_M du\wedge dv\right|
+  =\left|\int_{\partial M}(u\,dv-v\,du)\right|.
+\end{align*}
+Here Stokes applies to the globally defined real $1$-form $u\,dv-v\,du$; it does not involve a harmonic conjugate on $M$. On all other components the boundary trace is zero, so their contributions vanish. On component $i$,
+\[
+ \operatorname{Im}(\overline f\,df)
+    =\frac{n}{L_i}\,d\varphi_i,
+\]
+and its integral has modulus $2\pi|n|/L_i$. Either sign of the induced boundary orientation gives the same modulus. This proves \eqref{rayleigh}, also trivial for $n=0$. Since $A\geq0$ and $f$ has unit norm, Jensen's inequality for its spectral measure and the convex function $x\mapsto x^{2m}$ gives \eqref{positive}.
+\end{proof}
+
+On the smooth common core the difference
+\[
+ A^{2m}-B^{2m}
+   =\sum_{\ell=0}^{2m-1} A^{2m-1-\ell} R B^\ell
+\]
+extends to a smoothing trace-class operator, by Lemma \ref{columns} and the first-order Sobolev bounds of $A$ and $B$. The trace equals \eqref{Zm}, rather than an unregularized subtraction of two individual infinite traces. To prove this directly, denote by $P_N$ and $Q_N$ the orthogonal projections onto the first $N$ eigenvectors of $A$ and $B$, respectively. They can be chosen along fixed ordered orthonormal eigenbases, which are smooth. Applying the minimum principle for the sum of the lowest $N$ eigenvalues of $A^{2m}$ and $B^{2m}$ on the opposite eigenspaces gives
+\begin{align*}
+ \operatorname{tr}\big(P_N(A^{2m}-B^{2m})\big)
+ &\leq \sum_{j=0}^{N-1}(\sigma_j^{2m}-\mu_j^{2m})\\
+ &\leq \operatorname{tr}\big(Q_N(A^{2m}-B^{2m})\big).
+\end{align*}
+Both end terms converge to the trace since the projections tend strongly to the identity and the difference is trace class. Absolute convergence of the sorted middle sum follows from the smooth spectral error in Section \ref{forward}, since $\sigma_j,\mu_j=O(1+j)$ and $m$ is fixed. Evaluating the same trace in the basis $f_{i,n}$ and using Lemma \ref{stokes} therefore proves
+\begin{equation}\label{Zdiag}
+ Z_m=\operatorname{tr}(A^{2m}-B^{2m})
+    =\sum_{i,n}d_m(i,n)\geq0,
+\end{equation}
+with each summand nonnegative.
+
+Now suppose the one-sided bound \eqref{onesided} holds. Both eigenvalues are bounded above by $C_3(1+j)$; if a term in \eqref{Zm} is positive, the mean value theorem bounds it by
+\[
+ C(2m)(C_3(1+j))^{2m-1}e^{-c j^{1/s}}.
+\]
+The negative terms can be discarded for an upper bound. Splitting the exponential into two factors and using the same simple factorial maximum as in Section \ref{gevrey-facts}, with $2m$ in place of $m$, bounds their sum by $C H^{2m}(m!)^{2s}$. The constant factors and the factor $2m$ may be absorbed into $H^{2m}$. Thus (3)$\Rightarrow$(4). Conversely, the usefulness of \eqref{mom} is that it yields for every \emph{fixed} $f=f_{i,n}$
+\begin{align}
+ \norm{A^m f}_{\calH}^2&\leq \nu_{i,n}^{2m}+Z_m,\notag\\
+ \norm{A^m f}_{\calH}&\leq C_f H_f^m(m!)^s.\label{iterates}
+\end{align}
+The first inequality uses the nonnegativity of all the \emph{individual} diagonal defects in \eqref{Zdiag}. No measurement of any Steklov eigenfunction is involved.
+
+\section{Hardy projection and the inverse Gevrey estimate}\label{inverse}
+We prove (4)$\Rightarrow$(1). All angular Sobolev spaces on the boundary union are the finite direct sum of the respective circle spaces. Let $K\geq1$ be a multiplication constant for $H^1$; on vector inputs use the maximum $H^1$ norm over the components of the scalar multiplier. Norms $L^2$ with and without physical weight are equivalent, since the finitely many fixed smooth densities are strictly positive.
+
+\subsection{A nonvanishing multiplier}
+For each component $i$ choose a sufficiently large positive integer $n_i$ and then fix it. Let
+\[
+ f_i=f_{i,n_i},\quad \nu_i=v_i n_i,\quad
+ g_{i,k}=A^k f_i\ (k\geq1),\qquad
+ q_i=(\nu_i f_i+g_{i,1})|_{i}.
+\]
+The smooth column estimate in Lemma \ref{columns}, before any Gevrey conclusion, gives
+\[
+ q_i=2\nu_i f_i|_i+O(n_i^{-N})\quad\text{in }C^0
+\]
+for each fixed $N$, since $Bf_i=\nu_i f_i$. As the modulus of $f_i$ on its component is the constant $L_i^{-1/2}$, choose $n_i$ so that $q_i$ is everywhere nonvanishing on that circle. The choice requires only fixed smooth geometry constants. From $Df_i=\nu_i r f_i$ and \eqref{op}, on the selected component
+\[
+ r_iq_i=((D+|D|)f_i+Sf_i)|_i.
+\]
+Consequently the exact identity
+\begin{equation}\label{hardyidentity}
+ P_-(r_i q_i)=P_-\bigl((Sf_i)|_i\bigr)
+\end{equation}
+has an analytic right-hand side by Lemma \ref{analyticS}. Here and in the following $P_-$ on a single component is the standard strict negative-frequency projection. The real density $r_i$ is not yet known to be Gevrey, and neither is $q_i$.
+
+\begin{lemma}\label{hardy}
+For a fixed smooth nonvanishing complex multiplier $q$ on a circle and every real $u\in H^1$,
+\[
+ \normo{u}\leq C_q\bigl(\normo{P_-(q u)}+\normt{u}\bigr).
+\]
+The constant uses only fixed smooth norms of $q$ and its reciprocal.
+\end{lemma}
+\begin{proof}
+In Fourier coordinates the commutator $[P_-,q]$ has entries
+\[
+ \bigl({\bf1}_{k<0}-{\bf1}_{\ell<0}\bigr)\widehat q(k-\ell).
+\]
+For fixed difference $d=k-\ell$ there are at most $|d|$ opposite-side pairs and $|k|\leq |d|$ for them. Thus its squared Hilbert--Schmidt norm from $L^2$ to $H^1$ is bounded by $C\sum_d(1+|d|)^3|\widehat q(d)|^2$, which is finite. The identity
+$qP_-u=P_-(qu)-[P_-,q]u$, followed by multiplication by the fixed smooth reciprocal, bounds the negative part of $u$. As $u$ is real, its positive and negative nonzero Fourier parts have equal $H^1$ norms, and the constant mode is bounded by its $L^2$ norm. This proves the assertion.
+\end{proof}
+
+\subsection{Shifted weights}
+The key issue is to avoid a loss of one derivative in passing from iterates of $A$ to the unknown density. Fix the order $s$ in \eqref{mom} and let
+\[
+ w_j=\frac{(j!)^s}{(j+1)^2}\qquad(j\geq0).
+\]
+For every $0\leq p\leq M$,
+\begin{equation}\label{convolution}
+ \sum_{\ell=0}^{p}\binom p\ell\, w_\ell w_{M-\ell}
+ \leq C_* w_M
+\end{equation}
+with an absolute constant $C_*$. Indeed $\binom p\ell\leq\binom M\ell^s$ and the factorials cancel in the ratio to $w_M$, leaving
+$(M+1)^2/((\ell+1)^2(M-\ell+1)^2)$. Sum by splitting at $M/2$ and using the convergent inverse-square series. Also
+\begin{equation}\label{weight-ratios}
+ \frac{w_{j-1}}{w_j}\leq4\quad(j\geq1),\qquad
+ \frac{j!\, w_{k-1}}{w_{j+k}}
+       \leq \left(\frac{j+k+1}{k}\right)^2\leq 4\cdot 4^j
+ \quad(j\geq0,\ k\geq1).
+\end{equation}
+For the second inequality the factorial ratio after removing square denominators is at most one, since $s\geq1$. The remaining elementary estimate is uniform in $k$.
+
+Write $r$ for the vector of densities and set
+$\norm{r^{(j)}}_{H^1,\max}=\max_i\normo{\partial_\theta^j r_i}$. For each selected $f_i$, the estimates \eqref{iterates} and
+\begin{equation}\label{g-equation}
+ |D|g_{i,k}=r g_{i,k+1}-Sg_{i,k}
+\end{equation}
+show that there are $A_0,L\geq1$, common for the finite list of $i$, such that
+\begin{equation}\label{initial}
+ \normo{g_{i,k}}\leq A_0 L^k w_{k-1}\quad(k\geq1),
+ \qquad \normo{f_i}\leq A_0 .
+\end{equation}
+In fact \eqref{g-equation} bounds the first spatial derivative by the next operator iterate plus the current iterate, and \eqref{iterates} bounds the $L^2$ norms of those two. The quotient $(k+1)!^s/w_{k-1}$ is polynomial in $k$, so increasing $L$ absorbs it uniformly. All these constants, and the finitely many chosen modes, are independent of the derivative order used next.
+
+Fix $A_r\geq1+\norm{r}_{H^1,\max}$. We will choose $\varepsilon\in(0,1]$ small and then $R_0\geq1$ large so that the following hold simultaneously for all $j$:
+\begin{align}
+ \norm{r^{(j)}}_{H^1,\max}
+ &\leq A_r R_0^j w_j &&(j\geq0),\label{rbound}\\
+ \normo{\partial_\theta^j g_{i,k}}
+ &\leq\varepsilon A_0 L^k R_0^j w_{j+k-1}
+             &&(j\geq1,\ k\geq1),\label{gbound}\\
+ \normo{\partial_\theta^j f_i}
+ &\leq\varepsilon A_0 R_0^j w_j &&(j\geq1).\label{fbound}
+\end{align}
+At $j=0$ the bounds for $g_{i,k},f_i$ are \eqref{initial}, without the factor $\varepsilon$. The same $R_0$ will work for all $k$.
+
+\subsection{The induction}
+Assume the bounds up to order $j\geq0$. By Parseval,
+\[
+ \normo{\partial_\theta^{j+1}h}
+       =\normo{\partial_\theta^j |D|h}.
+\]
+Apply this to \eqref{g-equation} and use Leibniz's rule. Every product of an order-$\ell$ derivative of $r$ and an order-$(j-\ell)$ derivative of $g_{i,k+1}$ is bounded by
+$K A_r A_0 L^{k+1}R_0^j w_\ell w_{j+k-\ell}$, losing the optional small factor $\varepsilon$. The convolution bound \eqref{convolution} with $M=j+k$ and $p=j$ sums these terms. By \eqref{Sder}, \eqref{initial}, and \eqref{weight-ratios}, for $R_0\geq4T_0$ the smoothing term is bounded by
+\[
+ C_0 T_0^j j!\,A_0L^k w_{k-1}
+ \ \leq\ 4C_0 A_0 L^k R_0^j w_{j+k}.
+\]
+We have obtained
+\begin{equation}\label{gstep}
+ \normo{\partial_\theta^{j+1}g_{i,k}}
+ \leq A_0 L^k R_0^j w_{j+k}
+            \bigl(K A_r L C_*+4C_0\bigr).
+\end{equation}
+For any prescribed $\varepsilon>0$, take $R_0$ sufficiently large to give \eqref{gbound} at derivative $j+1$. This update uses only known derivatives of the densities through order $j$ and is uniform in $k$.
+
+The equation $Df_i=\nu_i r f_i$ similarly gives
+\[
+ \normo{\partial_\theta^{j+1}f_i}
+ \leq K \nu_i A_r A_0 C_* R_0^j w_j
+\]
+by \eqref{convolution} with $M=p=j$. In view of $w_j/w_{j+1}\leq4$, enlarging $R_0$ again gives \eqref{fbound} at derivative $j+1$ for all $i$. These two steps pay the new derivatives of $g$ and $f$ without assuming the new derivative of $r$.
+
+Differentiate \eqref{hardyidentity} $j+1$ times. The top-order term in $r_i$ is $P_-(q_i r_i^{(j+1)})$; all remaining terms are negative projections of the products
+\[
+ \binom{j+1}{\ell}\,r_i^{(j+1-\ell)}q_i^{(\ell)}
+ \qquad(1\leq\ell\leq j+1).
+\]
+Let $\nu_{\max}=\max_i\nu_i$. The just-proved bounds for $g_{i,1}$ and $f_i$ give
+\[
+ \normo{q_i^{(\ell)}}\leq
+     \varepsilon A_0(\nu_{\max}+L) R_0^\ell w_\ell
+        \qquad(1\leq\ell\leq j+1).
+\]
+The index $w_\ell$ rather than $w_{\ell+1}$ is essential here. The shifted $g$ weights $w_{j+k-1}$ in \eqref{gbound} supply it exactly for $k=1$. Since all the remaining density factors have derivative order at most $j$, \eqref{convolution} bounds their sum in $H^1$ by
+\[
+ K\varepsilon A_0(\nu_{\max}+L)A_r C_*R_0^{j+1}w_{j+1}.
+\]
+By Lemma \ref{hardy}, applied to the real function $r_i^{(j+1)}$, we also pay an $L^2$ term. But this term is at most $\normo{r_i^{(j)}}$, already bounded by \eqref{rbound}. The analytic forcing on the right side of \eqref{hardyidentity} has bounds
+\[
+ \normo{\partial_\theta^{j+1}P_-((Sf_i)|_i)}
+ \leq C_F T_F^{j+1} w_{j+1},
+\]
+for fixed constants, since an analytic factorial bound is bounded by the weighted Gevrey sequence up to an exponential factor. Thus with $C_q$ the maximum of the finitely many constants from Lemma \ref{hardy}, we have
+\begin{align*}
+ \norm{r^{(j+1)}}_{H^1,\max}
+ &\leq C_q K\varepsilon A_0(\nu_{\max}+L)
+                  A_r C_* R_0^{j+1} w_{j+1}\\
+ &\quad+C_q\,4A_r R_0^j w_{j+1}
+       +C_q C_F T_F^{j+1} w_{j+1}.
+\end{align*}
+Choose $\varepsilon\leq1$ so small that
+$C_q K\varepsilon A_0(\nu_{\max}+L) C_*\leq1/3$.
+Then choose $R_0$ satisfying the earlier requirements for \eqref{gstep} and \eqref{fbound}, $4C_q/R_0\leq1/3$, and $R_0\geq T_F$ with
+$C_q C_F T_F/(A_rR_0)\leq1/3$. The last inequality also pays every higher exponent $(T_F/R_0)^{j+1}$. The new density estimate is exactly \eqref{rbound} at order $j+1$.
+
+This completes the simultaneous induction, including the base row \eqref{initial} and $\norm{r}_{H^1,\max}\leq A_r$. The constants and $\varepsilon$ precede the final choice of $R_0$; in particular there is no circular smallness requirement or regularity assumption on $q_i$ of unknown order. Sobolev embedding $H^1(\T)\hookrightarrow C^0(\T)$ applied to \eqref{rbound} gives the desired Roumieu $G^s$ bounds for each $r_i$. The argument works without change at $s=1$.
+
+We have proved (4)$\Rightarrow$(1). Together with Sections \ref{forward} and \ref{moments}, and the immediate implication (2)$\Rightarrow$(3), this proves Theorem \ref{main}. The lengths are determined by the ordinary spectrum by \cite[Theorem 1.7]{GPPS}, so every condition on the right of the theorem is genuinely spectral. Lemmas \ref{collar} and \ref{geometric} give Corollary \ref{planar}.
+
+\section{Scope of the criterion}
+The Stokes calibration in Lemma \ref{stokes} genuinely uses orientability. For example, consider the flat cylinder $[-T,T]\times\T$ with $T>0$, quotiented by the free isometry $(t,\theta)\mapsto(-t,\theta+\pi)$. The result is a flat M\"obius strip; its single boundary has length $2\pi$ and constant arclength density one in the inherited coordinate. For any positive even integer $n$, the function
+\[
+ U(t,\theta)=\frac{\cosh(nt)}{\cosh(nT)}\,e^{in\theta}
+\]
+is invariant under the deck involution and harmonic. Its boundary trace is the standard complex Fourier mode with physical Dirichlet-to-Neumann eigenvalue $n\tanh(nT)<n$. Thus the diagonal lower bound \eqref{rayleigh} fails even in this analytic example. This identifies a limitation of the present method; it is not a counterexample to a possible regularity-detection theorem on nonorientable surfaces.
+
+On orientable surfaces the theorem gives an all-Gevrey-order criterion in conformal boundary coordinates. In plane domains it captures actual boundary regularity at all connectivities. It requires no genericity, choice of eigenfunction, interior amplitudes, nor separation between the arithmetic progressions corresponding to different component lengths. The analytic \emph{forward} estimate and the smooth length-multiset model are earlier results, and the one-circle zeta-invariant framework and announced two-way Sobolev regularity studies are credited above. The present inverse step depends on the uniform factorial estimates in Section \ref{inverse}; no claim of recovery of the entire shape or of the interior conformal factor is made.
+
+\section*{AI assistance}
+AI systems were used substantially in developing, checking, organizing, and typesetting the mathematical arguments in this manuscript. The author is responsible for its content. The proof is supplied in ordinary mathematical form and has not received external peer review or end-to-end formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{DLP1}
+J. Lagac\'e,
+\emph{Steklov generically listens to the regularity},
+seminar on joint work with A. Deleporte and L. Parnovski,
+Institut Mittag-Leffler, 30 May 2025.
+\href{https://www.mittag-leffler.se/seminar/jean-lagace-steklov-generically-listens-to-the-regularity/}{Abstract}.
+
+\bibitem{DLP2}
+A. Deleporte,
+\emph{Listening to regularity in the 2D Steklov problem},
+announcement of joint work with J. Lagac\'e and L. Parnovski,
+MAMA26 workshop, London, 16--20 February 2026.
+\href{https://michaellevitin.net/Papers/detailed-timetable.pdf\#page=6}{Book of abstracts}.
+
+\bibitem{GPPS}
+A. Girouard, L. Parnovski, I. Polterovich, and D.~A. Sher,
+\emph{The Steklov spectrum of surfaces: asymptotics and invariants},
+Math. Proc. Cambridge Philos. Soc. \textbf{157} (2014), 379--389.
+\href{https://doi.org/10.1017/S030500411400036X}{DOI}.
+
+\bibitem{JS}
+A. Jollivet and V. Sharafutdinov,
+\emph{Steklov zeta-invariants and a compactness theorem for isospectral families of planar domains},
+J. Funct. Anal. \textbf{275} (2018), 1712--1755.
+\href{https://doi.org/10.1016/j.jfa.2018.06.019}{DOI}; \href{https://arxiv.org/abs/1611.05919}{arXiv}.
+
+\bibitem{LM}
+J.-L. Lions and E. Magenes,
+\emph{Non-Homogeneous Boundary Value Problems and Applications},
+Vol.~III, Springer-Verlag, 1973, Chapter 8.
+
+\bibitem{PST}
+I. Polterovich, D.~A. Sher, and J.~A. Toth,
+\emph{Nodal length of Steklov eigenfunctions on real-analytic Riemannian surfaces},
+J. Reine Angew. Math. \textbf{754} (2019), 17--47.
+\href{https://doi.org/10.1515/crelle-2017-0018}{DOI}; \href{https://arxiv.org/abs/1506.07600}{arXiv}.
+\end{thebibliography}
+\end{document}

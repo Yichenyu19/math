@@ -1,0 +1,339 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage[hidelinks]{hyperref}
+\allowdisplaybreaks[2]
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\law}{\stackrel{\mathrm{law}}{=}}
+\title[Poisson cavity recursions in every positive pseudo-dimension]{Uniqueness, endogeny and convergence of Poisson cavity recursions in every positive pseudo-dimension}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60E05, 60C05, 60G55, 60J80, 90C35}
+\keywords{Recursive distributional equation, endogeny, Poisson process, cavity equation, pseudo-dimension}
+\begin{document}
+\begin{abstract}
+For every real \(d>0\) and integer \(k\ge1\), we prove existence and uniqueness of the real-valued solution of the recursion taking the \(k\)-th minimum of independently marked Poisson edge costs with intensity \(d t^{d-1}\,dt\). Its two tails decay stretched exponentially, and the corresponding invariant recursive tree process is endogenous. We also establish uniform convergence of truncated cavity laws and convergence of the untruncated iteration modulo alternating translations. The singular range \(0<d<1\) is treated by a median estimate and a translation comparison adapted to the singular kernel. For bivariate uniqueness we use an exact Poisson count derivative and the symmetry of the linearized kernel. This resolves the remaining positive-pseudo-dimension range of the distributional questions of Aldous and Bandyopadhyay for matching and the mean-field traveling salesman recursion, and provides a direct proof for all ranks.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+The cavity method for mean-field combinatorial optimization leads to recursive distributional equations on Poisson-weighted trees. Two prominent examples are the first-minimum recursion for perfect matching and the second-minimum recursion for the traveling salesman problem (TSP). In their survey, Aldous and Bandyopadhyay \cite[Section 7.4, Open Problems 63 and 64]{AB} ask for uniqueness of the real probability law solving these recursions, together with endogeny of the associated invariant recursive tree process, in every positive pseudo-dimension.
+
+Several cases have been settled by earlier work. Bandyopadhyay \cite{Bandy} proves endogeny of the logistic recursion, the case of matching in pseudo-dimension one. Salez and Shah \cite{SS} establish its dynamical convergence modulo shifts; Khandwawala \cite{Khand} treats all ranks for exponential edge weights. W\"astlund \cite{Wast} proves the matching limit through the truncated recursion in dimension at least one, and Salez \cite{Salez} establishes uniqueness for the untruncated matching recursion when \(d>1\), as well as its cutoff limit. The latter paper explicitly raises the extension to \(0<d<1\). Larsson \cite{Lar} settles the finite-graph matching-cost limit in that range through a truncated exploration game. This should be distinguished from the untruncated, real-valued recursive distributional equation and its endogeny. Kleptsyn and Triestino \cite[Theorems 3 and 4, Remark 11]{KT} report all-rank endogeny for \(d>1\), and uniqueness and attraction for \(d\ge1\); one author's publication page currently notes that their preprint needs substantial revision. Murthy's public research description \cite{Murthy} reports endogeny for general rank in the ordinary Poisson-weighted infinite tree setting. Related recent work of D'Achille et al. \cite{DAG} uses capped cavity laws in the high-dimensional Euclidean comparison problem. The arguments below are self-contained and do not require any of these earlier recursion theorems.
+
+For \(d>0\), let \((\xi_i)_{i\ge1}\) enumerate the points, in increasing order, of a Poisson process on \([0,\infty)\) with intensity \(d t^{d-1}\,dt\). For a real random variable \(X\), consider the equation
+\begin{equation}\label{eq:rde}
+ X\law \ord_k(\xi_i-X_i:i\ge1),
+\end{equation}
+where \(\ord_k\) is the \(k\)-th smallest value, the \(X_i\) are independent copies of \(X\), and the marks are independent of the point process. Replacing the intensity by any positive constant multiple is equivalent to rescaling every edge cost and the variable \(X\). In particular the convention \(t^{d-1}\,dt\) of \cite{AB} yields the same questions.
+
+\begin{theorem}\label{thm:main}
+For each \(d>0\) and each integer \(k\ge1\), equation \eqref{eq:rde} has exactly one real-valued probability-law solution \(\mu\). If \(X\) has law \(\mu\), there are constants \(C,c>0\) such that
+\[
+ \PP(X>x)+\PP(X<-x)\le C e^{-c x^d}\qquad(x\ge0).
+\]
+The law is absolutely continuous, with positive density almost everywhere on \(\R\). For the bivariate recursion sharing the same Poisson process, the diagonal law of \((X,X)\) is the only fixed coupling with marginals \(\mu\). In particular the invariant recursive tree process with marginal \(\mu\) is endogenous.
+\end{theorem}
+
+We also describe the cutoff limit and the global dynamics. In the statements below write \(f(x)=\PP(X>x)\) for the unique solution tail, and \(f_s(x)=f(x-s)\) for its translate. Let
+\[
+ P_k(u)=e^{-u}\sum_{j=0}^{k-1}\frac{u^j}{j!},
+ \qquad
+ I F(x)=\int_0^\infty d t^{d-1}F(t-x)\,dt,
+ \qquad T F=P_k(IF).
+\]
+
+\begin{theorem}\label{thm:cut}
+For every \(\Lambda>0\), the truncated equation
+\begin{equation}\label{eq:trunc}
+ F_\Lambda(x)=P_k\left(\int_{-x}^\Lambda
+           d(x+y)^{d-1}F_\Lambda(y)\,dy\right),\qquad |x|\le\Lambda,
+\end{equation}
+has a continuous nonincreasing solution with values in \([0,1]\). Extend its profile by one below \(-\Lambda\) and zero above \(\Lambda\), keeping its endpoint values. For any choice of such solutions, \(F_\Lambda\) converges uniformly to \(f\) on \(\R\) as \(\Lambda\to\infty\); moreover,
+\[
+ \int_{-\Lambda}^{\Lambda} F_\Lambda(x)\log F_\Lambda(x)\,dx
+       \longrightarrow \int_{\R} f(x)\log f(x)\,dx .
+\]
+\end{theorem}
+
+\begin{theorem}\label{thm:attract}
+Let \(F_0\) be the tail of a real probability law with finite positive \(d\)-moment, that is, \(\E(X_0)_+^d<\infty\). Then for some \(s\in\R\),
+\[
+ T^{2n}F_0\longrightarrow f_s,\qquad
+ T^{2n+1}F_0\longrightarrow f_{-s}
+\]
+uniformly on \(\R\). The convergence holds also in every Wasserstein distance of finite order \(p\ge1\). The only real probability-law fixed points of \(T^2\) on this domain are the translates \(f_s\), and there are no finite cycles other than the fixed point \(f\) and the two-cycles \((f_s,f_{-s})\).
+\end{theorem}
+
+Theorem \ref{thm:main} answers the two original distributional questions for all \(d>0\), taking \(k=1,2\), with the previously established ranges credited above. Theorem \ref{thm:cut} extends the untruncated probability-tail conclusion of \cite{Salez} to the singular range. These results concern real probability laws and their tails. We make no assertion about nonmonotone solutions of the integral equation, nor a new claim on finite-graph optimum costs or convergence of finite-graph TSP message passing.
+
+\section{Uniform tails and existence}\label{sec:exist}
+Write
+\[
+ \chi_k(u)=-P_k'(u)=e^{-u}\frac{u^{k-1}}{(k-1)!},\qquad u>0.
+\]
+The function \(P_k\) decreases strictly from one to zero. For a real probability tail \(F(x)=\PP(Z>x)\), Tonelli's theorem gives
+\begin{equation}\label{eq:mean}
+ IF(x)=\int_0^\infty d t^{d-1}F(t-x)\,dt
+      =\E(Z+x)_+^d .
+\end{equation}
+By the marking theorem for Poisson processes, the number of scores \(\xi_i-X_i\) at most \(x\) is Poisson with mean \(IF(x)\). The intensity measure of the scores is diffuse, since the edge-cost intensity is absolutely continuous even after translation by any fixed mark. With finite \(\E Z_+^d\), the mean is finite for every \(x\), tends to zero at negative infinity and to infinity at positive infinity, by dominated convergence and monotone convergence respectively. Thus the order statistic is finite almost surely and its tail is \(TF\).
+
+Conversely a real-valued solution of \eqref{eq:rde} must satisfy \(\E X_+^d<\infty\); otherwise \(IF(x)=\infty\) for every real \(x\), so almost surely there are infinitely many scores below each rational threshold, precluding a finite \(k\)-th smallest value. Hence the distributional equation is exactly the fixed-tail equation \(F=TF\) on real probability laws. On this domain \(IF\) is locally continuous by \eqref{eq:mean} and dominated convergence. All fixed probability tails are thus continuous.
+
+For finite \(\Lambda\), write \(T_\Lambda\) for the right-hand side of \eqref{eq:trunc}. On the closed convex bounded subset of \(C([-\Lambda,\Lambda])\) consisting of nonincreasing \([0,1]\)-valued functions \(F\) with \(F(-\Lambda)=1\), the operator is a continuous compact self-map. Indeed such a function represents a law \(Z\in[-\Lambda,\Lambda]\), interpreting \(F(\Lambda)\) as the atom at \(\Lambda\) and using the ordinary strict tail in the interior. The integral in the operator is \(\E(Z+x)_+^d\). On the compact range of \(Z+x\), the power function is uniformly H\"older continuous of exponent \(\min(d,1)\), so the images are uniformly equicontinuous. Uniform continuity of the operator in the input follows from the integral bound \((2\Lambda)^d\|F-G\|_\infty\) and continuity of \(P_k\) on its compact argument range. Finally \(T_\Lambda F(-\Lambda)=1\). Schauder's fixed point theorem gives existence.
+
+\begin{lemma}\label{lem:tail}
+There are \(c,C>0\), depending only on \(d,k\), such that any untruncated real probability fixed tail, or any continuous nonincreasing fixed profile of \eqref{eq:trunc} extended as in Theorem \ref{thm:cut}, satisfies
+\begin{equation}\label{eq:tails}
+ F(x)\le C e^{-c x^d},\qquad 1-F(-x)\le C e^{-c x^d}\quad(x\ge0).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We first obtain a positive lower bound on \(F(0)\), independent even of \(d\) and the cutoff. If \(F(0)\ge1/2\), there is nothing to show. Otherwise continuity supplies \(v<0\) with \(F(v)=1/2\), strictly inside the domain in the truncated case. Set \(b=F(-v)\le F(0)\). For \(t\ge0\),
+\[
+ F(t-v)\le\min\{b,P_k(t^d/2)\}.
+\]
+The first bound is monotonicity. For the second, the law has mass \(1/2\) on \(Z>v\), so \(\E(Z+t-v)_+^d\ge t^d/2\); apply the fixed-tail identity where \(t-v\) is inside the cutoff, and otherwise use the zero extension. Write \(\ell_k=P_k^{-1}(1/2)>0\). Applying the equation at \(v\) and the change of variable \(w=t^d/2\) gives
+\begin{align*}
+ \ell_k=IF(v)
+ &\le\int_0^\infty d t^{d-1}\min\{b,P_k(t^d/2)\}\,dt\\
+ &=2\int_0^\infty\min\{b,P_k(w)\}\,dw.
+\end{align*}
+The last integral tends to zero as \(b\downarrow0\), since \(P_k\) is integrable. Thus \(b\), and hence \(F(0)\), is bounded below by a constant \(c_k>0\).
+
+For \(x\ge0\), wherever the equation applies, \(IF(x)\ge c_k x^d\), yielding
+\[
+ F(x)\le P_k(c_k x^d)\le C e^{-c x^d}.
+\]
+For the negative side use the just-established positive-side estimate and
+\((x+t)^d\ge c_d(x^d+t^d)\), \(c_d=\min(1,2^{d-1})\), to obtain
+\[
+ IF(-x)\le C\int_0^\infty d t^{d-1}e^{-c(x+t)^d}\,dt
+          \le C' e^{-c'x^d}.
+\]
+Since \(1-P_k(u)\le1-e^{-u}\le u\), this proves the second bound. Exterior values for finite cutoffs satisfy both estimates as well.
+\end{proof}
+
+Take any sequence \(\Lambda\to\infty\) and solutions of \eqref{eq:trunc}. By Helly selection there is a subsequence converging at almost every point of \(\R\) to a nonincreasing function \(F\). The kernel of \(I\) has an integrable endpoint singularity for \(d>0\) and the upper-side tail estimate in Lemma \ref{lem:tail} supplies a dominating function for every fixed \(x\). Hence \(IF_\Lambda(x)\to IF(x)\). The truncated equation, valid eventually at every fixed \(x\), shows convergence there to \(P_k(IF(x))\). This profile is the continuous representative of the limiting probability tail: the inherited bounds give proper limits at both infinities; take the right-continuous representative of the monotone limit, without changing any integral. Equation \eqref{eq:mean} then gives continuity of its image. Therefore it is a solution of \(F=TF\). This proves existence in the infinite-volume law class.
+
+The bounds also imply integrability of every polynomial moment. For later use, note that if \(F\) is any untruncated fixed tail, it is strictly between zero and one at every real \(x\): \(IF(x)<\infty\) implies \(F(x)>0\), hence unbounded upper support and \(IF(x)>0\), which implies \(F(x)<1\).
+
+\section{Translation comparison and uniqueness}\label{sec:unique}
+For profiles with two-sided stretched-exponential bounds as in \eqref{eq:tails}, every difference \(f_s-g\) has integrable absolute polynomial moments. The translation identity reads
+\begin{equation}\label{eq:shift}
+ D(s):=\int_{\R}(f_s(y)-g(y))\,dy
+       =s+\int_{\R}(f(y)-g(y))\,dy .
+\end{equation}
+For example when \(s>0\), integrate \(\PP(y-s<X\le y)\) by Tonelli to see that the change in the integral is \(s\); negative shifts follow by reversing them.
+
+\begin{lemma}\label{lem:asy}
+For any two such profiles and fixed translate \(s\),
+\begin{equation}\label{eq:asy}
+ \frac{I f_s(x)-I g(x)}{d x^{d-1}}\longrightarrow D(s)
+ \qquad (x\to+\infty).
+\end{equation}
+If \(g\) varies over a family satisfying common two-sided bounds, this convergence, in the sense of the error from its own integral \(D(s)\), is uniform over the family.
+\end{lemma}
+\begin{proof}
+After normalization the kernel multiplier is \((1+y/x)^{d-1}\) on \(y>-x\) and zero otherwise. When \(d\ge1\) it is bounded by \(C_d(1+y_+)^{d-1}\) for \(x\ge1\), apart from the immaterial endpoint, and tends pointwise to one. Dominated convergence gives the assertion. For \(0<d<1\), split the integral at \(y=-x/2\). On \(y\ge-x/2\) the multiplier is bounded by \(2^{1-d}\). On \(-x<y<-x/2\) the difference of tails is bounded by \(C e^{-c' x^d}\), while the integral of the multiplier there equals
+\[
+ x^{1-d}\int_0^{x/2}u^{d-1}\,du= C_d x .
+\]
+This contribution tends to zero, and the omitted integral of the unweighted difference on \(y<-x/2\) does likewise. The proof bounds the absolute errors by integrals against a common envelope and thus gives uniform convergence under the stated common bounds.
+\end{proof}
+
+Suppose \(f,g\) both solve \(F=TF\). Translation reverses its sign under the operator: directly from \eqref{eq:mean} or the integral,
+\begin{equation}\label{eq:reverse}
+ I f_s(x)=If(x+s),\qquad T f_s=f_{-s}.
+\end{equation}
+The operator is order reversing, since the kernel is nonnegative and \(P_k\) decreasing.
+
+By \eqref{eq:shift} choose \(t>0\) with \(D(-t)<0<D(t)\). Lemma \ref{lem:asy} and strict monotonicity of \(P_k\) give
+\begin{equation}\label{eq:squeeze}
+ f_{-t}(x)\le g(x)\le f_t(x)
+\end{equation}
+on the sufficiently positive tail, with strict inequalities there. On the sufficiently negative tail the integration region \(y\ge-x\) lies in that positive tail, so applying \(T\) gives \eqref{eq:squeeze} there as well. On the remaining compact interval \(g\) stays strictly between zero and one; increasing \(t\) makes \eqref{eq:squeeze} valid on all of \(\R\).
+
+Take the least such \(t\ge0\), attained by continuity. If \(t>0\), neither of the two inequalities is an identity on all of \(\R\), for an identical translate of a fixed point is sent to its opposite translate by \eqref{eq:reverse}, and unequal translates of a proper probability tail cannot be identical. Integrating the nonnegative gaps yields \(D(-t)<0<D(t)\). Both signs persist for some \(t_0<t\). Lemma \ref{lem:asy} gives \eqref{eq:squeeze} with \(t_0\) on the positive tail, then on the negative tail by order reversal as above. Independently the original signs for \(t\) give strict inequalities for \(t\) on the large positive tail. Since those strict gaps occur in the integration region of each \(IF(x)\), applying \(T\) shows that the bounds for \(t\) are strict at every real \(x\). The minimum gaps on any compact interval are then positive. Uniform continuity of \(f\) allows one to decrease the shift slightly on this compact interval; choosing the larger of this decreased shift and \(t_0\) produces a valid global bound with shift strictly less than \(t\). This contradiction proves \(t=0\) and uniqueness.
+
+The cutoff convergence in Theorem \ref{thm:cut} now follows: every sequence of cutoffs tending to infinity and any choices of fixed profiles has a subsequence converging pointwise to the same continuous limit \(f\), by the argument of Section \ref{sec:exist}. Hence the entire family converges pointwise. A finite grid and monotonicity give uniform convergence on compact intervals, and \eqref{eq:tails} gives uniform convergence on the whole line. For the entropy integral, on the negative side \(-F\log F\le1-F\), while on the positive side \(-F\log F\le C\sqrt F\), with \(0\log0=0\). The bounds in Lemma \ref{lem:tail} therefore provide an integrable envelope independent of \(\Lambda\). Dominated convergence proves the integral assertion. In particular for rank one the probability-tail cutoff limit has the desired entropy formula in every positive pseudo-dimension.
+
+\section{The fixed-law density and bivariate uniqueness}\label{sec:biv}
+Write \(u(x)=If(x)=\E(X+x)_+^d\). For \(a<b\), Tonelli's theorem applied to the elementary absolute-continuity formula for the positive power function gives
+\[
+ u(b)-u(a)=\int_a^b \E\big[d(X+x)^{d-1}
+                          \mathbf1_{\{X+x>0\}}\big]\,dx.
+\]
+The integrand is interpreted as zero when \(X+x\le0\). It is nonnegative and the integral is finite, even if \(d<1\); no differentiation of the singular kernel under its integral is needed. Thus \(u\) is locally absolutely continuous, as is \(f=P_k(u)\). Its density \(h=-f'\) has integral one, since \(f\) is continuous with the correct limits at infinity. Substituting the density into the last integral yields the identity
+\begin{equation}\label{eq:eigen}
+ h(x)=\chi_k(u(x))\,I h(x)\quad\text{for almost every }x,
+ \qquad
+ I h(x)=\int_{\R}K(x,y)h(y)\,dy,
+\end{equation}
+where
+\[
+ K(x,y)=
+ \begin{cases}
+ d(x+y)^{d-1},&x+y>0,\\
+ 0,&x+y\le0 .
+ \end{cases}
+\]
+This kernel is symmetric and nonnegative. In particular \(h>0\) almost everywhere because \(u\in(0,\infty)\) and unbounded upper support makes its derivative strictly positive wherever finite.
+
+Let \((X,Y)\) have any bivariate fixed law for \eqref{eq:rde} with common Poisson innovations and independent identically distributed paired marks \((X_i,Y_i)\). By scalar uniqueness both marginals have tail \(f\). Set
+\[
+ H(x)=\PP(X>x,Y>x),\qquad g(x)=f(x)-H(x).
+\]
+Then \(0\le g\le\min(f,1-f)\); continuity of \(g\) follows from continuity of the marginal tails, which bound joint-tail increments. For fixed \(x\) write \(u=If(x)>0\), \(b=Ig(x)\in[0,u]\). The common count of scores at most \(x\) in both coordinates has mean \(IH(x)=u-b\); each exclusive count has mean \(b\). These three counts are independent by Poisson marking and thinning. In consequence, writing \(C_t,U_t,V_t\) for independent Poisson variables with means \(u-t,t,t\), respectively, and
+\[
+ A_t=C_t+U_t,\qquad B_t=C_t+V_t,\qquad
+ J(t)=\PP(A_t<k,B_t<k),
+\]
+we have \(H(x)=J(b)\) and \(f(x)=J(0)=P_k(u)\).
+
+\begin{lemma}\label{lem:pivot}
+For fixed \(u>0\) and \(0<t<u\),
+\begin{equation}\label{eq:pivot}
+ J'(t)=-\PP(A_t=k-1,B_t=k-1).
+\end{equation}
+The magnitude on the right is strictly less than \(\chi_k(u)\).
+\end{lemma}
+\begin{proof}
+If \(Z\sim\Pois(\lambda)\) and \(\psi\) is bounded, direct differentiation of the Poisson series gives
+\(\frac d{d\lambda}\E\psi(Z)=\E[\psi(Z+1)-\psi(Z)]\).
+Apply this to the three independent Poisson means above, accounting for the negative derivative of the common mean. For \(\psi(a,b)=\mathbf1_{\{a<k,\ b<k\}}\), the combined increment is
+\[
+ \psi(a+1,b)+\psi(a,b+1)-\psi(a+1,b+1)-\psi(a,b)
+ =-\mathbf1_{\{a=b=k-1\}}.
+\]
+This proves \eqref{eq:pivot}. Its one-sided extensions at the endpoints follow by continuity of the Poisson laws. Since \(A_t\sim\Pois(u)\), the probability on the right is at most \(\chi_k(u)\). The event \(C_t=0,\ U_t=k-1,\ V_t\ge k\) has positive probability for \(0<t<u\), and is contained in the marginal pivotal event for \(A_t\) but not in the joint pivotal event. This yields the strict bound.
+\end{proof}
+
+Integrating \eqref{eq:pivot} from zero to \(b\) gives at every \(x\)
+\begin{equation}\label{eq:strict}
+ g(x)=\int_0^{Ig(x)}\PP(A_t=k-1,B_t=k-1)\,dt
+      \le\chi_k(u(x)) I g(x),
+\end{equation}
+strictly if \(Ig(x)>0\). The count distribution inside the integral has the fixed value \(u=u(x)\) of its marginal mean. For rank one the identity reduces to the familiar gap \(g=f(1-e^{-Ig})\); the joint pivotal formula treats all higher ranks without such an explicit simplification.
+
+The strict inequality must be tested against a finite positive mass. We have
+\begin{equation}\label{eq:ratio}
+ \sup_{u>0}\frac{\min(P_k(u),\,1-P_k(u))}{\chi_k(u)}<\infty.
+\end{equation}
+Indeed for \(u\ge1\) the ratio \(P_k/\chi_k\) is a finite sum of nonpositive powers of \(u\), with fixed coefficients. For \(0<u\le1\),
+\[
+ 1-P_k(u)=\int_0^u\chi_k(v)\,dv\le u^k/k!,
+ \qquad
+ \chi_k(u)\ge e^{-1}u^{k-1}/(k-1)! .
+\]
+The ratio is therefore bounded by \(eu/k\) in this range. It follows that
+\[
+ L:=\int_{\R}\frac{h(x)}{\chi_k(u(x))}\,g(x)\,dx<\infty
+\]
+because \(g\le\min(f,1-f)\) and \(\int h=1\). Multiply \eqref{eq:strict} by \(h/\chi_k(u)\) and integrate. The right-hand side is exactly \(L\):
+\begin{equation}\label{eq:balance}
+ \int_{\R} h(x)I g(x)\,dx
+ =\int_{\R} g(y)I h(y)\,dy
+ =\int_{\R}\frac{h(y)}{\chi_k(u(y))}\,g(y)\,dy .
+\end{equation}
+The first identity is Tonelli for the symmetric nonnegative kernel; the second is \eqref{eq:eigen}. In particular both integrals are finite, not an equality of infinities. Were \(g\) nonzero, its continuity would give an interval of positivity and hence \(Ig(x)>0\) for all sufficiently large positive \(x\). There \(h>0\) almost everywhere. Strictness in \eqref{eq:strict} would make the two finite sides of \eqref{eq:balance} unequal, a contradiction. Therefore \(g=0\). At every rational threshold \(x\), both events \(X>x\ge Y\) and \(Y>x\ge X\) have probability zero. Taking their countable union proves \(X=Y\) almost surely. This is bivariate uniqueness for all ranks and all \(d>0\).
+
+\section{Endogeny}
+For clarity we derive endogeny directly by conditional copying. On the countably branching rooted tree, assign at each vertex an independent Poisson innovation process of the stated intensity. At a finite depth take independent \(\mu\)-distributed boundary labels, independent of the preceding innovations, and compute the preceding labels by \eqref{eq:rde}. The fixed-law identity gives consistency across depths. Kolmogorov's extension theorem constructs the invariant recursive tree process on the countable vertex set; its child subtrees, including both labels and innovations, are independent copies of that process and independent of the root innovation. All of its recursive identities hold simultaneously almost surely.
+
+Condition the label field on the entire innovation field. All coordinates are standard Borel (a Poisson process can be encoded by its ordered atom sequence), so regular conditional laws exist. Take two independent copies of the labels under this conditional distribution, with the innovation field shared. Their root variables satisfy the bivariate recursion: the child subtrees are independent before conditioning, and disintegration of their product law over the corresponding independent innovation subtrees gives a product of conditional laws. Consequently the paired child labels, after integrating over the subtree innovations, are independent identically distributed pairs, independent also of the root innovation. The root marginals remain \(\mu\), and both recursive identities hold almost surely. Bivariate uniqueness therefore makes the conditional-copy root pair diagonal with probability one.
+
+If \(p_x\) denotes the conditional probability that the root exceeds a rational threshold \(x\), its conditional copies have disagreement probability \(2p_x(1-p_x)\). Their almost sure equality implies \(p_x\in\{0,1\}\) almost surely for all rational \(x\), and the conditional probability law of a real variable with this property is a point mass. Thus the root value is measurable with respect to the innovations, which is endogeny. The argument applies at each of the countably many vertices. This concludes the proof of Theorem \ref{thm:main}.
+
+\section{Global attraction modulo alternating shifts}\label{sec:dyn}
+We prove Theorem \ref{thm:attract} by strengthening the preceding translation comparison to a uniform comparison on a family of iterates.
+
+Let \(F_n=T^n F_0\) for the stated initial law. All iterates are well-defined probability tails. In fact each \(TF\) is a continuous probability tail by \eqref{eq:mean}; for any real \(a\) with \(\PP(Z>a)>p>0\),
+\[
+ I F(x)\ge p(x+a)_+^d.
+\]
+Thus \(TF(x)\le C e^{-c x^d}\) for \(x\ge0\) with suitably adjusted constants, and has finite positive moments of every order. This yields the same upper bound for subsequent iterates. Using the positive-side bound for \(F_1\) in the integral for \(IF_1(-x)\) as in Lemma \ref{lem:tail} gives the negative-side stretched-exponential bound for \(F_2\); likewise \(F_3\) has both such bounds. All \(F_n\) with \(n\ge2\) are strictly between zero and one at finite \(x\), because \(F_1\) is positive everywhere, and any finite positive-moment input gives a positive output tail everywhere.
+
+Apply Lemma \ref{lem:asy} to the difference between \(F_2\) and fixed translates of \(f\). Choosing sufficiently large shifts of opposite sign by \eqref{eq:shift} and then applying \(P_k\), we get upper and lower translating bounds on the positive tail of \(F_3\). For \(F_4\), use the same argument on \(F_3\) to get positive-tail bounds, and apply order reversal to the positive-tail bounds established for \(F_3\) to obtain negative-tail bounds. Increase the shifts on the remaining compact interval where \(F_4\in(0,1)\). There are thus finite \(a_0\le b_0\) with
+\[
+ f_{a_0}\le F_4\le f_{b_0}\quad\text{on }\R.
+\]
+The translates are strictly ordered in the parameter, since \(f\) has positive density almost everywhere. Define
+\[
+ E_n=T^{2n}F_4,\qquad
+ a_n=\max\{a:f_a\le E_n\},\qquad
+ b_n=\min\{b:E_n\le f_b\}.
+\]
+These extrema are finite and attained: the initial bounds propagate under the order-preserving \(T^2\), which fixes every translate, and the interior values of \(E_n\) bound the possible parameters on the other side; continuity yields attainment. Hence \(a_n\) increases to \(a\), and \(b_n\) decreases to \(b\), with \(a\le b\). The odd profiles \(TE_n\) obey the reversed translate bounds \(f_{-b_n}\le TE_n\le f_{-a_n}\). In particular all profiles of these two families have common two-sided stretched-exponential bounds. By Lemma \ref{lem:asy}, the normalized-integral comparison against any fixed translate is uniform over them.
+
+The even profiles are relatively compact in uniform topology. Indeed the tail bounds are uniform and the images of \(T\) of the bounded-shift families are equicontinuous on compact \(x\)-intervals: when \(d\le1\), the positive power function is globally \(d\)-H\"older, and when \(d>1\) its derivative on such an interval is bounded by \(C(1+Z_+^{d-1})\), of uniformly bounded expectation. Composition with \(P_k\) preserves equicontinuity; ignoring the single initial even profile does not affect relative compactness. Pass to a subsequence \(E_{n_j}\to E\) uniformly. Then \(f_a\le E\le f_b\). Dominated convergence for the defining integrals and the uniform compact equicontinuity and tail bounds also give \(TE_{n_j}\to TE\) and \(T^2E_{n_j}\to T^2E\) uniformly. Integrals of differences against fixed translates converge as well by the common stretched-exponential envelope.
+
+Suppose \(a<b\). We first treat \(E\ne f_b\). Since \(E\le f_b\), the integral gap \(\int(f_b-E)\) is positive. By \eqref{eq:shift} one may choose \(r<b\) with \(\int(f_r-E)>0\); the same integral with \(E_{n_j}\) in place of \(E\) is bounded below by a fixed positive number for large \(j\). The uniform form of Lemma \ref{lem:asy} gives \(If_r(x)>IE_{n_j}(x)\) for all sufficiently large positive \(x\), uniformly in those \(j\). Order reversal yields \(TE_{n_j}\ge f_{-r}\) on that positive tail, and hence
+\[
+ T^2E_{n_j}\le f_r
+ \quad\text{on the corresponding negative tail.}
+\]
+Set \(G=TE\). We have \(G\ge f_{-b}\), with strictness on the sufficiently positive tail, since \(f_b-E\) is nonnegative and positive on an interval and the kernel is positive on its intersection with the integration region for large \(x\). Therefore \(\int(G-f_{-b})>0\). Choose \(r'<b\) close enough that \(\int(G-f_{-r'})>0\). The uniform tail comparison applied now to \(TE_{n_j}\to G\) implies
+\[
+ T^2E_{n_j}\le f_{r'}
+ \quad\text{on a sufficiently positive tail, uniformly for large }j .
+\]
+Moreover \(T^2E<f_b\) at every real \(x\), since \(G-f_{-b}\) is nonnegative and strict on a full positive tail. On the compact interval remaining between the two tail regions, the strict gaps and uniform convergence \(T^2E_{n_j}\to T^2E\) permit a bound \(T^2E_{n_j}\le f_{r''}\) for some \(r''<b\) and large \(j\). Taking the largest of \(r,r',r''\) gives a global translating upper bound for \(E_{n_j+1}\) with parameter strictly less than \(b\), a contradiction.
+
+If \(E=f_b\), it differs from \(f_a\). The analogous lower-bound argument is as follows. Because \(\int(E-f_a)>0\), pick \(r>a\) with \(\int(E-f_r)>0\). Uniform comparison gives \(TE_{n_j}\le f_{-r}\) on a positive tail, so \(T^2E_{n_j}\ge f_r\) on the negative tail. Now \(G=TE\le f_{-a}\), strictly on the positive tail; hence \(\int(f_{-a}-G)>0\). Pick \(r'>a\) sufficiently close that \(\int(f_{-r'}-G)>0\). Uniform comparison gives \(T^2E_{n_j}\ge f_{r'}\) on the positive tail. Finally \(T^2E>f_a\) everywhere, so on the intervening compact interval \(T^2E_{n_j}\ge f_{r''}\) for some \(r''>a\) and large \(j\). The least of the three parameters is still greater than \(a\), contradicting the limit of the greatest global lower bounds. This proves \(a=b=s\).
+
+The translating squeeze now gives uniform convergence \(E_n\to f_s\) and \(TE_n\to f_{-s}\), using uniform continuity of \(f\) on \(\R\) and \eqref{eq:reverse}. The initial offset by four does not change parity. A common stretched-exponential tail envelope supplies uniform integrability of all positive moments for the iterates from the fourth onward. Equivalently, quantile coupling gives convergence with expected \(p\)-th power of distance tending to zero for every \(p>0\), by almost everywhere quantile convergence and uniform integrability; in particular the asserted \(p\)-Wasserstein convergence holds for \(p\ge1\). Finally if \(F_0\) is periodic under \(T\), there is a constant subsequence of its even iterates, so \(F_0=f_s\). Such translates are exactly the fixed points of \(T^2\), and an odd-period fixed law must have \(s=0\) by \eqref{eq:reverse}. This proves Theorem \ref{thm:attract}.
+
+\section*{Acknowledgment and use of AI}
+Generative AI substantially assisted the mathematical research, including derivation of the median and singular-tail estimates, development of the Poisson pivotal comparison, the shift-squeezing argument, checks, literature search, and manuscript drafting and revision. The author directed the research. This manuscript reports internally checked mathematical arguments, which have not been independently peer reviewed or formally verified in a proof assistant.
+
+\begin{thebibliography}{99}
+\bibitem{AB} D. J. Aldous and A. Bandyopadhyay,
+A survey of max-type recursive distributional equations,
+\emph{Ann. Appl. Probab.} \textbf{15} (2005), 1047--1110.
+\href{https://doi.org/10.1214/105051605000000142}{doi:10.1214/105051605000000142}.
+\bibitem{Bandy} A. Bandyopadhyay,
+Endogeny for the logistic recursive distributional equation,
+\emph{Z. Anal. Anwend.} \textbf{30} (2011), 237--251.
+\bibitem{DAG} M. D'Achille, M. Goldman, F. Grotto, F. Mattesini, and D. Trevisan,
+The mean-field limit of high-dimensional random Euclidean combinatorial optimization,
+preprint, \href{https://hexagonmath.org/2612.01782v1}{Hexagon:2612.01782v1} (2026).
+\bibitem{Khand} M. Khandwawala,
+Solutions to recursive distributional equations for the mean-field TSP and related problems,
+\href{https://arxiv.org/abs/1405.1316}{arXiv:1405.1316} (2014).
+\bibitem{KT} V. Kleptsyn and M. Triestino,
+Cut-off method for endogeny of recursive tree processes,
+\href{https://arxiv.org/abs/1610.06946}{arXiv:1610.06946} (2016).
+See the revision notice on \href{https://mtriestino.perso.math.cnrs.fr/works.html}{Triestino's publication page}.
+\bibitem{Lar} J. Larsson,
+The minimum perfect matching in pseudo-dimension \(0<q<1\),
+\emph{Combin. Probab. Comput.} \textbf{30} (2021), 374--397.
+\href{https://doi.org/10.1017/S0963548320000425}{doi:10.1017/S0963548320000425}.
+\bibitem{Murthy} J. Murthy,
+Endogeny for the \(k\)-min recursive distributional equation,
+IISc Centre for Networked Intelligence, public project description (2025--2026).
+\href{https://cni.iisc.ac.in/highlights/janakymurthy2025/}{Online description}.
+\bibitem{Salez} J. Salez,
+The M\'ezard--Parisi equation for matchings in pseudo-dimension \(d>1\),
+\emph{Electron. Commun. Probab.} \textbf{20} (2015), 1--7.
+\href{https://doi.org/10.1214/ECP.v20-3791}{doi:10.1214/ECP.v20-3791}.
+\bibitem{SS} J. Salez and D. Shah,
+Belief propagation: an asymptotically optimal algorithm for the random assignment problem,
+\emph{Math. Oper. Res.} \textbf{34} (2009), 468--480.
+\bibitem{Wast} J. W\"astlund,
+Replica symmetry of the minimum matching,
+\emph{Ann. of Math. (2)} \textbf{175} (2012), 1061--1091.
+\href{https://doi.org/10.4007/annals.2012.175.3.2}{doi:10.4007/annals.2012.175.3.2}.
+\end{thebibliography}
+\end{document}

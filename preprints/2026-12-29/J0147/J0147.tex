@@ -1,0 +1,302 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\calR}{\mathcal R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Poi}{\operatorname{Pois}}
+\newcommand{\ex}{\operatorname{Exp}}
+\title[Exponential extinction times on general graphs]{A uniform exponential lower bound for the contact process on general finite connected graphs}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60K35, 82C22, 05C80}
+\keywords{contact process, extinction time, metastability, graphical representation, tree, centroid}
+\begin{document}
+\begin{abstract}
+We prove that the contact process above the critical infection rate of the integer line, on any finite connected graph with $n\geq2$ vertices, has mean extinction time at least $\exp(cn)$ from full occupancy. The constant depends only on the infection rate, with no restriction on the maximum degree. This removes the logarithmic correction in the general-graph bound of Schapira and Valesin and gives the improvement proposed in their Remark 1.3. The result also implies a uniform positive probability of exponential-time survival from every nonempty initial configuration. Our proof groups the branches of a tree centroid by size and constructs robust directed graphical connections between large sets of branch crossings. The groups share the same recovery process at the centroid: independence is used only conditionally on that process, whose unusually dense configurations are accounted for by a Poisson large-deviation estimate. The remaining induction losses are summable across scales.
+\end{abstract}
+\maketitle
+
+\section{Introduction and preliminary estimates}
+The contact process on a finite undirected simple graph $G$ has recovery rate one at each vertex and infection rate $\lambda$ along each ordered adjacent pair. We use its Harris graphical representation: an independent rate-one Poisson process of recovery marks is attached to each vertex, and an independent rate-$\lambda$ Poisson process of directed arrows is attached to each oriented edge. A graphical path moves forward in time, jumps only along arrows in their direction, and does not pass through a recovery mark on a vertical segment. The configuration $\xi_t^A$, started from $A\subseteq V(G)$, comprises the vertices reachable at time $t$ by paths from $A\times\{0\}$. Write $\tau_G^A$ for its extinction time, and $\tau_G$ when $A=V(G)$. We fix $\lambda>\lambda_c(\Z)$ throughout.
+
+Mountford, Mourrat, Valesin and Yao \cite{MMVY} proved a uniform exponential lower bound on finite connected graphs with bounded degree. Schapira and Valesin \cite[Theorem 1.2]{SV} extended the result to arbitrary finite connected graphs, with $n$ in the exponent replaced by $n/(\log n)^{1+\eps}$ for any $\eps>0$. In Remark~1.3 of \cite{SV}, they anticipated an exponential bound without this correction. Their product estimate for the mean extinction times of disjoint subtrees loses a polynomial factor in the parent size for each component. As they point out in the introduction, a high-degree separating vertex surrounded by branches of disparate small sizes is a particularly problematic configuration.
+
+\begin{theorem}\label{thm:main}
+There exist constants $c,b>0$, depending only on $\lambda>\lambda_c(\Z)$, such that, for every finite connected simple graph $G$ with $n\geq2$ vertices,
+\begin{align}
+ \E\tau_G &\geq \exp(cn),\label{eq:mean}\\
+ \Pp(\tau_G\leq \exp(cn/2))&\leq \exp(-cn/2),\label{eq:tail}\\
+ \inf_{\varnothing\ne A\subseteq V(G)}\Pp(\tau_G^A>\exp(cn))&\geq b.\label{eq:initial}
+\end{align}
+\end{theorem}
+The exponent constant in the first and third inequalities may be decreased to a common value. We do not assert convergence of $n^{-1}\log\tau_G$ for arbitrary deterministic graph sequences. The known convergence of $\tau_G/\E\tau_G$ to a mean-one exponential law along all connected graph sequences of diverging size is due to \cite[Theorem 1.4]{SV}. The exponential-rate results on particular random graph sequences in \cite{SVrate} concern a different, more precise assertion. More recent work on locally convergent sparse random graphs also distinguishes the general lower bound from model-specific time scales; see \cite[p.~7]{LJM}. The threshold in Theorem~\ref{thm:main} cannot be lowered below $\lambda_c(\Z)$, since the class includes finite paths, for which subcritical mean extinction times grow only logarithmically.
+
+By deleting edges, we reduce the lower bounds to spanning trees. For a tree $T$ with $m$ vertices put
+\[
+ F(T)=\log\E\tau_T,\qquad C_*=1+2\lambda.
+\]
+We use three uniform estimates from \cite{SV}. First, for any graph, $\Pp(\tau_G\leq t)\leq t/\E\tau_G$; for a tree, $0\leq F(T)\leq C_*m$ (Lemma~2.3). Second, by Theorem~1.2 with $\eps=1$, there are $a,a'>0$ such that every tree of size $m\geq2$ satisfies
+\begin{equation}\label{eq:old}
+ F(T)\geq \frac{am}{(\log m)^2},\quad
+ \inf_{x\in T}\Pp\left(\tau_T^{\{x\}}>e^{a'm/(\log m)^2}\right)\geq a'.
+\end{equation}
+We may decrease $a'$ so that $a'\leq1$. Third, Proposition~2.7 gives, with $c_0>0$, the bound
+\begin{equation}\label{eq:singletoncoupling}
+ \Pp\bigl(\xi_t^A\ne\varnothing,\ \xi_t^A\ne\xi_t^{V(T)}\bigr)
+ \leq \exp\left(-c_0\left\lfloor\frac{t}{m(\log m)^3}\right\rfloor\right)
+\end{equation}
+for all nonempty $A\subseteq V(T)$, uniformly in trees of size $m\geq2$.
+
+For a deterministic interval $[u,v]$, let $R_T[u,v]$ mean that whenever there are internal paths $(x,u)\to(y,v)$ and $(z,u)\to(w,v)$, there is also an internal path $(x,u)\to(w,v)$. Thus any vertex at $u$ with at least one descendant at $v$ has all the descendants at $v$ of the fully occupied configuration at $u$. Time stationarity and a union bound over the initial vertex in \eqref{eq:singletoncoupling} give
+\begin{equation}\label{eq:rectangle}
+ \Pp(R_T[u,v]^c)\leq m\exp\left(-c_0\left\lfloor
+ \frac{v-u}{m(\log m)^3}\right\rfloor\right).
+\end{equation}
+All these estimates depend on $\lambda$ but not on the degrees. We use constants $c,C$ (occasionally indexed) that may change from one estimate to the next. We specify the order of constant selection in the induction.
+
+\section{Crossings through a common hub}\label{sec:hub}
+Consider a tree consisting of a vertex $o$ and $D$ disjoint rooted trees $T_i$, the root $v_i$ of each being adjacent to $o$. Suppose $s\leq m_i=|T_i|<2s$, with $s$ an integer sufficiently large depending only on $\lambda$. Set
+\[
+ M=\sum_{i=1}^D m_i,\qquad f_i=F(T_i),\qquad \eps_s=s^{-1/8}.
+\]
+We have $Ds\leq M<2Ds$. Let $r=\lceil\eps_sD\rceil$ and suppose $D$ is so large that $r\leq2\eps_s D$ and $r$ exceeds a fixed constant (to be chosen below). For large $s$ we also have $3r<D$.
+
+We work conditionally on the whole Poisson recovery schedule $\calR$ of $o$ on the deterministic interval used by the construction. Before examining other clocks, regard $\calR$ as fixed. All internal branch clocks and arrows incident to $o$ have their original laws conditional on $\calR$.
+
+Let $B=\lceil s^4\rceil$, $L=\lceil Ks/\eps_s\rceil$, where $K$ is a large constant depending only on $\lambda$, and set $H=B+L(2B+1)$. We take $s$ sufficiently large whenever necessary. In each interval $[kH,(k+1)H]$, the first $B$ units are reserved for joining; the remainder consists of $L$ trials, each comprising a left interval of length $B$, a central unit, and a right interval of length $B$.
+
+\subsection{Internal crossings and good branches}
+Call $i$ good for block $k$ if there is an internal crossing of $[kH,(k+2)H]$ in $T_i$, and $R_{T_i}$ holds on the joining interval and both length-$B$ intervals of all $L$ trials of block $k$. Denote the good indices by $G_k$. For each $i\in G_k$, select a crossing path $\gamma_{i,k}$ of the double-length interval. The path may be chosen in any way; the connections to be constructed will be valid for all such paths on the appropriate events.
+
+There is a constant $C$ such that
+\begin{equation}\label{eq:badbranch}
+ \Pp(i\notin G_k)\leq q_i:=CH e^{-f_i}.
+\end{equation}
+Indeed, extinction from full occupancy in time $2H$ has probability at most $2He^{-f_i}$. By \eqref{eq:rectangle}, each of the rectangular-event errors is bounded by
+\[2s\exp(-c s^3/(\log s)^3).\]
+Their sum over $2L+1$ intervals is $o(e^{-2C_*s})$ as $s\to\infty$, since $L$ is polynomially bounded in $s$. Use $f_i\leq2C_*s$ for absorption. By \eqref{eq:old}, $2q_i<1$ for all sufficiently large $s$. These events are independent across different branches and independent of the hub recovery process. No independence across overlapping blocks of the same branch is asserted.
+
+In particular,
+\begin{equation}\label{eq:intersection}
+ \Pp\bigl(|G_k\cap G_{k+1}|<3r\bigr)
+ \leq \exp\left(-\sum_i f_i+C(\eps_s M+D\log s)\right).
+\end{equation}
+On the event on the left, at least $D-3r$ distinct indices fail goodness in one of the two blocks. For any fixed set of exactly $D-3r$ indices, the probability of their failures is at most the product of their $2q_i$: we first take a union bound across the two blocks at an index, then use independent internal clocks across the indices. Summing over at most $2^D$ choices costs $D\log2$. The omitted $3r$ energies are at most $6C_*rs\leq12C_*\eps_s M$. Also $\log(2CH)\leq C\log s$. This proves \eqref{eq:intersection}.
+
+\subsection{A directed transfer in one trial}
+In a trial with central unit $[u,u+1]$, define a contact event in branch $i$ by the following requirements:
+\begin{itemize}
+\item some vertex at $u-B$ reaches $(v_i,u)$ internally;
+\item the root $v_i$ has no recovery during the central unit;
+\item $(v_i,u+1)$ reaches some vertex at $u+1+B$ internally.
+\end{itemize}
+The first and third events have probability at least $a'$ for $s$ large, by \eqref{eq:old} and the graphical time reversal which reverses the edge arrows. This reversal preserves their law since opposite ordered edges have equal rates. The three events use independent clocks or disjoint time intervals, so contact has probability at least $\rho=(a')^2e^{-1}>0$. The collection of contacts for all branches in a trial is independent, and their marks in different trials are independent. They have not been conditioned on the good sets.
+
+Fix two disjoint deterministic $r$-element index sets $A_1,A_2$. Except on an event of probability at most $C e^{-cr}$, each has at least $\rho r/2$ contacts, by a Chernoff bound for independent Bernoulli variables with success probabilities at least $\rho$. Condition on the internal marks in the trial. Given the contacts, the arrows from contact roots of $A_1$ to $o$ and the arrows from $o$ to contact roots of $A_2$ are independent Poisson streams, each of aggregate rate at least $\beta r$, where $\beta=\lambda\rho/2$.
+
+Suppose there are at most $N\leq\eta r$ marks of $\calR$ in the central unit, with $\eta>0$ a fixed small constant. Form an auxiliary two-state process at $o$, initially healthy, which is activated by the incoming arrows of the selected contacts from $A_1$ and is reset to healthy at each mark of $\calR$. With $N$ prescribed marks, the central unit is split into $N+1$ intervals. In each interval the time until the first incoming arrow, truncated at the interval end, is stochastically dominated by an $\ex(\beta r)$ variable; these waiting times are independent over the intervals. Thus the total healthy time $U$ is stochastically dominated by a sum of $N+1$ independent exponentials of rate $\beta r$. At exponential moment parameter $\beta r/2$,
+\begin{equation}\label{eq:gamma}
+ \Pp(U>1/2\mid\calR,\text{internal marks})
+ \leq 2^{N+1}e^{-\beta r/4}.
+\end{equation}
+Choose $\eta$ so that $\eta\log2<\beta/8$. For large $r$ this is at most $e^{-c r}$. Conditional on the occupied-time set of the auxiliary process, the outgoing stream towards $A_2$ is independent. If its occupied time is at least $1/2$, the probability of no outgoing arrow during this set is at most $e^{-\beta r/2}$. Combining these bounds with the contact-count tails, a trial with $N\leq\eta r$ fails to produce a path from an incoming contact root in $A_1$ via $o$ to an outgoing contact root in $A_2$ with probability at most $e^{-c_1r}$ conditional on $\calR$, for a uniform $c_1>0$ and all sufficiently large $r$.
+
+If additionally the corresponding branches belong to $G_k$, this transfer is a directed connection between their selected crossings. In fact, on the left interval the incoming branch's crossing and its contact path can be joined using its rectangular event. On the central unit its root is continuously available, and the path via $o$ does not cross a hub recovery mark, by the definition of the auxiliary process. On the right, the contact path and the rectangular event in the outgoing branch join the root to the selected crossing's right endpoint. In particular the conclusion does not require the hub to be infected before the trial.
+
+\subsection{Robust transfers and concatenation}\label{subsec:robust}
+Call the recovery schedule regular for block $k$ if it has at most $\eta rL/2$ marks in $[kH,(k+1)H]$. At least $L/2$ trials then have at most $\eta r$ marks in their central units. For fixed disjoint $r$-element sets $A_1,A_2$, failure of the transfer in every one of these trials has conditional probability at most $\exp(-c_1rL/2)$. This uses independence of all non-hub clocks in disjoint trial intervals, with the entire schedule $\calR$ fixed. The set of regular trials is deterministic given $\calR$.
+
+There are at most $4^D$ choices of the ordered pair of disjoint sets. Choose $K$ large enough, depending only on $\lambda$ and $C_*$, that for any prescribed fixed constant $K_*>C_*+2$,
+\begin{equation}\label{eq:robust}
+ 4^D e^{-c_1rL/2}\leq e^{-K_*M}.
+\end{equation}
+This is possible since $rL\geq KDs$, $M<2Ds$, and $s\geq1$. The choices $\eta,c_1$ and the lower threshold for $r$ did not depend on $K$. Call block $k$ robust if there is such a transfer for every pair of fixed disjoint $r$-element sets. The probability of nonrobustness, conditional on any schedule regular for the block, is at most $e^{-K_*M}$. Notice that the simultaneous event is obtained before selecting good branches: we now deduce, deterministically, that for any disjoint $r$-element subsets of $G_k$ it supplies a directed transfer between their crossings. There is no independence assertion concerning contact success conditional on goodness.
+
+Suppose successive good-set intersections have size at least $3r$, and each block is robust. At the beginning of the transfer part of block zero, all its good crossings are reachable from full occupancy at time zero. In any block, suppose at least $r$ good crossings are reachable at the start of the transfer part. All of those crossings can be followed to time $(k+1)H$. If $r$ other good crossings are not reachable at this end time, choose $r$ reachable input indices and $r$ unreachable output indices. They are disjoint, because the input crossings persist. The robust transfer occurs at a definite trial in their chronological order, and allows one of those input paths to reach an output crossing before the end of the block, a contradiction. Hence at most $r-1$ good crossings are unreachable at the end of the block.
+
+The intersection with the next good set contains at least $3r$ indices. At least $2r+1$ of those are reachable old crossings at time $(k+1)H$. The old and new crossings overlap throughout the next joining interval of length $B$, and the rectangular event for the next block permits each reachable old crossing in this intersection to join the corresponding new crossing. This proves propagation of at least $r$ reachable crossings at the start of every transfer part. All paths and joining times are forward in time.
+
+Let $n$ be an integer, large, with $n$ at least the total number of vertices in this hub tree, and assume in addition $s\leq\max(s_0,\lceil(\log n)^4\rceil)$ for some fixed $s_0$ (the application below uses this range). Set $t=n^3$ and $Q=\lceil2t/H\rceil$. We require intersections for consecutive blocks $0,\ldots,Q$ and robustness for those blocks. Their relevant intervals are contained in $[0,2t+3H]\subseteq[0,3t]$ for $n$ large, since $H$ is polynomial in $s$. The propagation proves a crossing of $[0,2t]$. There are at most $Cn^3$ relevant blocks. Summing \eqref{eq:intersection} and \eqref{eq:robust}, using $\sum_i f_i\leq C_*M$, yields, with $U$ now denoting the event that no class path spans $[0,2n^3]$, the conditional estimate
+\begin{equation}\label{eq:class}
+ \Pp(U\mid\calR)
+ \leq \exp\left(-\sum_i f_i+C(\eps_s M+D\log s+\log n)\right)
+\end{equation}
+whenever $\calR$ is regular for all the relevant blocks. Here goodness depends only on branch internals, hence \eqref{eq:intersection} remains valid conditional on $\calR$. Failure of this regularity entails at least $\eta rL/2\geq cM$ hub recovery marks in some deterministic interval of length $H=O(s^{6})$ (with constant allowed to depend on $K$). The coefficients in \eqref{eq:class} are determined by the above uniform estimates and $K$, and do not increase when the lower size cut-off $s_0$ is enlarged.
+
+\section{Small branches and the shared recovery schedule}\label{sec:centroid}
+The previous estimate is nearly additive in the branch log-lifetimes when $s$ is large. We first treat the smallest branches directly.
+
+\begin{lemma}\label{lem:star}
+Fix $s_0\geq2$. Suppose $D$ branches attached to a common hub have sizes smaller than $s_0$, with total mass $M_0$. Ignore all but their roots, producing a star. There are $b_0,\eta_0,c_t>0$ depending only on $\lambda$ such that, for all sufficiently large $D$, conditional on any hub recovery schedule with at most $\eta_0D$ marks in each of the $2n^3$ consecutive unit intervals, the probability of no star crossing from full occupancy through time $2n^3$ is at most
+\[
+ \exp(-c_tD+C\log n).
+\]
+If the schedule is not regular in this sense, some unit interval contains at least $(\eta_0/s_0)M_0$ recovery marks.
+\end{lemma}
+\begin{proof}
+Suppose at the beginning of one unit interval there are at least $b_0D$ infected leaves. Choose a deterministic subset of $\lfloor b_0D\rfloor$ of them given the past. By independence of the leaf recovery processes in the interval, except with probability $e^{-cD}$ at least $b_0e^{-1}D/4$ selected leaves have no recovery, and therefore provide continuous sources. Construct the same lower auxiliary hub process as in \eqref{eq:gamma}, using only incoming arrows from these recovery-free sources. The incoming rate is at least a fixed positive multiple of $D$. Choose $\eta_0$ small enough, after $b_0$ is chosen, that the auxiliary hub is active for at least half the interval except with probability $e^{-cD}$. This follows from the identical bound \eqref{eq:gamma} with the new rate and $N\leq\eta_0D$.
+
+Condition on this lower occupied-time set and on the source marks. Among the leaves outside the original source subset, recoveries and outgoing hub-to-leaf arrows are still independent. Each such leaf has probability at least
+\[
+ p_0=e^{-1}(1-e^{-\lambda/2})>0
+\]
+of having no recovery in the interval and receiving an arrow from the lower occupied hub. These events ensure infection at the end of the interval regardless of the initial state of the target. Choose $b_0<\min(1/4,p_0/4)$. A Chernoff bound yields at least $b_0D$ infected leaves at the end except with probability $e^{-cD}$. This one-step estimate is uniform in the past conditional on the fixed hub schedule, as all other clocks have fresh independent increments. Iteration from full occupancy and a union bound over $2n^3$ intervals give the claimed bound with a uniform $c_t>0$. Since $D\leq M_0<s_0D$, irregularity entails the asserted mark count.
+\end{proof}
+
+\subsection{Decomposing at a centroid}
+Let $T$ be an arbitrary tree of size $n$, and choose a centroid $o$, so every component $T_i$ of $T-o$ has size $m_i\leq n/2$. Each has a unique root adjacent to $o$. Put $f_i=F(T_i)$ and $L_n=\max(s_0,\lceil(\log n)^4\rceil)$. The fixed integer $s_0$ is chosen large enough that all the preceding large-$s$ estimates apply, and may be increased later. For $n$ sufficiently large the following decomposition is well defined.
+
+\begin{itemize}
+\item Each component of size at least $L_n$ is used as an isolated branch. Its probability of failing to cross $[0,2n^3]$ is at most $2n^3e^{-f_i}$.
+\item Components of sizes $s_0\leq m_i<L_n$ are grouped into classes $s\leq m_i<2s$, with $s=2^a s_0$ for nonnegative integers $a$.
+\item Components of sizes $m_i<s_0$ make the tiny class of Lemma~\ref{lem:star}.
+\end{itemize}
+The number of classes (including tiny, excluding isolated branches) is at most $J\leq C(1+\log\log n)$. Drop every class of total mass $M_j<n^{1/2}$. The dropped mass $d_n$ is at most $Jn^{1/2}=o(n)$. Each retained class has at least $n^{1/2}/(2L_n)$ branches. This grows faster than any fixed power of $\log n$, so uniformly for retained ordinary classes $r=\lceil s^{-1/8}D\rceil$ tends to infinity, $r\leq2s^{-1/8}D$, and $3r<D$ when $n$ is sufficiently large. The lower bound on $D$ also meets the tiny-star requirement.
+
+Use a virtual copy of the hub for each retained class, with its own branches' internal clocks and incident arrows, but give every copy exactly the \emph{same} original recovery schedule $\calR$ of $o$. Every graphical path in any such class projects to a graphical path in $T$. This holds because the presence or absence of a hub recovery mark is identical in the class and in $T$. The same is true of the restricted isolated branches. Conditional on $\calR$ on $[0,3n^3]$, all distinct classes are independent, with independence also of the restricted isolated branches, because all remaining clocks are disjoint. We are not replacing the actual recovery process by independent copies.
+
+For a retained ordinary class of mass $M_j$ containing $D_j$ components of scale $s$, set
+\begin{equation}\label{eq:aj}
+ a_j=\sum_{i\in j} f_i-C(s^{-1/8}M_j+D_j\log s+\log n).
+\end{equation}
+For the retained tiny class, if any, set $a_j=c_tD_j-C\log n$. On the schedules regular for class $j$, \eqref{eq:class} or Lemma~\ref{lem:star} gives conditional crossing-failure probability at most $e^{-a_j}$. There is a fixed constant $C_1$ such that $a_j\leq C_1M_j$ for every class; we do not need $a_j$ to be positive. The designation of a class as irregular depends only on the common recovery schedule.
+
+\subsection{The joint price of irregular classes}\label{subsec:irregular}
+For a fixed nonempty subset $S$ of retained classes, choose $j_*$ in $S$ of maximal mass $M_*$. If all classes in $S$ are irregular, then $j_*$ is irregular. By Section~\ref{sec:hub} and Lemma~\ref{lem:star}, this entails at least $b_*M_*$ hub recovery marks in one of at most $Cn^3$ deterministic intervals of length at most $C(\log n)^h$, for fixed $b_*>0$ and $h<\infty$. Here $b_*$ may depend on $s_0$ but not on $n$. These intervals are precisely the regularity tests for that class. The upper-tail estimate
+\[
+ \Pp(\Poi(u)\geq k)\leq(eu/k)^k\qquad(k>u)
+\]
+follows by the exponential Markov inequality. Since $M_*\geq n^{1/2}$ and $u\leq C(\log n)^h$, for all sufficiently large $n$ its logarithmic factor $\log(k/(eu))$ at $k=\lceil b_*M_*\rceil$ is at least $\tfrac14\log n$, after harmless adjustment for rounding. The union over the test intervals therefore gives an upper bound $\exp(-cM_*\log n)$ for irregularity of $j_*$, with $c>0$ uniform after $s_0$ is fixed. Using $\sum_{j\in S}M_j\leq JM_*$ and $J=O(1+\log\log n)$, for any fixed $C_2>C_1$ we conclude
+\begin{equation}\label{eq:irregular}
+ \Pp(\text{all classes in }S\text{ irregular})
+ \leq \exp\left(-C_2\sum_{j\in S} M_j\right)
+\end{equation}
+for all sufficiently large $n$. For $S=\varnothing$ the bound is interpreted as one. Crucially, it holds without independence of those irregularity events.
+
+\subsection{The crossing estimate for the full tree}
+If there is no full-tree path through $[0,2n^3]$, every retained class and every isolated branch must fail to cross. Split the common recovery schedules into their exact subsets $S$ of irregular retained classes. For each such schedule, independence of the remaining clocks bounds the product of regular-class failure probabilities by $\prod_{j\notin S}e^{-a_j}$, and we bound the other failure probabilities by one. The isolated branch probabilities have the independent product bound indicated above. Integrate over $\calR$ and bound the probability of the exact irregular subset by \eqref{eq:irregular}. Since $C_2M_j\geq a_j$, we obtain
+\begin{align}
+ \Pp(\tau_T\leq2n^3)
+ &\leq e^{-\sum_{\rm iso}(f_i-\log(2n^3))}
+ \sum_S e^{-\sum_{j\notin S}a_j-C_2\sum_{j\in S}M_j}\notag\\
+ &\leq e^{-A_n},\label{eq:treecross}
+\end{align}
+where
+\[
+ A_n=\sum_{\rm iso}(f_i-\log(2n^3))+\sum_{\rm retained}a_j-J\log2.
+\]
+The sum is over subsets of retained classes, of which there are at most $2^J$. The bound can exceed one if $A_n<0$, which causes no difficulty. Uniformly $A_n\leq C_3n$, by $f_i\leq C_*m_i$ and the upper bounds on $a_j$.
+
+\section{A summable centroid recursion}\label{sec:induction}
+First upgrade \eqref{eq:treecross} to a log-mean estimate, using the path-concatenation mechanism from \cite[proof of Proposition 2.9]{SV}. Put $t=n^3$ and let $E_k$ be the existence of some full-tree graphical path across $[kt,(k+2)t]$. By stationarity its failure probability is at most $e^{-A_n}$. Let $R_k=R_T[kt,(k+1)t]$. Its failure probability is at most
+\[
+ n\exp\left(-c_0\left\lfloor\frac{n^2}{(\log n)^3}\right\rfloor\right)\leq e^{-A_n}
+\]
+for sufficiently large $n$, because $A_n\leq C_3n$. If $E_0,\ldots,E_{q-1}$ and $R_1,\ldots,R_{q-1}$ hold, the crossing paths can be joined consecutively across the overlap intervals using the rectangular events. Full occupancy at time zero therefore reaches time $(q+1)t$. A union bound gives
+\begin{equation}\label{eq:qlife}
+ \Pp(\tau_T>(q+1)t)\geq 1-2q e^{-A_n}.
+\end{equation}
+If $e^{A_n}\geq8$, take $q=\lfloor e^{A_n}/8\rfloor$; then the probability is at least $3/4$ and $(q+1)t>e^{A_n}/8$. Consequently $F(T)\geq A_n-C$. The same statement holds for $A_n<\log8$ because $F(T)\geq0$.
+
+Insert \eqref{eq:aj} into this estimate. If $m_i\geq L_n$ then $\log n\leq m_i^{1/4}$, so the isolated-branch loss $\log(2n^3)$ is at most $Cm_i^{1/4}$. For an ordinary retained class of scale $s$, the per-class loss $s^{-1/8}M_j+D_j\log s$ is at most $C\sum_{i\in j}(m_i^{7/8}+\log m_i)$, since $s\leq m_i<2s$. Choose a coefficient $C_4$ such that
+\[
+ \phi(m)=C_4(m^{-1/8}+m^{-1}\log m)
+\]
+majorizes both kinds of loss per vertex for every $m\geq s_0$. The coefficient $C_4$ can be chosen depending only on $\lambda$ and the previously fixed $K$, independently of the lower cut-off $s_0$, because \eqref{eq:class}'s coefficients have this property. The tiny retained class receives at least $c_t M_t/s_0$ in mass credit, where $M_t$ is its total mass (zero if absent or dropped). Hence we have obtained the recursion
+\begin{equation}\label{eq:recursion}
+ F(T)\geq\sum_{\rm ordinary\ retained}(f_i-\phi(m_i)m_i)
+       +\frac{c_t}{s_0}M_t-C_5(1+\log\log n)\log n.
+\end{equation}
+Here ordinary retained includes isolated branches. The total mass of its branches together with $M_t$ is $n-1-d_n$, with $d_n\leq C_6 n^{1/2}(1+\log\log n)$. All constants in this recursion are uniform in the shape of $T$ once $\lambda$ and $s_0$ are fixed. In particular no desired exponential bound for a child tree was used to derive it; the inputs were the weaker bounds \eqref{eq:old} and \eqref{eq:rectangle}.
+
+We now complete the induction, exhibiting why the losses are summable and their constants do not invalidate the conclusion. Increase $s_0$ to a sufficiently large integer power of two that
+\begin{equation}\label{eq:phi}
+ \phi(m)\leq \frac{a}{2(\log m)^2}\qquad(m\geq s_0).
+\end{equation}
+This is possible because of the decay of $\phi$ and its coefficient's independence of $s_0$. Fix $s_0$ and all the constants from the crossing and recursion estimates thereafter. Choose a large dyadic $n_0=2^{j_0}\geq s_0$ and let
+\[
+ a_*=\min\left(1,\ \frac{c_t}{4s_0},\ \frac{a}{4(\log(2n_0))^2}\right)>0.
+\]
+For $s_0\leq m<n_0$, \eqref{eq:old} and \eqref{eq:phi} give $F(U)-\phi(m)m\geq2a_*m$ for every tree $U$ of size $m$. For $n_0\leq m<2n_0$, \eqref{eq:old} gives $F(U)\geq4a_*m$.
+
+Fix a constant $K_0$ and for integers $r\geq j_0$ define
+\[
+ \ell_r=K_0\bigl(2^{-r/8}+(r+1)2^{-r}+2^{-r/3}\bigr).
+\]
+Choose $K_0$, independently of $n_0$, sufficiently large that:
+\begin{enumerate}
+\item $\ell_r\geq2\phi(m)$ for $2^r\leq m<2^{r+1}$;
+\item for $n\geq2n_0$ with $R=\lfloor\log_2 n\rfloor$,
+\begin{equation}\label{eq:pay}
+ \frac{\ell_{R-1}}{4}n\geq
+ C_5(1+\log\log n)\log n
+ +a_*\bigl(1+C_6n^{1/2}(1+\log\log n)\bigr).
+\end{equation}
+\end{enumerate}
+The first follows by the dyadic bound on $\phi$; the second is possible because $a_*\leq1$, and the right hand side divided by $n$ is $O(n^{-1/3})$ as $n\to\infty$. The constants in this latter bound depend on $C_5,C_6$, now fixed. Increase $n_0$ if needed to reach this asymptotic range, to ensure \eqref{eq:recursion} holds for $n\geq n_0$, that the retained mass is at least $n/2$, and that
+\begin{equation}\label{eq:sum}
+ \sum_{r=j_0}^\infty\ell_r\leq a_*/2.
+\end{equation}
+Although $a_*$ depends on $n_0$, the last choice is possible: the sum for fixed $K_0$ decays as $O(n_0^{-1/8})$, whereas $a_*$ eventually decreases only as a positive constant times $(\log n_0)^{-2}$.
+
+For $n\geq n_0$ put
+\[
+ A(n)=a_*-\sum_{r=j_0}^{\lfloor\log_2 n\rfloor-1}\ell_r.
+\]
+Then $a_*/2\leq A(n)\leq a_*$. We prove by strong induction on $n$ that $F(T)\geq A(n)n$ for all trees of size $n\geq n_0$. The base $n_0\leq n<2n_0$ follows from the old bound just given. For larger $n$, choose the centroid as before. Every retained child of size $m\geq n_0$ has $m\leq n/2$, so $r=\lfloor\log_2 m\rfloor\leq R-1$ and
+\[
+ A(m)-A(n)=\sum_{j=r}^{R-1}\ell_j.
+\]
+By the induction hypothesis, subtracting the loss $\phi(m)m$ still credits the child at least $(A(n)+\ell_{R-1}/2)m$. Indeed if $r=R-1$ we spend at most half the sole increment; if $r<R-1$, spending half the first leaves the last increment intact. Children of ordinary size below $n_0$ get at least $2a_*m$, and the retained tiny class receives at least $4a_*$ per unit mass. These are both at least $A(n)+\ell_{R-1}/2$ per vertex, by \eqref{eq:sum}. Thus \eqref{eq:recursion} yields
+\begin{align*}
+ F(T)&\geq (A(n)+\ell_{R-1}/2)(n-1-d_n)
+      -C_5(1+\log\log n)\log n\\
+ &\geq A(n)n-A(n)(1+d_n)+\frac{\ell_{R-1}}4 n
+      -C_5(1+\log\log n)\log n\\
+ &\geq A(n)n,
+\end{align*}
+where the retained mass bound and \eqref{eq:pay} supply the last two inequalities. This proves $F(T)\geq(a_*/2)n$ for every $n\geq n_0$. For $2\leq n<n_0$ the uniform positive lower bound \eqref{eq:old} provides a common positive exponent constant. Monotonicity under adding edges then proves \eqref{eq:mean} for all finite connected graphs.
+
+\section{Probability bounds and initial configurations}
+The elementary extinction lower-tail estimate of \cite[Lemma 2.3]{SV} immediately implies \eqref{eq:tail} from \eqref{eq:mean}. We show the uniform bound \eqref{eq:initial} on a spanning tree $T$ started from one vertex $x$. Let again $t=n^3$. For large $n$, \eqref{eq:old} gives $\Pp(\xi_t^{\{x\}}\ne\varnothing)\geq a'$, uniformly, since its guaranteed survival time is eventually greater than $t$. By \eqref{eq:singletoncoupling}, on survival the configuration at time $t$ equals the fully occupied start's configuration except with probability $o(1)$. Coupled on the same graphical realization, equal configurations remain equal at all future times. Set $u=(a'/4)\E\tau_T$. By \eqref{eq:mean}, $t/\E\tau_T=o(1)$ uniformly and
+\[
+ \Pp(\tau_T\leq t+u)\leq a'/4+o(1).
+\]
+Subtracting both error events from the probability of singleton survival at $t$ yields $\Pp(\tau_T^{\{x\}}>t+u)\geq a'/2$ for all sufficiently large $n$. Since $u$ itself is at least exponential in $n$ with a fixed positive exponent, decrease $c$ to obtain \eqref{eq:initial} for large trees. The finitely many smaller sizes have a uniform positive survival probability up to $\exp(cn)$, for instance from the event of no recovery at $x$ in that time interval. Adding edges and enlarging the initial state can only increase survival, giving \eqref{eq:initial} in general. This completes the proof of Theorem~\ref{thm:main}.
+
+\section*{Acknowledgments and disclosure}
+AI-assisted mathematical research, proof development, internal checking and manuscript preparation substantially contributed to this work. The author gratefully acknowledges the graphical-coupling and product estimates of the earlier authors cited here. The new arguments are the grouped transfers conditional on the common hub recovery schedule, their irregular-subset estimate, and the resulting summable centroid recursion; the normalization limit and the earlier coupling bounds are not new claims of this paper. This version has not undergone external peer review or formal proof-assistant verification.
+
+\begin{thebibliography}{9}
+\bibitem{MMVY}
+T. Mountford, J.-C. Mourrat, D. Valesin and Q. Yao,
+\emph{Exponential extinction time of the contact process on finite graphs},
+Stochastic Process. Appl. \textbf{126} (2016), 1974--2013.
+\href{https://doi.org/10.1016/j.spa.2016.01.001}{doi:10.1016/j.spa.2016.01.001}.
+
+\bibitem{SV}
+B. Schapira and D. Valesin,
+\emph{Extinction time for the contact process on general graphs},
+Probab. Theory Related Fields \textbf{169} (2017), 871--899.
+\href{https://doi.org/10.1007/s00440-016-0742-0}{doi:10.1007/s00440-016-0742-0}.
+
+\bibitem{SVrate}
+B. Schapira and D. Valesin,
+\emph{Exponential rate for the contact process extinction time},
+Ann. Fac. Sci. Toulouse Math. (6) \textbf{30} (2021), 503--526.
+\href{https://doi.org/10.5802/afst.1683}{doi:10.5802/afst.1683}.
+\bibitem{LJM}
+L. L\"uchtrath, B. Jahnel and C. M\"onch,
+\emph{Phase transitions for contact processes on sparse random graphs via metastability and local limits}, WIAS Preprint No.~3199 (2025).
+\href{https://doi.org/10.20347/WIAS.PREPRINT.3199}{doi:10.20347/WIAS.PREPRINT.3199}.
+\end{thebibliography}
+\end{document}
