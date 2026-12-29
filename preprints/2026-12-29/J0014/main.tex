@@ -1,0 +1,394 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage{microtype}
+\hypersetup{pdftitle={Reconstructing Brownian occupation from angular occupation and hidden diffusion occupation from scalar local times},
+pdfauthor={Zhen Wang},pdfsubject={Probability theory; Brownian occupation and diffusion reconstruction},
+pdfkeywords={Brownian motion, occupation measure, local time, covariance, diffusion}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Torus}{\mathbb T}
+\newcommand{\M}{\mathcal M}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\filt}{\mathcal F}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\range}{range}
+\title[Reconstructing occupation from projected occupation]{Reconstructing Brownian occupation from angular occupation and hidden diffusion occupation from scalar local times}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{Primary 60J65, 60J55; Secondary 60H10, 60G44, 28A35}
+\keywords{Brownian motion, angular occupation measure, local time, spatial quadratic covariation, measurable reconstruction, stochastic volatility, carr\'e du champ}
+\begin{document}
+\begin{abstract}
+We prove that the occupation measure of Brownian motion started at the origin in dimension at least two is almost surely a Borel function of its radially projected occupation measure on the unit sphere. In particular, in the plane the angular occupation determines both the range and the terminal point at unit time, disproving the corresponding nonrecovery conjectures of Pemantle, Peres, Pitman and Yor. The main step is a pathwise spatial covariation identity for weighted angular occupation densities. Iterating this identity recovers every angularly resolved radial moment, which determines the entire spatial occupation. The identity holds along fixed dyadic grids simultaneously at all finite horizons, despite the singular angular clock at the origin. We also establish a reconstruction theorem for unordered observations of continuous It\^o processes under local coefficient bounds: one nondegenerate observed scalar combination suffices to recover the joint occupation with the full instantaneous covariance matrix. Iteration yields hidden-state occupation whenever the resulting carr\'e du champ observables separate states. These results concern occupation measures, without asserting recovery of chronological order.
+\end{abstract}
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+Let $W=(W_t)_{t\ge0}$ be standard Brownian motion in $\R^d$, with $W_0=0$, and write $R_t=|W_t|$. For $x\ne0$ put $\pi(x)=x/|x|$, with an arbitrary fixed value at zero. Consider the finite measures
+\begin{equation}\label{eq:initial}
+ \nu_t=\int_0^t\delta_{W_s}\,ds,\qquad
+ \mu_t=\int_0^t\delta_{\pi(W_s)}\,ds.
+\end{equation}
+At $t=1$ these are probability measures. The second is a pushforward of the first, so it apparently discards all radial information as well as time order.
+
+Pemantle, Peres, Pitman and Yor \cite{PPPY}, Theorem 1.2, showed that in dimensions $d\ge3$ the projected occupation $\mu_1$ determines the range of $W$ on $[0,1]$ and its endpoint $W_1$. Their argument also yields recovery of the parametrized path for $d\ge4$. Their Conjecture 1.3 asserts nonrecovery of the range from $\mu_1$ when $d=2$; the abstract of their article predicts nonrecovery even of the angular endpoint. At the same time, the remark following their Theorem 1.2 states that the unprojected planar occupation $\nu_1$ itself determines the planar range and endpoint. Thus the outstanding planar problem is to extract radial information from the angular measure.
+
+\begin{theorem}[Angular reconstruction]\label{thm:main}
+For each $d\ge2$ there exists a Borel map
+\[
+ \mathcal R_d:\M_+(S^{d-1})\longrightarrow\M_+(\R^d)
+\]
+such that, with probability one,
+\[
+ \mathcal R_d(\mu_t)=\nu_t\qquad\text{for every }0\le t<\infty.
+\]
+For every $t>0$, the same map applied to $\mu_t/t$ gives
+\begin{equation}\label{eq:normalized}
+ \mathcal R_d(\mu_t/t)=\frac1t\int_0^t\delta_{W_s/\sqrt{t}}\,ds
+\end{equation}
+on the same event.
+\end{theorem}
+Here $\M_+(E)$ denotes the finite positive Borel measures on a Polish space $E$, endowed with the weak Borel structure.
+
+\begin{corollary}\label{cor:PPPY}
+For planar Brownian motion, both $\range(W|_{[0,1]})$ and $W_1$ are almost surely Borel functions of $\mu_1$. In particular Conjecture 1.3 in \cite{PPPY}, and the nonrecovery prediction for the terminal direction in its abstract, are false.
+\end{corollary}
+
+The new planar input is a spatial covariation identity. Identify $S^1$ with $\Torus=\R/(2\pi\mathbb Z)$ and write $\theta_t$ for the angle modulo $2\pi$. For $j\ge0$ set
+\[
+ \mu_j(t,da)=\int_0^t R_s^{2j}\delta_{\theta_s}(da)\,ds.
+\]
+In the plane these measures have continuous densities $L_j(t,a)$ relative to angular arclength. If $I$ is an arc with dyadic endpoints, and $\mathcal D_n(I)$ is its subdivision on the grid of mesh $2\pi 2^{-n}$, the identity is
+\begin{equation}\label{eq:introidentity}
+ \lim_{n\to\infty}\sum_{J\in\mathcal D_n(I)}
+   \Delta_J L_i(t,\cdot)\,\Delta_J L_j(t,\cdot)
+ =4\mu_{i+j+1}(t,I),
+\end{equation}
+where $\Delta_J$ denotes the value at the right endpoint minus that at the left. The limit is almost sure, simultaneous in $i,j,I$ and uniform in $t$ on compact intervals. Hence $\mu_0$ gives $\mu_1$, then $\mu_2$, and so on by mixed covariations. The continuous-density result for $\mu_0$ was already available from Bass and Khoshnevisan \cite{BK}, Theorem 2.9, as noted in \cite{PPPY}. It is the iteration of weighted covariations and the ensuing moment inversion that supply the reconstruction here.
+
+A related operation is available for scalar observations of a general It\^o process with a continuous positive instantaneous bracket rate. Sections~\ref{sec:scalar}--\ref{sec:observability} prove that its unordered occupation determines the joint occupation with that hidden rate; when several processes are observed jointly, covariances with a nondegenerate anchor recover the full covariance matrix. This yields a criterion for reconstructing hidden diffusion occupations by iterating bracket observables.
+
+We use the standard normalization of continuous-semimartingale local time, so $\int f(a)L_t^a\,da=\int_0^t f(Y_s)\,d[Y]_s$. All grids below are deterministic. Our interpretation of covariation in the spatial variable is through increment sums, without assuming that the density is a spatial semimartingale. The stochastic-calculus inputs are classical Tanaka and occupation-density formulae, Burkholder--Davis--Gundy inequalities, and martingale orthogonality; see \cite{RY}.
+
+\section{The planar covariation identity}\label{sec:planar}
+
+Fix a finite deterministic $T$. Planar Brownian motion started at zero has $W_t\ne0$ for all $t>0$ almost surely: points are polar from nonzero starting points, applied after each positive rational time. On every $[\epsilon,T]$ the angular process has a continuous real lift and
+\begin{equation}\label{eq:angular}
+ d\theta_s=\frac{-W_s^2\,dW_s^1+W_s^1\,dW_s^2}{R_s^2},
+ \qquad d[\theta]_s=R_s^{-2}\,ds.
+\end{equation}
+We do not assume finite unweighted angular quadratic variation down to zero. We use angular stochastic integrals whose radial weights compensate for the singularity, setting the integrands in the Cartesian expression to zero at $W_s=0$.
+
+\begin{lemma}\label{lem:arcbound}
+For $q\ge0$ and integers $p\ge1$ there is $C=C(T,q,p)$ such that every arc $I\subset\Torus$ of length $h$ satisfies
+\[
+ \E\left(\int_0^T(1+R_s)^q\one_{\{\theta_s\in I\}}\,ds\right)^p\le Ch^p.
+\]
+\end{lemma}
+\begin{proof}
+For a Brownian motion starting at $x\in\R^2$, write $r=|x|$. The Gaussian transition density and $|y-x|\ge||y|-r|$ give, for $0<s\le T$ and $b\ge0$,
+\begin{align*}
+ \E_x[(1+R_s)^b\one_{\{\theta_s\in I\}}]
+ &\le \frac{h}{2\pi s}\int_0^\infty
+       \rho(1+\rho)^b e^{-(\rho-r)^2/(2s)}\,d\rho\\
+ &\le C(T,b)h s^{-1/2}(1+r)^{b+1}.
+\end{align*}
+For the second inequality substitute $z=(\rho-r)/\sqrt{s}$ and use
+$\rho(1+\rho)^b\le(1+r)^{b+1}(1+\sqrt{T}|z|)^{b+1}$.
+Expand the $p$th power into $p!$ times an ordered simplex integral. Starting at its last time, condition successively at the preceding time and apply the displayed estimate. Absorb each radial polynomial factor into the preceding weight. The first angle at time $s_1>0$ is uniform and independent of the radius, and every fixed radial moment is uniformly bounded for $s_1\le T$. The ordered integrand is thus bounded by
+$C h^p\prod_{k=2}^p(s_k-s_{k-1})^{-1/2}$.
+Its integral over $0<s_1<\cdots<s_p<T$ is finite, proving the result.
+\end{proof}
+
+\subsection{Weighted periodic Tanaka formula}
+Let $g(x)=x-x^2/(2\pi)$ for $0\le x\le2\pi$, extended periodically. Its distributional second derivative is $2\delta_0-1/\pi$ on the circle. Put $G_a(x)=g(x-a)$ and take any one-sided derivative at its corner. If $I=(a,a+h]$ is positively oriented, then away from its endpoints,
+\begin{equation}\label{eq:gdiff}
+ G_{a+h}'(x)-G_a'(x)=h/\pi-2\one_I(x),\quad
+ |G_{a+h}(x)-G_a(x)|\le h.
+\end{equation}
+Endpoints have zero angular bracket mass on $[\epsilon,T]$ by the occupation formula.
+
+Put $w_j(s)=R_s^{2j+2}$ for $j\ge0$. This is a polynomial in the Cartesian coordinates and $w_j(0)=0$. It\^o's formula gives
+\begin{equation}\label{eq:radial}
+ dw_j=2(j+1)R_s^{2j} W_s\cdot dW_s+2(j+1)^2R_s^{2j}\,ds.
+\end{equation}
+Its bracket with the lifted angle on $[\epsilon,T]$ vanishes by radial-angular orthogonality.
+
+The circular local time $\ell^a(\epsilon,t)$ of the angle is the sum of the ordinary local times of a lift at $a+2\pi k$. Away from zero the angle is a continuous local martingale with finite bracket, and has jointly continuous local times by time change. The sum is locally finite. Define
+$L_j^\epsilon(t,a)=\int_\epsilon^t w_j(s)\,d_s\ell^a(\epsilon,s)$.
+This is continuous in $(t,a)$ by uniform step approximation of the continuous time weight and boundedness of the circular local times. The occupation formula and \eqref{eq:angular} show that it is the angular density of $\int_\epsilon^t R_s^{2j}\delta_{\theta_s}\,ds$.
+
+Tanaka's formula for $G_a$, followed by the product formula with $w_j$, gives
+\begin{align}
+ L_j^\epsilon(t,a)
+ ={}&w_j(t)G_a(\theta_t)-w_j(\epsilon)G_a(\theta_\epsilon)
+       -\int_\epsilon^t w_j(s)G'_a(\theta_s)\,d\theta_s\notag\\
+ &-\int_\epsilon^t G_a(\theta_s)\,dw_j(s)
+       +\frac1{2\pi}\int_\epsilon^t R_s^{2j}\,ds.\label{eq:tanaka}
+\end{align}
+All integrals extend to zero. In particular the angular integral has bracket bounded by a constant times $\int_0^T R_s^{4j+2}\,ds$; the radial integral is controlled by \eqref{eq:radial}. All these estimates have moments of every finite order, using the moments of $\sup_{s\le T}R_s$. For each deterministic $a$ define $L_j(t,a)$ by the right side with lower limit zero and initial term omitted. BDG, boundedness of $G_a,G'_a$, and continuity at zero yield convergence $L_j^\epsilon(\cdot,a)\to L_j(\cdot,a)$ in every finite $L^{2p}$ of the supremum norm on $[0,T]$, uniformly in deterministic $a$; the truncated process is extended by zero before $\epsilon$.
+
+\begin{lemma}\label{lem:decomp}
+There are jointly continuous versions of $L_j(t,a)$ which are the densities of $\mu_j(t,da)$ for all $t\le T$ almost surely. For each deterministic arc $I=(a,a+h]$ the increment is
+\begin{equation}\label{eq:decomp}
+ L_j(t,a+h)-L_j(t,a)=2M_{j,I}(t)+E_{j,I}(t),\quad
+ M_{j,I}(t)=\int_0^t w_j(s)\one_I(\theta_s)\,d\theta_s,
+\end{equation}
+and for integers $p\ge1$,
+\begin{equation}\label{eq:errors}
+ \E\sup_{t\le T}|E_{j,I}(t)|^{2p}\le C h^{2p},\qquad
+ \E\sup_{t\le T}|M_{j,I}(t)|^{2p}\le C h^p.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Subtract the two zero-limit formulas \eqref{eq:tanaka}. By \eqref{eq:gdiff} the angular-integral difference gives $2M_{j,I}$ and the error $-(h/\pi)\int_0^t w_j\,d\theta$. The endpoint and $dw_j$ integral differences have factors bounded by $h$; the final integral in \eqref{eq:tanaka} cancels. The first bound follows from BDG and \eqref{eq:radial}. For the second use
+$[M_{j,I}]_T=\int_0^T R_s^{4j+2}\one_I(\theta_s)\,ds$
+and Lemma~\ref{lem:arcbound}.
+
+Thus the spatial increments of $L_j(\cdot,a)$ have $2p$th moment in $C([0,T])$ at most $Ch^p$. On dyadic grids, the probability that a nearest-neighbor increment exceeds $2^{-n\kappa}$ is at most $C2^{-n(p-1-2p\kappa)}$ after a union bound. For $0<\kappa<(p-1)/(2p)$ this is summable, so dyadic chaining gives a continuous extension; $L^{2p}$ continuity identifies it at every deterministic $a$. Hence the version is jointly continuous.
+
+Uniform expected $L^2$ convergence of $L_j^\epsilon(t,a)$ at deterministic angles implies expected $L^1(da)$ convergence for fixed $t$. Integrate against continuous angular tests and pass to the limit in the truncated occupation identity. A countable dense family of tests and rational times, then joint continuity, gives the density identity for all $t$. Countably many weights and integer horizons can be taken simultaneously; versions on overlapping horizons agree by continuity.
+\end{proof}
+
+\subsection{Dyadic covariation uniformly in time}
+Use the grids $\{2\pi k2^{-n}:0\le k<2^n\}$; at $2\pi$ use the periodic value.
+
+\begin{proposition}\label{prop:circleqv}
+Identity \eqref{eq:introidentity} holds simultaneously for all $i,j\ge0$ and arcs $I$ with dyadic endpoints, almost surely uniformly for $0\le t\le T$.
+\end{proposition}
+\begin{proof}
+First take $i=j$. Write $M_J=M_{j,J}$ and $E_J=E_{j,J}$ in \eqref{eq:decomp}, for the cells of $\mathcal D_n(I)$, of mesh $h=2\pi2^{-n}$. The martingales for different cells have disjoint angular indicators, hence $[M_J,M_{J'}]=0$ when $J\ne J'$. Their square-defect martingales $D_J=M_J^2-[M_J]=2\int M_J\,dM_J$ are square integrable and pairwise strongly orthogonal. By BDG and Lemma~\ref{lem:arcbound},
+$\E|D_J(T)|^2\le C\E([M_J]_T^2)\le C|J|^2$.
+Doob's inequality gives
+\begin{equation}\label{eq:doobcircle}
+ \E\sup_{t\le T}\left|\sum_J D_J(t)\right|^2
+ \le C\sum_J |J|^2\le Ch.
+\end{equation}
+Also $\E\sum_J\sup_{t\le T}|E_J(t)|^2\le Ch$. Markov and Borel--Cantelli make both errors tend to zero almost surely, since the dyadic bounds are summable. Now
+$\sum_J[M_J]_t=\mu_{2j+1}(t,I)$; hence $\sum_J M_J(t)^2$ is bounded uniformly over $t$ along the grids. Cauchy--Schwarz controls the mixed errors in \eqref{eq:decomp}, giving
+\[
+ \sum_J(\Delta_J L_j(t,\cdot))^2\longrightarrow4\mu_{2j+1}(t,I)
+\]
+uniformly in time almost surely. The same estimates hold for $w_i+w_j$ by linearity and the polynomial moment bounds. Its main martingale bracket is $\int_0^t(w_i+w_j)^2R_s^{-2}\one_I(\theta_s)\,ds$. Polarization gives \eqref{eq:introidentity}. Intersect over the countably many weights, arcs and positive integer horizons.
+\end{proof}
+
+\section{Reconstruction from angular occupation}\label{sec:reconstruction}
+
+\subsection{Borel inversion}
+For a Polish space $E$, $\M_+(E)$ is standard Borel and $\eta\mapsto\eta(B)$ is Borel for Borel $B$. A countable determining collection gives a Borel injective coordinate map and therefore a Borel inverse on its image by the Lusin--Souslin theorem \cite{Kechris}. We use dyadic arcs, including the whole circle, or bounded dyadic intervals exhausting $\R$. A continuous density at a fixed point is recovered through shrinking symmetric interval or arc averages. Such pointwise evaluations are Borel functions, with a default if the limit does not exist.
+
+Similarly, for a compact metric $K$, on the Borel class of finite measures $\Lambda$ supported in some $K\times[0,m]$, $m<\infty$, the map
+\begin{equation}\label{eq:mommap}
+ \Lambda\longmapsto
+ \left(\int_{K\times[0,\infty)} u^j\delta_z\,\Lambda(dz,du)\right)_{j=0}^\infty
+\end{equation}
+is Borel and injective. Indeed any two such measures lie in a common compact product, where the algebra generated by continuous functions of $z$ and powers of $u$ is dense by Stone--Weierstrass. Thus the map has a Borel inverse on its image. The same argument works when $K$ ranges over a countable compact exhaustion. All inverses and limits below are assigned a fixed default measure on their invalid inputs.
+
+\subsection{Planar reconstruction}
+From the observed measure $\mu_0(t,\cdot)$ recover its density at dyadic points. The square-variation limits in Proposition~\ref{prop:circleqv}, divided by four, yield the dyadic arc masses of $\mu_1(t,\cdot)$. These reconstruct the finite measure by Borel inversion. Inductively recover the density of $\mu_j$ and then use
+\begin{equation}\label{eq:recursion}
+ \mu_{j+1}(t,I)=\frac14\lim_{n\to\infty}
+ \sum_{J\in\mathcal D_n(I)}\Delta_J L_0(t,\cdot)\,\Delta_J L_j(t,\cdot).
+\end{equation}
+All operations are Borel, and Proposition~\ref{prop:circleqv} guarantees that every step is correct at every horizon on one event of probability one.
+
+Apply \eqref{eq:mommap} to
+$\Lambda_t=\int_0^t\delta_{(\theta_s,R_s^2)}\,ds$.
+Its moment measures are the recovered $\mu_j(t,\cdot)$ and its support is compact by continuity of $W$. Push the reconstructed $\Lambda_t$ forward under $(a,u)\mapsto\sqrt u(\cos a,\sin a)$ to obtain $\nu_t$. This proves the unnormalized planar case of Theorem~\ref{thm:main}, with the zero input giving the zero measure.
+
+For $t>0$, start instead with $\mu_0(t,\cdot)/t$. Density evaluation is linear and the covariation limit is bilinear, so \eqref{eq:recursion} now yields $\mu_j(t,\cdot)/t^{j+1}$. These are the moment measures of
+$\frac1t\int_0^t\delta_{(\theta_s,R_s^2/t)}\,ds$.
+This proves \eqref{eq:normalized} by the same inversion. Both assertions hold simultaneously at all finite horizons including random ones. The normalized observation alone does not in general encode absolute time: for an independent random horizon, Brownian scaling implies that its conditional law given the horizon is constant.
+
+To prove Corollary~\ref{cor:PPPY}, note that $\supp\nu_1=\range(W|_{[0,1]})$. Every neighborhood of a visited point is charged by positive time because of path continuity, including at endpoints. The support map on nonzero compactly supported measures is Borel into the space of nonempty compact sets, by testing whether the support meets each open set. The endpoint follows from the planar full-occupation recovery assertion in the remark following Theorem 1.2 of \cite{PPPY}; their Section 5 explains that the cut-time and cut-point facts (2) and (3) there suffice in dimension two. No new cut-point theorem is needed. Since $W_1\ne0$ almost surely, its direction is recovered as well. The conditional endpoint law given $\mu_1$ is thus a point mass. This is consistent with the single-set conditioning identity in \cite{PPPY}, Equation (1.2), which conditions only on the number $\mu_1(A)$ rather than on the entire measure.
+
+\subsection{Higher dimensions}
+For every unit vector $v$ of a fixed countable dense set, choose an orthonormal pair with first vector $v$, and let $P:\R^d\to\R^2$ be the corresponding coordinate projection. The process $PW$ is standard planar Brownian motion. Its angular occupation is the pushforward of $\mu_t$ by $z\mapsto Pz/|Pz|$, with arbitrary values at $Pz=0$; those directions are uncharged because $PW_s\ne0$ for all $s>0$ almost surely. On the common event for these countably many projections, the planar reconstruction gives the full occupation of $PW$, and thus the scalar projection of $\nu_t$ along $v$, at every horizon.
+
+All these scalar projections determine $\nu_t$ by continuity and uniqueness of characteristic functions of finite measures. The map sending a finite measure to this family of projections is Borel injective, hence admits a Borel inverse. This constructs $\mathcal R_d$ and proves Theorem~\ref{thm:main} in all dimensions, also for normalized occupations. In dimensions $d\ge3$ the range and endpoint were already known to be recoverable; for $d\ge4$ even the parametrized path was known to be recoverable \cite{PPPY}. We do not claim recovery of the parametrized path in dimensions two or three.
+
+\section{Weighted scalar occupation and hidden rates}\label{sec:scalar}
+
+When a scalar observation has a continuous positive instantaneous bracket rate, an ordinary Tanaka argument yields an analogous identity. Let
+\[
+ Y_t=Y_0+\int_0^t b_s\,ds+M_t,\qquad d[M]_t=a_t\,dt
+\]
+be a real continuous It\^o semimartingale, with nonnegative continuous It\^o process $a$. In this section locally bounded coefficients mean that a finite collection of processes admits increasing stopping localizations with deterministic bounds on drift and martingale bracket rates, exhausting any finite horizon almost surely. To treat positivity of $a$, also stop before it drops below a deterministic positive threshold; on each finite interval on which $a$ stays positive, we require that some such localization leave the whole interval unchanged. For smooth nonexplosive diffusions these coefficient bounds follow by stopping on compact sets.
+
+Let $U,V$ be continuous It\^o weights with locally bounded coefficients. Work under a stopped localization with deterministic bounds, including $a\ge c>0$ before $\tau\le T$ and bounded weights. Write
+\[
+ \ell_U(t,y)=\int_0^{t\wedge\tau}U_s\,d_s L_s^y(Y),
+\]
+where $L^y(Y)$ is the usual local time. By the occupation formula and the lower bound on $a$ before the stop, the time spent at any level is zero, simultaneously in levels. The possible spatial jumps of local time, twice the drift measure of the level, therefore vanish. The standard right-continuous space, continuous-time local time version is then jointly continuous \cite[Chapter VI]{RY}. Uniform approximation of $U$ by step functions in time proves continuity of $\ell_U$ and the weighted occupation formula
+\[
+ \int f(y)\ell_U(t,y)\,dy=\int_0^{t\wedge\tau} f(Y_s)U_s a_s\,ds.
+\]
+
+\begin{proposition}[Weighted scalar covariation]\label{prop:scalarcov}
+Under the stated stopped bounds, for a bounded interval $I$ having dyadic endpoints, let $\mathcal P_n(I)$ be its subdivision along the grid $2^{-n}\mathbb Z$. Then
+\begin{equation}\label{eq:gencov}
+ \sum_{J\in\mathcal P_n(I)}\Delta_J\ell_U(t,\cdot)\Delta_J\ell_V(t,\cdot)
+ \longrightarrow 4\int_0^{t\wedge\tau}U_sV_sa_s\one_I(Y_s)\,ds
+\end{equation}
+almost surely uniformly for $0\le t\le T$. By localization the same identity holds at every finite horizon on which the original scalar observation remains strictly nondegenerate.
+\end{proposition}
+\begin{proof}
+Let $t_J=\int_0^\tau\one_J(Y_s)\,ds$. For deterministic $r\le T$, the occupation formula and conditional Tanaka estimate yield
+\begin{align}
+ \E\left[\int_{r\wedge\tau}^\tau\one_J(Y_s)\,ds\mid\filt_r\right]
+ &\le c^{-1}\int_J\E[L_\tau^y-L_{r\wedge\tau}^y\mid\filt_r]\,dy
+ \le C|J|.\label{eq:conditional}
+\end{align}
+Indeed, on $\{\tau>r\}$, Tanaka applied to $|Y-y|$ bounds the expected local-time increment by $\E[|Y_\tau-Y_r|\mid\filt_r]$ plus the conditional expected total drift, both deterministically bounded by conditional Cauchy--Schwarz and the coefficient bounds. The stochastic integral has zero conditional mean. On $\{\tau\le r\}$ the increment is zero. Iterating \eqref{eq:conditional} on ordered time integrals gives
+$\E t_J^p\le p!(C|J|)^p$. In particular $\sum_{J\in\mathcal P_n(I)}\E t_J^2\le C_I2^{-n}$.
+
+For $J=(r_1,r_2]$ define $A_J^U(t)=\int_0^{t\wedge\tau}U_s\one_J(Y_s)\,dM_s$. The Tanaka product formula gives
+\begin{align*}
+ \ell_U(t,y)={}&2U_{t\wedge\tau}(Y_{t\wedge\tau}-y)_+
+ -2U_0(Y_0-y)_+\\
+ &-2\int_0^{t\wedge\tau}(Y_s-y)_+\,dU_s
+ -2\int_0^{t\wedge\tau}U_s\one_{\{Y_s>y\}}\,dY_s\\
+ &-2\int_0^{t\wedge\tau}\one_{\{Y_s>y\}}\,d[U,Y]_s.
+\end{align*}
+Subtract at the cell endpoints to obtain
+$\Delta_J\ell_U(t,\cdot)=2A_J^U(t)+F_J^U(t)$.
+Writing $\delta=2^{-n}$, the difference of positive parts is bounded by $\delta$, and consequently the endpoint and $dU$ errors have expected squared time supremum bounded by $C\delta^2$ by BDG and the stopped bounds. The other two finite-variation cell errors are bounded by $Ct_J$, since the cross bracket density is bounded by the Cauchy--Schwarz inequality for bracket rates. Therefore
+\begin{equation}\label{eq:scalarerr}
+ \E\sum_J\sup_{t\le T}|F_J^U(t)|^2
+ \le C\sum_J(\delta^2+\E t_J^2)\le C_I\delta .
+\end{equation}
+Across different cells the martingales $A_J^U$ have zero cross bracket, and $[A_J^U]_T\le Ct_J$. Their square-defect martingales are pairwise orthogonal, as in the proof of Proposition~\ref{prop:circleqv}. By BDG and Doob,
+\[
+ \E\sup_{t\le T}\left|\sum_J((A_J^U(t))^2-[A_J^U]_t)\right|^2
+ \le C\sum_J\E t_J^2\le C_I\delta.
+\]
+Summability, Borel--Cantelli and Cauchy--Schwarz prove \eqref{eq:gencov} for $U=V$, since $\sum_J[A_J^U]_t=\int_0^{t\wedge\tau}U_s^2a_s\one_I(Y_s)\,ds$. Apply this also to $U+V$ and polarize. Intersect the full-probability events for dyadic intervals, integer horizons, localizations and any prescribed countable family of weights. A finite horizon with the stated positivity and locally bounded coefficients is unchanged by a sufficiently large localization.
+\end{proof}
+
+\begin{theorem}[Hidden scalar rate]\label{thm:scalar}
+Under these local boundedness assumptions, on the event that $a_s>0$ for all $0\le s\le t$, the sole observation $\eta_0(t)=\int_0^t\delta_{Y_s}\,ds$ determines the joint occupation $\int_0^t\delta_{(Y_s,a_s)}\,ds$ by a Borel map. This map can be chosen independently of the process law and is correct almost surely simultaneously at all finite horizons satisfying positivity.
+\end{theorem}
+\begin{proof}
+For $j\ge0$ let $\eta_j(t,dy)=\int_0^t a_s^{-j}\delta_{Y_s}(dy)\,ds$. On a positive stopped interval the weight $a^{-j-1}$ is It\^o with bounded coefficients, and its weighted local time is the density $l_j$ of $\eta_j$. Proposition~\ref{prop:scalarcov} with $U=a^{-j-1}$ and $V=a^{-1}$ gives
+\[
+ \lim_{n\to\infty}\sum_{J\in\mathcal P_n(I)}\Delta_J l_j\,\Delta_J l_0
+ =4\eta_{j+1}(t,I).
+\]
+The deterministic Borel recursion described for the circle applies on the dyadic real-line intervals with exhaustion. Thus all $\eta_j$ are recovered. The measure $\int_0^t\delta_{(Y_s,a_s^{-1})}\,ds$ is supported in some compact rectangle, since $Y$ is continuous and $a$ has positive minimum on the interval. Its moment measures in the second coordinate are exactly the $\eta_j$. Moment inversion as in \eqref{eq:mommap} is Borel on the countable union of compact support classes. Push forward by $(y,u)\mapsto(y,1/u)$ on $u>0$. The map has arbitrary default values elsewhere, and is correct on the event stated. No unknown process-law parameter or law-dependent subsequence is used.
+\end{proof}
+
+\begin{remark}
+For fixed deterministic horizons a weaker coefficient assumption suffices for law-specific measurable reconstruction. Suppose $Y=Y_0+\int b_s\,ds+M$ with $\int_0^t|b_s|\,ds<\infty$ and $d[M]=a_s\,ds$, where $a$ is any strictly positive continuous semimartingale. Localize on deterministic bounds for $a,a^{-1}$ and the weights, their cumulative variations and brackets, the cumulative absolute drift and the total variations of cross brackets. These have finite values on compact horizons. In the Tanaka increment formula, endpoint and $dU,dV$ errors still have squared-sum estimates of order $\delta$ by the bounded cumulative characteristics. The remaining finite-variation errors are controlled by cell masses of the pushforwards under $Y$ of the total variation measures of the drift and cross brackets. Those time measures are absolutely continuous in $ds$ (the cross brackets by Cauchy--Schwarz for bracket measures and $d[Y]=a_s\,ds$). Their spatial pushforwards have no atoms, because time occupation is nonatomic. The sums of squared cell masses tend to zero, almost surely and in expectation by bounded total mass. Similarly $\sum_J t_J^2\to0$ almost surely and in expectation. The square-defect argument and polarization thus give \eqref{eq:gencov} in probability at the fixed horizon. Removing localization and taking deterministic almost-sure subsequences for the given process law, for the countably many weights and intervals, gives the same moment recursion and recovery. This weaker-assumption argument does not assert the universal all-horizon dyadic convergence of Proposition~\ref{prop:scalarcov}.
+\end{remark}
+
+\section{Joint recovery with additional observed coordinates}\label{sec:vector}
+
+Let $Z=(Z^1,\ldots,Z^m)$ be a continuous It\^o vector with locally bounded coefficients. Its observed joint occupation is $\lambda_Z(t)=\int_0^t\delta_{Z_s}\,ds$.
+
+\begin{lemma}[Retaining the observed coordinates]\label{lem:joint}
+Suppose $Y=h(Z)$ for a specified smooth real function $h$, and the instantaneous bracket rate $a$ of $Y$ is continuous It\^o with locally bounded coefficients. On each finite horizon where $a$ remains strictly positive, $\lambda_Z(t)$ determines the joint occupation of $(Z,a)$ by a deterministic Borel map, simultaneously almost surely.
+\end{lemma}
+\begin{proof}
+For nonnegative bounded smooth $\phi$ on $\R^m$, set
+\[
+ \eta_{j,\phi}(t,dy)=\int_0^t\phi(Z_s)a_s^{-j}\delta_{h(Z_s)}(dy)\,ds.
+\]
+The initial measure $\eta_{0,\phi}$ is a known weighted pushforward of $\lambda_Z$. Use Proposition~\ref{prop:scalarcov} with $U=\phi(Z)a^{-j-1}$ and $V=a^{-1}$. The weights are admissible by It\^o's formula and localization. With $l_{j,\phi}$ denoting the density of $\eta_{j,\phi}$, we get
+\[
+ \lim_{n\to\infty}\sum_{J\in\mathcal P_n(I)}
+ \Delta_J l_{j,\phi}\,\Delta_J l_{0,1}=4\eta_{j+1,\phi}(t,I).
+\]
+This reconstructs all $\eta_{j,\phi}$ by the same Borel recursion.
+Use the countable tests
+\[
+ \phi_\alpha(z)=\prod_{i=1}^m(1+\tanh z_i)^{\alpha_i},
+ \qquad \alpha\in\{0,1,2,\ldots\}^m.
+\]
+The linear span of $\phi_\alpha(z)u^j$ is an algebra containing constants and separating points on each compact subset of $\R^m\times[0,\infty)$. The recovered totals $\eta_{j,\phi_\alpha}(t,\R)$ are their integrals against the occupation of $(Z,a^{-1})$. At the horizon in question this measure is compactly supported. Stone--Weierstrass proves uniqueness, and Borel inversion of the countable integral map on the Borel class of compactly supported measures yields reconstruction. The inverse-rate pushforward gives the result. Countably many weights and localizations are included in the event from Proposition~\ref{prop:scalarcov}.
+\end{proof}
+
+\begin{theorem}[Full instantaneous covariance]\label{thm:vector}
+Assume in addition that the instantaneous bracket matrix $A$, defined by $d[Z^i,Z^j]_s=A_{ij}(s)\,ds$, is continuous It\^o with locally bounded coefficients. Suppose that a specified smooth scalar combination $q=q(Z)$ has strictly positive bracket rate throughout the interval of interest. Then the joint occupation of $(Z,A)$ is a Borel function of $\lambda_Z(t)$ alone. The map can be chosen independently of the process law, correct almost surely simultaneously over finite horizons on which the rate of $q(Z)$ stays positive.
+\end{theorem}
+\begin{proof}
+For a scalar observable $g=g(Z)$ denote its rate by $a_g$. Each such rate is a smooth function $\nabla g(Z)^\top A\nabla g(Z)$, so is continuous It\^o with locally bounded coefficients. Recover the joint occupation with the anchor rate $a_q$ by Lemma~\ref{lem:joint}. To recover a specified finite family of rates $a_g$ that may vanish, let $\epsilon_n=1/n$. In branch $n$, apply Lemma~\ref{lem:joint} successively to $q+\epsilon_ng$ and $q-\epsilon_ng$ for each $g$ in the family, retaining all previously recovered rate coordinates. Enlarged vectors consist of actual continuous It\^o processes, and the required scalar observations and their rates are still smooth functions of the original $Z,A$. The lemma therefore applies on each branch's event of simultaneous strict positivity.
+
+The bracket form is positive semidefinite, so pointwise
+\[
+ \sqrt{a_{q\pm\epsilon g}}\ge\sqrt{a_q}-\epsilon\sqrt{a_g}.
+\]
+On the anchor positivity event, $\min_{s\le t}\sqrt{a_q(s)}>0$ and all the finitely many $\max_{s\le t}\sqrt{a_g(s)}$ are finite. Every sufficiently large $n$ is consequently good for the whole family. On each good branch the recovered rates satisfy the exact pointwise identity
+\begin{equation}\label{eq:pol}
+ a_g=\frac{a_{q+\epsilon_ng}+a_{q-\epsilon_ng}-2a_q}{2\epsilon_n^2}.
+\end{equation}
+Push each branch's measure forward using this algebraic operation (with arbitrary finite measures on invalid inputs). The resulting sequence of measures is eventually exactly constant at the correct joint occupation. Its weak limit, with default if no limit exists, defines a Borel map. Because valid branches are eventually exactly correct, there is no limiting approximation of rates.
+
+Choose $g=z_i$ and $g=z_i+z_j$ for all $i,j$. Then $A_{ii}=a_{z_i}$ and
+$A_{ij}=(a_{z_i+z_j}-a_{z_i}-a_{z_j})/2$.
+The full matrix is recovered jointly with the original coordinates, including all correlations. Countably many branches use the single simultaneous event from the lemma. Neither positive definiteness of $A$ nor positivity of each coordinate rate is needed.
+\end{proof}
+
+\section{Iterated bracket observability of diffusions}\label{sec:observability}
+Let $X$ be a nonexplosive smooth It\^o diffusion on an open set $S\subset\R^D$, or a smooth second-countable manifold. For smooth real functions on $S$ write
+\[
+ \Gamma(f,g)=\sum_r(\sigma_r f)(\sigma_r g),
+ \qquad d[f(X),g(X)]_s=\Gamma(f,g)(X_s)\,ds,
+\]
+where $\sigma_r$ are the diffusion vector fields. This bracket convention has no factor $1/2$.
+Fix a finite list $F=(f_1,\ldots,f_m)$ of smooth observed functions and a specified smooth combination $q=q(F)$ with $\Gamma(q,q)(X_s)>0$ throughout the interval of interest. Let $F^{(0)}=(F,q)$, and inductively append to $F^{(n)}$ all $\Gamma(g,h)$ for pairs of functions in that list to obtain $F^{(n+1)}$. Denote the countable coordinate map of all levels by $F^{(\infty)}$.
+
+\begin{theorem}[Hidden-state occupation]\label{thm:obs}
+If $F^{(\infty)}$ separates points of a known Borel set $S_0\subset S$ of full time occupation almost surely on the given horizon, then the observed joint occupation $\int_0^t\delta_{F(X_s)}\,ds$ determines $\int_0^t\delta_{X_s}\,ds$ by a Borel map. Without separation it still determines every joint occupation of $F^{(n)}(X)$. The same reconstruction is valid simultaneously at every finite horizon on which the anchor remains positive and, for hidden-state recovery, occupation is concentrated on $S_0$.
+\end{theorem}
+\begin{proof}
+The occupation of $F^{(0)}(X)$ is a known pushforward of the observed measure. Smoothness of the diffusion and its functions makes all instantaneous covariance entries of any finite list smooth functions of $X$, hence It\^o with bounded stopped coefficients on compact sets. The anchor remains present at every stage. By Theorem~\ref{thm:vector} recover each next joint occupation, with a countable intersection of probability-one events. Known smooth coordinate changes can also be adjoined by pushforward; their brackets satisfy
+\[
+ \Gamma(\phi(G),\psi(G))=
+ \sum_{i,j}\partial_i\phi(G)\partial_j\psi(G)\Gamma(G_i,G_j)
+\]
+for a finite list $G$.
+
+The joint finite measure of $F^{(\infty)}(X)$ on the Polish countable product $\R^\N$ is uniquely determined by its finite-block marginals. The marginal map is Borel and injective, so its inverse on its image is Borel. On $S_0$ the coordinate map is Borel injective, and by Lusin--Souslin its image and inverse are Borel. Push the recovered measure, which is concentrated on this image, back to $S_0$. For the manifold formulation the same estimates for the smooth scalar observables follow by localization on compact exhaustions, using local charts.
+\end{proof}
+
+\subsection{A stochastic volatility cascade}
+Consider the triangular diffusion with finite initial state, driven by independent Brownian motions,
+\[
+ dX_i=e^{X_{i+1}}\,dB_i\quad(0\le i\le D-2),\qquad
+ dX_{D-1}=dB_{D-1}.
+\]
+It is nonexplosive, constructed recursively from the last coordinate by stochastic integration. Observe only the occupation of $X_0$. Its rate is $e^{2X_1}>0$; Theorem~\ref{thm:scalar} gives the joint occupation with that rate, hence with $X_1$ by taking a logarithm and dividing by two. Repeat Lemma~\ref{lem:joint} with the latest scalar coordinate, retaining all prior coordinates. This recovers the entire $D$-dimensional occupation despite having no chronologically labelled measurements of the other coordinates.
+
+\subsection{A bounded scalar observable of Brownian motion}
+\begin{corollary}\label{cor:bounded}
+For each $d\ge1$ there exists a fixed bounded smooth $h:\R^d\to(0,1)$ such that the occupation of $h(W)$ determines the spatial occupation of $d$-dimensional Brownian motion, almost surely simultaneously at all finite horizons.
+\end{corollary}
+\begin{proof}
+Set $c_i=2^{i-1}$, $\lambda_i=c_i^{-1/2}$, $z_i(x)=e^{\lambda_i x_i}$ for $i=1,\ldots,d$, and
+\[
+ f=g_1,\qquad g_k(x)=\sum_{i=1}^d c_i z_i(x)^k,\quad k\ge1.
+\]
+For Brownian motion, $\Gamma(u,v)=\nabla u\cdot\nabla v$. Direct differentiation using $c_i^2\lambda_i^2=c_i$ gives $\Gamma(f,g_k)=k g_{k+1}$. In particular $\Gamma(f,f)=g_2>0$, so $f$ is an anchor. All $g_k$ can be recovered as bracket observables and constant multiples of already known coordinates.
+
+The finite list $(g_1,\ldots,g_{2d-1})$ separates points. Indeed these are the moments of orders $1,\ldots,2d-1$ of the atomic measure $H_x=\sum_i c_i\delta_{z_i(x)}$; its zeroth moment is the known $\sum_i c_i$. If two measures with at most $d$ atoms agree on these moments, their signed difference is supported on at most $2d$ points and is zero, by polynomial interpolation of degree at most $2d-1$. At each atom the total weight uniquely identifies the subset of indices sharing its location, because the $c_i$ are binary powers. Thus every $z_i$, and hence every $x_i$, is identified, including ties. Theorem~\ref{thm:obs} gives spatial occupation recovery from that of $f$. The bounded smooth function $h=f/(1+f)$ suffices, since the observation of $h$ can be transformed back to that of $f$ by the known inverse $r\mapsto r/(1-r)$ on $(0,1)$.
+\end{proof}
+
+These results recover unordered spatial occupation. They do not assert recovery of chronology, of drift-only hidden parameters, or of unobserved state coordinates not distinguished by the proposed bracket observables.
+
+\section*{AI USE DECLARATION}
+Generative artificial intelligence made substantive contributions to the research conception, proofs and preparation of this article. In particular, AI-assisted mathematical work developed the compensated periodic Tanaka argument and weighted spatial covariation identity in Section~\ref{sec:planar}, the iterated moment reconstruction and higher-dimensional projection argument in Section~\ref{sec:reconstruction}, and the scalar-rate, nondegenerate-anchor and iterated bracket-observability methods and examples in Sections~\ref{sec:scalar}--\ref{sec:observability}. Generative AI also assisted in developing and scrutinizing the proofs, checking the cited source statements, and drafting and revising the manuscript. The article does not represent that these proofs have received independent formal certification or external peer review. No AI system is named as an author.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
