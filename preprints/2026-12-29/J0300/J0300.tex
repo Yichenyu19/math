@@ -1,0 +1,407 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\1}{\boldsymbol{1}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\diag}{\operatorname{diag}}
+\title[Nonmonotonicity of asymptotic entropy]{A counterexample to asymptotic entropy monotonicity for invariant percolation}
+\author{Zhen Wang}
+\address{School of Mathematics,\hfill\break China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60K35, 60G50, 60J10, 05C81}
+\keywords{Invariant percolation, asymptotic entropy, delayed random walk, Cayley graph}
+\begin{document}
+\begin{abstract}
+Benjamini, Lyons and Schramm conjectured in 1998--1999 that enlarging an invariant percolation on a graph with a transitive unimodular closed automorphism group cannot decrease the asymptotic entropy of delayed simple random walk. We give a counterexample on an infinite, locally finite, simple Cayley graph. The two unweighted bond configurations are nested and form a jointly invariant ergodic random pair with finite support. The smaller configuration has strictly greater quenched asymptotic endpoint entropy for every realization of the pair. The construction first produces a strict entropy decrease for a finite killed Markov chain by inserting an edge between two states at which killing is inactive. A finite blow-up realizes its exit law using unit conductances; these blocks are attached along a tree. We control the loss from path entropy to endpoint entropy and the true discrete delayed-walk clock. All parameters can be chosen explicitly, and no numerical entropy integration is needed.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For a locally finite simple regular graph $G$ of degree $D$ and a bond configuration $\omega\subset E(G)$, the delayed simple random walk of Benjamini, Lyons and Schramm \cite{BLS} is as follows. At each integer time choose uniformly among the current vertex and its $D$ neighbors in $G$. Move to the chosen neighbor if the corresponding edge belongs to $\omega$, and otherwise stay. Thus every open edge supplies transition probability $1/(D+1)$, with all other attempts assigned to the holding probability. The starting vertex $o$ is fixed. Let $p_n^\omega(o,x)$ denote the $n$-step transition probabilities. We use natural logarithms throughout and write
+\[
+ H_\omega(X_n)=-\sum_x p_n^\omega(o,x)\log p_n^\omega(o,x),
+ \qquad h(\omega)=\lim_{n\to\infty}n^{-1}H_\omega(X_n)
+\]
+when the limit exists. The entropy is quenched: the configuration is fixed, and only the random walk is averaged.
+
+Conjecture 4.10 of \cite{BLS} predicts that for two nested invariant bond percolations on a common graph with a transitive unimodular closed automorphism group, the asymptotic entropy of the smaller configuration does not exceed that of the larger configuration. This conjecture is about asymptotic entropy on an infinite graph, with no independence or Bernoulli condition on the bond laws. The stronger finite-time monotonicity assertion, Conjecture 4.11 in the same work, has already been refuted by Lyons and White \cite[Conjecture 1.4]{LW}; they use a finite graph with differing edge rates. Their infinite-graph examples concerning speed concern another observable. In his 2023 lecture \cite[slide 19]{LyonsSlides}, Lyons still explicitly described the infinite Cayley graph entropy conjecture as open. A finite-time entropy failure does not by itself imply a failure of asymptotic entropy monotonicity.
+
+Our counterexample to Conjecture 4.10 uses literal unweighted subgraphs of one fixed infinite Cayley graph, and the original common delayed-step convention.
+
+\begin{theorem}\label{thm:main}
+There exist an infinite locally finite simple Cayley graph $G$, its discrete left-regular automorphism group $\Gamma$, and a jointly $\Gamma$-invariant ergodic pair of nested bond configurations
+\[
+                              \omega_0\subset\omega_1
+\]
+such that the two quenched asymptotic entropies exist and
+\[
+                         h(\omega_0)>h(\omega_1)
+\]
+almost surely. In fact the law of the pair is supported on a finite orbit and the inequality holds for every realization. Both configurations have only infinite connected components.
+\end{theorem}
+
+This answers the exact entropy comparison negatively, including its restriction to Cayley hosts. Our configurations are dependent percolations, rather than Bernoulli bond percolations. We do not deduce any refutation of the Bernoulli speed conjectures of \cite{BLS}, or of preservation of zero entropy when passing to an invariant subgraph of a zero-entropy graph.
+
+The proof is organized into three parts. We first construct a finite conductance network whose distribution at an appropriate exit decreases in entropy when one conductance is increased. Then we implement this exit distribution in a finite block of a simple graph and construct an invariant tree of these blocks. Finally, we relate the entropy of successive block crossings to the entropy at deterministic delayed-walk time, with a uniform estimate of the information lost through backtracking.
+
+\section{A finite killed chain with a strict entropy decrease}
+
+Let the finite state set be $B\cup\{a,b\}$, where $B=U\sqcup V$ and $|U|=|V|=3$. The six states of $B$ will be called bulk states, and $a,b$ hub states. Fix
+\[
+                       \varepsilon=2^{-8},\qquad \delta=\varepsilon^3=2^{-24}.
+\]
+For $0\leq s\leq1$, put conductance $\varepsilon$ on each of the nine cross-edges between $U$ and $V$, conductance $\delta$ between $a$ and each element of $U$ and between $b$ and each element of $V$, and conductance $s$ on the edge $ab$. All other conductances are zero. Let $L_s$ be their positive Laplacian, and $D_B$ the diagonal matrix with entries one on the bulk and zero on the hubs. The continuous-time walk on this network is killed at rate one in $B$ and is not killed in $\{a,b\}$.
+
+\begin{lemma}\label{lem:finite}
+Write $P_s$ for the $6\times6$ matrix of the terminal bulk location at killing, with rows indexed by bulk starting states. It is symmetric stochastic and strictly positive. Its mean row entropy
+\[
+                 E_s=-\frac16\sum_{i,j\in B}(P_s)_{ij}
+                                      \log (P_s)_{ij}
+\]
+satisfies
+\[
+                         \Delta:=E_0-E_1>\frac{\delta}{96}.
+\]
+\end{lemma}
+\begin{proof}
+The graph is connected for all $s$, including $s=0$. The quadratic form of $L_s+D_B$ is the sum of conductance-weighted squared edge differences and the squares of the bulk coordinates. It is positive definite. Integrating the killed semigroup with the killing density gives
+\[
+                  P_s=\big[(L_s+D_B)^{-1}\big]_{B,B}.
+\]
+The inverse is symmetric, and $(L_s+D_B)\1=\1_B$ implies that each row of $P_s$ sums to one. Every bulk state can be reached from another before killing with positive probability and killed there, so all entries are positive.
+
+We calculate $P_s$ exactly by eliminating the two hubs in the inverse. The resulting bulk matrix (whose inverse is $P_s$) is $I_B$ plus a symmetric effective Laplacian. The constants on $B$ have eigenvalue zero for this Laplacian. Each within-triple zero-sum vector (supported in $U$ or $V$) has eigenvalue $3\varepsilon+\delta$: its harmonic extension has both hub values zero. These subspaces have total dimension four. For the side contrast, with values $+1$ on $U$ and $-1$ on $V$, the harmonic hub values are $\pm3\delta/(3\delta+2s)$, by the two hub equations. The effective Laplacian therefore has contrast eigenvalue
+\[
+                          6\varepsilon+\frac{2\delta s}{3\delta+2s}.
+\]
+Indeed at a vertex in $U$ the cross-edges contribute $6\varepsilon$ and the difference to hub $a$ contributes $\delta(1-3\delta/(3\delta+2s))$. The other side has the negative value. Thus if
+\[
+ w=\frac{1}{1+3\varepsilon+\delta},\qquad
+ z_s=\frac{1}{1+6\varepsilon+2\delta s/(3\delta+2s)},
+\]
+the eigenvalues of $P_s$ are $1$, $w$ (multiplicity four), and $z_s$. The projection onto constants has entries $1/6$; the contrast projection has entries $+1/6$ on the two same-side blocks and $-1/6$ between the sides; each within-side zero-sum projection has the matrix $I_3-\1\1^\top/3$ on its side. Consequently each row of $P_s$ consists of one entry $A_s$, two entries $B_s$, and three entries $C_s$, where
+\[
+ A_s=\frac{1+z_s}{6}+\frac{2w}{3},\qquad
+ B_s=\frac{1+z_s}{6}-\frac w3,\qquad
+ C_s=\frac{1-z_s}{6}.
+\]
+In particular
+\[
+ E_s=-A_s\log A_s-2B_s\log B_s-3C_s\log C_s .
+\]
+Differentiation, using $A_s+2B_s+3C_s=1$, gives
+\begin{equation}\label{eq:derivative}
+                   E'_s=-\frac{z'_s}{6}
+                                   \log\frac{A_s B_s^2}{C_s^3}.
+\end{equation}
+Here $z'_s<0$ for $s\in[0,1]$, so $A_s,B_s$ decrease and $C_s$ increases. At $s=0$,
+\begin{align*}
+ B_0&=\frac{3\varepsilon^2}{(1+6\varepsilon)(1+3\varepsilon)}
+       +\frac{\delta}{3(1+3\varepsilon)(1+3\varepsilon+\delta)}
+       <4\varepsilon^2,\\
+ C_0&=\frac{\varepsilon}{1+6\varepsilon}>\frac{\varepsilon}{2},
+ \qquad A_0\leq1.
+\end{align*}
+All the entries remain positive. It follows for every $s\in[0,1]$ that
+\[
+                  \frac{A_s B_s^2}{C_s^3}
+                   \leq\frac{A_0 B_0^2}{C_0^3}
+                   <128\varepsilon=\frac12 .
+\]
+The finite mean row entropy is thus strictly decreasing on this interval. For an explicit margin put $g=2\delta/(3\delta+2)$, so that
+\[
+       z_0-z_1=\frac{g}{(1+6\varepsilon)(1+6\varepsilon+g)}
+                        >\frac{\delta}{8}.
+\]
+We used $g>\delta/2$ and each denominator factor less than two. Integrating \eqref{eq:derivative}, and using $\log2>1/2$, yields
+\[
+                E_0-E_1>\frac{\log 2}{6}(z_0-z_1)
+                                    >\frac{\delta}{96}.
+\]
+This proves the strict entropy gap with fixed rational conductances.
+\end{proof}
+
+\section{An invariant tree of finite blocks}
+
+We use two integers $d,q$; eventually we fix
+\[
+                                d=2^{40},\qquad q=d^2 .
+\]
+For now assume $d\geq4$ is a multiple of the denominator $2^{24}$ and $q=d^2$. Write $r_{ij}^{(s)}$ for the finite conductances from the previous section, where now $s=0$ or $s=1$.
+
+\subsection{A physical block}
+
+There are eight classes of $q$ vertices each, labeled by $B\cup\{a,b\}$ and a clone coordinate in $\Z/q\Z$. Take all edges within each class. Between classes $i,j$ with conductance $r_{ij}^{(s)}$, take a $d r_{ij}^{(s)}$-regular bipartite graph as follows. Fix an ordering on the eight classes. For $i<j$, join clone $u$ of class $i$ to clone $v$ of class $j$ if the difference $v-u$ modulo $q$ belongs to
+\[
+               \{0,\ldots,d r_{ij}^{(s)}-1\}\subset\Z/q\Z .
+\]
+The set is empty for zero conductance. All counts are integers and at most $d\leq q$, so this defines simple, unweighted undirected edges. The bipartite graph is regular on both sides. The graph on the entire block is connected, since each class is a clique and the finite class network is connected. The two choices of $s$ are nested: passing from zero to one adds only the indicated edges between the two hub classes.
+
+The $6q$ bulk vertices of a block have $d$ available exterior ports each, and the $2q$ hub vertices have none. We next realize these as actual interblock edges of one fixed Cayley host.
+
+\subsection{The ambient graph and joint invariance}
+
+Let $F$ be a cyclic group of order $8q$, $\lambda:F\to(B\cup\{a,b\})\times\Z/q\Z$ a fixed bijection, and let
+\[
+                   \Lambda=F * (\Z/2\Z)_1 * \cdots * (\Z/2\Z)_d
+\]
+be the free product of $F$ and $d$ factors of order two, whose nonidentity elements are denoted by $t_j$. Take the right Cayley graph $G$ on $\Lambda$ with generating set $(F\setminus\{1\})\cup\{t_1,\ldots,t_d\}$. It is infinite, simple and regular of degree
+\[
+                       D=8q-1+d,\qquad k=D+1=8q+d.
+\]
+There is a clique on every left coset $xF$, and the edges using the $t_j$ join different such cliques. The contraction of all cliques is a tree $\mathcal T$ of degree
+\[
+                                      J=8qd .
+\]
+Indeed at any block $xF$ its $8qd$ ports (a vertex in $xF$ and one $t_j$) meet distinct blocks. If two ports $(xf,t_j)$ and $(xf',t_{j'})$ meet the same block, then $t_{j'}f'^{-1}ft_j$ belongs to $F$. By free-product normal form this is possible only when $f=f'$ and $j=j'$. There is therefore just one edge joining any adjacent pair of blocks. Moreover a path of blocks without immediate backtracks corresponds to a product of the $t_j$ with intervening elements of $F$. Whenever an intervening $F$ element is the identity, the consecutive involutions are different, as otherwise the block path backtracks through the same port. Thus after removing identity factors the product is a reduced word containing letters outside $F$, and cannot belong to $F$. This excludes a nonbacktracking closed path. Connectivity follows from that of the Cayley graph.
+
+Let $\Gamma$ be the transitive subgroup of $\operatorname{Aut}(G)$ consisting of left translations. In the pointwise convergence topology, the image of the identity vertex determines a translation uniquely. Hence convergence of translations forces eventual equality, and their group is discrete and closed. Its counting Haar measure is unimodular.
+
+To label the blocks equivariantly, let $\pi:\Lambda\to F$ be the free-product homomorphism equal to the identity on $F$ and sending all $t_j$ to $1$. Choose a single uniform phase $\theta\in F$. Give each vertex $x$ the label
+\[
+                              \lambda(\theta\pi(x)).
+\]
+Each block then contains every label exactly once. Every exterior edge has identical labels at both endpoints, because $\pi(xt_j)=\pi(x)$. On each block keep exactly the unweighted physical edges of Section 3.1. Keep an exterior edge exactly when its common endpoint label is bulk. This opens precisely $d$ exterior edges at each bulk vertex and none at any hub. Write $\omega_s^\theta$ for the resulting configuration. Use the same $\theta$ for both values of $s$. Then $\omega_0^\theta\subset\omega_1^\theta$.
+
+Under a left translation by $y$ the labels have their phase multiplied by $\pi(y)$ or its inverse, according to the direction of the action. Uniform phase is therefore an invariant joint law. Since $\pi$ is surjective, its phase action is transitive; the finite-orbit law of the pair is ergodic under $\Gamma$. Each block's internal graph is connected and the open interblock graph is a forest of degree $6qd$ at every block. All its components are infinite because a finite tree cannot have every vertex of degree at least two. Thus the percolation components are infinite as well.
+
+\section{Embedded exit distributions and the exact step clock}
+
+Fix the phase, $s\in\{0,1\}$, and a bulk arrival vertex. Let the terminal port of the holding interval be the last vertex of the current block just before its first open exterior-edge crossing. The interval length $\tau$ counts all native delayed attempts, including that crossing step. The walk makes every open edge move with probability $1/k$, using the common host parameter $k=8q+d$ in both configurations.
+
+\begin{lemma}\label{lem:physical}
+The kernel $\mathsf P_s$ of terminal ports, from bulk arrival labels to bulk terminal labels, is symmetric stochastic. After selecting a terminal port the exterior color is uniform among its $d$ choices. The induced terminal class law from any label in bulk class $i$ is precisely row $i$ of $P_s$.
+\end{lemma}
+\begin{proof}
+Let $\mathsf L_s$ be the Laplacian of the physical unweighted internal block and $\mathsf D$ its diagonal bulk indicator. Before the first exterior crossing, the no-crossing substochastic transition matrix of the delayed walk is
+\[
+                    \mathsf Q_s=I-\frac{\mathsf L_s+d\mathsf D}{k}.
+\]
+This formula includes all the holding probabilities. Eventual crossing is almost sure, since from any internal vertex of the finite connected block a bulk port and then an exterior edge can be reached with positive probability in a uniformly bounded number of attempts. In particular $\mathsf Q_s$ has geometrically decaying survival probabilities and its resolvent series converges. Summing over the step immediately before exit gives
+\[
+               \mathsf P_s
+                =d\big[(\mathsf L_s+d\mathsf D)^{-1}\big]_{\mathrm{bulk},\mathrm{bulk}} .
+\]
+Symmetry is immediate, and eventual exit gives row sums one. Each of the $d$ exterior edges of the terminal port has the same probability $1/k$; even conditional on the previous path and length given that port and departure, its color is uniform.
+
+For the class projection, every vertex of class $i$ has exactly $d r_{ij}^{(s)}$ edges to class $j$. Its one-attempt probability of moving to class $j\ne i$ is exactly $(d/k)r_{ij}^{(s)}$, and the probability of departure is $d/k$ in the bulk and zero in the hubs. Not counting actual departure, the class transition matrix is
+\[
+                        Q_s=I-\frac d k (L_s+D_B).
+\]
+All remaining attempts stay in the current class. This identifies the actual lumped dynamics, independently of the clone. Summing the exits of $Q_s$ gives the bulk block of $(L_s+D_B)^{-1}$, which is $P_s$ by Lemma~\ref{lem:finite}. 
+\end{proof}
+
+Define the mean row entropy of $\mathsf P_s$ by
+\[
+    \cH_s=-\frac1{6q}
+      \sum_{\substack{x,y\\\text{bulk labels}}}\mathsf P_s(x,y)\log\mathsf P_s(x,y).
+\]
+
+\begin{lemma}\label{lem:clone}
+The physical and finite-class row entropies satisfy
+\[
+              E_s+\log q-\eta_d\leq\cH_s\leq E_s+\log q,
+              \qquad
+              \eta_d=\frac{d}{q+d}\log q .
+\]
+\end{lemma}
+\begin{proof}
+Fix any starting bulk label. Its terminal class has the row law from Lemma~\ref{lem:physical}. Conditional entropy of the terminal clone given this class is at most $\log q$; we now give a lower bound.
+
+Use the equivalent continuous-time killed chain for the same exit law: each unweighted internal edge has rate one and killing has rate $d$ on physical bulk vertices and zero on hubs. Integration of its killed semigroup with the killing density gives exactly the resolvent expression for $\mathsf P_s$ in Lemma~\ref{lem:physical}. No time rescaling is needed for this exit computation. The within-class rate-one clique dynamics can be generated by independent rate-$q$ refresh times at which a uniformly random clone in the current class is chosen, allowing a null self choice. Interclass jumps can be generated at rates $d r_{ij}^{(s)}$, independently of refresh times, choosing a uniform allowed shift as prescribed by the bipartite edges. Each such shift is a bijection on clones. Generate exterior attempts by an independent rate-$d$ clock, ignored at hubs and terminating the holding interval at bulk states. The class path and true termination time do not depend on the refreshes or the clone.
+
+With probability at least $q/(q+d)$ there is a refresh before the first exterior attempt, and thus before actual termination. Conditional on the quotient class trajectory, exterior attempts, and at least one refresh before exit, the terminal clone is uniform: the last refresh is uniform and all subsequent shifts are bijections. This statement holds also after conditioning only on the terminal class and the event of a pre-exit refresh. By concavity of entropy, for each terminal class the conditional clone entropy is bounded below by its conditional probability of such a refresh multiplied by $\log q$. Averaging over the terminal class gives a lower bound $(q/(q+d))\log q$. The entropy chain rule and averaging over all starting bulk labels prove the assertion.
+\end{proof}
+
+\begin{lemma}\label{lem:time}
+For each $s$, starting from any bulk label, the length $\tau$ of the native delayed holding interval has the same law, independently of the label. Its mean, including the crossing step, is
+\[
+                                 \beta=\E\tau=\frac{4k}{3d},
+\]
+the same for $s=0$ and $s=1$.
+
+Consequently, for a delayed walk begun in a bulk vertex, lengths of consecutive holding intervals are independent identically distributed in each model. If $N_n$ is the number of completed exterior crossings by delayed time $n$, then
+\[
+                        N_n/n\longrightarrow1/\beta
+                        \quad\text{almost surely and in }L^1 .
+\]
+\end{lemma}
+\begin{proof}
+The class no-crossing chain $Q_s$ in Lemma~\ref{lem:physical} is invariant under permutations within the triples $U,V$, and under the simultaneous interchange of $U,V$ and the two hubs. These symmetries act transitively on the six bulk starting classes. Each starting clone realizes the same quotient chain. The duration distribution is therefore identical across bulk starts in either model, although the distributions for the two values of $s$ need not agree.
+
+The finite fundamental matrix is $\sum_{j\geq0}Q_s^j=(k/d)(L_s+D_B)^{-1}$. Its row sum is the expected number of attempts through the first departure, including that attempt. Put $G_s=(L_s+D_B)^{-1}$. By the bulk symmetries the common row sum from a bulk start is $(k/(6d))\1_B^\top G_s\1$. Since $G_s\1_B=\1$ and $G_s$ is symmetric,
+\[
+                          \1_B^\top G_s\1=8 .
+\]
+This proves the mean identity.
+
+Every crossing arrives at a bulk vertex, whatever its label and history. The strong Markov property and the identical duration laws give independence and equality in law of all successive durations. Applying the strong law to their sums and inverting the renewal clock proves the almost-sure count limit. Each crossing takes at least one attempt, hence $0\leq N_n\leq n$, which also gives $L^1$ convergence. The count law is the same for every phase with bulk root (for the fixed model $s$), so this convergence in mean is uniform over those phases.
+\end{proof}
+
+\section{Entropy of the itinerary and the endpoint}
+
+For a delay walk started at the root $o=1$ and with bulk root label, let $Y_m$ be its physical arrival vertex at the $m$th completed exterior crossing (with $Y_0=o$), and write $M_0,\ldots,M_m$ for the itinerary of ambient blocks, with $M_m$ the block containing $Y_m$. Denote by $\E_B$ expectation over the uniform phase conditioned on the root being bulk. This gives the uniform law on the $6q$ bulk labels at time zero. The notation $H_\theta$ below always denotes entropy from walk randomness with the phase and the model fixed.
+
+The bulk label at successive crossings forms a chain with stochastic matrix $\mathsf P_s$: the arrival label after crossing is exactly the terminal port label because both endpoints of each exterior edge carry identical labels. By symmetry and stochasticity of $\mathsf P_s$, the uniform bulk label distribution is stationary. We use this stationarity to average over starting phases, not to add the entropy of the phase to an endpoint entropy.
+
+\begin{lemma}\label{lem:pathentropy}
+For both models and all $m\geq1$,
+\[
+              \E_B H_\theta(M_1,\ldots,M_m)
+                             =m(\log d+\cH_s).
+\]
+Define the binary entropy (in natural log units) by
+\[
+         h_2(u)=-u\log u-(1-u)\log(1-u)\quad (0\leq u\leq1),
+\]
+with the usual endpoint values, and put
+\[
+         \rho_d=h_2(2/d)+(2/d)\log J .
+\]
+Then the endpoint-block entropy satisfies
+\begin{align}
+    m(\log d+\cH_s-\rho_d)
+            &\leq \E_B H_\theta(M_m) \notag\\
+            &\leq m(\log d+\cH_s). \label{eq:bounds}
+\end{align}
+\end{lemma}
+\begin{proof}
+Given the phase and the block itinerary so far, the current arrival vertex is determined, since distinct adjacent blocks are joined by a unique exterior edge. The choice of next block is in one-to-one correspondence with the choice of terminal port and exterior color. Lemma~\ref{lem:physical} shows that its conditional entropy is the row entropy for the current bulk label plus $\log d$. The chain rule and stationary uniform averaging over bulk labels yield the exact itinerary entropy formula. Forgetting the itinerary gives the upper bound in \eqref{eq:bounds}.
+
+Consider a step in the ambient block tree that decreases the distance to $M_0$. At any nonroot block there is exactly one such edge, and at the root none. Even conditioning on the entire previous itinerary and the current terminal port, the chance of using the specified backward edge is at most $1/d$ by the uniform exterior color. If $B_m$ is the number of backward steps before the $m$th crossing, this gives $\E_\theta B_m\leq m/d$ for every bulk-rooted phase.
+
+Reducing a tree path by deleting immediate reversals leaves the unique oriented geodesic from $M_0$ to $M_m$, of length $m-2B_m$. One can specify the deletion indices by a mask of $m$ bits with exactly $2B_m$ ones. Record, in chronological order, the outgoing port for every deleted step, using the fixed enumeration of at most $J$ edges of the ambient block tree at each block. Given the phase, $M_m$, mask and recorded ports, the full itinerary is reconstructed: at a marked index use the recorded port from the current block; at an unmarked index traverse the next edge of the oriented geodesic. On an actual codeword that edge starts at the current block. This is just a deterministic reconstruction of the path by its recorded excursions; it does not require identifying the excursions from the endpoint alone.
+
+The entropy of the mask is at most $m h_2(2/d)$, by binary entropy subadditivity and concavity, since its expected number of ones is at most $2m/d$ and $2/d\leq1/2$. For a fixed mask with $r$ ones, the port sequence has at most $J^r$ possibilities. Thus the conditional entropy of the full itinerary given $M_m$ is at most
+\[
+                 m h_2(2/d)+(2m/d)\log J=m\rho_d.
+\]
+The chain rule subtracts this loss from the itinerary entropy. Averaging over phases proves the lower bound.
+\end{proof}
+
+The actual physical endpoint $Y_m$ determines $M_m$ and has at most $8q$ possibilities within that block. Hence for all phases
+\begin{equation}\label{eq:Ym}
+          H_\theta(M_m)\leq H_\theta(Y_m)
+                         \leq H_\theta(M_m)+\log(8q).
+\end{equation}
+
+\begin{lemma}\label{lem:clockcomparison}
+For each $s$, at every bulk-rooted phase the entropies at integer time $n$ and at crossing index $m=\lfloor n/\beta\rfloor$ satisfy
+\[
+                   |H_\theta(X_n)-H_\theta(Y_m)|=o(n),
+\]
+uniformly over those phases for fixed graph parameters.
+\end{lemma}
+\begin{proof}
+Couple these endpoints by using the same delayed walk, and put $R=|N_n-m|$. The block containing $X_n$ is $M_{N_n}$, so its ambient block distance from the block containing $Y_m$ is at most $R$. This distance bound does not depend on the internal excursions. Since $\beta\geq1$ and $N_n\leq n$, $0\leq R\leq n$ and $H_\theta(R)\leq\log(n+1)$. An ambient ball of radius $r$ in the $J$-regular block tree contains at most $2J^r$ blocks; each contains $8q$ vertices. Therefore either endpoint, conditional on $R$ and the other endpoint, has at most $16q J^R$ possibilities. Conditional entropy and the chain rule imply
+\[
+ \max\{H_\theta(X_n\mid Y_m),\,H_\theta(Y_m\mid X_n)\}
+ \leq\log(n+1)+\log(16q)+\E_\theta R\log J .
+\]
+No independence between $R$ and the endpoints is used. By Lemma~\ref{lem:time}, $\E_\theta R=o(n)$ uniformly for bulk starts. Finally the absolute difference of the endpoint entropies is at most the maximum of these two conditional entropies.
+\end{proof}
+
+Combining \eqref{eq:bounds}, \eqref{eq:Ym} and Lemma~\ref{lem:clockcomparison} gives
+\begin{align}
+ \beta^{-1}(\log d+\cH_s-\rho_d)
+       &\leq \liminf_{n\to\infty}n^{-1}\E_B H_\theta(X_n)
+       \notag\\
+       &\leq \limsup_{n\to\infty}n^{-1}\E_B H_\theta(X_n)
+       \leq \beta^{-1}(\log d+\cH_s). \label{eq:delaybounds}
+\end{align}
+These are bounds for the original discrete-time delayed walk, with no time-change approximation.
+
+\section{Existence of the quenched entropy rates and strict comparison}
+
+We first verify existence for all phases, including the hub-rooted phases which were not needed in \eqref{eq:delaybounds}. With the full uniform phase law, the label chain at native attempted steps has transition matrix $I-\mathsf L_s/k$ on the $8q$ labels. Indeed internal moves have probability $1/k$ along every open internal edge, while actual exterior moves and all holds leave the label unchanged. This finite matrix is symmetric stochastic and irreducible because the internal graph is connected. Its uniform law is stationary.
+
+Re-rooting the path at the current vertex $x$ changes the phase to $\theta\pi(x)$ and translates the current vertex to $1$. The phase-seen-from-the-walk process under a uniform initial phase is stationary, by the label-chain observation and the Markov property. More precisely the joint path shift (re-rooting at the next step, dropping that step) preserves the probability on phases and walk increments. If
+\[
+                      A_n(\theta,X)=-\log p_n^{\omega_s^\theta}(o,X_n),
+\]
+the Chapman--Kolmogorov identity using the realized midpoint as one summand gives the subadditive cocycle inequality
+\[
+                       A_{n+m}\leq A_n+A_m\circ \mathsf S^n ,
+\]
+where $\mathsf S$ is that stationary re-rooting shift. Each positive step probability on a realized walk is at least $1/k$, so $0\leq A_n\leq n\log k$. The subadditive ergodic theorem \cite{Kingman} now gives convergence of $A_n/n$ almost surely. By conditioning on each of the finitely many phases of positive probability and bounded convergence on the corresponding walk space, the quenched limits $h_s(\theta)=\lim_n n^{-1}H_\theta(X_n)$ exist for every $\theta$.
+
+We also show these limits are constant across phases within each model. Using the Markov property and translation covariance, the conditional entropy of $X_{n+1}$ given $X_1=y$ is $H_{\theta\pi(y)}(X_n)$. Therefore
+\[
+ H_\theta(X_{n+1})
+    =\sum_y p_1^{\omega_s^\theta}(o,y)\,H_{\theta\pi(y)}(X_n)
+      +I_\theta(X_1;X_{n+1}),
+\]
+where the mutual information is nonnegative and is at most $H_\theta(X_1)\leq\log k$. Divide by $n$ and take limits; the sum has at most $k$ terms. The function $h_s$ is harmonic for the finite native phase chain. Irreducibility and the elementary maximum principle for harmonic functions on a finite irreducible chain make $h_s$ constant, say $h_s^*$. In particular \eqref{eq:delaybounds} becomes
+\begin{equation}\label{eq:finalbounds}
+     \frac{\log d+\cH_s-\rho_d}{\beta}
+            \leq h_s^*\leq\frac{\log d+\cH_s}{\beta}.
+\end{equation}
+
+We now fix $d=2^{40}$, $q=d^2$. This $d$ is a multiple of $2^{24}$, so all prescribed bipartite degrees are integers. Recall $\eta_d=d\log q/(q+d)$, $J=8qd$, and $\rho_d=h_2(2/d)+(2/d)\log J$. For $0<x\leq1/2$, $h_2(x)\leq x(1+\log(1/x))$. We obtain
+\begin{align*}
+      \rho_d+\eta_d
+        &\leq \frac2d(1+\log(d/2))
+              +\frac2d\log(8qd)+\frac{d}{q+d}\log q\\
+        &< \frac{10\log d+8}{d}
+         < \frac{408}{2^{40}} < \frac{2^{-24}}{96}
+         =\frac{\delta}{96}.
+\end{align*}
+The last strict inequality is the integer inequality $408\cdot96<2^{16}$, and $\log d=40\log2<40$. By Lemma~\ref{lem:finite} and Lemma~\ref{lem:clone},
+\[
+                      \cH_0-\cH_1\geq E_0-E_1-\eta_d
+                                      >\rho_d .
+\]
+The two models have the same mean step clock $\beta$ by Lemma~\ref{lem:time}. Subtracting the upper bound in \eqref{eq:finalbounds} for $s=1$ from the lower bound for $s=0$ yields
+\[
+                       h_0^*-h_1^*
+                    \geq \frac{\cH_0-\cH_1-\rho_d}{\beta}>0 .
+\]
+Since the nested invariant pair has finite support and the entropy of each model equals its corresponding constant for every phase, the strict reversal holds for every realization of the pair. This proves Theorem~\ref{thm:main}.
+
+\begin{remark}
+The finite conductance comparison, the clone construction, and the entropy loss per crossing are separate ingredients. The original conjecture is not refuted by the finite killed chain alone. The common ambient degree, exact physical exit matrix, equal mean native delayed-step clock, and control of the unused itinerary information are needed to obtain the infinite-graph asymptotic comparison. As the phase law has finite support, even including the phase in an unconditioned endpoint law changes the entropy by at most $\log |F|$, so the counterexample is unchanged if the rates are compared after averaging over configurations.
+\end{remark}
+
+\section*{AI use declaration}
+Generative AI substantially participated in investigating the problem, developing the finite killed-chain comparison, lifting it to a simple Cayley graph by a finite block construction, estimating the entropy losses, and preparing and revising the proofs and this manuscript. AI also assisted with checks of the original conjecture and prior literature. These contributions are substantive and the paper is not represented as solely human-derived work. No external peer review or formal proof-assistant verification is claimed. The author is responsible for verifying the mathematical arguments, source attribution and final text before submission.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BLS}
+I. Benjamini, R. Lyons and O. Schramm,
+\emph{Percolation perturbations in potential theory and random walks},
+in \emph{Random Walks and Discrete Potential Theory} (Cortona, 1997),
+Sympos. Math. XXXIX, Cambridge Univ. Press, Cambridge, 1999, pp.~56--84.
+\href{https://arxiv.org/abs/math/9804010}{arXiv:math/9804010} (1998);
+\href{https://rdlyons.pages.iu.edu/pdf/perturb.pdf}{author's 1999 version}.
+
+\bibitem{Kingman}
+J. F. C. Kingman,
+The ergodic theory of subadditive stochastic processes,
+J. Roy. Statist. Soc. Ser. B \textbf{30} (1968), 499--510.
+
+\bibitem{LyonsSlides}
+R. Lyons, \emph{Questions on finite graphs motivated by infinite graphs},
+ICERM lecture slides (2023), slide 19.
+\href{https://app.icerm.brown.edu/assets/484/6047/6047_4133_100120231130_Slides.pdf#page=41}{Author lecture slides}.
+
+\bibitem{LW}
+R. Lyons and G. White,
+\emph{Monotonicity for continuous-time random walks},
+Ann. Probab. \textbf{51} (2023), 1112--1138.
+\href{https://doi.org/10.1214/22-AOP1615}{doi:10.1214/22-AOP1615}.
+\end{thebibliography}
+\end{document}
+

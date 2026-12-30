@@ -1,0 +1,289 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Xcal}{\mathcal X}
+\newcommand{\SC}{\mathcal{SC}}
+\title[Exit-time moments and rectangular domains]{Remarks on three exit-time moment problems of Ba\~nuelos, Mariano and Wang}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J65, 35P15, 60E15, 49Q10}
+\keywords{Brownian exit time, Dirichlet eigenvalue, stop-loss bound, rectangles, log-concavity}
+\date{}
+\raggedbottom
+\begin{document}
+\begin{abstract}
+We investigate three questions about the product of the first Dirichlet eigenvalue to the power $p$ and the supremum of the $p$th moment of Brownian exit times, posed by Ba\~nuelos, Mariano and Wang. The conjectured lower bound is sharp in each dimension $d\geq2$ for every real $p\geq1$: this follows by a stop-loss estimate deduced from their mean-residual-lifetime inequality. The unrestricted cube-maximization conjecture for coordinate-symmetric convex domains is false: for every fixed $p>0$, the ball-to-cube ratio of the objective is asymptotic to $(2\log d/\pi^2)^p$ as $d\to\infty$. In contrast, the proposed inequality in the subclass of rectangular boxes holds for all real $p>0$, with equality precisely for cubes up to dilation. In fact, the eigenvalue-normalized exit time on a box is stochastically dominated by that on the cube. This last fact follows from strict time-log-concavity of the centered interval survival function.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Write $W_t$ for standard Brownian motion. Let $D$ be an open domain in $\R^d$, $d\geq2$, and let $\tau_D$ denote the exit time of standard Brownian motion, with generator $\Delta/2$. Denote by $\lambda_1(D)$ the bottom of the spectrum of the Dirichlet operator $-\Delta$ on $D$. Set
+\[
+ G_{p,d}(D)=\lambda_1(D)^p\sup_{x\in D}\E_x[\tau_D^p],
+ \qquad p>0.
+\]
+This functional is invariant under dilation. In the notation of Ba\~nuelos, Mariano and Wang \cite{BMW}, let $\Xcal$ be the class of domains with $\lambda_1(D)>0$ and let $\SC$ be the class of bounded convex domains symmetric under the coordinate reflections. Write $Q_d=(-1,1)^d$ and $B_d=\{x:|x|<1\}$.
+
+There are three different open assertions in \cite{BMW} (their equation and conjecture numbering is that of arXiv:2003.06867v4). First, Theorem~1.1 gives the lower bound
+\begin{equation}\label{oldlower}
+ \inf_{D\in\Xcal}G_{p,d}(D)\geq 2^p\Gamma(p+1)
+\end{equation}
+for all $p>0$, with sharpness for integer $p$. Conjecture~4.2 asks for sharpness for every real $p\geq1$, after the sufficient moment estimate (4.6). Second, Conjecture~5.4 proposes
+\[
+ \sup_{D\in\SC}G_{p,d}(D)=\lambda_1(Q_d)^p\E_0[\tau_{Q_d}^p]
+\]
+for each $p>0$ and $d\geq2$. Third, Remark~5.5 and equation (5.22) ask for the same comparison restricted to boxes $R_{\boldsymbol a}=\prod_{i=1}^d(-a_i,a_i)$, with $a_i>0$. The box statement concerns a strictly smaller class, and its validity is compatible with failure in $\SC$.
+
+We answer these three assertions. For the first, the estimate of mean residual life already obtained in \cite[(4.5)]{BMW} implies a comparison of integrated survival probabilities with an exponential variable, and directly treats fractional powers. For the second, the cube exit time involves an extreme of independent one-dimensional exit times. Classical extreme-first-passage asymptotics, in particular those of Lawley \cite{Lawley}, explain the asymptotic discrepancy with the ball. We include an elementary proof of the comparison and a purely analytic finite-dimensional counterexample. Finally, the exit time from the midpoint of an interval is a sum of independent exponential variables, yielding the time-log-concavity needed for an all-moment hyperrectangle comparison.
+
+These results concern the supremum over starting points or the centered moment, as specified, rather than the spatial integral of the torsion function. They do not address the planar equilateral-triangle problem, nor determine the extremizer in each fixed dimension for the full class $\SC$.
+
+\section{Sharpness for real moments at least one}
+
+\begin{theorem}\label{fractional}
+For any open domain $D$ whose maximal mean exit time $m=\sup_{y\in D}\E_y\tau_D$ is finite and positive, for all $x\in D$ and all $p\geq1$,
+\begin{equation}\label{moment}
+ \E_x\tau_D^p\leq\Gamma(p+1)m^p .
+\end{equation}
+Consequently for every $d\geq2$ and real $p\geq1$,
+\begin{equation}\label{sharp}
+ \inf_{D\in\Xcal}G_{p,d}(D)=2^p\Gamma(p+1).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix $x$ and write $S_x(t)=\Prob_x(\tau_D>t)$ and
+\[
+ H_x(t)=\E_x[(\tau_D-t)_+]=\int_t^\infty S_x(s)\,ds.
+\]
+The Markov property at deterministic time $t$ gives
+\[
+ H_x(t)=\E_x\!\left[\boldsymbol 1_{\{\tau_D>t\}}
+                      \E_{W_t}\tau_D\right]\leq m S_x(t).
+\]
+This is exactly the mean-residual-lifetime inequality \cite[(4.5)]{BMW}. Since $H_x'=-S_x$ almost everywhere and $H_x$ is locally absolutely continuous, it follows that
+\[
+ H_x(t)\leq H_x(0)e^{-t/m}\leq m e^{-t/m}.
+\]
+This is a stop-loss comparison with the exponential variable of mean $m$; it needs neither an exit-time density nor any boundary regularity.
+
+For $p>1$ the identity
+\[
+ y^p=p(p-1)\int_0^\infty t^{p-2}(y-t)_+\,dt,\qquad y\geq0,
+\]
+follows by direct integration. Tonelli's theorem therefore gives
+\begin{align*}
+ \E_x\tau_D^p
+ &=p(p-1)\int_0^\infty t^{p-2}H_x(t)\,dt\\
+ &\leq p(p-1)m\int_0^\infty t^{p-2}e^{-t/m}\,dt
+ =\Gamma(p+1)m^p.
+\end{align*}
+For $p=1$, \eqref{moment} is the definition of $m$.
+
+To prove \eqref{sharp}, use the existing bounded domains $D_n$ of van den Berg \cite[Theorem~1]{VdB} and Henrot, Lucardesi and Philippin \cite[Theorem~3.3]{HLP}, also recorded in \cite[(4.4)]{BMW}, with
+\[
+ 2\leq\lambda_1(D_n)\sup_x\E_x\tau_{D_n}<2+\epsilon_n,
+ \qquad\epsilon_n\downarrow0.
+\]
+The factor two comes from the normalization of the Brownian generator. Applying \eqref{moment} yields
+\[
+ \inf_{D\in\Xcal}G_{p,d}(D)\leq
+ G_{p,d}(D_n)\leq \Gamma(p+1)(2+\epsilon_n)^p.
+\]
+Let $n\to\infty$ and combine with \eqref{oldlower} to get \eqref{sharp}.
+\end{proof}
+
+For reference, the previously known lower bound \eqref{oldlower} is a direct spectral comparison. For a bounded connected domain $D$, let $\phi_1$ be a positive first Dirichlet eigenfunction. The Brownian killed semigroup $P_t^D$ has
+$P_t^D\phi_1=e^{-\lambda_1t/2}\phi_1$. By self-adjointness,
+\[
+ \frac{\int_D\phi_1(x)\Prob_x(\tau_D>t)\,dx}{\int_D\phi_1\,dx}
+ =e^{-\lambda_1t/2}.
+\]
+Integrate this equality against $pt^{p-1}\,dt$ and bound a weighted average by the supremum. The same argument works with a nonnegative first eigenfunction on bounded disconnected sets; exhaustion by bounded subsets and convergence of the spectral bottoms extend the inequality to general $D$ with $\lambda_1(D)>0$, as in \cite[Section~4]{BMW}. We have used the known estimate and mean-exit sharpness constructions rather than claimed these as new.
+
+Theorem~\ref{fractional} establishes Conjecture~4.2 including its sufficient estimate (4.6) on the stated range. It does not claim attainment of the infimum or sharpness for $0<p<1$. The same stop-loss argument is valid for Markov killing times having uniformly bounded mean remaining lifetime.
+
+\section{Time-log-concavity and the box inequality}
+
+Let $T$ be the first exit time from $I=(-1,1)$ by a one-dimensional Brownian motion started at zero, and write $S(t)=\Prob(T>t)$.
+
+\begin{lemma}\label{concavity}
+$S(t)$ is positive and strictly log-concave on $(0,\infty)$.
+\end{lemma}
+
+\begin{proof}
+The Laplace transform follows from the ordinary differential equation $u''=2su$ on $I$ with $u(-1)=u(1)=1$:
+\[
+ \E e^{-sT}=\frac1{\cosh\sqrt{2s}},\qquad s\geq0.
+\]
+The Weierstrass product for the hyperbolic cosine gives
+\[
+ \E e^{-sT}
+ =\prod_{k\geq0}\frac{r_k}{r_k+s},
+ \qquad r_k=\frac{\pi^2}{8}(2k+1)^2.
+\]
+Let $(Y_k)_{k\geq0}$ be independent exponential variables of rates $r_k$. Since $\sum_k1/r_k<\infty$, their sum is finite almost surely and has the displayed Laplace transform. Uniqueness of the transform shows $T\stackrel{\rm law}{=}\sum_{k\geq0}Y_k$.
+
+Each exponential density, extended by zero to negative arguments, is log-concave. Finite convolutions are log-concave, and their survival functions are log-concave by Pr\'ekopa's theorem \cite{Prekopa}, integrating the density over the half-space above the given threshold. The partial sums increase almost surely to the infinite sum, so their survival functions converge increasingly to $S$. Pointwise limits preserve the log-concavity inequality.
+
+It remains to check strictness. The Dirichlet heat expansion on the interval gives
+\[
+ S(t)=\frac4\pi\sum_{k\geq0}\frac{(-1)^k}{2k+1}e^{-r_k t},
+ \qquad t>0.
+\]
+This series is normally convergent locally in the complex right half-plane, hence $S$ is real analytic on $(0,\infty)$. It is strictly positive there. Consequently $\log S$ is real analytic. If a concave real analytic function has equality in a nontrivial chord, it is affine on that chord, hence everywhere on the connected interval. Here global affinity is impossible: by the reflection principle and Gaussian tails, $1-S(t)=o(t)$ as $t\downarrow0$, while $S(t)\to0$ as $t\to\infty$. Thus $\log S$ is strictly concave.
+\end{proof}
+
+We also use that for every $t>0$ the interval survival probability is maximized at its center. One way to see this is to approximate the survival event by the even convex restrictions on the Brownian positions at a finite dyadic time grid. The joint law of the increments is Gaussian and log-concave, and Pr\'ekopa integration gives an even log-concave function of the initial position, maximized at zero. Refining the grid gives the survival event for continuous Brownian paths, up to the null event of a boundary touch without crossing before the fixed final time. Alternatively one may use increasing closed subintervals to obtain the survival probability directly. The spatial log-concavity argument is classical, see \cite{BL}.
+
+\begin{theorem}\label{box}
+For every $d\geq1$, every centered box $R_{\boldsymbol a}=\prod_{i=1}^d(-a_i,a_i)$ and every $p>0$,
+\begin{equation}\label{boxineq}
+ G_{p,d}(R_{\boldsymbol a})\leq G_{p,d}(Q_d).
+\end{equation}
+Equality holds if and only if $a_1=\cdots=a_d$. In fact, with stochastic order denoted by $\leq_{\rm st}$,
+\begin{equation}\label{stoch}
+ \lambda_1(R_{\boldsymbol a})\tau_{R_{\boldsymbol a}}
+ \ \leq_{\rm st}\ \lambda_1(Q_d)\tau_{Q_d}
+\end{equation}
+for Brownian motions started at the centers of their respective boxes. For unequal sides the survival comparison is strict at every positive time.
+\end{theorem}
+
+\begin{proof}
+The components of Brownian motion are independent, and interval scaling from the midpoint gives
+\[
+ \Prob_0(\tau_{R_{\boldsymbol a}}>t)
+ =\prod_{i=1}^d S(b_i t), \qquad b_i=a_i^{-2}.
+\]
+Every starting point's survival probability is bounded by the centered value, by the spatial maximality just recalled and independence. Let $\bar b=d^{-1}\sum_i b_i$. Time-log-concavity from Lemma~\ref{concavity} and Jensen's inequality give for all $t>0$,
+\begin{equation}\label{jensenbox}
+ \prod_{i=1}^d S(b_i t)\leq S(\bar b t)^d
+ =\Prob_0(\tau_{Q_d}>\bar b t).
+\end{equation}
+The inequality is strict when the $b_i$ are not all equal. By separation of variables,
+\[
+ \lambda_1(R_{\boldsymbol a})=\frac{\pi^2}4\sum_i b_i
+ =\bar b\,\lambda_1(Q_d),\qquad
+ \lambda_1(Q_d)=\pi^2 d/4.
+\]
+Thus \eqref{jensenbox} is precisely \eqref{stoch}. Integrating it against $pt^{p-1}$ and using positivity of this weight for every $p>0$ proves \eqref{boxineq} and its indicated equality case.
+\end{proof}
+
+This answers \cite[Remark~5.5, (5.22)--(5.24)]{BMW}. Equality is correctly interpreted up to dilation: their equation (5.22) is scale invariant, so every centered cube has the same value as $Q_d$.
+
+\section{A high-dimensional counterexample to general cube maximality}
+
+\begin{theorem}\label{cube}
+For each fixed real $p>0$,
+\begin{equation}\label{ratio}
+ \frac{G_{p,d}(B_d)}{G_{p,d}(Q_d)}
+ \sim\left(\frac{2\log d}{\pi^2}\right)^p
+ \qquad(d\to\infty).
+\end{equation}
+In particular, the cube does not maximize $G_{p,d}$ over $\SC$ for all sufficiently large $d$ depending on $p$. There is a purely analytic finite witness for $p=1,d=10^7$.
+\end{theorem}
+
+\begin{proof}
+First observe that the relevant center is the maximizing starting point for both shapes. For $Q_d$ this was shown above, and for $B_d$ it follows from the classical symmetrization inequality for Brownian survival probabilities (for example \cite[(1.2)]{BMW}).
+
+\medskip
+\noindent\emph{Cube exit time.}
+Let $T_1,T_2,\ldots$ be independent copies of $T$. Independence gives $\tau_{Q_d}$ from zero the distribution of $M_d=\min_{1\leq i\leq d}T_i$. Its moments tend to zero by dominated convergence alone, since $M_d\downarrow0$ almost surely and $T_1$ has every finite moment. A more precise asymptotic, a special case of extreme-first-passage estimates \cite{Lawley}, follows directly as follows. The reflection principle and Gaussian tails give
+\[
+ \Prob(Z\geq1/\sqrt t)\leq 1-S(t)
+ \leq4\Prob(Z\geq1/\sqrt t),
+ \qquad Z\sim N(0,1).
+\]
+Hence $\lim_{t\downarrow0}t\log(1-S(t))=-1/2$. For fixed $c>0$ this implies
+\[
+ d(1-S(c/\log d))=d^{\,1-1/(2c)+o(1)}.
+\]
+It tends to zero for $c<1/2$ and to infinity for $c>1/2$. Since $\Prob(M_d>t)=S(t)^d$, we obtain $2(\log d)M_d\to1$ in probability.
+
+For convergence of moments, fix $c>1/2$, and put $t_d=c/\log d$. Using $M_d\leq T_1$, independence and finiteness of the $p$th moment,
+\begin{align*}
+ \E[(2\log d\,M_d)^p\boldsymbol1_{\{M_d>t_d\}}]
+ &\leq (2\log d)^p\E[T_1^p] S(t_d)^{d-1}\\
+ &\leq (2\log d)^p\E[T_1^p]e^{-(d-1)(1-S(t_d))}\longrightarrow0 .
+\end{align*}
+The remaining variables are uniformly bounded, proving, for all real $p>0$, that $\E M_d^p\sim(2\log d)^{-p}$. This also gives the fractional $p<1$ case of the iid extreme asymptotic needed here. With $\lambda_1(Q_d)=\pi^2 d/4$ this yields
+\begin{equation}\label{cubeasym}
+ G_{p,d}(Q_d)\sim\left(\frac{\pi^2d}{8\log d}\right)^p.
+\end{equation}
+
+\medskip
+\noindent\emph{Ball exit time and eigenvalue.}
+For the ball, \mbox{$\E_x\tau_{B_d}=(1-|x|^2)/d$} by solving the Poisson equation with zero boundary values. Let $W_t$ denote free Brownian motion started at zero. The square-integrable martingale $N_t=|W_t|^2-dt$ satisfies $\E N_t^2=2dt^2$. For fixed $0<\epsilon<1$, on the event $\tau_{B_d}\leq(1-\epsilon)/d$ its maximum up to that deterministic time is at least $\epsilon$. By Doob's inequality this event has probability at most $2(1-\epsilon)^2/(d\epsilon^2)$. Likewise, on $\tau_{B_d}>(1+\epsilon)/d$ one has $N_{(1+\epsilon)/d}<-\epsilon$, giving an upper bound $2(1+\epsilon)^2/(d\epsilon^2)$ by Chebyshev. Thus $d\tau_{B_d}\to1$ in probability. For any integer $k>p$ with $k\geq1$, Theorem~\ref{fractional} gives $\E_0(d\tau_{B_d})^k\leq k!$, since the maximal mean is $1/d$. Uniform integrability therefore gives $\E_0\tau_{B_d}^p\sim d^{-p}$ for every fixed $p>0$.
+
+The elementary lower bound $\lambda_1(B_d)\geq d^2/4$ follows by integrating $\operatorname{div}(x\phi^2)$ for $\phi\in C_c^\infty(B_d)$:
+\[
+ d\|\phi\|_2^2=-2\int_{B_d}\phi\, x\cdot\nabla\phi
+ \leq2\|\phi\|_2\|\nabla\phi\|_2.
+\]
+The asymptotic $\lambda_1(B_d)\sim d^2/4$ is classical and also follows from a radial test in a thin shell. In detail, for $0<\delta<1$ choose $u(r)=r^{-(d-1)/2}v(r)$ supported on $1-\delta\leq r\leq1$, where $v$ is the first sine on that interval, vanishing at its endpoints. Integration by parts reduces the Rayleigh quotient to that of $v$ for the one-dimensional potential $(d-1)(d-3)/(4r^2)$. For $d\geq3$ this gives
+\[
+ \lambda_1(B_d)\leq \pi^2/\delta^2+
+ \frac{(d-1)(d-3)}{4(1-\delta)^2}.
+\]
+Take $\delta=d^{-1/2}$ and combine with the lower bound. Consequently
+\begin{equation}\label{ballasym}
+ G_{p,d}(B_d)\sim(d/4)^p.
+\end{equation}
+For $p\geq1$ this ball asymptotic also follows from \cite[Section~3]{BMW}; the argument here includes $0<p<1$. Equations \eqref{cubeasym} and \eqref{ballasym} prove \eqref{ratio}.
+
+\medskip
+\noindent\emph{Finite witness.}
+Set $p=1$, $d=10^7$, and $h=1/16$. Starting at any point of $(-1,1)$, the probability of being outside that interval at time $h$ is at least the corresponding probability starting from zero, by symmetry and unimodality of the Gaussian density. From zero, the standardized increment lies in $[4,5]$ with probability at least
+\[
+ (2\pi)^{-1/2}e^{-25/2}>3^{-14}.
+\]
+Here $e<3$ and $\sqrt{2\pi}<3$ suffice. As $\tau_I\leq h$ whenever the position at time $h$ is outside the interval, independence yields for the cube, from every starting point,
+\[
+ \Prob_x(\tau_{Q_d}>h)\leq
+ (1-3^{-14})^d\leq \exp(-d/3^{14})<1/4.
+\]
+The last inequality follows from $3^{14}<5\cdot10^6$ and $e^{-2}<1/4$. The Markov property at multiples of $h$ therefore bounds the maximal mean exit time by
+\[
+ \sup_x\E_x\tau_{Q_d}< \frac{h}{1-1/4}=\frac1{12}.
+\]
+It follows that $G_{1,d}(Q_d)<\pi^2d/48<d/4$, since $\pi^2<12$. But the ball has $\E_0\tau_{B_d}=1/d$ and $\lambda_1(B_d)\geq d^2/4$, hence $G_{1,d}(B_d)\geq d/4$. Both shapes are bounded, convex and coordinate-symmetric. This gives the asserted explicit counterexample.
+\end{proof}
+
+Theorem~\ref{cube} disproves the universal formulation of Conjecture~5.4. It is fully consistent with the observations about squares and disks in \cite[Section~5.2]{BMW} in dimension two. Theorem~\ref{box}, by contrast, shows that the proposed reduction to boxes only would indeed have been true, with a pointwise normalized survival comparison stronger than any individual moment inequality.
+
+\section*{AI use declaration}
+Generative AI contributed substantially to the mathematical development, including exploration and derivation of the stop-loss argument, the centered interval comparison and the ball--cube comparison, checking proof steps and literature, and drafting and revising this exposition. Classical probabilistic ingredients and the earlier mean-exit-time sharpness constructions are credited explicitly. This manuscript has not been externally refereed or verified with a proof assistant; the author is responsible for assessing the mathematical arguments and attribution before public submission.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BMW} R.~Ba\~nuelos, P.~Mariano and J.~Wang, \textit{Bounds for exit times of Brownian motion and the first Dirichlet eigenvalue for the Laplacian},
+Trans. Amer. Math. Soc. \textbf{376} (2023), 5409--5432.
+\href{https://doi.org/10.1090/tran/8903}{doi:10.1090/tran/8903}.
+The numbering used here is that of \href{https://arxiv.org/abs/2003.06867v4}{arXiv:2003.06867v4}.
+\bibitem{BL} H.~J.~Brascamp and E.~H.~Lieb,
+\textit{On extensions of the Brunn--Minkowski and Pr\'ekopa--Leindler theorems, including inequalities for log concave functions, and with an application to the diffusion equation},
+J. Funct. Anal. \textbf{22} (1976), 366--389.
+\bibitem{HLP} A.~Henrot, I.~Lucardesi and G.~Philippin,
+\textit{On two functionals involving the maximum of the torsion function},
+ESAIM Control Optim. Calc. Var. \textbf{24} (2018), 1585--1604.
+\bibitem{Lawley} S.~D.~Lawley, \textit{Universal formula for extreme first passage statistics of diffusion},
+Phys. Rev. E \textbf{101} (2020), 012413.
+\href{https://doi.org/10.1103/PhysRevE.101.012413}{doi:10.1103/PhysRevE.101.012413}.
+\bibitem{Prekopa} A.~Pr\'ekopa, \textit{On logarithmic concave measures and functions},
+Acta Sci. Math. (Szeged) \textbf{34} (1973), 335--343.
+\bibitem{VdB} M.~van den Berg, \textit{Spectral bounds for the torsion function},
+Integral Equations Operator Theory \textbf{88} (2017), 387--400.
+\end{thebibliography}
+\end{document}
+

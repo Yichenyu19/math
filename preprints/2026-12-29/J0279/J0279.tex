@@ -1,0 +1,637 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\T}{\mathcal T}
+\newcommand{\avg}[1]{\langle #1\rangle}
+\title[Critical walks on multitype Galton--Watson trees]{Quenched critical invariance principles on multitype Galton--Watson trees at finite second moments}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60F17,60K37,60J80,60J27}
+\keywords{Biased random walk, multitype Galton--Watson tree, quenched invariance principle, finite second moment, critical bias}
+\begin{document}
+\begin{abstract}
+Consider a finite-type supercritical Galton--Watson tree with irreducible offspring mean matrix of Perron eigenvalue $m>1$. At parent rate $m$ and unit rate to each child, the walk reflected at the original root has a quenched functional central limit theorem for height on almost every surviving tree, assuming only finite second offspring moments. This proves the finite-second-moment endpoint of the rooted critical question of Dembo and Sun, allows extinction and periodic types, and gives an explicit deterministic variance. The proof for a leafless tree combines a typed killing recursion, a split-killing occupation identity, a reflected harmonic martingale and a Perron-weighted ancestral comparison. The infinite-descent tree with its finite bushes as reproduction marks then gives an exact time-dilation calculation and a negligible maximal bush depth. We also prove the finite-second-moment quenched horocycle limit on the original stationary tree with a distinguished ancestral end, including extinction of its descendant subtree. These are critical invariance principles; they do not establish the off-critical speed derivatives of the Einstein relation.
+\end{abstract}
+\maketitle
+
+\section{Models and statements}
+Let $\mathcal A$ be a finite nonempty type set. A type-$a$ individual has an ordered finite list $(b_1,\dots,b_N)$ of children with law $\PP_a^{\mathrm{rep}}$; conditional on the list, descendant trees are independent with their indicated types. We use $\PP_a,\EE_a$ for the resulting original rooted tree law and expectation. Put
+\[
+ M_{ab}=\EE_a\sum_{i=1}^{N}\1_{\{b_i=b\}} .
+\]
+Assume throughout
+\begin{equation}\label{ass}
+ M\text{ is irreducible},\qquad m=\rho(M)>1,\qquad
+ \EE_a N^2<\infty\quad(a\in\mathcal A).
+\end{equation}
+Let $w,v$ be the positive left and right Perron vectors normalized by
+\[
+ wM=mw,\qquad Mv=mv,\qquad \sum_a w_a=1,\qquad
+ \sum_a w_av_a=1 .
+\]
+For a tree with initial type $a$ write $\chi(u)$ for the type of $u$,
+$Z_k$ for its population at level $k$, $\T_u$ for its descendant subtree, and
+\[
+ W_k=m^{-k}\sum_{|u|=k}v_{\chi(u)},\qquad W=\lim_k W_k .
+\]
+The limit exists almost surely and in $L^2(\PP_a)$ by the martingale argument below. It has $\EE_aW=v_a$. Set
+\begin{equation}\label{A}
+ A=\sum_a w_a\EE_a W^2.
+\end{equation}
+This number is finite, positive, and at least one. We use $\avg{F}=\sum_a w_a\EE_a F$ for the original Perron mixture, without survival conditioning.
+
+On a fixed surviving rooted tree let $X_t$ start at its root $o$ and jump at rate $m$ to the parent of its current vertex (if it has a parent) and rate $1$ to each child. Denote its quenched law by $P_{\T}$, and the corresponding expectation by $E_{\T}$. Let $X_j^{\mathrm d}$ be its discrete jump chain. Its rate-one continuous-time version, with the same transition probabilities as the jump chain, is denoted by $X_t^{\mathrm c}$. Root reflection here means moving only to children at $o$. Write $B$ for standard real Brownian motion started at zero.
+
+\begin{theorem}[Rooted critical walk]\label{rooted}
+Under \eqref{ass}, for each initial type $a$ and for $\PP_a$-almost every surviving tree, under $P_{\T}$ the following functional convergences hold:
+\begin{align}
+ \left(\frac{|X_{nt}|}{\sqrt n}\right)_{t\ge0}
+ &\Longrightarrow \sqrt{\frac{2m}{A}}\,(|B_t|)_{t\ge0},\label{ctlim}\\
+ \left(\frac{|X^{\mathrm d}_{\lfloor nt\rfloor}|}{\sqrt n}\right)_{t\ge0}
+ &\Longrightarrow \frac1{\sqrt A}(|B_t|)_{t\ge0}.\label{dlim}
+\end{align}
+The latter limit also holds for $X^{\mathrm c}_{nt}$. The topology may be taken as Skorokhod $J_1$ on compact intervals; equivalently for the discrete paths one may use polygonal interpolation and locally uniform convergence in law in the continuous-path space. The constants use the unconditioned laws in \eqref{A}.
+\end{theorem}
+
+The second model has a distinguished infinite ancestral end. From a type-$a$ root, put an ordinary descendant tree of that type below it. Construct older ancestors successively: given the current type $a$, choose the parent's type $b$ with probability
+\begin{equation}\label{reverse}
+ R_{ab}=\frac{w_bM_{ba}}{mw_a}.
+\end{equation}
+Conditional on this choice, sample the parent's reproduction list from
+$\PP_b^{\mathrm{rep}}$ biased by its number of type-$a$ children divided by $M_{ba}$, distinguish one such child uniformly, identify it with the already constructed vertex, and attach independent ordinary subtrees to its other children. Iterate. The current root type has distribution $w$. Denote the resulting oriented-tree law by $\Pi$. There is no conditioning that the original descendant subtree of the root survive. The horocycle function $h$ is zero at the root and increases by one on moving to a child, decreases by one on moving to an older ancestor. Let $Y_t$ denote the critical walk on this tree with rates $m$ toward the end and $1$ to each child.
+
+\begin{theorem}[Marked critical walk]\label{marked}
+Under \eqref{ass}, for $\Pi$-almost every oriented tree, under its quenched law,
+\begin{equation}\label{marklim}
+ \left(\frac{h(Y_{nt})}{\sqrt n}\right)_{t\ge0}
+ \Longrightarrow \sqrt{\frac{2m}{A}}\,(B_t)_{t\ge0}.
+\end{equation}
+The rate-one and discrete jump versions have variance rate $1/A$. The measure $\Pi$ is stationary and reversible for the variable-rate environment viewed from the particle. The result includes types with possible extinction and periodic irreducible $M$.
+\end{theorem}
+
+In the rooted model with no leaves we establish a stronger occupation assertion. A reproduction mark is allowed at every vertex along with its list, sampled from an arbitrary joint distribution for its type; the data at separate vertices are independent in the branching sense conditional on the types. The function $f$ in the following statement may depend on the entire marked descendant subtree.
+\begin{proposition}[Leafless occupation]\label{occ}
+Assume additionally $\PP_a(N\ge1)=1$ for all types. For every fixed nonnegative measurable $f$ with $\avg f<\infty$, on almost every such rooted tree, uniformly on compact rescaled time intervals in quenched probability,
+\begin{equation}\label{occlim}
+ \frac1n\int_0^{nt}f(\T_{X_u})\,du\longrightarrow t\avg f .
+\end{equation}
+For the rate-one walk the same assertion holds for fixed $f$ with $\avg{(N+m)f}<\infty$, with limit $t\avg{(N+m)f}/(2m)$. The probability-one sets may be intersected for any prespecified countable collection of tests.
+\end{proposition}
+
+\subsection*{Relation to earlier results}
+Dembo and Sun \cite{ds} proved the rooted quenched functional limit in their Theorem~1.1 and Corollary~1.3, under positive regularity and an offspring moment of order $p>4$. Their first open problem asks whether diffusive scaling holds for $p\ge2$. Their Theorem~1.5 treats the distinct marked-tree limit under a moment of order $p>2$ together with positive regularity. In their normalization the discrete diffusivity is given by \cite[(3.1)]{ds}, which equals $1/A$ in ours. Their Theorem~1.4 already constructs the stationary marked laws, and their Section~6.1 gives the infinite-descent transformation; we use these structures and give direct arguments for the specific ingredients needed here.
+
+A\"id\'ekon and de Raph\'elis \cite[Theorem~1.1]{adr} established the rooted one-type finite-second-moment quenched functional limit, jointly with a limit for the trace, using excursion edge local times. They reflect at an extra parent. The contribution of Theorem~\ref{rooted} is the original multitype tree, including nonprimitive mean matrices; we do not claim a trace limit. The one-type marked and rooted invariance principles have earlier precursors in \cite{pz}. The critical excursion methods are also related to the return-time and local-time analysis of Hu \cite{hu}. The variable-rate model occurs in the Einstein relation of Ben Arous, Hu, Olla and Zeitouni \cite{bahoz}; their Remark~1.3 raises weaker-moment and multitype extensions. No off-critical velocity derivative is inferred from either of our critical limits.
+
+\section{Martingale estimates and recurrence}
+Positive Perron vectors and irreducibility give, uniformly in the initial type and $k$,
+\begin{equation}\label{Z}
+ \EE_a Z_k\le C m^k,\qquad
+ v_{\min}m^{-k}Z_k\le W_k\le v_{\max}m^{-k}Z_k .
+\end{equation}
+Indeed $M^kv=m^kv$ and each $v_b$ lies between positive fixed constants. The branching property makes $W_k$ a nonnegative martingale. The conditional variance contributed by one generation is bounded in expectation by $C m^{-2k}\EE_a Z_k$ (absorbing powers of $m$ in $C$), since each type has finite offspring second moment. Consequently
+\begin{equation}\label{Wrate}
+ \sup_a\EE_a|W-W_k|^2\le C m^{-k},
+ \qquad
+ \EE_aW=v_a,\qquad \sum_i W(\T_i)=mW(\T).
+\end{equation}
+The last identity follows by taking the almost-sure limit in the finite sum over child subtrees. Countably many vertex-wise statements of this type hold simultaneously by the branching property.
+
+Under the leafless assumption, $W>0$ almost surely for every type. In fact each type has $\PP_a(W>0)>0$ by its positive first moment and finite second moment. Some type has a positive probability of at least two children, since otherwise all row sums of $M$ would be at most one. From any type, irreducibility gives a bounded number of generations and a probability bounded below away from zero of encountering such branching, along a suitable line of descent. Since each vertex has at least one child, $Z_k$ is nondecreasing. Iterated conditioning shows that the population cannot become eventually constant, hence tends to infinity almost surely. For $r=\max_a\PP_a(W=0)<1$, the branching identity iterated to generation $k$ gives
+\[
+ \PP_a(W=0)\le\EE_a r^{Z_k}\longrightarrow0.
+\]
+This proves the assertion. On extinction of an original tree, $W=0$. In particular $\PP_a(\text{survival})>0$ for every $a$; we will prove positivity of $W$ on survival when treating the infinite-descent tree.
+
+For a fixed surviving tree, the conductance of an edge from depth $r$ to depth $r+1$ can be taken as $m^{-r}$, with reversible measure $\nu(u)=m^{-|u|}$ for the variable-rate walk. Total conductance of level cutsets is $m^{-r}Z_{r+1}$, bounded above on almost every tree by \eqref{Z} and almost-sure convergence of $W_k$. The Nash--Williams criterion \cite{lp} yields infinite resistance and recurrence of the jump chain. Recurrence is preserved by attaching one extra parent as a single finite edge. A walk killed upon first hitting this parent makes finitely many jumps almost surely. The reflected continuous-time walk is nonexplosive: its infinitely many returns to the root give independent exponential holding times of fixed positive finite rate $N_o$, with divergent sum.
+
+\section{Typed killing estimates and a split-killing identity}
+In this section assume the tree law is leafless, with the optional independent reproduction marks described before Proposition~\ref{occ}. Attach an absorbing parent of the root and denote the time to hit it by $\tau$. For a fixed nonnegative integrable descendant reward $k$ define
+\[
+ H_k=\int_0^\tau k(\T_{X_u})\,du,\qquad
+ B_s^k(\T)=1-E_{\T}e^{-sH_k},\qquad s>0.
+\]
+The killed and reflected walks agree before the relevant return except that the former has the extra parent transition at $o$. All reward values at vertices are finite almost surely by a countable branching-property argument, so $H_k$ is finite on every killed path almost surely. Suppress the reward superscript when unambiguous. Root-child subtrees are denoted by $\T_i$. First-step conditioning gives exactly
+\begin{equation}\label{kill}
+ B=\frac{s k+\sum_i B(\T_i)}{m+s k+\sum_i B(\T_i)}.
+\end{equation}
+No independence of $k(\T)$ and its child subtrees is needed in this formula. Taking expectations after rearrangement and using $wM=mw$ gives the weighted equality
+\begin{equation}\label{energy}
+ m\avg{B^2/(1-B)}=s\avg k .
+\end{equation}
+For example $m B/(1-B)=s k+\sum_iB(\T_i)$; subtracting $mB$ and averaging cancels the expected offspring term. In particular the variables $Y_s=B_s/\sqrt s$ are bounded in $L^2(\PP_a)$ uniformly over $a,s$.
+
+\begin{lemma}[Laplace defects]\label{defect}
+For each $k$ as above,
+\begin{equation}\label{Blim}
+ \frac{B_s^k}{\sqrt s}\longrightarrow
+ W\sqrt{\frac{\avg k}{mA}}
+ \qquad(s\downarrow0)
+\end{equation}
+almost surely along all real scales, and in $L^2(\PP_a)$ for every type. Here and below the almost-sure statement is for each fixed reward, simultaneously for any specified countable collection.
+\end{lemma}
+
+\begin{proof}
+Let $u_s(a)=\EE_a Y_s$ and $c_s=wu_s$. Rearranging \eqref{kill}, the one-generation discrepancy
+\[
+ \Delta_s=Y_s-\frac1m\sum_iY_s(\T_i)
+          =\frac{\sqrt s\,k}{m}
+              -\frac{Y_s B_s}{1-B_s}
+\]
+has $\avg{|\Delta_s|}\le 2\sqrt s\,\avg k/m$ by \eqref{energy}. Because all $w_a>0$, this is $O(\sqrt s)$ for each type. Taking expectations yields $(I-M/m)u_s=O(\sqrt s)$. The eigenvalue $m$ is simple, including in the periodic case, and $I-M/m$ is invertible on the finite-dimensional invariant space $\{u:wu=0\}$. Hence $u_s-c_s v=O(\sqrt s)$.
+Telescope the discrepancy through $j$ generations and use \eqref{Z}. Conditional on the generation-$j$ types and previously revealed reproduction data, terminal variables $Y_s(\T_x)$ are independent with uniform second-moment bound. Their normalized centered sum has $L^2$ norm at most $C m^{-j/2}$. The normalized conditional means differ from $c_sW_j$ by $O(\sqrt s)$ in $L^1$. By \eqref{Wrate},
+\begin{equation}\label{approx}
+ \EE_a|Y_s-c_sW|\le C_k(j\sqrt s+\sqrt s+m^{-j/2}).
+\end{equation}
+Taking $j=\lceil\log(1/s)/\log m\rceil$ for small $s$ gives $O_k(\sqrt s\log(1/s))$.
+
+First take $k$ bounded by $K$. Pointwise $Y_s\le K\sqrt s/m +m^{-1}\sum_iY_s(\T_i)$. Iteration to level $j$ yields
+\[
+ Y_s\le \frac{K\sqrt s}{m}\sum_{r=0}^{j-1}m^{-r} Z_r
+       +m^{-j}\sum_{|x|=j}Y_s(\T_x).
+\]
+By \eqref{Z}--\eqref{Wrate} the first term has $L^2$ norm $O(j\sqrt s)$. The same conditional variance estimate and mean comparison, now in $L^2$ using the bounded $L^2$ norms of $m^{-j}Z_j$, show that the positive part of $Y_s-c_sW$ has $L^2$ norm $O(j\sqrt s+\sqrt s+m^{-j/2})$. The negative part tends to zero in probability by \eqref{approx} and is bounded by $c_sW$, with $c_s$ bounded. Thus $Y_s-c_sW\to0$ in $L^2$ for bounded $k$.
+
+Along any subsequence $c_s\to c$, the child sum $S_s=\sum_iY_s(\T_i)$ converges in $L^2(\PP_a)$ to $cmW$. To see this use conditional independence of the child variables given their types and the bound
+\[
+ \EE_a\left|\sum_i(Y_s(\T_i)-cW(\T_i))\right|^2
+ \le \EE_a N^2\max_b\EE_b|Y_s-cW|^2 .
+\]
+In particular $(\sqrt s\, k+S_s)^2$ is uniformly integrable. The recursion gives
+\[
+ \frac{Y_s^2}{1-B_s}
+   =\frac{(\sqrt s\, k+S_s)^2}
+           {m(m+s k+\sqrt s S_s)} .
+\]
+Its expectation converges to $c^2\EE_aW^2$ by convergence in probability and uniform integrability (denominator at least $m^2$). Equation~\eqref{energy} forces $c^2 A=\avg k/m$. All subsequential constants coincide and \eqref{Blim} follows in $L^2$ for bounded $k$.
+
+For general integrable $k$, use $k_K=k\wedge K$ and $r_K=k-k_K$. On a killed path $0\le e^{-sH_{k_K}}-e^{-sH_k}\le 1-e^{-sH_{r_K}}$. Thus the normalized defect difference is bounded in $L^2(\PP_a)$ by $(\avg{r_K}/(mw_a))^{1/2}$ uniformly in $s$, using \eqref{energy}. Passage to the limit in $K$ proves the claimed $L^2$ limit. In particular $c_s\to\sqrt{\avg k/(mA)}$.
+
+For the almost-sure claim choose $s_j=j^{-\gamma}$ with $\gamma>2$. The $L^1$ estimate \eqref{approx} at its logarithmic choice is summable on this mesh; Markov's inequality and Borel--Cantelli give convergence on the mesh almost surely. Since $B_s$ is nondecreasing in $s$ and $s_j/s_{j+1}\to1$, squeeze between adjacent mesh points to obtain the full-scale result.
+\end{proof}
+
+For $0\le g\le k$ with both integrable define the part of the killing probability attributed to reward $g$ by
+\begin{equation}\label{cause}
+ C_s^{g,k}(\T)=E_{\T}\int_0^\tau
+        s g(\T_{X_t})\exp\left(-s\int_0^t k(\T_{X_u})\,du\right)dt.
+\end{equation}
+It is between zero and $B_s^k$. Equivalently there are two independent exponential killing clocks of accumulated hazards $sg$ and $s(k-g)$, run until parent absorption, and $C_s^{g,k}$ is the probability that the first clock kills first before absorption. From the first-step decomposition, writing $C=C_s^{g,k}$ and $B=B_s^k$,
+\begin{equation}\label{Crec}
+ C=\frac{s g+\sum_i C(\T_i)}{m+s k+\sum_i B(\T_i)},\qquad
+ m\avg{CB/(1-B)}=s\avg g .
+\end{equation}
+
+\begin{lemma}[Killing cause]\label{causelem}
+If $\avg k>0$, then almost surely and in $L^2(\PP_a)$,
+\begin{equation}\label{Clim}
+ \frac{C_s^{g,k}}{\sqrt s}\longrightarrow
+ W\sqrt{\frac{\avg k}{mA}}\frac{\avg g}{\avg k}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The discrepancy for $C_s/\sqrt s$ is
+\[
+ \frac{C_s-m^{-1}\sum_i C_s(\T_i)}{\sqrt s}
+     =\frac{\sqrt s\,g}{m}-\frac{C_s B_s}{\sqrt s(1-B_s)} .
+\]
+Its weighted $L^1$ bound is $2\sqrt s\,\avg g/m$ by \eqref{Crec}. Domination by $B_s$ gives uniform second moments. The same Perron mean and finite-generation argument as in \eqref{approx} therefore gives $O(\sqrt s\log(1/s))$ in $L^1$, with the mean coefficient $d_s=\avg{C_s/\sqrt s}$. By Lemma~\ref{defect}, $(B_s/\sqrt s)^2$ is uniformly integrable as $s\downarrow0$, so along any sequence $d_s\to d$ this approximation strengthens to $L^2$ convergence to $dW$.
+
+Put $c=\sqrt{\avg k/(mA)}>0$. Since
+\[
+ \avg{\frac{B_s^2}{s(1-B_s)}-\frac{B_s^2}{s}}
+   =\frac{\avg k}{m}-\avg{(B_s/\sqrt s)^2}
+   \longrightarrow 0,
+\]
+the nonnegative denominator correction in
+$C_s B_s/[s(1-B_s)]$ is $o(1)$ in weighted $L^1$, by $C_s\le B_s$. The product $(C_s/\sqrt s)(B_s/\sqrt s)$ converges in weighted $L^1$ to $dcW^2$. Thus \eqref{Crec} implies $dcA=\avg g/m$, proving the claimed value of $d$ and the full $L^2$ limit. The summable mesh approximation proves almost-sure convergence on the mesh as above. Here $C_s/s$ is nonincreasing in $s$ by \eqref{cause}, which, together with $s_j/s_{j+1}\to1$, gives the same full-scale squeeze for $C_s/\sqrt s$.
+\end{proof}
+
+\section{Occupation and the rooted Green function}
+We now use the reflected leafless walk, with no absorbing parent at the root. For $g=a$ constant, $k=a+b f$, $a>0$, $b\ge0$, let $\mathcal E_a$ be an independent rate-$a$ exponential time. The probability that the clock of hazard $sa$ kills before the clock of hazard $sb f$ is
+\[
+ E_{\T}\exp\left(-b s\int_0^{\mathcal E_a/s}
+                           f(\T_{X_u})\,du\right).
+\]
+For clarity expectations here include $\mathcal E_a$. Renewal at the original root gives this probability as
+\begin{equation}\label{race}
+ \frac{s a+\sum_i C_s^{a,a+bf}(\T_i)}
+      {s(a+b f(\T_o))+\sum_i B_s^{a+bf}(\T_i)} .
+\end{equation}
+Indeed each child excursion either ends in a killing event or returns to the root to restart the experiment; the root lacks the absorbing parent transition. Killing eventually occurs since $a>0$. Lemmas~\ref{defect} and~\ref{causelem}, the branching sum $\sum_iW(\T_i)=mW(\T_o)$, and $W(\T_o)>0$ show that \eqref{race} converges on almost every tree to $a/(a+b\avg f)$. Use a common full-measure set for countable rational choices of $a,b$ and the child subtrees of the root.
+
+For each such $b$ fix the tree and let $F_s(t)=E_{\T}\exp(-b s\int_0^{t/s} f(\T_{X_u})\,du)$. It is bounded by one and nonincreasing in $t$. We have just shown for all positive integer $a$,
+\[
+ \int_0^\infty a e^{-at}F_s(t)\,dt
+ \longrightarrow \frac{a}{a+b\avg f}.
+\]
+To see that this implies $F_s(t)\to e^{-b\avg f t}$ pointwise, push the finite measures $e^{-t}F_s(t)\,dt$ forward by $x=e^{-t}$. Their polynomial moments converge to those of $e^{-t}e^{-b\avg f t}\,dt$ pushed forward under the same map. Polynomials are dense in the continuous functions on $[0,1]$, and the limit has no atoms. Therefore the integrals over compact time intervals converge as well, after removing the bounded damping there. Values of the monotone functions are squeezed by averages on intervals immediately to the left and right of $t>0$, then interval lengths tend to zero. At zero all values equal one. The pointwise limit is the Laplace transform of the constant $t\avg f$ for each rational $b$, which identifies the probability limit of the nonnegative occupation integral scaled by $s$. The uniqueness and continuity theorem for Laplace transforms, or the monotone squeeze between rational $b$ values, justifies this conclusion. Monotonicity in $t$ and a finite mesh in time promote the convergence to locally uniform convergence in probability. Taking $s=1/n$ proves the first part of Proposition~\ref{occ}. The rate-one clock will be treated below.
+
+We also need a fixed-tree occupation bound that does not depend on the particular test function. Write the resolvent kernel, with respect to counting at the target vertex,
+\[
+ G_s(u,x)=E_u^\T\int_0^\infty e^{-st}\1_{\{X_t=x\}}\,dt .
+\]
+Renewal at the root (with reward $k=1$ in the killed child excursions) shows
+\begin{equation}\label{G}
+ G_s(o,o)=\frac1{s+\sum_iB_s^1(\T_i)}
+       =O_{\T}(s^{-1/2})\quad(s\downarrow0)
+\end{equation}
+on almost every tree, by Lemma~\ref{defect} and positivity of $W$. The first identity follows also from the root first-step equation with holding rate $N_o$. Reversibility with $\nu(x)=m^{-|x|}$ and the strong Markov property at the first return to $o$ give
+\begin{equation}\label{Goff}
+ G_s(o,x)=m^{-|x|}G_s(x,o)\le m^{-|x|}G_s(o,o).
+\end{equation}
+In particular the expected root local time by time $nT$ is $O_{\T,T}(\sqrt n)$. For every finite vertex set $D$, even chosen as a deterministic function of the fixed tree and $n$, \eqref{Goff} gives
+\begin{align}
+ E_{\T}\int_0^{nT}\1_{\{X_t\in D\}}\,dt
+   &\le e^T G_{1/n}(o,o)\sum_{x\in D}\nu(x),\label{OCCbound}\\
+ E_{\T}J_D(nT)
+   &\le e^T G_{1/n}(o,o)\sum_{x\in D}\nu(x)d(x).\label{arrival}
+\end{align}
+Here $d(x)=N_x+m$ off the root and $d(o)=N_o$, and $J_D$ counts jump arrivals in $D$, excluding time zero. For the second inequality use the nonnegative jump compensator at each $y$, sum the rates $r(y,x)$ for $x\in D$, and use detailed balance $\nu(y)r(y,x)=\nu(x)r(x,y)$. These formulas also hold by monotone limits for arbitrary $D$.
+\section{Rooted harmonic coordinate and the leafless limit}
+Define $S(o)=0$ and for $x\ne o$
+\[
+ S(x)=\sum_{u\in(o,x]}W(\T_u)
+\]
+along the original root path. With $L_t(o)=\int_0^t\1_{\{X_r=o\}}\,dr$, the process
+\begin{equation}\label{reflect}
+ M_t=S(X_t)-mW(\T_o)L_t(o)
+\end{equation}
+is a local martingale. Indeed at every nonroot vertex the drift is
+$-mW(\T_x)+\sum_iW(\T_{x_i})=0$, and at the root the omitted parent rate leaves drift $mW(\T_o)$. At nonroot vertices the predictable squared-jump rate is
+\[
+ q(\T_x)=mW(\T_x)^2+\sum_iW(\T_{x_i})^2 .
+\]
+Its weighted mean is $2mA$ using $wM=mw$. At the root the discrepancy is the single finite value $mW(\T_o)^2$, times the indicator of occupation there. Proposition~\ref{occ} for the variable-rate clock and \eqref{G} show that the predictable bracket divided by $n$ converges locally uniformly in quenched probability to $2mA\,t$. For the Lindeberg condition apply the same occupation theorem to the countably many $q_R$ formed by keeping only jump sizes greater than $R$, $R\in\mathbb N$. These are nonnegative descendant rewards with $\avg{q_R}\to0$ by finite second moments. The truncated bracket for threshold $\varepsilon\sqrt n$ is bounded by that for fixed $R$ when $n$ is large. This proves the required local-martingale Lindeberg condition on every compact rescaled time horizon. All brackets on fixed compact original time intervals are finite, since only finitely many vertices and jumps are visited and all their rates and increments are finite. The martingale functional central limit theorem (in its local-martingale form, e.g. \cite{js}) gives the quenched limit
+\[
+ \frac{M_{nt}}{\sqrt n}\Longrightarrow \sqrt{2mA}\,B_t .
+\]
+As $W$ is strictly positive at every vertex, $S$ vanishes only at the root. The continuous increasing compensator in \eqref{reflect} increases only while $S(X_t)=0$, and the latter is nonnegative. It is precisely the regulator $\sup_{u\le t}(-M_u)^+$: nonnegativity gives the lower bound, and increase only at equality gives the reverse bound. The reflection map is continuous at continuous paths in $J_1$. Thus
+\begin{equation}\label{Slim}
+ \frac{S(X_{nt})}{\sqrt n}\Longrightarrow \sqrt{2mA}\,|B_t| .
+\end{equation}
+
+\subsection{A typical-ray law and a quenched level estimate}
+For a root of type $a$, bias the ordinary tree by $W/v_a$ and select an infinite ray by the flows
+\begin{equation}\label{flow}
+ Q_{\T}(x\text{ on ray})=\frac{m^{-|x|}W(\T_x)}{W(\T_o)} .
+\end{equation}
+This is consistent by the branching identity; it defines a probability on infinite rays. At level $j$ joint expectation of any bounded function of the tree and the selected prefix is, by cancellation, the expectation under $\PP_a$ of the sum over generation $j$ weighted by $m^{-j}W(\T_x)/v_a$. The usual spine description follows directly from conditioning: at type $b$ bias the reproduction list by $\sum_i v_{b_i}/(m v_b)$, then choose the designated child proportionally to $v_{b_i}$. The remaining child subtrees are independent ordinary trees of the indicated types; the designated terminal descendant tree has its $W/v$ tilt. Thus the successive types have transition matrix
+\begin{equation}\label{Pspine}
+ P_{bc}=\frac{M_{bc}v_c}{mv_b},
+ \qquad \pi_b=w_bv_b
+\end{equation}
+with stationary law $\pi$. Lists, designated children, and side subtrees at different spine transitions are conditionally independent given the type transitions in this construction.
+
+Let $W_j$ now, only within this spine computation, denote the limit weight at the $j$th spine vertex (not the generation martingale). Let $L_j$ be the sum of weights of its nondesignated child subtrees. Then $mW_j=W_{j+1}+L_j$. Under stationary initial type $\pi$, the conditional transition marks form a stationary ergodic sequence, since the finite-state chain is irreducible. This is true also for a periodic chain: successive return cycles to a given type, with their independent conditional marks, give the ordinary ergodic theorem. Integrability of the side sum follows from the finite second offspring moments and the list bias linear in $N$. Its mean is
+\[
+ \EE_\pi L_j
+ =\frac1m\sum_b w_b\EE_b\sum_{i\ne l}v_{b_i}v_{b_l}
+ =(m-1)A.
+\]
+The second equality follows by squaring the branching identity, taking conditional expectations and summing with $w$:
+$m^2A=mA+\sum_b w_b\EE_b\sum_{i\ne l}v_{b_i}v_{b_l}$.
+The terminal weight $W_j$ has conditional $W/v_b$-tilted law given its type $b$, with finite first moment uniformly in $b$. Therefore $\sum_jP(W_j>\varepsilon j)<\infty$ for each $\varepsilon>0$ by the integrable tail bound and the finite number of types. Moreover $\sum_jm^{-j}L_j<\infty$ almost surely by integrability. The stationary side-sum ergodic theorem transfers to every fixed initial type by absolute continuity of that initial type law. Summing the spine identity for $j=1,\dots,k$ gives
+\[
+ S(x_k)=\frac{m}{m-1}(1-m^{-k})W_k
+        +\frac1{m-1}\sum_{j=1}^{k-1}(1-m^{-j})L_j .
+\]
+It follows that $S(x_k)/k\to A$ almost surely under the spine law.
+
+Since the tree tilt $W/v_a$ is equivalent to $\PP_a$ in the leafless case, conditional Fubini and \eqref{flow} imply for each $\varepsilon>0$ on almost every tree,
+\begin{equation}\label{badW}
+ m^{-k}\sum_{|x|=k}W(\T_x)
+       \1_{\{|S(x)/k-A|>\varepsilon\}}\longrightarrow0 .
+\end{equation}
+We also need the corresponding unweighted estimate
+\begin{equation}\label{bad0}
+ m^{-k}\sum_{|x|=k}
+       \1_{\{|S(x)/k-A|>\varepsilon\}}\longrightarrow0 .
+\end{equation}
+To prove it, fix rational $\delta>0$. Conditional on level-$k$ types and previously exposed data, the variables $\1_{\{W(\T_x)<\delta\}}$ are independent. The variance of their normalized level sum, averaged over trees, is at most $C m^{-k}$ by \eqref{Z}; hence it differs from its conditional mean by $o(1)$ almost surely by Chebyshev and Borel--Cantelli. This mean is bounded by $m^{-k}Z_k\max_b\PP_b(W<\delta)$. The former factor is almost surely bounded and the latter tends to zero as $\delta\downarrow0$. Among vertices with $W(\T_x)\ge\delta$, their unweighted bad sum is at most $\delta^{-1}$ times \eqref{badW}. Take $\delta\downarrow0$ on the common countable full-probability set to prove \eqref{bad0}. The same argument works with degree weights $N_x+m$: the two tails $(N_x+m)\1_{\{W(\T_x)<\delta\}}$ and $(N_x+m)\1_{\{N_x>K\}}$ have finite second moments, so their normalized sums approximate their conditional means; truncate both tails and use \eqref{badW}. We shall only need \eqref{bad0} here.
+
+\subsection{Exponential lower-tail bound for ancestral suffixes}
+For a vertex $x$ of depth $k\ge l\ge1$ define
+\[
+ U_l(x)=S(x)-S(x^{[-l]}),
+\]
+where $x^{[-l]}$ is its ancestor $l$ edges above it.
+\begin{lemma}[Short harmonic suffixes]\label{suffix}
+There exist constants $c,c',C>0$ depending only on the offspring laws, such that for all initial types, $k\ge l\ge1$,
+\begin{equation}\label{suffixb}
+ \EE_a\sum_{|x|=k}m^{-k}(N_x+m)
+        \1_{\{U_l(x)<c l\}}\le C e^{-c'l}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use the finite-spine probability for vertices at level $k$, with weights
+$m^{-k}v_{\chi(x)}/v_a$ in annealed expectation. Its transition and side-list law are as in \eqref{Pspine}, but the terminal descendant tree is ordinary given the terminal type, not $W$-biased. This follows by the same conditional product calculation with a deterministic terminal weight $v_{\chi(x)}$.
+
+There exist an integer $K_0$ and positive $\delta_0,p_0$, uniform over starting spine types, such that with conditional probability at least $p_0$ one of the next $K_0$ side sums $L_j$ is at least $\delta_0$. To see this, choose a type having a positive chance to produce a list of at least two children, and choose a particular such list and designated child with positive biased probability. At least one side subtree then has positive $W$ almost surely. It has $W\ge\delta_0$ with some positive probability for a sufficiently small $\delta_0$. Irreducibility gives a path from every starting type to the chosen transition in a bounded number of steps with positive probability. The type set is finite, so choose common bounds. Given past block data, the same conditional bound holds starting from the end type of that block. For $\theta>0$ the conditional expectation of $\exp(-\theta I)$ for the indicator $I$ of a good block is at most $1-p_0(1-e^{-\theta})<1$. Iteration gives an exponential bound for the probability that the sum of side weights in $l-1$ consecutive transitions is less than a sufficiently small positive multiple of $l$.
+
+The suffix $U_l$ includes at least $m^{-1}$ times the sum of these $l-1$ internal side weights, because $mW_j=W_{j+1}+L_j$. Thus its small-value event is bounded by the just obtained side-only event. Conditional on all preceding spine-side data and its type, terminal degree has ordinary law with uniformly bounded mean. The weight $(N_x+m)/v_{\chi(x)}$ consequently has uniformly bounded conditional mean. Multiplying by that bound and $v_a$ gives \eqref{suffixb}, with an enlarged constant for small $l$.
+\end{proof}
+
+\subsection{Functional corrector}
+Fix rational $K,\varepsilon,T>0$, let $l=\lceil\varepsilon\sqrt n\rceil$, and put
+\[
+ D_n=\{x:l\le |x|\le\lceil K\sqrt n\rceil,\ U_l(x)<c l\}.
+\]
+Summing \eqref{suffixb} over depths gives
+$\EE_a\sum_{x\in D_n}\nu(x)d(x)\le C(K\sqrt n+2)e^{-c'l}$.
+In particular
+\[
+ \sum_{n\ge1}\sqrt n\,
+        \sum_{x\in D_n}\nu(x)d(x)<\infty
+\]
+on almost every tree, by Tonelli. Combining with \eqref{arrival} and \eqref{G} shows that the quenched probability of any visit to $D_n$ by time $nT$ tends to zero (indeed is summable, for a fixed tree). Intersect these events for countably many rational $K,\varepsilon,T$. The root is not in $D_n$.
+
+The maximum rescaled height is tight. In fact choose $\varepsilon=K$; reaching depth $\lceil K\sqrt n\rceil$ implies at that time $S\ge c\lceil K\sqrt n\rceil$, unless the corresponding bad suffix has been visited. The latter has probability tending to zero and the former is controlled by \eqref{Slim}, as $K\to\infty$.
+
+Let $\omega_T(z,\eta)=\sup\{|z(t)-z(s)|:0\le s,t\le T,\ |t-s|\le\eta\}$. On the high-probability event that the height stays within $\lceil K\sqrt n\rceil$ and no vertex of $D_n$ is visited, a change of depth at least $l$ between two times necessitates traversal of an ancestor-descendant stretch of length exactly $l$ on the geodesic between the two corresponding vertices. The actual nearest-neighbor path visits both endpoints of this stretch between those times. Their $S$ values differ by at least $cl$, by the good-suffix condition at the descendant. Hence such a change forces a harmonic-coordinate oscillation at least $cl$ over the same time interval. This proves tight continuous moduli for height divided by $\sqrt n$, using \eqref{Slim}, then $K\to\infty$. In particular this family is $C$-tight (all limits are continuous).
+
+For fixed rational $K,\varepsilon>0$ let
+$E_n=\{x:1\le |x|\le \lceil K\sqrt n\rceil,\ \bigl|S(x)-A|x|\bigr|>\varepsilon\sqrt n\}$.
+By \eqref{bad0} and Ces\`aro averaging,
+$\sum_{x\in E_n}\nu(x)=o(\sqrt n)$ almost surely; indeed at such vertices
+$|S(x)/|x|-A|>\varepsilon/(2K)$ for all large $n$.
+The bound \eqref{OCCbound} yields an expected occupation of $E_n$ up to time $nT$ that is $o(n)$. Since leaving the radius cutoff has arbitrarily small probability for large $K$, the rescaled Lebesgue time on which
+\[
+ \left|\frac{S(X_{nt})-A|X_{nt}|}{\sqrt n}\right|>\varepsilon
+\]
+tends to zero in quenched probability. The difference of the two rescaled processes has tight continuous moduli by the preceding results. If its maximum on $[0,T]$ exceeds $\varepsilon$ while its modulus at scale $\eta$ is at most $\varepsilon/2$, then the time set where its absolute value exceeds $\varepsilon/2$ has length at least $\min(\eta,T)/2$. The vanishing time-set estimate and modulus tightness, with $\eta\downarrow0$, therefore imply
+\[
+ \sup_{t\le T}\bigl|S(X_{nt})-A|X_{nt}|\bigr|/\sqrt n
+ \longrightarrow0
+\]
+in quenched probability. Dividing \eqref{Slim} by $A$ proves \eqref{ctlim} in the leafless case.
+
+\subsection{Rate-one and discrete clocks}
+Set $D_t=\int_0^t d(X_u)\,du$ with $d$ as in \eqref{arrival}. Occupation of $f=N+m$ has limiting slope $\avg{N+m}=2m$, and the root discrepancy $m L_t(o)/n$ vanishes locally uniformly by \eqref{G}. Thus $D_{nt}/n\to2mt$ locally uniformly in quenched probability. As $d(x)>0$, this clock is continuous strictly increasing and tends to infinity; indeed $d\ge1$ throughout a leafless tree. The path $X_{D^{-1}_t}$ is the rate-one walk, since its holding times become exponential of mean one at each visited vertex. Inversion of these monotone clocks gives $D^{-1}_{nt}/n\to t/(2m)$. Composing with the continuous limiting height proves the rate-one functional limit with variance $1/A$. The rate-one holding times can be realized by a Poisson clock independent of the discrete jump chain. Its $n$th arrival time divided by $n$ converges locally uniformly to the identity clock; composing the rate-one path with these arrival times yields the discrete limit, since the limiting path is continuous.
+
+Finally for a rate-one test $f$ as in Proposition~\ref{occ}, the corresponding occupation is the variable-rate occupation of $(N+m)f$ up to $D_t^{-1}$, with root discrepancy $mf(\T_o)L_t(o)$. This last term divided by $n$ vanishes, and $f(\T_o)$ is finite on almost every tree. The occupation and clock limits give slope $\avg{(N+m)f}/(2m)$ and prove the remaining part of Proposition~\ref{occ}.
+\section{Extinction: the infinite-descent tree and its marked clocks}
+We return to the original offspring laws \eqref{ass}, without the leafless assumption. Denote by $s_a=\PP_a(\text{survival})>0$ the survival probabilities, set $q_a=1-s_a$, and put
+\[
+ S_0=\sum_a w_as_a>0 .
+\]
+Condition the original root-$a$ tree on survival and retain just those vertices whose descendant trees are infinite. We call this the backbone. Given an offspring list of types, label each child of type $b$ as retained, independently, with probability $s_b$, and condition on at least one child being retained. Retained descendant subtrees are independent original type laws conditioned on survival, while the other child subtrees independently follow the extinction-conditioned laws for their types. This describes the backbone as a leafless multitype Galton--Watson tree with full lists, retention flags, and discarded finite trees as extra reproduction marks. It is a refinement of the standard infinite-descent transform (see \cite[Section~6.1]{ds}); conditioning and the branching property give precisely the independence of reproduction marks needed in Proposition~\ref{occ}. It has mean matrix and Perron vectors
+\begin{equation}\label{PFtilde}
+ \widetilde M_{ab}=\frac{M_{ab}s_b}{s_a},\qquad
+ \widetilde w_a=\frac{w_as_a}{S_0},\qquad
+ \widetilde v_a=\frac{S_0v_a}{s_a}.
+\end{equation}
+Here $m$ is unchanged, the stated normalizations hold, and the retained offspring count has second moment bounded by $\EE_a N^2/s_a$. Its Perron limit $\widetilde W$ satisfies
+\begin{equation}\label{Wt}
+ \widetilde W=S_0 W,\qquad
+ \widetilde A=S_0 A .
+\end{equation}
+For the first equality, given the original generation-$k$ types and preceding reproduction data, survival indicators at that level are independent Bernoulli variables of parameters $s_{\chi(x)}$. The sum
+\[
+ m^{-k}\sum_{|x|=k}
+ \frac{\1_{\{\T_x\text{ survives}\}}v_{\chi(x)}}{s_{\chi(x)}}
+\]
+has conditional mean $W_k$ and mean conditional variance at most $C m^{-k}$. Chebyshev and Borel--Cantelli therefore give convergence to $W$ almost surely under the original law. Multiplication by $S_0$ gives the normalized backbone generation martingale. Since that martingale is strictly positive in the limit on survival, $W>0$ on original survival. The second equality of \eqref{Wt} now follows by \eqref{PFtilde}, $W=0$ on extinction, and
+$\EE_a[W^2\mid\text{survival}]=\EE_aW^2/s_a$.
+
+By the leafless limit the backbone variable-rate walk has quenched height variance rate $2m/(S_0 A)$. We must relate its clock to that of the actual walk, which also visits finite bushes. The following calculation does not require exponential offspring moments.
+
+\subsection{Finite-bush moments}
+Define the nonnegative matrix
+\[
+ D_{ab}=\EE_a\sum_{\{i:b_i=b\}}\prod_{j\ne i}q_{b_j}.
+\]
+This is the derivative of the original offspring probability generating function at $q$. It obeys $D\le M$ entrywise, with at least one strict entry: some type produces at least two children with positive probability, and $\max_b q_b<1$. It follows that $\rho(D)<m$. Indeed if equality held, choose a nonzero nonnegative left Perron vector $z$ of $D$. Then $zM\ge zD=mz$ and multiplication by the positive vector $v$ forces equality in every component. Irreducibility of $M$ gives $z>0$, contradicting $D\ne M$.
+
+On the type set $J=\{b:q_b>0\}$, the extinction-conditioned reproduction law at type $a$ has reweighting factor $\prod_i q_{b_i}/q_a$ for each original list. Its mean matrix is
+$M^-_{ab}=D_{ab}q_b/q_a$ for $a,b\in J$, with $\rho(M^-)<m$ by similarity to the principal submatrix $D_J$. Its typewise second moments are finite, bounded by the original moments divided by $q_a$. If $J$ is empty there are no finite bushes and the formulas below have the evident zero-tail meaning. Choose $\theta$ so that
+$\max\{1,\rho(M^-)\}<\theta<m$ if $J$ is nonempty. Then under every extinction-conditioned type,
+\begin{equation}\label{extpop}
+ \EE^-_a Z_k\le C\theta^k,\qquad
+ \EE^-_a Z_k^2\le C\theta^{2k}.
+\end{equation}
+The first bound follows from finite matrix powers. For the second, count ordered pairs of distinct level-$k$ vertices by the depth $j<k$ of their most recent common ancestor. Conditional on the ancestor and its list, the two different child descendant populations have independent means at most $C\theta^{k-j-1}$. The expected number of ordered child pairs is uniformly finite. Summing over ancestors yields an upper bound $C\sum_{j<k}\theta^j\theta^{2(k-j-1)}$, plus the diagonal $C\theta^k$. Since $\theta>1$ this is at most $C'\theta^{2k}$.
+
+On a fixed finite bush $T$, with an added absorbing parent of its root, let $\tau(T)$ be its variable-rate killed duration and $t(T)=E_T\tau(T)$. Define also its rate-one duration reward
+\[
+ F(T)=\int_0^{\tau(T)}(N_{X_u}+m)\,du,\qquad t_{\mathrm c}(T)=E_T F(T).
+\]
+Every vertex here has a parent, including the root of the bush. The killed Green occupation mass at $x$ starting from its root is $m^{-|x|}/m$. At the root, the time spent there before the successful transition to the absorbing parent is exponential with mean $1/m$ in its local-time clock; every child excursion in the finite tree returns. Starting from any vertex, one first reaches the root before absorption; reversibility transfers the root Green value to the stated mass. Hence
+\begin{equation}\label{tT}
+ t(T)=\frac1m\sum_{x\in T}m^{-|x|},
+ \qquad t_{\mathrm c}(T)=2m\,t(T)-1.
+\end{equation}
+For the second formula use $\sum_xm^{-|x|}N_x=m(\sum_xm^{-|x|}-1)$.
+
+The expected remaining duration from $x$ is the sum
+$\sum_{u\preceq x}t(T_u)$ over ancestors including $x$ and the root, by successive applications of the strong Markov property at parent crossings. Similarly its expected remaining rate-one reward is the ancestor sum of $t_{\mathrm c}(T_u)$. The identities
+\begin{equation}\label{second}
+ \begin{split}
+ E_T\tau(T)^2&=2\sum_{u\in T}m^{-|u|}t(T_u)^2,\\
+ E_TF(T)^2&=2\sum_{u\in T}m^{-|u|}t_{\mathrm c}(T_u)^2
+ \end{split}
+\end{equation}
+follow from the Green formula and Fubini. More precisely, for the second equality use $E_TF^2=2E_T\int_0^\tau (N_{X_r}+m) E_{X_r}F\,dr$ with the remaining excursion in the last expectation. Substitute the ancestor sum and interchange the finite sums. The total weighted degree mass of the subtree at $u$ is $m^{-|u|}m\,t_{\mathrm c}(T_u)$, giving \eqref{second}. The first equality uses weighted vertex mass $m^{-|u|}m\,t(T_u)$. By \eqref{extpop} and Minkowski's inequality, the right-hand first moment formula in \eqref{tT} has finite $L^2$ norm under each extinction-conditioned law, from the sum $\sum_k(\theta/m)^k$. Formula~\eqref{second} then has finite annealed mean, since the conditional subtree second moments are uniformly finite and the expected normalized generation weights decay geometrically. Both inserted durations $\tau$ and $F$ thus have finite first and second moments in the mixture of quenched path law and extinction-conditioned tree law, uniformly over the finite set $J$.
+
+\subsection{Clock constants}
+For $b\in J$ let $t_b=\EE_b^-t(T)$ and $h_b=q_b t_b$, and set $h_b=0$ outside $J$. The recursion for $t(T)$ in \eqref{tT} gives
+\begin{equation}\label{h}
+ (mI-D)h=q .
+\end{equation}
+This equation holds first on $J$ by the reweighted reproduction law. If $q_a=0$, every list of positive probability has $\prod_i q_{b_i}=0$, hence contains a child with $q=0$. For every $b\in J$ a derivative term omitting a type-$b$ child still includes such a zero factor; thus $D_{ab}=0$. This proves \eqref{h} also on types outside $J$, avoiding division by zero.
+
+At a surviving vertex let
+\[
+ r(x)=\sum_{\text{discarded children }y}t(T_y),\qquad
+ e(x)=\sum_{\text{discarded children }y}E_{T_y}\tau(T_y)^2 .
+\]
+Both are marked descendant rewards on the backbone. For fixed initial type, the conditional probability that a designated child of type $b$ is discarded and at least one other child is retained has numerator
+$q_b(1-\prod_{j\ne i}q_{b_j})$ and denominator $s_a$. Consequently
+\begin{equation}\label{r}
+ s_a\,\widetilde{\EE}_a r=\sum_b(M_{ab}-D_{ab})h_b .
+\end{equation}
+Here $\widetilde{\EE}_a$ is the expectation of the marked backbone tree of type $a$. Multiplication by $w$ and \eqref{h} give the exact average
+\begin{equation}\label{rr}
+ \sum_a\widetilde w_a\widetilde{\EE}_a r
+ =\frac{w(M-D)h}{S_0}=\frac{1-S_0}{S_0}.
+\end{equation}
+The reward $e$ is integrable under every backbone type by the uniformly bounded annealed second moments \eqref{second}, conditional on original lists and retention flags, and finite expected list length. This also proves integrability of the analogous second-moment reward for the rate-one durations $F$.
+
+Write $N_{\mathrm{dead}}(x)$ for the number of discarded children. Its $\widetilde w$-weighted mean is finite; denote it by $\bar N_{\mathrm{dead}}$. The retained count has weighted mean $m$. Thus the total full-tree rate off the root of a backbone vertex, $N_{\mathrm{all}}+m$, has weighted mean $2m+\bar N_{\mathrm{dead}}$. The sum of mean rate-one durations of the discarded-child excursions, by \eqref{tT} and \eqref{rr}, has weighted mean
+$2m(1-S_0)/S_0-\bar N_{\mathrm{dead}}$. The sum of these two constants is $2m/S_0$.
+
+We justify the random clocks giving these dilations. Condition on the entire marked backbone. Run its variable-rate walk $\widetilde X_t$. At every backbone vertex, attach for each discarded child an independent rate-one Poisson stream in the accumulated local time at that vertex. At each mark, insert an excursion into the child's finite tree up to return to the backbone vertex. Excursions have their fixed quenched laws and are mutually independent over insertions given the trace and streams. This constructs the actual variable-rate walk: the retained-neighbor and discarded-child exponential clocks compete at each visit, and the memorylessness of the exponential clocks gives the same rule when a finite excursion returns. The trace has finitely many jumps on bounded intervals, so over each bounded trace interval there are finitely many marks and all inserted excursions are finite and nonexplosive. The augmented clock is at least trace time and diverges, proving conservativity.
+
+Let $C(t)$ be the augmented variable-duration clock, with
+\[
+ C(t)=t+\sum_{\text{marks up to }t}\tau(\text{inserted excursion}).
+\]
+Conditional on the fixed tree, its sum minus $\int_0^t r(\widetilde X_u)\,du$ is a compensated Poisson local martingale with predictable bracket $\int_0^t e(\widetilde X_u)\,du$. This follows also by truncation and localization, using finitely many visited vertices with finite quenched second moments. By Proposition~\ref{occ} both integrals divided by $n$ converge locally uniformly in quenched probability to their weighted mean slopes in the backbone law. In particular the bracket divided by $n^2$ vanishes. The local-martingale maximal inequality (stop when the bracket exceeds a deterministic bound, then use the second-moment maximal bound) makes the compensated sum divided by $n$ tend to zero locally uniformly in quenched probability. Equation~\eqref{rr} gives
+\begin{equation}\label{clock1}
+ C(nt)/n\longrightarrow t/S_0.
+\end{equation}
+
+For the original rate-one clock use the baseline
+\[
+ \int_0^t(N_{\mathrm{all}}(\widetilde X_u)+m)\,du
+       -m\int_0^t\1_{\{\widetilde X_u=o\}}\,du
+\]
+and insert the rewards $F$ rather than $\tau$. The root term divided by $n$ is negligible by the backbone form of \eqref{G}. The mean and second-moment rewards just computed and Proposition~\ref{occ} give the same martingale argument and
+\begin{equation}\label{clock2}
+ C_{\mathrm c}(nt)/n\longrightarrow (2m/S_0)t.
+\end{equation}
+Both clocks are at least trace time, strictly increasing with possible jumps at insertions, and diverge. Their right-continuous generalized inverses converge locally uniformly in quenched probability after rescaling to $S_0t$ and $S_0t/(2m)$, respectively. For monotone clocks this follows by comparing values at times enclosing the inverse of the continuous strictly increasing limit and using finite-grid squeezes.
+
+\subsection{Entered bush depth is negligible}
+For a finite bush $T$ let $p_l(T)$ be the probability from its root of reaching level $l$ before the added parent, with $l\ge1$. Effective conductance to that level is at most the total last-level cutset conductance $m^{-(l-1)}Z_l(T)$, and the edge to the absorbing parent has conductance $m$. The conductance formula for hitting probability gives
+\[
+ p_l(T)\le m^{-l}Z_l(T),
+\]
+including when that level is empty. By \eqref{extpop}, $\EE_b^-p_l(T)\le C(\theta/m)^l$. For a backbone vertex put
+$p_l^*(x)=\sum_{\text{discarded }y}p_l(T_y)$.
+Conditional on original list and survival flags its expected value is bounded by $C N_{\mathrm{dead}}(\theta/m)^l$. Thus uniformly in backbone type its expectation is exponentially small in $l$.
+
+Fix $K,T,\varepsilon>0$ rational, $l=\lceil\varepsilon\sqrt n\rceil-1$ for large $n$, and define
+\[
+ Z_n^*=\sum_{|x|\le\lceil K\sqrt n\rceil}
+                m^{-|x|}p_l^*(x)
+\]
+over backbone vertices. Conditional on each typed backbone generation, the annealed expected labels are uniformly at most $C(\theta/m)^l$. The backbone expected generation size is $O(m^k)$, so $\EE Z_n^*\le C(K\sqrt n+2)(\theta/m)^l$. Tonelli implies $\sum_n\sqrt n\, Z_n^*<\infty$ almost surely. The backbone bounds \eqref{G}--\eqref{OCCbound}, by summation for this nonnegative function, show that on each such tree the expected integrated $p_l^*$ within the radius cutoff up to trace time $nT$ is at most
+$e^T G_{1/n}(o,o)Z_n^*=o(1)$.
+This is the expected count of inserted excursions in that ball reaching depth $l$ in their bushes, by the independent Poisson insertion rule. Markov's inequality makes the probability of any such deep excursion tend to zero. The backbone functional limit controls the maximum rescaled height of its trace, so the probability of leaving the radius cutoff can be made arbitrarily small by increasing $K$. Taking a common almost-sure tree set for countably many rational parameters proves that the maximal additional depth of all bushes entered by trace time $nT$ is $o(\sqrt n)$ in quenched probability.
+
+Project the original walk to the backbone by identifying every vertex of a discarded bush with its attachment vertex. The projected path is the backbone trace at the inverse of the augmented clock, with an immaterial choice at insertion endpoints. Since both clocks are at least trace time, the same $o(\sqrt n)$ maximal discrepancy holds up to original time $nT$ in either clock. The backbone diffusivity $2m/(S_0A)$, composed with the inverse limits in \eqref{clock1}--\eqref{clock2}, gives respective variance rates $2m/A$ and $1/A$. The factor $S_0$ cancels exactly. Finally de-Poissonization as in the leafless case gives the discrete limit. This completes the proof of Theorem~\ref{rooted}.
+\section{The marked ancestral-end model}
+We give a direct proof of Theorem~\ref{marked} on the original, unpruned stationary marked tree. The model includes finite descendant subtrees at the initial root, so positivity of $W_o$ under $\Pi$ cannot be assumed. Let $\tau_p,\tau_x$ denote the shifts of the mark and current root to the parent and to child $x$, respectively, with the same distinguished ancestral end. Descendant weights and the type of the new root are read with respect to this end.
+
+\subsection{Stationary environment and ergodicity}
+For nonnegative test functions $f,g$ on marked trees the construction \eqref{reverse} gives the exact oriented identity
+\begin{equation}\label{balance}
+ \int g(T) f(\tau_pT)\,d\Pi(T)
+    =\frac1m\int f(T)\sum_{x\text{ child}}g(\tau_xT)\,d\Pi(T).
+\end{equation}
+Indeed for old root type $a$, parent type $b$, a specified parent reproduction list $z$ with $n_a(z)$ children of type $a$, and one distinguished child position among these, the left construction assigns coefficient
+\[
+ w_a\frac{w_b M_{ba}}{mw_a}
+ \frac{\PP_b^{\mathrm{rep}}(z)n_a(z)}{M_{ba}}\frac1{n_a(z)}
+ =\frac{w_b\PP_b^{\mathrm{rep}}(z)}m .
+\]
+The remaining older ancestors and ordinary side trees have the identical conditional distribution in the two descriptions. This proves the identity first for cylinder tests and then for all nonnegative tests. In particular the variable-rate transitions are reversible with measure $\Pi$. With $d(T)=N_o+m$ and $\int d\,d\Pi=2m$, the jump chain has the reversing probability
+\[
+ d\Pi^*=\frac{d}{2m}\,d\Pi.
+\]
+This measure is equivalent to $\Pi$. These are the stationary measures already identified by Dembo and Sun \cite[Theorem~1.4]{ds}.
+
+For completeness, we establish ergodicity in the irreducible case, including extinction. The probability $\widehat\Pi=W_o\Pi$ is normalized because $\avg W=1$. It has a two-sided Perron spine representation: attach the forward ray with weights \eqref{flow} under this tilted measure. The root type now has law $\pi_a=w_av_a$. Forward types and marks have the law \eqref{Pspine} and its independent conditional reproduction/side-tree marks, by the same finite-level calculation as before. Backward transition is $R$ from \eqref{reverse}; $\pi_a R_{ab}=\pi_b P_{ba}$. Conditional parent-list sampling by the number of type-$a$ children and uniform choice agrees with the reversal of the forward construction, as is seen using the coefficient cancellation in \eqref{balance} and the extra factor $v_a$. The infinite decorated spine is therefore a stationary ergodic two-sided shift, by irreducibility and independence of conditional marks, even if periodic. The shifted rooted oriented tree is a factor of this shift. Consequently the deterministic parent shift is ergodic under $\widehat\Pi$.
+
+Let $\mathcal P$ be the jump-chain transition operator on oriented trees. If $g$ is bounded and $\mathcal P g=g$, then stationarity and equality in the conditional Jensen inequality for the square show that $g$ is unchanged under every transition, $\Pi^*$-almost surely, hence $\Pi$-almost surely. All parent transitions have positive probability. Under $\widehat\Pi$ the parent-shift ergodicity therefore makes $g$ constant, say $c$. It follows that $\Pi(\{W_o>0,\ g\ne c\})=0$. The parent shift is nonsingular for $\Pi$: take $g=1$ in \eqref{balance} to obtain
+\[
+ (\tau_p)_*\Pi=(N_o/m)\Pi .
+\]
+All finite iterates are thus nonsingular by induction, so the equalities of $g$ along parents and the just obtained exceptional-set exclusion apply simultaneously to every finite older ancestor on almost every tree.
+
+Almost surely some finite older ancestor has positive weight. In fact the reverse chain $R$ is irreducible. Choose a type with a positive chance of producing a list of at least two children, a possible distinguished child, and another child in that list. Every type has positive probability of $W>0$ by \eqref{Wrate}. The reverse transition giving the specified list and child then has positive probability of a side subtree with $W\ge\delta$ for some $\delta>0$. From every initial type this transition is accessible in a bounded number of steps with uniformly positive probability. The same conditional block argument as for Lemma~\ref{suffix} shows that such a side subtree appears after finitely many ancestor steps almost surely. Its parent's weight is at least $\delta/m$, and thus positive. At that ancestor $g=c$; the transition invariance yields the same equality at the initial root. Bounded $\mathcal P$-harmonic functions are therefore constant. This implies ergodicity of the stationary jump-chain sequence: for a shift-invariant event, its conditional probability given the current state is bounded harmonic; the Markov property and convergence of conditional expectations along the chain then force the event probability to be zero or one.
+
+The continuous-time process is conservative and stationary under $\Pi$. One concrete verification is to take the stationary jump chain under $\Pi^*$ and independent mean-one exponential marks, dividing the successive marks by $d$ at the successive states to obtain holding times. The mean holding time is $\int d^{-1}\,d\Pi^*=1/(2m)>0$; the ergodic theorem gives a divergent sum of holding times, so there is no explosion for almost every initial state under $\Pi^*$ or the equivalent $\Pi$. The stationary suspension of this two-sided jump chain with these holding times is obtained by choosing its origin proportionally to interval length, uniformly within the containing interval. Its state marginal is $(2m)d^{-1}\Pi^*=\Pi$, and the exponential memorylessness gives exactly the stated transition rates. Equivalently, conservativity and \eqref{balance} imply stationarity and reversibility of its continuous-time transition semigroup. For every $\Pi$-integrable state function $f$, the ergodic theorem for the stationary jump chain and holding marks gives the almost-sure continuous-time average $\int f\,d\Pi$: the mean per hold of its integral is $\int(f/d)\,d\Pi^*$, and the mean hold is $\int d^{-1}d\Pi^*$; their ratio is the claimed value. This also holds for the stationary suspension and for almost every initial marked tree in the quenched law by Fubini.
+
+\subsection{Signed martingale and ancestor prefixes}
+Define the signed harmonic function $H$ with $H(o)=0$ and edge increment $W_x$ from a parent to child $x$. This is well-defined along unique paths and may have zero increments on finite branches. The process $H(Y_t)$ is a local martingale with squared-jump rate $q(T)=mW_o^2+\sum_xW_x^2$. Its stationary mean is $2mA$, as before. The ergodic theorem for $q$ and for its fixed-cutoff squared-jump tails verifies bracket convergence and Lindeberg along all scales in the quenched law for almost every environment, by countable intersections and the same argument as for \eqref{reflect}. The martingale functional central limit theorem gives
+\begin{equation}\label{Hlim}
+ H(Y_{nt})/\sqrt n\Longrightarrow\sqrt{2mA}\,B_t
+\end{equation}
+in the quenched law.
+
+For the $j$th older ancestor of the current root let $W_{-j}$ be its descendant weight, and for $j\ge1$ let $L_j$ be the sum of side-child weights at that ancestor (not including the child along the marked ray). Then $W_{-j}=(W_{-j+1}+L_j)/m$, and the harmonic drop to the $l$th older ancestor is
+\begin{equation}\label{Um}
+ \begin{split}
+ U_l(T)&=\sum_{j=0}^{l-1}W_{-j}\\
+ &=\frac{m}{m-1}(1-m^{-l})W_o
+     +\frac1{m-1}\sum_{i=1}^{l-1}(1-m^{-(l-i)})L_i.
+ \end{split}
+\end{equation}
+Set $U_0=0$. Under the stationary reverse type chain with initial distribution $\pi$, the sequence of side sums has mean $(m-1)A$ and is stationary ergodic. This is the same side mean computed after \eqref{Pspine}, by reversing the stationary decorated transition, or by summing over possible distinguished children with weight $w_b v_{b_i}/m$. Finite second moments ensure this integrability even when some weights are zero. Its ergodic averages converge, and by integrability common-law tail summation gives $L_j/j\to0$ almost surely, hence $\max_{j\le l}L_j/l\to0$. The backward geometric correction in \eqref{Um} is thus $o(l)$. These properties transfer from initial type $\pi$ to initial type $w$, since all types have positive probability and the conditional reverse laws agree. The initial term $W_o/l$ tends to zero, proving
+\begin{equation}\label{Ulln}
+ U_l(T)/l\longrightarrow A\quad\Pi\text{-almost surely}.
+\end{equation}
+
+In addition, the side-only block estimate used to prove an eventually surviving ancestor gives, for suitable $c,c',C>0$,
+\begin{equation}\label{Utail}
+ \Pi(U_l<c l)\le C e^{-c'l},
+ \qquad
+ \int d(T)\1_{\{U_l<c l\}}\,d\Pi(T)\le C e^{-c'l}.
+\end{equation}
+Indeed a good reverse block has a side weight at least $\delta$, with a uniform conditional probability bounded away from zero. Since $U_l\ge m^{-1}\sum_{j=1}^{l-1}L_j$, the exponential conditional-product estimate in Lemma~\ref{suffix} applies. The bounding event depends only on the older-side data; the current root's degree has ordinary conditional law given its type and is independent of these older-side data. Its uniformly finite first moment therefore gives the second estimate. Neither estimate requires $W_o$ to be positive.
+
+\subsection{Marked functional corrector}
+Fix rational $\varepsilon,T>0$ and let $l=\lceil\varepsilon\sqrt n\rceil$. The expected number of arrivals by time $nT$ at oriented environments with $U_l<c l$, under the stationary law, is
+$nT\int d(T)\1_{\{U_l<c l\}}\,d\Pi(T)$ by balance of incoming and outgoing rates. Include the possible initial bad environment. By \eqref{Utail}, the probability of any such visit is at most $C(n+1)e^{-c'\varepsilon\sqrt n}$, summable over $n$. Tonelli gives summable quenched probabilities for almost every environment, simultaneously for rational choices of $\varepsilon,T$. This step uses the stationary rate-weighted bound in \eqref{Utail}, not a bound on the volume growth of the ancestral-side tree.
+
+For a vertex $x$ let $j,d$ be the distances from $o,x$, respectively, to their common older ancestor toward the marked end. Then
+\begin{equation}\label{HD}
+ h(x)=d-j,\qquad H(x)=U_d(T^x)-U_j(T^o).
+\end{equation}
+Here $T^x,T^o$ denote the same oriented tree seen from those vertices.
+On the event of avoiding all bad prefixes of length $l$, visiting an older ancestor at distance $l$ from $o$ forces a harmonic drop of at least $cl$ by the prefix at the initial environment. If the path descends $l$ edges below the common ancestor, a visited ancestor and descendant exactly $l$ edges apart have a harmonic difference at least $cl$ by the prefix at the descendant. The tight harmonic supremum in \eqref{Hlim}, and the bad-visit bound with $l=\lceil K\sqrt n\rceil$, yield tight maximum graph distance from $o$ divided by $\sqrt n$. The same geodesic argument for any two times with horocycle difference at least $l$ forces a visited ancestor-descendant stretch of length $l$ between those times. Thus the horocycle has tight continuous moduli on diffusive scales, by the tight moduli of $H$.
+
+We finish with a time-fraction estimate. By \eqref{Ulln}, for the fixed initial tree the difference $U_j(T^o)-Aj$ is $o(\sqrt n)$ uniformly for $j\le K\sqrt n$, for every fixed $K$. On the event the graph distance is at most $K\sqrt n$, a current-root prefix error
+$|U_d(T^{Y_{nt}})-Ad|>\varepsilon\sqrt n$ must, for all sufficiently large $n$, belong to one of the environment events
+\[
+ \left\{\sup_{l\ge R}|U_l/l-A|>\varepsilon/K\right\},
+ \qquad
+ \left\{\max_{0\le l<R}|U_l-Al|>M_0\right\}.
+\]
+For fixed $R$, the second probability tends to zero as $M_0\to\infty$; the first tends to zero as $R\to\infty$ by \eqref{Ulln}. Their rescaled occupation fractions converge almost surely to these probabilities under the quenched stationary-environment ergodic theorem, using countably many thresholds. Increase $K$ to make the graph-distance failure probability arbitrarily small, then take these event probabilities arbitrarily small. Equation~\eqref{HD} shows that the rescaled time fraction on which $|H(Y_{nt})-A h(Y_{nt})|/\sqrt n$ exceeds any fixed positive threshold tends to zero in quenched probability. Since both coordinates have tight continuous moduli, the argument for the rooted corrector after Lemma~\ref{suffix} upgrades this to locally uniform convergence of their difference divided by $\sqrt n$ to zero in probability. Division of \eqref{Hlim} by $A$ proves \eqref{marklim}. For the rate-one clock, the integral of $d(T^{Y_t})$ has rescaled limiting slope $2m$ by the same ergodic theorem. Its inverse and de-Poissonization give variance $1/A$, proving Theorem~\ref{marked}.
+
+\section*{Scope and further questions}
+Theorem~\ref{rooted} applies to every original finite-type irreducible supercritical law of finite second moments, including extinction conditioned on survival, and hence gives the diffusive quenched rooted limit throughout the finite-moment regime posed in the first open problem in \cite{ds}. Theorem~\ref{marked} treats the stationary ancestral-end model, including possible finite descendant components at the observed root. These results neither assert a functional limit for random edge biases (the second open problem of \cite{ds}) nor a limit under infinite second moment, reducible mean matrices, or infinitely many types. The exact marked-backbone clock computation in the proof of Theorem~\ref{rooted} is a critical-clock identity; in particular it is not an off-critical speed formula. Both directional nearcritical velocity asymptotics would be needed to establish the corresponding two-sided Einstein relation, and are not proved here.
+
+\section*{AI use declaration}
+Generative AI participated substantially in the mathematical work, including development of the killing and occupation arguments, construction and rederivation of the correctors and clock comparisons, checking proofs and earlier sources, and drafting and revision. The manuscript presents conventional mathematical proofs. Its AI-assisted internal review does not constitute external peer review or formal proof verification.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{adr}
+E. A\"id\'ekon and L. de Raph\'elis,
+\emph{Scaling limit of the recurrent biased random walk on a Galton--Watson tree},
+Probab. Theory Related Fields \textbf{169} (2017), 643--666;
+\href{https://arxiv.org/abs/1509.07383}{arXiv:1509.07383}.
+\bibitem{bahoz}
+G. Ben Arous, Y. Hu, S. Olla and O. Zeitouni,
+\emph{Einstein relation for biased random walk on Galton--Watson trees},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{49} (2013), 698--721;
+\href{https://doi.org/10.1214/12-AIHP486}{doi:10.1214/12-AIHP486}.
+\bibitem{ds}
+A. Dembo and N. Sun,
+\emph{Central limit theorem for biased random walk on multi-type Galton--Watson trees},
+Electron. J. Probab. \textbf{17} (2012), no.~75, 1--40;
+\href{https://doi.org/10.1214/EJP.v17-2294}{doi:10.1214/EJP.v17-2294};
+\href{https://arxiv.org/abs/1011.4056v2}{arXiv:1011.4056v2}.
+\bibitem{hu}
+Y. Hu, \emph{Local times of subdiffusive biased walks on trees},
+J. Theoret. Probab. \textbf{30} (2017), 529--550;
+\href{https://arxiv.org/abs/1412.4507v2}{arXiv:1412.4507v2}.
+\bibitem{js}
+J. Jacod and A. N. Shiryaev,
+\emph{Limit Theorems for Stochastic Processes}, 2nd ed.,
+Springer-Verlag, Berlin, 2003, Chapter VIII.
+\bibitem{lp}
+R. Lyons and Y. Peres,
+\emph{Probability on Trees and Networks}, Cambridge University Press, 2016.
+\bibitem{pz}
+Y. Peres and O. Zeitouni,
+\emph{A central limit theorem for biased random walks on Galton--Watson trees},
+Probab. Theory Related Fields \textbf{140} (2008), 595--629.
+\end{thebibliography}
+\end{document}
+

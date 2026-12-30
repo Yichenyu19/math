@@ -1,0 +1,310 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\Sset}{\mathcal S}
+\title[The Brownian CRT distance profile]{Distribution and differentiability of the Brownian continuum random tree distance profile}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J80,60G17,60G57,05C05}
+\keywords{Brownian continuum random tree, distance profile, reduced tree, mixed moments, H\"older regularity}
+\begin{document}
+\begin{abstract}
+We describe the Brownian continuum random tree distance profile by finite sums of reduced-tree integrals for all its joint mixed moments. A uniform moment bound makes the multivariate moment-generating series entire, providing a constructive description of every finite-dimensional law. We also show that the profile is almost surely continuously differentiable on the closed nonnegative half-line, with a right derivative at zero equal to four in the standard-excursion scale. Its derivative is globally H\"older continuous of each order strictly less than one half. The key estimate uses the ranks of internal pair-path incidence matrices: after reduction modulo two the endpoint multigraph has maximum degree two, giving the rank bound necessary for mixed-increment estimates. The results address Problem~1.6 and all four parts of Problem~15.12 of Berzunza Ojeda and Janson.
+\end{abstract}
+\maketitle
+
+\section{Introduction and statements}
+Let $e$ be a normalized standard Brownian excursion of duration one. We use the metric convention of Berzunza Ojeda and Janson \cite{boj},
+\begin{equation}\label{metric}
+ d_e(s,t)=e(s)+e(t)-2\min_{s\wedge t\le u\le s\vee t}e(u).
+\end{equation}
+The compact real tree $T_e$ is the quotient of $[0,1]$ by zero distance; its probability mass measure $\mu_e$ is the pushforward of Lebesgue measure. For independent $\mu_e$-sampled points $U,V$, conditional on the tree their distance has a density $\Lambda_e(x)$ on $[0,\infty)$, with the continuous random version established in \cite{boj}. Write $\Lambda=\Lambda_e$. Equivalently, for every bounded continuous $\varphi$,
+\begin{equation}\label{def}
+ \int_0^\infty \varphi(x)\Lambda(x)\,dx
+ =\int_0^1\int_0^1\varphi(d_e(s,t))\,ds\,dt .
+\end{equation}
+We use the known existence of this version, so $\Lambda$ is almost surely nonnegative and continuous, and vanishes above the diameter of $T_e$. In particular \cite[Theorem~1.4]{boj} identifies the scaling limit of the conditioned Galton--Watson distance profile $n^{-3/2}\Lambda_n(x\sqrt n)$ as $(\sigma/2)\Lambda(\sigma x/2)$, with offspring variance $\sigma^2$. We study the limiting continuum function itself, not convergence of derivatives of the discrete profiles.
+
+The problem of describing the fixed-position law of $\Lambda$ is asked in \cite[Problem~1.6]{boj}. The earlier mean formula is
+\begin{equation}\label{mean}
+ \EE\Lambda(x)=4x e^{-2x^2}
+\end{equation}
+by \cite[Lemma~15.11]{boj}. The same paper gives moment estimates in its Section~14 and establishes H\"older continuity of every order less than one and almost everywhere differentiability. Its Problem~15.12 asks whether the profile is Lipschitz, whether the right derivative exists at zero, whether the derivative is continuous on the closed nonnegative half-line, and whether the derivative is H\"older continuous of every order less than one half. Our two main results supply answers in the continuum setting.
+
+For $k\ge2$, let $\Sset_k$ denote the unrooted nonplane binary tree shapes with $2k$ labeled leaves and unlabeled degree-three internal vertices. Each has $4k-3$ edges. Pair the leaves $(2i-1,2i)$ for $1\le i\le k$. Select the pendant edge at leaf $2i-1$ in each pair and write $y$ for the lengths of all remaining $3k-3$ edges. For a shape $T$, let $c_i(y)$ be the sum of these remaining lengths along the $i$th pair path and write
+\[
+ s_T(x,y)=\sum_e y_e+\sum_{i=1}^k(x_i-c_i(y)).
+\]
+Define $g(s)=s e^{-2s^2}$, $M_0=1$, $M_1(x)=4x e^{-2x^2}$. For $k\ge2$ and $x=(x_1,\dots,x_k)\in[0,\infty)^k$ put
+\begin{equation}\label{Mk}
+ M_k(x)=2^{4k-2}\sum_{T\in\Sset_k}
+     \int_{\substack{y\ge0\\ c_i(y)<x_i\ (1\le i\le k)}}
+                       g(s_T(x,y))\,dy .
+\end{equation}
+
+\begin{theorem}[Joint distribution]\label{law}
+For every $k\ge1$ and all $x_i\ge0$, including coincident positions,
+\begin{equation}\label{mom}
+ \EE\prod_{i=1}^k\Lambda(x_i)=M_k(x_1,\dots,x_k).
+\end{equation}
+There exists an absolute constant $C$ such that
+\begin{equation}\label{momupper}
+ \sup_{x_i\ge0}M_k(x_1,\dots,x_k)\le(C\sqrt k)^k.
+\end{equation}
+Consequently, for any fixed $x_1,\dots,x_r\ge0$ and complex $t_1,\dots,t_r$,
+\begin{equation}\label{mgf}
+ \begin{split}
+ \EE \exp\left(\sum_{j=1}^r t_j\Lambda(x_j)\right)
+ &=\sum_{k=0}^\infty\frac1{k!}
+    \sum_{i_1,\dots,i_k=1}^r t_{i_1}\cdots t_{i_k}\\[-2pt]
+ &\hspace{18mm}\cdot M_k(x_{i_1},\dots,x_{i_k}).
+ \end{split}
+\end{equation}
+The series is absolutely and locally uniformly convergent and determines the joint distributions. In particular it describes the fixed-position law requested in \cite[Problem~1.6]{boj}.
+\end{theorem}
+
+The $k$th absolute series term is at most $(C\sqrt k\sum_j|t_j|)^k/k!$, which also bounds the truncation error by summation over the omitted indices. A consequence of \eqref{momupper} is a uniform subgaussian upper tail: for some absolute $C_1,c_1>0$,
+\begin{equation}\label{tail}
+ \PP(\Lambda(x)>u)\le C_1 e^{-c_1u^2}\qquad(x\ge0,\ u\ge0).
+\end{equation}
+No assertion is made that the law has an elementary density; in particular the characterization allows atoms. The finite-dimensional laws also determine the law on continuous-function space, since the Borel sigma field for the topology of locally uniform convergence is generated by the rational evaluations.
+
+\begin{theorem}[Derivative and regularity]\label{smooth}
+With probability one the continuous profile $\Lambda$ is continuously differentiable on $[0,\infty)$, with the derivative at zero understood from the right. In the normalization \eqref{metric},
+\begin{equation}\label{zero}
+ \Lambda(0)=0,\qquad \Lambda'(0+)=4 .
+\end{equation}
+For every $0<\alpha<1/2$, almost surely its derivative is globally H\"older continuous of order $\alpha$ on $[0,\infty)$. In particular the derivative is bounded and the profile is globally Lipschitz. All assertions hold on a common full-probability event.
+\end{theorem}
+
+Thus the four parts of \cite[Problem~15.12]{boj} have affirmative answers. If extended by zero to negative arguments, the profile is not differentiable at zero, since its left derivative is zero and its right derivative is four. This is consistent with the earlier non-differentiability observation in \cite{boj}. Under the alternative convention using $2e$ to encode the tree, its profile is $x\mapsto\Lambda(x/2)/2$, and the right derivative at zero becomes one.
+
+We use the classical finite-reduced-tree law of Aldous \cite{aldous}. The use of reduced-tree moment calculations in integrated distance quantities also appears, for instance, in Janson's work on the Wiener index \cite{wj}. Here the moments are of the density at individual positions, and the mixed-increment ranks provide regularity rather than just integrated-distance laws.
+
+\section{Reduced trees and joint moments}
+In the conventional Brownian CRT coded by $2e$, the reduced tree spanned by $q\ge2$ independent mass points has $q$ labeled leaves, degree-three internal vertices and $2q-3$ edges. For each unrooted nonplane binary shape, the joint density of its positive edge lengths $\ell_e$ together with that shape is
+\begin{equation}\label{ald}
+ \left(\sum_e\ell_e\right)
+     \exp\left(-\frac12\left(\sum_e\ell_e\right)^2\right)
+     \prod_e d\ell_e .
+\end{equation}
+This is the classical reduced-tree description of \cite[Lemma~21 and Corollary~22]{aldous}, with the sampled-leaf convention given by rerooting invariance (see also \cite{aldouspage}). The density is the joint density for a particular labeled shape and edge lengths, not a conditional density divided by its shape probability. The metric \eqref{metric} divides the lengths in \eqref{ald} by two. For $E=2q-3$ edges the transformed density per shape is
+\begin{equation}\label{aldscaled}
+ 2^{E+1}g(s)\prod_e d\ell_e,\qquad s=\sum_e\ell_e .
+\end{equation}
+For $q=2$ this is precisely the known mean density \eqref{mean}.
+
+Take $q=2k$ mass points. Conditional on the tree, the $k$ distances of the disjoint pairs are independent, each with conditional density $\Lambda$. Unconditionally we compute their joint distribution using \eqref{aldscaled}. Each selected pendant edge among the $k$ selected belongs to just its own pair path. Replacing these lengths by the distances $x_i$ is a change of variables of determinant one. The selected lengths are $x_i-c_i(y)$, with positivity exactly the domain of \eqref{Mk}. This proves that \eqref{Mk} is a version of the joint distance density. It is continuous at the boundary as well: for $k\ge2$, each $c_i$ contains the pendant length of leaf $2i$, so $c_i(y)=x_i$ is a null hyperplane even for $x_i=0$. On the integration domain $s_T(x,y)\ge\sum_e y_e$, and $0\le g(s)\le C_2e^{-s^2}$ for $s\ge0$. Dominated convergence with the resulting Gaussian bound gives continuity for $k\ge2$; the $k=1$ formula is continuous.
+
+For quantitative control, the number of shapes is $(4k-5)!!$ (add each new labeled leaf by subdividing an edge). For $d=3k-3$ remaining variables,
+\[
+ \int_{\R_+^d}\exp\left(-\left(\sum_i y_i\right)^2\right)dy
+ =\frac1{\Gamma(d)}\int_0^\infty r^{d-1}e^{-r^2}\,dr
+ =\frac{\Gamma(d/2)}{2\Gamma(d)} .
+\]
+Thus for $k\ge2$,
+\begin{equation}\label{explicitbound}
+ \sup_x M_k(x)\le C_2\,2^{4k-2}(4k-5)!!
+               \frac{\Gamma((3k-3)/2)}{2\Gamma(3k-3)}.
+\end{equation}
+Stirling's estimates give \eqref{momupper}: the logarithm of the double factorial is $(2k+O(1))\log k+O(k)$ and that of the gamma ratio is $(-3k/2+O(1))\log k+O(k)$. Absorb all remaining factors into $C^k$, increasing $C$ for bounded $k=1$.
+
+To obtain pointwise mixed moments, write
+$\Lambda_\epsilon(x)=\epsilon^{-1}\int_x^{x+\epsilon}\Lambda(t)\,dt$.
+The expectation of the product of $k$ such variables is the average of $M_k$ over the corresponding box, by conditional independence and the joint density just computed. It tends to $M_k(x)$ by continuity, including boxes with repeated positions and positions zero. Continuity of $\Lambda$ gives almost-sure convergence of the product to $\prod_i\Lambda(x_i)$. Apply the same box formula at order $2k$ with each coordinate repeated; \eqref{momupper} bounds its second moment uniformly. This gives uniform integrability, proving \eqref{mom} and its bound for actual pointwise evaluations. In particular $\Lambda(0)=0$ almost surely.
+
+Expanding the exponential for real nonnegative $|t_j|$, using monotone convergence and the summable series estimate following \eqref{mgf}, proves
+\[
+ \EE e^{\sum_j|t_j|\Lambda(x_j)}<\infty .
+\]
+The same majorant for complex $t_j$ permits termwise expectation and shows local uniform convergence and entireness. Evaluation at purely imaginary parameters gives the characteristic function, hence uniquely determines the law. For \eqref{tail}, Markov's inequality gives $(C\sqrt k/u)^k$ for any integer $k\ge1$; for large $u$ take $k=\lfloor u^2/(4C^2)\rfloor$ and increase the prefactor for small $u$. This completes Theorem~\ref{law}.
+\section{Mixed derivatives of the moment functions}
+For each shape $T\in\Sset_k$, $k\ge2$, remove all $2k$ pendant edges. The remaining internal tree has $2k-2$ vertices and $m=2k-3$ edges; denote its edge lengths by $y\in\R_+^m$. For pair $i$, let $b_i(y)$ be the length of its internal path, which is identically zero if both leaves attach to the same internal vertex. Put
+\[
+ p_i=x_i-b_i(y),\qquad
+ s=s_T(x,y)=\sum_e y_e+\sum_i p_i .
+\]
+For fixed $y$, integrating the two pendant lengths of pair $i$ with sum $p_i$ yields a factor $(p_i)_+$, where $u_+=\max(u,0)$. Indeed their positive split is parametrized by one length in $(0,p_i)$, with unit Jacobian when the other length is replaced by $x_i$. The formula \eqref{Mk} becomes
+\begin{equation}\label{double}
+ M_k(x)=2^{4k-2}\sum_{T\in\Sset_k}
+            \int_{\R_+^m}\prod_{i=1}^k(p_i)_+\,g(s)\,dy .
+\end{equation}
+The integrand is zero if any $p_i<0$. Use the smooth extension $g(s)=s e^{-2s^2}$ to all real $s$.
+
+The derivative of $(p_i)_+$ in $x_i$ is $I_i=\1_{\{x_i>b_i(y)\}}$ for a nonzero internal path, apart from a null set of $y$ for each $x_i$. If $b_i$ is identically zero, put $I_i=1$ even at $x_i=0$, as required by the right derivative convention.
+
+\begin{lemma}[Mixed derivatives]\label{mix}
+For $k\ge2$ the partial derivative once in each coordinate exists and is continuous on $[0,\infty)^k$, with right derivatives at zero, and is given by
+\begin{equation}\label{K}
+ \begin{split}
+ K_k(x)&=\partial_1\cdots\partial_k M_k(x)\\
+ &=2^{4k-2}\sum_{T\in\Sset_k}\ \sum_{C\subseteq[k]}
+         \int_{\R_+^m}
+          \prod_{i\in C} I_i
+          \prod_{i\notin C}(p_i)_+\,
+             g^{(k-|C|)}(s)\,dy .
+ \end{split}
+\end{equation}
+Partial mixed derivatives taken over any subset of distinct coordinates also exist and are continuous with the same one-sided convention.
+\end{lemma}
+\begin{proof}
+For each coordinate $i$, $p_i$ is affine and independent of the other coordinates, and $\partial_i s=1$. A derivative in coordinate $i$ either falls on its own positive-part factor or on $g$. Thus we never differentiate an indicator arising from another coordinate. For each nonzero $b_i$, the exceptional hyperplane $b_i(y)=x_i$ is null, even for $x_i=0$. The zero internal paths have the specified right derivative. The displayed formula follows by the product rule after justifying successive differentiation under the integral.
+
+Fix a compact cube $x_i\in[0,A]$; allow all intermediate difference quotient evaluation points in $[0,A+1]^k$. Positive-part factors are bounded by $A+1$ and their difference quotients by one. For each nonzero summand of the integrand derivative or corresponding difference quotient expansion, all $p_i$ are nonnegative at the relevant corners, or at least $-h$ at a common interpolated point if the maximum coordinate shift is $h\le1$. Indeed an undifferenced surviving factor requires $b_i\le x_i+h$, as does a nonzero positive-part difference. The same support restriction applies to indicators previously produced in other coordinates. Consequently $s\ge\sum_e y_e-k$ at any argument needed for the differentiated Gaussian. Each fixed-order derivative of $g$ is polynomial times $e^{-2s^2}$, bounded in absolute value on this range by $C_{k,A}e^{-c(\sum_e y_e)^2}$ for fixed $c>0$. This integrable bound justifies each differentiation by dominated convergence, including one-sided derivatives. For continuity of the formulas the same domination applies; the nonzero-path indicators vary continuously in $x_i$ except on the null hyperplanes for the limiting tuple, and the zero-path indicators are constant. This proves the assertion for every subset of distinct coordinates and justifies the multivariable fundamental theorem for forward differences on the closed orthant.
+\end{proof}
+
+\section{A rank bound for mixed increments}
+Let $\Delta_h^{(i)}F(x)=F(x+h e_i)-F(x)$, where $e_i$ is the $i$th coordinate vector. We need a mixed-increment bound that accommodates intersecting or identical internal pair paths.
+
+\begin{lemma}[Internal pair-path rank]\label{rank}
+For any shape in $\Sset_k$ with $k\ge2$, let $J$ be a subset of pairs whose internal paths are nonzero. The real rank of the matrix with rows $b_i$, viewed as $0$--$1$ vectors on the internal edges for $i\in J$, is at least $|J|/2$.
+\end{lemma}
+\begin{proof}
+Reduce the rows modulo two. The edge-to-vertex boundary map over $\mathbb F_2$ sends each path to the vector which is one at its two distinct endpoints and zero elsewhere. The images are unoriented incidence rows of a multigraph on the internal vertices, whose edges are the selected pairs. There are no loops since each path is nonzero. Further, each internal vertex has degree three in the original binary tree and, since the internal tree has at least two vertices, at least one incident internal edge. Thus at most two original pendant leaves attach to it. Every leaf occurs in just one sampled pair, so the multigraph has maximum degree at most two, counting multiplicities.
+
+Each nontrivial component of this loopless multigraph is a path or cycle, with a parallel two-edge component counted as a cycle. Its incidence rank over $\mathbb F_2$ is the number of its vertices minus one: spanning-tree rows are independent and all edge rows lie in the zero-sum subspace on that component. The total image rank is therefore the number of edges minus the number of cycle components. Since each cycle has at least two edges, this is at least $|J|/2$. Rank before applying the boundary map is no smaller. A nonzero square minor modulo two is an odd integer minor, so real rank is at least the rank modulo two.
+\end{proof}
+
+\begin{lemma}[Mixed increments]\label{inc}
+For each $k\ge2$ and finite $A>0$ there exists $C_{k,A}<\infty$ such that, for all $x_i\in[0,A]$ and $0<h\le1$,
+\begin{equation}\label{incbound}
+ \left|\Delta_h^{(1)}\cdots\Delta_h^{(k)}
+ K_k(x_1,\dots,x_k)\right|\le C_{k,A}h^{k/2}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Work with one integrand term in \eqref{K}, a product of single-coordinate factors $F_i$ (each $I_i$ or $(p_i)_+$) and one smooth Gaussian derivative $g^{(r)}(s)$. Apply the finite-difference product rule in each coordinate. Every resulting term chooses, for each $i$, either to take the difference of its $F_i$ or to take the corresponding coordinate difference of the smooth factor, with undifferenced factors evaluated at appropriate corners. Let $J$ be those coordinates where a nonconstant indicator has been differenced. If a constant indicator is differenced the term is zero. Each positive-part difference costs at most $h$. Each smooth difference costs $h$ by the fundamental theorem, with mixed smooth differences expressed by iterated integrals. A nonconstant indicator difference has absolute value at most one and is supported on $x_i\le b_i(y)\le x_i+h$.
+
+For any nonzero term, whether $F_i$ is differenced or evaluated at a corner, its support requires $b_i(y)\le x_i+h$. Therefore at any interpolation point for the smooth factor, $p_i\ge-h$ and $s\ge\sum_e y_e-kh$. The fixed-order Gaussian derivatives are bounded by an integrable Gaussian in the sum of internal lengths; undifferenced positive parts are bounded by $A+1$ and indicators by one. The absolute integrand of this term is bounded by
+\begin{equation}\label{band}
+ C_{k,A} h^{k-|J|}
+  e^{-c(\sum_e y_e)^2}
+  \prod_{i\in J}\1_{\{x_i\le b_i(y)\le x_i+h\}}.
+\end{equation}
+In particular this estimate holds even when product factors and Gaussian arguments are evaluated at different corners.
+
+Put $R=\operatorname{rank}_\R(b_i:i\in J)$. By Lemma~\ref{rank}, $R\ge|J|/2$. Choose $R$ independent rows and $R$ columns with an invertible minor. Its determinant has absolute value at least one because it is a nonzero integer. Holding the remaining length coordinates $z$ fixed, change variables from the $R$ selected length coordinates to the independent constraint values. The volume satisfying those band constraints is at most $h^R$, even upon dropping the other constraints and positivity restrictions for this volume calculation. On the original nonnegative domain $\sum_e y_e\ge\sum_e z_e$, so the Gaussian is bounded by $e^{-c(\sum_e z_e)^2}$, integrable over the remaining coordinates (or interpreted as one when none remain). The empty $J$ case simply integrates the full Gaussian. Consequently the integral of \eqref{band} is at most
+\[
+ C_{k,A}h^{k-|J|+R}\le C_{k,A}h^{k/2}.
+\]
+Summing over the finite number of product terms and shapes gives \eqref{incbound}.
+\end{proof}
+
+The possibility of cycles of pair endpoints matters: different pair paths can coincide on the internal tree. Full independence of band constraints would fail already in a four-leaf tree with nonmatching pair assignment. The rank estimate accounts for this loss explicitly.
+
+\section{Constructing the pathwise derivative}
+For $\epsilon>0$ and $x\ge0$ define
+\[
+ D_\epsilon(x)=\frac{\Lambda(x+\epsilon)-\Lambda(x)}{\epsilon}.
+\]
+These difference quotients of the original continuous profile have all finite moments by Theorem~\ref{law}. For any $k\ge2$ and positive step lengths $\epsilon_i$, multilinearity, \eqref{mom} and the fundamental theorem in Lemma~\ref{mix} give
+\begin{equation}\label{prodquot}
+ \EE\prod_{i=1}^kD_{\epsilon_i}(x_i)
+ =\int_{[0,1]^k}K_k(x_1+t_1\epsilon_1,\dots,x_k+t_k\epsilon_k)\,dt .
+\end{equation}
+This is valid including repeated positions and zero.
+
+Fix an even integer $k\ge2$ and a compact interval $[0,A]$. Expand $\EE|D_\epsilon(x)-D_\delta(x)|^k$. Each product moment in the expansion tends uniformly in $x\in[0,A]$ to $K_k(x,\dots,x)$ as $\epsilon,\delta\downarrow0$, by its uniform continuity on a larger compact cube. The alternating binomial sum of these identical limiting values is zero. Thus
+\begin{equation}\label{cauchy}
+ \sup_{0\le x\le A}\EE|D_\epsilon(x)-D_\delta(x)|^k\longrightarrow0 .
+\end{equation}
+For each $x$ this yields a limit $D(x)$ in $L^k$. The limits across even orders agree by uniqueness in $L^2$. Moreover on each compact interval the $L^k$ convergence is uniform in the moment sense by letting $\delta\to0$ in \eqref{cauchy}. Passing products through $L^k$ limits using H\"older's inequality and telescoping proves
+\[
+ \EE\prod_{i=1}^kD(x_i)=K_k(x_1,\dots,x_k)
+\]
+for each even $k$. Expanding the even increment moment and applying Lemma~\ref{inc} gives for $x,x+h\in[0,A]$, $0<h\le1$,
+\begin{equation}\label{Dinc}
+ \begin{split}
+ \EE|D(x+h)-D(x)|^k
+ &=\left(\Delta_h^{(1)}\cdots\Delta_h^{(k)}
+            K_k\right)(x,\dots,x)\\
+ &\le C_{k,A}h^{k/2}.
+ \end{split}
+\end{equation}
+For longer increments on a compact interval one can increase the constant using bounded $k$th moments.
+
+The one-dimensional Kolmogorov continuity criterion \cite{kal} yields a continuous modification with any H\"older exponent $0<\alpha<1/2-1/k$. Take arbitrarily large even $k$, countably many compact intervals $[0,A]$ with integer $A$, and rational exponents tending to $1/2$. The continuous versions agree on overlaps almost surely by equality at rational points there. This produces one jointly measurable continuous modification $D$ with all local H\"older exponents below $1/2$ on a common full-probability event.
+
+It remains to verify that $D$ is really the derivative of the original profile. By \eqref{cauchy} with $k=2$,
+\[
+ \sup_{0\le x\le A}\EE|D_\epsilon(x)-D(x)|^2\longrightarrow0.
+\]
+The continuous modification preserves the one-point laws and convergence, so for fixed $0\le a<b\le A$, Fubini and Cauchy--Schwarz imply
+$\int_a^b D_\epsilon(t)\,dt\to\int_a^b D(t)\,dt$ in $L^2$. But pathwise continuity of $\Lambda$ gives
+\[
+ \begin{split}
+ \int_a^bD_\epsilon(t)\,dt
+ &=\frac1\epsilon
+     \left(\int_b^{b+\epsilon}\Lambda(t)\,dt
+                    -\int_a^{a+\epsilon}\Lambda(t)\,dt\right)\\
+ &\longrightarrow\Lambda(b)-\Lambda(a).
+ \end{split}
+\]
+Uniqueness of probability limits gives equality; intersecting over rational endpoints, then extending by continuity, we obtain almost surely
+\begin{equation}\label{FTC}
+ \Lambda(b)-\Lambda(a)=\int_a^bD(t)\,dt
+ \qquad(0\le a\le b<\infty).
+\end{equation}
+Thus $\Lambda$ is genuinely $C^1$ on the closed nonnegative half-line with $\Lambda'=D$, including the right derivative at zero.
+
+The tree diameter is finite, so $\Lambda$ and its derivative vanish above it, with derivative zero at its boundary by continuity. For each path of the full-probability event choose an integer $A$ greater than the diameter. Local H\"older bounds on $[0,A]$ extend to the whole nonnegative half-line, since when one position exceeds $A$ we may compare the other to $A$. The derivative has compact support and is bounded. Integration in \eqref{FTC} gives global Lipschitz continuity of the profile.
+
+\section{The derivative at zero and a second-moment formula}
+There are exactly three unrooted binary shapes on four labeled leaves. At $x_1=x_2=x$, one shape has the designated pairs as cherries (leaves sharing their attachment vertex). There is one internal edge of length $z\ge0$, both $b_i=0$, and $s=2x+z$. Its contribution to \eqref{double} equals
+\[
+ 64x^2\int_0^\infty (2x+z)e^{-2(2x+z)^2}\,dz
+    =16x^2e^{-8x^2}.
+\]
+In each of the other two shapes both designated pair paths traverse the internal edge, so $b_1=b_2=z$, $s=2x-z$, and $0\le z\le x$. We obtain
+\begin{equation}\label{second}
+ \EE\Lambda(x)^2=16x^2e^{-8x^2}
+    +128\int_0^x(x-z)^2(2x-z)e^{-2(2x-z)^2}\,dz .
+\end{equation}
+The second term is $O(x^4)$ as $x\downarrow0$. Combining with \eqref{mean} shows
+\[
+ \EE\left(\frac{\Lambda(x)}x-4\right)^2=O(x^2).
+\]
+We have already proved $\Lambda(0)=0$ and almost-sure existence of the right derivative at zero, so uniqueness of probability limits yields $D(0)=4$ almost surely. This completes Theorem~\ref{smooth}. One can also see the second moment of this derivative directly in \eqref{K}: at $(0,0)$ only the matching-cherry shape contributes, with both indicators one, and $64\int_0^\infty g(z)\,dz=16$, while the right derivative of the known mean is four.
+
+\section*{Scope}
+Theorem~\ref{law} describes the Brownian continuum profile's full finite-dimensional laws by convergent integrals and an entire series. Theorem~\ref{smooth} proves the four continuum regularity assertions of \cite[Problem~15.12]{boj}, with the derivative value at the closed boundary in the exact excursion normalization. The argument uses binary reduced trees for disjoint sampled pairs. It does not establish the same regularity for stable or other continuum trees, or finite-$n$ profile increment bounds such as Problems~15.18 and~15.19 of \cite{boj}. No claim is made at the critical H\"older exponent $1/2$.
+
+\section*{AI use declaration}
+Generative AI participated substantively in the mathematical work, including derivation and checking of the reduced-tree formulas, incidence-rank and mixed-increment arguments, and pathwise derivative construction, as well as literature comparison, drafting and revision. The proofs are presented as conventional mathematical arguments; AI-assisted internal review is not external peer review or formal proof verification.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{aldous}
+D. Aldous, \emph{The continuum random tree III},
+Ann. Probab. \textbf{21} (1993), 248--289;
+\href{https://www.stat.berkeley.edu/~aldous/Papers/CRT3.pdf}{author copy}.
+\bibitem{aldouspage}
+D. Aldous, \emph{The continuum random tree}, author's research exposition;
+\href{https://www.stat.berkeley.edu/~aldous/Research/research-crt.html}{law of spanning subtrees}.
+\bibitem{boj}
+G. Berzunza Ojeda and S. Janson,
+\emph{The distance profile of rooted and unrooted simply generated trees},
+Combin. Probab. Comput. \textbf{31} (2022), 368--410;
+\href{https://doi.org/10.1017/S0963548321000304}{doi:10.1017/S0963548321000304};
+\href{https://arxiv.org/abs/2009.00572}{arXiv:2009.00572}.
+\bibitem{wj}
+S. Janson, \emph{The Wiener index of simply generated random trees},
+Random Structures Algorithms \textbf{22} (2003), 337--358;
+\href{https://doi.org/10.1002/rsa.10074}{doi:10.1002/rsa.10074}.
+\bibitem{kal}
+O. Kallenberg, \emph{Foundations of Modern Probability}, 2nd ed.,
+Springer-Verlag, New York, 2002.
+\end{thebibliography}
+\end{document}
+
