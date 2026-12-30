@@ -1,0 +1,9 @@
+# Contractibility and Hilbert-space topology of rank-completed special linear groups
+
+Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuzhou, China).
+
+[J0412-preprint.pdf](J0412-preprint.pdf) · [J0412.tex](J0412.tex)
+
+Research preprint. This manuscript has not been peer reviewed. See the paper for the precise scope, dependencies and disclosure of AI assistance.
+
+The files in this directory are licensed under [CC BY 4.0](LICENSE.md).

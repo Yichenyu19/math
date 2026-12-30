@@ -1,0 +1,1252 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Penv}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prw}{\mathbf P}
+\newcommand{\Erw}{\mathbf E}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Hil}{\mathcal H}
+\newcommand{\Grad}{\mathcal G}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\title[Random walks on discrete point processes]{An invariance principle and moment counterexamples\\for random walks on discrete point processes}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\\ Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60K37, 60F17, 60J10}
+\keywords{discrete point process, quenched invariance principle, corrector, recurrence, stationary random graph}
+\date{}
+\begin{document}
+\begin{abstract}
+We consider the coordinate-nearest-neighbor walk of Berger and
+Rosenthal on stationary discrete point processes, ergodic separately
+under every coordinate translation. Finite second moments of all
+coordinate gaps suffice for the quenched functional central limit
+theorem with deterministic positive-definite covariance. This follows
+from cumulative entropy estimates, stopped entropy for maximal
+displacement, and localized forward/backward martingale estimates
+for the corrector. Conversely, stationary diagonal renewal layers
+give a transient planar example and failure of diffusive tightness
+in every dimension at least two; another renewal law gives recurrence
+without the earlier sufficient tail bound. Finally, a sparse,
+protected-hole construction in every dimension at least two has a
+quenched functional Gaussian limit even though every directional
+gap moment of order greater than one is infinite. A uniformly
+sublinear stationary deformation reduces its edge energy to the
+finite-energy theorem. These results resolve the six questions
+and conjectures 10.1--10.6 in Berger and Rosenthal's 2015 paper.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction and results}
+We use the model of Berger and Rosenthal \cite{BR}, also studied
+in the earlier preprint \cite{R10}.
+Let $\Omega=\{0,1\}^{\Z^d}$ with shifts
+$(\theta_x\omega)(y)=\omega(x+y)$.
+For a random environment with law $\Q$, write
+\[
+ V(\omega)=\{x:\omega(x)=1\},\qquad
+ \Omega_0=\{\omega:0\in V(\omega)\}.
+\]
+We assume $\Q$ is stationary and ergodic under \emph{each}
+of the unit coordinate translations, and that
+$\Q(V\ne\varnothing)>0$. These are exactly Assumption 1.1 of
+\cite{BR}. They imply $\rho=\Q(\Omega_0)>0$. Let
+$\Penv=\Q(\,\cdot\,\mid\Omega_0)$ be the Palm law.
+The same notation will be used for a marked extension with a
+translation-covariant occupied set; its visible process is the factor
+given by the occupation indicators.
+
+Let $\mathcal E=\{\pm e_i:1\leq i\leq d\}$ be the coordinate directions,
+and for $e\in\mathcal E$ define the gap
+$f_e(\omega)=\min\{k\geq1:ke\in V(\omega)\}$.
+By coordinate ergodicity and countability, almost surely every
+coordinate ray from every lattice site contains infinitely many
+occupied sites. For each $x\in V(\omega)$, join it to the $2d$
+vertices $x+f_e(\theta_x\omega)e$, $e\in\mathcal E$.
+The original discrete-time walk $X_n$ starts at zero and has
+kernel $K(x,y)=1/(2d)$ on these edges and zero otherwise.
+The edges are undirected, hence the kernel is symmetric.
+The quenched law, given the environment, is $\Prw_\omega$;
+its expectation is $\Erw_\omega$. Averaging with $\Penv$ gives
+the annealed law.
+
+The underlying occupied-point graph need not be connected.
+For example the law uniform on the two phases of the checkerboard
+is ergodic under every single coordinate translation, but the
+coordinate-neighbor graph has more than one connected component
+in dimension $d\geq2$. All our path constructions are on the
+component of the starting site when a choice of path is needed.
+
+\begin{theorem}[Second-moment invariance principle]\label{thm:qip}
+Suppose $d\geq2$ and assume the above hypotheses, together with
+\[
+ \E_{\Penv} f_e^2<\infty\qquad(e\in\mathcal E).
+\]
+For $\Penv$-almost every environment, under $\Prw_\omega$ the processes
+$\big(n^{-1/2}X_{\lfloor nt\rfloor}\big)_{t\geq0}$
+converge in distribution, in the Skorokhod $J_1$ topology
+on compact time intervals, to Brownian motion with a deterministic
+positive-definite covariance matrix.
+\end{theorem}
+In \cite[Theorem 1.15]{BR}, a quenched endpoint central limit theorem
+was proved under $\E_{\Penv} f_e^{2+\epsilon}<\infty$ for a common
+$\epsilon>0$. Conjecture 10.4 asks for only second moments;
+Conjecture 10.6 asks for the functional limit under the original
+stronger hypotheses. Theorem~\ref{thm:qip} implies both in the
+weaker common scope. Kubota \cite{Kubota} proved the quenched
+invariance principle under finite dependence and stationarity.
+No such finite-dependence condition is needed here.
+For $d=1$, the earlier endpoint theorem \cite[Theorem 1.13]{BR}
+requires only the finite first moment. The functional version
+in that dimension follows immediately by indexing the occupied
+points in increasing order: the index process is SRW, and
+Birkhoff for the induced first-return shifts gives $s_j/j\to
+\E_{\Penv}f_{e_1}$ as $j\to\pm\infty$. This yields uniform
+scaled convergence of the monotone coordinate stretching on
+compact diffusive index windows. We concentrate on $d\geq2$.
+
+We also give examples showing the variety of behavior when the
+second-moment condition fails.
+
+\begin{theorem}[Diagonal renewal examples]\label{thm:diag}
+For each $d\geq2$ there is a stationary point process, ergodic
+under each coordinate translation, with finite mean gaps and
+infinite second moments in all directions, for which the diffusive
+quenched laws of $X_n$ are not tight. In fact, for every $R<\infty$,
+\[
+ \Prw_\omega(|X_{2^k}^{(1)}|\leq R\,2^{k/2})\to0
+ \quad\text{for }\Penv\text{-almost every }\omega.
+\]
+In dimension two the same construction is transient almost surely.
+There is also a stationary point process in dimension two with the
+same ergodicity properties for which the walk is recurrent but
+\[
+ \sup_{N\geq1}N\,\E_{\Penv}[f_{e_i}{\one}_{\{f_{e_i}\geq N\}}]
+ =\infty,\qquad i=1,2.
+\]
+\end{theorem}
+These are the assertions of Conjectures 10.1 (planar transience),
+10.2 (nonnecessity of the sufficient recurrence tail bound),
+and 10.3 (failure of the central limit theorem in higher dimensions)
+in \cite{BR}. The fixed positive normalizing mean in their displayed
+condition (10.1) does not affect its failure in our example.
+
+\begin{theorem}[Gaussian behavior with no moment above one]\label{thm:holes}
+For every $d\geq2$ there is a factor-of-iid stationary point process
+that is ergodic under every coordinate translation, for which
+all directional gaps have finite first moments but
+$\E_{\Penv} f_e^r=\infty$ for every $r>1$ and $e\in\mathcal E$,
+while the original unweighted discrete walk satisfies a quenched
+functional central limit theorem with deterministic positive-definite
+covariance.
+\end{theorem}
+This answers Question 10.5 of \cite{BR}, which asks for examples
+satisfying a central limit theorem despite failure of the
+second-moment assumption. It is an existence theorem, not a
+universal first-moment invariance principle; Theorem~\ref{thm:diag}
+shows why such a statement cannot hold.
+
+\subsection*{Scope and related results}
+The invariant environment law, harmonic-corrector projection and
+heat-kernel estimates are related to \cite{BB,BR,Kubota}.
+We will give the necessary ergodic and geometric facts explicitly,
+including a two-step isoperimetric argument, and avoid any assumption
+of global connectivity or spatial uniform sublinearity of the
+corrector. The new analytic argument upgrades the usual small-energy
+gradient approximation by quenched maximal displacement and
+localized counting-measure time reversal.
+The annealed rough path theorem in B\"aumler, Berger, Orenshtein
+and Slowik \cite{BBOS} concerns a general conductance model, with
+a quenched rough path theorem under a regular stationary potential
+assumption. Our statement concerns the first-level quenched
+limit in the above point-process model, with no regular stationary
+corrector potential assumption. In particular their annealed
+Theorem 2.1 and their additional Condition 2.3 for quenched
+Theorem 2.4 are not sufficient as stated to deduce our result.
+The remaining Question 10.7 of \cite{BR} about nonuniform jump
+weights is not considered.
+
+\section{A finite-energy deformation theorem}
+It is useful to prove a single result covering the second-moment
+case and the infinite-moment example. Allow a stationary marked
+extension of the environment law, still ergodic under each
+coordinate shift. The occupied set is a measurable equivariant
+function of the environment and the walk still uses only that set.
+Let $u$ be a finite measurable $\R^d$-valued function of the
+environment, defined at least on its occupied-site Palm event.
+Write $u_x=u(\theta_x\omega)$ for $x\in V(\omega)$ and
+\begin{equation}\label{eq:z}
+ z(x)=x+u_x-u_0,\qquad c(\omega,x,y)=z(y)-z(x).
+\end{equation}
+Hereafter $|\cdot|_\infty$ denotes the maximum norm on coordinates,
+while $|\cdot|$ is the Euclidean norm. The edge energy is
+\[
+ e(\omega)=\sum_y K(0,y)|c(\omega,0,y)|^2 .
+\]
+
+\begin{theorem}[Finite-energy criterion]\label{thm:deform}
+Under the same stationary, separately coordinate-ergodic point-process
+hypotheses, suppose
+\begin{equation}\label{eq:deform}
+ \E_{\Penv}e<\infty,\qquad
+ \lim_{R\to\infty}\frac1R
+ \sup_{\substack{x\in V(\omega)\\ |x|_\infty\leq R}}|u_x|_\infty=0
+ \quad\text{almost surely}.
+\end{equation}
+Then the conclusion of Theorem~\ref{thm:qip} holds for the
+original unaltered walk.
+The map $z$ need not be injective.
+\end{theorem}
+Taking $u=0$ gives Theorem~\ref{thm:qip}. We will verify
+\eqref{eq:deform} for Theorem~\ref{thm:holes} in Section~\ref{sec:holes}.
+The following sections establish Theorem~\ref{thm:deform}.
+
+\subsection*{Stationarity and ergodicity on the Palm space}
+For each direction the induced map
+$\sigma_e\omega=\theta_{f_e(\omega)e}\omega$ is the first-return
+map of the ergodic coordinate translation to $\Omega_0$.
+By the standard inducing theorem it preserves $\Penv$ and is
+ergodic, with inverse $\sigma_{-e}$; by Kac's theorem
+$\E_{\Penv}f_e=1/\rho$. These statements hold for the marked
+extension as well. In the unmarked case they are \cite[Theorem
+2.1]{BR}. This proves reversibility and stationarity
+of the environment operator
+\[
+ (\Lambda h)(\omega)=\frac1{2d}\sum_{e\in\mathcal E}h(\sigma_e\omega)
+\]
+on $\Penv$. For a fixed function $h=\Lambda h$ in $L^2(\Penv)$,
+reversibility gives
+\[\sum_e \E_{\Penv}|h(\sigma_e\omega)-h(\omega)|^2=0,\]
+hence $h$ is constant by induced ergodicity. The stationary
+Markov path is ergodic: for a shift-invariant path event, its
+probability conditional on the initial state is a bounded
+$\Lambda$-harmonic function, thus constant. The conditional
+probability given the states up to time $n$ equals that same
+function of the current state by the Markov property and
+shift-invariance. Martingale convergence forces the event
+indicator to be constant. Hence Birkhoff's theorem and
+disintegration give, for every integrable function $h$,
+\begin{equation}\label{eq:patherg}
+ \frac1n\sum_{j=0}^{n-1}h(\theta_{X_j}\omega)
+ \longrightarrow\E_{\Penv}h,\qquad
+ \Prw_\omega\text{-a.s. for }\Penv\text{-a.e. }\omega .
+\end{equation}
+
+We also need a \emph{quenched expectation} estimate. For a
+nonnegative $h\in L^1(\Penv)$,
+\begin{equation}\label{eq:ces}
+ \sum_{j=0}^{n-1}(\Lambda^j h)(\omega)\leq C_\omega n
+ \qquad(n\geq1),\quad \Penv\text{-a.s.}
+\end{equation}
+This follows from the positive-contraction maximal ergodic inequality.
+For a short proof, fix $a>0$, put $g=h-a$, and let
+$H_N=\max(0,\sum_{j=0}^{k-1}\Lambda^j g:1\leq k\leq N)$.
+On $A_N=\{H_N>0\}$, by positivity of $\Lambda$ one has
+$H_N\leq g+\Lambda H_N$.
+Integrating over $A_N$, using $H_N=0$ outside $A_N$ and
+stationarity, gives $\int_{A_N}g\,d\Penv\geq0$.
+Consequently
+\[
+ \Penv\left(\max_{1\leq k\leq N}
+ \frac1k\sum_{j=0}^{k-1}\Lambda^jh>a\right)\leq \E_{\Penv}h/a.
+\]
+First let $N\to\infty$ and then $a\to\infty$. This proves
+\eqref{eq:ces}, without any pointwise bound on the individual
+powers of $\Lambda$.
+
+For each nonnegative integrable Palm field $h$, apply the spatial
+ergodic theorem to the field $\one_{\{0\in V\}}h$ on $\Q$,
+extended by zero elsewhere. Coordinate ergodicity implies
+ergodicity of the full $\Z^d$ action. Thus on a full-measure
+set, also after Palm conditioning,
+\begin{equation}\label{eq:spatial}
+ \frac1{(2r+1)^d}\sum_{\substack{x\in V\\ |x|_\infty\leq r}}
+ h(\theta_x\omega)\longrightarrow \rho \E_{\Penv}h
+ \qquad(r\to\infty,\ r\in\Z).
+\end{equation}
+In particular the cube sum is bounded by $C_\omega(1+r)^d$.
+We will use these facts for finitely or countably many fields,
+so that a single full-measure set of environments suffices.
+
+\subsection*{The heat kernel}
+We record the estimate of \cite[Proposition 5.10]{BR}, with
+a direct justification of the two-step boundary bound.
+
+\begin{lemma}\label{lem:heat}
+There is a constant $C_d$ such that, almost surely, for all
+$x,y\in V$ and integers $n\geq0$,
+\[
+ K^n(x,y)\leq C_d(1+n)^{-d/2}.
+\]
+No gap moment assumption is required.
+\end{lemma}
+\begin{proof}
+Set $S=K^2$. This is a symmetric positive-semidefinite stochastic
+operator on counting measure. For a finite subset $A\subset V$,
+the Loomis--Whitney projection inequality (equivalently the
+projection bound of \cite[Lemma 5.7]{BR}) gives some coordinate
+direction in which at least $|A|^{(d-1)/d}$ distinct lines meet $A$.
+At the last point of $A$ on each such line, two successive
+positive-direction neighbor steps leave $A$ and have probability
+$(2d)^{-2}$. Consequently the two-step boundary weight satisfies
+$\sum_{x\in A,y\notin A}S(x,y)\geq c_d |A|^{(d-1)/d}$.
+This holds even if the graph of $S$ has several components.
+
+For completeness this isoperimetry implies the Nash inequality.
+By the layer-cake formula and Minkowski's inequality,
+for a nonnegative finitely supported $v$,
+$\|v\|_{d/(d-1)}\leq C_d\sum_{x,y}S(x,y)|v(x)-v(y)|$.
+Indeed integrate the boundary bound over the superlevel sets,
+and use the triangle inequality on the level-set representation
+of $v$. Apply this to $v=|f|^2$ and Cauchy--Schwarz to obtain
+\[
+ \|f\|_{2d/(d-1)}^2
+ \leq C_d\|f\|_2\,\mathcal D_S(f)^{1/2},\qquad
+ \mathcal D_S(f)=\tfrac12\sum_{x,y}S(x,y)(f(y)-f(x))^2.
+\]
+Interpolating $L^2$ between $L^1$ and $L^{2d/(d-1)}$ gives
+$\|f\|_2^{2+4/d}\leq C_d\mathcal D_S(f)\|f\|_1^{4/d}$.
+For $a_j=\|S^j\delta_x\|_2^2$, symmetry and spectrum in $[0,1]$
+give\[a_j-a_{j+1}\geq\mathcal D_S(S^j\delta_x)\geq c_d a_j^{1+2/d},\]
+since the $L^1$ norm is one.
+Convexity of $a\mapsto a^{-2/d}$ yields
+$a_j\leq C_d(1+j)^{-d/2}$. Then
+$K^{4j}(x,y)\leq(a_j(x)a_j(y))^{1/2}$ by Cauchy--Schwarz,
+and remaining times follow by stochasticity of $K$.
+\end{proof}
+
+\section{Quenched endpoint first moment}
+Fix a good environment for \eqref{eq:ces}--\eqref{eq:spatial} with
+$h=e$, and for the assumptions of Theorem~\ref{thm:deform}.
+The sublinearity of $u$ implies
+$|z(x)|_\infty\geq |x|_\infty/2-C_\omega$.
+Consequently the number of points in a deformed-coordinate
+sublevel set $\{|z(x)|_\infty\leq r\}$ is
+at most $C_\omega(1+r)^d$, for every $r\geq0$.
+Here and below constants with subscript $\omega$ are finite
+but may depend on the environment.
+
+Let $b\in\{0,1\}$ be fixed, and put
+\[g_j(x)=K^{2j+b}(0,x),\]
+\[m_j=\sum_x|z(x)|_\infty g_j(x),\qquad H_j=-\sum_xg_j(x)\log g_j(x).\]
+All distributions have finite support, since the ordinary graph
+degree is finite, and we use $0\log0=0$.
+Write $S=K^2$ and
+\[
+ F_j=\sum_{x,y} S(x,y)(g_j(x)+g_j(y))|z(x)-z(y)|^2.
+\]
+The summation by parts identity for $g_{j+1}=Sg_j$ and
+Cauchy--Schwarz imply
+\begin{equation}\label{eq:gg}
+ |m_{j+1}-m_j|^2\leq \tfrac14 F_j
+ \sum_{x,y}S(x,y)\frac{(g_j(x)-g_j(y))^2}{g_j(x)+g_j(y)}.
+\end{equation}
+The fraction is zero when both densities are zero.
+The entropy dissipation controls the last factor. To see this
+write $g=g_j$ and $q=Sg$. For $\varphi(v)=v\log v$,
+the conditional Jensen gap at $x$ satisfies
+\[
+ \sum_y S(x,y)\varphi(g_y)-\varphi(q_x)
+ \geq\sum_y S(x,y)(\sqrt{g_y}-\sqrt{q_x})^2.
+\]
+This follows from the scalar inequality
+$u\log(u/v)-u+v\geq(\sqrt u-\sqrt v)^2$ with its natural
+boundary interpretation; if $q_x=0$ all positively weighted
+$g_y$ vanish. Summing gaps over $x$ gives at most
+$H_{j+1}-H_j$ for the square-root expression, since $S$
+is doubly stochastic. Also $S(x,x)\geq a:=1/(2d)$.
+The triangle inequality through $\sqrt{q_x}$ and the self-loop
+term give
+\[
+ \sum_{x,y}S(x,y)(\sqrt{g_x}-\sqrt{g_y})^2
+ \leq 2(1+a^{-1})(H_{j+1}-H_j).
+\]
+Finally $(u-v)^2/(u+v)\leq2(\sqrt u-\sqrt v)^2$.
+Combining these estimates with \eqref{eq:gg} yields
+\begin{equation}\label{eq:moment-energy}
+ |m_{j+1}-m_j|^2\leq C_d F_j(H_{j+1}-H_j).
+\end{equation}
+In particular $H_j$ is nondecreasing.
+
+For the energy, symmetry of $S$ and the two-step triangle inequality
+give
+\[
+ F_j\leq4\,\Erw_\omega[e(\theta_{X_{2j+b}}\omega)
+                          +e(\theta_{X_{2j+b+1}}\omega)] .
+\]
+Using \eqref{eq:ces}, we obtain
+\begin{equation}\label{eq:sum-F}
+ \sum_{j=0}^{n}F_j\leq C_\omega(n+1).
+\end{equation}
+This cumulative estimate replaces the uniform bound on the
+individual time powers in \cite[Eq.~(6.7)]{BR}, which was the
+use of the higher moment.
+
+There are uniform entropy bounds
+\begin{equation}\label{eq:Hbounds}
+ \tfrac d2\log(j+1)-C_d\leq H_j
+ \leq d\log(1+m_j)+C_\omega .
+\end{equation}
+The lower bound follows from Lemma~\ref{lem:heat}, since
+$-\sum g\log g\geq-\log\sup g$.
+For the upper bound, compare by nonnegative relative entropy
+with the probability distribution on $V$ proportional to
+$\exp(-|z(x)|_\infty/(1+m_j))$. The sublevel cardinality
+estimate above, for example by grouping into shells
+of width $1+m_j$, bounds its normalizer by
+$C_\omega(1+m_j)^d$. The expectation of the exponent under
+$g_j$ is at most one. This proves the upper bound.
+
+We now deduce a diffusive moment by a record argument. Let
+$B_N=\max_{0\leq j\leq N}(1+m_j)/\sqrt{j+1}$ and choose an attaining
+index $j$. If $j\leq1$ there is a finite environment-dependent bound.
+Otherwise let $k=\lfloor j/2\rfloor$. Then
+\[
+ m_j-m_k\geq
+ B_N(\sqrt{j+1}-\sqrt{k+1})\geq
+ (1-\sqrt{2/3})B_N\sqrt{j+1}.
+\]
+Summing \eqref{eq:moment-energy} from $k$ to $j-1$ and using
+Cauchy--Schwarz, \eqref{eq:sum-F}, and \eqref{eq:Hbounds} gives
+\[
+ c_d B_N^2(j+1)
+ \leq C_\omega(j+1)(H_j-H_k)
+ \leq C_\omega(j+1)(1+\log B_N).
+\]
+Here $B_N\geq1$ and $(j+1)/(k+1)$ is uniformly bounded.
+The elementary scalar inequality bounds $B_N$ uniformly in $N$,
+since $B^2/(1+\log B)\to\infty$.
+Both parity classes yield
+\begin{equation}\label{eq:endpoint}
+ \Erw_\omega|z(X_n)|_\infty\leq C_\omega\sqrt{n+1}.
+\end{equation}
+Only $L^1$ control of the edge energy was needed.
+
+\section{Stopped entropy and maximal displacement}
+Poissonize the walk with an independent rate-one Poisson clock
+$N_t$ and set $Y_t=X_{N_t}$. Its kernel has generator $K-I$ and
+transition density $\bar K_t$ with respect to counting measure.
+Lemma~\ref{lem:heat} and a Poisson lower-tail bound imply
+$\bar K_t(x,y)\leq C_d(1+t)^{-d/2}$.
+Equation~\eqref{eq:endpoint} and Jensen's inequality give
+$\Erw_\omega|z(Y_t)|_\infty\leq C_\omega\sqrt{t+1}$.
+Furthermore, using \eqref{eq:ces},
+\begin{align}
+ \int_0^t\Erw_\omega e(\theta_{Y_v}\omega)\,dv
+ &=\sum_{k\geq0}\Erw_\omega e(\theta_{X_k}\omega)
+                      \Prw(N_t\geq k+1)\notag\\
+ &=\E_{N}\sum_{k=0}^{N_t-1}
+                      \Erw_\omega e(\theta_{X_k}\omega)
+ \leq C_\omega t. \label{eq:ctenergy}
+\end{align}
+For the first equality, the integral of
+$\Prw(N_v=k)$ from $0$ to $t$ equals
+$\Prw(N_t\geq k+1)$; the second uses independence of the clock.
+
+Fix real numbers $m,R\geq1$, $r=R\sqrt m$, and let
+$B=\{x\in V: |z(x)|_\infty<r\}$.
+The set is finite and is contained in a physical cube of radius
+at most $2r+C_\omega$. Observe the CT walk during $[m,2m]$ and
+stop at the first exit $\tau$ from $B$ after time $m$; if
+$Y_m\notin B$ put $\tau=m$. For $m\leq v\leq2m$, let
+$q_v(x)$ be the subprobability density at $x$ restricted to
+paths not yet exited during $[m,v]$, extending by zero outside $B$.
+Then $q'_v=(K-I)q_v$ on $B$ in the killed sense,
+$q_m=\one_B\bar K_m(0,\cdot)$, and
+$0\leq q_v(x)\leq\bar K_v(0,x)$.
+
+Put $\beta=(1+R)^d m^{d/2}$ and use the smooth entropy
+\[
+ \eta(w)=(w+\beta^{-1})\log(1+\beta w)-w,\qquad
+ \Phi(v)=\sum_{x\in B}\eta(q_v(x)).
+\]
+In particular $\eta(0)=\eta'(0)=0$ and $\eta\geq0$.
+Finite-domain differentiation and symmetry give the exact identity
+\begin{align}
+ -\Phi'(v)&=\tfrac12\sum_{x,y}K(x,y)(q_x-q_y)
+       \big(\log(1+\beta q_x)-\log(1+\beta q_y)\big)\notag\\
+ &\geq\tfrac12\sum_{x,y}K(x,y)
+       \frac{(q_x-q_y)^2}{q_x+q_y+2/\beta},
+ \label{eq:killentropy}
+\end{align}
+where $q_x=q_v(x)$. Terms away from $B$ vanish;
+$\eta'(0)=0$ accounts exactly for the killing boundary.
+The inequality is the mean-value theorem for the logarithm.
+The heat bound and
+$\eta(w)=\int_0^w\log(1+\beta s)\,ds\leq
+ w\log(1+\beta w)$ give
+\[
+ 0\leq\Phi(m)\leq\log(1+C_d(1+R)^d)\leq C_d\log(2+R).
+\]
+Since $\Phi(2m)\geq0$, integration of \eqref{eq:killentropy}
+bounds the time-integrated right-hand dissipation by
+$C_d\log(2+R)$.
+
+Let $f(x)=\min(1,|z(x)|_\infty/r)$.
+It is one outside $B$ and
+$|f(x)-f(y)|\leq |z(x)-z(y)|/r$.
+The stopped generator identity says
+\[
+ \Erw_\omega f(Y_{2m\wedge\tau})-\Erw_\omega f(Y_m)
+ =\int_m^{2m}\sum_xq_v(x)(Kf(x)-f(x))\,dv.
+\]
+On the exit event the stopped value is one, and $f\geq0$ otherwise.
+After summation by parts, the absolute value of the integral is at
+most
+\begin{align}
+ \frac{1}{2r}
+ &\left(\int_m^{2m}\sum_{\substack{x,y\\x\in B\ \text{or}\ y\in B}}
+ K(x,y)(q_x+q_y+2/\beta)|z(x)-z(y)|^2\,dv\right)^{1/2}
+ \notag\\[-2pt]
+ &{}\times
+ \left(\int_m^{2m}\sum_{x,y}K(x,y)
+       \frac{(q_x-q_y)^2}{q_x+q_y+2/\beta}\,dv\right)^{1/2}.
+ \label{eq:killCS}
+\end{align}
+In the first factor the $q$ contribution is at most
+$2\int_m^{2m}\Erw_\omega e(\theta_{Y_v}\omega)\,dv\leq C_\omega m$
+by \eqref{eq:ctenergy}.
+The $2/\beta$ contribution is at most
+$(4m/\beta)\sum_{x\in B}e(\theta_x\omega)\leq C_\omega m$
+by \eqref{eq:spatial}, the physical-cube inclusion for $B$, and
+$\beta\geq r^d$. Only edges touching $B$ enter this bound.
+The second factor is controlled by \eqref{eq:killentropy}.
+Using also $\Erw_\omega f(Y_m)\leq C_\omega/R$, we conclude
+\begin{equation}\label{eq:windowmax}
+ \Prw_\omega\left(\sup_{m\leq v\leq2m}|z(Y_v)|_\infty
+             \geq R\sqrt m\right)
+ \leq C_\omega\frac{\sqrt{\log(2+R)}}{R}.
+\end{equation}
+
+Cover $[0,t]$ by successive dyadic intervals with positive
+lower endpoint at least one, and the remaining initial
+interval contained in $[0,2]$. Use \eqref{eq:windowmax}
+on an interval $[t/2^{j+1},t/2^j]$ with relative radius
+$R\,2^{(j+1)/2}$. The sum of the bounds is at most
+$C_\omega\sqrt{\log(2+R)}/R$.
+The maximum of a finite-time CT path is finite almost surely, so
+the remaining initial interval contributes a probability tending
+to zero as $t\to\infty$. Therefore
+\begin{equation}\label{eq:max}
+ \limsup_{t\to\infty}
+ \Prw_\omega\left(\sup_{0\leq v\leq t}|z(Y_v)|_\infty
+                  \geq R\sqrt t\right)
+ \leq C_\omega\frac{\sqrt{\log(2+R)}}{R}.
+\end{equation}
+In particular the corresponding physical path maxima
+are tight at diffusive scale, since
+$|z(x)|_\infty\geq |x|_\infty/2-C_\omega$.
+For each $\epsilon>0$, apply \eqref{eq:max} with $t=\delta n$
+and $R=\epsilon/\sqrt\delta$ to obtain the initial-window estimate
+\begin{equation}\label{eq:early}
+ \lim_{\delta\downarrow0}\limsup_{n\to\infty}
+ \Prw_\omega\left(\sup_{0\leq v\leq\delta n}|z(Y_v)|_\infty
+                    >\epsilon\sqrt n\right)=0.
+\end{equation}
+
+\section{Harmonic coordinate at finite energy}
+Let $\Hil$ be the Hilbert space of square-integrable covariant
+antisymmetric vector edge fields, with squared norm
+\[
+ \|a\|_{\Hil}^2=
+ \E_{\Penv}\sum_yK(0,y)|a(\omega,0,y)|^2 .
+\]
+Covariance means $a(\omega,x,y)=a(\theta_x\omega,0,y-x)$
+for occupied endpoints, and antisymmetry means
+$a(\omega,y,x)=-a(\omega,x,y)$.
+These are closed linear conditions by reversibility of the
+directed Palm-edge measure. The field $c$ in \eqref{eq:z}
+belongs to $\Hil$ by \eqref{eq:deform}.
+For bounded measurable vector functions $h$ on the Palm space,
+write $\nabla h(\omega,0,y)=h(\theta_y\omega)-h(\omega)$.
+Let $\Grad$ be the closed subspace generated by these gradients,
+and let $F$ be the orthogonal projection of $-c$ onto $\Grad$.
+Then for bounded $h$,
+\[
+ 0=\langle c+F,\nabla h\rangle_{\Hil}
+ =-2\,\E_{\Penv}
+ \left[h(\omega)\cdot \sum_yK(0,y)(c+F)(\omega,0,y)\right],
+\]
+by edge reversal and the antisymmetry. Thus $c+F$ has zero
+outgoing mean at the root, and also at all occupied sites
+on a single full-measure set by stationarity and countability.
+
+Choose bounded $h_\ell$ with $\nabla h_\ell\to F$ in $\Hil$.
+A subsequence with summable squared errors converges edgewise
+almost surely at every directed root edge (each has probability
+$1/(2d)$). Shift covariance and countability then give convergence
+on every actual edge in a good environment. A finite directed cycle
+has zero sum of $F$ because every approximating gradient telescopes.
+This permits the componentwise definition
+$\chi(x)=\sum F$ along any finite path from zero to $x$ in its
+component, and $\chi(0)=0$. It is path independent and its edge
+increment is $F$. There is no global connectivity requirement.
+At the visited vertices
+\[
+ M_n=z(X_n)+\chi(X_n)
+\]
+is a martingale with square-integrable increments under each fixed
+good quenched law (each finite time has finite support).
+Its predictable covariance increment is a stationary integrable
+matrix-valued function of the environment seen from the particle;
+its trace is the integral edge energy of $c+F$.
+
+By \eqref{eq:patherg} the predictable bracket divided by $n$
+converges, almost surely under the quenched law, uniformly over
+compact scaled times to $tD$, where
+\begin{equation}\label{eq:cov}
+ D=\E_{\Penv}\sum_y K(0,y)
+ (c+F)(\omega,0,y)(c+F)(\omega,0,y)^\mathsf T.
+\end{equation}
+Uniformity follows from the convergence of all partial time averages
+coordinatewise as the path index tends to infinity. For the
+conditional Lindeberg condition, fix $\epsilon>0$ and dominate
+the conditional squared-jump tail above $\epsilon\sqrt n$
+by the tail above a fixed finite threshold, once $n$ is large.
+Apply \eqref{eq:patherg} to that stationary integrable truncated
+energy field, then let the fixed threshold increase to infinity.
+This gives the Lindeberg condition on every finite time horizon.
+The martingale functional central limit theorem
+(see \cite[Theorem 2.11]{Biskup}) applied to the scalar coordinates
+gives tightness of the linearly interpolated martingales. Joint
+finite-dimensional convergence follows by the scalar conditional-
+Lindeberg martingale CLT \cite[Corollary 3.1]{HH} applied to the
+deterministic blockwise linear combinations of the increments:
+the bracket limit gives the corresponding Brownian variances.
+The maximal scaled jumps tend to zero by tightness with continuous
+limits of the interpolations. Together these facts give
+\[
+ n^{-1/2}M_{\lfloor nt\rfloor}\Longrightarrow B_t,
+\]
+with continuous Brownian limit and covariance $D$.
+
+We verify positive definiteness. For every induced shift $\sigma_e$
+the expectation of each bounded gradient is zero. Passing to
+the edge $L^2$ limit shows
+$\E_{\Penv}F(\omega,0,f_e e)=0$.
+Moreover the directional displacement correction
+$u(\sigma_e\omega)-u(\omega)$ is integrable: the directional
+increment of $c$ is square integrable, and $\E_{\Penv}f_e<\infty$.
+The integrable coboundary has mean zero even if $u$ itself
+is not integrable. Indeed Birkhoff applied to its successive shifts
+gives an almost-sure mean, whereas the telescoped average
+$(u(\sigma_e^n\omega)-u(\omega))/n$ tends to zero in probability
+by stationarity and finiteness of $u$.
+Thus $\E_{\Penv}c(\omega,0,f_e e)=\E_{\Penv}f_e\,e$.
+If $v^\mathsf T Dv=0$ for a deterministic vector $v$, then by
+\eqref{eq:cov} the scalar increment $v\cdot(c+F)$ vanishes
+on each directional edge almost surely. Taking its directional
+expectation gives $(\E_{\Penv}f_e)(v\cdot e)=0$ for every
+$e\in\mathcal E$. So $v=0$.
+
+\section{Localized corrector control}
+It remains to control $\chi$ uniformly along the path, without
+assuming spatial uniform sublinearity.
+For the bounded gradients above let
+$a_\ell=F-\nabla h_\ell$ and
+\[
+ e_\ell(\omega)=\sum_yK(0,y)|a_\ell(\omega,0,y)|^2,
+ \qquad \E_{\Penv}e_\ell\longrightarrow0 .
+\]
+All fields $e_\ell$ satisfy \eqref{eq:spatial} on one good set.
+We first give a deterministic counting-measure estimate.
+
+\begin{lemma}[Reversal in a finite region]\label{lem:lz}
+Fix a good environment, an antisymmetric covariant edge field $a$
+with finite edge values, and a finite set $B\subset V$.
+Write $e_a(x)=\sum_yK(x,y)|a(\omega,x,y)|^2$.
+For a rate-one CT walk $Z$ started at $x$, put
+$A_t=\sum_{0<v\leq t} a(\omega,Z_{v-},Z_v)$, summing over jumps.
+Then for all $T,z>0$,
+\begin{equation}\label{eq:LZ}
+ \sum_{x\in B}\Prw_x\left(Z_{[0,T]}\subset B,\
+                  \sup_{0\leq t\leq T}|A_t|>z\right)
+ \leq \frac{CT}{z^2}\sum_{x\in B}e_a(x).
+\end{equation}
+The law $\Prw_x$ here is the fixed-environment walk starting at $x$.
+\end{lemma}
+\begin{proof}
+Define $b_a(x)=\sum_y K(x,y)a(\omega,x,y)$ and the compensated
+forward martingale
+$L^+_t=A_t-\int_0^t b_a(Z_v)\,dv$.
+When stopped at the first exit from $B$, all rates and jump
+squares are bounded because $B$ and the set of incident edges are
+finite (including the exit jumps). Its expected stopped bracket
+trace, summed over $x\in B$, is at most
+$T\sum_{x\in B}e_a(x)$: at each time the killed kernel is symmetric
+and substochastic, so its column sums are at most one.
+Doob's inequality bounds the summed probabilities that the
+stopped martingale maximum exceeds $z$ by $CT z^{-2}\sum_B e_a$.
+
+On paths staying in $B$ throughout $[0,T]$, the finite measure
+$\sum_{x\in B}\Prw_x$, restricted to that event, is invariant under
+time reversal. This is exact from symmetry of the jump kernel
+and the constant exponential holding rate, or from reversibility
+of the killed kernel. Define $L^-_t$ by the same compensated
+formula on the reversed path. Its stopped maximal probabilities
+on the staying event have the same bound as for $L^+$.
+For any fixed $t$ at which no jump occurs, antisymmetry gives
+the pathwise identity on staying paths
+\[
+ 2 A_t=L^+_t-(L^-_T-L^-_{T-t}).
+\]
+Indeed $L^-_T-L^-_{T-t}=-A_t-\int_0^t b_a(Z_v)\,dv$.
+One may take all rational $t$ simultaneously and their one-sided
+limits, since the paths have finitely many jumps over $[0,T]$
+and there are almost surely no jumps at fixed deterministic times.
+The supremum of the reverse difference is at most twice its
+martingale maximum. Union bounding the two Doob events with
+adjusted constants proves \eqref{eq:LZ}.
+\end{proof}
+
+Fix $\delta\in(0,1)$ and $R\geq1$.
+Set $s=\delta n$, $T=(1-\delta)n$,
+and let $B=\{x\in V:|x|_\infty\leq R\sqrt n\}$.
+The law of $Y_s$ has density bounded pointwise by
+$C_d(\delta n)^{-d/2}$ by Lemma~\ref{lem:heat} and Poissonization.
+Apply Lemma~\ref{lem:lz} to $a_\ell$, conditional on $Y_s$.
+For every $\epsilon>0$,
+\begin{align}
+ &\Prw_\omega\left(Y_{[s,n]}\subset B,\
+ \sup_{s\leq t\leq n}
+ \left|\sum_{s<v\leq t}a_\ell(\omega,Y_{v-},Y_v)\right|
+              >\epsilon\sqrt n\right)\notag\\
+ &\hspace{10mm}\leq
+ C_d(\delta n)^{-d/2}\frac{T}{\epsilon^2 n}
+        \sum_{x\in B}e_\ell(\theta_x\omega).\label{eq:late}
+\end{align}
+For fixed $\ell,R,\delta$, the limsup of the right-hand side
+is at most\[C_d\delta^{-d/2}R^d\epsilon^{-2}\rho\,\E_{\Penv}e_\ell,\]
+by the spatial ergodic theorem.
+The actual corrector increment $\chi(Y_t)-\chi(Y_s)$ equals
+the residual jump sum plus the bounded difference
+$h_\ell(\theta_{Y_t}\omega)-h_\ell(\theta_{Y_s}\omega)$.
+For each fixed $\ell$ the latter is negligible upon division
+by $\sqrt n$. Sending first $n\to\infty$ and then $\ell\to\infty$
+gives
+\[
+ \Prw_\omega\left(Y_{[s,n]}\subset B,\
+  \sup_{s\leq t\leq n}|\chi(Y_t)-\chi(Y_s)|>\epsilon\sqrt n\right)
+ \longrightarrow0.
+\]
+Finally send $R\to\infty$, using physical-path tightness from
+\eqref{eq:max}, to remove the staying condition. This proves
+negligibility of the late \emph{difference} for each fixed $\delta$.
+No assertion of stationary quenched law or independence of the
+forward and reverse martingales was used.
+
+The Poissonized martingale $\mathcal M_t=M_{N_t}$ has the same
+functional limit by independence and the Poisson law of large
+numbers uniformly over compact scaled times. Since the limit is
+continuous and starts from zero, its scaled maximum on $[0,\delta]$
+is negligible in the iterated limit $\delta\downarrow0$.
+By \eqref{eq:early} so is the early maximum of the mapped walk.
+The identity $\chi(Y_t)=\mathcal M_t-z(Y_t)$ therefore gives
+\[
+ \lim_{\delta\downarrow0}\limsup_n
+ \Prw_\omega\left(\sup_{0\leq t\leq\delta n}|\chi(Y_t)|
+                   >\epsilon\sqrt n\right)=0.
+\]
+With the late-difference estimate, first $n\to\infty$ for fixed
+$\delta$, then $\delta\downarrow0$, we obtain
+\begin{equation}\label{eq:chi}
+ \frac1{\sqrt n}\sup_{0\leq t\leq n}|\chi(Y_t)|
+ \longrightarrow0\quad\text{in quenched probability}.
+\end{equation}
+Furthermore \eqref{eq:deform} implies, for fixed $R$,
+$\sup_{|x|_\infty\leq R\sqrt n,\ x\in V}|z(x)-x|/\sqrt n\to0$.
+Together with the path tightness this gives the same
+uniform vanishing for $z(Y_t)-Y_t$ on compact scaled intervals.
+
+To return to ordinary discrete time, use the estimates just
+proved on $[0,2n]$. The independent Poisson clock satisfies
+$\Prw(N_{2n}<n)\to0$. On its complement every one of the
+first $n$ steps is realized by $Y$ before time $2n$.
+Consequently both
+$\max_{0\leq k\leq n}|\chi(X_k)|/\sqrt n$
+and $\max_{0\leq k\leq n}|z(X_k)-X_k|/\sqrt n$ tend to zero in
+quenched probability. The same holds on any fixed compact
+scaled time interval. Combining with the discrete $M_n$ functional
+limit proves Theorem~\ref{thm:deform}.
+
+\section{Diagonal renewal layers}\label{sec:diag}
+We now prove Theorem~\ref{thm:diag}.
+Let $\mu$ be a distribution on positive integers with finite mean,
+and let $(g_j)_{j\in\Z}$ be iid with law $\mu$.
+Construct a stationary renewal set in $\Z$ by the discrete
+suspension: the probability space consists of pairs $(g,s)$,
+$0\leq s<g_0$ integer, with measure given by the product gap
+law times counting measure on offsets, divided by $\E_\mu g$.
+Define $T(g,s)=(g,s+1)$ when $s+1<g_0$ and
+$T(g,g_0-1)=(\operatorname{shift}g,0)$.
+It preserves this probability because internal tower levels
+translate bijectively and tops map to the next bottom by an
+invariant product shift. It is ergodic because its invariant
+events are constant on tower levels and their bottom traces are
+invariant under the ergodic iid shift.
+
+Let $A\subset\Z$ be the renewal set with points $-s$ and
+$g_0-s$ bounding the current level, and other points by
+successive sums of gaps in both directions. Application of $T$
+translates $A$ by $-1$. Define
+\[
+ V(A)=\{x\in\Z^d:x_1+\cdots+x_d\in A\}.
+\]
+Every positive unit coordinate shift of the occupation
+configuration is exactly induced by $T$, so the point process
+has the required stationary and separately coordinate-ergodic law.
+The density is $1/\E_\mu g$. Under Palm conditioning
+$s=0$ exactly, so the gap sequence has its original iid law.
+Index the renewal layers by $s_0=0$, $s_{j+1}-s_j=g_j$ for
+all $j\in\Z$.
+
+Write $J_n$ for the layer index of the walk:
+$\sum_i X_n^{(i)}=s_{J_n}$.
+At every step the walker independently chooses a fair plus/minus
+sign and a uniformly random coordinate $i\in\{1,\ldots,d\}$.
+A positive choice from layer $j$ moves by $g_j e_i$ to layer
+$j+1$, and a negative choice moves by $-g_{j-1}e_i$ to layer $j-1$.
+This is exactly the native uniform coordinate-neighbor walk.
+Thus $J_n$ is ordinary one-dimensional simple symmetric random walk,
+independent of both the gaps and coordinate choices, also under
+every fixed quenched law.
+
+\section{Heavy renewal gaps: transience and failure of tightness}
+Take $1<\alpha<2$ and $\mu(g=k)=c_\alpha k^{-1-\alpha}$,
+$k\geq1$, where $c_\alpha$ is the normalizing constant.
+The mean is finite and second moment infinite; every Palm
+directional gap has this distribution. Let $p=1/d$ and define
+\[
+ \psi(v)=|1-p+pe^{iv}|
+        =\sqrt{1-4p(1-p)\sin^2(v/2)}.
+\]
+Condition on the entire index path up to time $N$.
+Let $m_j$ be the number of traversals of the unoriented
+index edge $\{j,j+1\}$, and $m_*=\max_jm_j$.
+Then $\sum_jm_j=N$.
+Given this path and the gaps, the first-coordinate increments
+are $\pm g_j B$ with independent Bernoulli($p$) variables $B$,
+and with signs specified by the index path. Consequently the
+conditional characteristic function of $X_N^{(1)}$ after
+averaging over the gaps, in absolute value, is bounded by
+$\prod_{j:m_j>0}\E_\mu[\psi(tg)^{m_j}]$.
+The independent gap average can be taken in this way even though
+the same gap appears repeatedly on different traversals of its
+index edge. Fourier inversion on the integer lattice gives
+an upper bound on the supremum first-coordinate point probability
+by the integral of this product over $[-\pi,\pi]$ divided by $2\pi$.
+
+\begin{lemma}\label{lem:oneedge}
+For the power gap law above there is $c>0$ such that for $m\geq1$
+and $|t|\leq\pi$,
+\begin{align}
+ \E_\mu[\psi(tg)^m]&\leq \exp\{-c\min(mt^2,1)\},\label{eq:four-large}\\
+ \E_\mu[\psi(tg)^m]&\leq \exp\{-c(|t|\sqrt m)^\alpha\}
+           \quad\text{if }|t|\sqrt m\leq1.\label{eq:four-small}
+\end{align}
+\end{lemma}
+\begin{proof}
+Since $d\geq2$, $p(1-p)>0$, and
+$\psi(v)\leq\exp(-2p(1-p)\sin^2(v/2))$.
+On the atom $g=1$ one has $|\sin(t/2)|\geq |t|/\pi$
+for $|t|\leq\pi$. Using that the other terms are at most one,
+the loss from one in the expectation is at least
+$c_1(1-\exp(-c_2mt^2))\geq c_3\min(mt^2,1)$. This proves
+\eqref{eq:four-large}.
+
+For \eqref{eq:four-small}, put $u=|t|\sqrt m$.
+If $0<u\leq1/4$, the gap has probability at least $c_4u^\alpha$
+of belonging to the integer interval $[1/u,2/u]$.
+There $m^{-1/2}\leq |t|g\leq2m^{-1/2}$, so
+$\psi(tg)^m\leq e^{-c_5}<1$ uniformly. The loss from one in the
+expectation is thus at least $c_6u^\alpha$. When
+$1/4\leq u\leq1$, \eqref{eq:four-large} gives
+$\exp(-cu^2)\leq\exp(-c'u^\alpha)$ with adjusted constant.
+The case $u=0$ is immediate.
+\end{proof}
+
+On $|t|\leq m_*^{-1/2}$, \eqref{eq:four-small} bounds the product
+by $\exp(-c|t|^\alpha \sum_jm_j^{\alpha/2})$.
+Since $\alpha/2<1$ and $m_j\leq m_*$,
+$\sum_jm_j^{\alpha/2}\geq N/m_*^{1-\alpha/2}$.
+Integration over all real $t$ bounds this portion by
+$C(N/m_*^{1-\alpha/2})^{-1/\alpha}$.
+On $m_*^{-1/2}\leq|t|\leq\pi$, one has
+$\min(m_jt^2,1)\geq m_j/m_*$, so the product is at most
+$\exp(-cN/m_*)$. Thus for every index path,
+\begin{align}
+ \sup_{a\in\Z}
+ \Prw_{\rm ann}(X_N^{(1)}=a\mid J_0,\ldots,J_N)
+ &\leq C(N/m_*^{1-\alpha/2})^{-1/\alpha}
+             +Ce^{-cN/m_*}.\label{eq:conditioned}
+\end{align}
+Here $\Prw_{\rm ann}$ includes the average under the Palm gap law.
+The atom at one in \eqref{eq:four-large} controls all nonzero
+frequencies within the integer Fourier period.
+
+We need the following elementary local-time estimate for $J$.
+Let $L_N(y)$ count its visits to $y$ through time $N$;
+$m_j\leq L_N(j)+L_N(j+1)$.
+For $M\geq2$, by the strong Markov property at the first hit and
+successive returns, and the Laplace Markov inequality,
+\[
+ \Prw(L_N(y)\geq M)\leq
+ e^{sN}(\E e^{-s\tau_0^+})^{M-1}\quad (s>0),
+\]
+where $\tau_0^+$ is the first positive return of the index walk
+to zero. Its generating function is
+$\E e^{-s\tau_0^+}=1-\sqrt{1-e^{-2s}}$:
+the return generating series is $(1-z^2)^{-1/2}$,
+and splitting at the first return proves the identity with
+$z=e^{-s}$. For $0<s\leq1$ this is at most $e^{-c\sqrt s}$.
+Taking $s=(c(M-1)/(2N))^2$ with $c\leq1$ gives
+$Ce^{-c'(M-1)^2/N}$ for $M\leq N+1$; larger $M$ are impossible.
+Only the $2N+1$ sites in $[-N,N]$ can be visited.
+For every fixed $0<\delta<1/2$ we obtain
+\begin{equation}\label{eq:mlocal}
+ \Prw(m_*>N^{1/2+\delta})\leq C N e^{-cN^{2\delta}}.
+\end{equation}
+
+On the complementary good index paths,
+\eqref{eq:conditioned} gives a bound $CN^{-\gamma}$ uniformly
+in the point $a$, where
+\[
+ \gamma=\frac1{2\alpha}+\frac14
+               -\delta\left(\frac1\alpha-\frac12\right)>\tfrac12 .
+\]
+The strict inequality follows from $\alpha<2$ and $\delta<1/2$;
+the exponentially small second term in \eqref{eq:conditioned}
+is absorbed in the power bound.
+
+In dimension two, $X_N=0$ if and only if $J_N=0$ and
+$X_N^{(1)}=0$: the layer determines the sum of coordinates.
+The ordinary index return probability satisfies
+$\Prw(J_N=0)\leq C N^{-1/2}$. Conditioning on the index paths
+and using \eqref{eq:mlocal}, we find
+\[
+ \Prw_{\rm ann}(X_N=0)
+ \leq C N^{-1/2-\gamma}+C N e^{-cN^{2\delta}}.
+\]
+This is summable in $N$, so Tonelli gives finite quenched
+expected total visits to zero for almost every environment.
+The walk is thus transient on its component almost surely,
+proving the planar assertion.
+
+For every fixed $R<\infty$, the interval $[-R\sqrt N,R\sqrt N]$
+contains $O_R(1+\sqrt N)$ integers. In any dimension $d\geq2$,
+\eqref{eq:conditioned}--\eqref{eq:mlocal} then give
+\[
+ \E_{\Penv}\Prw_\omega(|X_N^{(1)}|\leq R\sqrt N)
+ \leq C_R N^{1/2-\gamma}+C N e^{-cN^{2\delta}} .
+\]
+This tends to zero, so even the annealed diffusive law is not
+tight. On $N=2^k$ the right side is summable in $k$.
+By Tonelli the quenched probabilities tend to zero along this
+deterministic subsequence for almost every environment.
+Intersecting over positive integer $R$ gives the assertion
+for all $R<\infty$. No finite diffusive Gaussian limit is possible.
+
+\section{Planar recurrence beyond the sufficient tail bound}
+For the recurrent example use the same diagonal renewal suspension
+in dimension two but choose
+\[
+ \mu(g=k)=c\frac{\log(k+1)}{k^3},\qquad k\geq1.
+\]
+It has finite mean, a positive atom at one,
+$\sum_{k\geq N}k\mu(k)\asymp \log(N+1)/N$, and, for $R\geq2$,
+\[
+ \E_\mu[g^2\one_{\{g\leq R\}}]\leq C\log^2(R+1),
+ \qquad \mu(g>R)\leq C\log(R+1)/R^2.
+\]
+These follow by integral comparison. Thus the tail condition in
+\cite[Theorem 1.11 and Eq.~(10.1)]{BR} is violated.
+
+Index the planar vertices by $(j,k)\in\Z^2$, identifying $(j,k)$
+with the physical point $(k,s_j-k)$. Its unoriented forward edges
+are to $(j+1,k)$ and $(j+1,k+g_j)$, each of conductance one.
+Write $\mathcal D_g$ for the energy summing squared differences
+over these unoriented edges.
+Averaging over the iid Palm gaps gives, for every finitely supported
+$f$, $\E_{\Penv}\mathcal D_g(f)=\mathcal D_{\rm av}(f)$,
+the energy of the deterministic translation-invariant network
+with unit edges of displacement $(1,0)$ and weighted edges of
+displacement $(1,m)$ with conductance $\mu(m)$.
+Its Fourier symbol on $[-\pi,\pi]^2$ is
+\[
+ \Phi(s,t)=2(1-\cos s)+2\sum_{m\geq1}\mu(m)(1-\cos(s+mt)).
+\]
+Using $1-\cos(a+b)\leq2(1-\cos a)+2(1-\cos b)$ and the above
+truncated moments, for small $t\ne0$,
+\[
+ \E_\mu(1-\cos(gt))\leq
+ \tfrac12 t^2\E_\mu[g^2\one_{\{g\leq1/|t|\}}]
+       +2\mu(g>1/|t|)
+ \leq C t^2\log^2(2/|t|).
+\]
+Hence $\Phi(s,t)\leq C(s^2+t^2\log^2(2/|t|))$ near zero.
+Integrating $1/\Phi$ over $0<t<\epsilon$ and
+$|s|\leq t\log(2/t)$ gives a lower bound proportional to
+\[\int_0^\epsilon (t\log(2/t))^{-1}\,dt=\infty.\]
+
+Here is the explicit capacity implication. Use normalized Haar
+measure on the frequency torus, and for $\varepsilon>0$ put
+$\widehat G_\varepsilon=(\Phi+\varepsilon)^{-1}$,
+$a_\varepsilon=\int\widehat G_\varepsilon$.
+Then $a_\varepsilon\to\infty$ by monotone convergence.
+The inverse Fourier transform $G_\varepsilon/a_\varepsilon$
+is real, belongs to $\ell^2(\Z^2)$, has value one at the origin,
+and by Plancherel has averaged energy
+\[
+ \frac{\int\Phi(\Phi+\varepsilon)^{-2}}
+      {a_\varepsilon^2}\leq a_\varepsilon^{-1}.
+\]
+The averaged total conductance per vertex is finite, indeed four.
+Its energy is a bounded quadratic form on $\ell^2$.
+Approximating by finite-support truncations, keeping the value
+at the origin, we can thus choose deterministic finite-support
+real functions $f_n$ with $f_n(0)=1$ and
+$\mathcal D_{\rm av}(f_n)\leq2^{-n}$.
+Tonelli gives
+$\E_{\Penv}\sum_n\mathcal D_g(f_n)<\infty$, so almost surely
+the actual energies tend to zero. The electrical capacity
+criterion for recurrence (e.g.\ \cite{LP}) yields recurrence of
+the original walk. For clarity the graph is almost surely
+connected: all $(j,k)$ can move to $(j+1,k)$; at any layer
+with $g_j=1$, a two-edge excursion across that layer changes
+$k$ by one. Such a layer exists almost surely. Alternatively
+capacity zero suffices on the origin component.
+This recurrent example violates the previous tail criterion in both
+coordinate directions, completing Theorem~\ref{thm:diag}.
+
+\section{A finite-energy deformation with infinite gap moments}\label{sec:holes}
+We prove Theorem~\ref{thm:holes}. The original paper's
+Example 1.7 proposes multiscale deletion of random balls as a
+point-process model; our protected disjoint holes and the
+compression of their long edges are the additional features.
+
+\subsection*{Protected holes}
+Fix $d\geq2$, set $L_k=2^{k+3}$ for $k\geq1$, and
+$p_k=\varepsilon k^{-3}L_k^{-d}$ for a small deterministic
+$\varepsilon>0$. At every $w\in\Z^d$ and every scale $k$,
+independently place a candidate mark $(w,k)$ with probability
+$p_k$. Its expanded box is
+\[
+ w+[-4(L_k+1),4(L_k+1)]^d .
+\]
+Accept a candidate if no \emph{other} candidate of scale at least
+$k$ has an intersecting expanded box.
+This is a measurable translation-covariant rule involving a
+countable collection of independent marks. Accepted expanded
+boxes are pairwise disjoint: if their scales differ the larger
+would forbid the smaller, and equal scales forbid each other.
+
+Conditional on one candidate of scale $k$, for every $j\geq k$
+there are at most $C_d L_j^d$ centers of scale-$j$ boxes that
+could intersect it. The union bound over all other candidates
+therefore gives conditional rejection probability at most
+$C_d\varepsilon\sum_{j\geq k}j^{-3}\leq1/2$ for small $\varepsilon$.
+Thus
+\begin{equation}\label{eq:acc}
+ p_k^{\mathrm{acc}}:=\Q((0,k)\text{ accepted})\geq p_k/2.
+\end{equation}
+For each bounded region the expected number of candidate expanded
+boxes meeting it is finite by the same summability; in particular
+there is almost-sure local finiteness.
+
+Remove the inner integer cube
+$w+[-L_k,L_k]^d$ for each accepted $(w,k)$ and call the remaining
+point set $V$. The probability of deleting zero is at most
+$\sum_kp_k(2L_k+1)^d\leq C_d\varepsilon\sum_k k^{-3}<1/2$
+by further reducing $\varepsilon$. Hence its density
+$\rho$ is positive. The underlying family of iid site mark vectors
+is mixing under every nonzero coordinate shift (first for events
+depending on finite mark coordinates, then by approximation).
+The equivariant occupancy factor is therefore stationary and
+separately coordinate-ergodic, and so is the augmented marked law.
+The Palm law on the marks is conditioning on $0\in V$,
+for which the inducing and environment-chain arguments of
+Section 2 apply directly. In particular the first moment of
+each gap is $1/\rho$.
+
+\subsection*{Gap moments}
+For an accepted hole $(w,k)$ and positive direction $e_i$,
+each point
+\[
+ x=w-(L_k+1)e_i+v,\qquad v_i=0,\quad |v|_\infty\leq L_k
+\]
+is occupied and has its positive coordinate-neighbor at
+$x+(2L_k+2)e_i$. Both endpoints lie in the expanded box and
+outside the removed cube, so no other accepted cube removes them.
+The intermediate points are all removed. There are
+$(2L_k+1)^{d-1}$ such initial endpoints. For any fixed vertex and
+direction, the events of being an endpoint of these gaps for
+distinct accepted cubes are disjoint, since the protected
+expanded boxes are disjoint. By stationarity and \eqref{eq:acc},
+for every real $r>1$,
+\begin{align*}
+ \E_{\Q}[\one_{\{0\in V\}} f_{e_i}^r]
+ &\geq \sum_k p_k^{\mathrm{acc}} (2L_k+1)^{d-1}
+                                  (2L_k+2)^r\\
+ &\geq c_d\varepsilon\sum_k k^{-3}L_k^{r-1}=\infty .
+\end{align*}
+Dividing by $\rho$ gives the Palm moment. The opposite direction
+has the same estimate using the opposite faces. Thus every
+higher-than-first moment diverges in every signed direction.
+
+\subsection*{Compression of the long edges}
+Use the marks also to define an equivariant deformation of
+coordinates. For $x$ outside all the inner collars
+$w+[-2(L_k+1),2(L_k+1)]^d$ of accepted holes put $G(x)=x$.
+Inside a collar, with $r=|x-w|_\infty$ and $L=L_k$, put
+\[
+ G(x)=w+\alpha_L(r)(x-w),\]
+\[\alpha_L(r)=
+ \begin{cases}
+ 0,&r\leq L+1,\\
+ 2(r-L-1)/r,&L+1\leq r\leq2(L+1).
+ \end{cases}
+\]
+Only one accepted collar can contain any given point.
+The two pieces agree at the intermediate radius and the map
+is the identity at the outer boundary. The displacement
+$u_x=G(x)-x$ satisfies $|u_x|_\infty\leq L+1$ in the collar
+and is zero outside. Equivariance of the entire construction
+gives $u_x=u_0(\theta_x\omega)$ under translation of the marks.
+
+The map $G$ is uniformly Lipschitz in the maximum norm.
+Within one collar, $\alpha_L$ has absolute value at most one
+and Lipschitz constant at most $2/(L+1)$; as $|x-w|_\infty\leq
+2(L+1)$ the product rule gives Lipschitz constant at most five.
+For points in different collars, or one outside, compare the
+points to the corresponding exit or entrance points of their
+collars on the straight joining segment. The map is the identity
+on the outer boundaries and the outside point, if any.
+Distances along the straight segment add, so the same Lipschitz
+bound applies to the original pair. This works even if some other
+collars intersect the middle segment, since only its two boundary
+endpoints are compared as images.
+
+Every coordinate-nearest-neighbor edge either has length one or
+spans a single removed cube. Indeed a coordinate line meeting
+two removed cubes has occupied points separating their inner
+intervals, by disjointness of the expanded boxes and their margins.
+For an edge across one hole, both endpoints have maximum-norm
+radius exactly $L+1$ from its center, and are mapped to that center.
+All other edges have length one, hence mapped edge length at
+most five in the maximum norm. Thus the deformed edge field
+$c(\omega,x,y)=G(y)-G(x)$ has uniformly bounded Euclidean
+edge energy, regardless of the infinite moments of the original
+edge lengths.
+
+Finally the displacement is uniformly sublinear, almost surely:
+\begin{equation}\label{eq:subhole}
+ \lim_{R\to\infty}R^{-1}\sup_{|x|_\infty\leq R}|u_x|_\infty=0 .
+\end{equation}
+Indeed fix a rational $h>0$ and dyadic $R=2^m$.
+If a collar of scale $L_k\geq hR$ meets this cube, its center
+lies within distance $C_h L_k$ of the origin, regardless of
+whether its candidate is accepted. The probability that any
+such candidate exists is bounded by
+\[
+ C_{d,h}\sum_{k:L_k\geq hR} p_k L_k^d
+ \leq C'_{d,h}\sum_{k\geq m-C_h'} k^{-3}
+ =O_{d,h}(m^{-2}).
+\]
+This is summable in $m$.
+By Borel--Cantelli, eventually all collars meeting that cube
+have size smaller than $hR$ and contribute displacement
+at most $hR+1$. Intersect over countably many rational $h>0$,
+let $h\downarrow0$, and interpolate between dyadic radii.
+This proves \eqref{eq:subhole}, also after Palm conditioning.
+
+Now $z(x)=G(x)-G(0)=x+u_x-u_0$ satisfies both requirements of
+Theorem~\ref{thm:deform}. That theorem already proves positive
+definiteness using the integrable increment coboundary rather
+than integrability of the displacement $u_0$, and applies to
+the original unweighted walk on the occupied set. In particular
+no first or second moment of the displacement $u_0$ itself
+has been assumed. The marked Palm environment is separately
+coordinate-ergodic, providing all the ergodic and spatial inputs.
+The resulting quenched limit to the same deterministic Brownian
+law passes to the visible occupancy process: the rescaled path
+law is a measurable function only of the occupied set, and
+the event of convergence to this deterministic law has probability
+one in the marked Palm space, hence its pushforward has
+probability one. This proves Theorem~\ref{thm:holes}.
+
+These two infinite-moment models have different geometries.
+Across a protected finite hole, the long gap is
+collapsed by a uniformly sublinear coordinate deformation with
+finite edge energy. Across a full renewal layer, independently
+chosen transverse directions accumulate large fluctuations that
+cannot be removed by the above construction. Neither example
+claims a necessary-and-sufficient moment classification.
+
+\section*{AI use declaration}
+Generative AI made substantial contributions to the mathematical
+development and preparation of this manuscript. It assisted in
+deriving and checking the cumulative and stopped entropy estimates,
+the componentwise harmonic projection and localized forward/backward
+comparison, the diagonal-renewal Fourier and electrical capacity
+arguments, and the protected-hole construction and deformation.
+It also assisted in comparing literature and preparing the English
+and \LaTeX\ exposition. This private version is an AI-assisted
+mathematical manuscript checked by internal written-proof audits.
+It has not been formally verified in a proof assistant or accepted
+by an independent human referee, and exhaustive priority is not
+asserted. The author should review the final arguments and take
+responsibility for the claims before external submission.
+
+\begin{thebibliography}{99}
+\bibitem{R10}
+R. Rosenthal, Random walk on discrete point processes,
+\href{https://arxiv.org/abs/1005.1398}{arXiv:1005.1398} (2010).
+\bibitem{BR}
+N. Berger and R. Rosenthal,
+Random walks on discrete point processes,
+\emph{Ann. Inst. Henri Poincar\'e Probab. Stat.}
+\textbf{51} (2015), 727--755.
+\href{https://doi.org/10.1214/13-AIHP593}{DOI};
+\href{https://arxiv.org/abs/1110.5740}{arXiv:1110.5740}.
+\bibitem{Kubota}
+N. Kubota,
+Quenched invariance principle for simple random walk on discrete point
+processes,
+\emph{Stochastic Process. Appl.} \textbf{123} (2013), 3737--3752.
+\href{https://doi.org/10.1016/j.spa.2013.05.006}{DOI}.
+\bibitem{BB}
+N. Berger and M. Biskup,
+Quenched invariance principle for simple random walk on percolation
+clusters,
+\emph{Probab. Theory Related Fields} \textbf{137} (2007), 83--120.
+\bibitem{Biskup}
+M. Biskup, Recent progress on the random conductance model,
+\emph{Probab. Surv.} \textbf{8} (2011), 294--373.
+\href{https://doi.org/10.1214/11-PS190}{DOI}.
+\bibitem{HH}
+P. Hall and C. C. Heyde,
+\emph{Martingale Limit Theory and Its Application},
+Academic Press, 1980.
+\bibitem{BBOS}
+J. B\"aumler, N. Berger, T. Orenshtein, and M. Slowik,
+Invariance principles for rough walks in random conductances,
+\href{https://arxiv.org/abs/2603.18748}{arXiv:2603.18748v1} (2026).
+\bibitem{LP}
+R. Lyons and Y. Peres,
+\emph{Probability on Trees and Networks},
+Cambridge University Press, 2016.
+\end{thebibliography}
+\end{document}
+

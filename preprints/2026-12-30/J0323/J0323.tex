@@ -1,0 +1,273 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\title[Diameter of finite local models]{Nonrecursive diameter bounds for finite local graph models}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{05C12, 05C25, 20E26, 20F69}
+\keywords{Local graph models, diameter, residual finiteness, LEF growth, hypercube}
+\begin{document}
+\begin{abstract}
+There is one infinite residually finite Cayley graph of finite degree whose induced rooted balls of every radius occur uniformly in finite connected Cayley graphs, yet the least diameter of any finite connected unlabelled realization eventually exceeds every total recursive function of the radius. This answers the bounded-degree part of a question of Benjamini. The proof combines prior results on residual finiteness, embeddings of residually finite groups, and local rigidity of Cayley graphs; the latter permits a lower bound for arbitrary graph realizations rather than merely marked group models. We also give a fixed wreath-product example with an exponential diameter lower bound. For the hypercube part of Benjamini's question, we show that a strictly smaller diameter is possible precisely when the dimension is at least eight. More generally, for radius \(r\ge3\) the threshold is \(2r+2\).
+\end{abstract}
+\maketitle
+
+\section{The question and statements}
+All graphs are simple, undirected and, unless otherwise stated, connected. A ball of radius \(r\) is the subgraph induced by the vertices within distance \(r\) of a specified root; the root is part of the data. A finite graph \(X\) realizes a rooted ball \(P\) of radius \(r\) if each of its rooted \(r\)-balls is isomorphic to \(P\). For a vertex-transitive graph \(Y\) with root \(o\), put
+\[
+ m_Y(r)=\min\{\diam X:X\text{ finite connected and }
+ B_X(x,r)\cong B_Y(o,r)\ \forall x\in V(X)\}
+\]
+when the set is nonempty.
+
+Benjamini \cite[Question 5.6, draft of 16 July 2012, p.~6]{BenDraft} (see also \cite[Open problem 2.5, p.~22]{Benjamini}) asks how large the least diameter of a finite realization of a given realizable local ball may be, in terms of its radius and the degree. He also asks for superlinear examples at fixed degree and, separately, whether a graph locally indistinguishable from a hypercube to radius three can have a smaller diameter. Replacing a disconnected finite realization by one of its components preserves the local property. Thus restricting to connected finite graphs does not obstruct the existence question.
+
+\begin{theorem}\label{thm:main}
+There exists an infinite residually finite finitely generated group \(\Lambda_*\) and a finite symmetric generating set \(T_*\), not containing the identity, such that \(Y_*=\Cay(\Lambda_*,T_*)\) has the following properties.
+\begin{enumerate}
+\item For every integer \(r\ge1\), \(B_{Y_*}(1,r)\) is realized by a finite connected Cayley graph.
+\item For every total recursive function \(h:\N\to\N\), there is \(r_h\) such that
+\[
+                    m_{Y_*}(r)>h(r)\qquad(r\ge r_h).
+\]
+The minimum is over all finite connected unlabelled graphs, without requiring transitivity.
+\end{enumerate}
+\end{theorem}
+
+In particular, at one fixed degree \(d_*=|T_*|\), there is no total recursive upper bound as a function of the radius for the minimum in Benjamini's question, even when the input ball is known to occur at every vertex of some finite Cayley graph. This does not mean that no bound whatsoever exists. Indeed, at fixed \(d,r\) there are finitely many rooted ball types of maximum degree \(d\), and the maximum of the least diameters over realizable types is finite. The theorem concerns the growth of such bounds, not the decidability of recognizing realizable patterns. Nor does it claim this phenomenon at every prescribed degree.
+
+Our construction uses a noneffective single group containing countably many finitely presented groups. It is useful also to have a simpler explicit group example independent of the nonrecursive-growth construction.
+
+\begin{theorem}\label{thm:exp}
+There is a finite symmetric generating set \(T\) of the restricted wreath product \(A_5\wr F_2\) for which \(Y=\Cay(A_5\wr F_2,T)\) has a finite Cayley realization at every radius and
+\[
+ m_Y(r)\ge
+ \frac{(2\cdot3^{\lfloor(r-5)/8\rfloor}-1)\log 2}{\log |T|}-1
+ \qquad(r\ge13).
+\]
+Thus the least diameter grows at least exponentially.
+\end{theorem}
+
+\begin{theorem}\label{thm:cube}
+Let \(r\ge3\) and \(d\ge1\) be integers. There exists a finite connected graph realizing the induced rooted \(r\)-ball of the \(d\)-dimensional hypercube \(Q_d\), with diameter strictly less than \(d\), if and only if \(d\ge2r+2\). In the affirmative case a Cayley graph of a binary vector space quotient suffices, with diameter at most \(2r+1\).
+\end{theorem}
+
+At \(r=3\), Theorem \ref{thm:cube} gives the exact threshold \(d=8\); the least diameter for \(d=8,9\) is four. The rigidity part of this assertion uses Fawcett's normal-quotient theorem for cubes \cite{Fawcett}; the construction is a covering-code argument.
+
+The main algebraic ingredients of Theorem \ref{thm:main} are not new. Bradford \cite[Theorems 1.4, 6.2--6.4]{Bradford} obtains the absence of a recursive universal bound on local embeddings into finite groups, using Wilson's embedding theorem and a depth-growth theorem of Kharlampovich, Myasnikov and Sapir. Our application requires two additional steps: one must use a single group with sufficiently rapid local-embedding growth, and one must transfer this obstruction to \emph{every} finite realization of an unmarked ball. The second step uses a strong local form of a graphical regular representation from Leemann and de la Salle \cite{LdS}. The distinction from an upper bound for finite quotient orders alone is essential, as the optimizing graphs need not be Cayley or Schreier graphs in any given labelling. Local-to-global covering rigidity, studied for example in \cite{dLST}, concerns a different property; we do not assume that a finite graph locally matching an infinite graph is covered by it.
+
+\section{Local embeddings and unmarked graph models}
+For a group \(G\) with finite symmetric generating set \(S\) excluding \(1\), write \(B_S(n)\) for its word ball. An injective map \(\phi:B_S(n)\to Q\), with \(Q\) a finite group, is a local embedding if
+\[
+ \phi(ab)=\phi(a)\phi(b)
+ \quad\text{whenever } a,b,ab\in B_S(n).
+\]
+A group is LEF if every finite subset has such a partial multiplication embedding into a finite group. Equivalently for a finitely generated group, each word ball has a local embedding. For an LEF group define
+\[
+ \mathcal L_{G,S}(n)=\min\{|Q|: B_S(n)\text{ locally embeds into }Q\}.
+\]
+A residually finite group is LEF: separate the finitely many quotients of pairs of distinct elements of a finite set using finite quotients and take their product.
+
+\begin{lemma}\label{lem:finite}
+If \(G\) is LEF and \(T\) is a finite symmetric generating set excluding \(1\), every induced rooted ball of \(\Cay(G,T)\) occurs uniformly in a finite connected Cayley graph.
+\end{lemma}
+\begin{proof}
+Take a local embedding \(\phi:B_T(2r+2)\to Q\), and let \(Q_0\) be the subgroup generated by \(\phi(T)\). Local multiplicativity gives \(\phi(1)=1\) and \(\phi(t^{-1})=\phi(t)^{-1}\); thus \(\phi(T)\) is a symmetric set of distinct nonidentity elements. A word of length at most \(r+1\) evaluates under \(\phi\) to the product of its letter images, by induction on prefixes. Consequently the radius-\(r\) vertex set of \(\Cay(Q_0,\phi(T))\) is exactly \(\phi(B_T(r))\). If \(g,h\in B_T(r)\) and \(\phi(g)\phi(t)=\phi(h)\) for some \(t\in T\), then \(gt\in B_T(r+1)\), so injectivity and local multiplicativity give \(gt=h\). The converse is immediate. This proves the induced rooted ball isomorphism at the identity, and translation proves it everywhere.
+\end{proof}
+
+The next lemma records precisely the local rigidity input. In particular, a global statement about the automorphism group of the infinite Cayley graph would not by itself suffice.
+
+\begin{lemma}\label{lem:rigid}
+Suppose \(G\) is finitely generated, not abelian or generalized dicyclic, and has an element of infinite order. For each finite symmetric generating set \(S\) excluding \(1\), there is a finite symmetric generating set \(T\supseteq S\), excluding \(1\), such that every root-fixing automorphism of the induced one-ball of \(\Cay(G,T)\) fixes the vertices \(s\in S\) individually. If \(|S|\le b\), one may take
+\[
+ |T|\le D(b):=2(2u^2+28u),\qquad u=b+b^2+b^3.
+\]
+\end{lemma}
+\begin{proof}
+Put \(U=B_S(3)\setminus\{1\}\). Its cardinality is at most \(u\). Theorem 6(4) of \cite{LdS} gives a strong orientation-rigid triple \((G,S,U)\), and Theorem 9 gives a strong colour-rigid triple \((G,U,T_0)\), with \(U\subseteq T_0\) and \(|T_0|\le 2|U|^2+28|U|\). Its order hypothesis holds since \(G\) has an element of infinite order. By Lemma 4 and Definition 3 of that paper, the composition is a strong GRR triple \((G,S,T_0)\), which is exactly the asserted pointwise local property. Replacing \(T_0\) by \((T_0\cup T_0^{-1})\setminus\{1\}\) leaves the undirected Cayley graph unchanged and gives the stated bound.
+\end{proof}
+
+\begin{lemma}\label{lem:labels}
+Let \(G,S,T\) satisfy the pointwise one-ball property in Lemma \ref{lem:rigid}. Suppose \(X\) realizes \(B_{\Cay(G,T)}(1,r)\) with \(r\ge2\). There are permutations \(\sigma_s\) of \(V(X)\), for \(s\in S\), with \(\sigma_{s^{-1}}=\sigma_s^{-1}\), such that for every \(x\in V(X)\):
+\begin{enumerate}
+\item two \(S\)-words of length at most \(r-1\) with the same value in \(G\) act identically on \(x\);
+\item two such words with distinct values in \(G\) act differently on \(x\).
+\end{enumerate}
+If \(X\) is finite and \(r\ge2n+1\), this yields a local embedding \(B_S(n)\to\Sym(V(X))\). In particular, for \(d=|T|\ge2\) and \(m=\diam X\),
+\[
+ \mathcal L_{G,S}(n)\le |V(X)|!\le(d^{m+1})!.
+\]
+\end{lemma}
+\begin{proof}
+For each vertex \(x\), a rooted one-ball chart into the model determines the neighbor called \(s\): choose the inverse image of \(s\) in that chart. The local pointwise property makes the choice independent of the chart. Write \(x\sigma_s\) for this neighbor. In a radius-\(r\) chart \(\psi:B_X(x,r)\to B_{\Cay(G,T)}(1,r)\), the same edge names are respected at every vertex \(z\) of distance at most \(r-1\) from \(x\). Indeed, that vertex's entire induced one-ball lies within the chart's domain, and the image is the corresponding one-ball at \(\psi(z)\). For the latter assertion, root distances in the induced ball agree with full graph distances, and all the neighbors of \(\psi(z)\) also lie in the chart. Composing the restriction with left translation by \(\psi(z)^{-1}\) gives a rooted one-ball chart at \(z\). Hence
+\[
+                   \psi(z\sigma_s)=\psi(z)s.
+\]
+Using the chart at \(x\) for the two successive steps \(s,s^{-1}\) shows \((x\sigma_s)\sigma_{s^{-1}}=x\); reversing \(s\) shows that the maps are inverse bijections. Iterating inside a chart centered at \(x\) identifies the endpoint of any word of length at most \(r-1\) with that word's value in \(G\). This proves both assertions.
+
+Let permutations act on the right, with product interpreted as successive actions. For each \(g\in B_S(n)\) choose one representing word of length at most \(n\) and assign its permutation. This is independent of the choice and injective by the two assertions. For \(a,b,ab\in B_S(n)\), concatenation of representatives for \(a,b\) has length at most \(2n\le r-1\) and represents \(ab\), proving local multiplicativity. Finally \(X\) is \(d\)-regular, and a breadth-first count from one vertex gives \(|V(X)|\le1+d+\cdots+d^m\le d^{m+1}\).
+\end{proof}
+
+\section{A single graph with nonrecursive diameter growth}
+We recall the algebraic input in a form allowing a multiplicative constant as well as a linear rescaling of the variable. For functions \(a,b:\N\to\N\) write \(a\preceq b\) if \(a(n)\le Cb(Cn)\) for some positive integer \(C\) and all sufficiently large \(n\). We need the following two established results:
+\begin{itemize}
+\item Every countable residually finite group embeds in a two-generated residually finite group (Wilson \cite[Theorem A]{Wilson}).
+\item For every total recursive \(f:\N\to\N\), there is a finitely presented residually finite group \(\Delta_f\) whose full residual finiteness growth \(\mathcal R_{\Delta_f}\) satisfies \(f\preceq\mathcal R_{\Delta_f}\). This is the consequence of \cite[Theorem 4.22]{KMS} stated in \cite[Theorem 6.4]{Bradford}.
+\end{itemize}
+Here the full residual finiteness growth is the smallest order of a finite quotient into which the whole word ball injects. The depth function in \cite{KMS} only asks for a finite quotient separating an individual nontrivial element from the identity; it is bounded above by the full residual finiteness growth. This explains the implication to the second statement.
+
+For a finitely presented LEF group with finite generating set, local embeddings on sufficiently large balls extend to group homomorphisms: write each generator's image as prescribed, and observe that every relator evaluates to \(1\) under the map, since all prefixes of each of the finitely many defining relators lie in the ball. Thus the full residual finiteness growth equals LEF growth for all sufficiently large radii; see also \cite[Proposition 2.17]{Bradford}. Also, if \(H\le G\) is a finitely generated subgroup with generating set \(U\), and \(G\) is generated by \(S\), choose \(c\) so that each element of \(U\) has \(S\)-length at most \(c\). Restriction of a local embedding gives
+\[
+                \mathcal L_{H,U}(n)\le\mathcal L_{G,S}(cn).
+\]
+
+\begin{lemma}\label{lem:onegroup}
+There is a two-generated residually finite group \(\Gamma_*\) with a finite symmetric generating set \(S_0\) of cardinality at most four such that for every total recursive \(f\), \(f\preceq \mathcal L_{\Gamma_*,S_0}\).
+\end{lemma}
+\begin{proof}
+For each of the countably many total recursive functions \(f\), choose one \(\Delta_f\) as above. Their restricted direct sum \(\bigoplus_f\Delta_f\) is countable and residually finite: each nonidentity element has some nonidentity coordinate, which can be separated in a finite quotient of that coordinate group. Wilson's theorem embeds this entire direct sum into a single two-generated residually finite group \(\Gamma_*\). Each \(\Delta_f\) is then a finitely generated subgroup of \(\Gamma_*\). The preceding two observations imply
+\[
+              f\preceq\mathcal R_{\Delta_f}
+              \preceq\mathcal L_{\Gamma_*,S_0},
+\]
+where the first comparison uses equality of the full and local growth in large radii for \(\Delta_f\), followed by restriction to its embedded copy. More explicitly,
+\(\mathcal R_{\Delta_f}(n)=\mathcal L_{\Delta_f}(n)\) eventually and \(\mathcal L_{\Delta_f}(n)\le\mathcal L_{\Gamma_*,S_0}(cn)\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Let \(\Lambda_*=\Gamma_*\times F_2\) and take \(S\) to be the union of \(S_0\) in the first factor and the four standard free letters in the second. This is a symmetric generating set of at most eight nonidentity elements. The group is residually finite (the free group is residually finite), contains a free group of rank two and contains infinite-order elements. In particular it is not virtually abelian, hence neither abelian nor generalized dicyclic. Apply Lemma \ref{lem:rigid} and fix \(T_*\supseteq S\) once and for all. Write \(D=D(8)\); then \(d_*\le D\). Lemma \ref{lem:finite} proves the first assertion.
+
+Write \(m(r)=m_{Y_*}(r)\). The minimum is a finite nonnegative integer and is nondecreasing in \(r\). By Lemma \ref{lem:labels}, and by restricting the local embedding to the copy of \(\Gamma_*\), we obtain
+\begin{equation}\label{eq:factorial}
+ \mathcal L_{\Gamma_*,S_0}(n)\le (D^{m(2n+1)+1})!
+ \qquad(n\ge1).
+\end{equation}
+Let \(h:\N\to\N\) be any total recursive function and set
+\[
+ H(n)=\max_{1\le j\le n^2}h(j),\qquad
+ f(n)=(D^{H(n)+n+2})!.
+\]
+These are total recursive functions. Lemma \ref{lem:onegroup} gives a positive integer \(C\), depending on \(f\), with
+\[
+ (D^{H(n)+n+2})!\le C\,\mathcal L_{\Gamma_*,S_0}(Cn)
+       \le C(D^{m(2Cn+1)+1})!
+\]
+for all sufficiently large \(n\). For those \(n\), if \(m(2Cn+1)\le H(n)+n\), the ratio between the factorial on the left and the factorial on the right before multiplication by \(C\) is at least \(D^{H(n)+n+1}+1\), which tends to infinity. Hence for all sufficiently large \(n\),
+\[
+                  m(2Cn+1)\ge H(n)+n+1.
+\]
+Now for an arbitrary sufficiently large \(r\) take \(n=\lfloor(r-1)/(2C)\rfloor\). Then \(2Cn+1\le r\le n^2\), the latter for large enough \(r\), and monotonicity gives
+\[
+                    m(r)\ge H(n)+n+1>h(r).
+\]
+This proves the second assertion for the same fixed \(T_*\) and \(Y_*\), irrespective of \(h\).
+\end{proof}
+
+\begin{corollary}\label{cor:uniform}
+For a suitable fixed integer \(d\), the function which assigns to \(r\) the largest, over realizable rooted \(r\)-balls of degree bound \(d\), of their minimum realization diameters has no recursive majorant. This is still true if only balls occurring uniformly in finite \(d\)-regular Cayley graphs are considered.
+\end{corollary}
+\begin{proof}
+Take \(d=d_*\). Finiteness at each radius follows from the bound \(1+d+\cdots+d^r\) on the number of vertices in a rooted ball, and Theorem \ref{thm:main} supplies the required sequence of realizable patterns.
+\end{proof}
+\begin{remark}
+If the word problem for \(\Lambda_*\) in the fixed generating set \(T_*\) were decidable, its induced \(r\)-balls could be computed by listing words of length at most \(r+1\) and checking equality. For a computable ball which has a finite realization, its least diameter can be computed by enumerating, for successive candidate diameters \(k\), every finite simple connected graph on at most \(1+d_*+\cdots+d_*^k\) vertices, testing both the diameter and every induced rooted ball. The search terminates by realizability. This would compute \(m_{Y_*}\), contradicting the theorem. In particular the group has undecidable word problem. This is a consequence of the quantitative argument, not its premise. The construction does not furnish a recursive presentation or effective procedure for all the local patterns.
+\end{remark}
+
+\section{An exponential wreath-product example}
+We first give a small permutation-degree lemma. Its purpose is to turn relations of a direct power, visible at short word lengths, into a lower bound for the number of graph vertices, rather than only a lower bound for the order of a permutation group.
+
+\begin{lemma}\label{lem:power}
+Let \(H\) be a finite nonabelian simple group. Suppose \(H^k\) acts on a nonempty finite set and each coordinate factor acts freely (no nonidentity element of the factor fixes a point). Then every orbit has cardinality at least \(2^k\).
+\end{lemma}
+\begin{proof}
+Let \(L\le H^k\) be a point stabilizer, so \(L\cap H_i=\{1\}\) for each coordinate factor \(H_i\). Partition the coordinates into \(I\), where the projection of \(L\) is all of \(H\), and \(J\), where it is proper. Put \(K=\operatorname{pr}_I L\), \(M=\operatorname{pr}_J L\).
+
+We recall two elementary group facts. First, a subdirect subgroup of \(H^I\) is a direct product of diagonal copies of \(H\) supported on a partition of \(I\) (diagonals may be twisted by automorphisms of \(H\)). To see this, induct on the number of factors and view the subgroup as subdirect in the already obtained product of diagonals and one new \(H\). Goursat's lemma makes it either their direct product or the graph of a surjective map from that product to \(H\). Every such map is an isomorphism on exactly one factor and trivial on the others, since the factor images are normal in \(H\) and commute. This gives the partition description. Second, no subgroup \(M\) of a product of groups of orders strictly smaller than \(|H|\) admits a surjection onto \(H\). Induct on the number of factors: the kernel of the projection to the first factor is a subgroup of the remaining product; if a surjection existed its image would be normal in \(H\), hence either trivial or all of \(H\). The latter is ruled out inductively, while the former would factor the surjection through a group of order smaller than \(|H|\).
+
+By the first fact \(K\) is a direct product of copies of \(H\). Every nontrivial quotient of \(K\) has a further quotient \(H\): its normal subgroups are products of the coordinate factors. For this last assertion, if a normal subgroup contains an element nontrivial in one factor, commuting it with elements supported in that factor yields a nonidentity element in the intersection with that factor (the centre of \(H\) is trivial); simplicity then places the whole factor in the normal subgroup. The second fact excludes a surjection from \(M\) onto \(H\). Goursat's lemma applied to \(L\le K\times M\) thus gives \(L=K\times M\), because a nontrivial common quotient of \(K\) and \(M\) would map onto \(H\). The argument includes an empty \(I\) or \(J\) by interpreting an empty product as trivial.
+
+No diagonal block in \(K\) can be a singleton, since then \(L\) would contain the corresponding \(H_i\). Hence \(|K|\le |H|^{|I|/2}\). Every proper projection of \(M\) has order at most \(|H|/2\), so \(|M|\le (|H|/2)^{|J|}\). Orbit--stabilizer now gives
+\[
+ [H^k:L]\ge |H|^{|I|/2}2^{|J|}\ge 2^k.
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:exp}]
+Let \(G=A_5\wr F_2=(\bigoplus_{F_2}A_5)\rtimes F_2\). Use the generating set \(S\) consisting of the four free shift letters and all nonidentity lamps at the origin. This group is LEF: for any finite subset, also consider all products of pairs from that subset. Only finitely many base positions, lamp supports and translates of supports occur. Choose a finite quotient of \(F_2\) injective on their union, using residual finiteness of the free group. Send each lamp function involved to the function on the quotient supported at the images of its support, and send its base position to the quotient. Distinct elements of the finite subset remain distinct, and the wreath-product multiplication rule is respected for the prescribed products, since all support positions and their needed translates remain distinct. This is a local embedding into a finite wreath product.
+
+The group contains \(F_2\), so it satisfies Lemma \ref{lem:rigid}. Fix \(T\) supplied by that lemma. Finite realizability follows from Lemma \ref{lem:finite}. Let \(X\) be any finite connected realization at radius \(r\ge13\), and let
+\[
+ \ell=\lfloor(r-5)/8\rfloor,\qquad
+ k=|B_{F_2}(\ell)|=2\cdot3^\ell-1.
+\]
+A lamp \(h\in A_5\) supported at a position \(x\in B_{F_2}(\ell)\) is represented by a conjugate \(w_x(h)\) of the lamp at the origin, of length at most \(2\ell+1\). The permutation interpretation from Lemma \ref{lem:labels} respects the multiplication and identity relations inside each such lamp group: each relation comparing a product of two words with a single word has lengths at most \(3(2\ell+1)\) even when written as one relator. Distinct lamp groups commute; their commutator relations have length at most \(4(2\ell+1)\le r-1\). All these relations hold on every vertex. We consequently obtain an action of the direct product \(A_5^k\) on \(V(X)\), using these specified permutations for its factors. Every nonidentity element in each individual factor acts without fixed points by the distinct-values part of Lemma \ref{lem:labels}, comparing its word to the empty word. Lemma \ref{lem:power} gives \(|V(X)|\ge2^k\). Since \(X\) has degree \(d=|T|\) and \(|V(X)|\le d^{\diam X+1}\), the stated inequality follows.
+\end{proof}
+
+Bradford's wreath-product lower bound for LEF growth \cite[Theorem 1.9]{Bradford} also detects many commuting lamp factors. The preceding argument uses their minimum orbit sizes under the locally reconstructed permutations; an order bound on the group alone would give a weaker diameter estimate via a factorial.
+
+\section{The hypercube part}
+Write \(Q_d=\Cay(\F_2^d,\{e_1,\ldots,e_d\})\), where \(e_i\) are the coordinate vectors and the graph distance is Hamming distance.
+
+\begin{proof}[Proof of Theorem \ref{thm:cube}]
+First suppose \(d\ge2r+2\). Choose an inclusion-maximal binary linear code \(C\le\F_2^d\) with every nonzero word having weight at least \(2r+2\); such a code exists since the ambient space is finite. The graph
+\[
+ X=\Cay(\F_2^d/C,\{e_i+C:1\le i\le d\})
+\]
+is simple and connected, as the coordinate generators have nonzero distinct images. The quotient map is injective on the radius-\(r\) vertex ball, since two words there differ in at most \(2r\) coordinates. Its image is exactly the radius-\(r\) vertex ball in \(X\), by lifting any path of length at most \(r\) to a sequence of coordinate steps. No additional induced edges occur: if \(u,v\) have weight at most \(r\) and their images differ by \(e_i+C\), then \(u+v+e_i\in C\) has weight at most \(2r+1\), so it is zero. Translation establishes the local isomorphism at each vertex.
+
+The diameter of \(X\) is exactly the covering radius \(\max_{v\in\F_2^d}\min_{c\in C}|v+c|\). This radius is at most \(2r+1\): otherwise there is \(v\) at distance at least \(2r+2\) from \(C\), and the larger linear code \(C+\langle v\rangle\) has the required minimum nonzero weight, contradicting maximality. Consequently \(\diam X\le2r+1<d\).
+
+For the converse, suppose \(d\le2r+1\) and \(X\) is a finite connected realization. If \(d\le r\), its rooted \(r\)-ball is the entire \(d\)-regular cube; every vertex of that ball has its full degree inside it, so connectedness forces \(X\cong Q_d\).
+
+Now assume \(r<d\). In a rooted induced \(r\)-ball the numbers \(a_{i-1}\) of neighbors within the same sphere of radius \(i-1\), and \(c_i\) of neighbors in the preceding sphere for a vertex of distance \(i\), agree with those of the cube: \(a_{i-1}=0\), \(c_i=i\) for \(1\le i\le r\). This holds for every root. In particular \(X\) is a rectagraph (triangle-free, each two-step path lies in a unique quadrangle) of valency \(d\), with \(a_2=0,c_3=3\). By \cite[Corollary 1.3]{Fawcett}, \(X\) is a normal quotient \(Q_d/K\) for a subgroup \(K\le\operatorname{Aut}(Q_d)\). Set
+\[
+ d_K=\min\{d_{Q_d}(v,gv): v\in V(Q_d),\ 1\ne g\in K\},
+\]
+with \(d_K=\infty\) if \(K=\{1\}\). By \cite[Theorem 1.2]{Fawcett} the intersection numbers through radius \(r\) imply \(d_K\ge2r+1\). If \(d_K=2r+1\), \cite[Lemma 3.3]{Fawcett} gives a cycle of this odd length in \(X\). Every vertex of that cycle lies within distance \(r\) of any chosen cycle vertex. The induced \(r\)-ball would thus contain an odd cycle, contrary to its bipartiteness. Hence \(d_K\ge2r+2\). For nontrivial \(K\), however, \(d_K\le d\le2r+1\), a contradiction. Therefore \(K\) is trivial, \(X\cong Q_d\), and its diameter does not decrease.
+\end{proof}
+
+\begin{corollary}
+For \(d=8,9\), the minimum diameter of a realization of the induced radius-three ball in \(Q_d\) is four.
+\end{corollary}
+\begin{proof}
+The code \(\{0,(1,\ldots,1)\}\) has minimum nonzero weight \(d\ge8\). Its covering radius is \(\lfloor d/2\rfloor=4\), giving the upper bound by the proof above. If a realization had diameter at most three, its whole vertex set would be the rooted induced three-ball. That ball is not \(d\)-regular: its distance-three vertices have degree three within the ball, whereas every vertex in a realization has degree \(d\). This gives the lower bound.
+\end{proof}
+
+\clearpage
+\section*{AI-use declaration}
+Generative AI (OpenAI) participated substantially in developing the argument from the existing research notes, checking its mathematical steps and the scope of cited results, and preparing and editing this manuscript. The named human author is responsible for assessing the claims before submission. This declaration does not attest to an independent human verification or certify the priority of the results.
+
+\begin{thebibliography}{9}\small
+\bibitem{BenDraft}
+I.~Benjamini, \emph{Euclidean vs Graph Metric}, draft dated 16 July 2012, \url{https://www.wisdom.weizmann.ac.il/~itai/erdos.pdf}.
+\bibitem{Benjamini}
+I.~Benjamini, \emph{Coarse Geometry and Randomness}, Lecture Notes in Mathematics, vol.~2100, Springer, 2013; author notes at \url{https://www.wisdom.weizmann.ac.il/~itai/stflouraug24.pdf}.
+\bibitem{Bradford}
+H.~Bradford, \emph{Quantifying local embeddings into finite groups}, J. Algebra \textbf{608} (2022), 214--238; arXiv:2104.07111v2, \url{https://arxiv.org/abs/2104.07111}.
+\bibitem{Fawcett}
+J.~B.~Fawcett, \emph{Locally triangular graphs and normal quotients of the \(n\)-cube}, J. Algebraic Combin. \textbf{44} (2016), 119--130; arXiv:1507.01503v1, \url{https://arxiv.org/abs/1507.01503}.
+\bibitem{KMS}
+O.~Kharlampovich, A.~Myasnikov and M.~Sapir, \emph{Algorithmically complex residually finite groups}, Bull. Math. Sci. \textbf{7} (2017), 309--352, \href{https://doi.org/10.1007/s13373-017-0103-z}{doi:10.1007/s13373-017-0103-z}.
+\bibitem{LdS}
+P.-H.~Leemann and M.~de la Salle, \emph{Cayley graphs with few automorphisms}, arXiv:1812.02199v2, \url{https://arxiv.org/abs/1812.02199}.
+\bibitem{dLST}
+M.~de la Salle and R.~Tessera, \emph{Characterizing a vertex-transitive graph by a large ball}, J. Topol. \textbf{12} (2019), 705--743, \href{https://doi.org/10.1112/topo.12095}{doi:10.1112/topo.12095}.
+\bibitem{Wilson}
+J.~S.~Wilson, \emph{Embedding theorems for residually finite groups}, Math. Z. \textbf{174} (1980), 149--157.
+\end{thebibliography}
+\end{document}
+

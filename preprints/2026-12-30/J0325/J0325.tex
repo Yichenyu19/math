@@ -1,0 +1,406 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage{amsmath,amssymb,amsthm,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Harmonic labelings of transitive products and square-layered graphs},pdfauthor={Zhen Wang}}
+\setlength{\textwidth}{6.25in}
+\setlength{\textheight}{9.10in}
+\setlength{\oddsidemargin}{0.125in}
+\setlength{\evensidemargin}{0.125in}
+\setlength{\topmargin}{0in}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title[Harmonic labelings of transitive products]{Harmonic labelings of transitive products and square-layered graphs}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{05C78, 05C25, 05C63, 31C05}
+\keywords{harmonic labeling, vertex-transitive graph, Cartesian product, graph Laplacian, finite-support difference}
+\begin{document}
+\begin{abstract}
+We prove that the Cartesian product of every countably infinite locally finite vertex-transitive graph with the integer line has a harmonic labeling: an integer-valued harmonic function which is a bijection onto $\Z$. This answers the vertex-transitive part of a question of Benjamini, Cyr, Procaccia and Tessler, also when the graph is disconnected. The proof uses positive polynomials in the graph Laplacian, finite-dimensional spectral decompositions, and finite-coordinate extensions; a far-coordinate insertion lemma ensures surjectivity. By a distinct extreme-coefficient argument we prove harmonic labelability of square-layered graphs, which project to the square lattice with one distinguished neighbor over each lattice direction. This applies to the standard Cayley graph of the integer Heisenberg group and to arbitrary countable locally finite Cartesian factors of the square grid.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Throughout, a graph is simple and undirected. The Cartesian product $G\square\Z$ has vertices $(v,n)$ for $v\in V(G)$ and $n\in\Z$, with horizontal edges induced by $G$ at each height $n$, and vertical edges between $(v,n)$ and $(v,n\pm1)$. A harmonic labeling is a bijection $f:V\to\Z$ satisfying
+\begin{equation}\label{harmonic}
+ \deg(x)f(x)=\sum_{y\sim x}f(y)\qquad(x\in V).
+\end{equation}
+This is the notion introduced in \cite[Definition 1.1]{BCPT}, in the setting of infinite graphs of bounded degree. In particular, injectivity without surjectivity onto all of $\Z$ is not enough.
+
+Benjamini, Cyr, Procaccia and Tessler \cite{BCPT} construct harmonic labelings of regular trees and lattices, and prove that $G\square\Z$ cannot have a harmonic labeling when $G$ is a finite graph containing an edge. In their list of open problems \cite[Section 5, Question 3 of the preprint]{BCPT}, they ask about $G\square\Z$ for an infinite $G$, in particular whether every infinite transitive $G$ gives a positive example. We prove the following.
+
+\begin{theorem}\label{main}
+ If $G$ is an infinite connected locally finite vertex-transitive graph, then $G\square\Z$ admits a harmonic labeling.
+\end{theorem}
+
+The assumptions imply that $G$ has constant finite degree and is countable. No group structure, unimodularity, amenability or assumption on the number of ends is required. Theorem~\ref{full} below extends this to all countably infinite locally finite vertex-transitive graphs, including those with finite connected components. A separate theorem (Theorem~\ref{square}) treats square-layered graphs and yields a labeling of the standard Heisenberg Cayley graph mentioned in Question 4. We do not assert an answer for all infinite factors. Other questions in \cite{BCPT} are distinct; for example the existence of nontrivial connected examples with finite label-spanning sets has since been addressed by Bonucci and Capitelli \cite[Remark 3.6]{BC22} through finite weak harmonic models.
+
+\section{Cauchy data on two layers}
+
+Let $D$ denote the degree of $G$, $A$ its adjacency operator on the real Hilbert space $\ell^2(V(G))$, and
+\[
+ H=(D+2)I-A=L+2I,
+\]
+where $L=DI-A$ is the nonnegative graph Laplacian. These are bounded self-adjoint operators and $\sigma(H)\subset[2,2D+2]$. Given any integer-valued functions $f_0,f_{-1}$ on $V(G)$, there is a unique harmonic integer-valued extension to $G\square\Z$ by the equations
+\begin{equation}\label{recurrence}
+ f_{n+1}=H f_n-f_{n-1}\quad(n\in\Z),\qquad f_n(v)=f(v,n).
+\end{equation}
+The operator on arbitrary functions in this recurrence is interpreted pointwise by the finite neighbor sum. Forward and backward iteration give all layers; the equation is exactly \eqref{harmonic}, so no convergence condition is needed.
+
+Define polynomials
+\[
+ P_{-1}=0,\quad P_0=1,\quad
+ P_{j+1}(t)=tP_j(t)-P_{j-1}(t)\quad(j\ge0).
+\]
+For $j\ge0$ they are monic of degree $j$. Write $B=V(G)\times\{0,-1\}$ for the data coordinates and let $E_+(u,k),E_-(u,k)$, $u\in V(G),k\ge0$, be the following finitely supported vectors on $B$, in the order of the two planes:
+\begin{equation}\label{forms}
+ \begin{split}
+ E_+(u,k)&=(P_k(H)\delta_u,-P_{k-1}(H)\delta_u),\\
+ E_-(u,k)&=(-P_{k-1}(H)\delta_u,P_k(H)\delta_u).
+ \end{split}
+\end{equation}
+Pairing with the Cauchy data gives the value at $(u,k)$ or $(u,-1-k)$, respectively, by \eqref{recurrence} and symmetry of $H$. Although the data themselves need not be in $\ell^2$, the pairings are finite. These vectors will be called evaluation vectors. The plane containing $P_k(H)\delta_u$ is the main plane, and $u$ is the center of the vector.
+
+\begin{lemma}\label{row}
+ Put $R_j(u)=P_j(H)\delta_u$ for $j\ge-1$. For each $j\ge0$:
+ \begin{enumerate}
+ \item $\supp R_j(u)\subseteq B_G(u,j)$ and for $\operatorname{dist}(u,v)=j$ one has
+ \[
+ R_j(u)(v)=(-1)^j\,\#\{\text{shortest paths from $u$ to $v$}\}\ne0;
+ \]
+ \item the diagonal $d_j=R_j(u)(u)$ is positive and independent of $u$, and $d_j>d_{j-1}$, with $d_{-1}=0$;
+ \item $|R_j(u)(v)|<d_j$ for $u\ne v$.
+ \end{enumerate}
+\end{lemma}
+\begin{proof}
+ The first claim is finite propagation. At distance $j$, only the leading degree and only adjacency terms from the $j$ factors of $H$ contribute, each shortest path with sign $(-1)^j$. For $t=2\cosh\theta\ge2$, the recurrence gives
+ \[
+ P_j(t)=\frac{\sinh((j+1)\theta)}{\sinh\theta},
+ \qquad P_j(2)=j+1.
+ \]
+ Thus $P_j(t)>P_{j-1}(t)\ge0$ on $[2,2D+2]$, and $P_j(H)$ is positive and invertible. Vertex-transitivity, and equivariance of $H$ and its polynomials, make all diagonal entries of each $P_j(H)$ equal. The positive definite difference of consecutive polynomials gives strict increase. Strict Cauchy--Schwarz applied to $P_j(H)^{1/2}\delta_u$ and $P_j(H)^{1/2}\delta_v$ yields the last assertion, since invertibility makes them linearly independent.
+\end{proof}
+
+\begin{lemma}\label{geo}
+ Each vertex of $G$ lies on a bi-infinite geodesic. If $r>s\ge-1$ with $r\ge0$, the vector $R_r(u)\pm R_s(w)$, for either sign, has a nonzero coordinate at distance $r$ from $u$. The same is true for $R_r(u)+R_r(w)$.
+\end{lemma}
+\begin{proof}
+ Since $G$ is connected, infinite and locally finite, there is a geodesic ray. Shift the midpoints of its arbitrarily long geodesic segments to $u$ by graph automorphisms. The translated segments are still geodesics. A diagonal subsequence using the finiteness of every fixed ball gives the desired bi-infinite geodesic through $u$.
+
+ Its two points $v_+,v_-$ at distance $r$ from $u$ satisfy $\operatorname{dist}(v_+,v_-)=2r$. At least one of them has distance at least $r$ from $w$. At that point the first row has its nonzero extreme coefficient from Lemma~\ref{row}. In the unequal-degree case the second row vanishes. In the equal-degree sum case the second either vanishes or has the same sign as the first, so there is no cancellation.
+\end{proof}
+
+Here and below $R_{-1}=0$ and assertions about its support use the empty set.
+
+\section{Pairs of evaluation vectors}
+
+We distinguish the side, the index $k$, and the center $u$ of each evaluation vector. Let $\Delta$ be the difference between two evaluations of distinct vertices, with indices $k\ge l$. We first record several constraints on its support.
+
+\begin{lemma}\label{pairs}
+ The evaluation vectors at different vertices are distinct. In addition:
+ \begin{enumerate}
+ \item If $k>l$, the dominant center $u$ occurs in $\supp\Delta$ in both data planes.
+ \item If $k=l$ and the sides are opposite, each center occurs in $\supp\Delta$ in its own main plane.
+ \item If $k=l$ and the sides are the same, the centers are distinct and both occur in $\supp\Delta$ in the common main plane.
+ \end{enumerate}
+ In the first two cases, for every fixed finite set $F\subset B$, only finitely many pairs have $\supp\Delta\subseteq F$.
+\end{lemma}
+\begin{proof}
+ Exchange the two planes or negate $\Delta$ if necessary, so the first evaluation is $E_+(u,k)$ and the second is $E_\pm(w,l)$. In the same-side case with $k>l$ the two rows of the difference are
+ $R_k(u)-R_l(w)$ and $-R_{k-1}(u)+R_{l-1}(w)$.
+ At $u$ in each plane the dominant diagonal exceeds the magnitude of the other row by Lemma~\ref{row}. In the opposite-side case the rows are
+ $R_k(u)+R_{l-1}(w)$ and $-R_{k-1}(u)-R_l(w)$.
+ For $k>l$ the first row has the same strict diagonal comparison; in the second, $k-1\ge l$, and even in the tie $k-1=l$ either the centers coincide and the diagonals add or the strict off-diagonal bound applies. Thus both coordinates of $u$ are nonzero.
+
+ For equal indices on opposite sides, the own-main-plane comparison at each center uses $d_k>d_{k-1}$, including when the centers coincide. For equal indices on the same side, distinct centers follow from distinct vertices; the two main-plane coefficients are nonzero by the strict off-diagonal estimate at the same degree. These cases prove distinctness.
+
+ Let $U$ be the projection of $F$ to $V(G)$. In the unequal-index case the dominant center lies in $U$. Its main plane has degree $k$ against one of degree at most $k-1$. Lemma~\ref{geo} gives a nonzero coefficient at distance $k$ from $u$, so $k\le\operatorname{diam}U$. Also the second evaluation is supported in the union of $F$ and the first evaluation's support. In particular its own center lies in $U\cup B_G(u,k)$. This bounds both indices and confines the centers to a finite ball. For equal indices on opposite sides the same extreme argument in the first main plane bounds $k$, and both centers are in $U$. The conclusion follows.
+\end{proof}
+
+The equal-index same-side pairs can have finite-support differences for arbitrarily large indices: it is important not to assume otherwise, because local eigenvectors of the adjacency operator can occur even in a transitive graph. We use the following spectral observation.
+
+\begin{lemma}\label{cyclic}
+ Let $w\ne u$ and $b=\delta_u-\delta_w$. If $P_j(H)b$ is supported in a fixed finite set of vertices for infinitely many $j\ge0$, then $\mathcal V_b=\operatorname{span}\{H^m b:m\ge0\}$ is finite dimensional and consists of vectors supported in one finite set. The restriction of $H$ to this span has only eigenvalues $\lambda>2$. In particular, for all real linear functionals on this finite dimensional span, the values of the functional on $P_j(H)b$ are finite sums of real exponentials in $j$ with positive real bases.
+\end{lemma}
+\begin{proof}
+ Infinitely many such vectors in a fixed finite-dimensional coordinate subspace give a nontrivial linear dependence on finitely many distinct indices. Because the $P_j$ are monic and have distinct degrees, this yields $Q(H)b=0$ for a nonzero polynomial $Q$. Hence the cyclic span is generated by $\{b,Hb,\ldots,H^{\deg Q-1}b\}$, all of finite support. It is invariant under the self-adjoint operator $H$, so its restriction is diagonalizable with spectrum in $[2,2D+2]$.
+
+ A nonzero vector with eigenvalue $2$ would be an $\ell^2$ vector in the kernel of $L$. But for $\ell^2$ vectors the quadratic form of $L$ is the sum of squared differences over the undirected edges. Thus its kernel consists of constants on this connected graph, necessarily zero in $\ell^2$. All eigenvalues in question are strictly greater than $2$. For each such $\lambda$, write $\lambda=\rho+\rho^{-1}$ with $\rho>1$. The recurrence gives
+ \[
+ P_j(\lambda)=\frac{\rho^{j+1}-\rho^{-j-1}}{\rho-\rho^{-1}}.
+ \]
+ Expansion in the finite orthogonal eigenspaces proves the claim, with bases $\rho$ and $\rho^{-1}$.
+\end{proof}
+
+\section{Finite-coordinate assignments without collisions}
+
+For a finite set $F\subset B$ and an integer assignment $a:F\to\Z$, write
+ $\ip{\Delta}{a}=\sum_{g\in F}\Delta(g)a(g)$ whenever $\supp\Delta\subseteq F$. Say that $a$ is consistent if
+\begin{equation}\label{inv}
+ \ip{\Delta}{a}\ne0
+ \quad\text{for every difference of distinct evaluation vectors with }
+ \supp\Delta\subseteq F.
+\end{equation}
+This condition is on all fully supported differences, not merely differences between two evaluations separately supported in $F$. The empty assignment is consistent by Lemma~\ref{pairs}.
+
+\begin{lemma}\label{free}
+ A consistent assignment on $F$ extends consistently to $F\cup\{g\}$ for any $g\in B\setminus F$. There are infinitely many choices for its new integer value.
+\end{lemma}
+\begin{proof}
+ Write the new value as $z$. For each difference supported on $F'=F\cup\{g\}$ but not on $F$, the only forbidden value is the real root of
+ \[
+ A z+C=0,\qquad A=\Delta(g)\ne0,\quad
+ C=\sum_{h\in F}\Delta(h)a(h).
+ \]
+ Differences already supported on $F$ are resolved by consistency. By Lemma~\ref{pairs}, finitely many forbidden values arise from unequal indices or opposite sides.
+
+ For the remaining equal-index same-side pairs, the unordered centers belong to the finite projection of $F'$, and there are two possible sides. Fix one choice, $u\ne w$, and consider indices $k$ for which the difference
+ \[
+ (P_k(H)b,-P_{k-1}(H)b)
+ \quad\text{or its plane exchange},\qquad b=\delta_u-\delta_w,
+ \]
+ is supported in $F'$. If there are only finitely many such indices, they forbid finitely many integers. Otherwise Lemma~\ref{cyclic}, applied to the main row, gives a finite dimensional cyclic span with eigenvalues strictly greater than $2$. Both coefficients $A_k,C_k$ in the forbidden equation consequently are finite linear combinations of $\rho^k$ and $\rho^{-k}$ for fixed positive $\rho>1$. The formula for $P_{k-1}$ has the same form and is also valid at $k=0$ with value zero.
+
+ If $A_k$ is identically zero there is no new collision of this family. Otherwise, combining equal bases in each sum, its nonzero leading exponential dominates all smaller bases for large $k$. If $C_k$ is identically zero, only zero can be forbidden by the family. In the other case either the ratio $-C_k/A_k$ stays bounded for large $k$, or
+ \[
+ -C_k/A_k\sim cR^k\qquad(c\ne0,\ R>1).
+ \]
+ In the bounded case there are finitely many integer values; in the exponential case only $O(\log(T+2))$ indices can give an integer forbidden value in $[-T,T]$, as $T\to\infty$. The finitely many initial indices with $A_k\ne0$ do not affect this bound. Restricting to the relevant indices cannot increase the count.
+
+ There are only finitely many choices of centers and sides. Hence at most $O(\log(T+2))$ distinct integers in $[-T,T]$ are forbidden. Infinitely many integers remain for $z$, proving the lemma.
+\end{proof}
+
+\section{Prescribed values on far data coordinates}
+
+Lemma~\ref{free} suffices for eventual injectivity, but it does not by itself guarantee that every integer gets used. The next lemma allows us to insert an as yet unused integer at a suitable new base coordinate.
+
+Fix a consistent assignment on $F$, let $U$ be its projection, and select an origin $o$ with $U\subseteq B_G(o,B_0)$ for some integer $B_0\ge1$. Let $F_-$ denote the set of $u$ with $(u,-1)\in F$. Set $K=2B_0+2$.
+
+\begin{lemma}\label{insert}
+ There is a coordinate $g=(v,0)\notin F$ with the following property. If $\Delta$ is a difference of distinct evaluation vectors supported in $F\cup\{g\}$ and has $\Delta(g)\ne0$, then
+ \[
+ \Delta=\pm(e_g-E),
+ \]
+ where $e_g=E_+(v,0)$ is the coordinate vector at $g$ and $E$ is an evaluation vector supported in $F$.
+\end{lemma}
+\begin{proof}
+ Choose a geodesic ray $\gamma$ from $o$. We will choose $v=\gamma(R)$ with $R>B_0+4K+2$ sufficiently large that $v$ also avoids a particular finite set.
+
+ To specify this set, consider the same-side equal-index differences between evaluations centered at distinct $u,w\in U$. For either side, retain all $k$ for which the row in the second plane (the plane at height $-1$) is supported in $F_-$. If only finitely many $k$ are retained, the union of the supports of their other rows is finite. If infinitely many are retained, those second-plane rows are $P_k(H)b$ or $-P_{k-1}(H)b$, with $b=\delta_u-\delta_w$. Discarding $k=0$ if necessary, Lemma~\ref{cyclic} shows that the entire cyclic span has finite support. Again the other rows lie in one finite set. Taking the union over the finitely many pairs and sides gives a finite set $C_*$ such that any same-side equal-index difference between old distinct centers, with its second-plane row supported in $F_-$, has first-plane support in $C_*$. Choose $v=\gamma(R)$ with $R>B_0+4K+2$ and $v\notin C_*$. Such a choice exists since the ray is geodesic.
+
+ Consider a difference $\Delta$ in the statement, ordered so the first evaluation has index $k\ge l$ and center $u$, and the second has center $w$.
+
+ \emph{Case 1: $k>l$.} Lemma~\ref{pairs} forces both base coordinates of the dominant center $u$ into the difference's support. Hence $u\in U$, since only the first plane contains the new coordinate. The second-plane row of $\Delta$ is supported on $F_-$. Up to a global sign it involves a dominant row of degree at least $k-1$ and a lower-degree row, or two equal-degree rows with the same sign. More explicitly, for first side $+$ the degrees are $k-1$ and $l-1$ on the same side, or $k-1$ and $l$ on opposite sides. The equal-degree tie occurs only for the latter, which is a sum of the two rows up to sign. For first side $-$ the degrees are $k$ and $l$ on the same side or $k$ and $l-1$ on opposite sides, always unequal. Lemma~\ref{geo} gives a nonzero second-plane coordinate at distance at least $k-1$ from $u$. Both points are in $U$, so $k-1\le2B_0$, or $k<K$.
+
+ The first evaluation is supported in the two-plane cylinder over $B_G(u,k)$, not containing $g$, and therefore the second evaluation is nonzero at $g$. By finite propagation $w$ lies within $l$ of $v$. Its entire support projects within distance $2l\le2K$ of $v$, disjoint from $U$ and from $B_G(u,k)$. There is no cancellation between the second evaluation there and the first one. Since the difference is supported in $F\cup\{g\}$, this second evaluation is supported just at $g$. Its positive-index forms would have nonzero own-center entries in both planes by Lemma~\ref{row}. Hence $l=0$ and the second evaluation equals $e_g$. The first evaluation has support in $F$.
+
+ \emph{Case 2: $k=l$, opposite sides.} Each center occurs in its own main plane of the support. If one center is $v$ outside the old projection, its main plane must be the first and the other center belongs to $U$. For $k\ge1$, the point $\gamma(R+k)$ has distance $k$ from $v$, but distance at least $R+k-B_0>k$ from the other center. The own-main-plane extreme coefficient from the evaluation at $v$ cannot cancel and is outside $F\cup\{g\}$, a contradiction. Thus $k=0$ in this situation, and the difference is of the stated form. If both centers belong to $U$, the second-plane row has degrees $k$ and $k-1$ (up to sign and exchange of the centers). Lemma~\ref{geo} bounds $k\le2B_0$. Both evaluation supports then avoid $g$, contradicting $\Delta(g)\ne0$.
+
+ \emph{Case 3: $k=l$, same side.} Both distinct centers occur in the common main plane. If one is $v$, the main plane must be the first; the other center is in $U$. The same forward point on the geodesic ray gives an uncancelled extreme coefficient outside the allowed support, unless $k=0$. This last case is again precisely a difference $e_g-E$ up to sign. If both centers are in $U$, the unchanged second-plane row is supported in $F_-$. By construction of $C_*$, the first-plane row then avoids $v$, a contradiction.
+ 
+ All possibilities have been exhausted, proving the assertion.
+\end{proof}
+
+\begin{corollary}\label{prescribe}
+ If an integer $m$ is not the value of any evaluation vector supported in $F$ under the current assignment, then there is a consistent extension to $F\cup\{g\}$ which has $a(g)=m$.
+\end{corollary}
+\begin{proof}
+ Choose $g$ from Lemma~\ref{insert} and prescribe its value to be $m$. All old differences preserve their nonzero evaluations. Any new fully supported difference with nonzero coefficient at $g$ is $\pm(e_g-E)$ by that lemma, and has nonzero evaluated value by the assumption on $m$. This is consistency.
+\end{proof}
+
+\section{Construction of the labeling}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+ Enumerate the countable data coordinate set $B$ and enumerate the integers. Starting from the empty consistent assignment, alternate two types of finite extensions.
+
+ At the next coordinate step, if the next coordinate in the enumeration of $B$ has not yet been assigned, assign it a value using Lemma~\ref{free}. At the next integer step, consider the next integer $m$ in the enumeration of $\Z$. If some evaluation vector with support in the current finite set already has assigned value $m$, do nothing. Otherwise use Corollary~\ref{prescribe} to select a new coordinate and assign it the value $m$. Each extension preserves earlier assignments and consistency.
+
+ Every coordinate is eventually assigned. The resulting pair of data functions $f_0,f_{-1}$ defines by \eqref{recurrence} a harmonic integer-valued function $f$ on the entire product. Any difference of two distinct evaluation vectors has finite support and hence is fully supported at a finite construction stage. Consistency at that stage implies that the final values of the two vertices differ. Thus $f$ is injective. Every integer has been realized at a finite stage: either its evaluation vector was already fully assigned, or it was the value of the newly inserted coordinate. Such values are unchanged at subsequent stages, so $f$ is onto $\Z$. This proves Theorem~\ref{main}.
+\end{proof}
+
+\section{Disconnected transitive graphs}
+
+We now extend the theorem to all countably infinite locally finite vertex-transitive graphs, without connectedness. All components of such a graph are mutually isomorphic and are themselves vertex-transitive. When the components are infinite, Theorem~\ref{main} gives a harmonic labeling on each component times $\Z$. For finitely many components, rescale and translate these labelings into the distinct residue classes modulo the number of components. For countably many components, take instead a partition of $\Z$ into countably many two-sided arithmetic progressions: fix an infinite sequence of bits with infinitely many zeros and ones, and let the $j$th class consist of integers whose binary expansions modulo powers of two first differ from this sequence at bit $j$. Precisely, the class is one residue class modulo $2^{j+1}$. Every ordinary integer belongs to exactly one class since its binary digits in this sense are eventually all zero or all one. Each class is the image of $\Z$ under an integral affine bijection. The rescaled functions give the desired labeling. When every component is one isolated vertex, this same construction works using the ordinary labeling of $\Z$ on each strip.
+
+The remaining case, infinitely many mutually isomorphic nontrivial finite components, requires a different argument: no individual strip admits a harmonic \emph{bijection} onto $\Z$. We construct an exponentially sparse injective harmonic function on a finite strip and pack affine copies of its image.
+
+\begin{lemma}\label{template}
+ Let $J$ be a finite connected vertex-transitive graph with at least one edge. There is an injective integer-valued harmonic function $h$ on $J\square\Z$ with exactly one zero value and with the following property. Write $h_s(k)$ for its value in row type $s=(u,\pm)$ at index $k\ge0$. There exist $\rho>1$, $0<\theta<1$, and nonzero real constants $c_s$ such that, uniformly in the finitely many row types,
+ \begin{equation}\label{asympt}
+ h_s(k)=c_s\rho^k(1+O(\theta^k))\qquad(k\to\infty).
+ \end{equation}
+\end{lemma}
+\begin{proof}
+ Use the two-plane recurrence on $J$ from Section 2, allowing real data $z\in\R^{2|V(J)|}$. The proof of Lemma~\ref{row} concerning the diagonal entries of $P_k(H)$, and the distinctness part of Lemma~\ref{pairs}, are valid unchanged for finite $J$. Its largest eigenvalue $\lambda_*$ of $H_J=L_J+2I$ is strictly greater than two since $L_J$ is nonzero. Let $\Pi_*$ be the corresponding orthogonal spectral projection and $\rho>1$ satisfy $\rho+\rho^{-1}=\lambda_*$. The projection is equivariant under automorphisms, so its diagonal entries are all equal, and they are positive because its trace is its nonzero rank.
+
+ Diagonalizing $H_J$ in the recurrence yields, for each row type $s$, an evaluation at index $k$ equal to a finite sum of terms with bases $r$ and $r^{-1}$ from eigenvalues $\lambda=r+r^{-1}>2$, together with an affine function of $k$ from the eigenvalue $2$. Each coefficient is a real linear functional of the data $z$. The coefficient of $\rho^k$ in, for instance, the $+$ row at $u$ is
+ \[
+ \frac{(\rho\Pi_* z_0-\Pi_*z_{-1})(u)}{\rho-\rho^{-1}}.
+ \]
+ For the $-$ row exchange the two data planes. Both are nonzero linear functionals since $\Pi_*\delta_u\ne0$.
+
+ Choose a bounded open box of data whose closure avoids the zero hyperplanes of all these top coefficients. Uniformly on that closure, all types have absolute values between $c\rho^k$ and $C\rho^k$ for large $k$, with constants $0<c<C<\infty$. This is because every other exponential and the affine terms grow strictly more slowly. Potential collisions between two large indices therefore have index offset bounded by a fixed integer $D_0$. If one index is below the large-index threshold, the uniform upper bound on that finite collection of values and the lower bound on large-index values also bound the other index.
+
+ For each ordered pair of row types $s,t$ and each offset $d$ with $|d|\le D_0$, consider the difference of evaluations at $(s,k)$ and $(t,k+d)$ for indices where both are defined; omit the identical-vertex case. This is an exponential polynomial in $k$ with coefficients linear in $z$. It has a leading nonzero coefficient functional: order all terms by growth at positive infinity, treating the affine terms as the constant base with degrees one and zero. If every coefficient were identically zero, the two evaluation vectors would agree for all these indices, contrary to their distinctness. Avoid the finitely many hyperplanes associated to these leading nonzero coefficient functionals. A smaller open box with closure inside the old box and disjoint from these hyperplanes makes every such difference nonzero for all sufficiently large $k$, uniformly on the box. This uses the domination of its leading term over the other terms.
+
+ Only finitely many potential collisions remain, and each corresponds to a nonzero linear functional of the data, by the distinctness already proved. Avoid their hyperplanes and choose rational data in the resulting nonempty open set. Multiplying by a common denominator gives integer Cauchy data and an injective harmonic function; subtracting its value at one designated vertex makes that vertex the unique zero. Neither operation changes the asserted exponential asymptotics except for the top coefficient scale and a bounded additive term. Choosing $\theta<1$ sufficiently close to one absorbs every lower exponential and affine term into the error in \eqref{asympt}.
+\end{proof}
+
+\begin{lemma}\label{packing}
+ Let $h$ be as in Lemma~\ref{template}. Suppose finitely many affine copies $m_i+A_i h$ of $h$, with $m_i\in\Z$, $A_i$ positive integers, have pairwise disjoint images. If $m\in\Z$ is outside their union, there is a positive integer $A$ such that the image of $m+A h$ is disjoint from all of them.
+\end{lemma}
+\begin{proof}
+ Fix a previous copy $i$. A collision with the new copy cannot arise at its zero of $h$, because $m$ is missing. All remaining collisions require
+ \begin{equation}\label{ratio}
+ A=\frac{m_i-m+A_i h_s(k)}{h_t(l)},\qquad h_t(l)\ne0,
+ \end{equation}
+ for some row types and indices $k,l$. We count the number of positive integer values of this ratio up to $T$ as $T\to\infty$.
+
+ By \eqref{asympt}, all row-type values have magnitude comparable to $\rho^k$ for large $k$. If either $k$ or $l$ is at most $C_0\log(T+2)$, the collision equation with $1\le A\le T$ bounds the other index by $O(\log(T+2))$. In detail, a small $k$ makes the numerator polynomially bounded in $T$, so $|h_t(l)|$ is as well since $A\ge1$; a small $l$ bounds $|A h_t(l)|$ polynomially and hence gives the same bound for $|h_s(k)|$. Thus the number of possible forbidden integers from this case is $O(\log^2(T+2))$.
+
+ For $k,l>C_0\log(T+2)$, the asymptotics give
+ \[
+ A=\frac{A_i c_s}{c_t}\rho^{k-l}
+       (1+O(\theta_1^{\min(k,l)})),
+ \]
+ where $\theta_1<1$ is chosen sufficiently large to absorb the fixed translation in the numerator. Choose $C_0$ so that the relative error is $O(T^{-2})$. Positivity and $1\le A\le T$ constrain the offset $d=k-l$ to a set of $O(\log(T+2))$ integers (its lower bound is constant for fixed row types and $i$). For a fixed offset the leading term is fixed and has size at most $2T$ for any relevant collision. Every eligible ratio is therefore in an interval of length $O(T^{-1})$ about the same leading term. For large $T$ it contains at most one integer. This contributes at most $O(\log(T+2))$ further choices.
+
+ Summing over the finite row types and previous copies gives $O(\log^2(T+2))$ forbidden positive integers in $[1,T]$. This does not exhaust the positive integers, so a suitable $A$ exists.
+\end{proof}
+
+\begin{theorem}\label{full}
+ Every countably infinite locally finite vertex-transitive graph $G$, connected or disconnected, has a harmonic labeling on $G\square\Z$.
+\end{theorem}
+\begin{proof}
+ Only the nontrivial finite-component case remains after the remarks at the start of this section. There are countably infinitely many components, each isomorphic to one finite connected vertex-transitive $J$ with an edge. Transfer the template $h$ of Lemma~\ref{template} to each of the strips. Enumerate the components and enumerate $\Z$. At each step choose the first integer $m$ not used by the finitely many earlier strips; such an integer exists, since \eqref{asympt} implies that each affine copy of $h$ takes only $O(\log(T+2))$ values in $[-T,T]$. By Lemma~\ref{packing}, we can label the next strip by $m+A h$ for some positive integer $A$ with image disjoint from the earlier images. It is harmonic and injective and realizes $m$.
+
+ The union of all these labelings on the disconnected graph is harmonic and injective. It is onto because every stage inserts the first missing integer in the fixed enumeration. This proves the result in the last case.
+\end{proof}
+
+\section{Square-layered graphs}
+
+We give another construction which does not require transitivity and does not assume that the fibers of a projection have finite size. It is useful for the Heisenberg example mentioned separately in Question 4 of \cite{BCPT}.
+
+\begin{theorem}\label{square}
+ Let $X$ be a countable locally finite graph with a surjective map $\pi=(p,q):V(X)\to\Z^2$. Suppose each vertex has exactly one neighbor projecting to each of the four adjacent lattice points and that all its other neighbors project to its own lattice point. Then $X$ has a harmonic labeling.
+\end{theorem}
+
+Call a graph satisfying these hypotheses square-layered. The four distinguished neighbor maps are bijections between appropriate fibers, with opposite directions inverse to one another, because the graph is undirected and the specified neighbor in each direction is unique. The maps in different directions need not commute. The graph need not be connected, the degrees need not be bounded, and no coordinate fiber is required to be finite.
+
+\subsection*{Recurrence and extreme columns}
+
+Let $C=\{v:p(v)=0\text{ or }-1\}$ be the data set. Assign arbitrary integer data on $C$. The harmonic equation at a vertex with height $p$ uniquely determines the value at its designated height-$p+1$ neighbor from the values on heights $p$ and $p-1$, using its finite neighbor sum. The designated maps are bijections, so iteration forward and backward from the two base layers gives an integer-valued harmonic function on every layer. Write $E_v$ for the resulting finite-support evaluation vector at a vertex $v$. Its side is $+$ or $-$ according as $p(v)=k$ or $p(v)=-1-k$, $k\ge0$; its index is $k$ and its center column is $b=q(v)$.
+
+Let $S$ denote the shift on the integer column axis: $S\delta_b=\delta_{b+1}$, and set $T=4I-S-S^{-1}$. For either base plane, project a finite-support evaluation row to the column axis by summing its coefficients over each fiber in that plane. The projected rows of $E_v$ are
+\begin{equation}\label{projrows}
+ (P_k(T)\delta_b,-P_{k-1}(T)\delta_b)
+\end{equation}
+on the $+$ side, and their exchange on the $-$ side, with the polynomials of Section 2. In fact, arbitrary data constant on each projection fiber extend to a fiber-constant harmonic function through the ordinary four-neighbor lattice recurrence: the same-fiber terms in the neighbor sum cancel the same-fiber contributions to degree. Pairing with every such data assignment proves precisely \eqref{projrows}.
+
+The actual main-plane support of $E_v$ is confined to columns $[b-k,b+k]$, and its other-plane support to $[b-(k-1),b+(k-1)]$ (empty for $k=0$). This follows by induction in the two-layer recurrence, as each step to the preceding layer uses at most one same-layer move, of column increment at most one, or moves directly back two layers with no change of column. Every data coordinate in its support is at graph distance at most $2k+2$ from $v$ by the same recurrence. At the main right extreme column $b+k$, the actual evaluation has exactly one nonzero coordinate, of coefficient $(-1)^k$. To get to that column, every one of the $k$ single-layer recursive steps must use the unique neighbor of column increment $+1$ (after moving to the preceding layer), with coefficient $-1$. No two-layer step or smaller column increment can attain this extreme. The extreme coordinate is hence the image of $v$ under a composition of the designated neighbor bijections. In particular, two distinct vertices of the same side, index and center column have different actual extreme coordinates. The identical facts hold at the left extreme using the decrement neighbor.
+
+For the projected row $\varepsilon P_j(T)\delta_b$, $\varepsilon=\pm1$, $j\ge0$, let $r=b+j$ be its right endpoint. Its three coefficients at $r,r-1,r-2$ are
+\begin{equation}\label{three}
+ \varepsilon(-1)^j(1,-4j,H_j),
+ \qquad H_0=0,\quad H_j=1+8j(j-1)\quad(j\ge1).
+\end{equation}
+Indeed $P_j(t)=t^j-(j-1)t^{j-2}+\cdots$ for $j\ge2$; expanding $(4I-S-S^{-1})^j$ at the three outermost powers gives the formula, and $j=0,1$ are immediate. The sequence $H_j$ is strictly increasing. There is a reflected formula at the left endpoint.
+
+\subsection*{Finite collision constraints}
+
+Order a difference $\Delta=E_v-E_w$ of evaluations of distinct vertices by indices $k\ge l$ (negating it if necessary). Call the main plane of $E_v$ the dominant plane. In that plane the two projected rows, before subtraction, have degrees $k$ and either $l$, $l-1$, or the second row is absent. The rightmost column of the two rows means the larger of their right endpoints, ignoring an absent row.
+
+\begin{lemma}\label{tops}
+ In the dominant plane the actual difference cannot vanish on both the rightmost column of the two rows and its preceding column. The reflected assertion holds at the left endpoint. In particular evaluations of distinct vertices are different.
+\end{lemma}
+\begin{proof}
+ If only one row reaches the rightmost column, the projected difference there is nonzero by \eqref{three}. If both rows reach it and cancellation occurs, their leading coefficients must be equal. For cancellation also at the preceding column, \eqref{three} then forces their degrees to be equal. With the dominant index $k\ge l$, this is possible only for the two main rows on the same side at the same index. Their identical right endpoint means their center columns agree. Since the vertices are distinct, the actual main extreme coordinates differ by the bijection property above, so the actual difference does not vanish there. If the second row is absent there is no cancellation of the extreme coefficient at all. Reflection gives the other assertion. A zero difference is excluded in every case.
+\end{proof}
+
+\begin{lemma}\label{finite}
+ For any finite $F\subset C$ there are only finitely many ordered pairs of distinct vertices with $\supp(E_v-E_w)\subseteq F$.
+\end{lemma}
+\begin{proof}
+ Choose $B_0\ge1$ with $|q(g)|\le B_0$ on $F$. By Lemma~\ref{tops}, the largest right endpoint in the dominant plane is at most $B_0+1$, and the smallest left endpoint is at least $-B_0-1$. In particular this bounds the index $k$ and the center column of $v$; if the other row is present it bounds that index and center too. If it is absent, $w$ is a base vertex in the opposite plane, its column must still be bounded because its evaluation is a coordinate vector and the other-plane support of $E_v$ is confined to the already bounded column range.
+
+ In any case both indices are bounded. Since the difference is nonzero, some coordinate in $F$ is in at least one of the two evaluation supports. The corresponding vertex then lies within a fixed finite graph distance of $F$. Local finiteness gives only finitely many possibilities for it. For each such vertex the other evaluation is supported in the union of its finite support with $F$. It is nonzero by its main extreme, so the second vertex is within the same bounded graph distance of that finite set, again finitely many possibilities. This proves the claim even with infinite fibers.
+\end{proof}
+
+\subsection*{Far-coordinate insertion}
+
+\begin{lemma}\label{sqfar}
+ Fix finite $F\subset C$ and choose $B_0$ as above. If $g$ is any data coordinate in the plane $p=0$ of column $R>B_0+4$, every difference supported in $F\cup\{g\}$ with nonzero coefficient at $g$ is $\pm(e_g-E_w)$ for some evaluation supported in $F$.
+\end{lemma}
+\begin{proof}
+ Again order the indices $k\ge l$. First suppose the dominant main plane is the unchanged plane $p=-1$. Lemma~\ref{tops} bounds the endpoints there between $-B_0-1$ and $B_0+1$. If the other row there is present, its endpoint interval either bounds its other plane as well or that interval extends by just one at each end in its main plane. Thus both evaluation supports in the plane $p=0$ have columns at most $B_0+2$, contradicting the nonzero coordinate at $g$. If the other row is absent, its evaluation is a coordinate vector in the plane $p=0$. The dominant evaluation avoids $g$, so the coordinate vector must be $e_g$. The other evaluation is supported in $F$, as asserted.
+
+ Now suppose the dominant main plane is $p=0$. Let $E$ denote the largest right endpoint of the two rows in that plane, ignoring an absent second row. Since the coefficient at column $R$ is nonzero, $E\ge R$. Lemma~\ref{tops} implies $E\le R+1$ because otherwise both top columns are outside $F\cup\{g\}$.
+
+ If $E=R+1$, cancellation at that top column requires both rows to have endpoint $E$ and the same leading sign. Equal degrees would give distinct actual top coordinates, by the argument in Lemma~\ref{tops}, precluding cancellation there. Unequal degrees have unequal third coefficients by the strict increase of $H_j$ in \eqref{three}. These cannot cancel at column $R-1$, which is outside $F\cup\{g\}$. Thus $E=R$.
+
+ If both rows have endpoint $R$ with the same leading sign, unequal degrees give a nonzero projected difference at $R-1$. For equal degrees they are main rows of evaluations at distinct vertices of the same side, index and column, so the actual extreme coordinates at $R$ are distinct. Their difference cannot be supported at the single allowed coordinate $g$ in that column. If the leading signs are opposite, the preceding-column difference is nonzero by \eqref{three} unless both degrees are zero. The latter case cannot have opposite leading signs: in the dominant plane two equal zero degrees would both be main rows of index zero. This excludes all cases with both endpoints $R$.
+
+ Exactly one row therefore ends at $R$. If its degree $j$ is positive, its coefficient at $R-1$ has magnitude $4j$, whereas the other row's contribution there has magnitude at most one (or zero when absent). This violates the support condition. Thus the unique outermost row has degree zero. If it is a main row, the evaluation is the single coordinate vector $e_g$, since the other evaluation avoids column $R$. The difference then has the required form. Otherwise the outermost row is the other-plane row of the opposite-side evaluation of index one. Its main row, lying in the unchanged plane, reaches column $R+1$. The dominant first row in the plane $p=0$ ends at most at $R-1$, so its own row in the unchanged plane ends at most at $R-2$. There is no way to cancel the nonzero extreme coefficient at $R+1$ there. This contradicts the support condition and completes the proof.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{square}]
+ For a finite assignment of integer values to a subset $F\subset C$, use the consistency condition \eqref{inv} for all distinct evaluation pairs supported on $F$. By Lemmas~\ref{tops} and \ref{finite}, the empty assignment is consistent, and adding any one new coordinate forbids only finitely many integer values. Thus an extension is possible at every coordinate step. If an integer $m$ is missing among the evaluations supported in the current finite data set, choose a coordinate $g$ from Lemma~\ref{sqfar} (surjectivity of $\pi$ ensures its existence) and assign it $m$. Any newly supported difference involving that coordinate is $\pm(e_g-E_w)$ with the old evaluation supported in $F$, so its value is nonzero by the missing-value assumption. Thus this prescribed extension is consistent.
+
+ Since $C$ and $\Z$ are countable, the same alternating enumeration of coordinates and integers as in Section 6 gives global integer data. The two-layer recurrence yields a harmonic function, all distinct vertex pairs are separated by finite-stage consistency, and every integer is used by the prescribed steps. Hence the labeling is bijective.
+\end{proof}
+
+\section{Examples and limitations}
+
+\begin{corollary}\label{examples}
+ The standard Cayley graph of the integer Heisenberg group on generators $x^{\pm1},y^{\pm1}$ admits a harmonic labeling. Also $\Z^2\square J$ admits a harmonic labeling for every nonempty countable locally finite graph $J$.
+\end{corollary}
+\begin{proof}
+ For the integer Heisenberg group, take the projection under the abelianization to $\Z^2$, sending $x$ and $y$ to its standard coordinate generators. In the indicated undirected Cayley graph, each of its four neighbors projects to exactly one of the four adjacent lattice points. This gives the hypotheses of Theorem~\ref{square}, irrespective of the noncommutativity of the neighbor maps. For the second example use the Cartesian projection to $\Z^2$. Every edge along $J$ stays inside one fiber, and the four distinguished lattice neighbors are unique. Theorem~\ref{square} applies.
+\end{proof}
+The Heisenberg assertion concerns the standard generating set just specified; we do not assert labelability for every possible finite generating set.
+
+For clarity, the following elementary obstruction answers some of the related negative questions about Cayley graphs and should be distinguished from the existence constructions. If two distinct vertices in a graph have identical open neighborhoods, all harmonic functions agree on them since their neighbor averages are the same. For example, take the additive group
+ \[
+ K=\Z^2\times(\Z/2\Z),\qquad
+ \mathcal S=\{(\pm e_i,a):i=1,2,\ a\in\Z/2\Z\}.
+ \]
+ The set $\mathcal S$ is symmetric and generates $K$; the two vertices $(b,0),(b,1)$ over each $b\in\Z^2$ have the same open neighborhood. Thus this Cayley graph has no injective harmonic function, even real-valued. Its group is not virtually cyclic. Projection of the Cayley graph to the usual square grid $\Z^2$ is a quasi-isometry: the horizontal distance is the lattice distance, and different vertices of a single fiber have distance two. Since the square grid admits harmonic labelings by \cite{BCPT}, this also gives failure of quasi-isometry invariance of the property among Cayley graphs. These observations explain the negative examples in the general Cayley and injection questions of \cite[Section 5, Questions 4--5]{BCPT} (and its introductory quasi-isometry question); we do not make a separate novelty claim for the elementary identical-neighborhood obstruction.
+
+The two positive constructions are distinct. Theorem~\ref{full} covers vertex-transitive factors for the product with one integer line, using a spectral control of possible equal-height cancellations and, for disconnected finite factors, a sparse packing argument. Theorem~\ref{square} instead uses the three extreme-column coefficients of a lattice projection and the bijective designated neighbor maps, so it allows much less regular graphs, including infinite fibers. Neither theorem asserts that $G\square\Z$ has a harmonic labeling for an arbitrary infinite nontransitive graph, and no claim is made here about the growth-rate or general finite-spanning-set questions in \cite{BCPT}.
+
+
+\section*{AI-use declaration}
+Generative AI contributed substantially to this investigation and manuscript, including development and reconstruction of proof ideas, analysis of evaluation-vector collisions, spectral and geometric arguments, literature review, proof checking, and English drafting and revision. The proofs are ordinary mathematical arguments. No formal proof-assistant verification or independent external referee assessment is claimed. The author is responsible for the mathematical accuracy, attribution, and final verification before submission.
+
+\begin{thebibliography}{99}
+\bibitem{BCPT}
+I. Benjamini, V. Cyr, E. B. Procaccia, and R. J. Tessler,
+Harmonic labeling of graphs,
+\emph{Discrete Math.} \textbf{313} (2013), 1726--1745.
+\href{https://doi.org/10.1016/j.disc.2013.04.022}{doi:10.1016/j.disc.2013.04.022};
+\href{https://arxiv.org/abs/1005.1370v2}{arXiv:1005.1370v2}.
+
+\bibitem{BC22}
+P. L. Bonucci and N. A. Capitelli,
+Weak harmonic labeling of graphs and multigraphs,
+\emph{Discrete Math.} \textbf{345} (2022), Article 112816.
+\href{https://doi.org/10.1016/j.disc.2022.112816}{doi:10.1016/j.disc.2022.112816}.
+
+\end{thebibliography}
+\end{document}

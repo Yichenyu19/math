@@ -1,0 +1,618 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A quenched functional invariance principle for dynamic incompressible diffusions},pdfauthor={Zhen Wang},pdfsubject={Stochastic homogenization in space-time ergodic media}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb T}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Qq}{\mathsf Q}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\Aa}{\mathcal H_A}
+\newcommand{\diver}{\operatorname{div}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Proj}{\operatorname{Proj}}
+\newcommand{\Id}{\mathrm I}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Ent}{\mathcal H}
+\title[Quenched invariance for dynamic incompressible diffusions]{A quenched functional invariance principle for dynamic incompressible diffusions with square-integrable streams}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60F17, 60K37, 35B27, 76R50}
+\keywords{quenched invariance principle, dynamic random environment, stream matrix, entropy dissipation, martingale approximation}
+\begin{document}
+\begin{abstract}
+We prove an almost-sure quenched functional invariance principle for a diffusion in a jointly space--time ergodic environment, with a locally regular incompressible drift represented by a stationary square-integrable skew-symmetric stream matrix. For constant molecular diffusivity this removes the stronger mixed space--time integrability condition in the weak single- and multiparticle invariance principles of Fannjiang and Komorowski. The result holds without a moment condition on the velocity itself. More generally, for a locally smooth positive definite symmetric diffusion matrix \(A\) and skew stream \(H\), the weighted integrability conditions \(\E\tr A+\E\tr A^{-1}+\E\tr(H^{\mathsf T}A^{-1}H)<\infty\) suffice. The proof combines forward--backward current estimates, entropy dissipation for diffuse starting laws, and a coercive range argument using a reverse caloric martingale. The conclusion is weak convergence of paths for almost every environment, including all fixed deterministic spatial starts. No convergence of second moments or pointwise sublinearity of a parabolic corrector is asserted.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction and main theorem}
+
+For diffusion in an incompressible random flow, the stationary stream matrix is an important quantity controlling the large-scale motion. In the time-dependent setting, Fannjiang and Komorowski \cite{FK99}, with correction \cite{FK02}, established an almost-sure quenched invariance principle with a mixed space--time moment condition on the stream \(H\). Their condition (H1) includes \(H\in L^2\), mean zero and the additional condition
+\begin{equation}\label{FKassum}
+ \limsup_{\varepsilon\downarrow0}\int_0^1
+ \left(\int_{|x|<1}|H(t/\varepsilon^2,x/\varepsilon)|^p\,dx\right)^{q/p}dt
+ <\infty,\qquad \frac d p+\frac2q<1.
+\end{equation}
+They explicitly observed that the latter condition was likely far from optimal \cite[p.~753]{FK99}. This was a comment about an integrability threshold, not a formal conjecture of necessity or sufficiency of \(L^2\). Their hypotheses (H2) and (B) specify continuity of \(H\), continuous spatial differentiability and local time-H\"older and space-Lipschitz regularity of the velocity. Their main theorem has three parts: second-moment convergence, weak functional invariance, and weak independent multiparticle invariance.
+
+Earlier work of Fannjiang and Papanicolaou \cite{FP96} treated steady flows with square-integrable stream matrices; see \cite{FK97} for almost-sure invariance under stronger conditions in the steady setting. Landim, Olla and Yau \cite{LOY} treated time-dependent bounded streams. Komorowski and Olla \cite[Theorem~2.2]{KO} established the functional limit for a time-dependent stationary incompressible velocity with a spectral integrability condition giving a square-integrable stream, under velocity second moments and with convergence in probability over the environment. Fehrman \cite{Feh24} established homogenization of diffusion equations with space--time ergodic divergence-free drift and stationary \(L^2\) stream (and \(L^2\) velocity), including a transport-noise limit when a residual spatially homogeneous component is present. These are distinct from convergence of the entire path law starting at a fixed point for almost every environment. The related results for degenerate time-dependent models of Rhodes \cite{Rhodes,Rhodes2} also use different hypotheses and convergence mode.
+
+Our purpose is to prove the weak functional and independent multiparticle conclusions of \cite{FK99} under square-integrability alone, retaining their local regularity hypotheses. We also treat variable symmetric diffusivity with weighted moments. Neither higher moments of \(H\), nor even a first absolute moment of the actual velocity \(\diver H\), are imposed. The proof does not use a mixing rate or ergodicity of the spatial shifts alone.
+
+\subsection{Environment and coefficients}
+Let \((\Omega,\mathcal F,\PP)\) be a standard probability space with a jointly measurable, measure-preserving group of transformations \(\tau_{t,x}\), \((t,x)\in\R\times\R^d\), ergodic for the entire space--time group. We take the usual strongly continuous translation representation on \(L^p(\PP)\), \(1\le p<\infty\) (as follows from measurable measure-preserving actions). For an observable \(f\) write \(f(t,x)=f(\tau_{t,x}\omega)\) for its realization; environment dependence is suppressed where no confusion is possible.
+
+Let \(A=A^{\mathsf T}>0\) and \(H=-H^{\mathsf T}\) be finite random \(d\times d\) matrices. Assume
+\begin{equation}\label{mom}
+ \E\tr A+\E\tr A^{-1}+\E\tr(H^{\mathsf T} A^{-1}H)<\infty .
+\end{equation}
+Assume that the realizations of \(A\) are smooth locally in space--time, with a strictly positive minimum eigenvalue on each compact cylinder. The realizations of \(H\) are continuous and continuously differentiable in space, and \(b=\diver H\) is locally H\"older in time and locally Lipschitz in space on compact cylinders, as in (H2) and (B) of \cite{FK99} when \(A=\Id\). For any matrix \(G\) our column-divergence convention is
+\[
+ (\diver G)_j=\sum_i\partial_i G_{ij}.
+\]
+In particular \(\diver b=0\) in distributions. The skew-symmetry of \(H\) gives
+\[
+ L_t f=\diver\big((A+H)\nabla f\big)=\diver(A\nabla f)+b\cdot\nabla f .
+\]
+A locally defined diffusion with this generator solves
+\begin{equation}\label{SDE}
+ dX_t=(\diver A+b)(t,X_t)\,dt+\sqrt{2A(t,X_t)}\,dB_t .
+\end{equation}
+We use its local solution up to possible explosion, denoting the quenched law starting at time \(s\) and position \(x\) by \(P^\omega_{s,x}\).
+
+\begin{theorem}\label{main}
+Under \eqref{mom} and the stated local regularity and joint space--time ergodicity hypotheses, for \(\PP\)-almost every \(\omega\) the local diffusion \eqref{SDE} is conservative, and for every deterministic \(x\in\R^d\),
+\[
+ \operatorname{Law}_{0,x}^{\omega}
+ \big((X_{n^2t}-x)/n:t\ge0\big)
+ \ \Longrightarrow\ \operatorname{Law}(W_D)
+\]
+on \(C([0,\infty);\R^d)\) as \(n\to\infty\), where \(W_D\) is Brownian motion with a deterministic positive definite covariance matrix \(D\). The same full-probability set of environments works for all \(x\), and the scaling limit holds along all positive real scales. For any finite number of independent molecular driving Brownian motions in the same environment, the joint rescaled processes converge to independent copies of \(W_D\).
+\end{theorem}
+
+When \(A=\Id\), condition \eqref{mom} reduces to \(\E\|H\|_{\HS}^2<\infty\). A deterministic skew mean of \(H\) is irrelevant to the drift, so in particular the native mean-zero case is covered. Thus \eqref{FKassum} is removed for the weak single- and multiparticle conclusions of \cite{FK99}. We do not claim the second-moment conclusion of that paper or necessity of the stream threshold. We retain the indicated local regularity throughout, rather than asserting a theorem for arbitrary measurable nonsymmetric forms. The variable symmetric part is covered under the stated local smoothness; no identification with every earlier variable-coefficient convention is intended.
+
+The proof uses the weighted Hilbert-space norm
+\[
+ \|r\|_A^2=\E(r\cdot Ar),\qquad \Aa=\{r:\|r\|_A<\infty\}.
+\]
+Finite energy implies \(\E|r|<\infty\) by Cauchy--Schwarz with \(\E\tr A^{-1}\). Similarly \(\E|Ar|<\infty\) and \(\E|Hr|<\infty\): the skew symmetry makes
+\(\|H A^{-1/2}\|_{\HS}^2=\|A^{-1/2}H\|_{\HS}^2
+=\tr(H^{\mathsf T}A^{-1}H)\).
+We will use these facts repeatedly.
+
+\section{The current identity and conservativity}
+
+\subsection{Forward and reverse currents}
+We start with local diffusion identities. In a fixed environment suppose that a forward law has positive density \(q_t\) at times \(t>0\). Work on a finite horizon \(T\), initially on intervals away from its initial time. In backward time \(s\) the reversed diffusion has generator
+\begin{equation}\label{revgen}
+ L^{\mathrm{rev}}_s f
+ =\diver(A(T-s)\nabla f)-b(T-s)\cdot\nabla f
+   +2A(T-s)\nabla\log q_{T-s}\cdot\nabla f .
+\end{equation}
+This is the usual time-reversal formula for diffusions \cite{HP}, in local form. It follows from the reversed transition kernel by Bayes' formula:
+\[
+ p^{\mathrm{rev}}(s,x;s+h,y)
+ =\frac{p(T-s-h,y;T-s,x)q_{T-s-h}(y)}{q_{T-s}(x)}.
+\]
+Expanding this against a compact smooth test function, and using
+\(\partial_t q=L_t^*q=\diver((A-H)\nabla q)\), gives \(L^*+2A\nabla\log q\cdot\nabla\) at the corresponding physical time. All terms can be computed locally since the coefficients are locally regular and the density positive at positive elapsed times. In the conservative periodic case with uniform initial distribution the density is constant and the last term vanishes. We use \(M^+_r\) for the forward martingale integral of a vector field \(r\) against the centered displacement martingale and \(M^-_r\) for the corresponding backward martingale integral of the time-reversed field. Their brackets over corresponding intervals are \(2\int r\cdot Ar\) along the path.
+
+For a smooth local field \(r(t,x)\), the sum of forward and reverse It\^o integrals of \(r\) against the displacement equals
+\(-2\int\sum_{ij}A_{ij}\partial_i r_j\,dt\).
+Indeed, the forward left-point sums and the oppositely oriented reversed left-point sums differ by the negative covariation of \(r(t,X_t)\) with \(X_t\); its time derivative contributes no covariation. Inserting the two drift decompositions cancels the \(b\) terms and gives, on a physical time interval \([s,u]\subseteq[0,T]\),
+\begin{equation}\label{curr}
+ \begin{aligned}
+ \int_s^u\diver(Ar)(v,X_v)\,dv
+ &= -\tfrac12\big(M^+_{r;s,u}+M^-_{r;T-u,T-s}\big)\\
+ &\quad-\int_s^u r\cdot A\nabla\log q_v(X_v)\,dv .
+ \end{aligned}
+\end{equation}
+Subtracting the backward displacement decomposition from the forward one gives
+\[
+ \begin{aligned}
+ 2(X_u^i-X_s^i)
+ &=M^+_{e_i;s,u}-M^-_{e_i;T-u,T-s}\\
+ &\quad+2\int_s^u b_i(v,X_v)\,dv\\
+  &\quad-2\int_s^u e_i\cdot A\nabla\log q_v(X_v)\,dv .
+ \end{aligned}
+\]
+Here \(e_i\) is the \(i\)-th Euclidean coordinate vector. For
+\(r_i^0=A^{-1}H e_i\) we have \(\diver(Ar_i^0)=b_i\). Substitution of \eqref{curr} yields
+\begin{equation}\label{coord}
+ \begin{aligned}
+ 2(X_u^i-X_s^i)
+ &=M^+_{e_i-r_i^0;s,u}-M^-_{e_i+r_i^0;T-u,T-s}\\
+ &\quad-2\int_s^u(e_i+r_i^0)\cdot A\nabla\log q_v(X_v)\,dv .
+ \end{aligned}
+\end{equation}
+The squared energy of \(r_i^0\) is the \(i\)-th column term of
+\(\tr(H^{\mathsf T}A^{-1}H)\).
+Under the assumed regularity of \(H\), justify the substitution initially on compact cylinders by convolving its flux \(He_i\) in space--time and multiplying by \(A^{-1}\). Both the flux and its divergence \(b_i\) converge locally uniformly. The martingale integrals converge by their brackets on compact localizations. The last term converges on intervals where \(q>0\) by local regularity. In particular these identities do not require time differentiability of the stream.
+
+\subsection{Periodic truncation}
+Here we establish conservativity without any integrability of the derivatives of the coefficients.
+
+Fix a finite horizon \(T\) and a radius \(R\ge1\). On a given environment cylinder choose smooth spatial cutoffs \(\chi_H,\chi_A\), between \(0\) and \(1\), with \(\chi_H=1\) on \(B_R\), supported in \(B_{2R}\), and \(\chi_A=1\) on a neighbourhood of \(B_{2R}\), supported in \(B_{3R}\). Set
+\[
+ H'=\chi_H H,\qquad A'=\chi_A A+(1-\chi_A)\Id .
+\]
+These extend periodically to the torus of side \(8R\) about the origin, since \(A'=\Id,\ H'=0\) near its boundary. On this compact cylinder the diffusion is uniformly elliptic with bounded drift and bounded coefficients. The corresponding conservative law can be constructed by local elliptic SDE theory (or by Girsanov from its symmetric diffusion with bounded drift); it agrees with the original local law before exit from \(B_R\). Uniform volume is preserved because the time-dependent adjoint has zero action on constants. Equivalently the constant density solves its forward equation, uniquely for these periodic coefficients. Its time reversal has the adjoint generator with physical time reversed, without a density correction. This also follows directly from the two-time adjoint kernels.
+
+Work with continuous lifts of the periodic paths to \(\R^d\), so increments are unambiguous. The two current identities apply on the torus and to these lifted displacements, by periodicity. Doob's inequality applied to the forward and backward martingales in \eqref{coord} gives
+\begin{equation}\label{periodic}
+ E^\omega_{\mathrm{unif},R}
+ \sup_{t\le T}|X_t-X_0|^2
+ \le \frac{c_d}{|\T_R|}\int_0^T\int_{\T_R}
+ [\tr A'+\tr((H')^{\mathsf T}(A')^{-1}H')]\,dx\,dt ,
+\end{equation}
+where \(\T_R\) is the periodic cube and the subscript denotes uniform initial law. For the backward increment from \(T-t\) to \(T\), its maximum is bounded by twice the supremum of the backward martingale starting at backward time zero. The integrand is controlled by the original weighted moments: on the entire support of \(H'\), \(A'=A\), so
+\[
+ \tr((H')^{\mathsf T}(A')^{-1}H')
+ =\chi_H^2\tr(H^{\mathsf T}A^{-1}H)
+\]
+there and is zero elsewhere. The trace of \(A'\) is bounded by \(\tr A+d\) within the truncation region and by \(d\) outside. Stationarity and \eqref{mom} bound the environment expectation of the right hand side of \eqref{periodic} by
+\begin{equation}\label{C0}
+ c_dT\bigl(1+\E\tr A+\E\tr(H^{\mathsf T}A^{-1}H)\bigr).
+\end{equation}
+
+Restricting the uniform starting law to \(B_{R/2}\) increases this bound by at most a fixed dimensional factor. For each such start \(x\), stop the periodic displacement at the first exit from \(B_{R/2}(x)\). Before it exits, the path is in \(B_R\) and the law is the original local diffusion stopped there. The annealed expectation of this stopped maximum equals its annealed expectation for start zero by spatial stationarity. Integrating over \(x\) in the restricted uniform law therefore shows that the original annealed stopped displacement has the same bound \eqref{C0}, up to the fixed factor. If \(\tau_{R/2}\) denotes this exit time from a ball about the starting point, then
+\[
+ \E P^\omega_{0,0}(\tau_{R/2}\le T)
+ \le c T/R^2.
+\]
+Sending \(R\to\infty\) and exhausting finite horizons shows that the local diffusion from the rooted start is conservative almost surely. Fatou's lemma in the same stopped-maximum estimate gives
+\begin{equation}\label{annealedrange}
+ \E E^\omega_{0,0}\sup_{t\le T}|X_t|^2
+ \le c_d T(1+\E\tr A+\E\tr(H^{\mathsf T}A^{-1}H)).
+\end{equation}
+
+Exactly the same argument applies to the time-reversed adjoint environment
+\((A(-t,x),-H(-t,x))\), with transformation group
+\((t,x)\mapsto\tau_{-t,x}\). It also gives annealed finite-horizon maximum estimates for any fixed start time and spatial point, by stationarity, and for any initial compactly supported probability density, by integration.
+
+\subsection{All-point conservativity and transition densities}
+For completeness, the annealed nonexplosion result extends to one common conull set of environments for spatial starts. In fact, fix any rational terminal time \(b_*\). By stationarity and Fubini, the probability of survival up to \(b_*\) is one for Lebesgue-almost all starting \((s,x)\) with \(s<b_*\), for almost every environment, for both the original and reversed adjoint processes. The killed-ball survival probabilities with this terminal time are bounded backward parabolic solutions in the interior of the balls. On each compact starting cylinder strictly before \(b_*\), local uniform ellipticity and local coefficient bounds give equicontinuity, by the local parabolic estimates. Their increasing limit, the survival probability up to \(b_*\), is continuous there (one can also take a uniformly convergent subsequence on each compact cylinder). It equals one almost everywhere and hence everywhere. Exhaust the rational terminal times and compact cylinders. This proves simultaneous conservativity for all such starting points and times in a conull environment set.
+
+The killed-ball kernels and monotone exhaustion now give the global transition density \(p^\omega(s,x;t,y)\), \(s<t\), which is positive at every such pair of points by the positive local killed kernels in a large ball containing them. Their local regularity also gives continuous densities away from the initial time. The forward operator and the time-reversed adjoint operator have dual transition kernels, by integration by parts on killed balls and then monotone exhaustion. Their conservativity therefore implies that the kernels are doubly stochastic:
+\begin{equation}\label{double}
+ \int_{\R^d}p^\omega(s,x;t,y)\,dy=1,\qquad
+ \int_{\R^d}p^\omega(s,x;t,y)\,dx=1.
+\end{equation}
+These arguments use standard local parabolic theory \cite{LSU,Friedman} only on compact cylinders with the stated local coefficient bounds, not any uniform global ellipticity or heat-kernel estimate.
+
+\section{Ergodic inputs for a diffuse starting law}
+
+Let \(\eta_t=\tau_{t,X_t}\omega\) be the environment process from time and position zero under the annealed law. It is Markov by translation covariance. Its invariant distribution is \(\PP\): by a change of variables \(\omega'=\tau_{t,y}\omega\) in the expectation of \(\int p^\omega(0,0;t,y)e(\tau_{t,y}\omega)\,dy\), stationarity of \(\PP\) and \eqref{double},
+\[
+ \E E^\omega_{0,0} e(\eta_t)
+ =\E\int_{\R^d}p^\omega(-t,-y;0,0)e(\omega)\,dy=\E e .
+\]
+Let \(P_t\) denote its Markov semigroup. Its \(L^1\) strong continuity follows first for bounded orbit-smooth functions, by continuity of \(X_t\) and their bounded derivatives, then by density and contraction. It is ergodic. If \(f\in L^2(\PP)\) is fixed by the semigroup, equality in Jensen's inequality with the invariant law shows \(f(\tau_{t,y}\omega)=f(\omega)\) for almost all \(y\) and almost every \(\omega\), for any fixed \(t>0\), since the transition density is positive. Strong translation continuity in \(L^2\) gives invariance for every \(y\) and positive rational \(t\), and hence for the whole group. Joint space--time ergodicity makes \(f\) constant.
+
+For each nonnegative \(e\in L^1(\PP)\) we use the two ergodic assertions
+\begin{equation}\label{erg}
+ \begin{aligned}
+ \frac1t E^\omega_{0,0}\int_0^t e(\eta_s)\,ds&\longrightarrow\E e
+ &&\text{for \(\PP\)-a.e. \(\omega\)},\\
+ \frac1t\int_0^t e(\eta_s)\,ds&\longrightarrow\E e
+ &&\text{for almost every annealed path}.
+ \end{aligned}
+\end{equation}
+The second is Birkhoff's theorem for the stationary ergodic Markov process. For the first, the continuous-time Dunford--Schwartz ergodic theorem applies to the positive contraction semigroup \(P_t\). One may apply the discrete ergodic theorem to \(P_1\) and \(\int_0^1P_s e\,ds\); nonnegativity extends the convergence of averages at integer times to real times. The limit is invariant under all \(P_s\): the \(L^1\) difference of a time average and its translate by \(P_s\) is at most \(2s\|e\|_1/t\). The averages also converge in \(L^1\), by uniform integrability (truncate the input \(e\) to a bounded part and an \(L^1\)-small tail). This makes the limit invariant under the semigroup, hence the constant \(\E e\), first for bounded data and then by truncation. We use the same statements in the reversed adjoint environment. Only countably many fixed \(e\)'s are used in each proof below.
+
+Fix a smooth compactly supported probability density \(q_0\) and take the diffuse law \(\Qq\) starting at \emph{physical time \(1\)} with this density, in a typical environment. In this and the next section, \(X_t\) and \(q_t\) refer to elapsed time \(t\ge0\) under this law; fields along the path are evaluated at \(1+t\). The time offset is important. The positive transition density from the rooted start over one unit of time gives
+\[
+ q_0(y)\le c_0(\omega)p^\omega(0,0;1,y)
+\]
+for all \(y\), using a positive minimum of a local killed transition density on the compact support of \(q_0\). The Markov property and \eqref{erg} then show
+\begin{equation}\label{dom}
+ \limsup_{t\to\infty}\frac1t
+ E_{\Qq}\int_0^t e(\tau_{1+s,X_s}\omega)\,ds
+ \le c_0(\omega)\E e .
+\end{equation}
+For a fixed countable family of integrable fields this holds in one conull set with the same constant \(c_0(\omega)\), although the starting time of the eventual bound can depend on the field. The pathwise convergence of these occupation averages to \(\E e\) also holds for the diffuse law, either by the same domination or by translation covariance of the stationary annealed law followed by Fubini. The expectations in \eqref{dom} on finite intervals are finite in a conull set, by the annealed stationarity identity. The annealed range bound \eqref{annealedrange} similarly gives finite expected maximum displacement on finite intervals for this diffuse law. Use the same construction in the reverse adjoint environment, with its own time \(1\) (physical time \(-1\) in the original environment).
+
+\section{Entropy and quenched current estimates}
+
+Write \(\Ent(t)=-\int q_t\log q_t\) for the differential entropy of the diffuse law. By dual conservativity \(0\le q_t\le\|q_0\|_\infty\), \(\int q_t=1\). Moreover \(q_t>0\) at positive elapsed times. The finite first absolute moment and density upper bound imply finite entropy. In particular the entropy inequality against a probability density proportional to
+\(a^{-d}\exp(-|x|/a)\), with \(a=1+E_{\Qq}|X_t|\), gives
+\begin{equation}\label{entupper}
+ \Ent(t)\le c_d+d\log(1+E_{\Qq}|X_t|).
+\end{equation}
+The same comparison shows finiteness of the negative part of \(q_t\log q_t\) (its positive part is bounded by the density upper bound).
+
+\begin{lemma}\label{entropy}
+For any finite interval \([s,t]\) of elapsed times,
+\begin{equation}\label{entid}
+ \Ent(t)-\Ent(s)=\int_s^t I(v)\,dv,\qquad
+ I(v)=\int_{\R^d}\frac{\nabla q_v\cdot A(1+v,x)\nabla q_v}{q_v}\,dx.
+\end{equation}
+In particular the integrated Fisher energy is finite.
+\end{lemma}
+\begin{proof}
+In this calculation the time-dependent coefficients are evaluated at the physical time \(1+v\). For \(\delta>0\) let
+\(\phi_\delta(z)=(z+\delta)\log(1+z/\delta)-z\);
+its derivatives are \(\log(1+z/\delta)\) and \(1/(z+\delta)\). Let \(\chi_R\) be a nonnegative cutoff equal to \(1\) on \(B_R\), supported in \(B_{2R}\), with
+\(|\nabla\chi_R|^2/\chi_R\le c/R^2\), obtained by squaring an ordinary cutoff.
+
+On a compact interior cylinder \(q\) solves
+\(\partial_t q=\diver((A-H)\nabla q)\).
+Use the test \(\chi_R\phi_\delta'(q)\) in the weak equation. Local parabolic regularity and the bounded range of \(q\) justify the chain rule, or one can first use time regularization. The skew term cancels from the quadratic energy, giving
+\[
+ \begin{aligned}
+ \int\chi_R\phi_\delta(q_t)-\int\chi_R\phi_\delta(q_s)
+ &=-\int_s^t\int \chi_R\frac{\nabla q\cdot A\nabla q}{q+\delta}\\
+ &\quad-\int_s^t\int\log(1+q/\delta)
+                \nabla\chi_R\cdot(A-H)\nabla q .
+ \end{aligned}
+\]
+Weighted Cauchy--Schwarz bounds the absolute value of the last term by
+\[
+ \begin{gathered}
+ \left(\int_s^t\int\chi_R\frac{\nabla q\cdot A\nabla q}{q+\delta}\right)^{1/2}\\
+ \times\left(\frac{c}{R^2}\int_s^t\int
+ (q+\delta)\log^2(1+q/\delta)
+ [\tr A+\tr(H^{\mathsf T}A^{-1}H)]\right)^{1/2}.
+ \end{gathered}
+\]
+Indeed the latter coefficient is bounded using
+\(\|A^{-1/2}(A-H)^{\mathsf T}\|_{\HS}^2\le
+2\tr A+2\tr(H^{\mathsf T}A^{-1}H)\).
+On \(0\le q\le\|q_0\|_\infty\) the factor
+\((q+\delta)\log^2(1+q/\delta)\le c_\delta q\),
+by continuity of the ratio at zero. Thus the second squared factor is bounded by
+\[
+ \frac{c_\delta}{R^2}E_{\Qq}\int_s^t
+ [\tr A+\tr(H^{\mathsf T}A^{-1}H)](1+v,X_v)\,dv ,
+\]
+which is finite by the ergodic inputs above.
+
+Young's inequality and \(0\le\phi_\delta(q)\le c_\delta q\) give a uniform bound on the integrated regularized Fisher energy over \(B_R\). Fatou's lemma as \(R\to\infty\) gives finite global regularized energy; the displayed bound then makes the boundary term vanish. Dominated convergence at the endpoints proves the regularized identity without cutoff. This first applies for \(s>0\). At \(s=0\), local convergence to the smooth initial density and total mass one imply global \(L^1\) convergence as \(s\downarrow0\), using conservative transition kernels and local parabolic convergence. Since \(\phi_\delta\) is Lipschitz on the bounded density range, the endpoints converge. Monotone convergence in the nonnegative energy integral therefore extends the regularized identity to \(s=0\).
+
+Finally use
+\(\phi_\delta(z)+z\log\delta=\int_0^z\log(v+\delta)\,dv\).
+For \(0<\delta\le1\) this is bounded below by \(z\log z-z\) and above by a constant times \(z\) on the density range. The finite entropy at each endpoint justifies dominated convergence to \(z\log z-z\). The mass terms cancel; monotone convergence of the regularized Fisher integrand yields \eqref{entid}.
+\end{proof}
+
+\subsection{Current estimate for weak fluxes}
+We apply \eqref{curr} and \eqref{coord} under the diffuse law, with time labels shifted by \(1\). The density correction is integrable whenever the current energy is finite, since
+\begin{equation}\label{fishcs}
+ \begin{aligned}
+  E_\Qq\int_s^t |r\cdot A\nabla\log q_v(X_v)|\,dv &\\
+  &\hspace{-6em}\le \left(E_\Qq\int_s^t r\cdot Ar(v,X_v)\,dv\right)^{1/2}
+      \left(\int_s^t I(v)\,dv\right)^{1/2}.\end{aligned}
+\end{equation}
+Here and below \(r\) and \(A\) in these expressions refer to physical time \(1+v\). The forward and backward martingales have finite expected bracket under the same energy hypothesis. Thus the local reversal identities, initially away from the zero elapsed-time endpoint, extend to it by \(L^2\) martingale convergence and \eqref{fishcs}, including when \(q_0\) vanishes in some regions. Doob's inequality on a time interval and its reversal gives
+\begin{equation}\label{currentbound}
+ \begin{aligned}
+ E_\Qq\sup_{s\le u\le t}
+ \left|\int_s^u \diver(Ar)(1+v,X_v)\,dv\right|
+ &\le c\left(E_\Qq\int_s^t r\cdot Ar(1+v,X_v)\,dv\right)^{1/2}\\
+ &\quad\times [1+\sqrt{\Ent(t)-\Ent(s)}].
+ \end{aligned}
+\end{equation}
+The coordinate identity similarly gives
+\begin{equation}\label{coordbound}
+ \begin{aligned}
+ E_\Qq\sup_{s\le u\le t}|X_u-X_s|
+ &\le c_d\left(E_\Qq\int_s^t k(1+v,X_v)\,dv\right)^{1/2}\\
+ &\quad\times [1+\sqrt{\Ent(t)-\Ent(s)}],
+ \end{aligned}
+\end{equation}
+where \(k=\tr A+\tr(H^{\mathsf T}A^{-1}H)\). The constants do not depend on the chosen current.
+
+We also need \eqref{currentbound} for a locally square-integrable realized flux \(Ar\) whose divergence in distributions equals a locally continuous function \(F\). Assume that its expected energy integral along the diffuse path is finite. On each compact cylinder convolve the flux in time and space, setting \(r_\delta=A^{-1}(Ar)_\delta\), and use \eqref{curr} on localizations. The flux convergence is local \(L^2\); local ellipticity of \(A\) and boundedness of \(q\) give local energy convergence along the forward and backward paths by their marginal densities. The divergence converges to \(F\) locally uniformly. The martingale terms converge on the localizations by their bracket estimates, and the correction terms converge by \eqref{fishcs}. To identify the identity on a bounded path, choose a localization containing that path and approximate on a slightly larger cylinder; the localization error disappears by continuity and conservativity as the cylinders exhaust space. The limiting forward and backward stochastic integrals of the measurable \(r\) exist since their full expected energies are finite. The identity thus holds with \(\diver(Ar)=F\) in its continuous realization, and \eqref{currentbound} follows exactly as before. This argument is used below to pass from an abstract energy-space current to a genuine additive functional; it does not postulate pointwise spatial derivatives of that current.
+
+\subsection{Diffusive range and the entropy scale}
+We show first that for all sufficiently large \(t\), with a finite environment-dependent constant,
+\begin{equation}\label{ranges}
+ E_\Qq\sup_{u\le t}|X_u-X_0|\le c(\omega)\sqrt t,\qquad
+ |\Ent(t)-(d/2)\log t|\le c(\omega).
+\end{equation}
+By Euclidean \(W^{1,1}\) Sobolev inequality and the entropy--norm inequality for a probability density,
+\[
+ \|\nabla q_v\|_1
+ \le\left(I(v)\int q_v\tr A^{-1}\right)^{1/2},\qquad
+ \|\nabla q_v\|_1\ge c_d e^{-\Ent(v)/d}.
+\]
+For the second inequality use \(L^{d/(d-1)}\) and Jensen (or \(L^\infty\) when \(d=1\)). Indeed, for \(p>1\),
+\(\log\int q^p\ge(p-1)\int q\log q\).
+The density with finite Fisher energy has integrable spatial gradient by the first estimate, so the Sobolev inequality applies for a.e. \(v\). Put \(a(v)=\int q_v(x)\tr A^{-1}(1+v,x)\,dx\). Then \eqref{entid} gives
+\[
+ \Ent'(v)\ge c_d e^{-2\Ent(v)/d}/a(v)
+ \quad\text{for a.e. }v .
+\]
+Integrate the differential inequality for \(e^{2\Ent/d}\). By Cauchy--Schwarz and the occupation estimate \eqref{dom} for \(\tr A^{-1}\), we obtain
+\[
+ e^{2\Ent(t)/d}\ge c_d\frac{t^2}{\int_0^t a(v)\,dv}
+ \ge c(\omega)t
+\]
+for all sufficiently large \(t\). Thus \(\Ent(t)\ge(d/2)\log t-c(\omega)\).
+
+Put \(R(t)=E_\Qq\sup_{u\le t}|X_u-X_0|\), finite on each bounded interval. If \(t=2^m\) and \(s=2^{m-1}\), use \eqref{coordbound}, \eqref{dom} for \(k\), and
+\(R(t)\le R(s)+E_\Qq\sup_{s\le u\le t}|X_u-X_s|\).
+Writing \(r_m=R(2^m)/2^{m/2}\), the entropy lower bound at \(s\) and \eqref{entupper} at \(t\) give
+\[
+ \Ent(2^m)-\Ent(2^{m-1})
+ \le c(\omega)+d\log(1+r_m).
+\]
+Here the contribution of the compactly supported initial law is a fixed constant. Consequently, for all sufficiently large \(m\),
+\begin{equation}\label{dyadic}
+ r_m\le 2^{-1/2}r_{m-1}
+       +c(\omega)\bigl[1+\sqrt{\log(1+r_m)}\bigr].
+\end{equation}
+This yields a uniform bound for \(r_m\): at each record \(r_m\ge r_{m-1}\) we would have
+\((1-2^{-1/2})r_m\le c(\omega)[1+\sqrt{\log(1+r_m)}]\),
+which bounds such records. Taking the maximum with the finitely many initial values bounds the entire sequence. Monotonicity of \(R(t)\) extends the diffusive range bound to all sufficiently large real \(t\). The entropy upper bound \eqref{entupper} then proves the other half of \eqref{ranges}. This dyadic argument starts only from finiteness of the preliminary range, not from a quenched tightness assumption.
+
+By \eqref{ranges} the entropy increments on large dyadic intervals are bounded uniformly in the interval. For any stationary current \(r\) with \(\|r\|_A<\infty\) and realized distributional divergence \(F=\diver(Ar)\) locally continuous, sum \eqref{currentbound} on dyadic intervals. From \eqref{dom}, for all sufficiently large \(m\), \(E_\Qq\int_0^{2^m}r\cdot Ar\le 2c_0(\omega)2^m\|r\|_A^2\) if the energy is nonzero. The zero-energy case has zero integrand along the diffuse path. The finite initial intervals have finite expected current maxima. The geometric series of \(2^{m/2}\) gives
+\begin{equation}\label{resbound}
+ \limsup_{t\to\infty} t^{-1/2} E_\Qq
+ \sup_{u\le t}\left|\int_0^u F(1+v,X_v)\,dv\right|
+ \le c(\omega)\|r\|_A .
+\end{equation}
+The constant is independent of \(r\) within the countable family in use, because \eqref{dom} uses the same domination constant and \eqref{ranges} is independent of \(r\). The scale beyond which its energy average is bounded may vary with \(r\), but the finite initial intervals disappear in this limsup. All these conclusions hold also for the reverse adjoint diffuse law.
+
+\subsection{Control of density on space--time small sets}
+We record one more consequence of \eqref{ranges}. For integer \(n\to\infty\) and \(t\in[n^2,2n^2]\), let
+\[
+ f_{n,t}(y)=n^d q_t(ny).
+\]
+It is a probability density with \(\int |y|f_{n,t}\,dy\) bounded uniformly in \(t,n\), by the range estimate. Its entropy is \(\Ent(t)-d\log n\), bounded below by \(-c(\omega)\). The negative integral of \(f\log f\) over \(f<1\) is bounded by \(c(1+\int |y|f)\): compare to an exponential reference density, or use a split at \(e^{-1-|y|}\). On the portion with \(e^{-1-|y|}\le f<1\) use \(-f\log f\le f(1+|y|)\), and on the remainder bound it by \((1+|y|)e^{-1-|y|}\). Therefore
+\[
+ \int f_{n,t}\log^+ f_{n,t}\le c(\omega)
+\]
+uniformly in the same range. For any measurable \(E_t\subset\R^d\) and \(M>1\),
+\begin{equation}\label{UI}
+ \int_{E_t} f_{n,t}(y)\,dy\le M|E_t|+\frac{c(\omega)}{\log M}.
+\end{equation}
+If the average scaled space--time volume of the sets \(E_t\) tends to zero, then their occupation probability under the diffuse law at the independent time \(Un^2\), with \(U\) uniform on \([1,2]\), tends to zero. This follows by integrating \eqref{UI} with respect to \(t/n^2\) and then letting \(M\to\infty\). The probability of leaving a large scaled spatial ball at those times is bounded by \(c(\omega)/R\) for a ball of scaled radius \(R\). These facts require no pointwise heat-kernel upper bound at diffusive times.
+
+\section{A dense range of stationary space--time gradients}
+
+Let \(D_i\), \(1\le i\le d\), and \(D_0\) be infinitesimal generators of spatial and time translations. In this section \(D=(D_1,\ldots,D_d)\) denotes the spatial gradient on the probability space; below the covariance matrix is again denoted by \(D\) when its indices are displayed. Write \(\Gg\) for the linear class of bounded orbit-smooth real observables obtained by convolving bounded measurable functions with smooth compactly supported kernels in \(\R^{1+d}\), including finite sums. Their realizations have bounded derivatives of every order. Let \(\Pp\) be the closure of their gradients in \(\Aa\). In particular every \(\theta\in\Pp\) has mean zero: inverse Cauchy--Schwarz gives continuity of the mean in \(\Aa\), and each stationary gradient has zero mean.
+
+Use the smaller scalar core
+\[
+ \Gg_0=\left\{g=\sum_{k=1}^d D_k h_k:\ h_k\in\Gg\right\},\qquad
+ p_g=(D_0h_1,\ldots,D_0h_d).
+\]
+The field \(p_g\) is bounded and \(D_0 g=\sum_k D_k(p_g)_k\). Gradients of \(\Gg_0\) are dense in \(\Pp\). Indeed for any \(g\in\Gg\), write \(g_R\) for its average over spatial translations in the cube \([-R,R]^d\). The difference \(g-g_R\) is a spatial divergence of bounded orbit-smooth fields, by integrating the identity
+\(g(\tau_{0,y}\omega)-g(\omega)
+=\int_0^1 y\cdot Dg(\tau_{0,ty}\omega)\,dt\).
+The sup norm of \(Dg_R\) is at most \(c_d\|g\|_\infty/R\) by integration on cube faces, and hence \(\|Dg_R\|_A\to0\).
+
+Define a linear operator \(T:D\Gg_0\to\Pp\) by
+\begin{equation}\label{Tdef}
+ \begin{aligned}
+ \langle T Dg,Df\rangle_A
+ &=\E Df\cdot[(A+H)Dg+p_g]\\
+ &=-\E fD_0g+\E Df\cdot(A+H)Dg
+ \qquad(f\in\Gg).
+ \end{aligned}
+\end{equation}
+The first expression defines a bounded functional of \(Df\) in \(\Aa\), since \(Dg,p_g\) are bounded and
+\(A^{-1}[(A+H)Dg+p_g]\) has finite \(A\)-energy by \eqref{mom}. It therefore determines its \(\Pp\)-representative by the Riesz theorem. The definition does not depend on the representation of \(g\): different \(p_g\)'s have the same divergence, so their difference pairs to zero against gradients. If \(g\in\Gg_0\) satisfies \(Dg=0\) then \(g\) is spatially invariant and is also orthogonal in \(L^2\) to spatially invariant functions, since it is a spatial divergence. Thus \(g=0\), so \(T\) is well defined on gradients. Skew-symmetry and invariance of time translations give
+\begin{equation}\label{coerc}
+ \langle TDg,Dg\rangle_A=\|Dg\|_A^2,\qquad
+ \|TDg\|_A\ge\|Dg\|_A .
+\end{equation}
+
+\begin{proposition}\label{rangeprop}
+The range \(T(D\Gg_0)\) is dense in \(\Pp\).
+\end{proposition}
+\begin{proof}
+Suppose \(\theta\in\Pp\) annihilates this range. We prove that it vanishes. In \eqref{Tdef} replace \(Df\) by \(\theta\), by continuity, and use \(g=D_k h\) with \(h\in\Gg\). Put \(J=(A-H)\theta\), which is integrable by the weighted Cauchy--Schwarz observations after Theorem~\ref{main}. Then
+\begin{equation}\label{ann}
+ \E\theta_k D_0h+\E J\cdot D D_kh=0,\qquad 1\le k\le d .
+\end{equation}
+Realizations of \(\theta\) are spatial gradients in distributions. To see this and obtain a primitive, choose \(Dg_j\) with \(g_j\in\Gg\) approximating \(\theta\) in \(\Aa\), and pass to a subsequence with summable squared energy errors. On each compact physical cylinder, Fubini and stationarity give almost surely convergence of the realized gradients in local weighted \(L^2\); local ellipticity gives local ordinary \(L^2\) convergence. Fix a smooth compactly supported anchor \(\psi_0\) on \(\R^d\) with integral one. Subtract the spatial \(\psi_0\)-mean at each time from the realized \(g_j\). The spatial Poincar\'e inequality with this anchor gives convergence in local \(L^2\) of these normalized functions, by the gradient convergence. Their limit \(\widetilde\Theta(t,x)\) satisfies
+\[
+ \nabla\widetilde\Theta(t,x)=\theta(t,x),\qquad
+ \int\widetilde\Theta(t,x)\psi_0(x)\,dx=0
+\]
+for a.e. time. All these facts hold in one conull set by exhausting compact cylinders. On compact cylinders \(\theta\) and \(J\) are ordinary \(L^2\) fields by the local coefficient bounds.
+
+Next transfer \eqref{ann} to physical distributional equations. For any bounded \(h_0\) and smooth compactly supported test \(\phi\) on space--time use
+\(h(\omega)=\int h_0(\tau_{-s,-y}\omega)\phi(s,y)\,ds\,dy\).
+By translating the environment in the integral in \eqref{ann}, we obtain for almost every environment
+\[
+ \int\big(\theta_k\,\partial_t\phi
+           +J\cdot\nabla\partial_k\phi\big)\,dt\,dx=0 .
+\]
+The argument holds for a countable dense set of tests, and hence for all compact smooth tests by local integrability. This proves
+\(\partial_t\theta_k=\partial_k\diver J\) in distributions. It follows that
+\(\partial_t\widetilde\Theta-\diver J\) is a distribution depending only on time. Its spatial pairing against \(\psi_0\) is
+\(c(t)=\int J(t,x)\cdot\nabla\psi_0(x)\,dx\), which is locally \(L^2\) in time. Therefore the measurable time-anchored field
+\[
+ \Theta(t,x)=\widetilde\Theta(t,x)-\int_0^t c(s)\,ds
+\]
+satisfies the weak equation
+\begin{equation}\label{caloric}
+ \partial_t\Theta=\diver((A-H)\nabla\Theta),\qquad \nabla\Theta=\theta .
+\end{equation}
+In particular, no stationary scalar potential is assumed. Since \(A\) is locally smooth and strictly elliptic, and \(\diver H=b\) is locally H\"older in time and Lipschitz in space, interior parabolic regularity for the weak equation, rewritten with operator \(\diver(A\nabla)-b\cdot\nabla\), gives a locally \(C^{1,2}\) representative of \(\Theta\) (alternatively the local parabolic Sobolev regularity and It\^o formula suffice). Local energy class was established above, and no spatial growth restriction is needed for interior regularity.
+
+Set \(Y(t,x)=\Theta(-t,x)\) and consider the actual diffusion in the reversed adjoint environment \(A(-t),-H(-t)\), with its diffuse initial law at time \(1\). Its generator is
+\(\widetilde L_t=\diver((A(-t)-H(-t))\nabla)\).
+Equation \eqref{caloric} gives \(\partial_tY+\widetilde L_tY=0\). Consequently
+\begin{equation}\label{calmart}
+ Y(1+t,X_t)-Y(1,X_0)
+\end{equation}
+under the reverse diffuse law is a continuous local martingale, by the localized It\^o formula. Its bracket is
+\(2\int_0^t(\theta\cdot A\theta)(\tau_{-1-s,X_s}\omega)\,ds\),
+with finite expected value on finite intervals for typical environments. The path ergodic assertions from Section~3 yield rescaled bracket convergence to \(2t\|\theta\|_A^2\) uniformly on compact time intervals, using monotonicity. If \(\theta\ne0\), the martingale functional central limit theorem \cite{Rebolledo} gives a nonzero Brownian limit for \eqref{calmart} rescaled by \(n^{-1}\) at times \(n^2t\).
+
+We now contradict that limit by controlling the spatial oscillation of \(Y\), not its full additive anchor. For an integer \(R\ge1\), let \(m_{n,t}\) be the spatial mean of \(Y(t,\cdot)\) on \(B_{Rn}\). For \(t\in[1+n^2,1+2n^2]\) the spatial Poincar\'e inequality applied to \(Y(t,\cdot)-g_j(\tau_{-t,\cdot}\omega)\) gives, using the realization notation for the fields,
+\begin{equation}\label{osc}
+ \begin{aligned}
+ \frac{1}{n|B_{Rn}|}\int_{B_{Rn}}|Y(t,x)-m_{n,t}|\,dx
+ &\le c_R\frac{1}{|B_{Rn}|}\int_{B_{Rn}}
+        |\theta(-t,x)-Dg_j(-t,x)|\,dx\\
+ &\quad+2\|g_j\|_\infty/n .
+ \end{aligned}
+\end{equation}
+The inverse moment in \eqref{mom} implies \(\E|\theta-Dg_j|\to0\).
+Average \eqref{osc} over these times. The parabolic boxes
+\[
+ [-1-2n^2,-1-n^2]\times B_{Rn}
+\]
+form a tempered F{\o}lner sequence in the space--time translation group \(\R^{1+d}\): translating by a fixed element changes a vanishing relative volume, and the union of differences with all earlier boxes is contained in a fixed enlargement of the side lengths \(n^2,n\). The pointwise ergodic theorem for tempered F{\o}lner sequences \cite{Linden} shows that the right-hand averaged residual tends to \(c_R\E|\theta-Dg_j|\), for each \(j\), almost surely. Then send \(j\to\infty\). The left-hand averaged oscillation divided by \(n\) therefore tends to zero.
+
+Fix \(\eta>0\). By Markov's inequality this implies vanishing average scaled volume of
+\[
+ E_t=\{y:|y|\le R,\
+          |Y(1+t,ny)-m_{n,1+t}|>\eta n\},
+ \qquad t\in[n^2,2n^2].
+\]
+Apply \eqref{UI} in the reverse diffuse environment and evaluate at an independent uniform \(U\in[1,2]\). The range estimate controls the complement of the scaled ball, and \(R\to\infty\) yields
+\begin{equation}\label{randomtime}
+ n^{-1}\big(Y(1+Un^2,X_{Un^2})-m_{n,1+Un^2}\big)
+   \longrightarrow0
+\end{equation}
+in the reverse quenched probability, with \(U\) included. We only need this convergence along integers.
+
+Take two independent paths under the reverse diffuse law in the same fixed environment, using the same independent \(U\). Subtract \eqref{randomtime} for the two paths; their identical spatial means cancel. The difference of the two initial \(Y\)-values divided by \(n\) also tends to zero, by their finiteness. Hence the difference of the two rescaled martingales at time \(U\) tends to zero in probability. On the other hand, the independent martingales in \eqref{calmart} converge jointly to independent Brownian motions of variance \(2\|\theta\|_A^2\) per unit time when \(\theta\ne0\). Evaluation at the same independent \(U\) is continuous in the continuous-path topology, and their difference at \(U\) has strictly positive variance. This contradiction proves \(\theta=0\). The argument fixes a single potential annihilator \(\theta\), with its own countable family of fields, so does not require a common conull set over uncountably many candidates. Thus the range of \(T\) is dense.
+\end{proof}
+
+\section{Coercive approximation and functional invariance}
+
+From Proposition~\ref{rangeprop}, for each \(i\) choose \(g_{ij}\in\Gg_0\) with
+\[
+ TDg_{ij}\ \longrightarrow\
+ -\Proj_{\Pp}\big[A^{-1}(A+H)e_i\big]=:\beta_i
+ \quad\text{in }\Aa .
+\]
+The vector being projected has finite energy by \eqref{mom}. The coercive estimate \eqref{coerc} for differences shows that \(Dg_{ij}\) is Cauchy in \(\Aa\); write \(v_i\in\Pp\) for its limit. Set
+\[
+ U_{ij}=(A+H)(e_i+Dg_{ij})+p_{g_{ij}},\qquad
+ \rho_{ij}=\Proj_{\Pp}(A^{-1}U_{ij}).
+\]
+By \eqref{Tdef},
+\(\rho_{ij}=TDg_{ij}-\beta_i\), so \(\|\rho_{ij}\|_A\to0\). The energy-space projection implies
+\(\E Df\cdot(U_{ij}-A\rho_{ij})=0\) for all \(f\in\Gg\). As in \eqref{ann}, using arbitrary compact space--time convolution tests transfers this to zero distributional spatial divergence in the realizations of \(U_{ij}-A\rho_{ij}\). Because \(D_0g_{ij}=\diver p_{g_{ij}}\) in the realized fields, it follows that
+\begin{equation}\label{residual}
+ (\partial_t+L_t)(x_i+g_{ij}(\tau_{t,x}\omega))
+   = \diver(A\rho_{ij})(t,x)=:F_{ij}(t,x).
+\end{equation}
+The left hand side is locally continuous by the coefficient hypotheses. The flux \(A\rho_{ij}\) is locally \(L^2\) by the energy and local coefficient bounds. Thus \eqref{residual} has exactly the regularity needed for the weak-flux extension of the current estimate, even though the projected currents need not be smooth.
+
+Under the forward diffuse law, It\^o's formula gives
+\begin{equation}\label{ito}
+ \begin{aligned}
+ X_t^i-X_0^i
+  +g_{ij}(\tau_{1+t,X_t}\omega)-g_{ij}(\tau_{1,X_0}\omega)
+ &= M^+_{e_i+Dg_{ij}}(t)\\
+ &\quad+\int_0^t F_{ij}(1+s,X_s)\,ds .
+ \end{aligned}
+\end{equation}
+The bounded observable difference divided by \(n\) tends uniformly to zero. By \eqref{resbound} the residual integral satisfies, on any fixed scaled interval \(0\le t\le T\),
+\[
+ \limsup_{n\to\infty}E_\Qq
+ \sup_{t\le T}\frac1n\left|
+   \int_0^{n^2t}F_{ij}(1+s,X_s)\,ds\right|
+ \le c(\omega)\sqrt T\,\|\rho_{ij}\|_A .
+\]
+The martingale \(M^+_{e_i+v_i}\) is defined by stochastic integration of the measurable stationary vector field; its energy is finite along paths by the occupation estimates on finite intervals. Doob's inequality and \eqref{dom}, applied to
+\((Dg_{ij}-v_i)\cdot A(Dg_{ij}-v_i)\),
+give
+\[
+ \limsup_{n\to\infty} E_\Qq
+ \sup_{t\le T}\frac1n
+ |M^+_{e_i+Dg_{ij}}(n^2t)-M^+_{e_i+v_i}(n^2t)|
+ \le c(\omega)\sqrt T\,\|Dg_{ij}-v_i\|_A .
+\]
+All these estimates are on a common conull set because the fields form a countable family. In \eqref{ito} take the limsup as \(n\to\infty\) and then \(j\to\infty\). For the vector martingale \(M^+=(M^+_{e_i+v_i})_{i=1}^d\) this proves
+\begin{equation}\label{approx}
+ \lim_{n\to\infty} E_\Qq
+ \sup_{t\le T}\left|\frac{X_{n^2t}-X_0}{n}
+                   -\frac{M^+(n^2t)}{n}\right|=0 .
+\end{equation}
+The notation \(Dg\) in the proof so far referred to the gradient, while the covariance matrix \(D\) of Theorem~\ref{main} is defined by the entries
+\begin{equation}\label{cov}
+ D_{ij}=2\E (e_i+v_i)\cdot A(e_j+v_j).
+\end{equation}
+Indeed the bracket of the martingales in \eqref{approx} equals
+\[
+ \langle M^+_i,M^+_j\rangle_t=
+ 2\int_0^t (e_i+v_i)\cdot A(e_j+v_j)(\tau_{1+s,X_s}\omega)\,ds.
+\]
+The observables are integrable by energy Cauchy--Schwarz. Their path ergodic averages converge to the constants in \eqref{cov}, and rescaled bracket convergence is uniform on compact intervals by monotonicity for diagonal brackets and polarization. Since \(v_i\in\Pp\), its mean is zero. For any nonzero \(a\in\R^d\), put \(v_a=\sum_i a_i v_i\). Weighted Cauchy--Schwarz gives
+\[
+ |a|= \E[(a/|a|)\cdot(a+v_a)]
+ \le \big(\E(a+v_a)\cdot A(a+v_a)\big)^{1/2}
+       \big(\E(a/|a|)\cdot A^{-1}(a/|a|)\big)^{1/2}.
+\]
+Thus \(a^{\mathsf T}Da>0\), by the inverse moment. The continuous martingale limit theorem \cite{Rebolledo} yields \(M^+(n^2\cdot)/n\Rightarrow W_D\). By \eqref{approx} this is also the diffuse-law path limit, for almost every environment. The range and occupation estimates used for this step hold as the scale tends to infinity through all positive reals. Although only integer \(n\) were needed in Proposition~\ref{rangeprop}, that proposition is an unconditional Hilbert-space density assertion, so this step gives all-scale convergence.
+
+\section{Deterministic starts and independent particles}
+
+We finish by transferring the probability inputs, rather than simply an averaged weak limit, from the diffuse law to all deterministic starts.
+
+The forward diffuse law was begun at the physical time \(1\). At physical time \(2\) its density \(q_1(y)\) is strictly positive, by positivity of the transition kernels. For any fixed \(x\) in the common conull environment set of conservativity, the law at physical time \(2\) starting from \(x\) at time \(0\) has density \(p^\omega(0,x;2,y)\) and is absolutely continuous with respect to \(q_1(y)\,dy\). By the Markov property the corresponding laws on all future path events from time \(2\) are absolutely continuous, with the fixed integrable Radon--Nikodym derivative at the initial position of that future path. Consequently, if a sequence of events has probability tending to zero under the diffuse law at time \(2\), its probability tends to zero also under the deterministic-start law at that time.
+
+Apply this observation to the martingale-approximation errors in probability from \eqref{approx}, restricted to elapsed intervals after time one of the diffuse law and with their increments measured from physical time \(2\). The restriction and rescaling do not change their convergence to zero: subtract the error at diffuse elapsed time one and bound by the error supremum up to \(n^2(T+1)\). The corresponding rescaled brackets, measured from physical time \(2\), also converge uniformly to \(tD\), by the bracket convergence already proved and the same bounded time shift. These events depend only on the future path, using the local martingale displacement and its stochastic integrals with the fields \(e_i+v_i\) on that interval. The stochastic integrals can equivalently be realized under the absolutely continuous future law, since these are the same integrands of the centered displacement with the same local dynamics; energy finiteness on finite intervals transfers almost surely. Under the transferred law they are continuous local martingales, which suffices for the martingale functional limit theorem with the transferred bracket input. Thus the path limit from time \(2\) is \(W_D\), with the approximation errors tending to zero in probability.
+
+The first two time units have a finite path maximum almost surely by conservativity and continuity and hence disappear after division by \(n\). The bounded time shift divided by \(n^2\) disappears by continuity and tightness of the scaled future-process laws. This proves the desired convergence on each finite horizon and hence on \(C([0,\infty);\R^d)\) with the usual topology of uniform convergence on compact time intervals. It holds for all positive real scales. A single conull environment set suffices: it was chosen for conservativity, the transition kernels and the countably many forward and backward energy and occupation inputs, and the absolute continuity argument applies to every deterministic \(x\) in that fixed environment.
+
+For finitely many particles with independent driving Brownian motions in the same fixed environment, local pathwise uniqueness and conservativity imply conditional independence of their quenched path laws. Weak convergence of each marginal path law to \(W_D\) implies convergence of their finite product to the product Brownian law. This is the independent multiparticle conclusion of Theorem~\ref{main}.
+
+\begin{remark}
+Only \(A=\Id\), stationary \(L^2\) full streams with the stated native local regularity, is needed to remove the mixed-moment hypothesis in the weak conclusions (ii) and (iii) of \cite{FK99}. The argument allows time dependence and does not import a steady-flow invariance principle. We do not claim a new result for the classical steady homogenization implication, see for example \cite{FP96,Feh23}. The more general weighted sufficient condition is for locally regular positive \(A\) and an actual skew stream; no conclusion about a spatially homogeneous residual drift not represented by such a stream, or about drift classes obtained only by an abstract unweighted \(H^{-1}\) condition, is claimed. The proof does not address convergence of quenched second moments or assert that \(L^2\) is necessary.
+\end{remark}
+
+\section*{AI use declaration}
+Generative AI systems made substantive contributions to the underlying research and manuscript, including the weighted forward--backward current argument, entropy and diffusive range estimates, coercive space--time gradient range argument, the martingale approximation and deterministic-start transfer, literature and scope checks, and mathematical exposition. This version incorporates an internal AI-assisted mathematical and source audit. No external peer review or formal proof-assistant verification is claimed. It is supplied for author review; the author must verify the arguments and take responsibility for any subsequent submission.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{FK97}
+A. Fannjiang and T. Komorowski, \emph{A martingale approach to homogenization of unbounded random flows}, Ann. Probab. \textbf{25} (1997), 1872--1894.
+\href{https://doi.org/10.1214/aop/1023481115}{DOI:10.1214/aop/1023481115}.
+\bibitem{FK99}
+A. Fannjiang and T. Komorowski, \emph{An invariance principle for diffusion in turbulence}, Ann. Probab. \textbf{27} (1999), 751--781.
+\href{https://doi.org/10.1214/aop/1022677385}{DOI:10.1214/aop/1022677385}.
+\bibitem{FK02}
+A. Fannjiang and T. Komorowski, \emph{Correction: An invariance principle for diffusion in turbulence}, Ann. Probab. \textbf{30} (2002), 480--482.
+\href{https://doi.org/10.1214/aop/1020107777}{DOI:10.1214/aop/1020107777}.
+\bibitem{FP96}
+A. Fannjiang and G. Papanicolaou, \emph{Diffusion in turbulence}, Probab. Theory Related Fields \textbf{105} (1996), 279--334.
+\bibitem{Feh23}
+B. Fehrman, \emph{Large-scale regularity in stochastic homogenization with divergence-free drift}, Ann. Appl. Probab. \textbf{33} (2023), 2559--2599.
+\href{https://doi.org/10.1214/22-AAP1872}{DOI:10.1214/22-AAP1872}.
+\bibitem{Feh24}
+B. Fehrman, \emph{Stochastic homogenization with space-time ergodic divergence-free drift}, Ann. Probab. \textbf{52} (2024), 350--380.
+\href{https://doi.org/10.1214/23-AOP1663}{DOI:10.1214/23-AOP1663}.
+\bibitem{Friedman}
+A. Friedman, \emph{Partial Differential Equations of Parabolic Type}, Prentice-Hall, 1964.
+\bibitem{HP}
+U.~G. Haussmann and E. Pardoux, \emph{Time reversal of diffusions}, Ann. Probab. \textbf{14} (1986), 1188--1205.
+\bibitem{KO}
+T. Komorowski and S. Olla, \emph{On homogenization of time-dependent random flows}, Probab. Theory Related Fields \textbf{121} (2001), 98--116.
+\href{https://doi.org/10.1007/s004400100142}{DOI:10.1007/s004400100142}.
+\bibitem{LSU}
+O.~A. Ladyzhenskaya, V.~A. Solonnikov and N.~N. Ural'tseva, \emph{Linear and Quasi-linear Equations of Parabolic Type}, Translations of Mathematical Monographs, vol.~23, American Mathematical Society, 1968.
+\bibitem{LOY}
+C. Landim, S. Olla and H.-T. Yau, \emph{Convection--diffusion equation with space--time ergodic random flow}, Probab. Theory Related Fields \textbf{112} (1998), 203--220.
+\bibitem{Linden}
+E. Lindenstrauss, \emph{Pointwise theorems for amenable groups}, Invent. Math. \textbf{146} (2001), 259--295.
+\bibitem{Rebolledo}
+R. Rebolledo, \emph{Central limit theorems for local martingales}, Z. Wahrscheinlichkeitstheorie verw. Gebiete \textbf{51} (1980), 269--286.
+\bibitem{Rhodes}
+R. Rhodes, \emph{On homogenization of space-time dependent and degenerate random flows}, Stochastic Process. Appl. \textbf{117} (2007), 1561--1585.
+\bibitem{Rhodes2}
+R. Rhodes, \emph{On homogenization of space-time dependent and degenerate random flows II}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{44} (2008), 673--692.
+\end{thebibliography}
+\end{document}
+

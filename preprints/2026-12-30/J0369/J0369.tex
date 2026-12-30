@@ -1,0 +1,365 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\im}{\operatorname{im}}
+\title[Binary bilateral determinism and mixing]{Binary bilaterally deterministic finitary factors with nearly exponential maximal-correlation mixing}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\\ Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60G10, 37A50, 60K35}
+\keywords{Bilateral determinism, maximal correlation, strong mixing, finitary factors, coding radius}
+\begin{document}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\begin{abstract}
+We give an affirmative answer to the finite-state ordinary maximal-correlation mixing question of Burton, Denker and Smorodinsky (1996), restated as Question 3 by Bradley (2005). For every $\eta>0$ there is a stationary fair binary finitary factor of a single fair binary iid process whose double tail determines the entire sequence and whose ordinary maximal-correlation coefficient is bounded by $C\exp(-c n/(\log(n+2))^{1+\eta})$. The construction uses critical service packets, private pivots with a bent parity equation, and a conditional tensorization argument. A second construction attains every fixed polynomial mixing exponent simultaneously with a coding-radius bound $C g(t)/t$, for any positive nonincreasing slowly varying $g$ with $\int_1^\infty g(t)\,dt/t=\infty$. The complementary coding-radius obstruction follows from the earlier finite-moment tail-triviality theorem of Holroyd, Schramm and Wilson. All assertions concern ordinary past--future maximal correlation, not interlaced mixing.
+\end{abstract}
+\maketitle
+
+\section{Introduction and precise statements}
+For two sigma-fields $\mathcal A,\mathcal B$ define their maximal correlation by
+\[
+ \rho(\mathcal A,\mathcal B)
+ =\sup\frac{|\Cov(f,g)|}{\sqrt{\Var f\Var g}},
+\]
+where the supremum is over square-integrable nonconstant real functions measurable in the respective fields. For a strictly stationary sequence $X=(X_i)_{i\in\Z}$ write
+\[
+ \rho_X(n)=\rho(\sigma(X_i:i\le0),\sigma(X_i:i\ge n)).
+\]
+The sequence is bilaterally deterministic if its double-tail sigma-field
+\[
+ \mathcal T(X)=\bigcap_{m\ge1}\sigma(X_i:|i|>m)
+\]
+agrees modulo null sets with $\sigma(X_i:i\in\Z)$. A finitary factor of a fair binary iid process $U$ is a shift-equivariant measurable mapping for which $X_i$ can be determined with an almost-surely finite coding radius about $i$, by inspecting a finite window of $U$. Throughout, a radius bound refers to the actual inspected window, not simply the probability of changing a bit.
+
+Bradley \cite{Brad86} constructed a non-discrete real-valued bilaterally deterministic stationary sequence with arbitrarily fast ordinary $\rho$-mixing short of finite dependence. Burton, Denker and Smorodinsky \cite{BDS} gave a finite-state strongly mixing (ordinary $\alpha$) example. Their question whether a nondegenerate finite-state stationary sequence can be both ordinary $\rho$-mixing and bilaterally deterministic is recorded as Question~3 on p.~117 of Bradley's survey \cite{Brad05}. Neither the real-valued construction nor the finite-state $\alpha$ construction supplies this stronger finite-state requirement.
+
+\begin{theorem}\label{fast}
+For every $\eta>0$, there is a strictly stationary fair binary finitary factor $X$ of a single fair binary iid process, which is bilaterally deterministic and satisfies
+\[
+ \rho_X(n)\le C\exp\left(-\frac{c n}{(\log(n+2))^{1+\eta}}\right)\qquad(n\ge1)
+\]
+for positive constants $c,C$. In particular this same process has a stretched-exponential upper bound of each exponent strictly less than one.
+\end{theorem}
+\begin{theorem}\label{radius}
+Let $p>0$ and let $g:[1,\infty)\to(0,1]$ be positive, nonincreasing and slowly varying, with $\int_1^\infty g(t)\,dt/t=\infty$. There is a strictly stationary fair binary bilaterally deterministic finitary factor of a single fair binary iid process such that for constants $C,C'$,
+\[
+ \rho_X(n)\le Cn^{-p},\qquad
+ \Pp(R>t)\le C' t^{-1}g(t)\quad(t\ge1).
+\]
+If instead $\int_1^\infty g(t)\,dt/t<\infty$, no nondegenerate bilaterally deterministic finitary factor of an iid process has this coding-radius upper bound.
+\end{theorem}
+The negative assertion is the dimension-one consequence of Holroyd--Schramm--Wilson \cite[Lemma~24]{HSW}: finite mean coding radius implies that the full tail is trivial. In particular Theorem~\ref{radius} is an optimal envelope assertion in this integrability sense; it does not assert equality of the radius tail, or the near-exponential mixing of Theorem~\ref{fast} together with this radius bound. Both theorems refer to the same native question, not separate open-problem counts.
+
+These examples are necessarily not interlaced-$\rho^*$ mixing. In fact, bilateral determinism and nondegeneracy imply $\rho^*_X(n)=1$ for every $n$: take the singleton $\{0\}$ and the exterior of a symmetric interval with distance at least $n$ from zero. A nonconstant function of $X_0$ is measurable in both fields modulo null sets. If the definition uses finite sets, approximate that function in $L^2$ by functions of finite exterior subsets. No conclusion about $\phi$-mixing or Markov chains is asserted.
+
+We use binary symbols $0,1$ to specify geometry on raw words, and identify them with fair signs $-1,+1$ when using products. The two constructions share the following mechanism. All edits occur at wildcard sites recognizable independently of their fillings. Private ordered left and right lists of odd length form a row encoding a parity of lower-level coordinates. The conditional Walsh norm of an outer-endpoint crossing is small; the initial conditional side means are determined by their own raw half-line with only a fixed halo. We first prove these facts, since local norm estimates alone would not suffice for the unconditional maximal correlation.
+
+\section{A conditional row mechanism}\label{sec:rows}
+Let the raw field $U$ be fair binary iid on $\Z$. A set of wildcard coordinates, its types and the nonwildcard bits comprise a skeleton $H$. We require that changing any fillings of genuine wildcards preserves the skeleton, that the status and types at each site are recognized within a fixed raw radius $a$, and that the wildcard signs given $H$ are independent fair signs. The latter follows in the constructions from the invariant finite-flip property: for any finite set of indices simultaneously certified as wildcard sites, the flip of any subset preserves every skeleton event, and preserves the raw iid probability. Thus the conditional probabilities of all finite assignments are equal. Countable consistency gives the product conditional law.
+
+Assign every site a finite nonnegative integer birth, determined by the skeleton, with nonwildcards at birth zero. A row of level $k\ge1$ has two lists of distinct wildcard coordinates
+\[
+ l_0<l_1<\cdots<l_{m-1}<r_{m-1}<\cdots<r_1<r_0,
+\]
+with odd $m\ge3$, all of birth $k$. All row sites are private, i.e., no site belongs to more than one row. A row also specifies a finite target set $Q\subset (l_0,r_0)$ of sites of birth strictly less than $k$. Assume row geometry and target membership are determined by $H$, and every specified accepted row with outer endpoints $l_0,r_0$, including its target set, can be authenticated entirely from the raw word on
+\begin{equation}\label{halo}
+ [l_0-a_0,r_0+a_0]
+\end{equation}
+for some fixed $a_0\ge a$ independent of its level. This means a successful row is fully certified in that interval, not that every candidate can be rejected in that same interval. It permits deciding all rows wholly on either half-line by countable enumeration on its fixed enlargement.
+
+For signs $z=(z_0,\ldots,z_{m-1})$, use the Boolean function
+\[
+\begin{gathered}
+ f_m(z)=z_0 b(z_1,\ldots,z_{m-1}),\\
+ b(z_1,\ldots,z_{m-1})=\prod_{h=1}^{(m-1)/2}(-1)^{x_{2h-1}x_{2h}},
+ \quad x_j=(1-z_j)/2 .
+ \end{gathered}
+\]
+This is the product of elementary bent sign functions on pairs of bits, times $z_0$. Change only the distinguished left site $l_0$ of each row at level $k$: with $T=\prod_{i\in Q}X_i$,
+\begin{equation}\label{signrule}
+ X_{l_0}=T b(U_{l_1}U_{r_1},\ldots,U_{l_{m-1}}U_{r_{m-1}})U_{r_0}.
+\end{equation}
+All other signs keep their raw value. The recursion uses a finite number of calls of strictly smaller birth; hence it terminates. When the skeleton, birth and candidate tests are finite certificates at each site, the rule is finitary. It is shift-equivariant whenever the geometry is. As all changes are at wildcards, output preserves all skeleton certificates. The Boolean relation enforced by the row is exactly
+\begin{equation}\label{parity}
+ f_m((X_{l_j}X_{r_j})_{j=0}^{m-1})=T .
+\end{equation}
+
+\begin{lemma}[Conditional cross norm]\label{cell}
+Fix a row of length $m$ and let $A=(-\infty,0]$, $B=[n,\infty)$. Condition on its target sign $T$, its skeleton and independent lower-level data. If its outer endpoints lie on opposite sides, let $u$ be the maximum of the counts of pairs wholly in $A$ and wholly in $B$. Its conditional joint observed maximal correlation is at most
+\[
+ \min(1,2^{-(m-1-u)/2}).
+\]
+If an outer endpoint lies in the omitted gap, the two observed projections are independent product fair signs. Each single-side projection is product fair and independent of lower data whenever the row is not internal to that side.
+\end{lemma}
+\begin{proof}
+Given the fixed data the raw row signs are independent fair signs. The products $z_j=U_{l_j}U_{r_j}$ for $j\ge1$ and the entire right vector are independent uniform; the left-most raw bit is unused. Thus the row output has density $1+Tf_m((x_{l_j}x_{r_j})_j)$ under the uniform product law of its $2m$ signs. The Fourier transform of the two-bit sign $(-1)^{xy}$ on the uniform Boolean group has four coefficients, each of absolute value $1/2$ (sum the four values against the four characters). Therefore every nonconstant Fourier term of the row's density uses both coordinates of a subset of physical matched pairs, necessarily including pair zero, and the absolute coefficient of every such term is $2^{-(m-1)/2}$.
+
+Projection onto a side omitting at least one outer endpoint integrates every nonconstant term to zero; in particular the asserted side marginals and the joint product statement for a missing anchor follow. For a crossing row use the orthonormal Walsh bases of the uniform observed side signs. A nonzero cross-expectation between nonconstant basis elements requires that the index choices agree on pairs split across the two sides, and that no pair with a missing endpoint is selected. It must include the crossing pair zero. Nesting of the pairs prevents the coexistence of a pair wholly in $A$ and a pair wholly in $B$: the interval joining the inner pair is contained in every earlier one. Fix the set of split pairs used in a character, containing pair zero. Then the block of the cross-expectation matrix for that pattern has either one row or one column, with at most $2^u$ entries. Distinct split patterns have disjoint row and column index sets. Their operator norms are therefore bounded by the maximum Euclidean norm of such a vector, at most $2^{-(m-1-u)/2}$. This is the centered maximal correlation and is always at most one.
+\end{proof}
+
+\begin{lemma}[Unconditional correlation]\label{transfer}
+Under the stated row hypotheses, suppose every crossing row at lag $n$ has its bound in Lemma~\ref{cell} at most $d_n$ (with $0\le d_n\le1$). Then $\rho_X(n)\le d_n$ for $n>2a_0$. Also the one-site output is fair.
+\end{lemma}
+\begin{proof}
+First, condition on the whole skeleton. At each level each row's right signs and products at indices $j\ge1$ are independent of the lower levels. Every coordinate of the row therefore has fair marginal given its lower data, including its distinguished site by \eqref{signrule}. All unedited wildcard bits are conditionally fair; nonwildcard bits equal the original. This proves unconditional fairness.
+
+For the mixing estimate let $\mathcal H$ consist of $H$ and the raw products $U_{l_j}U_{r_j}$, $j\ge1$, of all rows whose two outer endpoints lie in one observed half-line. These are the internal masks. Conditional on $H$ they are independent uniform across their coordinates and rows, independent of the corresponding right vectors and all other raw signs except the paired redundant left signs. In particular fixing them creates no dependence on lower-birth raw data, other rows or unassigned coordinates. Work conditional on $\mathcal H$.
+
+At a new level condition further on all actual lower-birth outputs, including the omitted gap. Different new groups and free sites have independent innovations. External row projections have the law of Lemma~\ref{cell}; for an internal row the right vector is sampled uniformly, and the left vector is given by its fixed products and its own target sign, all within its own side. Hence each new single-side law depends only on the lower outputs of that side, the initial data, and the independent innovations; for external groups that law is product fair, independent even of the lower outputs. The joint new-level conditional maximal correlation is at most $d_n$ by tensorization over independent groups. To see this tensorization, decompose each side's $L^2$ product space into the mutually orthogonal tensor spaces specified by subsets of centered factors, with constants on the other factors. The expectation operator couples only matching subsets. Each nonempty subset has operator norm at most the product of its individual centered norms, at most $d_n$. Countable products follow by finite-cylinder density.
+
+For a bounded function $F$ on one side and $G$ on the other, depending only on levels through $k$, decompose the conditional covariance into the covariance of their means conditional on full lower data and the expected conditional covariance of their new-level innovations. The mean on either side is measurable with respect to its own lower output and $\mathcal H$. The induction hypothesis bounds the lower covariance by $d_n$ times the product of standard deviations of these respective means; tensorization bounds the expected innovation covariance by $d_n$ times the product of the square roots of the expected conditional variances (using Cauchy--Schwarz). A second Cauchy--Schwarz inequality for the two terms, with total variance, gives
+\[
+ |\Cov(F,G\mid\mathcal H)|
+ \le d_n\sqrt{\Var(F\mid\mathcal H)\Var(G\mid\mathcal H)} .
+\]
+The induction starts at birth zero, where free signs are independent conditional on $\mathcal H$ and nonwildcards are constants. Conditional on fixed initial data every finite cylinder has a finite maximum birth, so the inequality extends to finite cylinders of arbitrary births and thence to the full observed half-lines by $L^2$ approximation.
+
+It remains to remove the conditioning. The initial mean of a bounded one-side cylinder, given $\mathcal H$, can be simulated using only that side's own raw word with the fixed halo $a_0$, as follows. On its wildcard coordinates that are not part of internal rows, sample independent fair signs; this works even if such coordinates belong to external groups, whose single-side law at each birth was product fair. On internal rows sample independent right signs and impose the fixed products and the triangular lower-target rule. Nonwildcard constants are recognized locally. Recursion is finite for every queried coordinate because any relevant row uses smaller births, and noninternal coordinates need no birth check in order to be assigned their default independent signs. The list of internal rows, their fixed products and their targets are all obtainable from the enlarged raw side by \eqref{halo}; absence from the list is a countable measurable predicate. Averaging the auxiliary simulation signs yields the actual conditional mean by the conditional one-side laws from the induction. Thus this mean depends only on raw symbols in that side's fixed enlargement. The two initial means are independent for $n>2a_0$ by raw iid. Total covariance and total variance now prove the stated unconditional bound, and then $L^2$ density yields the full coefficient.
+\end{proof}
+
+Finally, in both constructions, for every finite interval $I$ removed from the output, we find rows with exterior-readable complete endpoint data whose lower-target parity contains exactly one specified $i\in I$, with all other target factors exterior-readable. Equation~\eqref{parity} then determines $X_i$. This is a statement about observed output only, not recoverability from the underlying raw input. To pass from almost-sure reconstruction with each finite deletion to the actual double tail, take measurable defaulted reconstructions for $I=[-m,m]$, $m\to\infty$, and their liminf in the Boolean convention. Each $X_i$ is equal almost surely to that liminf. For every fixed $M$, the liminf uses only reconstructions based on exterior $[-m,m]^c$ with $m\ge M$, so is measurable in every exterior sigma-field. Countable intersection gives the stated bilateral determinism.
+
+\section{Critical service packets}\label{sec:service}
+We establish Theorem~\ref{fast} by an unbounded critical offspring law coded in a bounded binary alphabet; this provides much denser ordered pivot prefixes than simple symmetric Dyck excursions.
+
+\subsection{Renewal skeleton}
+Use the eight fully filled words represented in wild-card notation by
+\[
+ \mathtt{111100a0b0*00},\qquad a,b,*\in\{0,1\}.
+\]
+A token is an occurrence of one of these words, referenced by its star coordinate. The letters $a,b$ are readable independent marks; only the star is mutable. These words form a cross-bifix-free family: a short proper suffix ends in zero and cannot be an all-one initial prefix, and a longer proper overlap would require a second occurrence of four consecutive ones inside a word. No such run occurs, including for any filling of the three free positions. Thus distinct tokens have disjoint supports. Filling the actual stars leaves all token certificates invariant, since every existing token survives and any new token using a changed site would overlap a surviving one. The resulting skeleton has fixed-radius local status/type recognition and the conditional product law stated in Section~\ref{sec:rows}.
+
+Under Palm conditioning that a specified site is a token star, successive token spacings in either direction are iid with exponential tails, and fresh token marks $a,b$ are iid fair independent of spacings. Here is a precise reason: after a known token, search the untouched half-word to its next complete token. For a specified first position and a specified successful filled word there, all earlier possible starts overlapping this word are forbidden regardless of the chosen filling; earlier disjoint tests depend only on a preceding raw segment. Thus the winning word is uniform over the eight choices independent of the waiting distance. Iterate at its end. Reverse the words to obtain the same fact in reverse orientation, since cross-bifix-freeness is preserved. The exponential tail follows by testing successive disjoint fixed-length raw words.
+
+Divide tokens by the fair mark $a$ into two lanes. Orient the left lane from left to right and the right lane from right to left. Conditional on a token of the specified lane, successive lane-token spacings in oriented time are geometric sums of exponential-tail token spacings, hence iid with exponential tails, independent of the fresh $b$ marks. In each lane delimiters are tokens with $b=1$. A unit starts at a delimiter and includes the next $K$ consecutive continuation tokens with $b=0$, before the following delimiter. Conditional on a delimiter, unit types are iid with
+$\Pp(K=j)=2^{-j-1}$, $j\ge0$. The lengths of units in physical coordinates (one delimiter to the next) are iid with finite exponential moments. They need not be independent of the corresponding unit types.
+
+Choose $j_0$ large. If $K=2j$ with $j\ge j_0$, set
+\[
+ N(2j)=\left\lfloor\frac{4^j}{j(\log j)^2}\right\rfloor ,
+\]
+and put $N=0$ at earlier even labels. The total contribution $S$ of these even labels to $\E N$ is positive and less than $1/2$ by increasing $j_0$. At odd labels $K=2j+1$, use successive base-four digits in $\{0,1,2,3\}$ of $1-S$ as $N(2j+1)$; their label probabilities are $4^{-j-1}$. It follows that $\E N=1$, $\Pp(N=0)>0$, and the law is nondegenerate (indeed has infinite second moment). Each unit has increment $1-N$. A unit with $N=0$ supplies one service, one with $N=1$ is neutral, and $N\ge2$ requests $J=N-1$ services.
+
+A request is matched to the first $+1$ increments that bring the subsequent partial-sum walk to each of the successive heights $1,\ldots,J$ relative to its post-request height. Let $T$ be the first-passage time from $0$ to $1$. Its distribution is critical branching total progeny with offspring law $N$: explore the unprocessed count initially equal to one, adding $N-1$ at each step. The generating function $t(z)=\E z^T$ satisfies $t=z\varphi(t)$ with $\varphi(s)=\E s^N$. Extinction is almost sure because $\varphi$ is strictly convex, $\varphi(1)=\varphi'(1)=1$ and $\varphi(s)>s$ below one; the extinction probability is its smallest fixed point in $[0,1]$. Thus all forward matches are finite, and the times to successive ascending records are iid copies of $T$ by the strong Markov property.
+
+No supply is matched twice: a downward crossing of any given absolute integer height can be paired only to the first subsequent upward crossing of that height. To cross it down twice requires an upward crossing in between. Absolute heights here are only a way to express sums over finite segments; no global height normalization is part of the code. Every supply is matched almost surely. Indeed stationary mass transport on physical sites within a lane has mean demand per site equal to the delimiter intensity times $\E(N-1)_+$; this is the supply intensity, since $\E N=1$. Every outgoing demand unit is matched at finite distance, and each supply receives at most one. Summing expected transports over integer displacements in either direction gives equality of incoming and outgoing mean intensities. The nonnegative unmatched supply indicator has mean zero, hence there is no unmatched supply on the countable lattice almost surely. A supply can therefore find its consumer by a finite oriented backward scan looking for the most recent downward crossing of its corresponding height.
+
+\subsection{Record-time estimate}
+For small $u>0$,
+\begin{align*}
+ \varphi(1-u)-1+u
+ &=\E[(1-u)^N-1+Nu]\\
+ &\ge (u/2)\E[N;N\ge2/u]\ge c u/\log\log(1/u).
+\end{align*}
+For the last inequality, all even indices $j\ge C\log(1/u)$ have $N(2j)\ge2/u$ for $u$ sufficiently small; their probability-weighted sum of $N(2j)$ is at least a constant times $\sum_{j\ge C\log(1/u)}(j(\log j)^2)^{-1}$. For $z\uparrow1$ let $u=1-t(z)\ge1-z$. The generating-function relation yields
+\[
+ z\bigl(\varphi(1-u)-1+u\bigr)=(1-z)(1-u),
+\]
+hence $1-t(z)\le C(1-z)\log\log(1/(1-z))$ near one. Take $z=e^{-1/x}$ and use $1-e^{-T/x}\ge c\min(1,T/x)$ to deduce
+\[
+ \E\min(T,x)\le C\log\log(x+e^e).
+\]
+Consequently for iid copies $T_i$,
+\begin{equation}\label{record}
+ \Pp\left(\sum_{i=1}^s T_i\ge x\right)\le
+    C s\log\log(x+e^e)/x ,
+\end{equation}
+since a sum at least $x$ also has sum of the variables truncated at $x$ at least $x$. Fix $\zeta>0$ and write
+\[
+ V(j)=(j+1)(\log(j+2))^{1+\zeta}.
+\]
+Apply \eqref{record} with $s=2^h$, $x=A2^h(h+1)^{1+\zeta}$, $h\ge0$. The sum of the resulting probability upper bounds tends to zero as $A\to\infty$: it is at most a constant times
+$A^{-1}\sum_{h\ge0}(\log(h+2)+\log\log(A+e^e))/(h+1)^{1+\zeta}$.
+Interpolating between dyadic indices proves, for some fixed large constant $A'$, simultaneous control of the entire ascending-record prefix by $A'V(j)$ with probability at least $0.95$, uniformly over how many supplies are requested.
+
+\subsection{Packets and finite birth certificates}
+Choose a sequence of even large labels $K_k$ increasing very rapidly, whose sizes will be fixed below. Let
+\[
+ q_k=2^{-K_k-1},\qquad J_k=N(K_k)-1,
+\]
+and let $m_k$ be the largest odd integer below or equal to $K_k+1+J_k$ (take $K_k$ large so $m_k\ge3$). Then
+\begin{equation}\label{mass}
+ m_k\asymp 2^{K_k}/(K_k(\log K_k)^2).
+\end{equation}
+At a request delimiter of label $K_k$ form the list of stars of its $K_k+1$ header tokens in oriented order, followed by the delimiter stars of its $J_k$ matched supplies in oriented order; drop the final supply if needed for parity of the list length. The whole header participates, so there is no long initial header stretch without pivots. A left packet lists $l_j$ in increasing physical order, and a right packet lists $r_j$ decreasing. At level $k$ prescribe
+\[
+ M_k=\lceil C_M V(m_k)\rceil
+\]
+and require, for packet qualification, that all the header and matched supplies through their complete units (including the next delimiter after the last one) be parsed within the physical horizon $M_k$ in oriented time, with fixed token recognition halo $a$. It must also satisfy $|l_j-l_0|\le A_1V(j)$ or $|r_j-r_0|\le A_1V(j)$ for each index. Any candidate failing to be certified by this horizon is rejected, not searched indefinitely. The constants $C_M,A_1$ are large fixed constants.
+
+Conditional on the correct oriented delimiter and label, header spacings have iid exponential tails. With probability at least $0.97$, all their prefixes have length at most $C(s+1)$ for prefix size $s$, by a Chernoff bound and union bound (uniformly in $K_k$). Subsequent complete unit lengths likewise have exponential tails, with probability at least $0.97$ all physical prefixes of $s$ such units have length at most $C(s+1)$. This last estimate is unconditional over unit types; no assertion of independence of these lengths from record passage times is used. Intersect also with the $0.95$ event just proved for all ascending-record times. By a union bound, on this intersection physical supply prefixes after $j$ matched supplies have length at most a constant times $K_k+1+V(j+1)$, with one extra complete unit and endpoint delimiter included for the last parse. Earlier header prefixes have linear length in their own index. Increasing $C_M,A_1$ covers both constraints (the omitted final supply changes the total number by at most one). Thus qualification has uniformly positive probability, say at least $0.7$, conditional on the specified delimiter and label for all sufficiently large $k$. In particular a raw fixed-slot trigger has probability a constant times $q_k$, and either type of qualifying packet anchored at a specified position has probability at least $c q_k$. This is a Palm-to-site statement using the fixed positive token and delimiter probabilities established above.
+
+All potential qualifying packets use disjoint pivot sets across levels and lanes. Each request header's tokens belong to that request only, and all matched supply delimiters are distinct by the crossing pairing; supply units cannot also be request units. Define birth zero for every nonstar. At a star first parse its own lane unit from the two bracketing delimiters. If its unit is a service header, set its numerical label to that request size $J$; if it is a supply delimiter, find its unique consumer by the finite backward scan and set its label to that consumer's $J$; otherwise set its label to zero. This parser uses only the skeleton and finite reads almost surely. It can be implemented by expanding centered raw windows, accepting a certificate precisely when the relevant neighboring tokens, unit delimiters and (when needed) the most recent downward crossing and its header are fully visible. Its first certifying radius $\tau_i$ is finite. The certificates are invariant under star fills. For every pivot of a qualifying packet all this information occurs in that packet's horizon plus fixed halo: the consumer request, the supply's own unit and intermediate units are within the completely parsed segment.
+
+Choose $K_k$ so large successively that $J_k>3 M_{k-1}$, with $M_0=0$, and $M_k$ increases. Assign each star birth equal to the least positive $k$ such that both its certifying radius $\tau_i$ and numerical label are at most $3M_k$. All births are finite. Birth less than $k$ can be decided with raw radius $3M_{k-1}$ (enlarge by a fixed token halo if needed): use truncated certification and the label bound, declaring failure when the certificate is missing. Thus no far consumer need be found just to test low birth. Each pivot of a qualifying level-$k$ packet has birth exactly $k$, by the strict lower label bound, the full horizon certificate, and $J_k\le M_k$. This gives the required private same-level pivots.
+
+\section{Long rows and nearly exponential mixing}\label{sec:long}
+Fix a small constant $\delta>0$, and a positive exponent $b_*$, and define
+\[
+\begin{gathered}
+ W_k=\lfloor\delta/q_k\rfloor,\quad S_k=\lfloor W_k/10\rfloor,\\
+ L_k=\lceil M_k(\log(M_k+2))^{b_*}\rceil,
+ \quad P_k=\lceil20M_{k-1}+k+100a\rceil .
+ \end{gathered}
+\]
+By \eqref{mass}, $M_k q_k$ is of order $K_k^{\zeta}/(\log K_k)^2\to\infty$, so $W_k=O(M_k)$ for large $k$. Choose the successive even labels $K_k$ sufficiently large to ensure, in addition to the birth conditions,
+\begin{equation}\label{tower}
+ M_k/L_k<1/1000,\qquad
+ L_k/(M_k P_k)\ge k^3,qquad W_k/P_k\to\infty .
+\end{equation}
+For the last condition one can demand $W_k/P_k\ge k^2$ at each step. At that step $P_k$ is already fixed; the other ratios can all be made arbitrarily large or small as required, since $K_k$ can be taken arbitrarily large. We also take $M_k$ larger than the fixed halo constants.
+
+At a qualifying left anchor $c=l_0$, require forward isolation: there is no other left-lane header of label $K_k$ beginning at a physical star in $(c,c+W_k]$ whose header is verifiable within oriented radius $M_k$ (plus the fixed halo). This is a truncated local test; a candidate whose header cannot be parsed within that radius is not declared a competitor. Conditional on the raw label at $c$, any such competitor belongs to one of the first $W_k+1$ subsequent units, since each distinct starting site uses a positive number of physical positions. Their type probabilities are $q_k$ by the oriented renewal. Thus the isolation failure probability conditional on the raw label (without conditioning further on qualification) is at most $(W_k+1)q_k\le2\delta$. A union with the qualification estimate shows each specified site is a qualifying isolated left anchor with probability at least $c_1q_k$ when $\delta$ is small. Such left anchors are separated by more than $W_k$: another qualifying left packet necessarily has a verifiable header.
+
+For an isolated qualifying left anchor $c$, search for the first qualifying right anchor $d$ in the integer range $[c+L_k,c+L_k+S_k]$, taking candidates in increasing physical order; reject if none. The search for each right qualification is truncated in its reverse oriented horizon, with fixed halo. This search succeeds with probability bounded below by a constant independent of $k$. Indeed let $N$ count raw right headers of label $K_k$ and $Y$ the qualifying ones in this interval. Then $\E Y\ge c_2 S_k q_k$ and $\E N\asymp S_k q_k$. For an ordered pair of raw headers, condition on the earlier one in right-oriented time. Any later one within physical range $S_k$ belongs to the first $S_k+1$ subsequent units, each with raw-label probability $q_k$. Summing gives
+\[
+ \E N^2\le(1+2(S_k+1)q_k)\E N .
+\]
+As $S_k q_k$ is bounded above and away from zero for large $k$, the second-moment bound $\Pp(Y>0)\ge (\E Y)^2/\E N^2$ is bounded below. The entire right search region for a fixed $c$ lies at distance of order $L_k$ from the left qualification/isolation tests, which are confined to $[c-a,c+W_k+M_k+a]$. These raw regions are disjoint by \eqref{tower}, so the probability that a specified site is an accepted left anchor is at least $c_3q_k$. This uses disjoint raw windows, not independence of the entire two lane processes. Distinct accepted left anchors at the same level have disjoint right search ranges (since $S_k<W_k$), so each right packet is used at most once.
+
+Each accepted long row joins its left and right packet lists. They are nested pairs as required in Section~\ref{sec:rows}: their respective endpoint populations occupy disjoint short regions in the prescribed physical order. The right search until first accepted $d$ only uses rightward candidate positions through $d$, with reverse reads as far left as $c+L_k-M_k-a$ and at most the fixed halo to the right of $d$. All left qualification and isolation tests are within $[c-a,d+a]$. Define the targets to be
+\[
+ Q=\{i\in\Z:c+L_k/4\le i\le c+3L_k/4,\quad
+                       i\equiv c\pmod {P_k},\quad \operatorname{birth}(i)<k\}.
+\]
+The central margin is much larger than the truncated birth-test radius $3M_{k-1}+a$. Thus all target tests also lie in $[c-a,d+a]$; increasing the fixed halo once if necessary yields \eqref{halo}. All row pivots are private by the service matching and disjoint right ranges, and have birth exactly $k$. Make the updates \eqref{signrule}. To determine a raw site's output one can recognize whether it is a candidate left delimiter of a prescribed label by parsing its finite own unit. There is at most one eligible level from that label. Then the actual qualification, isolation and right partner tests are over finite fixed-scale windows. If accepted, evaluate only the finitely many certified lower-birth targets recursively; otherwise return raw. Other sites are unedited. Thus the algorithm is finitary with no claim of a quantitative radius envelope here, and it is shift-equivariant since every congruence test uses a difference from the anchor. The output is stationary and fair by Lemma~\ref{transfer}.
+
+\subsection{Correlation bound}
+For a crossing row, $l_0=c\le0$ and $r_0=d\ge n$. Every pair with $A_1V(j)<n$ is neither wholly in the left nor wholly in the right half-line: its left endpoint is at most $c+A_1V(j)<n$, and right endpoint at least $d-A_1V(j)>0$. The number of such indices is at least
+\[
+ c_4\min\left(m_k,\frac{n}{(\log(n+2))^{1+\zeta}}\right)-1 .
+\]
+By \eqref{mass} and the scales,
+$M_k\asymp m_k(\log(m_k+2))^{1+\zeta}$ and
+$L_k\asymp M_k(\log(M_k+2))^{b_*}$, so
+$m_k\ge c_5 L_k/(\log(L_k+2))^{1+\zeta+b_*}$.
+A crossing row has $n\le d-c\le L_k+S_k\le2L_k$. Monotonicity of the last expression for sufficiently large arguments gives at least
+$c_6 n/(\log(n+2))^{1+\zeta+b_*}-1$ indices not wholly on either side. Lemmas~\ref{cell} and \ref{transfer} therefore give
+\[
+ \rho_X(n)\le C\exp\left(-\frac{c n}{(\log(n+2))^{1+\zeta+b_*}}\right).
+\]
+We may choose $\zeta,b_*>0$ with $\zeta+b_*<\eta$, and enlarge constants to cover small $n$.
+
+\subsection{Exterior recovery}
+Fix any finite interval $I$ and $i\in I$. At level $k$ seek accepted left anchors $c\equiv i\pmod {P_k}$ in
+$[i-.55 L_k,i-.45 L_k]$. Choose test blocks of width $W_k/3$ in this permissible range, separated by at least $5(W_k+S_k+M_k+2a)$ between their starts. At least $c_7 L_k/M_k$ such blocks fit for large $k$. Each block contains at least $c_8 W_k/P_k$ congruent candidate positions. Since accepted left anchors are separated by more than $W_k$, the successful specified-anchor events within a block are mutually exclusive. The probability of block success is at least $c_9 W_k q_k/P_k\ge c_{10}/P_k$. The raw windows needed for all tests in different blocks are disjoint separately in the left and right groups, and the two distant groups of windows themselves are disjoint; this follows directly from their respective lengths $W_k+M_k+O(a)$ and $S_k+M_k+O(a)$ and the chosen separations. Hence block successes are independent. Failure of every block at level $k$ has probability at most
+$\exp(-c_{11} L_k/(M_k P_k))$, summable by \eqref{tower}. The first Borel--Cantelli lemma applies without any independence across levels.
+
+For large $k$ the complete left and right authentication windows of every tested row avoid $I$. They recognize the exact same geometry from $X$ as from $U$, by fill invariance of token certificates and the truncated matching rules. No common height across the omitted interval is needed. On success the central target interval contains $I$, and the congruence spacing exceeds the diameter of $I$. The true finite birth of $i$ is eventually less than $k$, so $i$ belongs to the target. For every other congruent site in that target interval, its distance from $I$ exceeds $3M_{k-1}+2a$ for large $k$ by the definition of $P_k$. The truncated low-birth test for that site is therefore readable from the exterior, even if its actual consumption match would cross $I$ at a far distance. All other target signs and the two endpoint vectors are visible. The enforced parity \eqref{parity} recovers $X_i$ noiselessly. This holds for all sufficiently large successful levels, almost surely. Defaulted reconstructions and liminf as in Section~\ref{sec:rows} now prove bilateral determinism for every coordinate, including nonstar structural bits. This completes Theorem~\ref{fast}.
+
+\section{Sparse fixed cells for the radius envelope}\label{sec:radius}
+We give a second instantiation of the same exact bent-row mechanism, now with rare qualification for just the single edited pivot. Its fixed-scale local defaults and geometric long scales will permit the claimed coding-radius control.
+
+\subsection{A wildcard and a fixed marker}
+Choose a sufficiently large integer $r$ and a binary template on $[-r,r]$ with its center a wildcard and all other bits fixed. We require that two occurrences whose centers have distance at most $r$ be incompatible regardless of the center fillings. We also require at least three ordinary bits of each sign in every consecutive interval of length $\lfloor r/2\rfloor$ in the template (ignoring the wildcard). Such a template exists by choosing its $2r$ ordinary bits independently fair: for a displacement $1\le d\le r$ the two certificates share at least $r-1$ ordinary positions, each imposing equality of bits with indices differing by $d$. The equality graph consists of a disjoint union of paths along residue classes modulo $d$, excluding edges involving the wildcard. Its rank equals its number of edges, so the probability of simultaneous consistency for this displacement is at most $2^{-(r-1)}$. Union over $d$ gives an exponentially small bound. A binomial tail bound and a union over the $O(r)$ ordinary intervals give probability tending to zero of failure of the mixed-segment condition. Fix a template satisfying both.
+
+Call its actual wildcard centers holes. Two distinct holes have distance greater than $r$, so filling them leaves every genuine hole certificate unchanged. It cannot create a spurious hole: a new certificate using a changed coordinate would have its center within $r$ of a surviving hole and violate the conflict condition. Thus the erased skeleton is invariant and its conditional hole signs are product fair as before. Status is local with radius $r$.
+
+Take a width-$h$ tile, $h\gg r$, and define an eligible hole to have its entire certificate inside the tile. The probability $p_{\rm tile}$ of at least one eligible hole tends to one with $h$: one can use disjoint length-$(2r+1)$ tests of success probability $2^{-2r}$. Fix the marker
+\[
+ F=\mathtt{1}\mathtt{0}^{t}\mathtt{1},\qquad t=3h+10.
+\]
+A marker cannot contain a true hole, because at least one ordinary half of the template, from the center inward along the long zero run, would have all zero bits, contrary to the mixed-segment condition. Any new marker created by changing a hole would also contain a genuine hole of the unchanged skeleton and is therefore impossible. Marker positions are invariant under all hole fills. Distinct occurrences of $F$ overlap only possibly at a common terminal/initial symbol $1$. Consecutive markers bracket disjoint payload cells of sites strictly between them; if marker supports meet, the intervening cell is empty. Almost surely there are infinitely many markers on both sides, and the distance from any fixed site to complete bracketing markers has an exponential tail by disjoint fixed-word tests. A site inside a marker is not a hole.
+
+\subsection{Local cell probability and rare qualification}
+Fix $C>2p/\log 2$, and choose $h$ above large enough that
+$\alpha=-C\log p_{\rm tile}<1/8$. Choose a large integer $D$ and integer $K_0$, to be increased below, and put $L_k=D^{k+K_0}$. Let $m_k=C\log L_k+O(1)$ be odd, strictly increasing by at least four (choose $D$ large), with $m_k\ge3$. A prospective left cell at level $k$ has payload length $hm_k$ and is valid if every one of its consecutive width-$h$ tiles has an eligible hole. Choose the leftmost such hole within each tile and order the selected slots $l_0,\ldots,l_{m_k-1}$ from left to right. A prospective right cell of level $k$ has payload length $hm_k+1$, and is valid if every tile has an eligible hole after ignoring the first surplus site. Select the leftmost eligible hole in each of these tiles and number the vector $r_0,\ldots,r_{m_k-1}$ from right to left. Distinct levels and types have distinct possible cell lengths. Assign birth $k$ to these selected holes of every valid prospective cell, whether matched or not; all other sites have birth zero. Cells are disjoint, hence births are unique. All their data are invariant under fills.
+
+For a specified physical payload start $c$, the probability of a valid level-$k$ left cell is exactly
+\begin{equation}\label{bprob}
+ b_k=2^{-2(t+2)}p_{\rm tile}^{m_k}\asymp L_k^{-\alpha}.
+\end{equation}
+Indeed the two marker words at $[c-t-2,c-1]$ and $[c+hm_k,c+hm_k+t+1]$ have disjoint supports from each other and the independent tile tests. They are necessarily consecutive when all tile tests pass: each eligible hole certificate forces an ordinary $1$ within its tile, so the gaps between forced ones and the bounding marker ones are at most $2h+2<t$. No intervening marker can occur, including by sharing a terminal symbol of a bounding marker. Conversely the stated valid-cell event implies these local word and tile tests. The same probability applies to a specified right-cell payload end, with its one spare arbitrary raw site. All these finite specified-cell tests have diameter $O(k+K_0)$.
+
+Let $C_R=6$ for the eventual radius estimate. At each level choose a second rare marker
+\[
+\begin{gathered}
+ G_k=\mathtt{1}\mathtt{0}^{t'_k}\mathtt{1},\\
+ t'_k=\left\lceil\log_2L_k+\log_2 b_k
+                  -\log_2 g(C_R L_k)+C_0-2\right\rceil .
+ \end{gathered}
+\]
+where $C_0$ is a large fixed constant and $K_0$ is sufficiently large. Write $p_k=2^{-t'_k-2}$. Then
+\begin{equation}\label{rare}
+ a_k=b_k p_k\asymp 2^{-C_0}g(C_R L_k)/L_k,
+ \qquad p_k\text{ decays exponentially with }k .
+\end{equation}
+Because $g$ is slowly varying and positive, $-\log g(C_R L_k)=o(k)$ as $k\to\infty$ for the fixed geometric scale (this follows from successive log ratios tending to zero). Thus $t'_k=O(k+K_0)$, grows at least linearly in $k$ eventually, and by choosing $K_0$ large all its values exceed $4r$. Such a rare marker is also invariant under hole fills by the same long-zero-run argument as $F$.
+
+At a prospective left payload start $c$ require, in addition to its valid-cell test, that $G_k$ occur starting at $c+B_k$, where
+$B_k=10(hm_k+t+t'_k+r+1)$.
+The rare-marker test is disjoint from the entire primary cell test. The resulting qualified center has probability exactly $a_k$, with all local metadata in $[c-t-2,c+O(k+K_0)]$. For a second proposed center $c+j$, $j>0$, its rare marker starts strictly to the right of the first rare-marker start, so it cannot intersect the primary left-cell test at $c$. The two identical rare markers are incompatible on overlap, except for possibly sharing one end symbol. Thus even conditioning on the qualification at $c$, the probability of its shifted competitor's rare marker is at most $2p_k$. When $j$ exceeds a fixed multiple of $k+K_0$ both entire local qualification regions are disjoint and the qualifications are independent. These observations control all near and far pairs even though cell lengths depend on the level.
+
+\subsection{Matching, targets, and correlation}
+Choose exponents $\alpha<\beta'<\beta<1$, for example $\beta'=1/2$, $\beta=3/4$, and now put $W_k=\lfloor L_k^\beta\rfloor$, $S_k=\lfloor L_k^{\beta'}\rfloor$. Require forward isolation of a qualified center $c$: no other qualified center of that level in $(c,c+W_k]$. Conditional on qualification, failure probability is at most $O((k+K_0)p_k)+W_k a_k=o(1)$, by the near/far pair bound and \eqref{rare}. All tests use only forward reads except the fixed preceding marker halo. Distinct isolated centers differ by more than $W_k$.
+
+Search in increasing order among sites spaced by $A_k=4hm_k+8(t+2)+10$ in $[c+L_k,c+L_k+S_k]$ (relative to its left endpoint) for the first valid right-cell payload end $d$. These specified right tests are disjoint, are independent of the initial qualification at $c$, and each has probability $b_k$. There are at least $c S_k/A_k$ tests, so shortage probability is at most $\exp(-c L_k^{\beta'-\alpha}/(k+K_0))$. This and the isolation bound imply acceptance with conditional probability at least $1/2$ for sufficiently large $K_0$, without requiring isolation and right tests to be independent. Distinct accepted centers use distinct right cells by their spacing and $S_k<W_k$. All selected row slots are private by the disjoint underlying cells and distinct lengths (no hole can be shared between different valid cells or different levels).
+
+As before put $Q$ equal to the sites in $[c+L_k/4,c+3L_k/4]$ congruent to $c\pmod {P_k}$ and with birth $<k$. The deterministic sequence $P_k$ is chosen just below. The actual outer slots lie within $h$ of $c,d$, respectively, so a fixed halo $a_0=h+t+r+4$ covers the marker and certificate overhang at the outermost slots. All forward qualification/isolation reads fit between $c-t-2$ and $c+W_k+O(k+K_0)$, strictly before the right-search left end for large scales. The search is stopped at the first valid right end $d$; tests at earlier candidate ends look back by $O(k+K_0)$, and none reads farther than $d$ plus fixed marker overhang on the right. Hence a specified accepted row is authenticated entirely within its outer interval with the fixed halo. To decide the central low-birth predicates, observe the complete left payload's terminal $F$ and right payload's initial $F$, on opposite sides of the central region. Every marker cell needed for a central site is bracketed within these extremes, irrespective of the size of that cell. Its level and selected-hole status are determined by its length and tile certificates inside it. This proves \eqref{halo} for the target set as well. All left and right pivots are of birth $k$.
+
+Apply updates \eqref{signrule}. In particular every nondistinguished sign in both vectors is unchanged, and the products $U_{l_j}U_{r_j}$ for $j\ge1$ are used exactly as in the row mechanism. The output is stationary, fair and from a single fair binary input.
+
+For a crossing row, its outer slots have span at most $L_k+S_k+2h\le2L_k$ for all large $k$. The displacement of the $j$th pivot from its outermost pivot is at most $(j+1)h$ on both sides. At least $\min(m_k,\lfloor n/h\rfloor)-1$ pair indices are neither wholly in the left nor wholly in the right side. Since $L_k\ge n/2$ and $m_k\ge C\log(n/2)-O(1)$, the norm in Lemma~\ref{cell} is at most a constant times $n^{-p}$ for large $n$, by $C>2p/\log2$ (the quantity $\lfloor n/h\rfloor$ also exceeds this logarithmic bound for large $n$). Applying Lemma~\ref{transfer} proves the desired polynomial rate.
+
+\subsection{Exterior recovery, and choice of scales}
+Nonincreasing $g$ and its divergent logarithmic integral imply
+$\sum_k g(C_R L_k)=\infty$, by comparison on consecutive geometric intervals. Choose nondecreasing integers $P_k\to\infty$, $P_k\le k+1$, so
+$\sum g(C_R L_k)/P_k=\infty$. For example group successive indices into finite consecutive blocks of sum of their $g$-weights at least one, put $P_k$ equal to the block number (start at one and extend blocks if necessary), and sum the harmonic series lower bound. Since each block is nonempty, the inequality $P_k\le k+1$ holds.
+
+Fix $I,i$ as before and seek qualified and then accepted centers $c\equiv i\pmod P_k$ in $[i-.55L_k,i-.45L_k]$. Let $N$ count qualifications, $A$ acceptances. There are $\Theta(L_k/P_k)$ candidate positions and
+$\mu:=\E N\asymp g(C_R L_k)/P_k$ by \eqref{rare}. The sum of near pair probabilities is at most $O((k+K_0)p_k)\mu=o(\mu)$ by the shifted rare-marker estimate, and the sum over far pairs is bounded by $\mu^2$ since their local qualification regions are disjoint. Therefore $\E N^2\le(1+o(1))\mu+\mu^2$. Also $A\le N$ and $\E A\ge\mu/2$ by the acceptance estimate. Cauchy--Schwarz yields
+\[
+ \Pp(A>0)\ge c\, g(C_R L_k)/P_k.
+\]
+All tests for these centers, including forward isolation and the entire possible right-search region, lie in the deterministic annulus $[.3L_k,2L_k]$ in distance from origin for large $k$, since $I,i$ are fixed, $W_k,S_k=o(L_k)$ and local test lengths are $O(k+K_0)$. Choose $D>10$, so these annuli are disjoint across successive sufficiently large levels. The events are independent in the raw iid input because actual tests are finite functions of these disjoint raw windows. Their probability sum diverges by choice of $P_k$; the second Borel--Cantelli lemma gives infinitely many successful levels almost surely.
+
+All those qualification, isolation and right partner tests are exterior-readable from $X$, as the marker and hole geometry is invariant. The selected row endpoints and their product expression are also visible. Its central interval eventually contains $I$, congruence isolates $i$, and its finite birth is eventually lower than the level. For the other central target sites there is a finite ambiguity region around $I$: choose two fully visible complete $F$ markers, one on each side, with sufficient fixed buffer for hole certificates; beyond this finite region each marker cell and every needed selected-hole status is determined from the exterior. Within the finite region the true births are finite, so for all sufficiently large levels any unknown birth there can be treated as lower than the level, without error. The congruence class has only one erased site for large levels; every other sign from the ambiguous region is visible. Thus equation~\eqref{parity} recovers $X_i$ exactly at every sufficiently large successful level. An exterior reconstruction may take the liminf over the infinitely many successes, with a measurable default on other levels or if the search produces only finitely many matches. The conull countable reconstruction argument in Section~\ref{sec:rows} yields full bilateral determinism.
+
+\subsection{Actual coding radius}
+For a queried site, find its bracketing $F$ markers (or recognize if it is inside one), and inspect the complete cell with its tile certificates. This initial radius has an exponential tail by the preceding fixed-pattern search argument. If it is not $l_0$ of a valid prospective left cell, no edit is possible at that site; return raw. Otherwise the cell length determines $k$, and check the rare qualification marker. The additional radius for this check is $O(hm_k+t+t'_k+r+1)=O(\text{cell length}+1)$, and hence the radius in these default cases still has an exponential tail. Only a qualified distinguished left pivot needs the forward isolation and possible right-search tests at scale $L_k$.
+
+If the qualified center is rejected, the required tests have radius at most $2L_k+O(1)$ about its distinguished slot. If it is accepted, compute its two vectors and its central target births using the available finite row, then compute the target values recursively only for sites already certified of lower birth. Every target's bracketing marks lie between the row's bounding cells, as established above. Thus its local/default part fits within this region and a local rare-marker check of length $O(k+K_0)$ when required by a lower candidate. If a target is a lower-birth qualified distinguished pivot, its costly call has radius at most $C_R L_{k-1}$ by induction. The distance from the original distinguished slot to any target is less than $L_k$ for large scales. Take $D$ large, then $K_0$ large, so that the bound $C_RL_k$ covers all local checks, all outer row tests, and the union with each such recursive radius. At level one there are no lower positive-birth pivots, so the induction starts. This is an explicit adaptive radius for the algorithm; in particular it does not presume that the undecided default site's ultimate label is small without searching for its bracketing markers.
+
+For each fixed level, there is one distinguished slot per qualified left center, located within $h$ of that center, so the probability that the origin is such a slot is exactly $a_k$. Indeed stationarity maps the sum over all possible qualifying centers with distinguished slot zero to the sum of probabilities of the respective distinguished-slot positions of a qualified center at zero, which is $a_k$. There is no factor $m_k$ because no other sign requires long-range editing. By the default and costly-case bounds,
+\[
+ \Pp(R>t)\le C e^{-ct}
+ +\sum_{k:C_R L_k>t}a_k
+ \le C' t^{-1}g(t) .
+\]
+For the last step use \eqref{rare}, monotonicity $g(C_R L_k)\le g(t)$ in the sum, and geometric summation of $1/L_k$. A positive slowly varying function dominates the exponential-default term after multiplication by $t^{-1}$ (successive geometric log ratios tend to zero). Constants can be increased for bounded $t$. Finally a convergent integral in the hypothesis would force finite $\E R$, impossible for a nondegenerate bilaterally deterministic finitary factor by \cite[Lemma~24]{HSW}. This completes Theorem~\ref{radius}.
+
+\section*{Scope}
+The nearly exponential result in Theorem~\ref{fast} includes slower stretched-exponential envelopes, while Theorem~\ref{radius} simultaneously achieves an arbitrary preassigned fixed polynomial rate and a sharp integrability-threshold coding-radius envelope. These are two constructions in one native question; no one construction is asserted to attain both strongest bounds simultaneously. The argument concerns ordinary past--future correlation precisely and neither asserts ordinary exponential decay in the binary class nor a universal optimal correlation rate. No claims about other dimensions, interlaced-mixing implication problems for Markov processes, or a sharp coding envelope for those problems are made.
+
+\section*{AI use declaration}
+Generative AI made substantive mathematical and editorial contributions to the development, checking and exposition of these constructions, including the critical service law, local certificates, parity and conditional Walsh argument, and joint coding-radius estimates. AI assisted in verification and calibration of the earlier literature and manuscript preparation. The proof is internally checked ordinary mathematics, not formally verified in a proof assistant or accepted by an independent human referee. No exhaustive priority claim is made. The author should review and take responsibility for the complete mathematical content before external submission.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Brad86} R. C. Bradley, A bilaterally deterministic $\rho$-mixing stationary random sequence, \emph{Trans. Amer. Math. Soc.} \textbf{294} (1986), 233--241.
+\href{https://doi.org/10.2307/2000128}{DOI}.
+\bibitem{Brad05} R. C. Bradley, Basic properties of strong mixing conditions. A survey and some open questions, \emph{Probab. Surv.} \textbf{2} (2005), 107--144.
+\href{https://doi.org/10.1214/154957805100000104}{DOI};
+\href{https://arxiv.org/abs/math/0511078}{arXiv:math/0511078}.
+\bibitem{BDS} R. M. Burton, M. Denker and M. Smorodinsky, Finite state bilaterally deterministic strongly mixing processes,
+\emph{Israel J. Math.} \textbf{95} (1996), 115--133.
+\href{https://doi.org/10.1007/BF02761036}{DOI}.
+\bibitem{HSW} A. E. Holroyd, O. Schramm and D. B. Wilson, Finitary coloring,
+\emph{Ann. Probab.} \textbf{45} (2017), 2867--2898.
+\href{https://doi.org/10.1214/16-AOP1127}{DOI};
+\href{https://arxiv.org/abs/1412.2725v3}{arXiv:1412.2725v3}.
+\end{thebibliography}
+\end{document}

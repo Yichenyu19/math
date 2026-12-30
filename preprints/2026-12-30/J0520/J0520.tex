@@ -1,0 +1,458 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact recovery of convex bodies from a few sparse Fourier lattices},pdfauthor={Zhen Wang},pdfsubject={Fourier sampling and convex geometry}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\T}{\mathbb T}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\one}{\mathbf 1}
+\title[Sparse Fourier recovery of convex bodies]{Exact recovery of convex bodies from a few sparse Fourier lattices}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{42B10, 52A20, 52A39, 52C22}
+\keywords{Fourier sampling, convex body, periodization, surface area measure, Minkowski uniqueness}
+\begin{document}
+\begin{abstract}
+Let \(\Lambda\) be a fixed full-rank lattice in \(\R^d\) and \(C>0\). The complex Fourier samples of the indicator of an arbitrary convex body on the lattices \(Ce^j\Lambda^*\) determine the body, including its position, when three such lattices are used in dimensions \(1,2,3\) and four are used in all higher dimensions. Two homothetic lattices never suffice for universal exact determination. Thus three is the optimal count in dimensions at most three within this sampling scheme. The lattices are fixed independently of the body, and each can have arbitrarily large spacing. The proof uses periodized distributional boundary measures, separates opposing facet contributions by independent scales, and treats three-dimensional residual coincidences by comparisons of planar facet Laplace transforms and mixed areas. This is a multi-lattice result distinct from Robins' original single-lattice conjecture, already disproved by Asipchuk and Robins.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction and results}
+
+A convex body is a compact convex subset of \(\R^d\) with nonempty interior. We use the Fourier transform
+\[
+ \widehat{\one_K}(\xi)=\int_K e^{-2\pi i\langle \xi,x\rangle}\,dx
+\]
+and the dual lattice \(\Lambda^*=\{\xi:\langle\xi,\lambda\rangle\in\Z
+\text{ for all }\lambda\in\Lambda\}\). The aim is to determine \(K\) from its full complex-valued Fourier samples, not just their absolute values.
+
+Robins' single-lattice conjecture, originally proposed in talks in 2024, concerned centrally symmetric convex bodies that are not multi-tilers. It predicted determination up to rigid motion from samples on \(\Z^d\). Asipchuk \cite{Asipchuk} disproved it for \(d\ge4\); Asipchuk and Robins \cite[Section~2]{AR} provided counterexamples for \(d=2,3\). The latter authors also formulate a general single-lattice question for bounded measurable sets. Their Theorem~1 characterizes equality of the samples by measurable equidecomposability modulo null sets, using finitely many translations in the spatial lattice. Their Theorem~2 obtains uniqueness up to a lattice translation for connected finite unions of convex bodies under injectivity of the quotient map on each entire set. The present problem instead asks whether a small number of prescribed homothetic frequency lattices determine every convex body without injectivity or size restrictions.
+
+\begin{theorem}\label{main}
+Let \(\Lambda\subset\R^d\), \(d\ge1\), be a full-rank lattice. For every \(C>0\), put
+\[
+ m_d=\begin{cases}3,&1\le d\le3,\\4,& d\ge4.\end{cases}
+\]
+If convex bodies \(K,L\subset\R^d\) satisfy
+\begin{equation}\label{samples}
+ \widehat{\one_K}(\xi)=\widehat{\one_L}(\xi)
+ \quad\text{for all }\xi\in\bigcup_{j=1}^{m_d}Ce^j\Lambda^*,
+\end{equation}
+then \(K=L\). Conversely, for every pair of positive numbers \(s_1,s_2\) there exist unequal convex bodies with identical Fourier samples on both \(s_1^{-1}\Lambda^*\) and \(s_2^{-1}\Lambda^*\).
+\end{theorem}
+
+Here \(e\) denotes the base of the natural logarithm. The smallest nonzero vector of \(Ce^j\Lambda^*\) has length \(Ce^j\lambda_1(\Lambda^*)\), which can be made arbitrarily large simultaneously for all \(j\). The union is not asserted to be uniformly separated. The lattices are chosen before \(K,L\), without any bound on their diameters or locations. The lower bound and optimality are for homothetic copies of a fixed full-rank lattice and exact determination in physical space, not determination modulo a rigid motion. No algorithmic or noisy-data stability claim is made.
+
+We will establish the following intermediate statements for general spatial scales \(s_j>0\) (the measured frequencies being \(s_j^{-1}\Lambda^*\)).
+\begin{theorem}\label{general}
+In every dimension \(d\ge2\), equality of the samples forces \(K=L\) under either of the following conditions:
+\begin{enumerate}
+\item there are \(d+1\) scales and their reciprocals are linearly independent over \(\Q\);
+\item there are four scales and the scales themselves are linearly independent over \(\Q\).
+\end{enumerate}
+If the shape is already known up to a translation, any three scales with pairwise irrational ratios remove the translation ambiguity.
+\end{theorem}
+
+Our dimension-three improvement from four to three uses the stronger arithmetic structure of the explicit geometric sequence in Theorem~\ref{main}. In contrast with ordinary sampling theorems on a prescribed bandlimit, our forward maps range over all compact convex bodies. Robins' recent reconstruction using integer point enumerators of rational polytopes \cite{Robins} concerns different data and a different class of objects.
+
+\section{Periodized boundaries and visible normals}
+
+Let \(\Gamma\) be a full-rank spatial lattice and \(\pi_\Gamma:\R^d\to\T_\Gamma=\R^d/\Gamma\) its quotient map. Put
+\[
+ P_{K,\Gamma}(x)=\sum_{\gamma\in\Gamma}\one_K(x+\gamma).
+\]
+The sum is finite on compact sets and defines a function on the torus. Its Fourier coefficient at \(\xi\in\Gamma^*\) is
+\(\vol(\T_\Gamma)^{-1}\widehat{\one_K}(\xi)\); see also \cite[Section~3]{AR}. Thus equality of samples on \(\Gamma^*\) is equivalent to equality of the periodizations almost everywhere. It implies in particular \(|K|=|L|\), where \(|\cdot|\) denotes \(d\)-dimensional volume.
+
+We use the outer unit normal \(n_K\) defined \(\Hh^{d-1}\)-almost everywhere on \(\partial K\). Write \(h_K(u)=\max_{x\in K}\langle x,u\rangle\) for the support function, \(F_K(u)=\{x\in K:\langle x,u\rangle=h_K(u)\}\) for the supporting face, and \(S_K=(n_K)_*(\Hh^{d-1}|_{\partial K})\) for the surface area measure on the unit sphere. The usual divergence theorem, surface area measures and mixed volume facts for convex bodies are used below in their nonsmooth forms; see \cite{Schneider,EG}.
+
+\begin{lemma}\label{boundary}
+As a vector Radon measure on the torus,
+\begin{equation}\label{BV}
+ -DP_{K,\Gamma}=(\pi_\Gamma)_*(n_K\,\Hh^{d-1}|_{\partial K}).
+\end{equation}
+If the samples of \(K,L\) agree on \(\Gamma^*\), their wrapped vector boundary measures in \eqref{BV} agree. Moreover, at almost every point of
+\(\Sigma=\pi_\Gamma(\partial K)\cup\pi_\Gamma(\partial L)\)
+with respect to \(\Hh^{d-1}|_\Sigma\), all regular sheets of both boundaries over that point have one common tangent hyperplane. Their normals are \(u\) and \(-u\) for some unit \(u\), and the vector density for each body is \((m_+-m_-)u\), where \(m_\pm\) counts its sheets of the indicated orientation.
+\end{lemma}
+\begin{proof}
+The distributional gradient formula follows by testing against smooth periodic vector fields, integrating over \(K\) and applying the divergence theorem. This gives \eqref{BV} without chart-boundary terms. Equality of periodizations gives equality of their distributional derivatives.
+
+The convex boundaries are compact rectifiable hypersurfaces of finite area. Cover the torus by finitely many small open sets over which the quotient is a local isometry with disjoint translates. In each such set, only finitely many sheets from either body can occur, by compactness. Two rectifiable hypersurfaces have the same approximate tangent hyperplane at \(\Hh^{d-1}\)-almost every point of their intersection (the density-point property for rectifiable sets). Apply this to all pairs of sheets. The images of exceptional points where a sheet has no normal or where the tangent comparison fails are null; likewise such null sets have null boundary preimages, by local isometry and the finite sheet property. The area formula on each sheet now gives the stated density, including the multiplicity of coincident sheets.
+\end{proof}
+
+Define the wrapped oriented boundary measure
+\[
+ \widetilde S_{K,\Gamma}
+ =(\pi_\Gamma,n_K)_*(\Hh^{d-1}|_{\partial K})
+\]
+on \(\T_\Gamma\times S^{d-1}\), counting every regular lift. At a point in \(\Sigma\) with nonzero vector density \(v\) in \eqref{BV}, record its direction \(v/|v|\) with mass \(|v|\) relative to \(\Hh^{d-1}|_\Sigma\). This defines the visible oriented measure \(\nu_\Gamma\) on the same product. If the samples agree, then the visible measure is common to the two bodies and
+\[
+ \nu_\Gamma\le\widetilde S_{K,\Gamma},\qquad
+ \nu_\Gamma\le\widetilde S_{L,\Gamma}.
+\]
+In particular, a pair of coincident sheets of the same orientation adds their multiplicities; only a pair of opposite orientations can cancel.
+
+Write \(w_K(u)=h_K(u)+h_K(-u)>0\) for the width of a convex body. Put
+\[
+ U_\Gamma(K)=\{u\in S^{d-1}:w_K(u)\notin
+             \{\langle\gamma,u\rangle:\gamma\in\Gamma\}\}.
+\]
+This is an antipodally invariant Borel set. Cancellation at a regular sheet of normal \(u\) requires two physical support points of opposite normal, whose difference lies in \(\Gamma\). Taking the scalar product with \(u\) shows \(w_K(u)\in\langle\Gamma,u\rangle\). Hence on the product with \(U_\Gamma(K)\), the visible measure equals the full wrapped oriented measure of \(K\). Taking its normal marginal gives
+\begin{equation}\label{domination}
+ S_K|_{U_\Gamma(K)}\le S_L|_{U_\Gamma(K)}.
+\end{equation}
+
+There is also a more selective description of the cancellations that can have positive area.
+
+\begin{lemma}\label{facets}
+For a fixed lattice \(\Gamma\), up to boundary-null sets, every cancellation within one body occurs on its facets. Thus if samples agree, \(S_K,S_L\) coincide off the countable antipodally invariant set of facet normals of either body.
+\end{lemma}
+\begin{proof}
+An oppositely oriented coincidence corresponds to two points differing by some \(\gamma\in\Gamma\setminus\{0\}\). For such a pair of points, the support inequalities for the two normals show that \(K\) and \(K+\gamma\) meet from opposite sides of a common supporting hyperplane. Their entire intersection lies in that hyperplane. If it has positive \(\Hh^{d-1}\) measure, its affine hull is this hyperplane and the opposing supporting faces are both facets. Otherwise its contribution is null. For each of the countably many possible \(\gamma\)'s the exceptional lower-dimensional intersection is null, and any positive-area intersection has a unique affine hull. The assertion follows for almost all original sheet points, and hence for their images by Lemma~\ref{boundary}. There are only countably many facet normals, since their relative interiors are disjoint and the total boundary area is finite.
+
+Off these facet directions both bodies have no opposing cancellation. Each wrapped oriented measure there is then exactly the restriction of the common visible measure. Taking normal marginals proves the last claim.
+\end{proof}
+
+\section{Shape from independent reciprocal scales}
+
+\begin{lemma}\label{shape}
+Suppose \(d\ge2\), and \(K,L\) have equal samples on the dual lattices of \(s_1\Lambda,\ldots,s_{d+1}\Lambda\), where the \(s_j^{-1}\) are linearly independent over \(\Q\). Then \(L=K+z\) for some \(z\in\R^d\).
+\end{lemma}
+\begin{proof}
+Fix \(u\in S^{d-1}\). If \(u\) lay outside all the visible sets \(U_{s_j\Lambda}(K)\), there would be \(\lambda_j\in\Lambda\) with
+\[
+ \langle\lambda_j,u\rangle=s_j^{-1}w_K(u)
+ \qquad(1\le j\le d+1).
+\]
+The \(d+1\) lattice vectors have a nonzero rational linear relation in the \(d\)-dimensional rational vector space \(\Span_\Q\Lambda\). Taking its scalar product with \(u\) and using \(w_K(u)>0\) contradicts the independence of \(s_j^{-1}\). The visible sets therefore cover the sphere. Partition this cover into disjoint Borel subsets and apply \eqref{domination} on each to obtain \(S_K\le S_L\).
+
+Here and below, such a domination of surface area measures together with \(|K|=|L|>0\) already implies equality up to translation. Translate \(L\) for this comparison only, to put \(0\) in its interior, so \(h_L>0\). The Minkowski first inequality and the integral representation of mixed volume give
+\[
+ |L|\le V(K[d-1],L)=\frac1d\int h_L\,dS_K
+ \le\frac1d\int h_L\,dS_L=|L|.
+\]
+The equality case in Minkowski's inequality gives homothety of the full-dimensional bodies and the common volume makes the ratio one. Undoing the auxiliary translation gives the conclusion.
+\end{proof}
+
+\section{Resolving translations with three scales}
+
+The following assertion is useful even when a single scale permits substantial cancellation.
+
+\begin{lemma}\label{invisible}
+Let \(K\) be a convex body, and let \(s,t>0\) with \(s/t\notin\Q\). If \(B=-B\subseteq S^{d-1}\) is Borel and the polar directions of both wrapped vector boundary measures for \(s\Lambda,t\Lambda\) avoid \(B\) almost everywhere with respect to their total variations, then \(S_K(B)=0\).
+\end{lemma}
+\begin{proof}
+For either grid, a sheet whose normal lies in \(B\) has its tangent normal line in \(B\), because \(B=-B\). By Lemma~\ref{boundary}, the absence of nonzero vector density with such polar directions implies that almost every such sheet has a coincident sheet of opposite normal. Lemma~\ref{facets} therefore shows that \(S_K|_B\) is carried by facet normals.
+
+Suppose \(S_K(B)>0\). There exists \(u\in B\) with \(\Hh^{d-1}(F_K(u))>0\). In each grid, the wrapped area measures of the two opposite physical faces \(F_\pm=F_K(\pm u)\) are equal: restrict the signed boundary measure to the common tangent normal line \(\R u\) and use the absence of polar directions in \(B\). All other tangent normal lines intersect the wrapped faces in measure zero by Lemma~\ref{boundary}, and lower-dimensional faces contribute zero area. In particular \(F_-\) is also a facet. Equality of these area measures gives equality of the compact supports \(\pi_{a\Lambda}(F_+)=\pi_{a\Lambda}(F_-)\) for \(a=s,t\), since the full relative-dimensional area measure of a convex facet has full support on that facet.
+
+Let
+\[
+ W=\Span_\R(\Lambda\cap u^\perp),\qquad
+ q:\R^d\longrightarrow Q=\R^d/W
+\]
+be the quotient map. The subspace \(W\) is rational with respect to \(\Lambda\); the group \(q(\Lambda)\) is a lattice in \(Q\). Indeed, \(\Lambda\cap W\) is a saturated subgroup of \(\Lambda\), and an integral basis of this subgroup extends to a basis of \(\Lambda\); \(W\) is its real span. In each grid choose one matching pair of actual face points, so there is \(\gamma_a\in a\Lambda\) satisfying \(\langle\gamma_a,u\rangle=w_K(u)>0\). The translation by \(\gamma_a\) takes the lower supporting plane to the upper one. Two points in the upper plane with the same torus image differ by an element of \(a\Lambda\cap u^\perp\subseteq W\). Equality of the torus image sets gives the compact-set identity
+\begin{equation}\label{quotfaces}
+ q(F_+)=q(F_-)+q(\gamma_a).
+\end{equation}
+The translation between two nonempty bounded sets in a vector space, if it exists, is unique: invariance under a nonzero translation would imply unboundedness by iteration. Thus \(q(\gamma_s)=q(\gamma_t)\in s q(\Lambda)\cap t q(\Lambda)\). The intersection is \(\{0\}\), by the irrational scale ratio and lattice coordinates in \(Q\). But the functional \(u\) annihilates \(W\), and its value on \(q(\gamma_a)\) is the positive width \(w_K(u)\). This contradiction proves the lemma.
+\end{proof}
+
+\begin{proposition}\label{position}
+Let \(d\ge2\), \(L=K+z\), and suppose their samples are identical for three spatial scales with pairwise irrational ratios. Then \(z=0\).
+\end{proposition}
+\begin{proof}
+For a scale \(s>0\), let
+\[
+ V_s=\Span_\R\{\ell\in\Lambda^*:\widehat{\one_K}(\ell/s)\ne0\},
+\]
+viewed as a subspace of the dual vector space, identified with \(\R^d\) by the Euclidean inner product. The space is rational in dual lattice coordinates, and its rational vectors are rational linear combinations of nonzero-sample lattice covectors. Sample equality and the Fourier translation identity imply
+\[
+ \langle\ell,z\rangle\in s\Z
+ \quad\text{if }\ell\in\Lambda^*,\ \widehat{\one_K}(\ell/s)\ne0.
+\]
+Hence every rational vector of \(V_s\) has scalar product with \(z\) in \(s\Q\). If \(s/t\) is irrational, the rational intersection \(V_s\cap V_t\) is annihilated by \(z\), since its rational basis pairs with \(z\) in \(s\Q\cap t\Q=\{0\}\).
+
+The vector measure \(-DP_{K,s\Lambda}\) takes values in \(V_s\): the derivative of \(P_{K,s\Lambda}\) in any perpendicular direction has all Fourier coefficients zero, so is zero as a distribution. Thus the nonzero polar directions lie in \(V_s\) almost everywhere. Suppose \(z\ne0\). The Cauchy projection formula for the full-dimensional convex body gives
+\[
+ S_K(B)>0,\qquad B=\{u:\langle u,z\rangle\ne0\}.
+\]
+Indeed, the integral of \(|\langle u,z/|z|\rangle|\) against \(S_K\) equals twice the positive \((d-1)\)-volume of the projection onto \(z^\perp\). Each \(u\in B\) is in at most one of the three spaces \(V_{s_j}\). Thus \(B\) is covered by the three antipodally invariant Borel sets
+\[
+ B\setminus(V_{s_a}\cup V_{s_b}),\qquad 1\le a<b\le3 .
+\]
+Each has zero \(S_K\)-measure by Lemma~\ref{invisible} and the polar-direction observation. This contradicts \(S_K(B)>0\).
+\end{proof}
+
+Lemmas~\ref{shape} and Proposition~\ref{position} prove Theorem~\ref{general}(1). The reciprocal independence implies pairwise irrational ratios and \(d+1\ge3\).
+
+\section{Four prescribed scales in every dimension}
+
+We prove Theorem~\ref{general}(2) by separating the residual facets. Let \(\mathcal N\) be the antipodally invariant countable set of facet normals of either body. By Lemma~\ref{facets}, the two surface area measures already agree off \(\mathcal N\).
+
+Fix any unoriented normal line \(\R u\), \(u\in S^{d-1}\), associated with a facet, and let
+\begin{equation}\label{sign}
+ \omega=
+ \Hh^{d-1}|_{F_K(u)}-\Hh^{d-1}|_{F_K(-u)}
+ -\Hh^{d-1}|_{F_L(u)}+\Hh^{d-1}|_{F_L(-u)} .
+\end{equation}
+Lower-dimensional faces are understood to contribute zero to this measure. The wrapped signed sum vanishes in each grid since it is the scalar coefficient of the common tangent normal line in the difference of the vector measures \eqref{BV}; all other tangent normal lines meet these wrapped facets only on null sets. This comparison is made on the rectifiable set \(\Sigma\) of Lemma~\ref{boundary}, even at points where the vector density itself is zero. Group the at most four terms of \eqref{sign} by their physical heights \(b_k=\langle x,u\rangle\). Denote the resulting signed measures by \(\omega_k\), \(1\le k\le r\le4\), discarding any identically zero group. Let \(q:\R^d\to Q=\R^d/W\), \(W=\Span_\R(\Lambda\cap u^\perp)\), as in Lemma~\ref{invisible}, and let \(\mu_k=q_*\omega_k\).
+
+\begin{lemma}\label{equations}
+For a spatial grid \(s_j\Lambda\), put \(k\sim_j l\) if
+\(b_k-b_l\in\langle s_j\Lambda,u\rangle\). For any equivalence class \(I_j\) choose a reference height \(b_*\) in it and shifts \(\gamma_{jk}\in s_j\Lambda\) with
+\(\langle\gamma_{jk},u\rangle=b_*-b_k\), \(k\in I_j\). Then
+\begin{equation}\label{eqclass}
+ \sum_{k\in I_j}\tau_{q(\gamma_{jk})}\mu_k=0 ,
+\end{equation}
+as a signed measure on \(Q\), where \(\tau_v\) translates a measure by \(v\). The shifts \(q(\gamma_{jk})\) in each such row are pairwise distinct and belong to \(s_j q(\Lambda)\).
+\end{lemma}
+\begin{proof}
+Different height classes have disjoint wrapped supports, because a pair of coincident projected points differs by a deck vector whose normal coordinate lies in \(\langle s_j\Lambda,u\rangle\). The supports in question are compact, and there are finitely many classes. Thus the wrapped signed sum vanishes separately in each class. The chosen shifts preserve all wrapped measures and bring the support of the class into the common height plane. On that compact union of shifted supports, \(q\) is constant on each fiber of \(\pi_{s_j\Lambda}\), since differences in the plane annihilating the torus projection lie in \(W\). The continuous map \(q\) therefore factors continuously through the compact torus image. Push the zero wrapped measure through this factor, obtaining \eqref{eqclass}. Distinct heights give distinct shifts in \(Q\), and their lattice membership is by construction.
+\end{proof}
+
+\begin{lemma}\label{det}
+Suppose \(r\le m\), where \(m\) spatial scales \(s_1,\ldots,s_m\) are \(\Q\)-linearly independent. Then all grouped measures \(\mu_k\) above vanish.
+\end{lemma}
+\begin{proof}
+If \(r=0\) there is nothing to prove. For row \(j\in\{1,\ldots,r\}\) select from the \(j\)-th grid the height class containing column \(j\). Taking Fourier transforms of \eqref{eqclass} yields
+\[
+ M(\xi)(\widehat\mu_k(\xi))_{k=1}^r=0 ,
+\]
+where row \(j\) has entries \(e^{-2\pi i\langle\xi,q(\gamma_{jk})\rangle}\) for included columns and \(0\) otherwise. The diagonal is included. Any two nonzero determinant terms with the same exponent vector would give a relation
+\[
+ \sum_{j=1}^r s_j\lambda_j=0,\qquad
+ \lambda_j\in q(\Lambda).
+\]
+Since \(q(\Lambda)\) is a lattice, rational independence in its coordinates gives \(\lambda_j=0\) for every \(j\). Within each row the chosen shifts are distinct, so the two permutations must coincide. The determinant is therefore a nontrivial finite sum of distinct exponential characters. It is not identically zero, by character independence (one may restrict to a generic line), and is real analytic. It is nonzero on a dense open set of the dual of \(Q\), so all \(\widehat\mu_k\) vanish there and then everywhere by continuity. Fourier uniqueness gives \(\mu_k=0\).
+\end{proof}
+
+Now four independent scales give \(r\le4\), and Lemma~\ref{det} shows that each \(\omega_k\) has zero signed mass, since \(q\) preserves mass. The same is true for the discarded groups. Each height can contain at most one facet from each body, because each has positive width. A lone facet cannot have zero signed mass. If facets from the two bodies at the same height have opposite outward normals, their signs in \eqref{sign} are the same; these also cannot have zero signed mass. Thus all nonzero facets occur in like-oriented pairs with equal areas, and
+\[
+ S_K(\{u\})=S_L(\{u\}),\qquad
+ S_K(\{-u\})=S_L(\{-u\}).
+\]
+Since \(u\) was arbitrary and the surface area measures agree off \(\mathcal N\), they agree on the whole sphere. Minkowski uniqueness implies \(L=K+z\). The scales have pairwise irrational ratios, so Proposition~\ref{position} gives \(z=0\). This proves Theorem~\ref{general}(2).
+
+\section{Three scales in dimension three}
+
+We now take \(d=3\) and
+\begin{equation}\label{exp}
+ s_j=(C e^j)^{-1},\qquad j=1,2,3.
+\end{equation}
+Both the \(s_j\) and the \(s_j^{-1}\) are linearly independent over \(\Q\) by transcendence of \(e\). Our aim is to show equality of the surface area measures under this three-grid hypothesis. Use the facet decomposition \eqref{sign}, the heights \(b_k\), and the equations \eqref{eqclass} of the preceding section. If at most three groups remain, Lemma~\ref{det} applies. Thus we need only treat the case of four distinct heights in which all four actual facets have positive area. Each corresponding measure has one sign and nonzero mass.
+
+\subsection{Height class patterns}
+In any grid there can be no singleton class, since \eqref{eqclass} would force a nonzero-mass measure to vanish. Thus the four heights either form one class or split into two pairs. Suppose one grid splits. Use the two disjoint class rows from that grid and one row from each of the other two grids. Choose the latter two classes to contain one assigned column of each split pair, and assign each remaining column to its own split row. This gives an admissible permutation of the four columns for the associated \(4\times4\) Fourier matrix. As before, two determinant terms with equal exponent sums must have the same shifts in the single-row grids, by rational independence in the common quotient lattice; their columns in each single-row grid must therefore agree. The remaining columns have unique assignments to the two split rows, by disjointness of their classes. Thus no two distinct nonzero determinant terms cancel. The same analytic Fourier argument as in Lemma~\ref{det} shows that every grouped measure vanishes, which contradicts its nonzero mass.
+
+Only one pattern remains: four distinct heights, all congruent in each of the three grids. Below we prove that this is incompatible with the fact that the measures are actual planar convex facets.
+
+\subsection{Deck shifts and the exponential matrix}
+List the heights as \(b_1<b_2<b_3<b_4\) and put \(\Delta=b_2-b_1>0\). There exist \(d_j\in s_j\Lambda\) such that \(\langle d_j,u\rangle=\Delta\). The lattice vectors \(d_j/s_j\) are rationally independent because their scalar products with \(u\) are \(\Delta Ce^j\), \(1\le j\le3\). Hence they form a real basis in dimension three: their coordinates in a lattice basis are rational and their determinant is nonzero. They also form a rational basis of \(\Span_\Q\Lambda\). Dotting with \(u\) is injective on this rational span, again by independence. In particular \(W=0\), and
+\[
+ \langle \Span_\Q\Lambda,u\rangle=\Delta C\Span_\Q\{e,e^2,e^3\}.
+\]
+For any other height gap \(\Delta'>0\), its congruence at all three scales implies
+\[
+ \Delta'C\Span_\Q\{e,e^2,e^3\}
+ \subseteq\Delta C\Span_\Q\{e,e^2,e^3\}.
+\]
+If \(\eta=\Delta'/\Delta\), the inclusion implies \(\eta e\) lies in the rational span of \(e,e^2,e^3\), so \(\eta\) is a rational polynomial in \(e\) of degree at most two. The same inclusion for \(\eta e^3\) implies its coefficients of positive degree vanish, by transcendence of \(e\). Thus \(\eta\in\Q\).
+
+Put \(n_i=(b_i-b_1)/\Delta\), which is rational, \(1\le i\le4\). By height congruence and the injectivity on the rational lattice span, the actual deck shift in grid \(j\) from height \(b_1\) to \(b_i\) is precisely \(n_i d_j\). It is a genuine deck vector even when \(n_i\) is not an integer.
+
+Orthogonally translate each physical facet to \(u^\perp\) to obtain a planar convex body \(A_i\) with positive area, and let \(\epsilon_i\in\{1,-1\}\) be its sign in \eqref{sign}. Define
+\[
+ v_j=-\operatorname{proj}_{u^\perp}d_j,\qquad
+ D=\conv(v_1,v_2,v_3)\subset u^\perp.
+\]
+This triangle is nondegenerate: an affine relation of the \(v_j\) gives a real linear relation of the independent \(d_j\), since all the \(d_j\) have the same positive height. In grid \(j\), shifting the facets by \(-n_i d_j\) brings them to height \(b_1\). As \(W=0\), equation \eqref{eqclass} yields an identity of actual planar area measures after removing that common height. Their Laplace transforms, for \(x\in u^\perp\), satisfy
+\begin{equation}\label{lap}
+ \sum_{i=1}^4\epsilon_i e^{n_i\langle v_j,x\rangle} L_i(x)=0,
+ \quad j=1,2,3,\qquad
+ L_i(x)=\int_{A_i}e^{\langle x,y\rangle}\,dy>0 .
+\end{equation}
+All integrals use the true two-dimensional Euclidean areas.
+
+Let \(M_i(x)\) be the determinant of the \(3\times3\) submatrix of \((e^{n_i\langle v_j,x\rangle})\) obtained by omitting column \(i\). If the \(\langle v_j,x\rangle\) are distinct then all these determinants are nonzero. Indeed, a nonzero linear combination of three exponentials with distinct real exponents has at most two distinct zeros, by division by the lowest exponential and Rolle's theorem inductively. Consequently the rank is three, and its cofactor null vector in \eqref{lap} gives
+\begin{equation}\label{ratios}
+ \frac{L_i(x)}{L_k(x)}=\left|\frac{M_i(x)}{M_k(x)}\right|.
+\end{equation}
+
+\subsection{Support and exposed-edge information}
+Write \(p=n_2-n_1\), \(q_0=n_3-n_2\), \(r=n_4-n_3\), all positive. For a planar convex body \(A\) and unit \(y\in u^\perp\) its Laplace transform satisfies
+\begin{equation}\label{supportlim}
+ \lim_{t\to\infty}t^{-1}\log L_A(ty)=h_A(y).
+\end{equation}
+The upper bound follows from the volume times \(e^{t h_A(y)}\); the lower bound follows using a positive-area portion of the body in each fixed neighbourhood of the supporting face. For generic \(y\), all \(c_j=\langle v_j,y\rangle\) are distinct. Order the rows so \(c_1<c_2<c_3\) for the calculation. In each determinant \(M_i(ty)\) the leading exponent uniquely pairs the increasing retained \(n\)'s with the increasing \(c_j\), by the strict rearrangement inequality. Comparing \(M_2\) with \(M_1\) changes the smallest retained exponent by \(-p\); comparing \(M_3\) with \(M_4\) changes the greatest by \(r\). Equations \eqref{ratios}--\eqref{supportlim} give support-function equalities that extend by continuity to all directions:
+\begin{equation}\label{minks}
+ A_2=A_1+p(-D),\qquad A_3=A_4+rD.
+\end{equation}
+
+We need the asymptotic coefficients, not only exponents, at the outward edge normals of \(D\) and \(-D\). An elementary face limit valid for every planar convex body \(A\) is
+\begin{equation}\label{facelim}
+ \lim_{t\to\infty} t\,e^{-th_A(y)} L_A(ty)=
+ \Hh^1(F_A(y)) .
+\end{equation}
+Indeed, if \(f(\delta)\) is the length of the section at inward depth \(\delta\) from the supporting line, extended by zero beyond the width, the expression on the left is \(\int_0^\infty e^{-s}f(s/t)\,ds\). The section lengths converge to the exposed-face length as \(\delta\downarrow0\). The upper bound follows by compactness, and the lower bound by joining the face endpoints to an interior point (when the exposed face is a point, the upper bound suffices). The section lengths are uniformly bounded by the diameter, giving \eqref{facelim} by dominated convergence.
+
+Suppose \(y\) is an outward normal of an edge of \(-D\). Now \(c_1=c_2<c_3\) after relabelling. To use \eqref{ratios} despite the tied rows, put \(x=ty+\varepsilon z\) with \(\langle v_2-v_1,z\rangle\ne0\). Subtract row one from row two and divide the new row by \(\varepsilon\), then let \(\varepsilon\to0\) at fixed \(t\). The new row has entries
+\[
+ n_i\langle v_2-v_1,z\rangle e^{t n_i c_1}.
+\]
+All determinants have acquired the same division. For large \(t\), the leading term of each modified minor pairs the largest retained exponent with the row at \(c_3\); the remaining \(2\times2\) coefficient, after the common nonzero row factor, is the difference of the smaller two retained exponents. Other terms are exponentially suppressed. The leading coefficient is nonzero, so by continuity of \(L_i\) and the cofactor ratios the limiting computation is valid for all sufficiently large \(t\). In particular,
+\begin{equation}\label{ratioMinus}
+ \lim_{t\to\infty}
+   e^{-t(h_{A_2}(y)-h_{A_1}(y))}
+   \frac{L_2(ty)}{L_1(ty)}
+ = \frac{p+q_0}{q_0}.
+\end{equation}
+To see the coefficient explicitly, the two smaller retained exponents of \(M_2\) are \(n_1,n_3\), and those of \(M_1\) are \(n_2,n_3\). Their differences are \(p+q_0\) and \(q_0\).
+
+By \eqref{minks} the exposed-face length for \(A_2\) exceeds that for \(A_1\) at this normal by \(p\ell\), where \(\ell>0\) is the edge length of \(-D\). Combining \eqref{ratioMinus} and \eqref{facelim} forces
+\[
+ \Hh^1(F_{A_1}(y))=q_0\ell .
+\]
+In particular, the calculation does not divide by an assumed positive length of the \(A_1\) face: the limit ratio is finite and the \(A_2\) face is already positive, so that positivity follows.
+
+For an outward normal of an edge of \(D\), two largest \(c_j\)'s tie. The same row subtraction and derivative instead pair the smallest retained exponent with the unique smallest \(c_j\), leaving the difference of the larger two retained exponents as coefficient. Comparing \(M_3\) with \(M_4\) and then \(M_1\) with \(M_4\), the normalized ratios (as in \eqref{ratioMinus}, with the corresponding indices) are
+\[
+ \frac{q_0+r}{q_0},\qquad \frac r{q_0},
+\]
+respectively. Indeed the larger retained exponents are \(n_2,n_4\) in \(M_3\), \(n_2,n_3\) in \(M_4\), and \(n_3,n_4\) in \(M_1\). Let \(\ell\) denote the length of this edge of \(D\). By \eqref{minks} the face of \(A_3\) is larger than that of \(A_4\) by \(r\ell\). The first ratio and \eqref{facelim} give \(\Hh^1(F_{A_4}(y))=q_0\ell\). The second ratio then gives \(\Hh^1(F_{A_1}(y))=r\ell\).
+
+A nondegenerate triangle and its negative have disjoint sets of outward edge normals, since a triangle has no parallel distinct sides. We have thus obtained the measure inequality in the plane
+\[
+ S_{A_1}\ge q_0 S_{-D}+r S_D .
+\]
+The planar support-function criterion states that a continuous function \(h\) on the unit circle is a support function of a nonempty compact convex set if and only if \(h+h''\ge0\) distributionally; for a planar convex body \(h_A+h_A''=S_A\). These are the planar forms of the usual support-function and surface area measure identities \cite{Schneider}, and allow degenerate compact convex sets as well. Applying the criterion to \(h_{A_1}-q_0h_{-D}-rh_D\) gives a compact convex set \(E\) satisfying
+\begin{equation}\label{decomp}
+ A_1=q_0(-D)+rD+E .
+\end{equation}
+
+\subsection{Contradiction from the area ratio}
+For generic \(y\), expand each minor at \(x=ty\) as \(t\downarrow0\). By multilinearity, the first nonzero degree is three, from the distinct degrees \(0,1,2\) in the exponential expansion. Its coefficient, after fixed row ordering and with the retained exponents in increasing order, is
+\[
+ \frac12
+ \prod_{a<b}(c_b-c_a)
+ \prod_{\substack{a<b\\a,b\ne i}}(n_b-n_a)
+\]
+for \(M_i(ty)\). It is nonzero. The ratio \eqref{ratios} at zero, by continuity of the positive \(L_i\), gives
+\begin{equation}\label{areaR}
+ \frac{|A_2|}{|A_1|}
+ =R_0:=\frac{(p+q_0)(p+q_0+r)}{q_0(q_0+r)}.
+\end{equation}
+Here volume notation in this subsection is planar area.
+
+Set \(X=rD+E\), which has positive area since \(r>0\) and \(D\) is a nondegenerate triangle. Define
+\[
+ f(a)=|X+a(-D)|=\alpha+\beta a+\gamma a^2,\quad a\ge0 ,
+\]
+where \(\alpha=|X|>0\), \(\gamma=|D|>0\) and
+\(\beta=2V(X,-D)\ge2rV(D,-D)=4r\gamma\) by monotonicity and additivity of planar mixed area. The equality \(V(D,-D)=2|D|\) follows from \(|D-D|=6|D|\), which can be computed on the triangle \(\conv(0,(1,0),(0,1))\) and then by affine covariance.
+
+Equations \eqref{minks} and \eqref{decomp} show that \(A_1=X+q_0(-D)\) and \(A_2=X+(p+q_0)(-D)\). But direct algebra using \eqref{areaR} yields
+\[
+ \begin{aligned}
+ R_0 f(q_0)-f(p+q_0)
+ &=(R_0-1)\alpha\\
+ &\quad+\frac{p(p+q_0)}{q_0+r}\,(\beta-r\gamma)>0 .
+ \end{aligned}
+\]
+The strict inequality holds since \(R_0>1\), \(\alpha>0\), and \(\beta\ge4r\gamma\). This contradicts \eqref{areaR}. The all-congruent four-height pattern is therefore impossible.
+
+All residual groups have zero signed mass in the remaining height patterns. As in the four-scale argument, this shows equality of the surface area atoms at every facet normal; off the facet normals equality was already proved. Minkowski uniqueness and Proposition~\ref{position} yield \(K=L\) for the three scales \eqref{exp}. The argument uses two-dimensional face area and the absence of a tangential-period subspace in this residual case. It does not establish the analogous three-scale bound in higher dimensions.
+
+\section{Sharpness, dimension one and scope}
+
+\begin{proposition}\label{lower}
+For every full-rank spatial lattice \(\Lambda\subset\R^d\) with \(d\ge2\), and every \(s_1,s_2>0\), two homothetic frequency lattices \(s_i^{-1}\Lambda^*\) cannot determine all convex bodies in their actual positions.
+\end{proposition}
+\begin{proof}
+Choose a lattice basis \(a_1,\ldots,a_d\). In these coordinates consider the box
+\[
+ [0,s_1]\times[0,s_2]\times\prod_{k=3}^d[0,b_k]
+ \quad(b_k>0).
+\]
+Let \(K\) be this box in the original coordinates and \(L=K+s_2a_1+s_1a_2\). At spatial scale \(s_1\), the periodized first-coordinate interval is constant almost everywhere, so its shift by \(s_2\) is invisible; the second-coordinate shift by \(s_1\) is a period. Thus both boxes have equal periodizations at this scale. At spatial scale \(s_2\), the roles of the two coordinates are reversed and equality also holds. Fourier coefficient uniqueness gives equal samples on both dual grids. The shift is nonzero because the basis vectors are independent and the scales positive; \(K,L\) are unequal bounded convex bodies.
+\end{proof}
+
+In dimension one a convex body is an interval. If the spatial lattice is \(a\Z\), \(a>0\), the physical periods are \(a s_j\). The zero-frequency sample determines the positive interval length \(b\), and the first frequency \(1/(a s_j)\) is nonzero if and only if \(b/(a s_j)\notin\Z\). At that scale it determines the left endpoint modulo \(a s_j\) via the complex phase. For three periods with pairwise irrational ratios, \(b\) can be an integer multiple of at most one of them. The other two determine the left endpoint exactly, since their sets of integer multiples intersect only at zero. No pair of scales has universal uniqueness: if their ratio is rational, a common nonzero period shift is invisible; if irrational, choose an interval of length one of the periods and shift by the other period. The constant-periodization grid cannot detect any shift and the other grid sees a lattice period. This proves the dimension-one part.
+
+The upper bounds in Theorem~\ref{main} now follow from Theorem~\ref{general}, the three-dimensional proof, and the interval argument, since both the specified geometric scales and their reciprocals are linearly independent over \(\Q\) for any fixed finite list. Proposition~\ref{lower} and the dimension-one examples give the lower bounds. For \(d\ge4\) the universal optimal count among homothetic grids is between three and four; it is not decided here.
+
+\section{Two one-lattice consequences with additional hypotheses}
+
+For context, the boundary argument also yields the following more restricted statements about a single lattice. They are not universal single-grid recovery statements of the kind refuted in \cite{Asipchuk,AR}.
+
+\begin{proposition}\label{strict}
+Let \(d\ge2\) and \(\Gamma\) be full rank. If one of the two convex bodies \(K,L\) is strictly convex and their samples agree on \(\Gamma^*\), then \(L=K+\gamma\) for some \(\gamma\in\Gamma\).
+\end{proposition}
+\begin{proof}
+Assume \(K\) is strictly convex, so it has no facets. Lemma~\ref{facets} rules out its positive-area cancellations. Therefore its complete wrapped oriented measure equals the visible measure and \(S_K\le S_L\). The argument of Lemma~\ref{shape} gives \(L=K+z\). In particular \(L\) too is strictly convex, so neither body has positive-area cancellations. Their complete wrapped oriented measures agree.
+
+Consider the closed set of pairs \((x,u)\) with \(x\in K\) and \(x\in F_K(u)\), and similarly for \(L\). Its image in the torus times the unit sphere is compact and contains the support of the wrapped oriented measure. Thus at a regular boundary point of \(K\) outside a boundary-null set, its projected oriented support pair is matched by some support pair of \(L\). Strict convexity makes both support faces at that normal singletons. Their points therefore differ by \(z\), and because the torus points coincide \(z\in\Gamma\).
+\end{proof}
+
+\begin{proposition}\label{generic}
+For each fixed convex body \(K\subset\R^d\), \(d\ge2\), and fixed full-rank \(\Lambda\), there is a countable subset \(E_K\subset(0,\infty)\) such that, whenever \(s\notin E_K\), equality of the samples of \(K\) and any convex body \(L\) on \(s^{-1}\Lambda^*\) implies \(L=K+\gamma\) for some \(\gamma\in s\Lambda\).
+\end{proposition}
+\begin{proof}
+By Lemma~\ref{facets}, positive-area cancellations in \(K\) can only occur at its countably many facet normals \(u\). For each such \(u\) and \(\lambda\in\Lambda\), the equality \(s\langle\lambda,u\rangle=w_K(u)>0\) has at most one solution \(s>0\). Exclude this countable set of scales; the remaining ones have no positive-area cancellations for \(K\). Then \(S_K\le S_L\) at a single remaining scale and \(L=K+z\) by the mixed-volume argument.
+
+Fix a basis \(\ell_1,\ldots,\ell_d\) of \(\Lambda^*\). For each \(j\), the function \(w\mapsto\widehat{\one_K}(w\ell_j)\) extends to an entire function of one complex variable, by compact support, and it is nonzero at zero. Its positive real zeros form a countable set. Exclude in addition the positive reciprocals of these zeros for all \(j\). For every remaining \(s\), sample equality implies
+\(\langle \ell_j,z\rangle/s\in\Z\) for all \(j\), because each of the corresponding Fourier samples is nonzero and the translation acts by its phase factor. Thus \(z\in s\Lambda\). The excluded scales depend on \(K\) and \(\Lambda\), not on the competing body \(L\).
+\end{proof}
+
+A lattice translation is indeed invisible on its dual frequency lattice. Proposition~\ref{generic} allows arbitrarily sparse individual frequency grids after the body has been fixed, but does not give a single universal grid chosen before the body. The universally prescribed upper bounds and the sharp low-dimensional counts in Theorem~\ref{main} are the main results of this paper.
+
+\section*{AI use declaration}
+Generative AI systems made substantive contributions to the underlying research and the manuscript, including the rough-boundary cancellation argument, scale-independence and translation arguments, the three-dimensional facet Laplace-transform and mixed-area proof, literature and scope checks, and mathematical exposition. This version incorporates an internal AI-assisted proof and source audit. No external peer review or formal proof-assistant verification is claimed. It is supplied for author review; the author must verify the arguments and take responsibility for any subsequent submission.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Asipchuk}
+O. Asipchuk,
+\emph{Note on Robins' conjecture in dimension four and higher},
+Canad. Math. Bull. (2026), First View, 1--6.
+\href{https://doi.org/10.4153/S0008439526102148}{DOI:10.4153/S0008439526102148};
+\href{https://arxiv.org/abs/2509.26587v2}{arXiv:2509.26587v2}.
+
+\bibitem{AR}
+O. Asipchuk and S. Robins,
+\emph{Fourier sampling on a lattice},
+preprint, 2026.
+\href{https://arxiv.org/abs/2608.29217v2}{arXiv:2608.29217v2}.
+
+\bibitem{EG}
+L.~C. Evans and R.~F. Gariepy,
+\emph{Measure Theory and Fine Properties of Functions},
+revised ed., CRC Press, 2015.
+
+\bibitem{Robins}
+S. Robins,
+\emph{The integer point enumerator of one irrational translate of \(P\) is a complete invariant},
+preprint, 2026.
+\href{https://arxiv.org/abs/2608.19609v1}{arXiv:2608.19609v1}.
+
+\bibitem{Schneider}
+R. Schneider,
+\emph{Convex Bodies: The Brunn--Minkowski Theory},
+2nd expanded ed., Cambridge University Press, 2014.
+\end{thebibliography}
+\end{document}
+

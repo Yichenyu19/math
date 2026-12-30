@@ -1,0 +1,346 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Stationary binary lattice-halfspace one-dependent fields with deterministic tails and sharp coding-radius envelopes},pdfauthor={Zhen Wang},pdfsubject={Probability and ergodic theory}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\xor}{\mathop{\bigoplus}}
+\newcommand{\norm}[1]{\left\|#1\right\|_\infty}
+\title[Tail-deterministic binary fields]{Stationary binary lattice-halfspace one-dependent fields with deterministic tails and sharp coding-radius envelopes}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60G60, 60G10, 37A50}
+\keywords{Tail determinism, lattice-halfspace one-dependence, finitary factors of iid, coding radius}
+\begin{document}
+\begin{abstract}
+For every \(d\ge2\), we construct a stationary fair binary random field on \(\Z^d\) for which opposite coordinate halfspaces separated by a single missing slice are independent, yet the entire field is measurable, modulo null sets, with respect to its cofinite tail. This answers the binary form of Burton's question recorded as Question 10 in Bradley's 2005 survey. The construction is a finitary factor of a single fair binary iid field. More precisely, for any positive nonincreasing slowly varying function \(g\), such a factor with coding radius \(R\) satisfying \(\Prob(R>t)\le C t^{-d}g(t)\) exists if and only if \(\int_1^\infty g(t)\,dt/t=\infty\). Necessity follows from the known finite-coding-volume obstruction of Holroyd, Schramm and Wilson; sufficiency is obtained by reversible local slots, sparse marked parity relations, and exact cancellation on missing slices. The construction also gives the corresponding sharp exponent for independent coordinate-plane products.
+\end{abstract}
+\maketitle
+
+\section{Introduction and statement}
+
+For a field \(X=(X_v)_{v\in\Z^d}\), write
+\[
+ \mathcal T(X)=\bigcap_{B\subset\Z^d,\ B\ {\rm finite}}
+                    \sigma(X_v:v\notin B).
+\]
+Tail determinism means that every \(X_v\) is measurable modulo null sets with respect to \(\mathcal T(X)\). We say that \(X\) is lattice-halfspace one-dependent if, for every \(j\in\{1,\ldots,d\}\) and \(m\in\Z\),
+\begin{equation}\label{cuts}
+ \sigma(X_v:v_j<m)\quad\text{and}\quad
+ \sigma(X_v:v_j>m)
+ \quad\text{are independent}.
+\end{equation}
+Condition \eqref{cuts} does not assert independence for every pair of lattice sets at distance at least two.
+
+Bradley \cite{Bradley94} constructed a nondegenerate stationary field with these two properties. His Proposition~1 gives binary symbols without stationarity; the stationary construction in Section~3 uses infinitely many coordinates encoded in a real-valued symbol. Burton subsequently asked whether there is a finite-state, or even two-state, example in each dimension \(d\ge2\); see \cite[pp.~135--136, Question~10]{Bradley05}. The one-dimensional bilaterally deterministic mixing examples of \cite{BDS} involve different dependence conditions.
+
+A coding from iid labels \(U\) is a measurable translation-equivariant map \(X=\Phi(U)\). It is finitary if, almost surely, \(X_v\) is determined by a finite input neighborhood of \(v\). We use the sup-norm coding radius \(R_v\), with \(R=R_0\); determination is by a finite input cylinder, not just by agreement under one random coupling. A function \(g:[1,\infty)\to(0,\infty)\) is slowly varying when \(g(at)/g(t)\to1\) for each fixed \(a>0\).
+
+\begin{theorem}\label{main}
+Fix \(d\ge2\), and let \(g\) be positive, nonincreasing, and slowly varying. There exists a translation-equivariant finitary factor \(X\) of fair binary iid labels on \(\Z^d\), with all one-site marginals fair, satisfying \eqref{cuts}, tail determinism, and
+\begin{equation}\label{tailbound}
+ \Prob(R>t)\le C t^{-d}g(t),\qquad t\ge1,
+\end{equation}
+if and only if
+\begin{equation}\label{integral}
+ \int_1^\infty g(t)\,\frac{dt}{t}=\infty.
+\end{equation}
+In the positive case, the entropy per lattice site may be made arbitrarily close to \(\log 2\).
+\end{theorem}
+Thus, for example, \(g\equiv1\) gives the binary answer to Burton's question. There are codings with all positive moments smaller than \(d\), but no nondegenerate tail-deterministic finitary factor of iid on \(\Z^d\) has finite \(d\)-th coding moment. This last obstruction is known: \cite[Lemma~24]{HSW} proves that finite \(d\)-th coding moment implies triviality of the full tail. The sufficiency part of Theorem~\ref{main} supplies its sharp counterpart subject to the exact independence constraints \eqref{cuts}.
+
+The main difficulty is to put the positional information and the parity code in the same binary field, without transmitting hidden geometry between opposite halfspaces. We use local certificates which never read a certified free bit. The conditional law of those bits is product measure. Sparse relations then change just one of those bits apiece, making the certificates visible in the output. The relation support meets every coordinate slice through its enclosing box. A highest-level uncancelled pivot forces such a relation to disappear from every marginal omitting that slice.
+
+\section{Reversible slots}\label{slots}
+
+Write addition of bits in \(\F\), and let \(U_v\), \(v\in\Z^d\), be independent fair bits. For each signed coordinate vector \(\sigma=\pm e_j\), choose a transverse vector
+\[
+ \eta_\sigma=e_{j+1},\qquad e_{d+1}=e_1 .
+\]
+For a large even integer \(r\), set
+\[
+ S_\sigma=[-r,r]^d\cap\Z^d\cap\{x:\sigma\cdot x\ge0\}.
+\]
+For each \(\sigma\) we choose two binary words on \(S_\sigma\setminus\{0\}\), called the slot and flag words. A certificate of a specified type at \(i\) means that the translated word agrees with \(U\) on its domain. It never tests \(U_i\).
+
+\begin{lemma}\label{templates}
+The words can be chosen with the following properties.
+\begin{enumerate}
+\item Distinct certificate types at the same center disagree on a shared tested site.
+\item If \(i\ne j\) and the half-box of a candidate certificate at \(j\) contains \(i\), then the word of any type at \(i\) and the candidate word at \(j\) prescribe opposite bits at a common tested site other than \(i,j\).
+\item Each consecutive segment of \(\lfloor r/2\rfloor\) lattice points of the full transverse line \([-r,r]\eta_\sigma\) contains at least three zeros and three ones of the word, ignoring the untested center if present.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Choose the \(4d\) words independently at random, with independent fair letters. In the situation of (2), the radius-\(r\) transverse interval through \(i\) shares at least \(r+1\) sites with the candidate half-box at \(j\): along each coordinate such a box is an integer interval of width at least \(r+1\), and it contains \(i\). After deleting the centers, there are at least \(r-1\) comparisons. For two different word types these comparisons are disjoint pairs of independent letters, since translation gives a matching between their domains. For the same type at two distinct centers, the equality comparisons are edges of a finite forest of paths, each edge having the same nonzero displacement up to sign. The probability that all comparisons agree is at most \(2^{-(r-1)}\) in either case. At one center, distinct words likewise have a shared transverse interval, and the same bound applies. There are only \(O_d(r^d)\) possible relative offsets and finitely many type pairs. For (3), a segment uses at least \(\lfloor r/2\rfloor-1\) fair letters; the probability of having fewer than three of one bit is exponentially small in \(r\), even after a union bound over all segments and types. For sufficiently large \(r\) the total failure probability is less than one.
+\end{proof}
+
+Fix these deterministic words. Let \(K\) be the set of successful slot centers, with the unique orientation at each such center, and let \(H\) be the configuration obtained from \(U\) by putting a star at every site of \(K\). The following observation ensures that the slot data are recoverable without displaying an extra bit.
+
+\begin{lemma}\label{skeleton}
+Every certificate decision, including every flag decision, and the configuration \(H\) are invariant under arbitrary changes of the bits in \(K\). Conditional on \(H\), the original bits at its starred sites form a family of independent fair bits.
+\end{lemma}
+
+\begin{proof}
+No successful certificate can test another successful slot center, by Lemma~\ref{templates}(2). Hence all successful certificates remain successful after any changes on \(K\). A failed certificate which tests no slot is unchanged. If it tests a slot, it disagrees with the successful certificate at that slot at a shared site which the latter reads, and hence at a site outside \(K\). It therefore stays false. This proves invariance, including simultaneous changes at infinitely many slots, and shows that \(H\) determines all certificates.
+
+For any deterministic finite set \(A\), on the event \(A\subset K\), flipping any subset of the bits of \(A\) preserves this event, \(H\), and the iid product measure. Testing against arbitrary \(H\)-measurable events supported on \(A\subset K\) shows conditional uniformity of each pattern on \(A\). The countably many such finite-dimensional identities give the asserted conditional product law on the random star set.
+\end{proof}
+
+Let \(M=4r+10\). For a slot at \(i\) of orientation \(\sigma\), test flags of that same orientation at \(i+mM\eta_\sigma\) for \(m=1,2,\ldots\). These tests read pairwise disjoint words, disjoint also from the initial slot word. Their success probability is the constant
+\[
+ q=2^{-(|S_\sigma|-1)}\in(0,1),
+\]
+independent of orientation. Define the birth \(b(i)\) of this slot to be the first successful index \(m\), and its category \(a(i)\in\{0,\ldots,127\}\) to be the seven successive flag indicators after that success, interpreted as a binary integer. Set \(b(i)=0\) at nonslots. Almost surely flags occur infinitely often along every relevant arithmetic progression, in both directions. All these labels are functions of \(H\); the event specifying a slot's orientation, birth \(k\) and category reads only the oriented half-box and its transverse translates up to \(M(k+7)\eta_\sigma\). It has probability bounded below by \(c(1-q)^k\) for a fixed \(c>0\). The probability
+\begin{equation}\label{ak}
+ A_k=\Prob(i\text{ is a slot of type }+e_1,\
+                   b(i)=k,\ a(i)=127)
+\end{equation}
+is \(q^9(1-q)^{k-1}\). Here there is one slot test, one first successful flag, and seven further successes. The constants in what follows may depend on \(d,r\) and \(g\).
+
+\section{Tunable markers and isolated centers}\label{markers}
+
+Assume \eqref{integral}. Multiplying \(g\) by a constant if necessary, assume \(g\le1\). We choose scales
+\[
+ L_k=D^{k+J},\qquad k=1,2,\ldots,
+\]
+where the integer \(D\) is sufficiently large and \(J\) will be increased to make all size comparisons valid. The constant \(D\) is chosen large enough in particular that \(D(1-q)>1\).
+
+Fix an integer \(h\ge2r+1\) and let
+\[
+ T_t=\{0,\ldots,t\}\times\{-h,\ldots,h\}^{d-1},
+ \qquad b_0=(2h+1)^{d-1}.
+\]
+A marker word on \(T_t\) has ones on the two end faces \(x_1=0,t\) and zeros on all other sites. Its probability is \(p(t)=2^{-b_0(t+1)}\). At a possible center \(c\), put the marker at \(c+(r+1)e_1+T_t\). This marker is disjoint from the whole qualification test in \eqref{ak}, whose half-box and transverse flag translates have first coordinate between \(c_1\) and \(c_1+r\). Thus the two tests are independent under the raw iid law.
+
+A successful marker cannot contain a slot. Indeed, as long as \(t\ge2r+1\), the transverse line of a slot in the marker would share at least \(r+1\) consecutive sites with the marker box. On this line the marker is constant or has at most two ones. This contradicts the mixed segment of Lemma~\ref{templates}(3), whose tested bits survive every change of slots. Thus marker decisions, including failed ones, are invariant under all changes on \(K\).
+
+For any two distinct translated copies of a fixed marker, their joint success probability is either zero or at most \(p(t)2^{-t}\). To see this, if their displacement has a nonzero transverse component, the finite transverse lattice box loses an entire fiber, containing \(t+1\) sites; agreement on at least that many fresh prescribed bits is required. If the displacement is \(me_1\) with \(0<|m|<t\), the entering end face conflicts with the interior zeros. For \(|m|\ge t\) at least \(t\) sites are fresh. This bound includes disjoint supports.
+
+Choose a small constant \(\varepsilon>0\). By increasing \(D,J\), we can take integers \(t_k\ge2r+1\) such that \(p_k=p(t_k)\) satisfies
+\begin{equation}\label{tune}
+ 2^{-b_0}\varepsilon\,g(2L_k)
+       \le L_k^d A_k p_k\le \varepsilon\,g(2L_k).
+\end{equation}
+Explicitly, take
+\[
+ t_k=\left\lceil
+ \frac{d\log_2 L_k+\log_2 A_k-\log_2(\varepsilon g(2L_k))}{b_0}
+ \right\rceil-1.
+\]
+Since \(\log g(t)=o(\log t)\) by slow variation, \(t_k=O(k+J)\) for the fixed choices of parameters. This consequence also follows directly from monotonicity and the convergence \(g(2t)/g(t)\to1\), by iterating on dyadic intervals. Choose \(D\) large enough that \(t_k-\log_2(1/A_k)\) grows at least linearly in \(k\). This is possible from \eqref{ak} and the formula for \(t_k\). In particular
+\begin{equation}\label{neglig}
+ (k+J)^d\,2^{-t_k}/A_k=o(1)\quad(k\to\infty).
+\end{equation}
+
+At level \(k\), a \emph{candidate} \(c\) passes both the qualification test \eqref{ak} and the marker test with \(t=t_k\). Its probability is \(A_kp_k\). Put \(L=L_k\), \(R_*= \lfloor L/10\rfloor\), and call it isolated if there is no other candidate at sup distance at most \(R_*\). All candidate checks have raw footprint in a ball of radius \(O(k+J)\), so the isolation check uses only data within
+\[
+ Q_c=c+[-L,L]^d\cap\Z^d
+\]
+for large enough \(J\).
+
+\begin{lemma}\label{isolation}
+For all sufficiently large \(k\), conditional on \(c\) being a candidate, its probability of isolation is at least \(3/4\).
+\end{lemma}
+\begin{proof}
+For every distinct nearby candidate \(c'\) whose raw footprint can overlap that of \(c\), the joint marker bound gives
+\[
+ \Prob(c'\text{ candidate}\mid c\text{ candidate})
+     \le 2^{-t_k}/A_k.
+\]
+There are \(O((k+J)^d)\) such centers, and their sum is \(o(1)\) by \eqref{neglig}. At all other centers the candidate tests are independent. By \eqref{tune} and \(g\le1\), the sum of their conditional probabilities within radius \(R_*\) is at most \(C_d\varepsilon\). Choose \(\varepsilon\) sufficiently small. The union bound proves the lemma.
+\end{proof}
+
+\section{Parity boxes and the coding}\label{construction}
+
+Fix an integer \(k\) and use \(L=L_k,\ W=\lfloor L/100\rfloor\), and \(H_k=M(k+10)+2r\). For each coordinate \(j\) write \(j'=j+1\) cyclically. Partition the integer interval \([-L,L]\) into \(127\) consecutive intervals of sizes differing by at most one, labeled \(0,\ldots,126\). For an isolated center \(c\), form a tube for the \(j\)-th coordinate as follows: a site \(v=c+z\) belongs to the tube when
+\[
+ -L\le z_j\le L,\qquad
+ L-H_k-W\le z_{j'}\le L-H_k,\qquad
+ |z_\ell|\le W\quad(\ell\notin\{j,j'\}).
+\]
+Retain in this tube just the slots having birth \(k\), category equal to the label of the interval containing \(z_j\), and orientation \(+e_j\) if \(z_j\le0\), \(-e_j\) otherwise. Call \(c\) accepted when every \(j\)-coordinate slice of \(Q_c\) contains at least one retained slot from the \(j\)-tube. Let \(P_c\) be the union of all retained slots together with \(c\) itself.
+
+Here and below increase \(J\) so that \(H_k\ll L\) uniformly, and choose \(D\ge100\). All certificate and flag reads for a retained slot lie in \(Q_c\): the half-box points inward in coordinate \(j\) at either extreme, the transverse flag translations move in direction \(e_{j'}\) within the chosen margin, and all remaining coordinates have ample margin. Categories of shell slots exclude \(127\), whereas the accepted center has category \(127\). All shell slots lie outside the central cube
+\[
+ C_c=c+[-\lfloor L/2\rfloor,\lfloor L/2\rfloor]^d\cap\Z^d .
+\]
+
+\begin{lemma}\label{disjoint}
+The sets \(P_c\), over all accepted centers at all levels, are pairwise disjoint. Each consists of at least two slots of birth \(k\), and meets every coordinate slice intersecting \(Q_c\).
+\end{lemma}
+
+\begin{proof}
+Different levels have different births. At the same level, a common shell slot of distinct accepted centers has a unique orientation and a unique category. Its position relative to each center must belong to the same short tube segment, whose sup diameter is bounded by
+\[
+ \max\{\lceil(2L+1)/127\rceil,\,2W+1\}<R_*.
+\]
+The centers would be at distance less than \(R_*\), impossible for isolated candidates. Center slots of category \(127\) cannot be shell slots; distinct centers are distinct sites. The coverage and cardinality properties follow from acceptance, since in particular each slice of any fixed coordinate has its own retained slot.
+\end{proof}
+
+For any fixed center and specified tube slice, fix the remaining coordinates besides \(j'\) at zero (relative to the center). Choose \(c_1 W/(k+1)\) or more integer sites in its minor direction separated by at least \(2M(k+10)+4r\), with \(c_1>0\) constant. Each has a qualification test of one fixed orientation, birth and category using disjoint raw words. Hence the probability a particular slice lacks a retained slot is at most
+\begin{equation}\label{coverage}
+ \exp\{-c_2 L(1-q)^k/(k+1)\}.
+\end{equation}
+This bound is unconditional; it does not require independence from a center's candidate event. The union of such failures over \(O(L^d)\) specified centers and \(O_d(L)\) slices has probability \(o(g(2L)/(k+1)^d)\), because \(D(1-q)>1\) and \(\log g(2L)=o(k)\).
+
+By \eqref{integral}, \(\sum_k g(2L_k)=\infty\); indeed the integral between consecutive scales is bounded above and below using monotonicity. Choose nondecreasing positive integers \(N_k\to\infty\), with \(N_k\le k+1\), so slowly that
+\begin{equation}\label{residue}
+ \sum_{k=1}^\infty \frac{g(2L_k)}{N_k^d}=\infty .
+\end{equation}
+For example, divide the sum into consecutive finite blocks of weight at least one. On the \(j\)-th block use \(\max(1,\lfloor j^{1/(2d)}\rfloor)\). Then the weighted sum dominates a divergent constant multiple of \(\sum_j j^{-1/2}\).
+At each accepted center \(c\) of birth \(k\) impose the equation in \(\F\)
+\begin{equation}\label{parity}
+ \xor_{v\in P_c} X_v=
+ \xor_{\substack{v\in C_c,\ v\equiv c\pmod{N_k}\\ b(v)<k}} X_v,
+\end{equation}
+where congruences are componentwise. All its geometry, coefficients and support are decided from raw bits inside \(Q_c\). For the predicate \(b(v)<k\), test the slot types at \(v\), and if necessary check only the first \(k-1\) flag positions. This is a bounded local test at central sites. The target uses only smaller births, including zero for nonslots.
+
+Set \(X_v=U_v\) except at accepted centers. At a center \(c\), determine \(X_c\) from \eqref{parity}. This specifies a map by induction on birth, simultaneously at all accepted centers of each level. There is no conflict by Lemma~\ref{disjoint}; only the one center bit in each group is modified. All geometry remains unchanged by Lemma~\ref{skeleton}. In particular the stars, labels, and all marker, candidate and isolated-center decisions can be recovered from \(X\).
+
+The coding is translation-equivariant. Each site is decided by a finite input cylinder almost surely. In fact a site need only check if it is a slot with orientation \(+e_1\); if so its birth and category determine whether it could be an accepted center. A noncandidate returns its raw bit after its label and marker checks. A candidate has a finite box in which to check acceptance and the target predicates of \eqref{parity}. If accepted, every shell pivot is a raw bit, and each requested target output has smaller birth; the finite recursion therefore terminates. This local algorithm also establishes finite-cylinder determination. On the null configurations where some required first flag never occurs, the site algorithm may be given a default value when it fails to terminate; every terminating evaluation is unchanged under alterations outside its read cylinder.
+
+Conditional on \(H\) and all bits of smaller births, the vector of bits in each group \(P_c\) is uniform on the parity class in \eqref{parity}. All the other birth-\(k\) slot bits remain independent fair bits. This follows because each center's original bit is unused, and the remaining bits are conditionally independent by Lemma~\ref{skeleton}; the new center bit is the unique completion of the parity constraint. Since each group contains at least two slots, each slot output is conditionally fair given \(H\). At nonslots \(X_v=U_v\). Consequently \(\Prob(X_v=1)=1/2\), using the same conditional expectation as for \(U_v\).
+
+\section{Exact independence across missing slices}\label{independence}
+
+Fix a skeleton \(H\) from the full-measure domain. Regard each parity relation \eqref{parity} as an affine linear equation on the slot bits, with nonslot bits substituted from \(H\).
+For any finite subset \(F\) of slot sites the conditional expectation of
+\[
+ (-1)^{\xor_{v\in F} X_v}
+\]
+vanishes unless a finite sum of the affine parity relations has exactly \(F\) as its slot support, in which case the expectation is the sign of that sum's constant. To prove the criterion, examine the slots of highest birth in \(F\). A requested free bit, or a nonempty proper subset of a parity group, gives conditional expectation zero. If every requested group is included in full, replace each group's parity by its prescribed lower-birth target, including its nonslot constant. Descend through finitely many births, using only finitely many equations at each step. The same argument proves uniqueness of a finite representation: in any nonempty finite sum of relations, a largest-level relation has a surviving pivot, because its same-level pivot groups are disjoint and all targets have smaller birth.
+
+Fix the missing slice \(D_0=\{v:v_j=m\}\), and suppose a finite character supported off \(D_0\) has a representing sum of equations. If any equation in the sum has \(Q_c\cap D_0\ne\varnothing\), choose one at the largest such level. Its pivot on \(D_0\) exists by Lemma~\ref{disjoint}, has that exact birth, and cannot cancel with other same-level pivots or lower-level variables. Higher-level boxes in the sum are disjoint from \(D_0\), and use no variable on it. This is a contradiction. Therefore no representing sum for the character uses a box meeting \(D_0\).
+
+Delete all equations whose boxes meet \(D_0\) and define the same triangular coding with the remaining equations, leaving all free bits raw. Conditional on \(H\), its marginal off \(D_0\) equals that of the original field. Indeed the character criterion applies to the deletion scheme as well, and every representing sum for a character off the slice survives deletion, with the same constant; conversely a representation after deletion is a representation before deletion. Multiplying by the fixed signs of nonslot bits does not change this conclusion. Equality of all finite Walsh moments gives equality of the conditional marginal laws, including their countably infinite extension.
+
+Finally, this deleted scheme, \emph{without conditioning on \(H\)}, can be implemented separately in each of the two open halfspaces using only the raw iid bits of that halfspace. A retained box lies entirely on one side, and every decision for its existence, its coefficients, and its variables is readable inside it. At a possible center only levels with a box contained on that side are eligible, a finite list at any given center. The recursive formula uses only that side's inputs, with all free bits raw. Conditional on \(H\), computing in this way gives precisely the deletion law already considered by the conditional product property of the raw slot bits. The unconditional outputs of the two side algorithms are independent, since they use disjoint iid labels. Their joint law agrees with the original marginal off \(D_0\). This proves \eqref{cuts}. In particular the argument does not assume independence of the skeleton on the two sides, which need not hold.
+
+\section{Decoding finite erasures}\label{decoding}
+
+Fix a finite set \(B\subset\Z^d\) and a site \(u\in B\). At level \(k\) search the deterministic region
+\[
+ \mathcal D_k=
+ \left\{c\in\Z^d:\begin{array}{l}
+ L_k/4\le c_1\le L_k/3,\\
+ 0\le c_\ell\le L_k/100\ (2\le\ell\le d),\\
+ c\equiv u\pmod{N_k}
+ \end{array}\right\}.
+\]
+For large \(k\), its cardinality is comparable to \(L_k^d/N_k^d\), and \(C_c\) contains \(B\) for every such \(c\). The marker, isolation and tube-coverage tests for all these centers use only raw bits in the deterministic annulus
+\[
+ \{v:L_k/9\le\norm{v}\le 2L_k\}.
+\]
+Indeed candidate/isolation tests are within \(R_*+O(k+J)\) of the center, and any tube is near the positive extreme of one coordinate even after the shift by \(c\). This annulus lies outside \(B\) for large \(k\). The annuli are pairwise disjoint when \(D\ge100\).
+
+Let \(Z_k\) be the number of candidates in \(\mathcal D_k\), and \(I_k\) the number of isolated candidates there. By \eqref{tune},
+\[
+ \mu_k=\E Z_k\asymp g(2L_k)/N_k^d,\qquad
+ \E I_k\ge 3\mu_k/4
+\]
+for large \(k\). Independence of disjoint candidate footprints and the nearby conditional bound of Lemma~\ref{isolation} give
+\[
+ \E Z_k^2\le(1+o(1))\mu_k+\mu_k^2.
+\]
+Since \(g\le1\), the Cauchy--Schwarz inequality implies \(\Prob(I_k>0)\ge c_3\mu_k\). By \eqref{coverage} and \(N_k\le k+1\), the probability that some searched center fails tube coverage is \(o(\mu_k)\). It follows that
+\begin{equation}\label{success}
+ \Prob(\exists\text{ accepted }c\in\mathcal D_k)
+      \ge c_4\,g(2L_k)/N_k^d .
+\end{equation}
+No independence between competing centers at a given level is needed. The events in \eqref{success} at distinct sufficiently large levels depend on disjoint raw annuli and are independent. By \eqref{residue} and the second Borel--Cantelli lemma there are infinitely many successes almost surely. These trials are observable from \(X\) in the same annuli, because all their decisions are invariant under slot changes.
+
+One more point is needed: the predicate \(b(v)<k\) for every target in a large central box must be identifiable despite the missing set \(B\), including targets whose own slot status cannot be read.
+
+Let \(B^+=B+([-r,r]^d\cap\Z^d)\). Outside \(B^+\) every slot certificate of every orientation is visible from \(X\) off \(B\). For a fixed orientation, a missing flag test can occur only at a center within \(B^+\), hence on one of finitely many lines of the form \(i+M\Z\eta_\sigma\) that meet \(B^+\). On each such progression select visible successful flags before and after the finite interval meeting \(B^+\), at positions whose words avoid \(B\). They exist almost surely by the disjoint iid tests and Lemma~\ref{skeleton}. Any forward test of the first \(k-1\) flags that reaches the possibly missing interval either includes the earlier visible flag, or starts within the bounded interval between the chosen flags and includes the later one once \(k\) exceeds that span plus two. All tests not affected by \(B\) give their exact answers. At the finitely many sites within \(B^+\), choose a visible future successful flag for each possible orientation; beyond another finite bound their birth is smaller than \(k\), whether they are slots of an unknown orientation or nonslots. Taking the maximum of these finitely many exterior-observable bounds yields an exterior-measurable threshold \(k_B\). For every \(k\ge k_B\), the low-birth predicate for all sites in the growing target region can be read from \(X\) off \(B\).
+
+Choose a successful level \(k\) above this threshold, large enough that \(N_k\) exceeds the coordinate diameter of \(B\), \(B\) is inside the central cube for the searched center, and the pivot and trial data lie outside \(B\). Such a level exists almost surely. Choose any accepted congruent center, for example the first in lexicographic order. In \eqref{parity} there is now only one unknown: the bit \(X_u\), whose birth is genuinely smaller than \(k\) by the threshold property on \(B^+\). All other members of \(B\) have different componentwise residues; all visible target bits and the entire pivot parity can be read outside \(B\). Therefore \eqref{parity} recovers \(X_u\). This defines a measurable decoder from the exterior output. More formally, the deterministic starting level for the annular tests is chosen from \(B\) and the construction parameters, and the visible flags supply \(k_B\) from the exterior; searching above both bounds terminates almost surely. On the null failures assign a fixed default bit.
+
+There are countably many finite \(B\) and sites \(u\), so all decoders are valid simultaneously on a full-measure event. It remains to pass from the completed exterior fields to the actual tail intersection. For a given coordinate event, choose a representative in each decreasing exterior sigma-field of a sequence of expanding finite balls exhausting \(\Z^d\). Their \(\liminf\) is in every one of these raw exterior sigma-fields and equals the event almost surely. Thus \(X\) is measurable modulo null sets with respect to \(\mathcal T(X)\), as required.
+
+\section{The coding-radius envelope and optimality}\label{radius}
+
+With \(J\) chosen sufficiently large in advance, the local qualification, label and marker checks at level \(k\) use radius at most \(C(k+J)\le L_k/100\), for a constant \(C\). All candidate acceptance and support computations are inside \(Q_c\). For an accepted center of birth \(k\), every lower-birth target lies within \(L_k/2\) of that center. Inductively all evaluations at births \(j<k\) require radius at most \(2L_j\) about their own sites (nonslot and noncenter checks have the smaller local bounds). As \(D\ge100\),
+\[
+ L_k/2+2L_{k-1}\le2L_k.
+\]
+The induction begins with the finite local checks of nonslots and level one. Consequently a candidate of birth \(k\) can be evaluated within radius \(2L_k\). Sites which are not candidates need only the local label and marker checks, whose radius has an exponential tail by the geometric distribution of the flag waiting time. This gives, using \eqref{tune},
+\begin{align*}
+ \Prob(R>t)
+ &\le C_5 e^{-c_5t}+\sum_{k:2L_k>t} A_kp_k\\
+ &\le C_5 e^{-c_5t}+C_6 t^{-d}g(t).
+\end{align*}
+Here \(g(2L_k)\le g(t)\) and the scales are geometric. The positive slowly varying \(g\) has a polynomial lower bound for large \(t\), so the exponential term is absorbed into the second term (enlarging the constant for bounded \(t\ge1\)). This proves \eqref{tailbound}. Only accepted centers can be changed, and the probability of a change at any site is at most \(\sum_k A_kp_k\), which tends to zero as \(J\to\infty\). Let this upper bound be \(\delta<1/2\), and write \(h_{\rm bin}\) for binary entropy in nats. For every finite set \(F\),
+\[
+ H(X_F)\ge H(U_F)-H(U_F\mid X_F)
+        \ge |F|(\log2-h_{\rm bin}(\delta)).
+\]
+The last inequality follows by using the coordinatewise binary error vector and subadditivity of entropy. Dividing by volume along expanding boxes proves the entropy assertion.
+
+If \eqref{integral} fails, then \eqref{tailbound} implies
+\[
+ \E R^d=d\int_0^\infty t^{d-1}\Prob(R>t)\,dt<\infty.
+\]
+By \cite[Lemma~24]{HSW}, the output tail is trivial, contradicting the fairness and tail determinism. This proves necessity and completes Theorem~\ref{main}. In particular \eqref{tailbound} with \(g\equiv1\) implies \(\E R^p<\infty\) for every \(0<p<d\), while \(\E R^d=\infty\).
+
+\section{Independent coordinate-plane products}\label{leaves}
+
+Independent copies of the construction on parallel coordinate sublattices give the following refinement. It concerns a specified product structure, not a classification of arbitrary families of cut directions.
+
+\begin{corollary}\label{planes}
+Let \(2\le s\le d\). Among fair binary, tail-deterministic, lattice-halfspace one-dependent fields on \(\Z^d\) which are independent products over the parallel \(s\)-dimensional coordinate leaves \(\Z^s\times\{w\}\), \(w\in\Z^{d-s}\), there exists a finitary factor of fair binary iid with
+\(\Prob(R>t)\le C t^{-s}g(t)\) if and only if \eqref{integral} holds. The necessity allows codings that read raw labels from the entire ambient lattice, not just from their own leaves.
+\end{corollary}
+\begin{proof}
+For sufficiency apply Theorem~\ref{main} on each leaf, using only its own iid inputs. The maps commute with every translation of the ambient lattice. Cuts within the first \(s\) coordinates are independent on each leaf and across leaves; all remaining coordinate cuts separate whole independent leaves. Each finite erasure can be decoded leafwise. The sup-norm radius in the ambient lattice is the same as the intrinsic radius.
+
+For necessity, let \(L\) be a fixed leaf. Full tail determinism and independence of the other leaves imply recovery within \(L\) alone from its cofinite output. Indeed, for a finite \(F\subset L\), the conditional expectation of a bounded function of \(X_L\) given \(\sigma(X_{L\setminus F})\vee\sigma(X_{\Z^d\setminus L})\) equals that given \(\sigma(X_{L\setminus F})\); test first against products and then use a monotone class. This gives the assertion for a coordinate variable because full tail determinism makes it measurable modulo null sets in the joined field. Taking countable intersections handles all finite \(F\).
+
+Suppose an ambient finitary coding from iid has \(\E R^s<\infty\). Resample its inputs in any deterministic finite set \(A\) using independent fresh labels. The number of sites in \(L\) whose coding ball can meet \(A\) has finite expectation: by stationarity, for each \(a\in A\),
+\[
+ \sum_{v\in L}\Prob(R_v\ge\norm{v-a})
+   \le C_s\,\E (R+1)^s<\infty,
+\]
+from the rank-\(s\) lattice ball bound. Thus only finitely many outputs in \(L\) can change under this resampling, almost surely. Both inputs have the same iid law, hence their outputs satisfy the same cofinite decoders on a common almost-sure event. Whenever their leaf outputs differ in finitely many places, the decoder using the complement of that finite set forces equality also at its points. The recovery property holds simultaneously for all finite sets, so the possible random choice of changed sites is harmless. Thus every \(X_v\) in the leaf is unchanged by resampling any finite input set.
+
+To see the contradiction, conditional on the raw inputs outside a finite \(A\), the two copies of \(X_v\) in this resampling are independent and equal almost surely; their conditional probability of being one is necessarily zero or one. Hence \(X_v\) is measurable modulo null sets with respect to the exterior raw labels for every finite \(A\). The \(\liminf\) representative argument of Section~\ref{decoding} and the iid tail zero-one law now imply that \(X_v\) is almost surely constant. This contradicts its fair law. Therefore \(\E R^s=\infty\), excluding integrable \(g\) in the claimed envelope. This is the leaf version of the finite coding-volume obstruction of \cite{HSW}.
+\end{proof}
+
+\section*{AI use declaration}
+Generative AI systems made substantive contributions to the research underlying this manuscript, including the binary reversible-slot and parity-shell construction, the quantitative marker and coding-radius argument, mathematical proof development, literature checking, and drafting and revision. The present manuscript incorporates an internal AI-assisted proof audit and narrows the statements to the arguments provided here. No independent external peer review or formal proof verification is claimed. The manuscript is supplied for author review; the author must check the proofs and take responsibility for any subsequent submission.
+
+\begin{thebibliography}{9}
+\bibitem{Bradley94}
+R. C. Bradley, \emph{On regularity conditions for random fields},
+Proc. Amer. Math. Soc. \textbf{121} (1994), 593--598.
+\href{https://doi.org/10.1090/S0002-9939-1994-1219721-3}{DOI:10.1090/S0002-9939-1994-1219721-3}.
+
+\bibitem{Bradley05}
+R. C. Bradley, \emph{Basic properties of strong mixing conditions. A survey and some open questions},
+Probab. Surv. \textbf{2} (2005), 107--144.
+\href{https://doi.org/10.1214/154957805100000104}{DOI:10.1214/154957805100000104};
+\href{https://arxiv.org/abs/math/0511078}{arXiv:math/0511078}.
+
+\bibitem{BDS}
+R. M. Burton, M. Denker and M. Smorodinsky,\newline
+\emph{Finite state bilaterally deterministic strongly mixing processes},
+Israel J. Math. \textbf{95} (1996), 115--133.
+\href{https://doi.org/10.1007/BF02761036}{DOI:10.1007/BF02761036}.
+
+\bibitem{HSW}
+A. E. Holroyd, O. Schramm and D. B. Wilson,
+\emph{Finitary coloring},
+Ann. Probab. \textbf{45} (2017), 2867--2898.
+\href{https://doi.org/10.1214/16-AOP1127}{DOI:10.1214/16-AOP1127};
+\href{https://arxiv.org/abs/1412.2725}{arXiv:1412.2725}.
+\end{thebibliography}
+\end{document}

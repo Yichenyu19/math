@@ -1,0 +1,488 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\title[Spearman-footrule Metropolis and equilibrium]{Slow mixing, sparse cold cutoff, and equilibrium spectra for the Spearman-footrule Mallows model}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\linebreak Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J10, 60B15, 60F05, 05A05}
+\keywords{Mallows model, Metropolis algorithm, footrule, mixing time, cut loads, Jacobi matrices}
+\begin{document}
+\begin{abstract}
+We study random-transposition Metropolis dynamics for the Mallows law weighted by the unnormalized Spearman footrule. At every fixed inverse temperature, the mixing time from the identity is at least of quadratic order in the permutation size. This refutes the conjectured order $n\log n$ for the explicitly named footrule metric in Diaconis and Saloff-Coste's 1995--1998 question. A cut-load drift estimate also gives uniform temperature-dependent lower bounds. In a separate sparse low-temperature regime an adjacent-transposition gas provides exact Poisson and Gaussian identity-start profiles, and a worst-start cutoff at $(n^2/2)\log n$ with an $O(n^2)$ window. Finally, building on the known weighted Motzkin enumeration, two compact Jacobi matrices describe equilibrium, marked-edge survival, displacement extremes, and a small-temperature-parameter oscillator asymptotic. The equilibrium results concern the fixed-parameter infinite-volume limit followed by weakening the parameter, and do not provide a fixed-temperature mixing upper bound.
+\end{abstract}
+\maketitle
+
+\section{Model and results}
+
+For a permutation $\sigma\in S_n$ set
+\[
+ D(\sigma)=\sum_{i=1}^n|\sigma(i)-i|,\quad
+ S(\sigma)=D(\sigma)/2,\quad
+ \pi_{n,\beta}(\sigma)=Z_n^{-1}\exp(-\beta D(\sigma)).
+\]
+We write $q=e^{-2\beta}$ and $\epsilon=-\log q=2\beta$; the weight is then $q^{S(\sigma)}$. One step of the discrete-time chain selects two positions independently and uniformly, swaps their contents with probability $\min(1,e^{-\beta\Delta D})$, and otherwise holds. Equal positions also give a hold. By symmetry of proposals this chain is reversible for $\pi_{n,\beta}$. Selecting two labels instead has exactly the same kernel. Write $P$ for the transition matrix, $d_x(s)=\|P^s(x,\cdot)-\pi_{n,\beta}\|_{\TV}$ for total variation, and $t_{\rm mix}(a)=\min\{s:\max_x d_x(s)\leq a\}$.
+
+Diaconis--Saloff-Coste \cite{DSC95,DSC98} ask about Metropolis with random transpositions and Mallows weights $\theta^{d(\sigma,\sigma_0)}$. In particular, \cite[Section~2.1, equation (2.2b) and Remark~3, pp.~21--22]{DSC98} explicitly names the unnormalized footrule and conjectures that order $n\log n$ steps are necessary and sufficient for reasonable metrics; the preceding Cayley-distance result uses fixed $0<\theta<1$ and identity start. The question is reiterated in \cite[Section~5.4]{D98}. We take $\theta=e^{-\beta}$ and $\sigma_0=\id$ (other centers are equivalent by relabeling). This is not the moving parameter $\beta=\theta/n$ studied in Zhong's Metropolis lower bound \cite[Theorem~3.7]{Z1}, nor his hit-and-run chain.
+
+\begin{theorem}\label{thm:slow}
+For each fixed $\beta>0$, $d_{\id}(s)\geq1/2$ for all $s\leq c_\beta n^2$, for all sufficiently large $n$. In particular the proposed $O(n\log n)$ rate fails even from the identity.
+
+There is an absolute $c>0$ such that, for $0<\beta\leq1$ and $\beta n\geq1$, the same separation holds for $s\leq c\beta n^2$ for all sufficiently large $n$. For $\beta\geq1$ the worst-start mixing time satisfies $t_{\rm mix}(1/4)\geq c n^2$ uniformly in $\beta$ and large $n$. The identity-start lower bound of order $n^2$ is uniform in the latter regime when $n e^{-2\beta}$ is bounded below by a sufficiently large absolute constant.
+
+If $\beta=\beta_n\to0$, then the identity-start mixing time at threshold $1/4$ is also at least of order
+$n\log\min(n,1/\beta_n)$.
+\end{theorem}
+
+The next theorem concerns a distinct regime with $\beta$ growing. Denote $\lambda_n=nq$ and let $\Phi$ be the standard normal distribution function.
+\begin{theorem}\label{thm:cold}
+\begin{enumerate}
+\item If $\lambda_n\to\lambda\in(0,\infty)$, then
+\[
+ d_{\id}(\lfloor tn^2\rfloor)\longrightarrow
+ \|\Pois(\lambda(1-e^{-2t}))-\Pois(\lambda)\|_{\TV}
+\]
+uniformly for $t$ in compact subsets of $[0,\infty)$.
+\item If $\lambda_n\to\infty$ and $\lambda_n^2\log\lambda_n/n\to0$, then for each $c\in\R$,
+\[
+ d_{\id}\!\left(\left\lfloor n^2
+     (\tfrac14\log\lambda_n+c)\right\rfloor\right)
+   \longrightarrow 2\Phi(e^{-2c}/2)-1.
+\]
+\item If $\lambda_n\to\lambda\in(0,\infty)$, then for every $a\in(0,1)$,
+\[
+ t_{\rm mix}(a)=\tfrac12 n^2\log n+O_{\lambda,a}(n^2).
+\]
+Thus the worst-start cutoff occurs on a longer scale than the identity-start profile in (1).
+\end{enumerate}
+\end{theorem}
+
+We also prove static equilibrium results in Sections 5--9. To state them define two Jacobi matrices, for fixed $q\in(0,1)$:
+\begin{align}
+ J_{rr}&=(2r+1)q^r,& J_{r,r+1}&=(r+1)q^{r+1/2}
+          &&(r\geq0),\\
+ J^\sharp_{rr}&=2rq^r,& J^\sharp_{r,r+1}&=\sqrt{r(r+1)}q^{r+1/2}
+          &&(r\geq1).
+\end{align}
+The matrices are symmetric with other entries zero. Let $\Lambda,\Lambda_\sharp$ be their respective largest eigenvalues; $\Lambda_+$ denotes the largest eigenvalue of the restriction of $J$ to $r\geq1$.
+\begin{theorem}\label{thm:static}
+For fixed $q=e^{-\epsilon}\in(0,1)$, there is a unit positive top eigenvector $v$ of $J$, and
+\[
+ Z_n=(J^n)_{00}=\Lambda^n(v_0^2+O(\gamma^n))
+\]
+for some $\gamma<1$. The two-sided bulk permutation is stationary and regenerative at zero cut loads. Its cut chain has kernel $K_{rs}=J_{rs}v_s/(\Lambda v_r)$ with invariant distribution $v_r^2$. Finite-volume labeled windows converge to this law away from the boundaries. Excursion lengths have exponential tails, and the largest indecomposable interval length divided by $\log n$ converges in probability to $1/\log(\Lambda/\Lambda_+)$.
+
+Writing $h_k=\#\{i\leq k:\sigma(i)>k\}$, as $n\to\infty$,
+\begin{align*}
+ \frac{\max_k h_k}{\sqrt{\log n/\epsilon}}&\longrightarrow1,\
+ \frac{\max_i|\sigma(i)-i|}{\log n}&\longrightarrow
+      \frac1{\log(\Lambda/\Lambda_\sharp)}
+\end{align*}
+in probability. The one-point bulk positive displacement tail is asymptotic to
+$C(q)(\Lambda_\sharp/\Lambda)^L$ at distance $L\to\infty$, with $C(q)>0$. Furthermore $\log\Lambda$ is real analytic in $\epsilon>0$, and
+\[
+ \frac{S-nm}{\sqrt n}\Longrightarrow N(0,s^2),\quad
+ m=-(\log\Lambda)',\quad s^2=(\log\Lambda)''>0,
+\]
+with mean $nm+O(1)$ and variance $ns^2+O(1)$.
+\end{theorem}
+
+\begin{theorem}\label{thm:osc}
+Let $J^0=J$ and $J^1=J^\sharp$. For each $b=0,1$ and fixed index $j\geq0$, the $j$th eigenvalue in decreasing order satisfies as $\epsilon\downarrow0$,
+\[
+ \Lambda_j^b=\frac4{e\epsilon}
+       +\frac{2-2b-(2j+1)\sqrt2}{e}+o(1).
+\]
+For the equilibrium bulk cut law, $\sqrt\epsilon(h-1/\epsilon)$ converges to the normal density $(\sqrt2/\pi)^{1/2}e^{-\sqrt2 x^2}$. The cut-chain spectral gap is asymptotic to $\epsilon/\sqrt2$ and $\log(\Lambda/\Lambda_\sharp)\sim\epsilon/2$.
+\end{theorem}
+
+The weighted Motzkin enumeration underlying the transfer in Theorem \ref{thm:static} is due to Guay-Paquet--Petersen \cite{GPP}, and related computational work appears in \cite{Comp}. Zhong \cite{Z2} studied the cycle structure of footrule permutations, including sharp scales for expected cycle length and diameter and a Poisson--Dirichlet regime. The marked survival spectrum and fixed-parameter extremes here are different conclusions. Regeneration for inversion-weighted (Kendall) Mallows permutations, for example \cite{PT}, concerns a different energy. The general spatial Gibbs classification of \cite{BR} uses strict convexity and further potential hypotheses that do not cover literal absolute displacement directly. No general spatial Gibbs uniqueness theorem is assumed here. We distinguish the static cut-chain gap from the temporal Metropolis spectral gap throughout.
+
+\section{Cut-load dynamics and the quadratic obstruction}
+
+For $1\leq k<n$ set $h_k(\sigma)=\#\{i\leq k:\sigma(i)>k\}$, and put $h_0=h_n=0$. The same number counts $j>k$ with $\sigma(j)\leq k$, by the bijection property. Counting crossed cuts gives $D=2\sum_k h_k$.
+
+\begin{lemma}\label{lem:cut}
+At any state with cut load $r=h_k$, its downward jump probability per raw proposal is exactly $2r^2/n^2$. Its upward jump probability is at most $B/n^2$, where
+\[
+             B=\frac{8q}{(1-q)^2}.
+\]
+The load changes by at most one. For $m_s=\E h_k(X_s)$ this gives
+\[
+  m_{s+1}-m_s\leq (B-2\E h_k^2)/n^2
+                 \leq (B-2m_s^2)/n^2,
+  \qquad m_{s+1}-m_s\leq (B-2m_s)/n^2.
+\]
+At stationarity $\E h_k\leq\min(\sqrt{B/2},B/2)$ and
+$\pi_{n,\beta}(h_k=r)\leq (B/2)^r/(r!)^2$.
+\end{lemma}
+\begin{proof}
+Fix positions $i<j$ and values $a=\sigma(i)$, $b=\sigma(j)$. If $a<b$, the increment in $S$ is exactly the length of $[i,j]\cap[a,b]$; if $a>b$, it is minus the length of $[i,j]\cap[b,a]$. This follows by direct expansion of absolute values, with length zero for disjoint intervals. In fact the changes of cut load are all $+1$ or all $-1$ on the intervening integer cuts of the corresponding overlap and zero elsewhere. A cut death exchanges $i\leq k<j$ with $a>k\geq b$; exactly $r^2$ unordered pairs qualify and all are accepted. For a cut birth, $a\leq k<b$ and the energy increment in $S$ is
+\[
+             \min(j-k,b-k)+\min(k-i,k-a).
+\]
+Its acceptance weight therefore factors. Summing over eligible unordered birth pairs gives the product
+\[
+ \left(\sum_{i\leq k,\,\sigma(i)\leq k}
+         q^{\min(k-i,k-\sigma(i))}\right)
+ \left(\sum_{j>k,\,\sigma(j)>k}
+         q^{\min(j-k,\sigma(j)-k)}\right).
+\]
+Since $q^{\min(u,v)}\leq q^u+q^v$ and each label and position occurs once, the two factors are at most $2/(1-q)$ and $2q/(1-q)$. Multiplying by $2/n^2$ proves the birth bound. Jensen and the integer inequality $h_k^2\geq h_k$ prove the drift estimates. At stationarity these bound the expectation. Also equality of probability flow across levels $r-1,r$ gives
+$r^2\pi(h_k=r)\leq (B/2)\pi(h_k=r-1)$; iteration proves the tail bound.
+\end{proof}
+
+From identity start, the quadratic recurrence yields
+\[
+       \sup_s m_s\leq\sqrt{B/2}+B/n^2:
+\]
+above $\sqrt{B/2}$ the expectation cannot increase, and from below its overshoot is at most $B/n^2$. For the cold regime the linear recurrence gives the sharper $m_s\leq B/2$ for all $s$. Consequently for $0<\beta\leq1$, $\beta n\geq1$ we have $\E D\leq C n/\beta$ both in equilibrium and at every time from the identity; for fixed $\beta$ this is $O_\beta(n)$, and for $\beta\geq1$ the stronger bound is $Cnq$, with absolute constants in these respective regimes.
+
+\begin{lemma}\label{lem:accept}
+Let $A(\sigma)$ be the probability of a genuinely accepted transposition. For all $\beta>0$,
+\[
+ A(\sigma)\leq\frac{2}{n^2}
+            \left(8D(\sigma)+\frac{n}{e^\beta-1}\right).
+\]
+For $\beta\geq1$ the stronger bound
+$A(\sigma)\leq C(D(\sigma)+nq)/n^2$ holds with absolute $C$.
+\end{lemma}
+\begin{proof}
+Set $d_i=|\sigma(i)-i|$, $L=|i-j|$. By triangle inequalities
+$\Delta D\geq2L-2(d_i+d_j)$. For $L\leq2(d_i+d_j)$, one of $L\leq4d_i$ or $L\leq4d_j$ holds. Charge each such unordered pair to a qualifying endpoint; at most $8d_i$ partners are charged to $i$. The remaining pairs have $\Delta D\geq L$ and the total acceptance weight of those pairs is at most $n\sum_{L\geq1}e^{-\beta L}$. This proves the first inequality. For the second, split the latter region into pairs with both displacements zero (weight $e^{-2\beta L}$) and others. For the others $L\geq3$ since $d_i+d_j$ is a positive integer. Their weights sum to at most $n\sum_{L\geq3}e^{-\beta L}$. Both geometric sums are $O(nq)$ for $\beta\geq1$.
+\end{proof}
+
+Let $Y$ count reversed order among disjoint label pairs $(1,2),(3,4),\ldots$. The identity has $Y=0$ and each genuine accepted swap can change at most two of these bits. At stationarity condition on the unordered sets of positions of all the indicated pairs, and on the position of the unmatched label if any. Orientations within these pairs are then independent under the Gibbs law, because $D$ is a sum of the individual displacements. Swapping two adjacent labels changes $D$ by at most $2$. Each inversion probability is consequently at least
+\[
+                   p_\beta=(1+e^{2\beta})^{-1}.
+\]
+Thus $Y$ stochastically dominates $\Bin(\lfloor n/2\rfloor,p_\beta)$.
+
+For fixed $\beta$, these bounds give $\E_{\id}Y(X_s)\leq C_\beta s/n$. Stationarity has $Y\geq p_\beta n/8$ with probability approaching one. Markov's inequality bounds the same event by $1/8$ for $s\leq c_\beta n^2$ on choosing $c_\beta$ small enough. The event separates the laws, proving the fixed-parameter assertion. For $0<\beta\leq1$, $\beta n\geq1$, the same argument uses $\E_{\id}Y(X_s)\leq Cs/(\beta n)$ and $p_\beta\geq(1+e^2)^{-1}$, yielding the uniform separation.
+
+If $\beta\geq1$ and $nq$ exceeds a sufficiently large absolute constant $K$, the sharper cold bounds give $\E_{\id}Y(X_s)\leq Cqs/n$. The binomial comparison, with $p_\beta=q/(1+q)\geq q/2$, gives stationary $Y\geq c nq$ with probability at least $7/8$ by Chebyshev's inequality, for absolute $c>0$. For $s\leq c' n^2$ the corresponding identity-start probability is at most $1/8$. If $nq<K$, start instead from a single adjacent transposition of the identity, with $D=2$. By Lemma \ref{lem:accept} the probability of remaining there until $s\leq c_K n^2$ is at least $3/4$, by the union bound on the first accepted move. Its stationary mass is $q/Z_n\leq K/n$; thus its distance exceeds $1/4$ for large $n$. This proves the cold lower bounds.
+
+For completeness the same stationary acceptance estimate gives a spectral obstruction. For adjacent labels let $f_k=\ones_{\{\sigma^{-1}(k)<\sigma^{-1}(k+1)\}}$, where $\ones$ is the indicator. Flipping these two labels changes the Gibbs weight by a factor between $e^{-2\beta}$ and $e^{2\beta}$; hence $\Var_\pi f_k\geq p_\beta(1-p_\beta)$. A transposition can affect at most four such bits. Therefore the sum of their Dirichlet energies is at most $2\E_\pi A(\sigma)$. The variational principle for the ordinary reversible gap yields $1-\lambda_2(P)\leq C_\beta/n^2$, or $C/(\beta n^2)$ in the stated warm range. No absolute-gap or lazification claim is used.
+
+We finish Theorem \ref{thm:slow} with a coupon argument extending the moving-temperature lower bound of \cite{Z1}. Let $m=\min(n,\lfloor1/\beta_n\rfloor)\to\infty$. For a position $i$ there are at least $m$ labels $j$ with $|j-i|\leq m$. Swapping values $i,j$ maps $\{\sigma(i)=i\}$ bijectively to $\{\sigma(i)=j\}$ and changes $\beta_n D$ by at most $2$. Thus $\pi(\sigma(i)=i)\leq e^2/m$ and the stationary expected number of fixed points is $O(n/m)$. From the identity all positions never selected in the $2s$ uniform draws stay fixed. Their number $U_s$ has mean $n(1-1/n)^{2s}$ and variance at most its mean (the distinct avoidance indicators have nonpositive covariance). At $s=\lfloor(n/8)\log m\rfloor$, the mean is at least $n m^{-1/3}$ for $n\geq4$, and diverges. The chain then has at least half that mean in fixed points with probability tending to one; under stationarity this event has probability $O(m^{-2/3})$. This proves the last assertion.
+
+\begin{remark}[Bounded transposition perturbations]\label{rem:weighted}
+The fixed-parameter and warm identity-start estimates persist for weights proportional to $e^{-\beta D_\varphi-V_n}$, where $D_\varphi=\sum_i|\varphi(\sigma(i))-\varphi(i)|$ for increasing $\varphi$ with increments between constants $0<w_-\leq w_+<\infty$, and $|V_n(\sigma')-V_n(\sigma)|\leq L_0$ under each transposition uniformly in $n$. Indeed cut deaths are accepted with probability at least $e^{-L_0}$ by the weighted Monge inequality, and births have the preceding upper bound with $\beta w_-$ replacing $\beta$ and factor $e^{L_0}$. The quadratic drift therefore has constants $e^{L_0}B_{\beta w_-}$ and $2e^{-L_0}$. The same expectation barrier bounds the unweighted $D$. The distant-pair estimate now follows from
+$\Delta D_\varphi\geq2w_-|i-j|-2w_+(d_i+d_j)$, using a larger constant displacement-charge radius; the $V_n$ term multiplies every acceptance bound by at most $e^{L_0}$. Conditional on all unordered position sets and all other orientation bits, the inversion probability of an adjacent-label pair is at least $(1+e^{2\beta w_++L_0})^{-1}$. This bound survives conditioning only on previously exposed bits, giving stochastic domination of a binomial by sequential coupling with uniforms. No independence of bits is required under the perturbation. The preceding separations follow with constants depending on $\beta$ or on $L_0,w_-,w_+$ as appropriate. A fixed multiple of the cycle count is allowed because one transposition splits or merges a cycle, as in the two-metric model considered in \cite[Section~4.1]{Z1}.
+\end{remark}
+
+\section{Sparse cold identity-start profiles}
+
+First compare equilibrium to an adjacent-defect gas. Zero cuts give a unique decomposition into indecomposable consecutive permutation blocks. An indecomposable length $\ell$ block has $S\geq\ell-1$: every one of its internal cuts is positive. Lengths one and two contribute respectively the identity singleton and an adjacent transposition of weight $q$.
+
+Let $A_\ell(q)$ be the sum of weights of the indecomposable $\ell$-permutations. Those of energy $S=s$ are determined by signed displacement vectors with total absolute displacement $2s$. Their number is at most
+$2^\ell\binom{2s+\ell-1}{\ell-1}\leq 2\cdot16^s$ when $\ell\leq s+1$. Thus for sufficiently small $q$,
+\[
+           \sum_{\ell\geq3} A_\ell(q)
+              \leq\sum_{s\geq2}2(s-1)(16q)^s=O(q^2).
+\]
+A specified block's probability is at most $A_\ell(q)$, since its partition sum factors with the exterior partition functions, whose product is at most $Z_n$ by fixing the entire block pointwise. A union bound gives probability $O(nq^2)$ of any block of length at least three.
+
+Call a permutation good if its only nontrivial cycles are disjoint adjacent transpositions. Such a permutation corresponds bijectively to a subset of $\{1,\ldots,n-1\}$ with no consecutive elements. Its stationary weight is $q$ to the cardinality power. The conditional target on good configurations is the product Bernoulli law of odds $q$, conditioned on no neighboring occupied indices. The probability of the forbidden event under the product is $O(nq^2)$. Extend the map into permutations arbitrarily on the forbidden subsets. Thus the total variation distance between the actual stationary law and the pushed-forward product of parameter $p_\infty=q/(1+q)$ is $O(nq^2)$.
+
+For the dynamics, Poissonize proposals at rate $n^2$ in rescaled time $t$, equivalently use rate-2 Poisson clocks on unordered distinct pairs and ignore the equal-position holds. From a good state, existing adjacent swaps are deleted at rate 2, and adjacent swaps of two currently fixed positions are created at rate $2q$. No other transposition leads to another good state, since joining different cycles produces a longer cycle, except for joining two fixed points.
+
+If a good state has $K$ adjacent transpositions, bound the actual accepted bad-move intensity. Two fixed positions with distance $L\geq2$ have acceptance weight $q^L$, with total $O(nq^2)$. Every remaining bad proposal involves a displaced endpoint. For an ordered value pair at $i<j$, both displacements have modulus at most one. The only inverted value pairs in a good state are existing transpositions (whose deletion is good). The overlap of $[i,j]$ with the interval of their values has length at least $\max(1,L-2)$: for $L\geq3$ this follows from the displacement bounds; for $L=2$ a zero length would force equality of the two values; for $L=1$, displacements toward the other endpoint would create an existing swap, hence reversed order. Thus each displaced endpoint's partners have total bad weight $O(\sum_{L\geq1}q^{\max(1,L-2)})=O(q)$. The rescaled accepted bad rate is at most $C(nq^2+Kq)$.
+
+Couple the original identity-start process with the process restricted to good configurations by rejecting bad moves. Their first discrepancy requires such a bad acceptance. In the restricted process births have total rate at most $2nq$ and deaths exactly $2K$; $\E K_t\leq nq$ for all $t$. Integrating the bad-rate bound through time $H$ shows discrepancy probability $O(Hnq^2)$. The restricted process has independent rate-$2q$ birth clocks and rate-2 death clocks on each adjacent index, with births suppressed when a neighboring index is occupied. Couple it with independent unrestricted bits with the same clocks. The unrestricted marginal probability is
+\[
+       p_t=\frac q{1+q}(1-e^{-2(1+q)t}).
+\]
+In this independent process the expected integrated number of proposed births at an index with an occupied neighbor by time $H$ is at most $C H n q^2$. This gives the product approximation of the original Poissonized identity-start law in total variation.
+
+It remains to convert back to discrete time. Use the same proposal sequence at $s=\lfloor tn^2\rfloor$ and the independent Poisson count $N$ of mean $tn^2$. Except with probability $O((t+1)/n)$ the two counts differ by at most $n^{3/2}+1$, by Chebyshev. In the discrete restricted process, births have probability at most $2nq/n^2$ and deaths exactly $2K/n^2$, so $\E K\leq nq$ at every deterministic step. The expected number of restricted state changes in the deterministic comparison window of length at most $2n^{3/2}+3$ is $O(nq/\sqrt n)$. The unrestricted/restricted bad-jump estimate over the full deterministic horizon holds by summing the rescaled bound divided by $n^2$. The distance between actual states at the two proposal counts is therefore at most
+\[
+  O\left((t+1)/n+\lambda_n/\sqrt n+(t+1)nq^2\right).
+\]
+These errors tend to zero in both regimes of Theorem \ref{thm:cold}(1)--(2), uniformly for bounded $t$ in (1).
+
+An iid Bernoulli product conditioned on its count is uniform on the subsets of that count. Hence the TV between the two product laws is exactly that of their binomial counts. The pushforward comparison may lose at most the two forbidden-subset probabilities, since the map is injective on good subsets. We obtain
+\[
+ d_{\id}(\lfloor tn^2\rfloor)=
+         \|\Bin(n-1,p_t)-\Bin(n-1,p_\infty)\|_{\TV}+o(1)
+\]
+in the two regimes. For $\lambda_n\to\lambda$ the respective means tend to $\lambda(1-e^{-2t})$ and $\lambda$; the Poisson approximation error is $O(nq^2)$. Means converge uniformly on bounded $t$ and Poisson laws are TV-continuous in their means (couple by adding an independent Poisson variable). This proves (1).
+
+For (2), set $t=\frac14\log\lambda_n+c$. The means have difference
+\[
+  \frac{(n-1)(p_\infty-p_t)}{\sqrt{\lambda_n}}
+       =\frac{(n-1)p_\infty}{\lambda_n}
+         e^{-2c-2qt}\longrightarrow e^{-2c}.
+\]
+Both variances are asymptotic to $\lambda_n$. The likelihood ratio of the two binomials is monotone in the count, so TV is their largest difference of lower-tail probabilities. The normal approximation of the two binomial CDFs is uniform, by the CLT and continuity of the limiting CDF. Their asymptotically equal standard deviations and standardized mean difference tending to $e^{-2c}$ show that the supremum tends to
+$\sup_x(\Phi(x+e^{-2c})-\Phi(x))=2\Phi(e^{-2c}/2)-1$; normal tails control the supremum outside bounded standardized intervals. This proves (2).
+
+\section{Worst-start cold cutoff}
+
+Assume $nq\to\lambda\in(0,\infty)$ and use rescaled continuous time first. By Lemma \ref{lem:cut}, $m(t)=\E h_k(X_t)$ satisfies $m'\leq B-2m^2$ with $B=O(1/n)$. While $m>\max(1,\sqrt B)$ its reciprocal increases at rate at least one, and once below that threshold the mean cannot cross it upwards. Consequently $m(1)\leq C$ uniformly in arbitrary initial state. Also $m'\leq B-2m$, by the integer bound. Summation gives
+\[
+       \E S(X_t)\leq C n e^{-2(t-1)}+nB/2,\qquad t\geq1.
+\]
+In particular at $t_0=\frac12\log n$ and later this is bounded by a constant depending only on $\lambda$. The stationary mean of $S$ is also bounded, by the stationary linear drift estimate.
+
+Every uphill accepted move creates a birth at some cut; by the uniform birth bound its total intensity is at most $nB\leq C_\lambda$. Suppress all uphill moves. By the signed-overlap rule, neutral moves never change a cut and no death has been removed. Under this suppressed chain each marginal $h_k$ is an exact pure-death process with rate $2r^2$ from $r$ to $r-1$. Its extinction time from $r$ is distributed as a sum of independent exponentials with respective rates $2j^2$, $j=1,\ldots,r$; these rates depend only on its current level. Its exponential moment at parameter one is bounded uniformly by $\prod_{j\geq1}2j^2/(2j^2-1)<\infty$, giving tail $Ce^{-T}$.
+
+If initially $S\leq K$, at most $K$ cuts are positive. By a union bound all are zero by time $T$ in the suppressed process with probability at least $1-CKe^{-T}$, and then the state is the absorbing identity. Represent the full process as the suppressed chain with an extra independent clock of rate $C_\lambda$, thinned according to the state-dependent uphill rates. This reconstructs exactly the full generator. Choosing $T$ with $1-CKe^{-T}\geq1/2$ gives
+\[
+             P_T(x,\{\id\})\geq c_{K,\lambda}
+                :=\tfrac12 e^{-C_\lambda T}>0
+                \qquad(S(x)\leq K)
+\]
+in rescaled time.
+
+At time $t_0$ and each subsequent $T$-block time, a chain from an arbitrary start and a stationary chain each lie outside $S\leq K$ with probability at most $\eta$ for $K$ chosen sufficiently large. Couple their transitions using the common atom of at least $c_{K,\lambda}$ whenever both are in the set, and preserve equality once achieved. If $r_j$ is the probability not yet coupled after $j$ blocks, then
+$r_{j+1}\leq(1-c)r_j+2c\eta$; hence $r_j\leq(1-c)^j+2\eta$. For any prescribed distance threshold, choose $\eta$ small and then finitely many blocks. This gives the desired uniform upper bound at $t_0+O_{\lambda,a}(1)$.
+
+For the lower bound swap every pair $(1,2),(3,4),\ldots$ in the initial state. Their boundary cuts initially vanish. Mark a two-vertex block if its own internal proposal clock has not rung by $t$. The number of marks is $W_t\sim\Bin(\lfloor n/2\rfloor,e^{-2t})$. A marked block stays unchanged provided neither boundary cut experiences a birth: those zero cuts stay zero, and the only possible internal swap was not proposed. Given the no-ring event of its internal clock, all other pair clocks retain their original independent laws; the dynamics is just the original process with that clock suppressed. The uniform per-cut birth intensity bound remains valid under suppression. Hence the expected number of marks contaminated by at least one boundary birth is at most $\E W_t\,2Bt$.
+
+At $t=\frac12\log n-C$ for fixed $C$, this tends to zero, and $W_t\Longrightarrow\Pois(e^{2C}/2)$. With probability tending to one $S(X_t)\geq W_t$. Stationary $S$ has bounded mean. For any $\delta>0$, first choose $M$ so that $\pi(S\geq M)\leq\delta/2$, and then $C$ so that the limiting probability of $W_t\geq M$ is at least $1-\delta/3$. This yields worst-start TV distance at least $1-\delta$ in the limit inferior, at $t_0-C$.
+
+For discrete-time conversion, at $t=t_0+O(1)$ the Poisson count differs from $\lfloor tn^2\rfloor$ by at most $n^{3/2}+1$ except with probability $O(\log n/n)$. The discrete quadratic drift gives $m_{n^2}\leq C$ uniformly: while $m_s>\max(1,\sqrt B)$ and the next value stays above that threshold, $1/m_{s+1}-1/m_s\geq 1/n^2$; a visit below the threshold can subsequently overshoot by at most $B/n^2$. The linear recurrence then yields $\E S=O_\lambda(1)$ throughout the deterministic comparison window of $2n^{3/2}+3$ steps around $\lfloor tn^2\rfloor$. Lemma \ref{lem:accept} bounds the expected genuine state-change probability there by $O_\lambda(n^{-2})$. Therefore the probability of any change in that window is $O_\lambda(n^{-1/2})$, uniform in the initial state. This proves the discrete worst-start bounds, and completes Theorem \ref{thm:cold}. No fixed-$\beta$ upper bound has been inferred.
+
+\section{Equilibrium transfer, bridges and regeneration}
+
+We now keep $q\in(0,1)$ fixed and consider the static law. Sweep the sites of the permutation matrix, considering each new row and column simultaneously. At a cut of height $r$ there are $r$ old rows awaiting future columns and $r$ old columns awaiting future rows. On the next site both new endpoints can remain open (up, one choice), both can close old endpoints (down, $r^2$ choices), or there is a diagonal match or one old endpoint closes while one new endpoint remains open (flat, $2r+1$ choices). All complete choices determine bijectively the permutations. This is the weighted Motzkin enumeration of Guay-Paquet--Petersen \cite{GPP}. Attach the factor $q^s$ to a transition from $r$ to $s$. The product on a returning path is unchanged when opposite off-diagonal weights are replaced by their geometric mean, because each edge is traversed equally often upwards and downwards. The resulting symmetric transfer matrix is exactly $J$ from Section~1, and
+\begin{equation}\label{eq:Z}
+                   Z_n=(J^n)_{00}.
+\end{equation}
+There is no need for an unbounded diagonal similarity of operators. Conditional on a height path the local choice indices are uniform (order the current open labels in increasing order), with fresh independent indices each step. This conditional specification retains the whole permutation, not just its cut heights.
+
+The sum of absolute entries of $J$ is finite, so it is trace class. It is positive semidefinite by the form identity for finitely supported vectors $z$,
+\[
+        \langle z,Jz\rangle
+       =\sum_{r\geq0}(r+1)|q^{r/2}z_r+q^{(r+1)/2}z_{r+1}|^2.
+\]
+The top eigenvalue $\Lambda$ of the compact matrix is positive and simple, with strictly positive unit eigenvector $v$. To see this, the absolute-value vector of a real maximizer of the Rayleigh quotient also maximizes; irreducible positive neighboring entries in the eigen-equation imply its strict positivity. Any real orthogonal top eigenvector would change sign. Equality for its absolute-value vector would force every pair of adjacent nonzero entries to have the same sign and the absolute-value vector to be strictly positive, a contradiction. This proves simplicity, hence
+$\gamma=\|J|_{v^\perp}\|/\Lambda<1$ by compactness and positivity. Equation \eqref{eq:Z} yields
+\[
+             Z_n=\Lambda^n(v_0^2+O(\gamma^n)).
+\]
+The kernel
+\[
+         K_{rs}=J_{rs}v_s/(\Lambda v_r),\qquad \nu_r=v_r^2
+\]
+is stochastic by the eigen-equation, reversible by symmetry, and unitarily equivalent on $L^2(\nu)$ to $J/\Lambda$. Its nontrivial spectral radius is $\gamma$. Telescoping products shows the exact height law in the finite interval is the stationary $K$-chain conditioned on $h_0=h_n=0$. The event has probability
+\begin{equation}\label{eq:bridgeprob}
+             \nu_0 K^n(0,0)
+                   =v_0^2 (J^n)_{00}/\Lambda^n\geq v_0^4,
+\end{equation}
+using the positive spectral expansion even for odd $n$. Thus finite-volume events are dominated by the corresponding stationary probabilities times $v_0^{-4}$. This also gives uniform marginal domination of height $r$ by $v_r^2/v_0^4$.
+
+The stationary height path visits zero infinitely often in both directions almost surely, by ergodicity of its irreducible kernel and spectral gap. On each zero-to-zero segment choose the local sweep indices as above, independently between segments. Each segment defines a finite permutation interval, so the concatenation defines a two-sided bijection of the integers. Translation of positions and labels preserves these conditional laws and height stationarity; hence the resulting permutation is stationary. Regeneration at a zero cut follows from the Markov property: subsequent excursions and choices form iid blocks. Conditioned on the two boundary zeros, the full permutation in the interval has the exact finite Gibbs law.
+
+Let $J_+$ be the principal compression of $J$ onto positive heights. It is compact positive semidefinite and irreducible in the same sense, with simple top eigenvalue $\Lambda_+<\Lambda$. Otherwise its maximizing eigenvector extended by zero would maximize the full Rayleigh quotient, contradicting $v_0>0$. The length $L$ until the first return to zero starting at zero satisfies
+\[
+ \Prob(L=1)=1/\Lambda,\qquad
+ \Prob(L=\ell)=q(J_+^{\ell-2})_{11}/\Lambda^\ell
+                  \quad(\ell\geq2).
+\]
+Indeed the entrance and exit heights are one, so the two connecting matrix entries give factor $q$. The spectral expansion gives a positive leading geometric tail with ratio $\Lambda_+/\Lambda$. The stationary probability of having no zero over an interval of $m$ consecutive cuts is also $O((\Lambda_+/\Lambda)^m)$ by the representation with the compressed kernel and Cauchy--Schwarz.
+
+We justify bulk convergence of the full permutation law. For a finite height window at positive distances $a,b$ from the two finite endpoints, its bridge density relative to the stationary window law is the product of the initial and final factors
+\[
+  \frac{K^a(0,r)}{\nu_r},\qquad
+  \frac{K^b(s,0)}{\nu_0},
+\]
+divided by $K^{a+b+\ell}(0,0)/\nu_0$, where $r,s$ are its endpoint heights and $\ell$ is the window length in transitions. By reversibility and the $L^2$ gap, these two factors tend to one in $L^2(\nu)$ as $a,b\to\infty$. Their product tends to one in $L^1$ for the stationary path, by Cauchy--Schwarz using its endpoint marginals; the denominator also tends to one. Hence full height-window TV convergence holds. The sweep choice indices within a height window have the same conditional laws, so adjoining them does not increase this distance. For any fixed labeled window (positions and image values viewed relative to its origin), truncate to the event of zeros on both neighboring length-$m$ intervals; its complement has probability $O((\Lambda_+/\Lambda)^m)$ uniformly also for bridges by \eqref{eq:bridgeprob}. With those zeros present, all relevant permutation edges are determined by the enclosed heights and choice indices. First let the boundaries recede, then let $m\to\infty$. This proves local labeled convergence and exponential tails of the length of a site's containing block (and hence of its cycle length and diameter).
+
+The maximum indecomposable block length has the asserted logarithmic scale: a union bound over stationary zero starts bounds blocks longer than $(1+\delta)\log n/\log(\Lambda/\Lambda_+)$; for the matching lower bound, after the first zero in the interval, the next $\lfloor cn\rfloor$ iid excursion lengths fit before $n$ with probability tending to one if $0<c<1/\E L$. Their maximum exceeds $(1-\delta)\log n/\log(\Lambda/\Lambda_+)$ with probability tending to one by the positive geometric tail. Conditioning the boundary zeros costs only the fixed factor in \eqref{eq:bridgeprob}. This proves the block extremal statement of Theorem \ref{thm:static}.
+
+\section{Height eigenvector tail and extremes}
+
+Let $J_{\geq r}$ denote the compression to indices at least $r$. Its operator norm is $O_q(r q^r)$ by row sums for large $r$. Restrict the top eigen-equation to these indices and invert the tail to get
+\[
+ \frac{v_r}{v_{r-1}}
+  = r q^{r-1/2}\langle e_r,(\Lambda I-J_{\geq r})^{-1}e_r\rangle
+  =\frac{r}{\Lambda}q^{r-1/2}(1+O_q(r q^r)).
+\]
+The inverse exists for all sufficiently large $r$ by the norm bound. The product of the positive ratio corrections converges, because $\sum_r r q^r<\infty$. Multiplying the ratios gives a positive constant $c(q)$ such that
+\begin{equation}\label{eq:vr}
+           v_r\sim c(q)r!\Lambda^{-r}q^{r^2/2}.
+\end{equation}
+In particular $\nu([r,\infty))\sim v_r^2$ and
+$\log\nu([r,\infty))=-\epsilon r^2+O(r\log(r+1))$.
+
+By stationarity and the spectral gap, for indicators $I_k=\ones_{\{h_k\geq r\}}$,
+\[
+ |\Cov(I_i,I_j)|\leq\gamma^{|i-j|}\nu([r,\infty)).
+\]
+Hence $\Var(\sum_{k=1}^n I_k)\leq C n\nu([r,\infty))$. At $r$ of size $(1-\delta)\sqrt{\log n/\epsilon}$, its mean diverges, and Chebyshev yields at least one crossing with probability tending to one. At $r$ of size $(1+\delta)\sqrt{\log n/\epsilon}$ the mean tends to zero. Both conclusions transfer to the bridge by \eqref{eq:bridgeprob}; thus the height extremal law follows.
+
+\section{Marked edge survival and displacement maxima}
+
+In the stationary sweep, mark a row $i$ if it is open after its own site. When $r$ rows and $r$ columns are awaiting their partners, a marked old row survives an up step, survives $2r$ of the $2r+1$ flat choices, and survives $r(r-1)$ of the $r^2$ down choices. All fractions are independent of the marked row's identity and past labels. Thus its survival on positive heights is the substochastic kernel $T$ with
+\[
+ T_{r,r+1}=K_{r,r+1},\quad
+ T_{rr}=K_{rr}\frac{2r}{2r+1},\quad
+ T_{r,r-1}=K_{r,r-1}\frac{r-1}{r}.
+\]
+The reversible reference measure for this kernel is $r\nu_r$, as direct detailed balance across $r,r+1$ shows. Under the isometry $f_r\mapsto \sqrt r\,v_r f_r$ from $L^2(r\nu_r)$ onto $\ell^2(\N)$, $T$ becomes exactly $J^\sharp/\Lambda$. The latter matrix is compact, and its form is nonnegative: for the unweighted diagonal and off-diagonal entries $2r,\sqrt{r(r+1)}$ the form is
+\[
+    \sum_{r\geq1}|\sqrt r\,z_r+\sqrt{r+1}\,z_{r+1}|^2+|z_1|^2;
+\]
+replace $z_r$ by $q^{r/2}z_r$ to obtain the weighted form. As for $J$, it has a positive simple top eigenvalue $\Lambda_\sharp$. This is smaller than $\Lambda$: the positive normalized top vector of $J^\sharp$, extended by zero at $0$, has strictly larger quadratic form under $J$ because of the strictly larger diagonal and no smaller off-diagonal entries.
+
+Let $\mu_r$ be the probability of height $r$ after site $i$ and of row $i$ being open there. Directly,
+\[
+       \mu_r=\nu_{r-1}K_{r-1,r}
+                 +\nu_r K_{rr}\frac{r}{2r+1},
+       \qquad 0\leq\mu_r\leq\nu_r,quad r\geq1.
+\]
+The positive displacement event $\sigma(i)>i+L$ is exactly that the mark survives the next $L$ sites. Its probability is
+\begin{equation}\label{eq:mark}
+ \left\langle
+     \left(\frac{\mu_r}{\sqrt r\,v_r}\right)_r,
+     (J^\sharp/\Lambda)^L(\sqrt r\,v_r)_r
+ \right\rangle .
+\end{equation}
+Both vectors belong to $\ell^2$, the first by $\mu_r\leq\nu_r$, the second by \eqref{eq:vr}. Both have strictly positive inner product with the top eigenvector. The spectral gap therefore implies the positive asymptotic $C(q)\varrho^L$, with $\varrho=\Lambda_\sharp/\Lambda\in(0,1)$. Inversion of permutations preserves each finite Gibbs law and hence the two-sided local limit. By stationarity it identifies the negative displacement distribution with the positive one: for $j>0$, $\Prob(\sigma(0)=-j)=\Prob(\sigma(-j)=0)=\Prob(\sigma(0)=j)$. Union bounds and \eqref{eq:bridgeprob} give the claimed upper bound for the maximum of absolute displacements at $(1+\delta)\log n/(-\log\varrho)$.
+
+To prove the matching lower bound, take disjoint windows of $L+1$ sites separated by at least one extra height transition. Let $A_i$ mean that the row at the first site of window $i$ remains open at its last site. This event has stationary probability $a_L\sim C(q)\varrho^L$. Given the height immediately preceding a window and all past labeled information, its probability depends only on that height: the future height law is $K$ and the opening and survival probabilities depend only on the heights and independent choice indices, not the old label identities. The event is measurable by the last cut of the window. If consecutive windows in a comparison are separated by $s$ height steps from the earlier last cut to the subsequent preceding cut, the Markov property thus gives
+$\E[\ones_{A_i}\ones_{A_j}]=\langle a,K^s b\rangle_\nu$
+where $a$ and $b$ are the respective event probabilities conditional on the earlier last height and later preceding height. Their means are $a_L$ and their centered $L^2$ norms at most $\sqrt{a_L}$. Consequently the absolute covariance is at most $\gamma^s a_L$. Among $m=\Theta(n/(L+2))$ such windows in the interval, the variance of the number of events is at most $C m a_L$ by the geometric sum. At $L=\lfloor(1-\delta)\log n/(-\log\varrho)\rfloor$, $m a_L\to\infty$, so a surviving mark occurs with probability tending to one by Chebyshev. Transferring to the bridge gives the lower bound. This proves the second extremal limit of Theorem \ref{thm:static}. It is a statement about exact exponential displacement tails in equilibrium, not the Metropolis time evolution.
+
+\section{Weak-parameter oscillator limit}
+
+We prove Theorem \ref{thm:osc}, where the infinite-volume equilibrium has already been taken at each $\epsilon>0$. Set $h=\sqrt\epsilon$, $y=\epsilon r$, and $x_r=h(r-1/\epsilon)$. For $b=0,1$ define $A_\epsilon=\epsilon J^b$, let $a_r=(A_\epsilon)_{r,r+1}$, and let $R_r$ be its row sum. With indices beginning at $0$ or $1$ as appropriate, the shifted quadratic form is
+\begin{equation}\label{eq:oscform}
+ \mathcal E_\epsilon(u)=
+   \left\langle u,\frac{4/e\,I-A_\epsilon}{\epsilon}u\right\rangle
+   =\sum_r\frac{a_r}{\epsilon}|u_{r+1}-u_r|^2
+      +\sum_r V_\epsilon(x_r)|u_r|^2,
+\end{equation}
+where $V_\epsilon(x_r)=(4/e-R_r)/\epsilon$; the first-site nonexistent lower edge is omitted. The exact row sums for $b=0$ and $1$ respectively are
+\begin{align*}
+ e^{-y}\big[(2y+\epsilon)+(y+\epsilon)e^{-\epsilon/2}
+                     +y e^{\epsilon/2}\big],\\
+ e^{-y}\big[2y+\sqrt{y(y+\epsilon)}e^{-\epsilon/2}
+                       +\sqrt{y(y-\epsilon)}e^{\epsilon/2}\big].
+\end{align*}
+They hold also at the leftmost index. Uniformly for allowed $y$, each is $4y e^{-y}+O(\epsilon)$, since the square root terms differ from $y$ by at most $\epsilon$, and $ye^{-y}$ is bounded. The scalar function has its unique, nondegenerate maximum $4/e$ at $y=1$, with
+\[
+       4/e-4y e^{-y}\geq c\min((y-1)^2,1)
+                     \qquad(y\geq0).
+\]
+Consequently
+\begin{equation}\label{eq:confinement}
+        V_\epsilon(x_r)\geq c\min(x_r^2,1/\epsilon)-C.
+\end{equation}
+On compact $x$-intervals, Taylor expansion at $y=1+hx$ gives
+\[
+       a_r\longrightarrow 1/e,\qquad
+       V_\epsilon(x_r)\longrightarrow (2x^2-2+2b)/e
+\]
+uniformly there. Indeed the first row sum's linear correction to $4ye^{-y}$ is $2\epsilon/e+o(\epsilon)$, whereas the opposing shifts of the square roots in the second row sum cancel and their total correction is $O(\epsilon^2)$ near $y=1$. The limiting operator is
+\[
+                  H_b=e^{-1}(-\partial_x^2+2x^2-2+2b)
+\]
+on $L^2(\R)$.
+
+We give the required form compactness and min--max argument. Identify normalized $u$ with the piecewise-constant function $g_\epsilon=h^{-1/2}u_r$ on $[x_r,x_r+h)$, zero outside the grid range. Suppose $\mathcal E_\epsilon(u)\leq C_0$ and $\|u\|=1$. The lower bound \eqref{eq:confinement} makes the tail squared norm beyond $|x|>M$ at most $C'/M^2$ for small $\epsilon$ with $1/\epsilon\geq M^2$ (up to immaterial grid rounding). The kinetic term is bounded as well, because $V_\epsilon\geq-C$. Linearly interpolate $h^{-1/2}u_r$ between grid sites on compact intervals. There $a_r$ is bounded below. The interpolants' derivative $L^2$ energies are uniformly bounded by the kinetic term, since the local derivative integral sums $|u_{r+1}-u_r|^2/h^2$. The local $L^2$ difference between interpolation and piecewise constants tends to zero from the same estimate. Rellich compactness on fixed compact intervals and the tail bound give a subsequence converging strongly in $L^2(\R)$ to $g$ of norm one.
+
+Kinetic weak lower semicontinuity on compact intervals with $a_r\to1/e$, and local uniform potential convergence with $V_\epsilon+C\geq0$, give
+\[
+            \liminf\mathcal E_\epsilon(u)\geq \langle g,H_b g\rangle
+\]
+in form sense, by enlarging compact intervals after taking limits. Conversely for $g\in C_c^\infty(\R)$ the sampled vectors $u_r=h^{1/2}g(x_r)$ converge in norm and form by Riemann sums and difference quotients; normalization and bilinear polarization give recovery on every fixed finite collection. Smooth compactly supported functions are a form core of the oscillator by cutoff and mollification.
+
+The eigenvalues of $H_b$ are the simple values
+$((2j+1)\sqrt2-2+2b)/e$, $j=0,1,\ldots$, and its positive normalized ground-state density is $(\sqrt2/\pi)^{1/2}e^{-\sqrt2 x^2}$, by the usual oscillator calculation. Apply min--max to \eqref{eq:oscform}. For the upper bound approximate the first $j+1$ oscillator eigenfunctions by compactly supported smooth functions in form norm, then sample them. The shifted operator's essential spectral value is $4/(e\epsilon)$ because $A_\epsilon$ is compact, so these trial spaces give actual low eigenvalues for small $\epsilon$. For the lower bound take the first $j+1$ eigenvectors, extract joint strongly convergent orthonormal limits by the form compactness, and apply the liminf to each fixed linear combination. Along a subsequence realizing the liminf of the $j$th eigenvalue, the Rayleigh quotients on the resulting span are at most that limit, giving the oscillator lower bound by min--max. Hence all fixed bottom eigenvalues converge to the stated oscillator energies. Rewriting them in terms of the original Jacobi eigenvalues yields
+\[
+      \Lambda_j^b=4/(e\epsilon)+(2-2b-(2j+1)\sqrt2)/e+o(1).
+\]
+For the positive top eigenvector of $J$, compactness and uniqueness of the positive oscillator ground state remove the need to select subsequences. Its squared piecewise-constant profile converges in $L^1$ by strong $L^2$ convergence, giving the stated Gaussian cut law on the scaled grid. Since $J$ is positive semidefinite, the cut-chain gap is $1-\Lambda_1^0/\Lambda_0^0\sim\epsilon/\sqrt2$. Finally $\log(\Lambda_0^0/\Lambda_0^1)\sim\epsilon/2$. This completes Theorem \ref{thm:osc}. It does not assert a joint $n,\epsilon$ crossover.
+
+\section{Analyticity and thermodynamic central limit theorem}
+
+Treat the entries of $J(\epsilon)$ as holomorphic on $\Re\epsilon>0$; they are locally absolutely summable in trace norm, giving a holomorphic compact operator family. Its simple isolated top eigenvalue and spectral projection vary analytically near each real $\epsilon>0$. Choose a common radius strictly between the remaining spectral radius and $\Lambda$ and shrink a complex parameter disk so that the residual spectrum stays inside that circle and the continued eigenvalue stays outside it. The contour-resolvent expression for the residual powers gives locally uniform relative exponential error:
+\[
+ Z_n(\epsilon+t)=\Lambda(\epsilon+t)^n
+                         (a(\epsilon+t)+O(\gamma_1^n)),
+ \qquad |t|\text{ small},
+\]
+where $a$ is analytic with $a(\epsilon)=v_0^2>0$ and $\gamma_1<1$. Thus the real free energy per site is $\log\Lambda$, real analytic for all positive parameters. Shrinking the disk again to keep $a$ nonzero, the logarithmic error is analytic and exponentially small. Cauchy's formula yields the corresponding derivative estimates. The moment generating function of $S$ is $Z_n(\epsilon-t)/Z_n(\epsilon)$. Differentiation at zero gives
+\[
+ \E S=-n(\log\Lambda)'(\epsilon)+O(1),\qquad
+ \Var(S)=n(\log\Lambda)''(\epsilon)+O(1).
+\]
+Substituting $t=z/\sqrt n$ and centering, Taylor expansion proves the asserted normal limit.
+
+We verify nondegeneracy. Let $N_0$ be the diagonal height operator, and use the stationary $K$-chain at fixed $\epsilon$. Telescoping its path weights for $N$ steps gives
+\[
+ \E_\nu e^{t\sum_{i=1}^N h_i}
+   =\Lambda(\epsilon)^{-N}
+       \left\langle e^{-tN_0/2}v,
+              J(\epsilon-t)^N e^{tN_0/2}v\right\rangle .
+\]
+For complex $t$ the pairing here is bilinear. Indeed each matrix entry contributes the exponential of the average height of its endpoints when the parameter is shifted; the displayed endpoint factors leave exactly the sum of the heights after each transition. The two vectors are analytic near zero by the super-Gaussian estimate \eqref{eq:vr}. The same top-projection argument gives the limiting variance per step of this stationary sum equal to $(\log\Lambda)''$. The centered height $g(r)=r-\E_\nu h$ is a nonzero $L^2(\nu)$ function, and $K$ is positive semidefinite. Hence all covariances $\langle g,K^j g\rangle_\nu$ are nonnegative and summable by the spectral gap. The limiting variance is at least $\|g\|_2^2>0$, as required. This completes Theorem \ref{thm:static}.
+
+\section*{AI use declaration}
+This manuscript was prepared with substantial assistance from OpenAI language models, including development and checking of the cut-load and acceptance arguments, sparse adjacent-defect approximations, cutoff proof, Jacobi and marked-survival transfer, oscillator and analytic-cumulant arguments, source comparison, and organization and editing of the English \LaTeX{} manuscript. This disclosure identifies substantive mathematical contribution rather than merely linguistic editing. These are ordinary mathematical proofs, not formally verified proofs, and the manuscript has not undergone external peer review. No claim of absolute historical priority is made. The named author is responsible for reviewing the proofs and deciding whether to submit the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{Comp}
+A.~B\"artschi, B.~Geissmann, D.~Graf, T.~Hruz, P.~Penna and T.~Tschager,
+On computing the total displacement number via weighted Motzkin paths,
+in \emph{Proc. IWOCA 2016}, 423--434.
+\href{https://arxiv.org/abs/1606.05538}{arXiv:1606.05538}.
+
+\bibitem{BR}
+M.~Biskup and T.~Richthammer,
+Gibbs measures on permutations over one-dimensional discrete point sets,
+\emph{Ann. Appl. Probab.} \textbf{25} (2015), 898--929.
+\href{https://doi.org/10.1214/14-AAP1013}{DOI}.
+
+\bibitem{D98}
+P.~Diaconis, From shuffling cards to walking around the building: An introduction to modern Markov chain theory,
+\emph{Doc. Math., Extra Vol. ICM 1998}, I, 187--204.
+
+\bibitem{DSC95}
+P.~Diaconis and L.~Saloff-Coste, What do we know about the Metropolis algorithm?,
+in \emph{Proc. 27th Annual ACM Symposium on Theory of Computing}, 1995, 112--129.
+\href{https://doi.org/10.1145/225058.225095}{doi:10.1145/225058.225095}.
+
+\bibitem{DSC98}
+P.~Diaconis and L.~Saloff-Coste, What do we know about the Metropolis algorithm?,
+\emph{J. Comput. System Sci.} \textbf{57} (1998), 20--36.
+\href{https://doi.org/10.1006/jcss.1998.1576}{doi:10.1006/jcss.1998.1576}.
+
+\bibitem{GPP}
+M.~Guay-Paquet and K.~Petersen, The generating function for total displacement,
+\emph{Electron. J. Combin.} \textbf{21} (2014), P3.37.
+\href{https://doi.org/10.37236/4329}{doi:10.37236/4329}.
+
+\bibitem{PT}
+J.~Pitman and W.~Tang, Regenerative random permutations of integers,
+\emph{Ann. Probab.} \textbf{47} (2019), 1378--1416.
+\href{https://doi.org/10.1214/18-AOP1286}{doi:10.1214/18-AOP1286}.
+
+\bibitem{Z1}
+C.~Zhong, Mallows permutation models with $L^1$ and $L^2$ distances I: hit and run algorithms and mixing times,
+\href{https://arxiv.org/abs/2112.13456}{arXiv:2112.13456} (2021).
+
+\bibitem{Z2}
+C.~Zhong, Cycle structure of Mallows permutation model with the $L^1$ distance,
+\href{https://arxiv.org/abs/2312.15833}{arXiv:2312.15833} (2023).
+\end{thebibliography}
+\end{document}

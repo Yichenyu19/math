@@ -1,0 +1,632 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Res}{R_{\mathrm{eff}}}
+\newcommand{\calE}{\mathcal E}
+\title[Transience of branching random walk traces]{Transience of branching random walk traces via two-ray electrical congestion}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\protect\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J80, 60J10, 05C80}
+\keywords{Branching random walk, trace, electrical network, spectral radius, effective resistance}
+\date{}
+\begin{document}
+\begin{abstract}
+We prove that the trace of every locally transient supercritical simple
+branching random walk on a connected locally finite infinite graph is
+almost surely transient for ordinary simple random walk, on survival.
+In particular this answers Conjecture~4.5 of Benjamini and M\"uller
+without unimodularity or bounded degree. More generally, the spatial
+trace of a random walk indexed by any transient locally finite rooted
+tree is almost surely transient whenever the base graph has spectral
+radius strictly less than one. We control the unsigned congestion of a
+pushed electrical flow by the expected number of common edge
+traversals of two independently sampled genealogical rays.
+This yields a quantitative effective-resistance bound, including a
+finite conditional mean for supercritical Galton--Watson indexing
+trees with arbitrary almost surely finite offspring. A weighted version
+retains the base conductances under explicit uniform controls.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction and statements}
+
+Let $G=(V,E)$ be a connected, infinite, locally finite, simple
+undirected graph with root $o$. Its simple random walk transition
+operator is $P$, and the spectral radius is
+\[
+ \rho=\limsup_{n\to\infty}p^{(n)}(o,o)^{1/n}.
+\]
+Irreducibility makes the value independent of the starting vertex.
+There is no uniform degree bound unless stated.
+
+A branching random walk (BRW) starts with one particle at $o$.
+At each integer time every particle independently produces a
+finite number $N$ of children with the same law, and each child
+independently takes one simple random walk step from its parent's
+position. Branching and spatial displacements are independent.
+Write $m=\E N$, allowing $m=+\infty$; supercriticality means $m>1$.
+Local transience means that every fixed vertex receives finitely
+many particle visits almost surely. Survival is the event that the
+genealogical tree is infinite, not the event of infinitely many
+visits to a fixed spatial vertex.
+
+The trace $H$ contains every visited vertex and every undirected
+edge actually traversed by a particle. Each edge is retained once,
+irrespective of its multiplicity. The walk on $H$ is ordinary simple
+random walk on the resulting graph, not the walk weighted by particle
+counts and not the walk on the induced subgraph of $G$ on visited
+vertices.
+
+Benjamini and M\"uller \cite[Section 4.2, p.~244]{BM} ask in
+Conjecture~4.5 whether the trace is almost surely transient for
+ordinary simple random walk when the BRW itself is transient.
+Their standing hypotheses include bounded degree,
+$\PP(N=0)=0$ and $\PP(N=1)<1$; the latter two give supercriticality
+and exclude extinction. Their Theorem~3.1 proves the result for
+unimodular random bases. We retain their idea of mapping electrical
+current from the genealogical tree to the spatial trace, but estimate
+the current by sampling two rays rather than by extracting a subtree
+with bounded spatial preimage multiplicities.
+
+We first give a deterministic indexing-tree statement.
+Let $T$ be a rooted locally finite infinite tree, with root $r$.
+Let $(S_v)_{v\in T}$ be the tree-indexed simple random walk on $G$:
+$S_r=o$, and for each parent the children take independent steps
+as above. If $v\ne r$, denote its parent by $v^-$.
+A nonnegative unit flow $I$ on $T$ is specified by its mass $I(v)$
+on the outward edge $(v^-,v)$, satisfying
+\[
+ \sum_{v:v^-=r} I(v)=1,\qquad
+ \sum_{u:u^-=v} I(u)=I(v)\quad(v\ne r).
+\]
+Its unit-resistance energy is
+$\calE_T(I)=\sum_{v\ne r} I(v)^2$.
+For an edge $e\in E$ put
+\[
+ A(e)=\sum_{v\ne r} I(v)
+              {\bf1}_{\{\{S_{v^-},S_v\}=e\}} .
+\]
+Here $A$ is unsigned: no cancellation is used in its definition.
+
+\begin{theorem}\label{th:main}
+Suppose $\rho<1$ and $\calE_T(I)<\infty$. Then
+\begin{equation}\label{eq:main}
+ \E\sum_{e\in E} A(e)^2
+ \le \left(1+\frac{8}{1-\rho}\right)\calE_T(I)
+                  +\frac{2}{(1-\rho)^2}.
+\end{equation}
+Almost surely the trace $H$ of $(S_v)$ is infinite and transient, and
+\begin{equation}\label{eq:res}
+ \E\,\Res^H(o,\infty)
+ \le \left(1+\frac{8}{1-\rho}\right)\calE_T(I)
+                  +\frac{2}{(1-\rho)^2},
+\end{equation}
+where all trace resistances are one. No local-transience assumption
+on the whole tree-indexed process is needed.
+\end{theorem}
+
+In particular, if $T$ is any transient rooted locally finite tree,
+it has a nonnegative unit flow of finite energy. Thus the theorem
+does not require that $T$ have exponential generation growth, a
+particular offspring law, or a unimodular distribution.
+
+\begin{corollary}\label{cor:brw}
+For a supercritical BRW on $G$ with $\rho<1$, the trace is almost
+surely transient on survival. Let $s>0$ be the survival probability
+of its indexing tree, and let $K$ have the law of the number of
+infinite child subtrees conditional on survival of the parent.
+Set $q=\E(1/K)$. Then $0<q<1$ and
+\begin{equation}\label{eq:gw}
+ \E\big[\Res^H(o,\infty)\mid\text{survival}\big]
+ \le \left(1+\frac{8}{1-\rho}\right)\frac{q}{1-q}
+                  +\frac{2}{(1-\rho)^2}.
+\end{equation}
+Without extinction $K$ has the original law of $N$ and
+$q=\E(1/N)$. With possible extinction $K$ has the law of
+a binomial thinning of $N$ with success probability $s$,
+conditional on at least one success.
+
+Every locally transient supercritical BRW on a connected infinite
+locally finite graph satisfies $\rho\le 1/m<1$. Hence the conclusion
+applies to every such locally transient BRW, including the critical
+local-transience mean $m=1/\rho$.
+\end{corollary}
+
+The infinite-tree condition matters. A critical Galton--Watson tree
+conditioned to survive need not be transient, nor need an amenable
+base graph have $\rho<1$. The statement does not extend by replacing
+these hypotheses with local transience of arbitrary indexing-tree
+walks. In particular the trace of an ordinary random walk,
+corresponding to a single indexing ray, is almost surely
+recurrent by Benjamini, Gurel-Gurevich and Lyons \cite{BGL}.
+
+\section{Spectral estimates for edge traversals}
+
+For the proof, it is convenient to work first in a slightly more
+general network. Give the edges of $G$ positive symmetric
+conductances $c_{xy}=c_{yx}$, write
+\[
+ \pi(x)=\sum_{y\sim x}c_{xy},\qquad
+ p(x,y)=c_{xy}/\pi(x),
+\]
+and take $\rho$ to be the spectral radius of this network walk.
+We assume simple graphs without loops.
+For unit conductances $\pi(x)=\deg_G(x)$.
+The operator $P$ is a self-adjoint contraction on $\ell^2(V,\pi)$:
+the contraction follows by Jensen's inequality and invariance of
+$\pi$, and self-adjointness by detailed balance.
+
+\begin{lemma}\label{lem:norm}
+The operator norm of $P$ on $\ell^2(V,\pi)$ equals $\rho$. Consequently,
+for all $a\ge0$ and $z,x\in V$,
+\begin{equation}\label{eq:norm}
+ \frac{p^{(a)}(z,x)}{\pi(x)}
+ \le\frac{\rho^a}{\sqrt{\pi(z)\pi(x)}}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Normalized coordinate vectors $e_x={\bf1}_{\{x\}}/\sqrt{\pi(x)}$
+satisfy
+\[
+ \langle e_z,P^a e_x\rangle_\pi
+ =\sqrt{\pi(z)/\pi(x)}\,p^{(a)}(z,x).
+\]
+Thus the claimed norm is at least $\rho$ and implies
+\eqref{eq:norm} once the reverse inequality is established.
+
+For a finite linear combination $f=\sum_x a_x e_x$,
+\[
+ \|P^n f\|_2
+ \le\sum_x |a_x|\|P^n e_x\|_2
+ =\sum_x |a_x|\sqrt{p^{(2n)}(x,x)} .
+\]
+The upper exponential rate of the last quantity is at most $\rho$.
+For example, the rate of the diagonal even moments equals $\rho$:
+reversibility makes the diagonal spectral moments nonnegative in
+even degree, and
+$p^{(2n)}(x,x)\ge p^{(n)}(x,x)^2$ by convolution.
+The spectral measure of $f$ for the self-adjoint $P$ therefore
+assigns zero mass to $\{|\lambda|>\rho\}$; otherwise the
+$2n$-th spectral moments have greater exponential rate.
+Finite-support vectors are dense in $\ell^2(V,\pi)$, so the
+spectral projection beyond $[-\rho,\rho]$ is zero.
+\end{proof}
+
+For a walk $X$ let $e_a(X)=\{X_a,X_{a+1}\}$ denote its undirected
+edge at time $a$. For $e=\{x,y\}$,
+\begin{equation}\label{eq:one}
+ \frac{\PP_z(e_a(X)=e)}{c_e}
+       =\frac{p^{(a)}(z,x)}{\pi(x)}
+        +\frac{p^{(a)}(z,y)}{\pi(y)} .
+\end{equation}
+Suppose $\pi_*:=\inf_x\pi(x)>0$. The last expression is at most
+$2\rho^a/\pi_*$, uniformly in $z,e$. We also have an exact identity
+for two independent walks with the same start.
+
+\begin{lemma}\label{lem:two}
+Let $X,Y$ be independent network walks started at $z$.
+For every $a,b\ge0$,
+\begin{equation}\label{eq:two}
+ \E_z\frac{{\bf1}_{\{e_a(X)=e_b(Y)\}}}{c_{e_a(X)}}
+ =\frac{p^{(a+b)}(z,z)+p^{(a+b+1)}(z,z)}{\pi(z)}.
+\end{equation}
+In particular it is bounded above by $2\rho^{a+b}/\pi_*$.
+\end{lemma}
+\begin{proof}
+Split the event into equally oriented and oppositely oriented
+traversals, which are disjoint because edges have distinct endpoints.
+The first contribution equals
+\[
+ \sum_x\sum_{y\sim x}
+    \frac{p^{(a)}(z,x)p^{(b)}(z,x)c_{xy}}{\pi(x)^2}
+ =\sum_x \frac{p^{(a)}(z,x)p^{(b)}(z,x)}{\pi(x)}
+ =\frac{p^{(a+b)}(z,z)}{\pi(z)}
+\]
+by reversibility and convolution. The second equals
+\[
+ \sum_x\sum_{y\sim x}
+   \frac{p^{(a)}(z,x)p^{(b)}(z,y)c_{xy}}{\pi(x)\pi(y)}
+ =\sum_x\frac{p^{(a)}(z,x)p^{(b+1)}(z,x)}{\pi(x)}
+ =\frac{p^{(a+b+1)}(z,z)}{\pi(z)}.
+\]
+All rearrangements of nonnegative terms are legitimate, including
+$a=0$ or $b=0$. The bound follows from Lemma~\ref{lem:norm}.
+\end{proof}
+
+\section{The two-ray energy estimate}
+
+We keep the conductances until the end. In addition to $\rho<1$
+and $\pi_*>0$, assume
+\[
+ D_*:=\sup_{x\in V}\frac{\deg_G(x)}{\pi(x)}<\infty.
+\]
+Both controls hold with $\pi_*\ge1$ and $D_*=1$ in the unweighted
+case. They also hold if each positive edge conductance is bounded
+below by a fixed positive constant, with no upper degree or
+conductance bound.
+
+A flow $I$ defines a probability law on the infinite rays of $T$,
+with probability $I(v)$ for the cylinder passing through $v$.
+This follows from consistency of the prescribed masses across
+generations, or by choosing at each nonzero-current vertex a child
+proportionally to its current. Let $\xi,\eta$ be independent rays
+with this law, sampled independently of the spatial labels.
+Write $\xi_i,\eta_i$ for the vertices at depth $i$.
+Denote by $\tau$ the number of common initial edges of the rays.
+Because a common vertex at depth $k$ is equivalent to a shared
+prefix of length at least $k$,
+\begin{equation}\label{eq:prefix}
+ \E\tau
+ =\sum_{k\ge1}\PP(\tau\ge k)
+ =\sum_{k\ge1}\sum_{|v|=k}I(v)^2
+ =\calE_T(I).
+\end{equation}
+Thus $\tau$ is finite almost surely, even if the ray law was not
+assumed nonatomic.
+
+Define $e_i^\xi=\{S_{\xi_i},S_{\xi_{i+1}}\}$, and similarly
+$e_j^\eta$. Conditional on the labels, the mean number of
+traversals of an edge $e$ by either flow-sampled ray is precisely
+$A(e)$. The two rays are conditionally independent. Tonelli gives
+\begin{equation}\label{eq:tonelli}
+ \E_S\sum_e\frac{A(e)^2}{c_e}
+ =
+ \E_{S,\xi,\eta}\sum_{i,j\ge0}
+ \frac{{\bf1}_{\{e_i^\xi=e_j^\eta\}}}{c_{e_i^\xi}}.
+\end{equation}
+Here and below $S$ denotes the full label process. In particular
+there is no a priori assumption that $A(e)$ is finite.
+
+Fix a pair of rays with $\tau=t<\infty$. Their spatial labels agree
+on a single initial walk of length $t$. Given this common prefix,
+the two infinite tails starting from its endpoint are independent
+network walks. This follows from the independence of the labels on
+different descendant branches and the independence of the ray
+sampling from those labels. We bound the summation on the
+right-hand side of \eqref{eq:tonelli} in three parts.
+
+\smallskip
+\noindent\emph{Prefix versus prefix.}
+For the $t$ diagonal pairs $i=j<t$, the expected inverse
+conductance of the common edge at time $i$, conditionally on its
+starting vertex $x$, is
+\[
+  \sum_{y\sim x}\frac{p(x,y)}{c_{xy}}
+       =\frac{\deg_G(x)}{\pi(x)}\le D_* .
+\]
+For $i<j<t$, after revealing the common walk through time $i+1$,
+the expected indicator of a repeat of edge $e_i^\xi$, divided
+by its conductance, is at most $2\rho^{j-i-1}/\pi_*$ by
+\eqref{eq:one}. The same bound applies with the indices interchanged.
+The contribution is bounded by
+\[
+ tD_*+\frac{4t}{\pi_*(1-\rho)} .
+\]
+
+\smallskip
+\noindent\emph{Prefix versus tail.}
+Conditional on the common prefix, each of its $t$ edges has
+expected weighted total traversals by either tail at most
+$\sum_{a\ge0}2\rho^a/\pi_*=2/[\pi_*(1-\rho)]$.
+Including both orders of the pair gives
+$4t/[\pi_*(1-\rho)]$.
+
+\smallskip
+\noindent\emph{Tail versus tail.}
+Conditional on the common prefix, the remaining walks are
+independent with the same starting vertex. By \eqref{eq:two},
+this contribution has conditional expectation at most
+\[
+  \sum_{a,b\ge0}\frac{2\rho^{a+b}}{\pi_*}
+       =\frac{2}{\pi_*(1-\rho)^2}.
+\]
+
+Taking expectations over the two genealogical rays and using
+\eqref{eq:prefix} proves the weighted congestion estimate
+\begin{equation}\label{eq:weighted}
+ \E_S\sum_e\frac{A(e)^2}{c_e}
+ \le\left(D_*+\frac{8}{\pi_*(1-\rho)}\right)\calE_T(I)
+             +\frac{2}{\pi_*(1-\rho)^2}.
+\end{equation}
+No use has been made of volume growth or the number of spatial
+preimages of an edge.
+
+\section{Pushing the current: conservation and transience}
+
+On the event of finite unsigned energy in \eqref{eq:weighted},
+every $A(e)$ is finite. Define an antisymmetric current on the
+spatial graph by
+\[
+\begin{split}
+ J(x,y)={}&
+ \sum_{v:(S_{v^-},S_v)=(x,y)} I(v)\\
+ &-\sum_{v:(S_{v^-},S_v)=(y,x)} I(v)
+ \qquad (x\sim y).
+\end{split}
+\]
+Each summation converges absolutely, and
+$|J(x,y)|\le A(\{x,y\})$.
+The current is zero on edges outside the trace, and its energy
+on the trace with the original conductances satisfies
+\begin{equation}\label{eq:jenergy}
+ \calE_H(J)=\sum_{e\in E(H)}\frac{J(e)^2}{c_e}
+          \le\sum_{e\in E}\frac{A(e)^2}{c_e}.
+\end{equation}
+The sign of the chosen reference orientation in the square is
+immaterial.
+
+At each vertex $x$ the incidences of genealogical edges whose
+image is incident to $x$ have a finite total absolute current:
+their sum is bounded by $\sum_{y\sim x} A(\{x,y\})$, which is
+finite because $G$ is locally finite. This is precisely the
+summability needed to justify grouping the divergence by
+all genealogical vertices with label $x$:
+\begin{equation}\label{eq:div}
+\begin{split}
+ \sum_{y\sim x}J(x,y)
+  &=\sum_{v:S_v=x}\left(
+      \sum_{u:u^-=v}I(u)-{\bf1}_{\{v\ne r\}}I(v)\right)\\
+  &={\bf1}_{\{x=o\}}.
+\end{split}
+\end{equation}
+We did not invoke local transience of the label process to
+make this grouping. In fact infinitely many genealogical
+vertices may be labelled $x$.
+
+The trace is connected. It cannot be finite, since summing
+\eqref{eq:div} over a finite trace would contradict the
+antisymmetry of $J$. Equations \eqref{eq:jenergy}--\eqref{eq:div}
+therefore give a finite-energy unit flow from $o$ to infinity.
+The electrical transience criterion and Thomson's principle
+(see \cite[Chapter 2]{LP}) give transience and
+$\Res^H(o,\infty)\le \calE_H(J)$.
+The resistance is a measurable quantity, as the increasing
+limit of finite, wired resistance approximations.
+
+For unit conductances, $\pi_*\ge1$ and $D_*=1$ reduce
+\eqref{eq:weighted} to \eqref{eq:main}, proving
+Theorem~\ref{th:main} and \eqref{eq:res}.
+The cited fact that a transient tree admits a nonnegative
+unit flow of finite energy also follows from the electrical
+criterion: on a rooted tree take limits of the minimizing
+flows from the root to wired generation boundaries.
+Each finite flow is nonnegative outward by the unique-path
+tree structure and the discrete maximum principle; a
+pointwise subsequence with bounded energy preserves conservation
+and finite energy.
+
+We record the genuinely separate network variant.
+
+\begin{theorem}\label{th:weighted}
+Let the connected, locally finite, simple network have
+positive symmetric conductances and spectral radius $\rho<1$.
+Assume $\pi_*>0$ and $D_*<\infty$ as above.
+For a fixed indexing tree and nonnegative unit flow $I$ with
+$\calE_T(I)<\infty$, the network trace retaining its original
+conductances is almost surely transient. Its expected effective
+resistance is at most the right-hand side of \eqref{eq:weighted}.
+\end{theorem}
+
+\begin{remark}
+The weighted statement retains $c_e$ on each traversed edge,
+independently of its multiplicity. It asserts neither transience
+of the graph after replacing arbitrary conductances by one nor
+a result for all reversible kernels without the two controls.
+In particular $D_*$ pays for the diagonal prefix pairs; a
+lower bound on $\pi(x)$ alone does not provide that estimate
+when there are many small-conductance incident edges.
+\end{remark}
+
+\section{Galton--Watson trees and the native conjecture}
+
+We next provide the quantitative genealogical flow used in
+Corollary~\ref{cor:brw}. A standard supercritical Galton--Watson law
+with $m>1$ and almost surely finite $N$ has survival probability
+$s>0$, by the offspring generating-function fixed point
+criterion. This also holds when $m=+\infty$, as one can
+truncate the law to a finite-mean supercritical one.
+Let $\mathsf{Surv}$ denote survival.
+
+On $\mathsf{Surv}$, keep exactly the individuals with
+infinite descendant trees, including the root. The resulting
+rooted tree $\mathcal B$ has no leaves. Conditional on the
+number of children $N$, each child independently has an
+infinite subtree with probability $s$.
+Thus the number $K$ of retained children of a retained
+individual has the conditional law of
+$\operatorname{Bin}(N,s)$ given $\operatorname{Bin}(N,s)\ge1$.
+The event of at least one such child is exactly survival
+of that individual's tree, of probability $s$.
+In particular
+\begin{equation}\label{eq:k}
+ \PP(K=k)=
+ \frac1{s}\sum_{n\ge k}\PP(N=n)
+      \binom nk s^k(1-s)^{n-k},\qquad k\ge1 .
+\end{equation}
+For $s=1$ this is understood as $K=N$.
+By the branching property, conditional on the set of surviving
+children, their descendant trees are independent and each
+has the law of the original tree conditioned on survival.
+Consequently the successive offspring numbers in $\mathcal B$
+have the Galton--Watson branching property with law $K$.
+All these choices depend only on the genealogy.
+
+Let $q=\E[1/K]$. Since $\PP(N\ge2)>0$ and $s>0$, the binomial
+thinning has positive probability of at least two retained
+children. It follows that $0<q<1$.
+Assign a flow of mass one at the root of $\mathcal B$, splitting
+the mass of each vertex equally among its retained children.
+Extend it by zero to the other genealogical edges. Its mass
+at $v\in\mathcal B$ is $I(v)$, with $I(r)=1$ by convention.
+The level-$n$ sum of squared masses is
+\[
+ U_n=\sum_{v\in\mathcal B:|v|=n} I(v)^2,\qquad U_0=1 .
+\]
+Conditional on the backbone through level $n$, future offspring
+counts have law $K$ and are independent of the existing masses;
+the sum of the squared masses assigned to the $K_v$ children of
+$v$ is $I(v)^2/K_v$. Therefore
+\[
+ \E[U_{n+1}\mid\mathcal B\text{ through level }n]=qU_n
+\]
+under the conditional survival law, where the level-$n$ offspring
+have not yet been exposed. Induction and Tonelli give the exact
+formula
+\begin{equation}\label{eq:treeenergy}
+ \E[U_n\mid\mathsf{Surv}]=q^n,\qquad
+ \E[\calE_T(I)\mid\mathsf{Surv}]
+       =\sum_{n\ge1}q^n=\frac{q}{1-q}<\infty .
+\end{equation}
+When $\PP(N=0)=0$ the retained tree is the whole genealogical
+tree, $s=1$, and the same computation gives the unconditional
+mean. When $\PP(N=0)>0$ it is conditional on survival, with
+the explicit law \eqref{eq:k}. Neither variance nor an
+$N\log N$ moment is required.
+
+Because $I$ depends only on the genealogy, the spatial estimates
+apply conditionally on it. Integrating \eqref{eq:res} with
+\eqref{eq:treeenergy} proves \eqref{eq:gw}, hence the first
+assertion of Corollary~\ref{cor:brw}. Theorem~\ref{th:weighted}
+has the analogous consequence, replacing in \eqref{eq:gw}
+the two constants by those of \eqref{eq:weighted}.
+
+It remains to verify the spectral condition for a BRW that is
+locally transient. The classical branching spectral threshold is
+described by Gantert and M\"uller \cite{GM} and recalled in
+\cite[Theorem~2.1]{BM}. We only need the following necessity,
+which is short and also handles unbounded offspring laws.
+If $m\rho>1$, choose a finite truncation $N'=\min(N,L)$
+with mean $m'$ satisfying $m'\rho>1$. Keeping only the first
+$N'$ children gives another BRW coupled as a subtree of the
+original one. There exists a positive integer $k$ with
+$(m')^k p^{(k)}(o,o)>1$, by the definition of $\rho$.
+Within the truncated BRW, retain at generation $k$ only those
+particles at $o$, and repeat from each retained particle for
+the next $k$ generations. These iterates form a Galton--Watson
+process: their independently produced offspring have the
+common distribution of the number of descendants at $o$
+after $k$ steps, with mean $(m')^kp^{(k)}(o,o)>1$ by induction
+on the first moment of the spatial population. Its positive
+probability of survival entails infinitely many visits to $o$
+by the original BRW. This contradicts local transience.
+
+We have proved $m\rho\le1$ whenever the BRW is locally
+transient; in particular $m$ is finite since $\rho>0$ on a
+connected undirected graph with edges. As $m>1$, the spectral
+condition of Theorem~\ref{th:main} holds, including $m\rho=1$.
+Thus all the hypotheses of the original Conjecture~4.5 are
+covered, and the proof also treats possible extinction
+conditional on survival. This finishes the corollary.
+
+\section{Scope and attribution}
+
+The electrical mapping in \cite[Theorem~3.1]{BM} was already used
+to prove transience on unimodular bases; the bounded-multiplicity
+subtree in that argument comes from invariant percolation.
+The key estimate here is instead \eqref{eq:weighted}, an
+unsigned congestion bound for \emph{any} fixed finite-energy
+indexing-tree flow. The common genealogical prefix of two
+flow-sampled rays has expected length equal to the input energy;
+after the split we sum exact reversible edge-overlap identities.
+The conservation check \eqref{eq:div} does not assume finite
+spatial preimage multiplicities.
+
+Hutchcroft \cite{Hutch} proved non-intersection results and the
+infinitely-ended assertion of \cite[Question~4.1]{BM} in the
+transitive setting, including the critical branching mean.
+His strict subcritical non-intersection estimates have more
+general scope. The result here concerns ordinary electrical
+transience; neither an ends classification nor a
+non-intersection estimate for the full BRW is required.
+The critical Galton--Watson tree conditioned to survive
+in $\mathbb Z^d$ is another problem. Bai, Chen, Li, Liu
+and Peres \cite{BCLLP} give its trace transience in dimension
+five and recurrence for $d\ge6$, with a finite mean resistance
+result in dimension five. That model has both $m=1$ and
+$\rho(\mathbb Z^d)=1$, so our hypotheses do not encompass it.
+
+We distinguish the present theorem from Question~4.4 of
+\cite[p.~244]{BM}, which asks about spectral radius one and
+amenability of the trace. The separate companion
+manuscript \cite{Comp} addresses that question for
+locally transient BRWs on bounded-degree bases through
+dangling paths; its result is not reproved here. Electrical
+transience of the trace, which is the present subject, is
+compatible with amenability. We do not make a claim to resolve
+Question~4.3 for all BRWs (equality of the event of full
+coverage and the event of infinitely many visits to the root);
+in particular the possible weakly recurrent regime is not
+treated by such a claim. Nor do we assert Conjecture~4.6,
+concerning strong recurrence of another BRW on the trace,
+or the separate Question~4.5 in Section~4.4 on finite graph
+approximations.
+
+\section*{AI use declaration}
+
+Generative AI contributed substantively to the mathematical
+research, including the development and checking of the
+two-ray congestion argument and the equal-splitting
+Galton--Watson flow computation, literature and scope
+verification, exposition, and preparation of the manuscript.
+No AI system is listed as an author. This is a private
+research draft with internal mathematical checks; it has
+not been externally peer reviewed or formally verified.
+The named author is responsible for checking the proof,
+references, attribution, and author contribution before
+any dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{BCLLP}
+T. Bai, X. Chen, X. Li, R. Liu and Y. Peres,
+\emph{Recurrence and transience of the spatial trace of critical
+branching random walk}, Hexagon preprint
+hexagon:2612.07062v1, December 24, 2026,
+\url{https://hexagonmath.org/2612.07062v1}.
+
+\bibitem{BGL}
+I. Benjamini, O. Gurel-Gurevich and R. Lyons,
+\emph{Recurrence of random walk traces},
+Ann. Probab. \textbf{35} (2007), 732--738.
+
+\bibitem{BM}
+I. Benjamini and S. M\"uller,
+\emph{On the trace of branching random walks},
+Groups Geom. Dyn. \textbf{6} (2012), 231--247,
+\href{https://doi.org/10.4171/GGD/156}{doi:10.4171/GGD/156};
+arXiv:1002.2781.
+
+\bibitem{GM}
+N. Gantert and S. M\"uller,
+\emph{The critical branching Markov chain is transient},
+Markov Process. Related Fields \textbf{12} (2006), 805--814;
+arXiv:math/0510556.
+
+\bibitem{Hutch}
+T. Hutchcroft,
+\emph{Non-intersection of transient branching random walks},
+Probab. Theory Related Fields \textbf{178} (2020), 1--23,
+\href{https://doi.org/10.1007/s00440-020-00964-z}
+{doi:10.1007/s00440-020-00964-z}.
+
+\bibitem{LP}
+R. Lyons and Y. Peres,
+\emph{Probability on Trees and Networks},
+Cambridge University Press, 2016.
+
+\bibitem{Comp}
+Z. Wang,
+\emph{Dangling paths and amenability of traces of transient
+branching random walks}, separate companion manuscript J0324
+(private draft, 2026).
+\end{thebibliography}
+\end{document}

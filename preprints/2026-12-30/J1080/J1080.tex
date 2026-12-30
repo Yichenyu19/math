@@ -1,0 +1,564 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools,lmodern,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\la}{\lambda}
+\title[Sharp consecutive Dirichlet ratios in dimensions 4, 7 and 8]{Sharp consecutive Dirichlet eigenvalue ratios in dimensions four, seven and eight}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{35P15, 47A75, 35J05}
+\keywords{Payne--P\'olya--Weinberger conjecture, Dirichlet spectrum, Clifford matrices, Bessel functions, exact interval certificates}
+\begin{document}
+\begin{abstract}
+For each $d\in\{4,7,8\}$, every nonempty bounded open set $\Omega\subset\R^d$, and every $m\ge1$, we prove the sharp consecutive-ratio inequality
+\[
+\lambda_{m+1}(\Omega)/\lambda_m(\Omega)\le j_{d/2,1}^2/j_{d/2-1,1}^2.
+\]
+Equality is impossible for connected sets when $m>1$, and the constant is sharp at every index even over smooth connected domains. The proof uses Clifford-valued trial fields with a common centre found by a winding obstruction. In dimension four a constrained radial Neumann form has a null direction; in dimensions seven and eight the trial multiplier continues across its removable Bessel zero and a divergence identity couples high spherical harmonic modes. The requisite radial inequalities are certified by explicit rational interval arithmetic and Bernstein coefficients; standalone code accompanies the paper. We also derive a dimension-four near-equality consequence uniform in the index.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $j_{\nu,1}$ denote the first positive zero of $J_\nu$. Write $\lambda_1\le\lambda_2\le\cdots$ for the Dirichlet eigenvalues of $-\Delta$ on $H^1_0(\Omega)$, counted with multiplicity. The classical paper of Payne, P\'olya and Weinberger \cite{PPW} initiated the study of consecutive eigenvalue ratios in the plane. The general-dimensional sharp consecutive-ratio conjecture is explicitly formulated in the Oberwolfach problem list \cite[Section 1.1(1), p.~400]{OW}, and in \cite[Conjecture 1.1]{SZ,HSZZ}. It asks whether the ratio at every index is bounded by the first ratio of a ball:
+\begin{equation}\label{goal}
+ \frac{\lambda_{m+1}(\Omega)}{\lambda_m(\Omega)}
+ \le \frac{j_{d/2,1}^2}{j_{d/2-1,1}^2}.
+\end{equation}
+This is distinct from the separated-index and eigenvalue-sum conjectures in \cite[Section 1.1(2),(3)]{OW}.
+The results of Ashbaugh and Benguria \cite{AB,AB2,AB3} establish the first three indices, and Song--Zhang \cite{SZ} establish the fourth. Recent preprints address every index in dimension two \cite{HSZZ} and dimension three \cite{Badalov,Le}. In particular, the common-centre methods of Badalov (Pauli matrices and interval certificates) and Le (quaternion trial fields and winding) are immediate antecedents to the strategy here. We use no radial estimate from these preprints. The recent eigenvalue-sum results \cite{CY,Hsum} concern a different question.
+
+\begin{theorem}\label{main}
+For $d\in\{4,7,8\}$, \eqref{goal} holds for every nonempty bounded open $\Omega\subset\R^d$ and every integer $m\ge1$. If $\Omega$ is connected and $m>1$, the inequality is strict. Its constant is optimal at each $m$, also over bounded smooth connected domains.
+\end{theorem}
+The new index range addressed here is $m\ge5$ in the three listed dimensions; the theorem includes the earlier low indices for a unified statement. No assertion is made in dimensions five, six, or at least nine.
+
+\begin{theorem}\label{stab}
+In dimension four, normalize $\lambda_m=\alpha^2$, where $\alpha=j_{1,1}$, $\beta=j_{2,1}$, and set $\varepsilon=\beta^2-\lambda_{m+1}$. There are absolute constants $C,\varepsilon_0>0$, independent of $m$ and $\Omega$, such that if $0\le\varepsilon<\varepsilon_0$, some unit ball $B$ satisfies
+\[
+ |B\setminus\Omega|\le C\varepsilon^{1/3},
+ \qquad \lambda_{m+4}-\lambda_{m+1}\le C\varepsilon .
+\]
+\end{theorem}
+This is a one-ball containment and near-cluster conclusion, not an assertion that the whole set is close to a ball or that the exponent is optimal.
+
+\section{Common centres and angular algebra}
+Fix $d$ in the theorem, put $\alpha=j_{d/2-1,1}$, $\beta=j_{d/2,1}$, and scale so $\lambda_m=\alpha^2$. Let $E$ be the real span of the first $m$ orthonormal real Dirichlet eigenfunctions, zero extended. For scalar or vector fields let
+\[
+ q_k(U)=\int_{\R^d}(|\nabla U|^2-k^2|U|^2)\dd x.
+\]
+On fields with coordinates in $E$, $q_\alpha\le0$.
+
+\subsection{Matrix families}
+Use a real coefficient space $V$ with an inner product. In dimension four take $V=\HH$ with left multiplication by the ordered orthonormal basis $1,i,j,k$. In dimension seven or eight take $V=\C^8$ with the real part of its Hermitian product. Denote the Pauli matrices by
+\[
+ X=\begin{pmatrix}0&1\\1&0\end{pmatrix},\quad
+ Y=\begin{pmatrix}0&-i\\i&0\end{pmatrix},\quad
+ Z=\begin{pmatrix}1&0\\0&-1\end{pmatrix}.
+\]
+Let $D_1,\ldots,D_5$ be $i$ times the matrices
+$X\otimes I,Y\otimes I,Z\otimes X,Z\otimes Y,Z\otimes Z$.
+They anticommute, square to $-I$, are skew-Hermitian, and have ordered product $-iI$. The seven matrices
+\[
+ D_1\otimes Z,\ldots,D_5\otimes Z,\quad
+ iI_4\otimes X,\quad iI_4\otimes Y
+\]
+are skew-Hermitian, square to $-I$, anticommute and have product $-I$. These are the family $C_1,\ldots,C_7$ for $d=7$; for $d=8$ prepend the identity. For $d=4$ use the operators above. In every case, with adjoints in the real or complex inner product,
+\[
+ C_i^*C_j+C_j^*C_i=C_iC_j^*+C_jC_i^*=2\delta_{ij}I.
+\]
+Thus $C(y)=\sum_i y_i C_i$ multiplies norms by $|y|$.
+
+\begin{lemma}[Common centre]\label{centre}
+Suppose $g:[0,\infty)\to\R$ is bounded Lipschitz, positive for $r>0$, has $g(0)=0$, and is constant $g_\infty>0$ for all sufficiently large $r$. Suppose also that $F_A(x)=g(|x-A|)(x-A)/|x-A|$ (zero at $A$) is Lipschitz. There are a centre $A$ and a nonzero $U\in E\otimes V$ such that every real component of $C(F_A)U$ is orthogonal to $E$.
+\end{lemma}
+\begin{proof}
+In an orthonormal basis $(f_j)$ of $E$ compress $C(F_A)$ to $E\otimes V$. The resulting continuous matrix $M(A)$ has blocks $C(\int F_A f_j f_k)$. On a large sphere $A=L\omega$ the matrix tends uniformly to $-g_\infty$ times $m$ copies of $C(\omega)$. We show it cannot be invertible for all $A$.
+
+For $d=4,8$, the map $\omega\mapsto C(\omega)$ on $S^{d-1}$ has nonzero winding, as detected by the closed form $\tr((G^{-1}\dd G)^{d-1})$ on the invertible matrix group (real trace for $d=4$, complex trace for $d=8$). Closedness follows from the Maurer--Cartan equation and graded cyclicity, which makes the trace of an even power zero. In dimension four its pullback is a nonzero invariant volume form, by quaternion multiplication and the trace of $ijk=-1$. In dimension eight, for an oriented orthonormal tangent frame $(v_j)$ at $\omega$, the matrices $C(\omega)^*C(v_j)$ anticommute and square to $-I$. Their ordered product squares to $I$ and its trace is continuous and takes discrete values. It equals $-8$ at the north pole, so the pullback is a nonzero multiple of sphere volume. Repeating $m$ blocks multiplies the integrals by $m$; a constant scalar factor $-g_\infty$ does not change the form. For large $L$ the compression on the sphere is homotopic to this limiting invertible matrix map. An invertible extension over the ball would contradict Stokes' theorem.
+
+For $d=7$ the compressed matrix is skew-Hermitian. If everywhere invertible, then
+\[
+ (A,t)\longmapsto tI+\sqrt{1-t^2}\,M(A)/g_\infty
+\]
+is invertible on $\overline B_L^7\times[-1,1]$. On the caps it is constant $\pm I$ and on the side it is homotopic, through invertible maps, to the suspension of $-C(\omega)$ (block repeated). This is the dimension-eight paravector sphere map just treated, up to a degree $\pm1$ change of coordinates. Its integral of the closed 7-form over the cylinder boundary is nonzero, again impossible. For continuous maps these arguments follow by smooth approximation within the open invertible group on compact domains, or equivalently homotopy invariance of the closed-form periods. Hence some $M(A)$ has a nonzero kernel. In the complex cases take the complex compression; complex orthogonality to the real $f_j$ entails orthogonality of both real and imaginary coordinates. The kernel yields $U$ as desired.
+\end{proof}
+
+\subsection{Angular operator}
+Translate the centre to zero and use spherical harmonics. Put $L_{ij}=x_i\partial_j-x_j\partial_i$ and
+\[
+ K=\sum_{i<j}C_i^*C_j L_{ij},\qquad
+ c_\ell=\ell(\ell+d-2).
+\]
+On degree $\ell$, $K$ is self-adjoint and satisfies
+\begin{equation}\label{K}
+ K^2=(d-2)K+c_\ell I,\qquad K\ge-\ell I.
+\end{equation}
+Indeed the diagonal of the square is $-\sum L_{ij}^2=c_\ell I$. For triple indices the Clifford relations and rotation commutators produce one copy of each angular summand per triple, hence $(d-2)K$. For example $C_i^*C_jC_i^*C_k=-C_j^*C_k$ and $[L_{ij},L_{ik}]=-L_{jk}$. Disjoint pairs cancel by the alternating Clifford products and
+$L_{ij}L_{kl}-L_{ik}L_{jl}+L_{il}L_{jk}=0$, verified by expansion when all four indices differ. The two roots of \eqref{K} are $-\ell,\ell+d-2$.
+
+For any fixed real unit $e\in V$, write a field as $U=ue+v$ with $v\perp e$. In a degree $\ell\ge1$, $K(Y e)$ for real harmonics $Y$ is perpendicular to $e$ and has norm $\sqrt{c_\ell}\|Y\|$. By \eqref{K} the maps $Y\mapsto Ye$ and $Y\mapsto K(Ye)/\sqrt{c_\ell}$ give a paired invariant block, with matrix
+\[
+ \begin{pmatrix}0&\sqrt{c_\ell}\\\sqrt{c_\ell}&d-2\end{pmatrix}.
+\]
+Its orthogonal complement lies in $e^\perp$ and has $K\ge-\ell$. This yields for any $0<a_\ell\le\ell$, $b_\ell=c_\ell/a_\ell-(d-2)\ge\ell$,
+\begin{equation}\label{sector}
+ \langle U,KU\rangle\ge-a_\ell\|u\|^2-b_\ell\|v\|^2.
+\end{equation}
+Here norms and brackets are spherical: apply $2\sqrt{c_\ell}\langle u,h\rangle\ge-a_\ell\|u\|^2-(c_\ell/a_\ell)\|h\|^2$ in the paired block, and the spectral lower bound in its complement.
+
+\section{Radial setup and trial energy}
+Let $\varphi(r)$ and $\psi(r)$ be positive multiples of
+$r^{1-d/2}J_{d/2-1}(\alpha r)$ and $r^{1-d/2}J_{d/2}(\beta r)$, respectively. Both vanish simply at $r=1$. Their respective angular degrees are zero and one. Their ODEs give $f''(1)=-(d-1)f'(1)$, so the quotient $g=\psi/\varphi$ extends smoothly across one with $g'(1)=0$. For $d=4$ set $R=1$; for $d=7,8$ set $R=\sqrt{28/25}$. Continue the quotient to $R$ and then hold it constant. Section \ref{cert} verifies the positivity and regularity used here: $g>0$ away from zero, $g=O(r)$ at zero with positive linear term, and $g$ strictly increases to $r=1$, then decreases on $(1,R]$ for the continued cases. The functions $g$ and $F_A$ are Lipschitz. Let
+\[
+ \gamma=g(1),\quad W=g^2/\gamma^2,\quad p=1-W,\quad
+ \eta=rg'/g,\quad\zeta=-r\varphi'/\varphi,\quad c_1=d-1.
+\]
+On $(0,R)$, the latter expression for $\zeta$ has its simple pole at one; products below have removable limits as needed. We have $p\ge0$ with a quadratic zero at one. For $r\ge R$ put $W_0=W(R)$, $p_0=1-W_0$, $\Delta_e=W_0\beta^2-\alpha^2$ and let $\eta_0=\eta(R-)$; for $R=1$, $p_0=\eta_0=0$. Set $d\mu=r^{d-3}\dd r$.
+
+For a radial profile $z$ in degree $\ell$ define
+\begin{align*}
+ Q_\ell(z)&=\int_0^\infty [r^2(z')^2+(c_\ell-\alpha^2r^2)z^2]\dd\mu,\\
+ R_\ell(z)&=\int_0^R
+ \{p[r^2(z')^2+(c_\ell-\alpha^2r^2)z^2]+2W\eta\zeta z^2\}\dd\mu\\
+ &\quad+\int_R^\infty [p_0r^2(z')^2+(p_0c_\ell+\Delta_e r^2-W_0c_1)z^2]\dd\mu\\
+ &\quad-W_0\eta_0 R^{d-2}z(R)^2 .
+\end{align*}
+Let $R(U)$ sum this form over harmonics and coordinates (orthonormal spherical normalization). Define
+\[
+ S(U)=2\int_{\R^d}\frac{W}{r^2}\langle U,KU\rangle\dd x .
+\]
+Here and below $R(U)$ as a quadratic form is distinct from the scalar radius $R$.
+
+\begin{lemma}[Trial energy]\label{energy}
+For $Z=C(F_0)U$ one has
+\begin{equation}\label{energyid}
+ \gamma^{-2}q_\beta(Z)=q_\alpha(U)-R(U)-S(U).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Differentiate $C(F_0)$ using the Clifford relations. The sum of the squares of the multiplier derivatives is $g'^2+c_1g^2/r^2$ times the identity, and the mixed radial and angular contributions to $|\nabla Z|^2$ are respectively $gg'\partial_r|U|^2$ and $-2g^2\langle U,KU\rangle/r^2$. Integration by parts of the radial contribution uses
+\[
+ g''+(d-1)g'/r=-(\beta^2-\alpha^2-c_1/r^2)g
+                   -2g'\varphi'/\varphi .
+\]
+The possible pole at one is removable in this identity; the derivative of $g$ vanishes there. The jump of $g'$ at $R$ contributes
+$+g(R)g'(R-)R^{d-1}\int_{S^{d-1}}|U(R\omega)|^2\dd\omega$ to the trial energy. Dividing by $\gamma^2$ gives the negative of the seam in $R(U)$. The constant exterior multiplier gives exactly its displayed exterior integrand. This proves \eqref{energyid} for smooth compactly supported fields. All the original forms extend continuously to compactly supported $H^1$ fields, by boundedness of the coefficients in the energy expansion, the Hardy inequality, and the trace on the fixed sphere $r=R$. Multiplication preserves $H^1_0(\Omega)$ by compact approximation. Thus the identity holds for the zero extensions in question.
+\end{proof}
+
+For $\ell=1,2,3$ denote by $\varphi_\ell=r^\ell P_\ell(r^2;\alpha^2/4)$ the regular Helmholtz radial solution at energy $\alpha^2$ in degree $\ell$ (normalized Bessel series in Section \ref{cert}), positive up to $R$. Put
+\[
+ \Lambda_\ell=r\varphi_\ell'/\varphi_\ell,\qquad
+ \Gamma_\ell=2\eta(\Lambda_\ell+\zeta).
+\]
+We use the following two square completions for the inner integral $R_\ell^{\rm in}$, namely the part of $R_\ell$ over $(0,R)$:
+\begin{align}
+ R_\ell^{\rm in}
+ &=\int_0^R p[(rz'+\zeta z)^2+c_\ell z^2]\dd\mu
+       -p_0\zeta(R)R^{d-2}z(R)^2,\label{square0}\\
+ R_\ell^{\rm in}
+ &=\int_0^R [p(rz'-\Lambda_\ell z)^2+W\Gamma_\ell z^2]\dd\mu
+       +p_0\Lambda_\ell(R)R^{d-2}z(R)^2 .\label{squarel}
+\end{align}
+For $R=1$, the seam expressions here mean zero. Expand the squares and integrate using the Riccati ODE of the appropriate Helmholtz solution and $rp'=-2W\eta$. In \eqref{square0} split at one; $p\zeta\to0$ there. Both formulas are first valid for smooth spherical profiles. The nonnegative squares pass to general profiles as lower bounds by smooth approximation in $H^1$, local convergence and Fatou. This suffices for all estimates and equality implications. The singular comparison at one is never required to belong to $H^1$ across it.
+
+\section{The dimension-four radial forms}\label{four}
+In this section $R=1$, $\Delta=\beta^2-\alpha^2$, $\theta=7/10$,
+$a_\ell=\min(\ell,20/7)$, $b_\ell=c_\ell/a_\ell-2$.
+We show
+\begin{align}
+ R_0(z)&\ge0,\label{r0four}\\
+ J(z):=R_0(z)+\theta Q_0(z)&>0
+ \quad(z\ne0,\ \int_0^1z\varphi r^3\dd r=0),\label{jfour}\\
+ F_\ell(z):=R_\ell(z)-2a_\ell\int Wz^2\dd\mu&>0
+ \quad(\ell\ge1,\ z\ne0),\label{ffour}\\
+ V_1(z):=R_1(z)+\theta Q_1(z)-2\int Wz^2\dd\mu&>0
+ \quad(z\ne0).\label{vfour}
+\end{align}
+All radial profiles are those of compactly supported $H^1$ spherical fields. For each $\ell\ge1$ the radial form domain is the same: $z,z'\in L^2(r^{d-1}\dd r)$ and $z\in L^2(r^{d-3}\dd r)$, so comparisons between positive degrees are legitimate. From \eqref{square0} and $\Delta>3$, \eqref{r0four} follows, with equality only for multiples of the ball ground state extended by zero.
+
+\subsection{Constrained Neumann form}
+Let $N$ be the radial Neumann Laplacian of the unit four-ball in $L^2((0,1),r^3\dd r)$. Its first two eigenvalues are $0,\beta^2$, by differentiating the regular radial Bessel solution at the boundary. Thus $N-\alpha^2$ has exactly one negative direction and no kernel. The function
+\[
+ w=(r\varphi'+2\varphi)/(2\alpha^2)
+\]
+satisfies $(N-\alpha^2)w=\varphi$ by the commutator with dilation, and $w'(1)=0$. Integration by parts gives $\int_0^1w\varphi r^3\dd r=0$. Its shifted Neumann form is null. The form-orthogonal hyperplane to this nonzero null vector is exactly $\varphi^\perp$ and the shifted form is nonnegative there: decompose the form into its single negative eigendirection and its positive complement and apply Cauchy--Schwarz in the positive form norm. Consequently the ball part of $Q_0$ is nonnegative under the constraint of \eqref{jfour}.
+
+On the exterior $r\ge1$, the derivative coefficient in $J$ is $\theta r^3$ and its potential in $\dd\mu$ is $A_0r^2-3$ with $A_0=\Delta-\theta\alpha^2$. Use the positive comparison $h=r^{1/5}e^{-7(r-1)/5}$. For a positive comparison $h$ and coefficient $P$, the elementary identity
+\[
+ \int(P(z')^2+V z^2)\dd r
+ =\int P h^2((z/h)')^2\dd r+
+   \int(V-(Ph')'/h)z^2\dd r+[Ph'z^2/h]
+\]
+follows by expansion. Its residual in $\dd\mu$ here is
+\[
+ (A_0-\theta c^2)r^2+\theta(3-2b)cr+\theta b(2-b)-3,
+ \qquad b=-1/5,\quad c=7/5.
+\]
+The leading coefficient and value at one are positive by the certificate, and the middle coefficient is positive. The seam term at one is $-\theta h'(1)z(1)^2/h(1)\ge0$. This proves $J\ge0$ using \eqref{square0} on the ball; equality implies the exterior vanishes and the interior is a multiple of $\varphi$, hence zero under the constraint.
+
+\subsection{Positive angular forms}
+The certificate gives $\Gamma_1>2$, $\Gamma_2>4$, $\Gamma_3>40/7$ on $0<r<1$ and $\Delta-3-40/7>0$. By \eqref{squarel} these prove \eqref{ffour} for the first three degrees; increasing $\ell$ thereafter increases $c_\ell$ without changing $a_\ell$.
+
+For \eqref{vfour} choose a continuous positive comparison $h$ determined by $rh'/h=Y(r)$, where on $t=r^2\le1$ and $r\ge1$ respectively it is
+\begin{align*}
+ Y_{\rm in}(t)&=1-2.5385t-.5593t^2-.0967t^3
+                  +.1858t^4+.4782t^5-.3741t^6,\\
+ Y_{\rm out}(r)&=-1.42r-1.42+1.1567/r-.5076/r^2+.2317/r^3 .
+\end{align*}
+All decimals in comparison functions are exact rationals. The residual obtained by the comparison identity, in $\dd\mu$, is
+\begin{align*}
+ &(p+\theta)(3-\alpha^2t-2Y_{\rm in}-Y_{\rm in}^2-2tY_{\rm in}')
+      +2W[\eta(\zeta+Y_{\rm in})-1]\quad (r<1),\\
+ & A_0r^2-5+3\theta-\theta(2Y_{\rm out}+Y_{\rm out}^2+rY_{\rm out}')
+           \quad(r>1).
+\end{align*}
+They are strictly positive by Section \ref{cert}. The positive seam is $\theta(Y_{\rm in}(1)-Y_{\rm out}(1))z(1)^2$, since the difference is $.0546$. The comparison behaves as a positive multiple of $r$ at zero. The residual and square give \eqref{vfour}, first for smooth degree-one profiles, then by approximation as in Section 3.
+
+\subsection{Summation}
+Choose $U$ by Lemma \ref{centre}. Let $e$ be the direction of $\int_{B_1}U\varphi\dd x$ if nonzero, arbitrary otherwise. Then each perpendicular component $v$ is orthogonal to the translated ball ground state. Use \eqref{sector} in each angular degree. For the scalar sector use \eqref{r0four}, \eqref{ffour}; the imaginary (perpendicular) zero sector satisfies \eqref{jfour}. All positive-degree perpendicular forms are bounded below by $V_1$, because the difference of their potentials is
+\[
+ (p+\theta)(c_\ell-3)-2(b_\ell-1)W
+ \ge\theta(c_\ell-3)-2(b_\ell-1)\ge0
+\]
+(the last quantity is $0,3/2,39/10$ for $\ell=1,2,\ge3$).
+Therefore
+\begin{equation}\label{total}
+ R(U)+S(U)+\theta q_\alpha(v)\ge0,
+\end{equation}
+with equality possible only if $v=0$ and $u$ is a multiple of the zero-extended ball ground state.
+\section{Dimensions seven and eight}\label{seven}
+Use $T=28/25$, $R=\sqrt T$, and the following parameters:
+\[
+\begin{array}{c|rrrrr}
+ d&\theta&c_1&C_*=c_4&\kappa&k\\ \hline
+ 7&73/200&6&36&28&12\\
+ 8&13/40 &7&40&30&8
+\end{array}
+\]
+Here $\kappa,k$ specify the high-mode exterior comparison below.
+Write $p_T=p_0+\theta$, $a_e=\Delta_e-\theta\alpha^2$, $\zeta_0=\zeta(R)$.
+Choose the centre as before, but now align $e$ with $\int_{B_1}U\dd x$ (or choose any unit $e$ if zero). The perpendicular components have ordinary mean zero on the unit ball.
+
+\subsection{Scalar radial forms}
+In these dimensions the certificate gives $p_0,W_0>0$, $\eta_0<0$, $\Delta_e T-W_0c_1>0$, and the seam $-p_0\zeta_0-W_0\eta_0>0$ (a stronger seam is verified below). Hence \eqref{square0} gives $R_0\ge0$. Equality forces zero exterior and proportionality to $\varphi$ on the intervals $(0,1)$ and $(1,R)$; the latter multiple vanishes by the trace at $R$ and $\varphi(R)\ne0$.
+
+For $\ell=1,2,3$, the verified inequalities are
+\[
+ \Gamma_\ell>2\ell,\qquad p_0\Lambda_\ell(R)-W_0\eta_0>0,\qquad
+ p_0c_\ell+\Delta_e T-W_0(c_1+2\ell)>0 .
+\]
+By \eqref{squarel}, $F_\ell=R_\ell-2\ell\int Wz^2\dd\mu$ is positive for nonzero profiles.
+We also need
+\[
+ J=R_0+\theta Q_0>0\quad
+ (z\ne0,\ \textstyle\int_0^1zr^{d-1}\dd r=0),\qquad
+ V_\ell=R_\ell+\theta Q_\ell-2\ell\int Wz^2\dd\mu>0 .
+\]
+On the ball, the mean-zero condition and first positive radial Neumann eigenvalue $\beta^2$ give nonnegativity of $Q_0$ and strict positivity for nonzero profiles there. The ball portion of $R_0$ is nonnegative by \eqref{square0}. In the continuation annulus, choose $rh'/h=Y_J(t)=b_J(1-t)$, $t=r^2$, where $b_J=9,12$ in dimensions seven and eight, respectively. In the exterior use $h\propto e^{-c_J(r-R)}$ with $c_J=2,14/5$ respectively. Match the values at $R$. The residual in the annulus is
+\[
+ (p+\theta)[-\alpha^2t-(d-2)Y_J-Y_J^2-2tY_J']
+       +2W\eta(\zeta+Y_J)>0.
+\]
+The exterior residual is $(a_e-c_J^2p_T)r^2+c_Jp_Tc_1r-W_0c_1$, with positive leading coefficient and value at $R$. The lower seam at one is zero, and the total seam at $R$ is positive by
+$p_T[Y_J(T)+c_JR]-W_0\eta_0>0$. These certified conditions prove $J>0$.
+
+For $V_1$, choose the comparison logarithmic derivative to be $Y(t)$ for $t\le T$, and $y(r)=-cr+Q(1/r)$ on the exterior. The exact rational coefficients of $Y,Q,c$ are specified in Appendix \ref{coeff} and in the accompanying scripts. The comparison has matching positive value at $R$ and behaves as a positive multiple of $r$ at zero. Its residuals, in $\dd\mu$, are
+\begin{align}
+ &(p+\theta)(c_1-\alpha^2t-(d-2)Y-Y^2-2tY')
+                 +2W[\eta(\zeta+Y)-1],\label{vinner}\\
+ &a_er^2-W_0(c_1+2)+p_Tc_1-p_T[(d-2)y+y^2+ry'].\label{vouter}
+\end{align}
+Both are strictly positive and the seam $p_T[Y(T)-y(R)]-W_0\eta_0$ is positive by Section \ref{cert}. No seam arises at one because $Y$ is regular. Thus $V_1>0$ for nonzero profiles. For all $\ell\ge1$ the potential difference from $V_1$ is at least
+\[
+ (\ell-1)[\theta(\ell+d-1)-2]\ge0
+\]
+since $\theta(d+1)>2$. All forms are consequently positive as required.
+
+\subsection{High harmonic modes}
+In the paired block from Section 2, the orthogonal complement is paid by $V_\ell$ using $K\ge-\ell$. The degrees $1\le\ell\le3$ are paid by $F_\ell,V_\ell$ using \eqref{sector} with $a_\ell=b_\ell=\ell$. We must establish positivity for the coupled pair $(u,h)$ in degrees $\ell\ge4$, where $C=c_\ell\ge C_*$:
+\begin{equation}\label{coupled}
+ R_\ell(u)+R_\ell(h)+\theta Q_\ell(h)
+          +\int(4\sqrt C Wuh+2(d-2)Wh^2)\dd\mu.
+\end{equation}
+Here $h$ is a radial component, not a comparison function. On $(0,R)$ use \eqref{square0} on $u$ and the $V_1$ comparison on $h$. Drop its positive residual, retaining the seam. The two squares are $p(D_u u)^2$ and $(p+\theta)(D_h h)^2$, where
+\[
+ D_u=r\partial_r+\zeta,\qquad D_h=r\partial_r-Y .
+\]
+The remaining diagonal potentials are $pC$ and $(p+\theta)(C-c_1)+2c_1W$. Indeed the $V_1$ expression subtracts $2W$ and the pair adds $2(d-2)W$.
+
+For $r>R$, use the real comparison $rh_u'/h_u=Y_u(r)=\kappa(T/r^2)^k$. Its seam combined with the real seam from \eqref{square0} is
+\[
+ -p_0\zeta_0-\kappa p_0-W_0\eta_0>0
+\]
+after removal of the factor $R^{d-2}u(R)^2$. This implies the earlier $R_0$ seam condition. Use $D_u=r\partial_r-Y_u$, $D_h=r\partial_r-y$ outside. The square coefficients are $p_0,p_T$; the potentials are $p_0 C+B_0,\ p_T C+D_0$ with
+\[
+ B_0=\Delta_e r^2-W_0c_1-p_0[(d-2-2k)Y_u+Y_u^2],
+ \qquad D_0=2c_1W_0-p_Tc_1 .
+\]
+This follows from the comparison identity and $rY_u'=-2kY_u$.
+
+The key step redistributes the cross integral. Put $t=r^2$, $w=1-t$ and choose the continuous coefficient $H(t)$ to be $t(1-t)P(t)/4$ on $[0,1]$ and $[1,T]$, taking respectively
+\[
+\begin{array}{c|l|l}
+d&P(t)\ (0\le t\le1)&P(t)\ (1\le t\le T)\\\hline
+7&1+\frac{21}{20}w+\frac85w^2+w^3&1+\frac32w+w^2\\[2pt]
+8&1+w+\frac75w^2+\frac74w^3+\frac12w^4+\frac{63}{40}w^5
+  &1+\frac54w+\frac{11}{4}w^2
+\end{array}
+\]
+and extend by $H(T)((2-t)/(2-T))^2$ on $[T,2]$, and by zero thereafter. Write $Y_u^{\rm reg}=-\zeta$ and $Y_h^{\rm reg}=Y$ in the inner regions, $Y_u^{\rm reg}=Y_u$, $Y_h^{\rm reg}=y$ outside. Set
+\[
+ L_H=W+r\partial_r H+(d-2+Y_u^{\rm reg}+Y_h^{\rm reg})H.
+\]
+Integrating $(r^{d-2}Huh)'$ gives the exact identity
+\[
+ \int Wuh\,\dd\mu
+ =\int (L_Huh+Hh D_u u+Hu D_hh)\dd\mu .
+\]
+Continuity of $H$ at all seams, $H(1)=0$, and its compact support ensure no seam or singular boundary contribution. Complete the two derivative squares in \eqref{coupled}. On the ball and annulus the residual diagonal potentials are
+\[
+ CA,\quad T_C,\qquad
+ A=p-\frac{4H^2}{p+\theta},\quad
+ T_C=(p+\theta)(C-c_1)+2c_1W-\frac{4CH^2}{p},
+\]
+and the off-diagonal term in the quadratic form is $4\sqrt C L_Huh$. Section \ref{cert} proves
+\begin{equation}\label{innerchecks}
+ p+\theta-4H^2/p>0,\quad T_{C_*}>0,\quad
+ (A/p)T_{C_*}-4L_H^2/p>0
+\end{equation}
+on both open radial intervals. Divisions at one are removable in these checks. Thus $A>0$, $T_C$ increasing in $C$, and the residual matrix positive definite for $C\ge C_*$. The zero of $p$ at the sphere has measure zero.
+
+In the near exterior $T\le r^2\le2$, set $a=p_0-4H^2/p_T$, $b=p_T-4H^2/p_0$. The diagonal potentials become $a C+B_0$, $b C+D_0$ and the same cross term. The certificate shows $a,b,B_0,D_0>0$ and, for
+\[
+ D(C)=(aC+B_0)(bC+D_0)-4CL_H^2,
+\]
+that $D(C_*)>0$ and
+\begin{equation}\label{orcheck}
+ D'(C_*)>0 \quad\text{or}\quad 4abD(C_*)-D'(C_*)^2>0.
+\end{equation}
+These statements are pointwise in $r$. Because the leading coefficient is $ab>0$, either the quadratic is increasing for $C\ge C_*$ or even its unrestricted minimum is positive. Thus the matrix is positive for all high modes.
+In the far exterior $r^2\ge2$ we have $H=0$, $0<Y_u\le1$ and $B_0\ge\Delta_e r^2-W_0c_1>0$. The checked signs
+\[
+ D_0>0,\qquad p_T(2\Delta_e-W_0c_1)>4W_0^2
+\]
+imply the determinant is strictly positive for every $C\ge0$, by expanding it with $a=p_0,b=p_T,L_H=W_0$.
+All square and residual arguments first apply to smooth compactly supported spherical profiles; the original continuous forms and local Fatou of the nonnegative completed squares and residuals imply the estimates on $H^1$. In particular the singular comparison at one is used only in these identities away from one. We have proved \eqref{total} in dimensions seven and eight, with the same equality implication as dimension four.
+
+\section{Conclusion and sharpness}
+In all three dimensions $U\ne0$ and $Z=C(F_A)U\ne0$, since the norm multiplier is positive away from a single point. Its real components in $H^1_0(\Omega)$ are perpendicular to $E$. Consequently
+\[
+ (\lambda_{m+1}-\beta^2)\|Z\|_2^2
+ \le q_\beta(Z)
+ \le\gamma^2[q_\alpha(u)+(1+\theta)q_\alpha(v)]\le0
+\]
+by \eqref{energyid}, \eqref{total}, and the spectral definition of $E$. This proves \eqref{goal}. Equality forces $v=0$, and $u$ a nonzero multiple of the ball ground state, zero extended, belonging to $E$ with $q_\alpha(u)=0$. It is then a true eigenfunction at $\lambda_m$. If $\Omega$ is connected, choose its sign nonnegative; it has positive overlap with the strictly positive first eigenfunction. Orthogonality of distinct eigenvalues and simplicity of the first imply $m=1$.
+
+For dimension four one also obtains an equality description on arbitrary bounded open sets. In the normalized case the equality implication just proved gives $\varphi_A\in H^1_0(\Omega)$ as a true eigenfunction with eigenvalue $\alpha^2$. Positivity of $\varphi_A$ on the ball and the quasi-everywhere characterization of $H^1_0$ imply that the missing interior part of $B_1(A)$ has zero Sobolev $2$-capacity, by exhaustion with compact subballs. No point of the boundary sphere belongs to $\Omega$: otherwise a test function supported in a small neighborhood of such a point detects the nonzero normal derivative jump of the zero-extended ball ground state, contrary to its weak eigen-equation. Thus $\Omega$ splits into its intersection with this ball and the open exterior part; the former has the Dirichlet spectrum of the full ball. The exterior contributes exactly $m-1$ eigenvalues at or below $\alpha^2$ and none in $(\alpha^2,\beta^2)$, by counting at indices $m,m+1$. Conversely such a split (with a capacity-zero interior defect) gives equality. The description rescaled to the ball whose first eigenvalue is $\lambda_m$ avoids literal ball equality for rough sets.
+
+For fixed $m$, the union of $m$ disjoint equal balls realizes the constant exactly. Smooth connected outer approximations obtained by joining the balls with shrinking tubes have their fixed-index Dirichlet eigenvalues converging to those of this union. For clarity, choose the approximations inside a fixed box, with volumes outside the ball union tending to zero. Inclusion gives upper bounds on the eigenvalues. Zero-extend a finite list of orthonormal eigenfunctions to that box; the energy bounds and Rellich compactness yield weak $H^1$ and strong $L^2$ convergent subsequences. The limits are supported almost everywhere on the union of the closed balls (use strong convergence and vanishing measure outside). By the Lipschitz trace characterization their restrictions lie in the direct sum of the ball $H^1_0$ spaces. They remain orthonormal, and weak lower semicontinuity on their finite span and min--max give the corresponding lower bounds. Hence the eigenvalues at $m$ and $m+1$ approach the first and second eigenvalues of a ball. This proves Theorem \ref{main} with the claimed sharpness.
+
+\section{Uniform near equality in dimension four}
+We prove Theorem \ref{stab}. On $(0,1)$ let $f=z/\varphi_\ell$ and $\dd\nu_\ell=\varphi_\ell^2 r^3\dd r$ for $\ell=0,1,2,3$ (use $\varphi_0=\varphi$ with any fixed normalization). There is a finite constant
+\[
+ \inf_a\int|f-a|^2\dd\nu_\ell
+       \le C_\ell\int p|f'|^2\dd\nu_\ell .
+\]
+Indeed at zero the measure density is comparable to $r^{2\ell+3}$ and $p$ to one. At one $p\asymp (1-r)^2$ by positive $C_0$ in Section \ref{cert}, and the density is comparable to $(1-r)^\rho$, where $\rho=2$ for $\ell=0$ and $0$ otherwise. Anchor the function at an interior radius. On an endpoint interval use the elementary weighted estimate, for $\rho>-1$ and $b(L)=0$,
+\[
+ \int_0^L s^\rho|b|^2\dd s
+ \le \frac4{(\rho+1)^2}\int_0^L s^{\rho+2}|b'|^2\dd s
+\]
+obtained by integrating $(s^{\rho+1}|b|^2)'$ on $[\delta,L]$, discarding its favorable boundary term, and applying Cauchy--Schwarz. Taking $\delta\downarrow0$ and comparing weights proves the assertion (at zero the right weight available is even larger). The middle interval is regular.
+
+By \eqref{square0}, $R_0$ bounds the squared $L^2$ distance to the ball ground-state line, including the exterior. The constraint for $J$ makes the weighted mean zero, so $J$ bounds the full squared norm by the same inequality and the strictly positive exterior residual, which dominates $cr^2$. For $F_\ell$ in degrees $1,2,3$ its positive potential on a fixed middle subinterval controls the constant part after the weighted estimate, and its exterior dominates $cr^2$; all higher degrees reduce to $F_3$. For $V_1$ the certified polynomial residual divided by $t$ in the ball, and multiplied by $s^2$ outside, has a positive uniform margin; the denominator-clearing factors in Section \ref{cert} are positive and bounded. Its residual thus dominates $cr^2$. Summing the positive forms as in Section \ref{four} yields
+\[
+ R(U)+S(U)+\theta q_\alpha(v)
+ \ge c_*\inf_{a\in\R}\|U-ae\varphi_A\|_2^2 .
+\]
+Normalize $\|U\|_2=1$ and use $q_{\sqrt{\lambda_{m+1}}}(Z)\ge0$ in \eqref{energyid}, and $\|Z\|\le\gamma$. Then
+\[
+ \inf_a\|U-ae\varphi_A\|_2^2-q_\alpha(U)\le C\varepsilon .
+\]
+For small deficit the minimizing $|a|$ is bounded below since $\|U\|=1$. As $U$ vanishes outside $\Omega$, the missing portion of $B_1(A)$ has integral of $\varphi_A^2$ at most $C\varepsilon$. The ground state is bounded below by a positive constant times $1-r$ on the ball; splitting into a shell of thickness $h$ and the remaining ball gives
+$|B_1(A)\setminus\Omega|\le C(h+\varepsilon/h^2)$. Choose $h=\varepsilon^{1/3}$, with the zero deficit obtained by the integral bound directly.
+
+Moreover $Z$ is within $C\sqrt\varepsilon$ in $L^2$ of the field $a\psi_A C((x-A)/r)e$ supported on the ball. Its four real coordinates are orthogonal equally normalized dipoles (right multiplication by a unit quaternion is orthogonal). Their Gram matrix has smallest eigenvalue bounded below, so the same is true for the coordinates of $Z$ at sufficiently small deficit. On their span $q_{\sqrt{\lambda_{m+1}}}$ is positive semidefinite, with the sum of its diagonal values at most $\varepsilon\|Z\|^2\le\gamma^2\varepsilon$ by \eqref{energyid}, \eqref{total}. Its greatest matrix eigenvalue is bounded by its trace. Thus their entire four-dimensional span has Rayleigh quotient at most $\lambda_{m+1}+C\varepsilon$. Spectral orthogonality makes both energy and mass cross terms with $E$ vanish. Min--max on the resulting $(m+4)$-dimensional subspace proves the cluster bound.
+
+\section{Exact radial certificates}\label{cert}
+We specify the finite sign checks used above, their algebraic reduction, and the exact arithmetic. The accompanying three standalone JavaScript files in \texttt{certificates/} are necessary reproducibility supplements. No floating-point inequality is used in the proof. The decimals printed by the code are diagnostics only.
+
+\subsection{Analytic factors}
+Write $t=r^2$, $X_b=\alpha^2/4$, $Y_b=\beta^2/4$ and
+\[
+ P_\ell(t;x)=\sum_{n\ge0}\frac{(-x)^n t^n}{n!(\ell+d/2)_n}.
+\]
+At $t=1$ the code bisects the zeros of $P_0(1;X_b)$ and $P_1(1;Y_b)$ for 180 steps in the integer brackets $[3,4],[6,7]$ for $d=4$, $[8,9],[12,13]$ for $d=7$, and $[10,11],[14,15]$ for $d=8$. It checks the opposite signs at both bracket ends and a resolved sign at each midpoint. Define
+\[
+ A_b=\frac{P_0(t;X_b)}{1-t},\quad
+ B_b=\frac{P_1(t;Y_b)}{1-t},\quad
+ C_0=\frac{A_bB_b+2t(A_bB_b'-B_bA_b')}{1-t}.
+\]
+The roots exist by continuity, the first two quotients are entire, and $g'(1)=0$ gives exact cancellation of the numerator of $C_0$. Positivity of $A_b,B_b$ on $[0,R^2]$ identifies these zeros as the first positive ones. Positivity of $C_0$ gives the claimed monotonicity and continuation, using
+\[
+\begin{gathered}
+ \eta=\frac{(1-t)C_0}{A_b B_b},\quad
+ \zeta=\frac{2t}{1-t}-\frac{2tA_b'}{A_b},\quad
+ W=\frac{N_W}{D_W},\\
+ N_W=k_At B_b^2,\quad D_W=k_BA_b^2,\quad
+ k_A=A_b(1)^2,\quad k_B=B_b(1)^2.
+\end{gathered}
+\]
+For $d=7,8$ the code also verifies positivity of
+$P_2^*=(D_W-N_W)/(1-t)^2$ on $[0,T]$; cancellation is exact because $W(1)=1$ and $W'(1)=0$. Put $P_\theta=D_W-N_W+\theta D_W$. In dimension four quadratic vanishing of $p$ follows directly from $\eta/(1-t)>0$ at one.
+
+\subsection{Scalar signs}
+The certificates check $P_\ell=P_\ell(t;X_b)>0$ for $\ell=1,2,3$. The expression $\Gamma_\ell-2a_\ell$ equals $2G_\ell/(A_b^2 B_bP_\ell)$, where
+\[
+\begin{split}
+ G_\ell={}& C_0\{(1-t)(\ell A_b P_\ell+2tA_bP_\ell'-2tA_b'P_\ell)
+                         +2tA_bP_\ell\}\\
+ &-a_\ell A_b^2B_bP_\ell.
+\end{split}
+\]
+Here $a_\ell=\ell$ except $a_3=20/7$ in dimension four. For $a_\ell=\ell$ the numerator vanishes at zero exactly, so the program tests $G_\ell/t$; otherwise it tests $G_3$ itself. The scalar exterior and seam inequalities in Sections 4 and 5 are checked directly with rational intervals.
+
+For the inner residual in \eqref{vinner}, or the $J$ annulus residual ($\ell=0$, use $Y_J$), put
+\[
+ I_\ell=c_\ell-\alpha^2t-(d-2)Y-Y^2-2tY',\quad
+ E_Y=C_0[2t A_b+(1-t)(A_bY-2tA_b')].
+\]
+A polynomial-series numerator after multiplying by the positive factor $D_W A_b^2B_b$ is
+\[
+ P_\theta A_b^2 B_b I_\ell
+             +2N_W(E_Y-\ell A_b^2B_b).
+\]
+For $\ell=1$ it vanishes exactly at zero; test its quotient by $t$. For the $J$ annulus test the expression itself for $\ell=0,t\in[1,T]$. In dimension four an equivalent numerator uses factor $k_BA_b^4=D_W A_b^2$, with $B_b$ canceled in the expression. This gives the $V_1$ test on $[0,1]$ after division by $t$.
+For the outer $V_1$ expression use $s=1/r$, $P_o=sy$, so that
+\[
+ s^2[(d-2)y+y^2+ry']=(d-1)sP_o+P_o^2-s^2P_o'.
+\]
+Multiply \eqref{vouter} by $s^2$ (and use its dimension-four counterpart when $R=1$); test $[0,1]$ for $d=4$, and $[0,945/1000]$ for $d=7,8$.
+
+\subsection{Coupled signs in the ball and continuation annulus}
+For $d=7,8$ write $H=(1-t)H_1$. Set
+\begin{align*}
+ N_H&=P_\theta P_2^*-4H_1^2 D_W^2,\\
+ T_N&=[(C_*-c_1)P_\theta+2c_1N_W]P_2^*
+                      -4C_*H_1^2 D_W^2,\\
+ C_N&=N_W+D_W[2tH'+(d-2+Y)H-2tH_1]+2t k_B A_b A_b'H .
+\end{align*}
+Here $C_N=D_W L_H$ and it vanishes at one exactly since $H_1(1)=1/4$, $H'(1)=-1/4$, $W(1)=1$. Write $C_N^*=C_N/(1-t)$. The conditions \eqref{innerchecks} follow by clearing positive denominators from the positivity of
+\[
+ N_H,\qquad T_N,\qquad N_HT_N-4(C_N^*)^2P_2^*P_\theta .
+\]
+For instance $A/p=N_H/(P_2^*P_\theta)$,
+$T_{C_*}=T_N/(D_W P_2^*)$, and $L_H^2/p=(C_N^*)^2/(D_W P_2^*)$. All tests use each region's own polynomial $H_1$.
+
+\subsection{Coupled signs in the near exterior}
+For $s=1/r$, write
+\[
+ H_s=s^4H=H(T)(2s^2-1)^2/(2-T)^2,\quad
+ Y_u=\kappa T^k s^{2k},\quad P_o=sy .
+\]
+Then
+\begin{align*}
+ C_s=s^5L_H&=W_0s^5+s(4H_s-sH_s')+
+                s(d-2+Y_u)H_s+P_oH_s,\\
+ a_s=s^8a&=p_0s^8-4H_s^2/p_T,\\
+ b_s=s^8b&=p_Ts^8-4H_s^2/p_0,\\
+ B_s=s^2B_0&=\Delta_e-s^2[W_0c_1+p_0((d-2-2k)Y_u+Y_u^2)].
+\end{align*}
+The tests for $a_s,b_s,B_s$ and direct scalar $D_0$ show all the requisite positive signs. Put
+\[
+ D_s=(C_*a_s+s^6B_s)(C_*b_s+s^8D_0)-4C_*s^6 C_s^2 .
+\]
+This is $s^{16}D(C_*)$, and
+\[
+ D_s'=2C_*a_sb_s+a_s s^8D_0+s^6 B_sb_s-4s^6 C_s^2
+\]
+is $s^{16}D'(C_*)$ (the prime here denotes differentiation with respect to $C$, then multiplication, not differentiation in $s$). Test $D_s>0$ and the disjunction $D_s'>0$ or $4a_sb_sD_s-(D_s')^2>0$. These are polynomial signs on the rational interval $[707/1000,945/1000]$, which is checked to contain $[1/\sqrt2,1/\sqrt T]$. The seam evaluations use the rigorous square-root bracket $1058/1000<R<1059/1000$.
+
+\subsection{Exact arithmetic and replay}
+The standalone programs represent a real interval by integer endpoints divided by $10^{100}$ ($d=4$) or $10^{400}$ ($d=7,8$). Addition, multiplication, division away from zero, and rational scaling use outward rounding. For analytic series they retain coefficient intervals through degree $N=64$ or $96$ respectively, with error bounds
+\[
+ e_j\ge\sum_{n\ge0}|E_n|\rho^n(n+1)^j,\quad
+ (\rho,j_{\max})=(1,5)\ \text{or}\ (2,8).
+\]
+For the Bessel inputs the ratio of successive weighted absolute terms after the first omitted term is bounded above by $1/100$: directly,
+$\rho x(n+2)^j/[ (n+1)(n+\ell+d/2)(n+1)^j]$
+with $n\ge N+1$, $x\le7$ or $15$. Twice the first omitted weighted term thus bounds the error. These bounds are submultiplicative via $(m+n+1)^j\le(m+1)^j(n+1)^j$. Products add the two polynomial--error contributions and the error product; derivatives consume one weight order. Division by $t$ at an exact zero shifts coefficients of $P-P(0)$ and does not increase the error norm. Division by $1-t$ at an exact zero of the analytic series at one computes $(P-P(1))/(1-t)$ by negative suffix sums, and uses one higher weight order for the error, since
+\[
+ \sum_{k<n}\rho^k(k+1)^j\le n\rho^n(n+1)^j .
+\]
+All cancellations required by divisions were justified above. Intervals enclosing coefficients of each actual input suffice; repeated use of an uncertain coefficient only enlarges the enclosure.
+
+The final tests discard polynomial coefficients beyond degree $50$ ($d=4$) or $140$ ($d=7,8$), adding their absolute weighted sum to the uniform error. On the test interval (contained in $[-\rho,\rho]$) the code makes an affine rational substitution to $[0,1]$. For a polynomial $\sum_{i=0}^n a_i t^i$, its Bernstein coefficients are
+$b_j=\sum_{i\le j}a_i\binom ji/\binom ni$.
+If all lower coefficients exceed the error, strict positivity follows from the partition of unity of Bernstein basis functions. Otherwise recurse via exact outward-rounded de Casteljau subdivision. For an OR test both polynomials subdivide on the same subintervals; each final interval requires at least one polynomial strictly positive there. All decisions are integer comparisons. The full replay reports:
+\[
+\begin{array}{c|rrrr}
+ d&\text{polynomial/OR tests}&\text{scalar signs}&
+             \text{total nodes}&\text{maximum depth}\\\hline
+4&11&4&11&0\\
+7&24&24&32&4\\
+8&24&24&28&1
+\end{array}
+\]
+The files \texttt{d4.js}, \texttt{d7.js}, \texttt{d8.js} and their respective JSON integer outputs accompany the manuscript; they require only a JavaScript runtime with BigInt. Executing each file with Node.js reproduces its output. The finite calculations, not an assumed graph of a numerical residual, complete the proofs.
+
+\appendix
+\section{Rational comparison data for dimensions seven and eight}\label{coeff}
+For clarity list coefficients in ascending power order. The entries in the vectors are integers to be divided by the indicated denominator. In dimension seven,
+\begin{align*}
+ 10^8\operatorname{coeff}(Y)=(&100000000,-369390992,-109518281,\\
+ &-95934061,299583181,-829171484,\\
+ &1221341016,-747513562,149281196),\\
+ 10^8\operatorname{coeff}(Q)=(&-299999325,162203408,-57809643,\\
+ &74043646,-66632229,55104912,-27709762,6655937),\\
+ c&=278000908/10^8.
+\end{align*}
+In dimension eight,
+\begin{align*}
+ 10^9\operatorname{coeff}(Y)=(&1000000000,-4072897569,-1290602409,\\
+ &-506329299,-948470626,6408801352,\\
+ &-28974665098,85896926379,-161867069140,\\
+ &196448836875,-146054237855,59534983199,\\
+ &-10125022740),\\
+ 10^9\operatorname{coeff}(Q)=(&-3499999994,1803909733,-609795947,\\
+ &857856334,-936452978,1276817256,-1616291072,\\
+ &1787426459,-1524247649,910164996,-331200035,54919139),\\
+ c&=2957849098/10^9 .
+\end{align*}
+Thus the inner logarithmic derivative is $Y(r^2)$ and the exterior is $-cr+Q(1/r)$.
+
+\section*{AI use declaration}
+Generative AI contributed substantively to the research notes underlying this manuscript, including mathematical proof development, trial comparisons, algebraic reductions and certificate code. AI also assisted in the present independent derivation and consistency checks, replay of the exact arithmetic, literature comparison and preparation of the exposition. The manuscript has not undergone external peer review or formal proof-assistant verification. No independent human verification of the mathematical proof or calculations is asserted. The author should review the complete proof and reproducible supplements before any public submission.
+
+\begin{thebibliography}{99}
+\bibitem{PPW} L. E. Payne, G. P\'olya and H. F. Weinberger,
+\emph{On the ratio of consecutive eigenvalues}, J. Math. Phys. \textbf{35} (1956), 289--298. \href{https://doi.org/10.1002/sapm1956351289}{DOI}.
+\bibitem{OW} Participants of the workshop, \emph{Problems from the Oberwolfach Workshop on Low Eigenvalues of Laplace and Schr\"odinger Operators}, Oberwolfach Report 06/2009, Section 1.1(1), p.~400. \href{https://doi.org/10.4171/OWR/2009/06}{Report DOI}.
+\bibitem{AB} M. S. Ashbaugh and R. D. Benguria,
+\emph{A sharp bound for the ratio of the first two eigenvalues of Dirichlet Laplacians and extensions}, Ann. of Math. \textbf{135} (1992), 601--628.
+\bibitem{AB2} M. S. Ashbaugh and R. D. Benguria,
+\emph{Isoperimetric bound for $\lambda_3/\lambda_2$ for the membrane problem}, Duke Math. J. \textbf{63} (1991), 333--341.
+\bibitem{AB3} M. S. Ashbaugh and R. D. Benguria,
+\emph{Isoperimetric bounds for higher eigenvalue ratios for the $n$-dimensional fixed membrane problem}, Proc. Roy. Soc. Edinburgh Sect. A \textbf{123} (1993), 977--985.
+\bibitem{SZ} Z. Song and R. Zhang, \emph{A sharp isoperimetric bound for the ratio of the fifth and fourth eigenvalues of Dirichlet Laplacian}, \href{https://arxiv.org/abs/2610.31088}{arXiv:2610.31088v1}, 2026.
+\bibitem{HSZZ} L.-H. Huang, Z. Song, Y. Zhou and W. Zou, \emph{On the planar Payne--P\'olya--Weinberger conjecture for ratios of consecutive Dirichlet eigenvalues}, \href{https://arxiv.org/abs/2611.40467v2}{arXiv:2611.40467v2}, 2026.
+\bibitem{Badalov} E. Badalov, \emph{Sharp consecutive Dirichlet eigenvalue ratios in three dimensions}, preprint, Figshare, 3 December 2026, \href{https://doi.org/10.6084/m9.figshare.35204221.v1}{DOI}; \href{https://aixiv.online/abs/2612.06107}{aiXiv:2612.06107}.
+\bibitem{Le} L. V. H. Le, \emph{The Payne--P\'olya--Weinberger conjecture for consecutive Dirichlet eigenvalue ratios in dimension three}, preprint, December 2026, \href{https://doi.org/10.5281/zenodo.25553818}{DOI}; \href{https://aixiv.online/abs/2612.10778}{aiXiv:2612.10778}.
+\bibitem{CY} D. Chen and C. Yang, \emph{Proof of the generalized Payne--P\'olya--Weinberger conjecture}, \href{https://arxiv.org/abs/2612.32641v3}{arXiv:2612.32641v3}, 2026 (sum inequality).
+\bibitem{Hsum} L.-H. Huang, Z. Song, Y. Zhou and W. Zou, \emph{On the Payne--P\'olya--Weinberger conjecture for the sum of Dirichlet eigenvalue ratios}, \href{https://arxiv.org/abs/2612.39193}{arXiv:2612.39193v1}, 2026.
+\end{thebibliography}
+\end{document}

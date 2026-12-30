@@ -1,0 +1,466 @@
+\documentclass[10pt]{amsart}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\E}{\mathbb E}
+\begin{document}
+\title[Uniform graph approximation of Euclidean three-space]{A uniform metric graph at finite Gromov--Hausdorff distance from Euclidean three-space}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{51F30, 53C23, 42B10, 11K70, 90C27}
+\keywords{Uniform graph, additive approximation, Euclidean space, discrepancy, convex duality, finite type}
+\begin{abstract}
+We prove that Euclidean three-space is at finite Gromov--Hausdorff distance from a connected weighted graph with bounded degrees and edge lengths pinched between two positive constants. The approximation has uniformly bounded additive error for all pairs. This answers the three-dimensional question of Burago and Ivanov, reiterated by Burago, Chen, Lu and Qiu. We construct an exact positive probability representation of the conjugate of the Euclidean slope cost on a small triangle, establish uniformly bounded consecutive-block discrepancy for its translates of three-term maxima by two-dimensional Fourier estimates, and realize the resulting dual costs by integral layered assignments. A second construction uses an exact local Euclidean profile made of hinges and triangular maxima, with explicit anisotropic Fourier bounds and a bounded-loss layer-rounding argument. In both constructions a global dual potential prevents shortcuts by backtracking, and finitely many rotated copies with constant-cost bridges give all directions.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Following Burago--Ivanov \cite{BI}, a uniform metric graph is a connected undirected graph with strictly positive edge lengths, uniformly bounded vertex degrees, and lengths bounded above and away from zero. Its vertex metric is the weighted shortest-path metric. A metric space is approximable by a uniform graph if the Gromov--Hausdorff distance between them is finite. Equivalently, for the construction here it suffices to have a graph vertex map into the space with coarsely dense image and bounded additive distortion.
+
+\begin{theorem}\label{main}
+There is a uniform metric graph $\Gamma$ and a map $P:V(\Gamma)\to\R^3$ with coarsely dense image and a finite constant $C$ such that
+\[
+ \big|d_\Gamma(a,b)-|P(a)-P(b)|\big|\leq C
+      \qquad(a,b\in V(\Gamma)).
+\]
+Consequently $\R^3$ is approximable by a uniform graph.
+\end{theorem}
+
+Burago--Ivanov \cite[Theorem 1 and Section 1]{BI} proved the corresponding planar result and identified $\R^3$ as unresolved. Burago, Chen, Lu and Qiu explicitly repeat this question in \cite[Section 3, Problem (1), p.~1248]{BCLQ}. This is the bounded-additive weighted graph problem; it differs from a quasi-isometry, a graph having a Euclidean asymptotic cone, the integer-edge variant in \cite[Remark 1.2]{BI}, and the fixed nearest-neighbor planar grid topology studied in \cite{Squishy}. Neither higher Euclidean dimensions nor the other bounded-geometry questions in \cite{BCLQ} are addressed.
+
+The authors' planar construction, their one-dimensional super-fast integration lemma and their suggestion to average translates of piecewise-linear functions \cite[Sections 2--4]{BI} are the starting point. They also explicitly suggest two-dimensional Fourier analysis in \cite[p.~1248]{BCLQ}. The main new analytic step below is the exact positive simplex law and uniform two-variable Fourier summability for its translates of a three-term maximum. The latter uses a finite-dimensional analytic area-preserving reparametrization to ensure uniform finite type of all kink curves and seams. The second construction gives an alternative exact local profile and explicit anisotropic Fourier estimates, without that reparametrization. These are two proofs of the same three-dimensional result, not two independent resolutions of distinct problems.
+
+\section{A Fourier criterion and a common gluing lemma}\label{prelim}
+
+We record two common ingredients. Normalize Haar probability on $\T^m=(\R/\Z)^m$ and write $\widehat f(k)$ for Fourier coefficients indexed by $k\in\Z^m$, and $\norm{\theta}_{\R/\Z}$ for distance to the nearest integer.
+
+\begin{lemma}\label{fourier}
+Let $\mathcal F$ be a family of continuous functions on $\T^m$ such that $|\widehat f(k)|\leq B_k$ for all $f\in\mathcal F$, $k\neq0$, and
+\[
+ \sum_{k\neq0}B_k\log(2+|k|)<\infty .
+\]
+There is $\omega\in\T^m$ and a finite constant $C$ such that for every $l<h$ in $\Z$ and $f\in\mathcal F$,
+\[
+ \left|\sum_{j=l}^{h-1} f(j\omega)
+                 -(h-l)\int_{\T^m}f\right|\leq C.
+\]
+\end{lemma}
+
+\begin{proof}
+For Haar random $\omega$, each nonzero $k\cdot\omega$ is uniform on $\R/\Z$. Choose $\tau>m$. The events $\norm{k\cdot\omega}_{\R/\Z}<|k|^{-\tau}$ for large $|k|$ are summable, so almost surely only finitely occur. The expected truncated reciprocal
+$\min(\norm{k\cdot\omega}_{\R/\Z}^{-1},|k|^\tau)$
+is $O_\tau(\log(2+|k|))$. Tonelli gives almost sure finiteness of the sum weighted by $B_k$ with these truncations; restoring the finitely many exceptional terms is legitimate outside the countable union of resonance sets. We may therefore fix a single $\omega$ with
+\[
+ \sum_{k\neq0}\frac{B_k}{\norm{k\cdot\omega}_{\R/\Z}}<\infty .
+\]
+Absolute Fourier convergence gives the continuous function itself. Use the geometric-series estimate for each nonzero frequency and sum; the estimate is independent of both the function and the beginning and length of the integer interval.
+\end{proof}
+
+This extends the form of the small-divisor argument needed here; the original one-dimensional Fourier discrepancy mechanism is already in \cite[Lemmas 4.1--4.2]{BI}. A useful special case is a family of continuous functions on $[0,1]$ whose one-sided first derivatives have uniformly bounded magnitude and variation. Composing with the tent map $r(t)=2\dist(t,\Z)$ gives a continuous function on $\T^1$ whose derivative has uniformly bounded variation, including its two fold jumps. Its nonzero Fourier coefficients are $O(|k|^{-2})$ by two distributional integrations by parts. Lemma~\ref{fourier}, or directly \cite[Lemma 4.2]{BI}, gives bounded discrepancy after folding.
+
+We also use exact finite-mixture interleaving. If a law has finitely many components with probabilities $p_i>0$, each with a bi-infinite discrepancy sequence, sort the events $j/p_i$, $j\in\Z$, simultaneously over the types, breaking ties in a fixed order. This gives a bi-infinite type sequence. On every consecutive block of $N$ events, the count of type $i$ is $Np_i+O(1)$: count events of each type between the two cut times, including a bounded endpoint/tie error; summing over types gives elapsed time $N+O(1)$. Fill occurrences with successive terms of the corresponding bi-infinite component sequence. The selected terms of any one type within a global block form a consecutive block. Thus the component discrepancies sum to a bounded error, as does the error from the counts whenever the component means are uniformly bounded. If the means have an unbounded common additive term, subtract it from all the means first, since the count errors sum to zero. This is the only interleaving we need.
+
+\begin{lemma}[Cone gluing]\label{glue}
+Suppose a connected uniform graph on a full-rank lattice $L\subset\R^3$ has a constant $C_0$ with
+\[
+ d_L(a,b)\geq |a-b|-C_0\qquad(a,b\in L)
+\]
+and has a matching upper bound $d_L(a,b)\leq |a-b|+C_0$ when the nonzero displacement direction $(b-a)/|b-a|$ belongs to a nonempty open subset of the sphere. Suppose also that bounded Euclidean displacements of lattice vertices always have bounded graph distance, uniformly in location. Then Theorem~\ref{main} holds.
+\end{lemma}
+
+\begin{proof}
+Choose finitely many rotations taking a smaller spherical ball compactly contained in the good cone onto a cover of $S^2$. Keep the larger rotated cones for a positive directional margin. Make one abstract copy of the graph on each rotated lattice, treating vertices in different copies as distinct. Let $B$ bound all covering radii. Join each pair of vertices in different copies whose positions are within distance $B$ by a bridge of constant length $M>B+C_0$. Degrees remain uniformly bounded since there are finitely many uniformly discrete lattices and every ball of fixed radius contains a uniformly bounded number of points in each. Edge lengths remain uniformly pinched, and the graph is connected.
+
+For any path with $r$ bridges, its at most $r+1$ within-copy blocks each have length at least the Euclidean endpoint separation minus $C_0$. Each bridge pays its Euclidean separation plus more than $C_0$. By the Euclidean triangle inequality the whole path has length at least $|P(a)-P(b)|-C_0$, including repeated visits to the same copy. This proves the global lower bound.
+
+For sufficiently distant endpoints, choose a rotated copy whose smaller cone contains the displacement direction. Replace the endpoints by points of that copy within $B$, using one bridge per endpoint unless it already belongs to that copy. The displacement perturbation is at most $2B$, so for sufficiently large distance the new direction lies in the larger good cone. Use its upper bound and pay at most $2M+2B+C_0$ in total additive error. For the remaining bounded distances, bridge both endpoints to any fixed copy and invoke the assumed bounded-distance routing there. The resulting map $P$ is coarsely surjective, since each lattice is coarsely dense. A correspondence pairing graph vertices with their positions and all Euclidean points with nearby vertices has finite distortion. If the metric graph is regarded as including its edge interiors, map each edge affinely to its endpoint segment and use the uniform bound on edge lengths and endpoint displacements to replace each graph point by a nearby vertex. These modifications only change the additive error by a constant.
+\end{proof}
+
+\section{The exact simplex probability law}\label{simplex}
+
+Choose the horizontal vectors
+\[
+ v_0=(1/4,1/4),\quad d_1=s(2,1),\quad d_2=s(1,2),
+ \quad v_i=v_0+d_i,\quad s=1/100 .
+\]
+Let $D$ be the matrix with columns $d_1,d_2$ and let
+$\Delta=\{\lambda=(\lambda_1,\lambda_2):\lambda_i\geq0,\
+\lambda_1+\lambda_2\leq1\}$. Define
+\begin{equation}\label{cost}
+ C(\lambda)=\sqrt{1+|v_0+D\lambda|^2},\qquad
+ g(x,y)=\max_{\lambda\in\Delta}
+          \{x\lambda_1+y\lambda_2-C(\lambda)\}.
+\end{equation}
+The function $C$ is analytic and strongly strictly convex on a neighborhood of $\Delta$. The unique maximizer $\lambda(x,y)$ varies continuously and is globally Lipschitz: the variational inequalities for two constrained optimizers and the strong convexity of $C$ give
+$|\lambda(z)-\lambda(z')|\leq c^{-1}|z-z'|$
+for the strong convexity constant $c>0$. Also $\nabla g=\lambda$. On the open region $\mathcal D=\nabla C(\operatorname{int}\Delta)$ the optimizer is the usual Legendre one and $G=D^2g=(D^2C)^{-1}$.
+
+\begin{lemma}\label{law}
+There exists a compactly supported probability measure $\nu$ on $\R^2$ such that
+\[
+ g(x,y)=-C(0)+\int \max(0,x-a,y-b)\,d\nu(a,b).
+\]
+Its support is contained in $\nabla C(\Delta)$. It consists of a strictly positive analytic interior density on $\mathcal D$ and strictly positive analytic arc densities on the three images of the edges of $\Delta$, with all these densities extending positively to their respective closures.
+\end{lemma}
+
+\begin{proof}
+Write $v=v_0+D\lambda$, $r=\sqrt{1+|v|^2}$, $p=2v_x-v_y$, $q=2v_y-v_x$. The inverse Hessian of $v\mapsto\sqrt{1+|v|^2}$ is $r(I+vv^T)$, so direct matrix multiplication by $D^{-1}$ and $D^{-T}$ yields
+\[
+ G_{11}=\frac{r(5+p^2)}{9s^2},\quad
+ G_{22}=\frac{r(5+q^2)}{9s^2},\quad
+ G_{12}=\frac{r(pq-4)}{9s^2}.
+\]
+Since $v_x,v_y\in[.25,.27]$ and $p,q\in[.23,.29]$, we have
+\begin{equation}\label{signs}
+ G_{12}<0,\qquad G_{11}+G_{12}>0,\qquad G_{22}+G_{12}>0 .
+\end{equation}
+Along increasing the dual coordinates $x,y$ simultaneously at unit speed, the physical dual variable $D^{-T}(x,y)^T$ increases at $(1,1)/(3s)$. Hence $v'=r(I+vv^T)(1,1)^T/(3s)$, giving
+\[
+ p'=\frac{r(1+(v_x+v_y)p)}{3s},\quad
+ q'=\frac{r(1+(v_x+v_y)q)}{3s},\quad
+ r'=\frac{(v_x+v_y)r^2}{3s}.
+\]
+It follows that
+\begin{equation}\label{dG}
+ (\partial_x+\partial_y)G_{12}
+     =\frac{r^2(v_x+v_y)(3pq-3)}{27s^3}<0.
+\end{equation}
+These strict signs hold up to the boundary.
+
+Put $F(x,y)=1-g_x-g_y=1-\lambda_1-\lambda_2$. It is Lipschitz and in $[0,1]$. In the interior optimizer region its derivatives are nonpositive by \eqref{signs}; on either coordinate-edge region the free coordinate depends monotonically on its own dual variable, and on the sum-one edge and vertex regions $F$ is constant. Thus $F$ is separately nonincreasing everywhere, by its Lipschitz property. We claim its mixed distribution derivative
+\begin{equation}\label{mixed}
+ \partial_x\partial_y F=-(\partial_x+\partial_y)g_{xy}
+\end{equation}
+is nonnegative. We verify all the jumps in this formula, not merely the interior density.
+
+In the interior the assertion is \eqref{dG}. In the coordinate-edge regions $g_{xy}=0$; crossing to the interior in the diagonal direction is from zero to a negative number. More explicitly, on the edge $\lambda_1=0$, the optimizer with $0<\lambda_2<1$ depends on $y$, and the region inequality is $x\leq C_1(0,\lambda_2(y))$. Along the dual diagonal the derivative of $x-C_1(0,\lambda_2(y))$ equals $1-C_{12}/C_{22}>0$, by \eqref{signs} for the inverse Hessian. The other coordinate edge is identical with variables exchanged. In the interior both components of $\lambda$ increase strictly along the diagonal since the row sums of $G$ are positive, so the only possible exit after entering is through the sum-one edge. Differentiating the constrained Lagrange-multiplier equations for that edge gives the adjacent Hessian
+\[
+ G-\frac{(G\one)(G\one)^T}{\one^TG\one},
+          \qquad \one=(1,1)^T .
+\]
+Its mixed entry is strictly smaller than $G_{12}$, by the positive row sums. Once the optimizer reaches this edge, it remains fixed as $x,y$ increase together, since all points on the edge gain the same objective increment and all other points gain at most that increment. The corresponding edge mixed derivative is constant along each such line. At vertices $g_{xy}=0$. The boundaries between the sum-one edge region and its two endpoint vertex regions are rays parallel to the diagonal direction (the edge optimizer depends only on $x-y$); their jumps do not enter \eqref{mixed}. Other vertex/coordinate-edge boundaries have $g_{xy}=0$ on both sides.
+
+For almost every diagonal line this is precisely the monotone sequence of mixed derivatives: zero, an optional interior portion strictly decreasing, then a nonpositive constant; a line not encountering the interior also has no increasing jump. The finite exceptional lines through junctions or along boundary rays are negligible. Alternatively, the same conclusion follows from the piecewise smooth jump formula with normals to the three compact arcs $\nabla C(\partial\Delta)$ and the vertex rays. There are no point masses at their endpoints because $g_{xy}$ is a bounded piecewise smooth function and its first distribution derivative has only ordinary densities and jumps along curves. This proves the claim by Fubini along diagonal lines.
+
+There is thus a positive measure $\nu=\partial_x\partial_y F$. Since first derivatives of $C$ are bounded, $F=1$ when both variables are sufficiently negative, and $F=0$ when either is sufficiently positive (otherwise the maximizing point could improve by increasing that coordinate). Integrating the mixed derivative over rectangles, or first using smooth convolution and then passing to the continuous limits of $F$, proves that $\nu$ has total mass one and
+\[
+ F(x,y)=\nu([x,\infty)\times[y,\infty)).
+\]
+In particular both marginals have no atoms, by continuity of one-coordinate survival functions.
+
+The derivative in the $(1,1)$ direction of
+$\int\max(0,x-a,y-b)\,d\nu$ equals $1-F(x,y)$: when the competing nonzero maximum is positive its derivative is one, and otherwise zero, with threshold ties null by the marginal atomlessness. This also equals $(\partial_x+\partial_y)g$. Both functions in the claimed representation tend to $-C(0)$ as $x,y$ decrease together along every diagonal line, which proves the identity.
+
+Finally the ordinary interior density from \eqref{mixed} is the negative of \eqref{dG}, strictly positive and analytic through the closed triangle in primal coordinates. At $\lambda_1=0$ the normal to the arc $\nabla C(\{\lambda_1=0\})$ is proportional to the first row of $G$, with strictly positive diagonal inward speed by \eqref{signs}, and the jump magnitude is $-G_{12}>0$. Likewise for $\lambda_2=0$. At the sum-one edge the outward normal is proportional to $G\one$ and the jump magnitude is $(G\one)_1(G\one)_2/(\one^TG\one)>0$. The normal speeds, arc speeds and jumps give positive analytic densities with respect to arc length, extending positively along each individual edge to its endpoints. All other contributions have been accounted for, so the support is in $\nabla C(\Delta)$ and there are no atoms at its vertices. In particular
+\begin{equation}\label{abox}
+ |a|\leq |d_1|,\qquad |b|\leq |d_2|
+\end{equation}
+on the support, since the coordinates of $\nabla C(\lambda)$ are $d_i\cdot v/\sqrt{1+|v|^2}$.
+\end{proof}
+
+\section{All-interval discrepancy of the simplex law}\label{simplexsampling}
+
+For $M_{x,y}(a,b)=\max(0,x-a,y-b)$ we prove
+\begin{lemma}\label{discrep}
+There is a bi-infinite sequence $(a_j,b_j)$ in the support of $\nu$ and an absolute finite constant $C_1$ such that
+\[
+ \left|\sum_{j=l}^{h-1} M_{x,y}(a_j,b_j)
+       -(h-l)\int M_{x,y}\,d\nu\right|\leq C_1
+       \quad(l<h,\ x,y\in\R).
+\]
+\end{lemma}
+
+\begin{proof}
+We treat the normalized interior density and the three normalized arc components separately.
+
+\subsection*{Arc components}
+Each arc has a positive analytic density extending to its endpoints, so it has a regular analytic parametrization $(a(t),b(t))$, $0\leq t\leq1$, with the uniform law in $t$ (use its integrated density and analytic inverse). Switches of $M_{x,y}(a(t),b(t))$ can occur only where one of the three fixed analytic functions $a,b,a-b$ takes the levels $x,y,x-y$. A nonconstant analytic function on a neighborhood of the closed interval has finitely many critical points, so there is a uniform bound on the number of level crossings. A constant one either never takes the threshold or makes those two competing branches identical, introducing no extra switch. First and second derivatives within the smooth pieces are uniformly bounded, and first-derivative jumps have bounded total variation because their number is bounded. The one-dimensional tent-fold argument following Lemma~\ref{fourier} gives the required discrepancy for this component, uniformly in $x,y$, as in \cite[Lemma 4.2]{BI}.
+
+\subsection*{Analytic triangular transport}
+Pull back the interior density from $\mathcal D$ by $\nabla C$, and normalize, obtaining a probability density $p(u,t)>0$ analytic on a neighborhood of the closed simplex. There is an analytic diffeomorphism $J$ of the closed simplex sending its uniform law to $p$. To construct it, let
+\[
+ P(q)=\int_0^q\int_0^{1-r}p(r,t)\,dt\,dr,\qquad
+ q(u)=P^{-1}(1-(1-u)^2).
+\]
+Near $u=1$ one has $1-P(q)=(1-q)^2A(q)$ with $A$ positive analytic. Solving $1-u=(1-q)\sqrt{A(q)}$ shows that $q$ extends analytically with positive derivative there. The same properties are immediate at $u=0$ and in the interior. Define
+\[
+ R(u)=\frac{\int_0^{1-q(u)}p(q(u),t)\,dt}{1-u}.
+\]
+It extends positively and analytically to $u=1$ by cancelling the two linear vanishing factors. For $0\leq t\leq1-u$, solve
+\[
+ \int_0^{w(u,t)}p(q(u),z)\,dz=tR(u).
+\]
+The derivative in $w$ is positive even at the apex $u=1,t=0$, so the solution extends analytically there and across the closed triangle locally. Its vertical intervals map onto $[0,1-q(u)]$ with positive derivative. This is exactly marginal/conditional transport: $J(u,t)=(q(u),w(u,t))$ sends uniform probability on the triangle to $p$, is a diffeomorphism on the closed triangle, and has analytic local extensions and a nonsingular differential.
+
+On $\T^2$, apply coordinatewise tent maps $r_i=2\dist(z_i,\Z)$, which send Haar measure to the uniform square. Fold this square onto $\Delta$ by the identity when $r_1+r_2\leq1$, and by $(1-r_2,1-r_1)$ otherwise. The two formulas agree on the diagonal and send the uniform square to the uniform triangle. Composing with $J$ and $\nabla C$ gives a continuous map $\Psi_0:\T^2\to\overline{\mathcal D}$ of the desired normalized law. On finitely many triangular branches this is a regular analytic diffeomorphism onto the closed image triangle, with local analytic extensions. In particular each of its two local coordinates and their difference is a scalar submersion there.
+
+\subsection*{One finite-type area-preserving reparametrization}
+We first ensure simultaneous finite type of all possible level kinks and branch seams, without asserting this for the original transport. In addition to the three scalar functions on each branch (two coordinates and their difference), include the affine local defining functions of each seam. Work on finitely many slightly enlarged compact patches on which these scalars are analytic submersions, covering the closed branches and seams. We will choose a small analytic area-preserving diffeomorphism $H$ of the torus such that on the corresponding preimage patches, for every included scalar $F$,
+\begin{equation}\label{finitejet}
+ \big(\partial_e(F\circ H),\partial_e^2(F\circ H),
+          \partial_e^3(F\circ H),\partial_e^4(F\circ H)\big)\ne0
+                \quad \text{for all unit }e .
+\end{equation}
+
+Here is the finite-parameter transversality argument. There is a finite-dimensional space of trigonometric polynomials whose Taylor jets through order five span all such jets at every point of the torus. For example at a point $z_0$ the products of powers of $\sin(2\pi(z_i-z_{0,i}))$ of total degree at most five span by triangularity of their Taylor expansions. All their translations belong to the same finite Fourier space. Fix a real basis and let $H_\tau$ be a composition of the associated Hamiltonian flows for a small vector of times $\tau$. These maps are analytic, preserve Haar area, equal the identity at $\tau=0$, and their parameter derivatives there are the corresponding Hamiltonian vector fields.
+
+Consider the smooth map
+\[
+ (z,e,\tau)\longmapsto
+          \big(\partial_e^j(F\circ H_\tau)(z)\big)_{1\leq j\leq4}
+\]
+on the local patch and the unit circle of directions. At a zero with $\tau=0$ we have $\nabla F(z)\cdot e=0$ and hence $\nabla F(z)\cdot e^\perp\neq0$, by the submersion condition. Prescribe the Hamiltonian jet by a polynomial in the coordinate along $e$ with terms of degrees two through five. Along $z+te$ the induced infinitesimal vector field can then have jet $e^\perp\sum_{j=1}^4 c_jt^j$. The infinitesimal change in the scalar along this line has jet
+\[
+ (\nabla F(z+te)\cdot e^\perp)\sum_{j=1}^4 c_jt^j .
+\]
+The constant factor is nonzero, so the four coefficients give full rank onto the four directional derivatives. The fixed jet-spanning space realizes these variations by time parameters. Thus the map is transverse to zero at $\tau=0$. By compactness, using slightly enlarged patches, this transversality persists at all zeros near the required domains for sufficiently small $\tau$: otherwise a sequence of failures as $\tau\to0$ would limit to a transverse zero. The zero set is a smooth submanifold of codimension four. The point and unit-direction variables have total dimension three, so projection of the zero manifold onto the parameter space has measure zero (Sard's theorem, applied in countably many local charts). Taking a union over finitely many scalars and patches still leaves arbitrarily small parameters avoiding all their zeros. Fix one such parameter $H=H_\tau$. This proves \eqref{finitejet}, on all the closed preimage domains under consideration. By compactness the gradient lower bounds and a positive lower bound on the maximum absolute derivative in \eqref{finitejet} are uniform there. Set $\Psi=\Psi_0\circ H$; its distribution under Haar measure has not changed.
+
+\subsection*{Uniform Fourier envelope}
+On the torus consider the continuous functions
+$f_{x,y}(z)=M_{x,y}(\Psi_1(z),\Psi_2(z))$. On each branch the smooth pieces are $0$, $x-\Psi_1$, and $y-\Psi_2$. Switching boundaries are portions of the levels of $\Psi_1,\Psi_2,\Psi_1-\Psi_2$; include the branch seams. The total length and number of smooth subarcs needed are bounded uniformly in $x,y$. Indeed in the target $\overline{\mathcal D}$ the relevant levels are straight lines, and the max constraints just cut them by halfplanes. Each of the three linear functions restricted to each of the three analytic boundary arcs is either constant or has finitely many critical points. Hence its level intersections have a uniform finite number of components (an entire level arc is treated as a coincident seam). The line portions within the bounded target region have bounded length; pulling them back by the finitely many invertible branch maps preserves the number bound and bounded length. The seams are split at a uniformly bounded number of switching points by the same observation.
+
+The distributional Laplacian of $f_{x,y}$ is an ordinary bounded piecewise smooth density plus line measures on these curves, with jump amplitudes the differences of first normal derivatives. In fact piecewise integration by parts gives this representation because the function is continuous and its gradient bounded; there are no endpoint or point terms at junctions. Derivatives of the original smooth branches of order at least one are bounded independently of the additive constants $x,y$. The bulk Laplacian density has bounded distributional first derivative in total variation (its interior derivatives and its bounded jumps on curves of uniformly bounded length). Its Fourier coefficients are consequently $O(|k|^{-1})$ for $k\ne0$.
+
+For the line part, the amplitudes have uniformly bounded first derivatives and size on each smooth subarc, with finitely many possible cuts, because they are differences of derivatives of the smooth branches. We claim the following uniform oscillatory estimate for every individual weighted arc:
+\begin{equation}\label{curve}
+ \left|\int_{\text{arc}} A(z)e^{-2\pi i k\cdot z}\,ds(z)\right|
+                    \leq C |k|^{-1/4}.
+\end{equation}
+Indeed let $e$ be a unit tangent at a point of a smooth level or seam, and write the curve locally as $z+te+\varphi(t)e^\perp$, with $\varphi(0)=\varphi'(0)=0$. If $\varphi''(0),\varphi'''(0),\varphi''''(0)$ were all zero, differentiation of the implicit level equation would make the four pure derivatives of its defining submersion along $e$ zero, contrary to \eqref{finitejet}. For any unit phase direction $\theta$, the phase $\theta\cdot(z+te+\varphi(t)e^\perp)$ has either nonzero first derivative or (if the first is zero) a nonzero derivative of order two, three or four. Compactness over the points of the closed patches, unit tangents and phase directions gives a uniform positive lower bound on the largest of these four derivatives at the central points. Regular implicit graph radii and higher derivatives have uniform bounds by the submersion condition and compact analytic extensions. By subdividing into short graph intervals of a fixed maximal size, one of the four derivatives stays bounded away from zero on each piece. There are uniformly boundedly many intervals: one can start with the straight target level parametrizations and fixed affine seam parametrizations and pull back by the smooth invertible maps, whose derivatives and inverse derivatives are uniformly bounded, or subdivide using their uniformly bounded arc lengths and local graph radii. Smooth changes of parameter preserve the nonvanishing-first-four-derivatives condition and the uniform bounds. The amplitudes in graph coordinates have uniformly bounded $C^1$ norms. For a first derivative bounded away from zero, integrate by parts using the bounded second derivative; for derivatives of order two through four, use the one-dimensional van der Corput derivative estimates \cite[Chapter VIII]{Stein}. This proves \eqref{curve}, also for truncated subintervals at the ends. All estimates apply equally to a seam.
+
+The Laplacian Fourier identity for nonzero frequencies and \eqref{curve} give
+\begin{equation}\label{radial}
+ \sup_{x,y\in\R}|\widehat f_{x,y}(k)|
+                       \leq C |k|^{-2-1/4},\qquad k\in\Z^2\setminus\{0\}.
+\end{equation}
+Thus the envelope times $\log(2+|k|)$ is summable. Lemma~\ref{fourier} applies to this entire family simultaneously; $(a_j,b_j)=\Psi(j\omega)$ is the sequence for the normalized interior component.
+
+Finally interleave this sequence and the three arc sequences with their exact component masses, by Section~\ref{prelim}. The count errors are harmless even for arbitrarily large dual parameters: subtract the common additive $\max(0,x,y)$ from all component means, since
+\[
+ |M_{x,y}(a,b)-\max(0,x,y)|\leq\max(|a|,|b|)
+\]
+on their common compact support. This yields the asserted uniform discrepancy on every integer interval for all $(x,y)\in\R^2$.
+\end{proof}
+
+\section{Exact displacement assignment in a layered graph}
+
+Construct the lattice
+\[
+ L=\{(i d_1+j d_2+z v_0,z):i,j,z\in\Z\}\subset\R^3 .
+\]
+From every vertex in layer $z$ connect to the three vertices in layer $z+1$ obtained by adding $(v_i,1)$, $i=0,1,2$, and give these undirected edges lengths
+\[
+ \ell_{z,0}=C(0),\qquad
+ \ell_{z,1}=C(0)+a_z,\qquad
+ \ell_{z,2}=C(0)+b_z .
+\]
+The full-rank lattice has degree six in this graph, and lengths lie in a fixed positive bounded interval by \eqref{abox}. The graph is connected: type-zero moves connect heights, while a type-$i$ up-edge followed by a type-zero down-edge translates the horizontal position at fixed height by $d_i$ (and their inverses give negative translations). In integer coordinates this also gives uniform bounded-distance routing.
+
+For a horizontal dual vector $\eta\in\R^2$, $|\eta|\leq1$, put $x=d_1\cdot\eta$, $y=d_2\cdot\eta$ and define
+\[
+ H_z(\eta)=\min_{0\leq i\leq 2}(\ell_{z,i}-v_i\cdot\eta)
+             =C(0)-v_0\cdot\eta-M_{x,y}(a_z,b_z).
+\]
+Lemmas~\ref{law} and \ref{discrep} give uniformly for every integer interval
+\begin{align}
+ \sum_{z=l}^{h-1} H_z(\eta)
+              &=(h-l)H(\eta)+O(1),\label{blockH}\\
+ H(\eta)&=\min_{v\in v_0+D\Delta}
+                         \big(\sqrt{1+|v|^2}-v\cdot\eta\big)
+              \geq\sqrt{1-|\eta|^2}.\notag
+\end{align}
+The last inequality is the Euclidean dual inequality (also valid at $|\eta|=1$).
+
+For a vertex $(w,z)$ define the real potential
+\[
+ P_\eta(w,z)=\eta\cdot w+\sum_{j=0}^{z-1}H_j(\eta),
+\]
+using the bilateral sum convention at negative $z$. Along an up-edge of type $i$, the increment is $\eta\cdot v_i+H_z(\eta)\leq\ell_{z,i}$. It is also positive, because it equals $\min_t(\ell_{z,t}+\eta\cdot(v_i-v_t))$, and $\min_t\ell_{z,t}>.97$, while $|v_i-v_t|<.05$. Thus its absolute increment is at most the edge length in both orientations. It is a $1$-Lipschitz graph potential. For two vertices with horizontal displacement $w$ and upward integer height $k\geq0$, \eqref{blockH} gives
+\[
+ d_L(a,b)\geq \eta\cdot w+k\sqrt{1-|\eta|^2}-C_1 .
+\]
+Taking the supremum over $|\eta|\leq1$ gives $d_L(a,b)\geq\sqrt{|w|^2+k^2}-C_1$, also when $k=0$. Swap endpoints for negative height. This controls arbitrary paths, including ones that backtrack in height.
+
+For the upper bound suppose $k>0$ and $w\in k(v_0+D\Delta)$. Lattice coordinates uniquely give $w=k v_0+i d_1+j d_2$ with integer $i,j\geq0$, $i+j\leq k$. A monotone path can use type 1 exactly $i$ times, type 2 exactly $j$ times, and type 0 the other times. Find the cheapest such choice by a finite transportation linear programme with $k$ row sums equal to 1 and three column sums equal to $k-i-j,i,j$. The bipartite incidence matrix is totally unimodular; hence an optimum is achieved by an integral assignment. This is a genuinely integral selection, not a real-valued relaxed routing. Dualizing the two nonzero type counts and eliminating the row constraints gives its exact cost
+\begin{align*}
+ \sup_{x,y\in\R}\left(ix+jy+
+             \sum_{z=l}^{l+k-1}
+                  \min(\ell_{z,0},\ell_{z,1}-x,\ell_{z,2}-y)\right)\\
+ =\sup_{x,y\in\R}\left(ix+jy+kC(0)-
+                             \sum_{z=l}^{l+k-1}M_{x,y}(a_z,b_z)\right).
+\end{align*}
+The all-dual-parameter estimate in Lemma~\ref{discrep} is essential here. Using the law identity from Lemma~\ref{law} and Fenchel biconjugacy of $C$ on $\Delta$ (extended by $+\infty$ outside) bounds the cost by
+\[
+ kC(i/k,j/k)+C_1=\sqrt{|w|^2+k^2}+C_1 .
+\]
+This includes boundary counts, by closed convex biconjugacy; no finite restriction of the dual supremum has been assumed. Each assigned sequence is physically realizable from the starting vertex, by horizontal translation invariance.
+
+The interior slopes $v\in v_0+D\operatorname{int}\Delta$ give a nonempty open cone of directions. We have a global Euclidean lower bound and the matching upper on this cone. Lemma~\ref{glue} now proves Theorem~\ref{main}.
+
+\section{An alternative compactly supported profile construction}\label{alternative}
+
+We give a distinct proof using a direct local profile and explicit anisotropic Fourier estimates, rather than the simplex probability law and Sard argument above. Write $\xi=(x,y)$ and let
+\[
+ U(\xi)=1-\sqrt{1-|\xi|^2}\quad(|\xi|\leq1).
+\]
+Fix a sufficiently small $R>0$ and write $Q_R=[-R,R]^2$. We first construct a convex $C^{1,1}$ function $F$ on $\R^2$ such that
+\begin{equation}\label{local}
+ F=U\quad\text{on }Q_R,\qquad F\leq U\quad\text{on }|\xi|\leq1.
+\end{equation}
+It will be a positive mixture of normalized piecewise-linear functions with a fixed finite set of small lattice slopes.
+
+Let $\mathcal L=(\partial_x+\partial_y)\partial_{xy}$. Direct differentiation gives
+\[
+ g=\mathcal LU=(x+y)
+         \frac{1-x^2-y^2+3xy}{(1-x^2-y^2)^{5/2}}.
+\]
+For $(a,b)\in Q_R$ define $K_+(\xi;a,b)=\max(0,x-a,y-b)$, $K_-(\xi;a,b)=\max(0,a-x,b-y)$. In distributions,
+\[
+ (K_+)_{xy}=-\one_{\{x>a\}}\delta(x-y-a+b),\quad
+ \mathcal LK_+=-\delta_{(a,b)},\quad
+ \mathcal LK_-=\delta_{(a,b)}.
+\]
+For the first identity differentiate $\partial_x K_+=\one_{\{x>a\}}\one_{\{x-y>a-b\}}$ in $y$. The diagonal derivative is tangent to the diagonal line and hence acts only on its endpoint step, giving the point mass with coefficient one; central reflection yields the other sign. Set $w_\pm(a,b)=(10R\mp g(a,b))/2$ on $Q_R$ and zero elsewhere, and
+\[
+ V(\xi)=\int_{Q_R}(K_+w_++K_-w_-)\,da\,db .
+\]
+The densities are strictly positive for small $R$ since $g(a,b)=a+b+O(R^3)$. Then $\mathcal LV=g$ in the square. Each kernel Hessian consists of bounded-coefficient measures on vertical, horizontal or diagonal line portions. Integration against the densities of size $O(R)$ over the appropriate line parameters of length $O(R)$ gives every second derivative of $V$ a bounded density of size $O(R^2)$ globally. In particular $V$ is convex $C^{1,1}$. The mixed derivative is Lipschitz up to the closed square: the intervals of integration along the relevant lines have endpoints given by minima/maxima of finitely many affine functions, and the integrands are smooth with bounded derivatives on the square. The same Lipschitz property with one-sided endpoint limits holds for the pure second derivatives on the coordinate axes within the square. For instance
+\[
+ (K_+)_{xx}=\delta(x-a)\one_{\{y\leq b\}}
+                   +\one_{\{x>a\}}\delta(x-y-a+b),
+\]
+so these axis-slice assertions follow also by one-dimensional differentiation before integrating the parameters.
+
+Let $A(t)=t^2/2$ on $[-2R,2R]$, extended by its tangents, and set $B(\xi)=\gamma R^2 A(x+y)$ with a fixed large $\gamma$. On the square $\mathcal L(U-V-B)=0$; hence its mixed derivative equals a Lipschitz function $w(x-y)$ (constant on each connected diagonal). The mixed derivative of $U$ and that of $V$ are $O(R^2)$ there. Choose $\gamma$ independently of small $R$ so that $-w\geq R^2$. Let $q''=-w$ on $[-2R,2R]$ and extend $q$ by tangents. Since subtracting $q(x-y)$ kills the mixed derivative, we can write on the square
+\[
+ U-V-B-q(x-y)=f(x)+\widetilde f(y).
+\]
+The axis-slice bounds above and $U_{xx},U_{yy}\geq1$ give $f'',\widetilde f''\geq1-O(R^2)>1/2$, and their second derivatives have bounded variation on $[-R,R]$ with one-sided boundary values. Extend $f,\widetilde f$ by tangents. The resulting convex function
+$F_0=V+B+q(x-y)+f(x)+\widetilde f(y)$
+matches $U$ on $Q_R$. Average $F_0(\pm x,\pm y)$ over four sign pairs to make $F$ separately even, retaining equality and convexity.
+
+We verify the global comparison in \eqref{local}. For $x>R$ the vertical kink and axis-ridge curvatures are absent, so $F_{xx}\leq C R^2<1$; similarly $F_{yy}<1$ when $y>R$. Also $F_{xy}\leq0$ when $x,y>R$: after reflection, every positive mixed curvature is supported on a line $x+y=t$ with $|t|\leq2R$, and all other mixed contributions are nonpositive or zero. These inequalities hold distributionally and for integrated first derivatives along line segments, by convolution on compact subregions and continuity of the gradient. Because $U_{xx},U_{yy}\geq1$ in the disk, integration from $x=R$ (or $y=R$) yields the value comparison on the strips $x>R$, $0\leq y\leq R$ and the exchanged strip. For $x,y>R$ in the disk, the strip comparison gives $F(x,R)\leq U(x,R)$ and also $F_y(x,R)\leq U_y(x,R)$. To see the derivative assertion, integrate $U_{xy}-F_{xy}\geq0$ first from the corner along $y=R+\varepsilon$ within $x>R$, starting at $x=R+\varepsilon$, and then pass to $\varepsilon\downarrow0$ using continuity of both gradients and their equality at $(R,R)$. Finally integrate the pure $yy$ comparison upward from $(x,R)$. All segments lie inside the disk when the endpoint is interior; the circle follows by value continuity. Evenness gives all quadrants.
+
+Each convex tangent-extended one-variable term is affine plus an integral of shifted hinges against its nonnegative second-derivative density (twice integrate that density). These four densities are bounded above, bounded away from zero on their support intervals, and of bounded variation there. Together with the two triangle types and reflected copies, they give a positive mixture of translated hinges and three-term maxima up to an affine term. Its total mass is $O(R)$ (the triangle and diagonal-ridge masses are $O(R^3)$). Set $s_0=1/8$. Multiply each kernel by $s_0$ and divide its measure by $s_0$; for sufficiently small $R$ the total is less than one, so fill the remainder with the zero function. The affine residue after sign averaging is constant, fixed by $F(0)=0$. We obtain a probability law over finitely many types of layer functions $\psi$ such that
+\begin{equation}\label{mixalt}
+ F(\xi)=\E(\psi(\xi)-\psi(0)),\qquad
+ \psi(\xi)=\max_{v\in S}(\xi\cdot v-a_v),
+\end{equation}
+where $0\in S$, $S\subset s_0\Z^2$, $|v|\leq s_0\sqrt{2}$, $|S|\leq3$, and $|a_v|\leq 2s_0R$. These include the zero filler.
+
+\section{An explicit two-dimensional discrepancy estimate for the alternative law}
+
+We now establish
+\begin{lemma}\label{altblock}
+For the law \eqref{mixalt} there is a bi-infinite sample sequence $\psi_j$ and a constant $C_2$ such that
+\[
+ \sup_{\xi\in[-8,8]^2}
+       \left|\sum_{j=l}^{h-1}(\psi_j(\xi)-\psi_j(0)-F(\xi))\right|
+                        \leq C_2 \qquad(l<h).
+\]
+\end{lemma}
+
+\begin{proof}
+For each hinge type, transport uniform interval measure by the inverse CDF of the normalized positive bounded-variation density. Its derivative is the reciprocal density composed with an increasing function and therefore has bounded variation. The composed hinge has derivative of uniformly bounded variation, including at its single threshold. The tent fold gives the $O(|k|^{-2})$ one-dimensional Fourier envelope, as in Section~\ref{prelim}. We use the same argument for the zero-subtracted functions and the reflected types.
+
+For the triangle law it suffices to treat $K_-$, because $g(-a,-b)=-g(a,b)$ and $w_+(-a,-b)=w_-(a,b)$; reflection of the parameters and sign reversal of $\xi$ preserves the uniform estimate. Rescale $(a,b)=(Ru,Rv)$; up to normalization the density of the normalized law on $[-1,1]^2$ is
+\begin{equation}\label{density}
+ c+u+v+O_{C^k}(R^2),\qquad c=10,
+\end{equation}
+for every fixed $k$. This follows from the explicit analytic $g$ on a neighborhood of the small square. Use marginal and conditional CDF transport: let $u_R(p)$ be the inverse CDF of the first coordinate and $T_R(u,v)$ the conditional CDF in the second. Thus the inverse map takes uniform $(p,t)\in[0,1]^2$ to $(u_R(p),v)$ where $T_R(u_R(p),v)=t$. For the reference density $c+u+v$ the forward formulas are
+\begin{equation}\label{cdf}
+ p=\frac{u+1}{2}+\frac{u^2-1}{4c},\qquad
+ T_0(u,v)=\frac{v+1}{2}+\frac{v^2-1}{4(c+u)}.
+\end{equation}
+The actual maps and inverses are smooth, with derivatives uniformly bounded, and $C^k$-close by $O(R^2)$ to these reference maps on the closed domains, also in small fixed extensions. Indeed integrate \eqref{density}, divide by the uniformly positive marginal, and differentiate the CDF inverses; all inverse denominators have positive lower bounds.
+
+The kink lines of a triangular maximum are portions of $u=\text{constant}$, $v=\text{constant}$, and $u-v=\text{constant}$. In $(p,t)$ parameters the first are vertical, the other two are graphs over $p$. All slopes and required higher derivatives are bounded uniformly. The pieces are intervals (or a vertical segment) since the original kink portions are intersections of lines with the square and with halfplanes; the change of the first coordinate is monotone.
+
+For the reference map let $u=u_0(p)$ and $D_0=c+u$, so $u'=2c/D_0$ and $(D_0^2)'=4c$. On a constant-$v$ graph $t=T_0(u_0(p),v)$,
+\[
+ t''=\frac{3c^2(v^2-1)}{D_0^5}.
+\]
+Writing $\eta=1-|v|$, we have $|t'|\leq C\eta$ and $-t''\geq c'\eta$. These bounds survive the perturbation for small $R$: $T_R(u,\pm1)$ and $T_0(u,\pm1)$ are both constant, so the $O(R^2)$ errors of the first two $p$ derivatives gain a factor $\eta$ by integrating the bounded mixed $v$-derivative errors. At $\eta=0$ the graphs are exactly horizontal.
+
+On the diagonal $v=u-d$, $|d|\leq2$, the reference $t$ is, up to a constant depending on $d$, $(3/4)u+((c+d)^2-1)/(4D_0)$. Thus
+\begin{equation}\label{diag}
+ t''=3c^2\,\frac{(c+d)^2-1-D_0^2}{D_0^5}.
+\end{equation}
+For fixed small $\varepsilon>0$ the numerator, affine decreasing in $p$, has at most one interval where its magnitude is $\leq\varepsilon$; there $t'''\leq-c''<0$ uniformly, since the derivative of the numerator is $-4c$ and the contribution from differentiating the denominator is $O(\varepsilon)$. On its at most two complementary intervals $|t''|$ is bounded below. All these bounds survive the $O(R^2)$ $C^3$ perturbation for small $R$. The smooth extensions mentioned above allow the comparison also near diagonal endpoints: the reference expression is polynomial in $v$ there, and the true and reference diagonal arguments at fixed $p$ differ by $O(R^2)$.
+
+Fold both coordinates by the tent maps on $\T^2$. The function sampled from this law for fixed $\xi$ is continuous and piecewise smooth. Its distributional Laplacian is a bounded piecewise smooth bulk density and line measures along kink curves and vertical/horizontal fold seams, with jump coefficients of first normal derivatives, as in the previous Fourier argument. Uniform slope and derivative bounds, and the finite number of affine kink segments before transport, give bounded total lengths, bounded bulk variation and bounded variation of the amplitudes on each arc in its graph coordinate. Coalescing seams are treated with the actual one-sided jump; no endpoint point masses occur. The bulk Fourier estimate is $O(|k|^{-1})$, and vertical and horizontal lines give $O((1+|k_2|)^{-1})$ and $O((1+|k_1|)^{-1})$ respectively, by integration by parts with bounded-variation amplitudes.
+
+On the constant-$v$ graph the phase is $k_1p+k_2t(p)$, up to reflected signs and fixed folding factors. If $|k_1|\geq2C\eta|k_2|$ and $k_1\ne0$, the phase derivative is bounded below in absolute value by $|k_1|/2$ and is monotone since $t''$ has fixed sign. Otherwise for $|k_1|\geq1$ the second derivative has magnitude at least $c'\eta|k_2|\geq c'''|k_1|$. First- or second-order van der Corput estimates therefore give $O((1+|k_1|)^{-1/2})$ for the weighted curve, including the trivial $k_1=0$ case. This estimate accommodates the degeneracy of the curvature near $v=\pm1$. On the diagonal graph, \eqref{diag} supplies second- or third-derivative lower bounds of order $|k_2|$ on at most three intervals. Hence its weighted curve integral is $O((1+|k_2|)^{-1/3})$ by the corresponding estimates, again including $k_2=0$ trivially. The usual derivative bounds with bounded-variation amplitudes follow from the constant-amplitude van der Corput inequalities by one-dimensional integration by parts; reflections preserve all absolute-coordinate estimates.
+
+Dividing the Laplacian transform by $4\pi^2|k|^2$ gives for the original function a uniform envelope
+\[
+ B_k=C|k|^{-2}
+ \left(|k|^{-1}+(1+|k_1|)^{-1/2}+(1+|k_2|)^{-1/3}\right).
+\]
+Subtracting the value at $\xi=0$ gives at most twice this bound. Summation on a dyadic shell $|k|\asymp N$ gives $O(N^{-1})$, $O(N^{-1/2})$, $O(N^{-1/3})$ for the respective terms: in the anisotropic terms, sum the coordinate powers first, and use $O(N)$ choices for the other coordinate. Thus $\sum_{k\ne0} B_k\log(2+|k|)<\infty$. Apply Lemma~\ref{fourier} to each reflected component with its folded torus transport. This gives the discrepancy simultaneously on every interval and every dual slope in the required box, with no discretization of parameters.
+Finally use exact type interleaving as in Section~\ref{prelim}; the zero-subtracted $\psi$ are uniformly bounded on this fixed dual box by the uniformly bounded slopes. This proves the lemma.
+\end{proof}
+
+\section{Alternative layered realization with bounded rounding loss}
+
+On $s_0\Z^2\times\Z$ put all horizontal nearest-neighbor edges of length $1$. Between layers $j,j+1$, for each horizontal lattice translate include the displacement $(v,1)$ for each $v\in S_j$ in the sampled layer function from Lemma~\ref{altblock}, with length
+\[
+ c_{j,v}=1+\psi_j(0)+a_{j,v}.
+\]
+There is always a type with zero horizontal displacement. All edge lengths are bounded and positive because the intercept bounds in \eqref{mixalt} are uniform; indeed the minimum of the upward costs is 1. The graph is connected with uniformly bounded degrees, and horizontal and zero-horizontal-displacement vertical steps give bounded-distance routing within the lattice.
+
+The dual upward cost is
+\[
+ h_j(\xi)=\min_{v\in S_j}(c_{j,v}-\xi\cdot v)
+                     =1-\psi_j(\xi)+\psi_j(0).
+\]
+For any $\xi$ with $|\xi|\leq1$ assign the lattice potential $\xi\cdot w+H(z)$ with $H(z+1)-H(z)=h_z(\xi)$. Since $\psi_j$ is $s_0\sqrt2$-Lipschitz, $h_j(\pm\xi)\geq1-s_0\sqrt2>0$. In the upward direction, each edge increment $\xi\cdot v+h_j(\xi)$ is at most its cost by the definition of $h_j$; the downward increment is $-\xi\cdot v-h_j(\xi)\leq c_{j,v}$ since $c_{j,v}+\xi\cdot v\geq h_j(-\xi)>0$. Horizontal edges satisfy the same bound as their increments have absolute value at most $s_0$. Thus the potential is $1$-Lipschitz for arbitrary backtracking paths. For horizontal displacement $X$ and upward height $L_0\geq0$, Lemma~\ref{altblock} and \eqref{local} give
+\[
+ d(a,b)\geq\sup_{|\xi|\leq1}
+       \{\xi\cdot X+L_0\sqrt{1-|\xi|^2}\}-C_2
+            =\sqrt{|X|^2+L_0^2}-C_2 .
+\]
+
+For the upper bound let $L_0>0$ and suppose
+$\xi_*=X/\sqrt{|X|^2+L_0^2}\in Q_R$.
+Relax a monotone-upward routing by allowing convex weights $\lambda_{j,v}\geq0$ with sum one in each layer $j$, and a real residual horizontal displacement
+\[
+ z=X-\sum_{j,v}\lambda_{j,v}v,
+\]
+charged at cost $\norm z_1/s_0$. The objective is the sum of interpolated upward costs and this residual cost. Finite linear programming duality, by splitting each residual coordinate into positive and negative parts, gives the relaxed minimum
+\[
+ \sup_{\norm\xi_\infty\leq1/s_0}
+         \left\{\xi\cdot X+\sum_{j=l}^{l+L_0-1}h_j(\xi)\right\}.
+\]
+Indeed dualizing the two transverse constraints gives the box constraint on $\xi$, and eliminating each layer simplex constraint takes the minimum defining $h_j$. The primal feasible set has compact sublevel sets here because the upward costs and horizontal residual cost are positive. Apply Lemma~\ref{altblock}, with $1/s_0=8$. Global convexity of $F$ and
+$\nabla F(\xi_*)=\nabla U(\xi_*)=X/L_0$,
+including the boundary of $Q_R$ by $C^1$ matching, give a global maximizer of the comparator $\xi\cdot X+L_0(1-F(\xi))$ at $\xi_*$. Its value is $\sqrt{|X|^2+L_0^2}$. Thus the relaxed optimum is at most this plus $C_2$.
+
+Only bounded additional cost is needed to make this optimum integral. There are $L_0$ layer-sum constraints and two transverse constraints in the standard-form primal. At an optimum with the least number of positive variables, the corresponding columns must be independent: otherwise a local perturbation in a nonzero null direction could maintain nonnegativity for both signs, have zero objective derivative by optimality in both signs, and be continued in a sign until a variable becomes zero, contradicting minimal support. Hence there are at most $L_0+2$ positive variables, including the nonnegative residual parts. At most two layers therefore have more than one positive variable. Round each such layer by choosing any one of its positive moves. This changes cost by $O(1)$, and changes horizontal displacement by $O(s_0)$ (at most two rounded layers with bounded slopes). The resulting residual is exactly in $s_0\Z^2$, so is realized by horizontal steps of total cost $\norm{z'}_1/s_0$, within $O(1)$ of the relaxed cost. The selected upward moves are genuine graph edges because every layer's moves are available at all horizontal lattice translates. This proves
+\[
+ d(a,b)\leq\sqrt{|X|^2+L_0^2}+O(1)
+\]
+on the stated cone. It is an exact bounded-loss rounding, not an $O(L_0)$ cumulative error from rounding every layer separately. The strict interior of this cone is nonempty. Applying Lemma~\ref{glue} completes the second proof of Theorem~\ref{main}.
+
+\section*{AI contribution declaration}
+Generative AI contributed substantively to the underlying mathematical work, including both transverse-profile representations, uniform Fourier discrepancy estimates, integral assignment and rounding arguments, and global weighted-graph construction, as well as to the proof and literature audit and manuscript preparation. Burago and Ivanov's planar construction, analytic integration method, and proposed higher-dimensional approach are credited separately. The two proofs are consolidated from existing technical developments of the same result; they are not two separate resolutions of the original question. This manuscript is an ordinary proof using the cited standard results, not a formally machine-verified proof or a report of journal peer review.
+
+\begin{thebibliography}{99}
+\bibitem{BI} D.~Burago and S.~Ivanov, Uniform approximation of metrics by graphs, Proc. Amer. Math. Soc. \textbf{143} (2015), 1241--1256; \href{https://arxiv.org/abs/1210.2435}{arXiv:1210.2435}.
+\bibitem{BCLQ} D.~Burago, D.~Chen, J.~Lu and H.~Qiu, Some open problems of geometric origin, Groups Geom. Dyn. \textbf{20} (2026), 1245--1270; \href{https://doi.org/10.4171/GGD/1020}{doi:10.4171/GGD/1020}.
+\bibitem{Squishy} Z.~Cai, K.~Chen, S.~Du, A.~Filtser, S.~Pettie and D.~Skora, The squishy grid problem, in \emph{42nd International Symposium on Computational Geometry}, LIPIcs \textbf{367} (2026), 27:1--27:16.
+\bibitem{Stein} E.~M. Stein, \emph{Harmonic Analysis: Real-Variable Methods, Orthogonality, and Oscillatory Integrals}, Princeton University Press, 1993.
+\end{thebibliography}
+\end{document}
+

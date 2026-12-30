@@ -1,0 +1,255 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{pdftitle={Real powers of Markov p-functions},pdfauthor={Zhen Wang}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Pall}{\mathcal P}
+\newcommand{\PM}{\mathcal P_{\mathrm M}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\delt}{\delta_0}
+\newcommand{\AC}{\mathrm{AC}}
+\setlength{\emergencystretch}{2em}
+\title[Real powers of Markov \(p\)-functions]{Real powers of Markov \(p\)-functions}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J25, 60K05, 45D05, 26A51}
+\keywords{regenerative phenomena, Markov transition probabilities, renewal sequence, Volterra convolution, lower semicontinuity}
+\begin{document}
+\begin{abstract}
+We prove that the class of diagonal transition functions of standard countable-state continuous-time Markov chains is closed under every real power \(\alpha\ge1\), answering a question of David Williams recorded by Kingman. The classical power theorem and canonical measure inequalities already imply absolute continuity of the corresponding excursion measure for a noninteger power. The missing lower semicontinuity of its density is obtained here using a positive renewal-ratio kernel and a local Volterra convolution argument, including integrable singularities at the origin. We also establish a transfer principle for smooth convex preservers of standard regenerative \(p\)-functions. No finite exit rate, reversibility or finite total canonical measure is assumed.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A standard \(p\)-function is the one-point probability function of a regenerative phenomenon, normalized by \(p(0)=1\) and continuous at zero. Write \(\Pall\) for this class. Its members are continuous on \([0,\infty)\), with \(0<p\le1\); initially they may have infinite right derivative in absolute value at zero. We write \(\PM\subset\Pall\) for those arising as the diagonal transition function \(p_{ii}(t)\) of a standard continuous-time Markov transition function on a countable state space. As in Kingman's characterization, a substochastic transition function is allowed; a cemetery state may be adjoined if necessary.
+
+Products in \(\PM\) come from independent product chains, hence integer powers preserve \(\PM\). Kingman's noninteger power theorem for renewal sequences \cite{K96} established the corresponding closure of \(\Pall\), but did not settle closure of \(\PM\). In \cite[Section~4]{K04}, Kingman showed that the canonical excursion measure of a real power of a Markov \(p\)-function is absolutely continuous on the finite half-line with a positive density admitting an exponential lower bound. He identified precisely the missing issue: a lower semicontinuous representative of that density. The question, attributed to David Williams, was repeated in \cite[Section~8]{K06}.
+
+\begin{theorem}[Williams's question]\label{thm:main}
+If \(p\in\PM\) and \(\alpha\ge1\) is real, then \(p^\alpha\in\PM\).
+\end{theorem}
+
+The result uses the old canonical representation and the old measure inequalities, not a new proof of the characterization theorem. Our additional ingredient is positivity of a Laplace-transform ratio and a localization of the possible irregularities of the inverse convolution kernels. The argument works when the underlying state has infinite exit rate and when the canonical measure has an atom at infinity.
+
+We also give the following generalization. Here \(C^2((0,1])\) includes continuity of the first two derivatives up to 1 from the left.
+\begin{theorem}[Convex transfer]\label{thm:convex}
+Suppose that \(\varphi:[0,1]\to[0,1]\) is continuous and convex, \(\varphi(0)=0\), \(\varphi(1)=1\), \(\varphi\in C^2((0,1])\), and \(\varphi'(x)>0\) for \(0<x\le1\). Assume that \(\varphi\) preserves \(\Pall\), in the sense that \(\varphi\circ p\in\Pall\) for every \(p\in\Pall\). Then it sends each \(p\in\PM\) whose canonical measure has nonzero finite-half-line part to \(\PM\). If additionally \(t\mapsto\varphi(e^{-t})\) belongs to \(\PM\), it preserves all of \(\PM\).
+\end{theorem}
+The additional condition handles pure exponential inputs. Theorem~\ref{thm:convex} does not assert that every convex map preserves \(\Pall\); this is an explicit hypothesis.
+
+\section{Canonical measures and local convolution}
+
+We recall the classical canonical representation \cite{K63,K71,K06}: a continuous function \(p:[0,\infty)\to[0,1]\) belongs to \(\Pall\) if and only if its Laplace transform can be expressed as
+\begin{equation}\label{e:can}
+ P(\lambda)=\int_0^\infty e^{-\lambda t}p(t)\,dt
+ =\left[\lambda+\int_{(0,\infty]}(1-e^{-\lambda x})\mu(dx)\right]^{-1},
+ \qquad\lambda>0,
+\end{equation}
+where \(\mu\) is a unique nonnegative measure with \(\int\min(1,x)\,\mu(dx)<\infty\), taking \(e^{-\lambda\infty}=0\). Kingman's Markov characterization \cite{K71} says that \(p\in\PM\) precisely when the finite-half-line part of \(\mu\) admits a nonnegative lower semicontinuous density \(h\), either identically zero or satisfying
+\begin{equation}\label{e:lower}
+ h(t)>0\ (t>0),\qquad h(t)\ge e^{-ct}\ (t\ge1)
+\end{equation}
+for some finite \(c\). The density may have infinite values on a null set. An arbitrary nonnegative finite atom at infinity is allowed. In case \(h=0\), \(p(t)=e^{-\mu\{\infty\}t}\) by \eqref{e:can}.
+
+Each standard \(p\)-function satisfies \(p(s+t)\ge p(s)p(t)\), because the probability of being present at both times \(s,s+t\) is \(p(s)p(t)\). Its positivity and continuity on \([0,1]\) therefore give a lower bound \(p(t)\ge e^{-C t}\) for \(t\ge1\), for some finite \(C\).
+
+For a measure \(\mu\) in \eqref{e:can} let \(m(t)=\mu((t,\infty])\) be its tail. It is locally integrable up to zero and nonincreasing. Tonelli's theorem gives
+\begin{equation}\label{e:tail}
+ P(\lambda)=\frac1{\lambda(1+\widehat m(\lambda))},
+ \qquad p+m*p=1.
+\end{equation}
+Throughout, convolution is causal on \([0,\infty)\); \(\delt\) is its identity and a locally integrable function denotes its density measure. We write \(\widehat k\) for the Laplace transform of a kernel \(k\) when it is exponentially integrable.
+
+We will need the following class of real kernels. A kernel \(k\) is called regular here if it belongs to \(L^1_{\mathrm{loc}}([0,\infty))\), is continuous and locally absolutely continuous on \((0,\infty)\), and \(tk(t)\) extends to an absolutely continuous function on every compact interval \([0,T]\) with value zero at zero. In particular \((tk)'\in L^1_{\mathrm{loc}}([0,\infty))\). If \(\mu\) has a density \(h\) on \((0,\infty)\), then \(m\) is regular. Indeed \(m'=-h\) locally away from zero; monotonicity and integrability imply \(tm(t)\to0\); and \((tm)'=m-th\) is integrable near zero. Both \(m\) and \((tm)'\) are integrable with each strictly positive exponential weight by the canonical integrability condition.
+
+\begin{lemma}[Regular convolution inverses]\label{l:inverse}
+Regularity is preserved by causal convolution. If \(k\) is regular and exponentially integrable, the locally defined inverse \((\delt+k)^{-1}=\delt+\ell\) has a regular density \(\ell\). If \(k\) is supported in \([0,d]\) and \(\|k\|_1<1\), this inverse density is \(C^1\) on \((d,\infty)\).
+\end{lemma}
+\begin{proof}
+For two locally integrable kernels continuous away from zero, their convolution is continuous away from zero: on a compact interval bounded away from zero, split the integral near the two endpoints, where one factor is bounded and the other has arbitrarily small integral on a sufficiently short interval, and use ordinary continuity on the remaining part. For regular kernels \(k,l\),
+\[
+ t(k*l)(t)=((tk)*l)(t)+(k*(tl))(t).
+\]
+Since \(tk,tl\) vanish at zero, differentiation of this identity gives \((tk)'*l+k*(tl)'\) in \(L^1_{\mathrm{loc}}\), with no boundary atom. Each term of the identity is continuous on \([0,T]\) and vanishes at zero. Dividing by \(t\) away from zero proves closure.
+
+On a fixed horizon, choose an exponential weight making the weighted \(L^1\)-norm of \(k\) less than 1 (first truncate outside that horizon if necessary). The inverse is the convergent local Volterra series
+\[
+ (\delt+k)^{-1}=\delt+\sum_{j\ge1}(-1)^j k^{*j}.
+\]
+The density series converges in weighted \(L^1\). Furthermore \(t k^{*j}=j(tk)*k^{*(j-1)}\), with \(k^{*0}=\delt\). The series multiplied by \(t\) converges uniformly on \([0,T]\), by bounding \(tk\) uniformly on that interval and the other factors in weighted \(L^1\). Its derivatives \(j(tk)'*k^{*(j-1)}\) converge absolutely in \(L^1([0,T])\) by the same weighted estimate. This proves regularity. If \(k\) is globally exponentially integrable, the density series also converges in globally weighted \(L^1\) for a sufficiently large weight.
+
+For the last assertion, let \([a,b]\subset(d,\infty)\) and \(j\ge2\). The derivative of \(t k^{*j}\) equals \(j(tk)'*k^{*(j-1)}\). In this convolution \((tk)'\) is supported on \([0,d]\), and the other argument is in \([a-d,b]\). For \(y\) in that interval,
+\[
+ |k^{*(j-1)}(y)|\le
+ \frac{(j-1)\|tk\|_\infty\|k\|_1^{j-2}}{a-d}.
+\]
+This follows from the identity for \(t k^{*(j-1)}\). The derivative is continuous by dominated convergence and the continuity away from zero of the second factor. The bound is summable after multiplication by \(j\|(tk)'\|_1\). The term \(j=1\) vanishes on \((d,\infty)\), so the derivative series converges uniformly on \([a,b]\). Division by \(t\) proves the assertion.
+\end{proof}
+
+If \(p\in\PM\), Lemma~\ref{l:inverse} applied to its tail, together with \eqref{e:tail}, gives
+\begin{equation}\label{e:pr}
+ \delt+r=(\delt+m)^{-1},\qquad
+ p(t)=1+\int_0^t r(u)\,du,\qquad r=p'\quad(t>0).
+\end{equation}
+The middle equality follows by taking Laplace transforms, first for sufficiently large \(\lambda\), and by continuity. Thus \(r\) is regular. Similarly, for another \(p\)-function \(q\) with canonical tail \(n\) and absolutely continuous finite measure, \(s=q'\) is regular and \(\delt+s=(\delt+n)^{-1}\).
+
+\section{A positive renewal-ratio kernel}
+\begin{lemma}\label{l:ratio}
+Let \(p,q\in\Pall\) have absolutely continuous canonical measures on \((0,\infty)\). Suppose \(q=\varphi(p)\) with \(\varphi\) increasing, convex, \(\varphi(0)=0\), \(\varphi(1)=1\), and strictly increasing on \((0,1]\). Then the regular kernel \(K\) defined by
+\begin{equation}\label{e:K}
+ \delt+K=(\delt+n)*(\delt+r)
+          =(\delt+s)^{-1}*(\delt+r)
+\end{equation}
+is nonnegative on \((0,\infty)\). In particular its Laplace transform is \(P/Q-1\).
+\end{lemma}
+\begin{proof}
+For \(\Delta>0\), the sequences \(u_j=p(j\Delta)\), \(v_j=q(j\Delta)\), \(u_0=v_0=1\), are renewal sequences, by restricting the respective regenerative phenomena to the time grid. Let \(b_i\ge0\), \(\sum_{i\ge1}b_i\le1\), be the first-renewal mass function for \(v\). Thus \(v_j=\sum_{i=1}^j b_i v_{j-i}\) for \(j\ge1\). Convexity, using the missing weight at input zero, gives
+\[
+ \varphi\left(\sum_{i=1}^j b_i u_{j-i}\right)
+             \le\sum_{i=1}^j b_i \varphi(u_{j-i})
+             =\varphi(u_j).
+\]
+Consequently \(\sum_{i=1}^j b_i u_{j-i}\le u_j\). In the power case this is also a direct H\"older inequality. With \(U(z)=\sum_{j\ge0}u_j z^j\) and \(V(z)=\sum_{j\ge0}v_j z^j\), the renewal identity implies
+\[
+ \frac{U(z)}{V(z)}-1=\sum_{j\ge1}k_j(\Delta)z^j,
+ \qquad k_j(\Delta)=u_j-\sum_{i=1}^j b_i u_{j-i}\ge0,
+\]
+for \(0<z<1\).
+
+For fixed \(\lambda>0\), the Riemann sums \(\Delta U(e^{-\lambda\Delta})\) and \(\Delta V(e^{-\lambda\Delta})\) converge to \(P(\lambda)\) and \(Q(\lambda)\), respectively, by boundedness and continuity. Therefore the nonnegative measures \(\sum_{j\ge1}k_j(\Delta)\delta_{j\Delta}\) have Laplace transforms tending to \(P/Q-1\). From \eqref{e:tail}--\eqref{e:K}, the same function is the Laplace transform of the signed density \(K=n+r+n*r\) for sufficiently large \(\lambda\); this kernel is regular by Lemma~\ref{l:inverse}, and exponentially integrable for a sufficiently large weight. Fix \(\lambda_0\) large enough and tilt the nonnegative measures by \(e^{-\lambda_0t}\). Their masses are uniformly bounded as \(\Delta\downarrow0\), and their tails are uniformly tight from the bound on the transforms at \(\lambda_0/2\). Every subsequential weak limit therefore has Laplace transform \(P(\lambda_0+u)/Q(\lambda_0+u)-1\) for \(u\ge0\). Uniqueness of the Laplace transform of a finite signed measure identifies it with \(e^{-\lambda_0t}K(t)\,dt\). Hence \(K\ge0\) almost everywhere, and its continuity away from zero makes the inequality pointwise there.
+\end{proof}
+
+\section{Transfer of lower semicontinuity}
+
+We prove the analytic step in a form which also applies in Theorem~\ref{thm:convex}. Suppose that \(p\in\PM\), \(q=\varphi(p)\in\Pall\), and that the hypotheses on \(\varphi\) in Theorem~\ref{thm:convex} hold. Assume for now that the canonical measure of \(q\) has a density \(g\) on \((0,\infty)\). Write \(h\) for a nonnegative lower semicontinuous density of the canonical measure of \(p\). Put
+\[
+ a(t)=\varphi'(p(t))>0,\qquad s=q'=a r .
+\]
+The function \(a\) is \(C^1\) on compact subintervals of \((0,\infty)\).
+
+\begin{lemma}[Local density formula]\label{l:lsc}
+For each compact interval \(I\subset(0,\infty)\), there exist a nonnegative lower semicontinuous function \(h_*\) equal to \(h\) on \(I\), vanishing near zero, and a continuous function \(C\) on \(I\), such that
+\begin{equation}\label{e:lsc}
+ g(t)=a(t)\bigl[h_*(t)+(2K+K*K)*h_*(t)\bigr]+C(t)
+ \quad\text{for a.e. }t\in I .
+\end{equation}
+Here \(K\) is the nonnegative kernel in Lemma~\ref{l:ratio}.
+\end{lemma}
+\begin{proof}
+Let \(a_0>0\) be the left endpoint of \(I\). Choose \(\epsilon>0\) with \(8\epsilon<a_0\) and \(\int_0^{2\epsilon}|r|<1\), \(\int_0^{2\epsilon}|s|<1\). Take a smooth cutoff \(\chi\), equal to 1 on \([0,\epsilon]\), zero on \([2\epsilon,\infty)\), and between 0 and 1. Write
+\[
+\begin{gathered}
+ r_0=\chi r,\ r_1=(1-\chi)r,\quad
+ s_0=\chi s,\ s_1=(1-\chi)s,\\
+ A=(\delt+r_0)^{-1},\ B=(\delt+s_0)^{-1}.
+\end{gathered}
+\]
+The regular density parts of \(A,B\) are \(C^1\) on \((2\epsilon,\infty)\), by Lemma~\ref{l:inverse}. All powers and inverses in this section are convolution operations. From the geometric identity for \((\delt+A*r_1)^{-1}\) we have
+\[
+ \delt+m=A-A^{*2}*r_1+
+          \sum_{j\ge2}(-1)^j A^{*(j+1)}*r_1^{*j}.
+\]
+The last sum is locally finite, because \(r_1\) vanishes on \([0,\epsilon]\). For \(j\ge2\), \(r_1^{*j}\) is \(C^1\) up to zero on compact horizons, with derivative \(r_1'*r_1^{*(j-1)}\), since \(r_1'\) is locally integrable and the second factor is continuous and vanishes near zero. Convolution with powers of \(A\), each an atom plus a locally integrable kernel, preserves this differentiability: the smooth factor and its derivative vanish near zero. Differentiating away from \(2\epsilon\) and using \(m'=-h\), we get
+\[
+ h=A^{*2}*r_1'+C_1,\qquad 
+ g=B^{*2}*s_1'+C_2\quad (t>2\epsilon)
+\]
+almost everywhere, where \(C_1,C_2\) are continuous.
+
+Since \(s_1=a r_1\), the term \(a' r_1\) in \(s_1'\) is continuous (extended by zero near zero). Convolution by \(B^{*2}\) preserves its continuity. Write \(B^{*2}=\delt+b_2\). The commutator with multiplication by \(a\) is
+\[
+ B^{*2}*(a r_1')(t)-a(t)(B^{*2}*r_1')(t)
+   =\int_0^t b_2(u)[a(t-u)-a(t)]r_1'(t-u)\,du.
+\]
+It is continuous for \(t>2\epsilon\): on each fixed horizon \(r_1'\) is integrable and vanishes below \(\epsilon\); extend \(a|_{[\epsilon,T]}\) to a \(C^1\) function on \([0,T]\). In the integration variable \(v=t-u\), the kernel
+\[
+        b_2(t-v)[a(v)-a(t)]
+\]
+extended by zero for \(v\ge t\) is bounded and jointly continuous, because \(u b_2(u)\to0\) and \(|a(v)-a(t)|\le C_T|t-v|\). The conclusion follows by dominated convergence against \(r_1'(v)\,dv\) on the fixed interval. The identity above is between densities almost everywhere. We obtain
+\begin{equation}\label{e:gB}
+ g=a(B^{*2}*r_1')+C_3 \quad(t>2\epsilon)
+\end{equation}
+with \(C_3\) continuous.
+
+Choose a nonnegative smooth cutoff \(\eta\) equal to 0 on \([0,3\epsilon]\) and 1 on \([4\epsilon,\infty)\). Let \(h_*=\eta h\), extended by zero to nonpositive arguments, with \(0\cdot\infty=0\). This is nonnegative, lower semicontinuous, and locally integrable up to zero. Define the locally integrable signed density \(E=h_*-A^{*2}*r_1'\); it has a continuous version on \((4\epsilon,\infty)\), by the formula for \(h\).
+
+In the causal convolution algebra set
+\[
+ W=B^{*2}*A^{-2},\qquad V=(\delt+K)^{*2}.
+\]
+Here \(A^{-2}\) denotes the square of the convolution inverse of \(A\). Both measures have an identity atom and a regular density. Their restrictions to \([0,\epsilon)\) agree: the truncated kernels \(r_0,s_0\) coincide with \(r,s\) on that interval, and the inverse series and all causal convolutions agree there by locality. Use \eqref{e:K} for the ratio in \(V\). Thus \(W-V\) has a continuous density vanishing near zero, so \((W-V)*h_*\) is continuous on compact horizons.
+
+Also \(W*E\) has a continuous version on \(I\). Indeed split \(E\) with a smooth cutoff into a low part supported below some \(b_0<a_0\), with the cutoff equal to 1 near \([0,4\epsilon]\), and a continuous high part vanishing near zero. For the low part, the convolution with the density of \(W\) is continuous on \(I\) since the kernel argument is bounded away from zero, and its identity atom makes no contribution. The high part is continuous after extension by zero near zero and convolution by the locally integrable density and the atom preserves continuity. Hence
+\[
+ B^{*2}*r_1' = W*(h_*-E)=V*h_*+C_4
+\]
+on \(I\) almost everywhere, with \(C_4\) continuous. Combining this with \eqref{e:gB} and expanding \(V\) proves \eqref{e:lsc}.
+\end{proof}
+
+The right-hand side of \eqref{e:lsc} gives a lower semicontinuous representative on \(I\). Indeed \(h_*\) is lower semicontinuous and nonnegative and the convolution kernel \(2K+K*K\) is nonnegative. Fatou's lemma, applied with the fixed positive measure \((2K+K*K)(u)\,du\) and \(h_*(t-u)\) extended by zero, gives the lower semicontinuity of the convolution. Multiplication by the positive continuous factor \(a\) and addition of \(C\) preserve the property, including possible infinite values. This step is exactly where the renewal-ratio sign is needed: domination of measures by itself would not imply the asserted regularity.
+
+If in addition we know the measure inequality
+\begin{equation}\label{e:dom}
+                         g\ge a h\quad\text{a.e.},
+\end{equation}
+then local representatives can be patched globally while preserving the pointwise lower bound. Cover \((0,\infty)\) by a locally finite collection of interiors of compact intervals \(I\), choose a nonnegative continuous partition of unity with supports in those interiors, and on each interval take the maximum of its representative from \eqref{e:lsc} and \(ah\). The maximum is nonnegative, lower semicontinuous, equals \(g\) almost everywhere, and dominates \(ah\). Multiplying by the partition weights, extending by zero off each patch and summing gives a global lower semicontinuous density of the same measure, everywhere at least \(ah\). The convention \(0\cdot\infty=0\) is compatible with lower semicontinuity at patch boundaries because these extended functions are nonnegative.
+
+\section{Application to real powers}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The case \(\alpha=1\) is immediate. For \(\alpha>1\), the old power theorem \cite{K96,K04} gives \(q=p^\alpha\in\Pall\). For \(\beta>\alpha\) an integer let \(\mu,\mu_\alpha,\mu_\beta\) denote the canonical measures. Kingman's Theorem~4 in \cite{K04} gives, on \((0,\infty)\),
+\[
+ \mu\le \frac{\mu_\alpha}{\alpha p^{\alpha-1}}
+           \le\frac{\mu_\beta}{\beta p^{\beta-1}} .
+\]
+Since \(p^\beta\in\PM\), the last measure is absolutely continuous there; so is \(\mu_\alpha\). This also gives \eqref{e:dom} with \(a(t)=\alpha p(t)^{\alpha-1}\). If \(h\) is identically zero, the input and its power are pure exponentials and belong to \(\PM\). Otherwise the analytic step and patching give a lower semicontinuous density everywhere at least \(\alpha p^{\alpha-1}h\). It is strictly positive and has an exponential lower bound for \(t\ge1\), by \eqref{e:lower} and the exponential lower bound for \(p\). Its integrability is part of the canonical representation, since it is a density of \(\mu_\alpha\) on the finite half-line. Kingman's characterization now yields \(p^\alpha\in\PM\).
+\end{proof}
+
+\section{General convex transfer}
+
+For the generalization we must verify absolute continuity and the measure domination rather than obtaining them from the old power inequality. Suppose \(\varphi\) satisfies the hypotheses of Theorem~\ref{thm:convex}, \(p\in\PM\), and \(q=\varphi(p)\in\Pall\).
+
+First \(s=q'=\varphi'(p)r\) is regular on each finite horizon. Indeed \(p\) has a positive minimum there, \(\varphi',\varphi''\) are bounded on the corresponding compact positive range, and
+\[
+ (ts)'=\varphi'(p)(tr)'+t\varphi''(p) r^2.
+\]
+The last term is locally integrable including at zero, because \(tr\) is bounded and \(r\) is locally integrable. Also \(ts\to0\). If \(n\) is the canonical tail of \(q\), the identity \(q+n*q=1\) implies \((\delt+n)*(\delt+s)=\delt\) by differentiation in the causal convolution algebra, or by the Laplace transform. Indeed \(q(0)=1\) and \(q=1+\int_0^t s\). On each finite horizon one can invert \(\delt+s\) using the local inverse in Lemma~\ref{l:inverse}, with a cutoff outside the horizon. By uniqueness its density is \(n\), so \(n\) is locally absolutely continuous on \((0,\infty)\) and \(\mu_q\) has a density there.
+
+Next we prove the general domination \(\mu_q\ge\varphi'(p)\mu\) on \((0,\infty)\). The old kink identity \cite{K04,K06} says that for any standard \(p\)-function the jump of the one-sided derivatives at a time \(t>0\) is exactly \(\mu\{t\}\). The chain rule gives
+\[
+ \mu_q\{t\}=\varphi'(p(t))\mu\{t\}.
+\]
+For atomic finite-half-line \(\mu\) this implies the desired inequality, since the atom sums give the measure on its right side.
+
+For clarity we justify passing to arbitrary \(\mu\). Approximate it by positive, finite discrete measures \(\mu_j\) on the finite half-line, leaving its atom at infinity unchanged, such that their tails \(m_j\) converge to \(m\) in \(L^1([0,T])\) for every \(T\). To construct these, truncate finite jumps below \(1/j\) and above \(j\), and round the remaining finite measure on a sufficiently fine partition of \([1/j,j]\). The \(L^1([0,T])\) error caused by deleting jumps is bounded by the integral of \(\min(T,x)\) over their deleted mass; relocating mass from \(x\) to \(y\) changes this tail norm by at most \(|x-y|\). Choose meshes so that the relocation error tends to zero, which is possible because the truncated measures are finite.
+
+The standard \(p_j\) with measures \(\mu_j\) satisfy \(p_j+m_j*p_j=1\). They converge uniformly on each compact horizon to \(p\): for fixed \(T\), choose a sufficiently large exponential weight so that the \(L^1([0,T])\) norms of the weighted \(m\) and all sufficiently late \(m_j\) are strictly below a common constant less than 1. Subtract the Volterra equations, multiply by the weight and use the geometric inverse on the weighted supremum norm. This bounds the difference by a constant times the weighted \(L^1\) norm of \(m_j-m\), which tends to zero. It follows that \(q_j=\varphi(p_j)\to q\) uniformly on compact horizons as well, and \(\varphi'(p_j)\to\varphi'(p)\) uniformly on compact intervals in \((0,\infty)\).
+
+Here is the needed canonical continuity fact. If standard \(u_j\to u\in\Pall\) locally uniformly, their boundedness by one gives Laplace-transform convergence for each positive parameter. Associate to the canonical measure \(\nu\) the finite measure \(\xi=(1-e^{-t})\nu(dt)\) on the compactification \([0,\infty]\), with zero mass at zero. By \eqref{e:can},
+\[
+ \int\frac{1-e^{-kt}}{1-e^{-t}}\,\xi(dt)
+                      = U(k)^{-1}-k\quad(k=1,2,\ldots).
+\]
+The ratio is continuous with values \(k\) at zero and 1 at infinity. These ratios span the polynomials in \(e^{-t}\), which are dense in the continuous functions on the compactification. The convergence of transforms therefore gives weak convergence of the weighted measures (total masses are bounded by the identity for \(k=1\)). In particular there is vague convergence on \((0,\infty)\) of the canonical measures themselves. Apply this to \(p_j,q_j\), and test the atomic domination against a nonnegative compactly supported continuous function in \((0,\infty)\). The uniform convergence of \(\varphi'(p_j)\) on its support gives
+\[
+                         \mu_q(dt)\ge\varphi'(p(t))\mu(dt).
+\]
+This is precisely \eqref{e:dom} for the densities.
+
+The local density formula and patching now give a nonnegative lower semicontinuous density of \(\mu_q\) everywhere at least \(\varphi'(p)h\). If \(h\) is not identically zero, this is strictly positive everywhere. We check the exponential lower bound. Preservation of \(\Pall\) applied to \(e^{-t}\) gives a standard \(p\)-function \(\varphi(e^{-t})\), so \(\varphi(x)\ge x^D\) for sufficiently small \(x>0\), with some \(D\ge1\). Convexity and \(\varphi(0)=0\) imply \(\varphi'(x)\ge\varphi(x)/x\ge x^{D-1}\) there; away from zero \(\varphi'\) is bounded below by a positive constant. Along \(p(t)\), this gives an exponential lower bound for \(t\ge1\) after absorption of the constant in the exponent. Together with \eqref{e:lower}, Kingman's characterization implies \(q\in\PM\).
+
+The remaining case is \(h=0\), hence \(p(t)=e^{-ct}\) with \(c\ge0\). If \(c=0\), the output is the constant one. If \(c>0\), the extra assumption that \(\varphi(e^{-t})\in\PM\) implies the result under the time rescaling \(t\mapsto ct\). This proves Theorem~\ref{thm:convex}. It is important that this boundary case is not inferred merely from the domination by a zero density.
+
+\section*{AI use declaration}
+Generative AI was substantially involved in the original mathematical research draft and in the preparation of this manuscript. Its contributions included the positive renewal-ratio kernel, the regular Volterra inverse estimates, localization and convolution commutator argument, the lower semicontinuity transfer, the convex-preserver extension and proof checks, as well as literature comparison and preparation of the English exposition and \LaTeX{} source. The proofs are ordinary mathematical arguments, not machine-formalized certificates. Internal AI-assisted checks do not constitute independent human peer review; the author is responsible for verification and final submission.
+
+\begin{thebibliography}{9}
+\bibitem{K63} J. F. C. Kingman, \emph{A continuous time analogue of the theory of recurrent events}, Bull. Amer. Math. Soc. \textbf{69} (1963), 268--272.
+\bibitem{K71} J. F. C. Kingman, \emph{Markov transition probabilities. V}, Z. Wahrscheinlichkeitstheorie verw. Gebiete \textbf{17} (1971), 89--103, \href{https://doi.org/10.1007/BF00538861}{doi:10.1007/BF00538861}.
+\bibitem{K96} J. F. C. Kingman, \emph{Powers of renewal sequences}, Bull. London Math. Soc. \textbf{28} (1996), 527--532, \href{https://doi.org/10.1112/blms/28.5.527}{doi:10.1112/blms/28.5.527}.
+\bibitem{K04} J. F. C. Kingman, \emph{Powers and products of regenerative phenomena}, Austral. New Zealand J. Statist. \textbf{46} (2004), 79--86, \href{https://doi.org/10.1111/j.1467-842X.2004.00314.x}{doi:10.1111/j.1467-842X.2004.00314.x}; \href{https://api.newton.ac.uk/website/v0/events/preprints/NI02038}{author preprint NI02038}.
+\bibitem{K06} J. F. C. Kingman, \emph{Progress and problems in the theory of regenerative phenomena}, Bull. London Math. Soc. \textbf{38} (2006), 881--896, \href{https://doi.org/10.1112/S0024609306019035}{doi:10.1112/S0024609306019035}; \href{https://api.newton.ac.uk/website/v0/events/preprints/NI05073}{author preprint NI05073}.
+\end{thebibliography}
+\end{document}

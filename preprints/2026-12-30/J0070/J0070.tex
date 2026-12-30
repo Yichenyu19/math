@@ -1,0 +1,169 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Two alternative mechanisms for chromatic e-positivity: synchronized pyramids and finite queue realizations},pdfauthor={Zhen Wang}}
+\raggedbottom
+\setlength{\textwidth}{5.9in}
+\setlength{\textheight}{8.45in}
+\setlength{\topmargin}{-.12in}
+\setlength{\oddsidemargin}{.3in}
+\setlength{\evensidemargin}{.3in}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\zz}{\mathbf z}
+\newcommand{\xx}{\mathbf x}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\N}{\mathbb N}
+\newcommand{\grad}{\operatorname{deg}}
+\newcommand{\tr}{\operatorname{tr}}
+\title[Two alternative positivity mechanisms]{Two alternative mechanisms for chromatic $e$-positivity: synchronized pyramids and finite queue realizations}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 30, 2026}
+\subjclass[2020]{05E05,05C15,05C75,68R05}
+\keywords{chromatic symmetric function, heaps, proper circular arc graph, Hankel realization}
+\begin{document}
+\begin{abstract}
+Prabha and Pattekar have announced a proof of the Foley--Ho\`ang--Merkel conjecture, using weighted insertion on heaps for independence number at most three and the circular-arc theorem of Vailaya for the remaining graphs. We give two alternative proof mechanisms for known results. First, a multivariate marked-pyramid construction replaces fractional insertion by a deterministic injection, allowing arbitrary clique multiplicities without square-free variables. Second, Hikita's linear interval tableau formula determines every scalar word of a finite queue realization. Using Vailaya's rotation and a dual observability argument, we obtain his finite change of basis from the full-rank pairing of incoming and outgoing words, without constructing the infinite intertwiners. Neither result is claimed as the first proof of a conjecture.
+\end{abstract}
+\maketitle
+
+\section{Scope and prior work}
+For a finite simple graph $G$, let $X_G$ denote its ordinary chromatic symmetric function. We say it is $e$-positive when its coefficients in the products of elementary symmetric functions are nonnegative. A graph is strongly $e$-positive if this holds for every induced subgraph. Foley--Ho\`ang--Merkel \cite[Conjectures 21 and 22]{FHM} conjectured that the graphs with no induced claw or net are precisely the strongly $e$-positive graphs. A net here is a triangle with three pendant leaves attached at distinct triangle vertices. The reverse implication was already known.
+
+The recent preprint of Prabha--Pattekar \cite{PP}, submitted 22 December 2026, proves the independence-number-at-most-three case (Theorem 4.2) and proves the complementary high-independence-number case using Vailaya's circular-arc theorem \cite[Lemma 6, Theorem 21]{V}. Their abstract and Section 19 report a formalization using Vailaya's theorem. We do not claim priority for any of those conclusions. Our purpose is a shorter deterministic insertion in place of their weighted paths in \cite[\S9]{PP}, and a finite linear-realization argument for the already proved result of Vailaya. Combined with the high-independence-number reduction of \cite[Theorem 4.3]{PP}, these yield another route to the known full conclusion; we do not reprove that reduction here. The pair alphabet and its six-vertex correction are closely related to \cite[\S8]{PP}; the color and tableau queues, the weighted rotation, and its Vandermonde spanning argument come from \cite{V}. Our second contribution is to replace the construction of the maps by a word-pairing argument, an application of classical minimal-realization theory \cite[Chapter 2]{BR}.
+
+\section{An alphabet for pair products}
+\begin{theorem}\label{T:alpha}
+Let $G$ have no induced claw or net and satisfy $\alpha(G)\le 3$. For every multiplicity vector of nonnegative integers, the graph obtained by replacing each vertex by a clique of the prescribed size, with the inherited complete or empty adjacencies between cliques, is strongly $e$-positive.
+\end{theorem}
+The conclusion is known from \cite[Theorem 4.2]{PP}, since the graph class is hereditary and closed under true-twin duplication. We give a direct coefficientwise route. Write
+\[
+r_j=\sum_{\substack{S\subseteq V(G)\\ S\text{ stable},\,|S|=j}}\prod_{v\in S}z_v,\qquad
+\prod_{i=1}^3(1+\lambda_i t)=1+r_1t+r_2t^2+r_3t^3
+\]
+over a splitting field of the rational function field in the vertex variables. Zero roots are allowed. For a multiplicity vector $\mathbf u=(u_v)$, the chromatic symmetric function of its clique blow-up, divided by $\prod_v u_v!$, is the coefficient of $\zz^{\mathbf u}$ in
+\[
+ \prod_{c\ge1}(1+r_1x_c+r_2x_c^2+r_3x_c^3)
+ =\prod_{i=1}^3\left(\sum_{h\ge0}e_h(\xx)\lambda_i^h\right).
+\]
+Indeed every color selects a stable set of base names; independently labeling the selected copies gives the factorial. All identities have their coefficientwise formal-series meaning in the vertex variables. The coefficient of $e_\nu$ is the symmetric monomial $m_\nu(\lambda_1,\lambda_2,\lambda_3)$, vanishing for more than three parts. Three parts reduce by
+$m_{a,b,c}=r_3^c m_{a-c,b-c,0}$, omitting zero parts.
+
+We use ordinary heaps of pieces: words modulo adjacent exchanges of compatible distinct letters. Equal letters conflict. In a word, order every conflicting pair of occurrences in its temporal order and take the transitive closure. The heap determines the word up to the permitted exchanges. Each letter $b$ has monomial weight $w_b$ and positive integer degree $d_b$. Let
+\[
+ I(t)=\sum_{C\ \text{pairwise compatible}}(-1)^{|C|}
+                       \prod_{b\in C}w_b t^{d_b}.
+\]
+Inclusion-exclusion on maximal letters gives the heap series $I(t)^{-1}$. A pyramid is a nonempty heap with a unique maximal occurrence. If its maximal letter is $b$, remove that occurrence: the remaining heap has no maximal letter compatible with $b$. Inclusion-exclusion over the compatible letters gives the pyramid generating series
+\[
+ w_b t^{d_b}\,I_{\operatorname{link}(b)}(t)/I(t),
+\]
+where the restricted alphabet in the numerator consists of letters compatible with $b$. Consequently $-tI'(t)/I(t)$ counts pyramids with the maximal letter marked in $[d_b]$. This is the usual heap inversion \cite{CF}; the marking convention will be useful. On the ordinary alphabet of vertices, compatible exactly when distinct and nonadjacent, with degree one and weight $z_v$, the signed polynomial is $\prod_i(1-\lambda_i t)$. Thus the power sum $p_h(\lambda)$ counts ordinary pyramids of degree $h$.
+
+Put $\mu_i=\prod_{j\ne i}\lambda_j$. We need a second alphabet. Its degree-one letters are stable pairs of vertices, with weight the product of the two variables. Distinct pairs are compatible if their union contains a stable triple. In particular, pairs with overlapping base names are not declared incompatible merely because of that overlap; this is a multivariate rather than square-free construction. Write $H_j$ for the weight enumerator of compatible $j$-subsets of the pair letters.
+\begin{lemma}\label{L:alphabet}
+One has $H_1=r_2$, $H_2=r_1r_3$, $H_3\le r_3^2$ coefficientwise, and $H_j=0$ for $j\ge4$.
+\end{lemma}
+\begin{proof}
+The corresponding square-free identities are in \cite[Lemmas 8.3, 8.7, 8.9]{PP}. To see the ordinary multivariate statement, fix any monomial of degree $2j$ and replace its occurrences by distinct labeled true twins. The induced blow-up on these labels has the same three forbidden induced subgraphs (claw, net, and independent four-set). Neither claw nor net has adjacent true twins, and a stable set cannot contain two copies of one vertex.
+
+A compatible partition of these $2j$ labels into stable pairs projects to a family of distinct base pairs: two pairs with the same base names cannot have a stable triple in their union. Compatibility is exactly preserved under projection because a stable triple cannot repeat a base name. Conversely each such base family has precisely $\prod_v u_v!$ labelings. Ordered covers by stable sets contributing to $r_1r_3$ or $r_3^2$ acquire exactly the same factorial factor. The square-free identities on the blow-up therefore imply the asserted coefficients. For completeness, the restricted identities can also be certified by the following finite tests.
+
+On four labels containing a stable triple, the fourth vertex has one or two neighbors in the triple. In the first case both compared counts are two and in the second both are one. Without a stable triple both counts vanish. On six labels, enumerate all $2^{15}$ simple labeled graphs, retain those with a stable triple and without the three excluded configurations, and compare ordered covers by two disjoint stable triples with partitions into three mutually compatible stable pairs. The difference counts are as follows:
+\[
+\begin{array}{c|rrr}
+\text{difference}&0&1&2\\ \hline
+\text{number of graphs}&7317&360&60
+\end{array}
+\]
+Graphs without triples make neither contribution. For four designated pair letters on eight labels, the cross board of every two pairs is a nonempty subgraph of $K_{2,2}$ with an independent triple. The only possibilities are single edges and two-edge stars. Enumerating the eight possible boards on each of six joins covers all $8^6$ cases. First exclude a stable four-set (260256 cases), then a claw (1696), then a net (192); nothing remains. Every larger compatible family would contain four such letters. The supplementary exact checker implements these finite tests using only graph masks, explicit vertex subsets and pair partitions. This also gives a direct independent certification of the limited combinatorial inputs.
+\end{proof}
+
+For each monomial of the nonnegative polynomial $r_3^2-H_3$, adjoin as many distinct degree-three letters of that monomial weight as its coefficient. They conflict with every letter, including one another. Call the resulting alphabet the pair alphabet. Its signed compatible polynomial is
+\[
+ I_\sharp(t)=1-r_2t+r_1r_3t^2-r_3^2t^3
+            =\prod_{i=1}^3(1-\mu_i t).
+\]
+Hence $p_h(\mu)$ counts marked pair pyramids of degree $h$, with three possible marks when their unique maximal letter has degree three.
+
+\section{Deterministic synchronized insertion}
+\begin{lemma}\label{L:inject}
+For positive integers $k,l$, the polynomial
+\[
+ p_k(\lambda)p_l(\mu)-
+ \begin{cases}
+ r_3^l p_{k-l}(\lambda),&k>l,\\
+ 3r_3^k,&k=l,\\
+ r_3^k p_{l-k}(\mu),&k<l
+ \end{cases}
+\]
+is coefficientwise nonnegative in the vertex variables.
+\end{lemma}
+\begin{proof}
+Call two occurrences in separately labeled stable sets conflicting if their base names coincide or are adjacent. The bipartite graph of such cross-conflicts on one copy of a stable set $A$ and another of $B$ has independence number at most three: a stable set of its occurrences projects injectively to a stable set of base names. K\H{o}nig's theorem therefore gives a perfect matching when both sets have size three and a matching saturating the pair when their sizes are two and three. Also every vertex conflicts with some element of a stable triple, because otherwise their four occurrences would be independent.
+
+We inject the enumerated objects in the subtracted term into ordered pairs of pyramids counted by the product. Fix deterministic orders of vertices and conflict matchings for all choices. The input consists of a residual ordinary or marked pair pyramid when $k\ne l$, and an ordered list of $\min(k,l)$ stable triples, or that list and a label in $[3]$ when $k=l$. Split each triple $B$ as a vertex $b$ and its complementary pair $B\setminus\{b\}$, appending these to the respective heaps.
+
+To initialize when $k>l$, choose a vertex of the first triple conflicting with the maximal letter of the residual ordinary pyramid. The pair heap was empty. When $l>k$ and the residual pair pyramid has maximal letter of degree one, saturate that letter's two vertices into the first triple by a conflict matching; choose the unmatched vertex for $b$. The residual pair letter then conflicts with the new pair letter: the two matched conflicts prevent a stable triple in their union. If the residual apex has degree three with mark $j$, instead choose the $j$th vertex of the ordered first triple. Its universal conflict makes this legal. When $k=l$, start with both heaps empty and use the initial label in $[3]$ for this choice.
+
+At each subsequent triple $B$, take the previously split triple $A$ and its singleton $a$. Choose a perfect conflict matching $A\longrightarrow B$ and let $b$ be the partner of $a$. The singletons conflict, and the remaining two matched pairs of occurrences obstruct any stable triple in the union of the complementary pair letters. Both new letters thus conflict with the respective unique maximal occurrence. Appending them preserves the pyramid condition: the old apex lies below the new one, hence every old occurrence does. All appended apex degrees are one and their marks forced.
+
+Deletion now gives a deterministic inverse on the image. Pop the two unique apices simultaneously exactly $\min(k,l)$ times. This reconstructs each ordered triple along with its singleton. Recover the residual pyramid if any. If its former degree-three mark is needed, read the position of the first singleton in the fixed order of its triple. The same position recovers the initial label for $k=l$. No ordering of other occurrences or fractional weight distribution is needed. This recovers every input even when base names repeat. Weights are preserved because the singleton and pair multiply to the original triple's monomial, which proves the inequality.
+\end{proof}
+For $a>b>0$, $m_{a,b}$ equals
+\[
+ \sum_{i\ne j}\lambda_i^{a-b}(\lambda_i\lambda_j)^b.
+\]
+Set $k=a-b$ and $l=b$. The unwanted terms of $p_k(\lambda)p_l(\mu)$ have singleton index outside the two paired indices. Their sum is exactly the case-dependent subtraction in Lemma \ref{L:inject}. The symmetric monomials with repeated two parts are $m_{b,b}=p_b(\mu)$, and those with one part are $p_a(\lambda)$. Factoring $r_3^c$ treats all three-part cases. Each coefficient is therefore nonnegative, including arbitrary multiplicities. Induced subgraphs of a clique blow-up are clique blow-ups of the same base graph, proving Theorem \ref{T:alpha}.
+
+\section{From open words to closed traces}
+We now give an alternative derivation of the finite change of basis in \cite[Proposition 20]{V}, without using its infinite-dimensional precursor \cite[Theorem 15]{V}. In particular, the old reachability argument of Proposition 20 will be used before the intertwiner is known, and supplemented by its dual observability argument. The tableau input is Hikita's linear interval tableau formula \cite[Theorem 1.6]{H}. We retain Vailaya's geometric cut and color trace model, and credit the queue and rotation construction to that source.
+
+\begin{theorem}\label{T:circ}
+Hikita's formula for natural unit interval graphs at $q=1$ implies $e$-positivity of all proper circular arc graphs.
+\end{theorem}
+\begin{proof}
+Fix $N\ge1$ and work over the field $F=\Q(x_1,\ldots,x_N)$. Write $e_j$ for the elementary symmetric function in these variables. At level $k$, $0\le k\le N$, use two copies of the space of dimension $(N)_k$ with basis ordered distinct $k$-tuples in $[N]$. In the color system, $M$ appends an absent color $c$ with weight $x_c$, and $D$ forgets the oldest color with weight one. At level zero the vector space is $F$.
+
+In the tableau system regard the tuple as active column indices. Declare all nonpositive positions and the active indices red, the others white. Let $W$ be the starts of white runs and $R$ the starts of finite red runs. Its push at an admissible $y\le N$ (a white-run start) has weight
+\[
+ \phi_y\,y\frac{e_y}{e_{y-1}},\qquad
+ \phi_y=\frac{\prod_{b\in R}(y-b)}{\prod_{a\in W\setminus\{y\}}(y-a)}
+\]
+and the forget operation has weight one. The interlacing of the two starts gives $\phi_y\ge0$. This is Hikita's rule \cite[Definitions 1.1, 1.2 and 1.5]{H}, with row factors allocated to pushes. For comparison with \cite[Definition 14, Section 7]{V}, their $A(y\mid\sigma)$ equals $y\phi_y$ by telescoping along the active runs. If $S_k$ is the diagonal operator with entry
+\[
+ \epsilon(\sigma)=\prod_{a\in\sigma}e_a/e_{a-1},
+\]
+then our tableau generator from level $i$ to $j$ is $S_jXS_i^{-1}$ for the corresponding generator $X$ of Vailaya (restricted to columns in $[N]$). Thus their ratio on the forgotten column moves to the appended column. This gauge is invertible over $F$ and leaves all closed-word traces unchanged. We do not use their change-of-basis theorem to identify either system.
+
+\emph{Open-word identity.} A legal word in pushes and pops from level zero back to zero never leaves the levels $0,\ldots,N$. Number its pushes $1,\ldots,n$. Let $r_j$ be the number of pops before push $j$. The active labels before that push are precisely $r_j+1,\ldots,j-1$. The associated linear graph has edges $ij$ for $r_j<i<j$, the natural unit interval graph for the nondecreasing conjugate Hessenberg function $(r_j)$. The color value is its chromatic symmetric function in $N$ variables. Starting empty in the tableau system, inductively the active labels occupy distinct columns and are precisely the column tops exceeding $r_j$; the append rule only uses a white column. When the first active label is removed, the threshold rises by one, so exactly that column becomes inactive; younger active labels remain on their respective tops. At a white-run start $y>1$ the top of column $y-1$ is active and the top of column $y$, if present, is inactive. Thus the former column has greater height, by standardness, and a new cell in column $y$ is a valid addition, as in Hikita's growability check. Column $1$ may always grow when it is white. The new active label becomes its top without displacing any active label. Hence every nonzero path grows a standard tableau by Hikita's transition probabilities, and each tableau with positive transition weight determines its queue path. Adding a cell to column $y$ lengthens a row from $y-1$ to $y$, so the ratio of factorial and elementary row weights is $ye_y/e_{y-1}$. The factors telescope to $\prod_i(\lambda_i!e_{\lambda_i})$ for final shape $\lambda$. Any path visiting a column $>N$ must end with width $>N$, contributing zero after specializing the full Hikita formula, before any ratio with zero denominator is introduced. For the surviving paths the denominators are nonzero in $F$. Hikita's formula establishes equality of the two scalar values for every such open word.
+
+\emph{Reachability and observability.} At level $k$, span the incoming vectors of genuine words from level zero and the outgoing covectors of genuine words ending at level zero. Both spans in the color system are the full spaces, by induction starting from the empty word at level zero. For $k\ge1$ use Vailaya's \cite[Proposition 20]{V} linear combination of legal loop words
+\[
+ R_k=M_{k-1}D_k-D_{k+1}M_k
+\]
+rotates $(a_1,\ldots,a_k)$ to $(a_2,\ldots,a_k,a_1)$ with weight $x_{a_1}$; all other newly appended colors cancel. The second term is zero at the top level. The operator $R_k^k$ is diagonal with eigenvalue $\prod_i x_{a_i}$, and its powers preserve both spans. For the incoming span, apply $M_{k-1}$ to a coordinate vector at a fixed $(k-1)$-prefix $u$, available by induction. This gives $\sum_{c\notin u}x_c b_{u,c}$; the eigenvalues on its support are $x_c\prod_{a\in u}x_a$, mutually distinct in $F$. Applying powers of $R_k^k$ and Vandermonde interpolation isolates each such basis vector, exactly as in Vailaya's surjectivity proof. For the outgoing span, take a coordinate covector at a fixed $(k-1)$-suffix $v$, available by induction, and precompose with $D_k$. This gives $\sum_{c\notin v} b^*_{c,v}$. Precomposition with powers of $R_k^k$ isolates each covector in the same way. These operations preserve the spans because each loop monomial can be concatenated to a genuine incoming or outgoing word at level $k$. This proves both spanning assertions, including the top and bottom levels. We only separate coordinates with fixed ordered prefix or suffix; the diagonal operator does not distinguish different permutations of an unordered set.
+
+\emph{Finite realization.} At level $k$ choose $(N)_k$ genuine incoming words and the same number of outgoing words forming color bases. Their pairing matrix is invertible. Concatenation and the open-word identity show that the tableau pairing matrix is the same; its chosen incoming/outgoing vectors therefore also form bases. Define $U_k$ from the color space to the tableau space by matching the incoming bases. If $a_i$ and $b_j$ are the chosen incoming and outgoing words, respectively, the matrix $H_{ji}$ has the common scalar value of $a_i$ followed by $b_j$. For an arbitrary incoming word $a$, the coordinates of its vector in the chosen basis are the unique solution of $Hc=(\operatorname{value}(a b_j))_j$ in both systems. Consequently $U_k$ matches every incoming vector, not just the chosen basis. If $X$ is a legal generator from level $k$ to $\ell$, appending it to each incoming word and using this equality gives $U_\ell X_{\rm col}=X_{\rm tab}U_k$ on a spanning set. Thus both systems have equal traces on every closed word, by finite-dimensional conjugacy. This is a graded form of the classical full-rank Hankel realization argument; no general assertion that equality of scalar observations alone implies equality of traces is used.
+
+\emph{Circle.} By Vailaya's cut-circle construction \cite[Lemma 6]{V}, a proper circular arc graph on $n$ vertices is the trace gluing of a marked natural unit interval graph on $n+k$ vertices, with the first and last $k$ vertices forming the matching cliques. Vailaya's color-matrix trace identity \cite[Lemmas 10 and 12]{V} expresses its chromatic symmetric function as the color trace of a closed push-pop word at level $k$. Choose $N\ge n+k$ so the entire word fits in the finite levels. The empty graph is immediate. The equal tableau trace is a Laurent polynomial in the algebraically independent $e_1,\ldots,e_N$ with nonnegative rational coefficients, since every generator has entries of that form. Its value is the symmetric polynomial $X_G$, belonging to $\Q[e_1,\ldots,e_N]$. Independence of the $e_j$ implies that no negative Laurent exponent remains. Positivity in infinitely many variables follows by taking $N$ at least the number of vertices. This proves the theorem using his cut, operators, and reachability device, but without the construction or specialization of his infinite intertwiners.
+\end{proof}
+
+\section*{AI use declaration and scope}
+The theorem statements are established in the public work cited above. The contribution described here is alternative proof machinery: the deterministic marked-pyramid injection with ordinary multivariate variables and the finite realization argument for the queue operators. We do not claim an independent priority for the full Foley--Ho\`ang--Merkel result, or any positivity assertion with a general $q$ parameter. The original private source records contain additional structural arguments for the high-independence branch; those results too are already covered by \cite{PP}. OpenAI language models made substantial contributions to the research and manuscript, including the deterministic marked-pyramid construction and its inversion, the finite word-realization argument, computational checks, comparison with the earlier proofs, and prose and LaTeX preparation. No machine-checked formalization or external peer review of the proofs in this note is asserted.
+
+\begin{thebibliography}{9}\raggedright
+\bibitem{BR} J. Berstel and C. Reutenauer, \emph{Noncommutative Rational Series with Applications}, Encyclopedia of Mathematics and its Applications 137, Cambridge University Press, 2010, Chapter 2.
+\bibitem{CF} P. Cartier and D. Foata, \emph{Probl\`emes combinatoires de commutation et r\'earrangements}, Lecture Notes in Mathematics 85, Springer, 1969.
+\bibitem{FHM} A. M. Foley, C. T. Ho\`ang and O. D. Merkel, \emph{Classes of graphs with $e$-positive chromatic symmetric function}, Electron. J. Combin. \textbf{26} (2019), \#P3.51, DOI 10.37236/8211.
+\bibitem{H} T. Hikita, \emph{A proof of the Stanley--Stembridge conjecture}, arXiv:2410.12758v2 (2025), DOI 10.1090/jams/1090.
+\bibitem{PP} A. Prabha and Y. Pattekar, \emph{Chromatic symmetric functions of claw-free, net-free graphs}, arXiv:2612.37998v1, 22 December 2026.
+\bibitem{V} A. Vailaya, \emph{Proper circular arc graphs are $e$-positive}, arXiv:2609.33124v3, 26 October 2026.
+\end{thebibliography}
+\end{document}

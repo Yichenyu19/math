@@ -1,0 +1,356 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\T}{\mathbb T}
+\newcommand{\F}{\mathbb F}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title[Fixed-step-set random walks on finite abelian groups]{Fixed-step-set random walks on finite abelian groups: a uniform conditional Fourier bound}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\linebreak Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J10, 60B15, 43A25, 20K01}
+\keywords{random random walks, finite abelian groups, mixing time, primitive rows, Fourier analysis}
+\begin{document}
+\begin{abstract}
+Fix $k\ge 2$ and let $r=k-1$. Choose $k$ uniform increments of a finite abelian group $G$, independently or without replacement, and consider the discrete-time walk with their equally weighted step law. The correct nonlazy generation event is that the differences from one increment generate $G$. Conditionally on this event, we prove an expected chi-square bound $C_k|G|m^{-r/2}$ after $m$ steps, uniformly in the group and even when the conditioning is rare. The proof uses the uniform distribution of the primitive character row obtained by precomposition of a random surjection with integer unimodular matrices. We deduce an exact criterion for unconditional total-variation convergence along arbitrary group sequences. We also give a uniform polynomial tail for the conditional mixing time and determine the worst orders of all positive moments, sharp along prime cyclic groups at and above a critical moment. These are quantitative extensions of the fixed-size problem in Hildebrand's survey; the conditional cyclic scale, generation formula, and earlier geometric mixing results are credited explicitly.
+\end{abstract}
+\maketitle
+
+\section{Introduction and statements}
+
+Let $G$ be a finite abelian group written additively, of order $n\ge2$.
+Fix $k\ge2$ and put $r=k-1$. Let $A=(a_1,\ldots,a_k)$ be an ordered tuple of elements of $G$. We consider either independent uniform entries or, for $n\ge k$, a uniformly chosen ordered tuple of distinct elements. Equal weights make the latter equivalent to a uniform $k$-element subset. Put
+\[
+ P_A=\frac1k\sum_{i=1}^k\delta_{a_i},\qquad
+ b_i=a_i-a_k\quad(1\le i\le r),\qquad b_0=0.
+\]
+Write $U$ for the uniform law on $G$ and set
+\[
+ E=\{\langle b_1,\ldots,b_r\rangle=G\}.
+\]
+We write $g_r(G)$ for the probability that $r$ independent uniform elements generate $G$. In particular, $\Prob(E)=g_r(G)$ in the independent scheme.
+For a probability measure $\mu$ on $G$ define
+\[
+ \norm{\mu-U}_{\TV}=\tfrac12\sum_{x\in G}|\mu(x)-1/n|,
+ \qquad
+ \chi^2(\mu,U)=n\sum_{x\in G}|\mu(x)-1/n|^2 .
+\]
+All probabilities and expectations below are over the sampled tuple; the convolution law $P_A^{*m}$ is for a walk started at $0$, given that tuple. Total variation is the same from any starting point.
+
+\begin{theorem}\label{thm:main}
+For each fixed $k\ge2$ there is a constant $C_k<\infty$ such that, if the conditional event $E$ has positive probability, then for every integer $m\ge1$,
+\begin{equation}\label{eq:upper}
+ \E[\chi^2(P_A^{*m},U)\mid E]\le C_k n\,m^{-r/2}
+\end{equation}
+in either sampling scheme. More precisely, for $n>\binom{k}{2}$ the conditional expectation in the distinct scheme is at most
+$(1-\binom{k}{2}/n)^{-1}$ times that in the independent scheme.
+
+There are constants $c_k>0$ and $N_k$ such that for all $n\ge N_k$, all tuples $A$ and $m\ge0$,
+\begin{equation}\label{eq:lower}
+ \norm{P_A^{*m}-U}_{\TV}\ge
+ \tfrac12\exp(-c_k m n^{-2/r}).
+\end{equation}
+If $E$ fails, the stronger lower bound $1/2$ holds at every time.
+\end{theorem}
+
+\begin{corollary}\label{cor:iff}
+For any sequence of finite abelian groups $G$ of orders $n\to\infty$ and integers $m=m(n)\ge0$, in either scheme,
+\[
+ \E\norm{P_A^{*m}-U}_{\TV}\longrightarrow0
+ \quad\Longleftrightarrow\quad
+ \frac{m}{n^{2/r}}\longrightarrow\infty
+ \quad\text{and}\quad g_r(G)\longrightarrow1.
+\]
+If $d_p=\dim_{\F_p}(G/pG)$, then
+\begin{equation}\label{eq:generation}
+ g_r(G)=
+ \begin{cases}
+ \displaystyle\prod_{p\mid n}\prod_{j=0}^{d_p-1}(1-p^{j-r}),
+    &d_p\le r\text{ for all }p\mid n,\\[4pt]
+ 0,&\text{otherwise}.
+ \end{cases}
+\end{equation}
+Thus the second condition is equivalent to eventually $d_p\le r$ for all $p\mid n$ and
+\[
+ \sum_{p\mid n}p^{d_p-1-r}\longrightarrow0.
+\]
+Conditionally on $E$, the expected total variation tends to zero uniformly over all admissible groups if and only if $m/n^{2/r}\to\infty$ along the sequence.
+\end{corollary}
+
+We also quantify variation of the mixing time over the sampled tuples. Define
+\[
+ t_{\mathrm{mix}}=t_{\mathrm{mix}}(A)=
+ \min\{m\ge0:\norm{P_A^{*m}-U}_{\TV}\le1/4\},
+\]
+with $t_{\mathrm{mix}}=\infty$ when the set is empty.
+
+\begin{theorem}\label{thm:moments}
+Assume $\Prob(E)>0$. There are positive constants depending only on $k$ such that on $E$,
+\[
+ c_k n^{2/r}\le t_{\mathrm{mix}}\le C_k n^2.
+\]
+In both sampling schemes, for $u>0$,
+\begin{equation}\label{eq:tail}
+ \Prob(t_{\mathrm{mix}}>u n^{2/r}\mid E)
+ \le \min\{1,C_k u^{-r/2}\}.
+\end{equation}
+If $r=1$, all positive conditional moments of $t_{\mathrm{mix}}$ are of order $n^{2q}$ for fixed moment order $q>0$.
+If $r\ge2$ and $q>0$, then
+\begin{equation}\label{eq:moments}
+ \E[t_{\mathrm{mix}}^q\mid E]\le C_{k,q}
+ \begin{cases}
+ n^{2q/r},&0<q<r/2,\\
+ n\log(n+1),&q=r/2,\\
+ n^{2q-r+1},&q>r/2.
+ \end{cases}
+\end{equation}
+The first case has a matching lower bound uniformly over every admissible group. The other cases have matching lower bounds along $G=\Z/p\Z$ as the prime $p$ tends to infinity, in both schemes. Thus these are sharp worst orders, without asserting a matching moment lower bound for every group when $q\ge r/2$.
+\end{theorem}
+
+\subsection*{Relation to earlier work}
+Hildebrand \cite[Theorem~8, p.~53]{Hil} presents a result of Dou \cite{Dou} for fixed $k>2L+1$ on abelian groups of orders $n=n_1\cdots n_t$, where the $n_i$ are decreasing primes, $t\le L$, and $n_1\le A n_t$ with $A,L$ fixed. Its expected total variation vanishes for uniformly distinct increments when $m/n^{2/(k-1)}\to\infty$.
+Hildebrand asks on pp.~55--56 to relax the restrictions on these groups. McCollum \cite[Theorem~2]{McC} subsequently extended the allowable range, including $k\ge t+2$ and the replacement of the balance restriction by a lower bound $n_t>n^{\varepsilon+1/(k-1)}$ with fixed positive $\varepsilon$ in his stated range. For cyclic groups of arbitrary order, the conditional qualitative mixing scale was already proved by Dai and Hildebrand \cite{DH}, summarized in \cite[Theorem~7]{Hil}; indeed their theorem allows fixed positive unequal weights as well. The lower scale $n^{2/(k-1)}$ is already present in \cite[Theorem~2]{Hil}. Formula \eqref{eq:generation} is classical (see \cite{Pom}); its role here is to characterize when an unconditional nonlazy result is possible.
+
+For fixed generator counts there are also metric limit laws. Marklof and Str\"ombergsson \cite{MS} treat random circulants, and Shapira and Zuck \cite[Theorem~1.2]{SZ} prove distributional limits of normalized diameters under their lattice growth condition for finite abelian groups. Together with the moderate-growth estimates of Diaconis and Saloff-Coste \cite{DS}, geometric results provide access to typical mixing scales for symmetric walks (and appropriate symmetrizations). Hermon and Olesker-Taylor \cite[Theorem~7.1]{HOT} discuss the familiar obstruction to cutoff for a bounded number of generators using the lazy symmetric walk, whereas their main cutoff theorems concern a growing number of generators. Hough \cite[Theorem~1.1, Section~1.2, Lemma~5.1 and Proposition~5.6]{Hough} gives spectral and geometric bounds, and studies the short primitive vectors in random index-$p$ dual lattices and rare slow mixing for symmetric walks on prime cyclic groups. These mechanisms overlap with the prime-order examples below. We do not claim originality for the typical scale wherever those results already imply it, nor for the prime-lattice viewpoint itself.
+
+The quantitative point of \eqref{eq:upper} is a uniform chi-square estimate for the original discrete-time nonlazy model, including every possible conditional generating law in the two sampling schemes, regardless of its probability, with no invariant-factor or prime-size restrictions. Theorems~\ref{thm:main} and \ref{thm:moments} use no equidistribution theorem, and include the finite-size conditional rare tails and their moment transition. The criterion in Corollary~\ref{cor:iff} specifies both the time and the exact algebraic obstruction; an unrestricted unconditional conclusion would be false, for example along groups with a quotient of order two. We consider fixed $k$ and equal weights throughout and make no assertion about a growing number of increments or nonabelian walks.
+
+\section{Conditional primitive character rows}
+
+Translate the increment law:
+\[
+ Q=\frac1k\sum_{i=0}^r\delta_{b_i},
+ \qquad P_A^{*m}=\delta_{ma_k}*Q^{*m}.
+\]
+Translation leaves total variation and chi-square relative to $U$ unchanged. If $H=\langle b_1,\ldots,b_r\rangle$ is proper then $P_A^{*m}$ is supported on $m a_k+H$, giving distance at least $1-|H|/n\ge1/2$. If $E$ holds, the translated walk with law $Q$ is irreducible and aperiodic, since it has a holding step. In the independent scheme the bijection $A\mapsto (a_k,b_1,\ldots,b_r)$ preserves the uniform product law, so the $b_i$ are independent uniform elements.
+
+For a character $\gamma\in\widehat G$ and $b=(b_i)_{i=1}^r$, write $x(\gamma)\in\T^r=(\mathbb R/\Z)^r$ for the vector such that
+$\gamma(b_i)=\exp(2\pi\mathrm{i} x_i(\gamma))$. Equip this torus with the sup distance modulo~$1$; write $\norm{x}_\infty$ for distance to zero, using centered coordinate representatives.
+
+\begin{lemma}\label{lem:primitive}
+Let $r\ge2$, and condition the independent scheme on $E$. For every character $\gamma$ of order $d\ge2$, the row of residues $v\in(\Z/d\Z)^r$ with $x_i(\gamma)=v_i/d$ modulo $1$ is uniform over
+\[
+ \mathcal V_{d,r}=\{(v_1,\ldots,v_r):\gcd(v_1,\ldots,v_r,d)=1\}.
+\]
+Consequently, for every real $h\ge0$,
+\begin{equation}\label{eq:smallbox}
+ \Prob(\norm{x(\gamma)}_\infty\le h\mid E)
+ \le 3^r\zeta(r) h^r,
+\end{equation}
+uniformly in the order of the character and in $G$.
+\end{lemma}
+
+\begin{proof}
+Under the conditioning, the homomorphism $\varphi:\Z^r\to G$ mapping the standard basis to $b_1,\ldots,b_r$ is uniform among surjections. Its law is invariant under precomposition by any $M\in\operatorname{GL}_r(\Z)$. The character maps $G$ onto the group of $d$th roots of unity, so surjectivity forces its image row to lie in $\mathcal V_{d,r}$. Precomposition sends this row to $vM$.
+
+The action on primitive rows is transitive: choose integer lifts of the first $r-1$ entries of a primitive row with at least one nonzero, using a nonzero multiple of $d$ if necessary. Let $g>0$ be their greatest common divisor. The last lift can be chosen as $v_r+jd$ coprime to $g$. For each prime $\ell\mid g$ that divides $d$, primitiveness already ensures $\ell\nmid v_r$. For any other $\ell\mid g$, exclude the single residue of $j$ modulo~$\ell$ that makes this last entry zero. The Chinese remainder theorem permits a simultaneous choice. The resulting integer row is primitive, hence is sent by unimodular integer column operations to the first standard row (by the Euclidean algorithm). Reducing modulo~$d$ proves the claimed transitivity. Invariance then proves uniformity.
+
+The number of primitive rows modulo $d$ is
+\[
+ |\mathcal V_{d,r}|=d^r\prod_{\ell\mid d,\ \ell\ {\rm prime}}(1-\ell^{-r})
+ \ge d^r/\zeta(r).
+\]
+This follows by counting rows not identically zero modulo each prime and using the Chinese remainder theorem. When $hd<1$, only the zero row could be in the centered box, and it is excluded. Otherwise there are at most $(2hd+1)^r\le(3hd)^r$ possible rows in the box (the estimate remains valid if the box covers the torus). Dividing by the preceding cardinality gives \eqref{eq:smallbox}.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+For $\gamma\in\widehat G$, the Fourier coefficient of $Q$ is
+\[
+ \widehat Q(\gamma)=\frac1k\sum_{i=0}^r
+       \exp(2\pi\mathrm{i}x_i),\qquad x_0=0,\quad x=x(\gamma).
+\]
+For centered representatives $x_i$, using the pairs with $x_0$ gives
+\begin{align}
+ 1-|\widehat Q(\gamma)|^2
+ &=\frac2{k^2}\sum_{0\le i<j\le r}
+        (1-\cos(2\pi(x_i-x_j)))\notag\\
+ &\ge \frac2{k^2}\sum_{i=1}^r(1-\cos(2\pi x_i))
+ \ge \frac{16}{k^2}\norm{x(\gamma)}_\infty^2,
+ \label{eq:gap}
+\end{align}
+where the last inequality follows from
+$1-\cos(2\pi t)\ge8t^2$ for $|t|\le1/2$.
+Put $c=16/k^2$. Then $|\widehat Q(\gamma)|^{2m}\le
+\exp(-cm\norm{x(\gamma)}_\infty^2)$. Fourier Parseval gives
+\begin{equation}\label{eq:parseval}
+ \chi^2(Q^{*m},U)=\sum_{\gamma\ne1}|\widehat Q(\gamma)|^{2m}.
+\end{equation}
+
+First assume independent sampling. For $r\ge2$ and a nontrivial character, Tonelli's theorem applied to the identity
+$e^{-cm t^2}=\int_t^\infty 2cm h e^{-cmh^2}\,dh$
+with $t=\norm{x(\gamma)}_\infty$ gives
+\begin{align*}
+ \E[e^{-cm\norm{x(\gamma)}_\infty^2}\mid E]
+ &=\int_0^\infty 2cm h e^{-cmh^2}\\
+ &\quad{}\cdot\Prob(\norm{x(\gamma)}_\infty\le h\mid E)\,dh\\
+ &\le C_k m^{-r/2},
+\end{align*}
+by \eqref{eq:smallbox} and a Gaussian integral. Summing the bound in \eqref{eq:parseval} gives \eqref{eq:upper}.
+
+When $r=1$, the conditioning forces $G$ cyclic and $b_1$ a generator. The character coordinates are exactly $j/n$ modulo~$1$, $0\le j<n$. Hence deterministically on $E$,
+\[
+ \chi^2(Q^{*m},U)\le 2\sum_{j=1}^{\infty}
+       e^{-cm j^2/n^2}
+ \le 2\int_0^\infty e^{-cm t^2/n^2}\,dt
+ \le C_k n m^{-1/2}.
+\]
+There is no need for the primitive-density bound in dimension one.
+
+For distinct sampling, let $D$ be the event that the $k$ original entries are distinct in the independent scheme. It is equivalently the event that all $b_1,\ldots,b_r$ are nonzero and pairwise different. Any equality $b_i=0$ or $b_i=b_j$ can be expressed as the vanishing of one entry after an invertible integer coordinate operation on $b$. Such an operation preserves the independent uniform law and the generated subgroup. Thus the joint probability of this equality and $E$ is $n^{-1}g_{r-1}(G)$, where $g_0(G)=0$ for $n\ge2$. Since
+$g_{r-1}(G)\le g_r(G)$, conditional on $E$ the probability of each equality is at most $1/n$. The union bound gives
+\begin{equation}\label{eq:distinct}
+ \Prob(D\mid E)\ge1-\binom{k}{2}/n.
+\end{equation}
+Conditional expectation of a nonnegative function after further conditioning on $D$ is at most its original conditional expectation divided by $\Prob(D\mid E)$. This proves the asserted comparison when the right side of \eqref{eq:distinct} is positive. For a bound uniform over every finite $n$, use the displayed comparison for $n\ge2\binom{k}{2}+1$. For the finitely many smaller $n$ with $\Prob(D\mid E)>0$, the latter probability is at least $n^{-r}$, by counting admissible difference tuples. Enlarging $C_k$ proves \eqref{eq:upper} in full. Notably, no inverse factor $1/g_r(G)$ is needed.
+
+For the deterministic lower bound, suppose $E$ holds. The map $\gamma\mapsto x(\gamma)$ is an injective homomorphism from $\widehat G$ into $\T^r$. Partition $[0,1)^r$ into $L^r$ boxes of side $1/L$ with $L=\lfloor(n/2)^{1/r}\rfloor$. When $n$ is large $L\ge1$ and $L^r<n$. Two distinct points lie in one box. Their difference is a nonzero subgroup point, say $x(\gamma)$, with $\norm{x(\gamma)}_\infty\le C_r n^{-1/r}$. For this character,
+\[
+ |\widehat Q(\gamma)|\ge\operatorname{Re}\widehat Q(\gamma)
+ \ge 1-C'_k n^{-2/r},
+\]
+using $\cos t\ge1-t^2/2$. For sufficiently large $n$ the subtracted quantity is at most $1/2$. Raising to the $m$th power and using $\log(1-z)\ge-2z$ for $0\le z\le1/2$ yields
+\[
+ \norm{Q^{*m}-U}_{\TV}\ge\tfrac12|\widehat Q(\gamma)|^m
+ \ge\tfrac12\exp(-2C'_k m n^{-2/r}).
+\]
+The first inequality is the character test, since $|\gamma|=1$ and the uniform mean is zero. If $E$ fails, the coset bound applies. This proves \eqref{eq:lower} and completes the proof.
+
+\section{The criterion for convergence}
+
+By Cauchy--Schwarz, $\norm{\mu-U}_{\TV}\le
+\tfrac12\sqrt{\chi^2(\mu,U)}$. Jensen's inequality and
+\eqref{eq:upper} give a conditional expected distance tending to zero whenever $m/n^{2/r}\to\infty$. The deterministic lower bound shows necessity, even conditional on $E$: if the time ratio does not tend to infinity, a subsequence has bounded ratio and a positive lower bound on the distance.
+
+For the independent scheme the unconditional expectation is at least
+$(1-g_r(G))/2$. Conversely it is bounded above by $1-g_r(G)$ plus the conditional bound from \eqref{eq:upper} when $g_r(G)>0$. Thus the two necessary conditions in Corollary~\ref{cor:iff} suffice. The distinct scheme transfers directly because its tuple law is the independent law conditioned on $D$, and the total variation between these laws is $\Prob(D^c)\le\binom{k}{2}/n$. Expected bounded distances therefore differ by $O_k(1/n)$.
+
+For completeness, $G$ is the product of its $p$-primary groups $G_p$. Generation on $G_p$ is equivalent to spanning $G_p/pG_p$: if $H+pG_p=G_p$, then iterating gives $H+p^jG_p=G_p$ for every $j$, and $p^jG_p=0$ for sufficiently large $j$. Thus generation of each component is full rank for a random $d_p$ by $r$ matrix over $\F_p$ with independent uniform entries. If $d_p\le r$, the probability of row independence is $\prod_{j=0}^{d_p-1}(1-p^{j-r})$, obtained by exposing successive rows. It is zero otherwise. Independence across primes proves \eqref{eq:generation}. All factors obey $0<p^{j-r}\le1/2$, so
+\[
+ \sum_{p\mid n}p^{d_p-1-r}
+ \le -\log g_r(G)
+ \le4\sum_{p\mid n}p^{d_p-1-r}
+\]
+when all $d_p\le r$. Here we used comparability of $-\log(1-z)$ and $z$ on $[0,1/2]$, and the geometric sum
+$\sum_{j<d_p}p^{j-r}\le2p^{d_p-1-r}$. This establishes the equivalence and proves Corollary~\ref{cor:iff}.
+
+\section{Rare generating tuples and moments}
+
+On $E$, define
+\[
+ s=\min_{\gamma\ne1}\norm{x(\gamma)}_\infty
+\]
+(the shortest nonzero point of the dual subgroup in the torus metric).
+Every nonzero character has at least one nonzero coordinate with denominator at most its order, which is at most $n$. The pigeonhole argument above gives the other bound, so
+\begin{equation}\label{eq:srange}
+ 1/n\le s\le C_r n^{-1/r}.
+\end{equation}
+The constant in the upper bound can be enlarged for bounded $n$.
+
+\begin{lemma}\label{lem:mixsys}
+For every generating difference tuple,
+\[
+ c_k s^{-2}\le t_{\mathrm{mix}}\le C_k s^{-2}.
+\]
+\end{lemma}
+\begin{proof}
+For a minimizing character, the real-part estimate from the proof of \eqref{eq:lower} gives
+$\norm{Q^{*m}-U}_{\TV}\ge \tfrac12\exp(-C_k m s^2)$ for all $m$ whenever $s$ is sufficiently small. This implies the lower mixing-time bound. When $s$ is bounded below, the same bound with adjusted constant follows from $t_{\mathrm{mix}}\ge1$ for $n\ge2$.
+
+For the upper bound, distinct subgroup points are separated by at least $s$, because their difference is a nonzero point of the same subgroup. The open torus sup balls of radius $s/2$ centered at all points of distance less than $(j+1)s$ from zero are pairwise disjoint and lie within distance $(j+3/2)s$ of zero. Normalized torus volume of each small ball is $s^r$; that of the larger ball is at most $((2j+3)s)^r$, even when it wraps around the torus. Hence the number of frequencies with distance in $[js,(j+1)s)$ is bounded by $(2j+3)^r$ for every $j\ge1$. By \eqref{eq:gap} and \eqref{eq:parseval} we obtain
+\[
+ \chi^2(Q^{*m},U)\le
+ \sum_{j=1}^\infty (2j+3)^r \exp(-c m s^2 j^2).
+\]
+The series is at most $1/4$ for $ms^2\ge C_k$, by taking a fixed sufficiently large $C_k$. Then the total variation is at most $1/4$. Rounding $m$ up to an integer changes the bound only by a constant, since $s\le1/2$.
+\end{proof}
+
+For $r\ge2$, Lemma~\ref{lem:primitive} and the union bound over the $n-1$ nontrivial characters give
+\begin{equation}\label{eq:stail}
+ \Prob(s\le\eta n^{-1/r}\mid E)\le C_k\eta^r
+ \qquad(\eta>0).
+\end{equation}
+In the distinct scheme \eqref{eq:distinct} transfers this upper bound with a uniform constant, as before. From Lemma~\ref{lem:mixsys} and \eqref{eq:stail} we obtain \eqref{eq:tail}; the deterministic estimates follow from \eqref{eq:srange}. In dimension $r=1$, the dual subgroup is the equally spaced set of $n$ points, with $s=1/n$, so all these bounds follow directly with $t_{\mathrm{mix}}$ of order $n^2$.
+
+Let $r\ge2$, and put $T=t_{\mathrm{mix}}/n^{2/r}$. For $q>0$, the identity
+\[
+ \E[T^q\mid E]=q\int_0^\infty u^{q-1}
+                    \Prob(T>u\mid E)\,du
+\]
+combined with \eqref{eq:tail} and $T\le C_k n^{2-2/r}$ bounds the moment by a constant times
+$1+\int_1^{\max(1,C_k n^{2-2/r})}u^{q-r/2-1}\,du$.
+Multiplication by $n^{2q/r}$ yields \eqref{eq:moments}. The lower bound $T\ge c_k$ gives the claimed matching first case.
+
+It remains to prove sharpness for moments at and above $r/2$. Take
+$G=\Z/p\Z$ with $p$ prime. In the independent scheme, conditionally on $E$, the row $(b_1,\ldots,b_r)$ is uniform over nonzero vectors in $\F_p^r$. Its projective line is uniform; the number of lines is
+$(p^r-1)/(p-1)\le C_r p^{r-1}$. The nonzero points of that line are exactly the unscaled nonzero frequency vectors modulo $p$.
+
+Choose integers $R$ with $R_0(r)\le R\le c\sqrt p$, where $0<c<1/2$ is fixed and $R_0(r)$ is sufficiently large. There are at least $c_rR^r$ positive primitive integer rows in $\{1,\ldots,R\}^r$. Indeed the number of nonprimitive ones is at most
+$R^r\sum_{d=2}^\infty d^{-r}$, and the sum is strictly less than one for $r\ge2$. Distinct positive primitive rows give distinct projective lines modulo $p$: equality of lines forces all $2$ by $2$ determinants to be zero modulo $p$. Their absolute values are less than $p$, so they vanish as integers, and rational proportionality of positive primitive integer rows implies equality.
+
+In the distinct scheme, the projective lines allowed by $D$ are exactly those with every coordinate nonzero and no two equal. All allowed lines remain equiprobable since each has $p-1$ nonzero vectors, all allowed. Among the primitive rows counted above, at most $\binom{r}{2}R^{r-1}$ have an equal-coordinate pair and no rows have a zero coordinate modulo $p$. Choosing $R_0(r)$ sufficiently large leaves a positive constant times $R^r$ allowed lines. In either scheme incidence of the sampled line with one of the counted rows gives $s\le R/p$ and thus
+\begin{equation}\label{eq:slower}
+ \Prob(s\le R/p\mid E)\ge c_rR^r/p^{r-1}.
+\end{equation}
+By the floor choice $R=\lfloor a p^{1-1/r}u^{-1/2}\rfloor$ with a sufficiently small positive constant $a$, Lemma~\ref{lem:mixsys} and \eqref{eq:slower} give
+\[
+ \Prob(T>u\mid E)\ge c'_r u^{-r/2},
+ \qquad
+ C'_r p^{1-2/r}\le u\le c'_r p^{2-2/r}.
+\]
+The endpoints may be adjusted by fixed factors to ensure the required bounds on $R$; the floor is then at least half its unfloored value. At the moment $q=r/2$, the integral of $u^{-1}$ over this range is of order $\log p$. For $q>r/2$, the integral of $u^{q-r/2-1}$ over the upper half of the range is of order $p^{(2-2/r)(q-r/2)}$. Multiplication by $p^{2q/r}$ proves respectively the lower bounds of order $p\log p$ and $p^{2q-r+1}$.
+This completes Theorem~\ref{thm:moments}.
+
+\begin{remark}
+For example, $k=3$ has typical conditional scale $n$, but the maximum possible order of the conditional mean over sequences of groups is $n\log n$, attained along prime cyclic orders. For $k\ge4$ the conditional mean always has order $n^{2/(k-1)}$. Moment estimates concern the quenched mixing time as a random variable of the tuple, whereas Theorem~\ref{thm:main} estimates the expectation of a distance at a prescribed time.
+\end{remark}
+
+\section*{AI assistance declaration}
+Generative AI contributed substantially to the development of the mathematical research notes and proofs, including the surjection-invariance argument, primitive-row estimate, deterministic Fourier test, distinct-sampling conditioning, and projective-line moment examples. AI was also used to check the proof, identify and assess earlier results, and prepare and verify the present \LaTeX\ manuscript. This is an AI-assisted research candidate that has undergone internal AI-assisted mathematical checking; it has not been independently refereed or formally verified. The named author should review the manuscript and take responsibility for its content before any submission.
+
+\begin{thebibliography}{99}
+\bibitem{DH} J.~Dai and M.~Hildebrand,
+Random random walks on the integers mod $n$,
+\emph{Statist.\ Probab.\ Lett.} \textbf{35} (1997), 371--379.
+\href{https://doi.org/10.1016/S0167-7152(97)00035-7}{doi:10.1016/S0167-7152(97)00035-7}.
+\bibitem{DS} P.~Diaconis and L.~Saloff-Coste,
+Moderate growth and random walk on finite groups,
+\emph{Geom.\ Funct.\ Anal.} \textbf{4} (1994), 1--36.
+\bibitem{Dou} C.~Dou, \emph{Studies of random walks on groups and random graphs},
+Ph.D. thesis, Massachusetts Institute of Technology, 1992.
+\bibitem{HOT} J.~Hermon and S.~Olesker-Taylor,
+Cutoff for almost all random walks on Abelian groups,
+\emph{J.\ Eur.\ Math.\ Soc.} \textbf{28} (2026), 1913--1977.
+\href{https://doi.org/10.4171/JEMS/1743}{doi:10.4171/JEMS/1743}.
+\bibitem{Hil} M.~Hildebrand,
+A survey of results on random random walks on finite groups,
+\emph{Probab.\ Surv.} \textbf{2} (2005), 33--63.
+\href{https://doi.org/10.1214/154957805100000087}{doi:10.1214/154957805100000087}.
+\bibitem{Hough} R.~Hough,
+Mixing and cut-off in cycle walks,
+\emph{Electron.\ J.\ Probab.} \textbf{22} (2017), paper 90, 49 pp.
+\href{https://doi.org/10.1214/17-EJP108}{doi:10.1214/17-EJP108}.
+\bibitem{MS} J.~Marklof and A.~Str\"ombergsson,
+Diameters of random circulant graphs,
+\emph{Combinatorica} \textbf{33} (2013), 429--466.
+\bibitem{McC} J.~McCollum,
+Extension of a random walk on finite Abelian groups,
+\emph{Int.\ J.\ Pure Appl.\ Math.} \textbf{54} (2009), 265--277.
+\bibitem{Pom} C.~Pomerance,
+The expected number of random elements to generate a finite abelian group,
+\emph{Period.\ Math.\ Hungar.} \textbf{43} (2001), 191--198.
+\bibitem{SZ} U.~Shapira and R.~Zuck,
+Asymptotic metric behavior of random Cayley graphs of finite abelian groups,
+\emph{Combinatorica} \textbf{39} (2019), 1133--1148.
+\href{https://doi.org/10.1007/s00493-017-3672-2}{doi:10.1007/s00493-017-3672-2}.
+\end{thebibliography}
+\end{document}

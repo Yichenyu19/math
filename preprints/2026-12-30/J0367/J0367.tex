@@ -1,0 +1,347 @@
+\documentclass[10pt]{amsart}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Inn}{\operatorname{Inn}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Lie}{\operatorname{Lie}}
+\newcommand{\GR}{\operatorname{GR}}
+\newcommand{\Nil}{\operatorname{Nil}}
+\newcommand{\rexp}{R_{\mathrm{exp}}}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\len}[2]{\lvert #1\rvert_{#2}}
+\newcommand{\clen}[1]{\lVert #1\rVert_{\mathrm{conj}}}
+\begin{document}
+\title[Growth rates on Lie-group lattices]{Algebraic growth rates for ambient automorphisms of Lie-group lattices}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{22E40, 20F69, 22E25}
+\keywords{Automorphism growth, Lie group, lattice, nilshadow, exponential radical, Bowen's notebook}
+\begin{abstract}
+Let a Lie automorphism of a connected real Lie group preserve a lattice $\Gamma$ of finite covolume. The exponential rate of lengths of iterated images of generators of $\Gamma$, in the intrinsic lattice word metric, is an algebraic integer. More precisely, either these lengths are polynomially bounded, or for some algebraic integer $\lambda>1$ and integer $p\geq0$ they have maximum of order $n^p\lambda^n$. In the latter case a single lattice element has conjugacy length of the same order under iteration, and so does the simultaneous conjugacy-minimized generator maximum. We include arbitrarily distorted nonuniform lattices and groups with finite component group. The proof combines the nilshadow of the polynomial-growth quotient, correction by the actual central deck group, and a logarithmic compression estimate in a subgroup in which the lifted lattice is uniform. This addresses Problem 141 of Bowen's notebook in the connected real Lie-group setting.
+\end{abstract}
+\maketitle
+
+\section{Statement and scope}
+
+Let $\Gamma$ be a finitely generated group, let $\phi\in\operatorname{Aut}(\Gamma)$, and choose a finite symmetric generating set $X$. Define
+\[
+ a_n=\max_{x\in X}\len{\phi^n(x)}{\Gamma},\qquad
+ b_n=\min_{u\in\Gamma}\max_{x\in X}
+                \len{u\phi^n(x)u^{-1}}{\Gamma},
+\]
+where the length is the word length for $X$. For $g\in\Gamma$ set
+\[
+ \clen{g}=\min_{u\in\Gamma}\len{ugu^{-1}}{\Gamma}.
+\]
+The ordinary Bowen growth rate is $\GR(\phi)=\lim_{n\to\infty}a_n^{1/n}$ for a nontrivial group. The limit exists by submultiplicativity; changing the finite generating set changes $a_n$ by bounded multiplicative factors. We use $\asymp$ for two-sided estimates by positive constants independent of $n$.
+
+\begin{theorem}\label{main}
+Let $G$ be a real Lie group with finitely many connected components, let $\Gamma$ be a lattice in $G$, and let $\alpha$ be a Lie-group automorphism satisfying $\alpha(\Gamma)=\Gamma$. Put $\phi=\alpha|_\Gamma$. Then either
+\begin{enumerate}
+\item $a_n=O((1+n)^q)$ for some $q\geq0$; or
+\item there are a real algebraic integer $\lambda>1$, an integer $p\geq0$, and a single $f\in\Gamma$ such that
+\[
+ a_n\asymp b_n\asymp\clen{\phi^n(f)}
+             \asymp (1+n)^p\lambda^n .
+\]
+\end{enumerate}
+In particular, $\GR(\phi)$ is an algebraic integer (equal to $1$ in the first case when $\Gamma$ is nontrivial). In the second case $\lambda$ is in fact an algebraic unit.
+\end{theorem}
+
+Problem 140 in Bowen's notebook starts with a map of a homogeneous space $G/\Gamma$ induced by an automorphism of $G$. Problem 141, in that setting, asks whether the growth rate on $\Gamma$ is algebraic \cite{Notebook}. We take growth rate in the word-length sense just specified. The transcription does not impose connectedness or compactness explicitly. Theorem~\ref{main} gives the affirmative answer for the indicated class of real Lie groups, without requiring $G/\Gamma$ to be compact. Our result neither concerns arbitrary discrete groups nor answers the entropy questions in Problem 140. It also differs from the question on abstract solvable-group automorphisms in Problem 143. For a non-simply connected ambient group, the lattice need not be the fundamental group of the quotient, so the statement specifically concerns the action on $\Gamma$.
+
+The nilpotent-group growth-rate formula was proved by Koberda \cite{Koberda} for automorphisms and by Fel'shtyn, Jo and Lee \cite{FJL} for endomorphisms; the latter also establishes algebraicity and discusses the separate Sol case in its earlier version. Bowen's broader question on growth-rate algebraicity appears in \cite{Bowen78}. The point here is the general ambient-preserving lattice action. The new ingredients relative to those special cases are the treatment of semisimple factors and central quotients, and the intrinsic word estimates for nonuniform lattices.
+
+We use compact word lengths on compactly generated Lie groups, choosing symmetric compact generating neighborhoods; any two such lengths are equivalent up to multiplicative and additive constants. A closed cocompact compactly generated subgroup has a comparable intrinsic length on its elements. Compact normal kernels likewise do not change length estimates for arbitrary elements. We also use the nilpotent word-gauge estimate \cite[Lemma II.1]{Guivarch}: in a simply connected nilpotent Lie group $N$ of class $r$, fix a linear splitting $\Lie(N)=\bigoplus_{j=1}^r V_j$ of its lower central filtration. Then
+\begin{equation}\label{gauge}
+ 1+\len{\exp(\sum_j X_j)}{N}
+ \asymp 1+\sum_{j=1}^r\norm{X_j}^{1/j},
+ \qquad X_j\in V_j .
+\end{equation}
+In particular logarithmic coordinates of a word of length $l$ are bounded by a fixed polynomial in $1+l$.
+
+\section{The covering group and arithmetic}
+
+First suppose $G$ is connected. Write $\pi:H\to G$ for its simply connected cover, $\Pi=\ker\pi$, and $\Lambda=\pi^{-1}(\Gamma)$. The deck group $\Pi$ is discrete, central and finitely generated abelian (the fundamental group of a connected Lie group is finitely generated). The natural map $H/\Lambda\to G/\Gamma$ is an isomorphism of homogeneous spaces, so $\Lambda$ is a lattice. The automorphism of $G$ lifts to a Lie automorphism $D$ of $H$ preserving $\Pi$ and $\Lambda$.
+
+Let $A$ and $F$ be the connected solvable radical and nilradical of $H$. By the simply connected Levi decomposition (see \cite{Rag}),
+\[
+ H=A\rtimes(S_c\times S),\qquad A_m=A\rtimes S_c ,
+\]
+where $S_c$ is compact semisimple and $S$ is simply connected semisimple with no compact simple factors. The groups $A,F$ are simply connected; $F$ is nilpotent; $A_m$ is the connected amenable radical. All three radical subgroups are characteristic. Let $C$ be the largest connected compact semisimple normal subgroup of $H$. It is characteristic, and $F C=F\times C$. Indeed the two normal factors intersect trivially and commute.
+
+By Geng \cite[Corollary 1.4]{Geng}, both $FC$ and $A_m$ are lattice-hereditary. As recalled in Gelander--Slutsky \cite[Corollary 1.6 and Lemma 2.1]{GS}, lattices in connected Lie groups are finitely generated; lattices in connected amenable Lie groups are uniform. In particular $\Lambda\cap FC$ and $\Lambda\cap A_m$ are uniform lattices in those groups. Projection along the compact factor $C$ gives a uniform lattice $\Delta$ in $F$:
+\begin{equation}\label{delta}
+ \Delta=\operatorname{pr}_F(\Lambda\cap FC).
+\end{equation}
+Discreteness follows because inverse images of compact subsets of $F$ under this projection are compact in $FC$. Cocompactness follows by projecting a compact fundamental covering set. Since $F,C$ are characteristic, $D$ acts on $\Delta$ by an automorphism. The isolated lower central series of $\Delta$ furnishes lattices on the successive real lower central Lie-algebra quotients of $F$. Consequently all eigenvalues of $dD|_{\Lie(F)}$ are algebraic units: the diagonal blocks of this filtration are integer unimodular matrices in lattice bases. Also $\log\Delta$ spans $\Lie(F)$ over $\R$, by the Malcev lattice construction. For each $\delta\in\Delta$ fix, when needed, a lift $\delta c\in\Lambda\cap FC$.
+
+The exponential radical $J=\rexp H$ is closed, connected, characteristic and contained in $F$. De Cornulier \cite[Definition 6.3 and Theorem 6.5]{Cornulier} gives
+\begin{equation}\label{jformula}
+ J=\rexp(A)[S,A],\qquad
+ \len{j}{H}\leq C\log(2+\len{j}{J})\quad(j\in J),
+\end{equation}
+and $H/J$ is locally a direct product of a semisimple group and a group of polynomial growth. Since $H/J$ is simply connected and $[S,A]\subseteq J$, this is the global product
+\[
+ H/J=S\times P,\qquad P=A_m/J.
+\]
+The two factors are characteristic (the noncompact simple ideals and their Lie centralizer). In particular the induced $D$ splits on this quotient. Let $B$ be the maximal compact normal subgroup of $P$, and write $P_*=P/B$. It has polynomial growth and no nontrivial compact normal subgroup.
+
+\section{The metric and central correction representation}
+
+We first record two estimates for automorphisms on the cover, valid independently of whether $\Lambda$ is uniform in $H$.
+
+\begin{lemma}\label{matrix}
+There is a continuous representation $M:H\to\operatorname{GL}(d,\C)$ faithful and unipotent on $F$, with the following properties. Put
+\[m(h)=\max\bigl(1,\norm{M(h)},\norm{M(h)^{-1}}\bigr).\]
+\begin{enumerate}
+\item If $\pi_1,\ldots,\pi_t$ are fixed central elements of $H$, then
+\[
+ m(\pi_1^{k_1}\cdots\pi_t^{k_t})
+     \leq C(1+|k_1|+\cdots+|k_t|)^C.
+\]
+\item Uniformly in $h\in H$,
+\[
+ 1+\len{h}{H}\asymp
+   1+\len{hJ}{H/J}+\log m(h).
+\]
+\item After replacing $D$ by a fixed positive power, for every fixed $h\in H$ there is $C_h$ with
+\[
+ \log m(D^nh)\leq C_h(1+n).
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Use the characteristic-zero Ado--Iwasawa theorem with the Hochschild extra \cite{Barnes}: the faithful Lie-algebra representation can be chosen to map every adjoint-nilpotent element to a nilpotent matrix. The adjoint of an element of the nilradical is nilpotent. Integrate on $H$ and complexify if necessary. On the simply connected nilpotent $F$ the integrated representation is faithful and unipotent, since its matrix logarithm recovers the Lie-algebra representation, which is injective.
+
+Decompose this finite-dimensional complex representation into indecomposable invariant summands. On a block of dimension $d_0$, replace the matrix $M_0(h)$ by
+\[
+ |\det M_0(h)|^{-1/d_0}M_0(h).
+\]
+This remains a representation, unchanged on $F$. A central element commutes with the entire representation; distinct generalized eigenspaces would give a nontrivial direct sum of invariant submodules. Thus it has a single eigenvalue on each original block, and after normalization that eigenvalue has modulus one. Each fixed central element and its inverse then have polynomial power bounds, by Jordan form. Submultiplicativity proves (1).
+
+For (2), the right-hand side is bounded by a constant times the left, by boundedness on compact generators. Conversely lift a shortest quotient word for $hJ$ to an element $y$ of length $l=O(1+\len{hJ}{H/J})$ using compact lifts. For $j=hy^{-1}\in J$ we have $m(j)\leq m(h) C^l$. The finite polynomial matrix logarithm of $M(j)$ recovers $\log_F j$ through a fixed linear inverse to the differential on its image. In particular
+\[
+ \log(2+\len{j}{J})
+       \leq C(1+\log m(h)+l).
+\]
+Here the intrinsic length in $J$ is bounded above by a constant times $1+\norm{\log_F j}$, by subdivision of its exponential path. The compression in \eqref{jformula} and $h=jy$ prove (2).
+
+For (3), the complex weights of the adjoint representation of the solvable Lie algebra $\Lie(A)$ have common kernel $\Lie(F)$, by Lie's theorem and Engel's theorem. An automorphism permutes this finite family of weights. A power of $D$ therefore acts as the identity on $A/F$ (the connected quotient has identity differential). For each fixed $a\in A$, put $f=D(a)a^{-1}\in F$. The iterate $D^n(a)$ is the product $D^{n-1}(f)\cdots D(f)f a$. In a common triangularization of $M(F)$ its factors have form $I+N_i$ with $N_i$ strictly upper triangular and $\norm{N_i}\leq\exp(O(1+i))$: this follows by applying a fixed linear iterate to $\log_F f$ and then the finite matrix exponential. In the product expansion at most $d-1$ of these strictly upper triangular matrices can occur in a nonzero term. There are only polynomially many choices of them, so both the product norm and inverse norm are at most exponential in $n$.
+
+The Levi--Malcev conjugacy theorem permits writing $D=\Inn(u)D_0$ for $u\in F$, where $D_0$ preserves a chosen Levi factor. The conjugacy can be taken by the nilradical. After first powering $D$ to induce an inner automorphism on the semisimple quotient $H/A$ (its outer group is finite), $D_0$ acts on the Levi factor by conjugation by a fixed element $s$ of that factor. The inner cocycle $uD_0(u)\cdots D_0^{n-1}(u)$ has the same triangular estimate. For a fixed Levi input $x$, $M(s^n x s^{-n})$ and its inverse are bounded exponentially in $n$. The genuine semidirect product Levi decomposition combines the solvable and Levi inputs. The determinant normalization has left the unipotent restrictions unchanged and all bounds on fixed matrices valid. This yields (3).
+\end{proof}
+
+For later use only (1) and (3) and the polynomial logarithm recovery are essential; the full comparison in (2) already suffices for ambient upper bounds in the uniform setting.
+
+\section{The polynomial nilshadow and its arithmetic first layer}
+
+Use the real algebraic hull theorem of Losert \cite[Theorems 2--3, Proposition 3.8 and Remark 4.11]{Losert}. The group $P_*$ embeds as a closed uniform subgroup in
+\[
+ E=U\rtimes K
+\]
+with $U$ simply connected nilpotent, $K$ compact acting faithfully on $U$, and $P_*$ Zariski dense in the real algebraic model. Moreover $P_*\cap U=\Nil(P_*)$ and $U=\Nil(E)$ (here the non-connected nilradical), so $U$ is characteristic. The induced automorphism of $P_*$ extends uniquely to $T\in\operatorname{Aut}(E)$: apply the functoriality in Theorem 3 to the original embedding and its composition with the automorphism. Let $W$ denote the image of $F$ under $H\to P_*\subset E$. It is a connected nilpotent normal subgroup of $P_*$, hence lies in $U$. It is closed and algebraic there, since logarithm identifies connected subgroups with Lie subalgebras in a real unipotent group. Its algebraic normalizer contains $P_*$ and is therefore all of $E$. Also $W$ is $T$-invariant. The compact normal subgroup $C$ from Section 2 has trivial image in $P_*$.
+
+\begin{lemma}\label{hull}
+The quotient $E/W$ is $(U/W)\times K$, with $U/W$ a real vector group. The induced $T$ acts identically on $U/W$ after the power in Lemma~\ref{matrix}. In particular if $W_1$ is any $T$-invariant central connected subgroup of $U$, in the first layer
+\[
+ V=(U/W_1)_{\rm ab}
+\]
+all generalized eigenspaces with eigenvalues of modulus greater than one lie in the image of $\Lie(F)$. Every such eigenvalue is an algebraic unit.
+\end{lemma}
+
+\begin{proof}
+Chevalley's inclusion $[\Lie(H),\Lie(A)]\subseteq\Lie(F)$ (see \cite[Theorem 2.3]{Geng}) implies that $P_*/W$ is a quotient of a direct product of a vector group $A/F$ and the compact group $S_c$. Its connected center $Z$ is cocompact: it contains the image of the vector factor, so the quotient is a continuous image of a compact group. The embedded $P_*/W$ is closed, cocompact and Zariski dense in $E/W$. Here the quotient by the normal unipotent algebraic subgroup $W$ is again a real algebraic semidirect product, with unipotent radical $U/W$. Let $Z_{\rm alg}$ denote the real Zariski closure of $Z$ in that group. Since $Z$ commutes with the Zariski-dense subgroup, $Z_{\rm alg}$ is central; it is closed and cocompact. Its projection to the compact algebraic group $K$ is a semialgebraic subgroup and hence closed. Thus $(U/W) Z_{\rm alg}$ is closed and
+\[
+ (U/W)/\bigl((U/W)\cap Z_{\rm alg}\bigr)
+\]
+is compact. An algebraic subgroup of a real unipotent group is connected, and a proper connected subgroup of a simply connected nilpotent Lie group cannot be cocompact. Hence $U/W$ lies in $Z_{\rm alg}$ and is central, giving the product assertion and its abelian nature.
+
+The compact factor has zero projection to the vector factor in this quotient. Since the vector projection of $P_*/W$ spans $U/W$ by cocompactness, since $S_c$ has zero vector projection, and since $D$ fixes $A/F$, the induced $T$ fixes $U/W$ pointwise. Now divide $U$ by $W_1$ and abelianize. The quotient of $V$ by the image of $W$ is a quotient of $U/W$, with identity induced action. Thus in the complexification every expanding generalized eigenspace lies in the image of $W$. The latter is a $D$-equivariant linear image of $\Lie(F)$, whose eigenvalues are algebraic units by \eqref{delta}. This proves the lemma, including the case where $W_1$ is not contained in $W$.
+\end{proof}
+
+\section{The actual deck group}
+
+The image of $\Pi$ in $S\times E$ lies in $Z(S)\times Z(E)$. For the second factor this follows by Zariski density of $P_*$. Furthermore $Z(E)\subset U$. Indeed a compact automorphism of $U$ trivial on its first layer is unipotent on $\Lie(U)$ by the bracket-generated lower central grades, and hence is the identity. It follows from the faithful compact action that the $K$-coordinate of a central element, whose action on $U$ must be inner, is trivial.
+
+Put
+\[
+ \Pi_0=\ker(\Pi\longrightarrow Z(S)),\qquad
+ W_0=\exp\bigl(\operatorname{span}_{\R}\log
+                           (\operatorname{im}_U\Pi_0)\bigr),
+\]
+and $U'=U/W_0$, $E'=U'\rtimes K$. The subgroup $W_0$ is central, closed, connected and $T$-invariant. Importantly, we do not assume the image of $\Pi_0$ in $U$ is discrete. Choose finitely many $\delta_1,\ldots,\delta_t\in\Pi_0$ whose projected logarithms form a basis of $\Lie(W_0)$. Any $w\in W_0$ can be corrected to a bounded subset by the images of a product $\prod_i\delta_i^{k_i}$ where $\sum_i |k_i|\leq C(1+\norm{\log w})$, by rounding in this basis. The central correction is by actual deck elements.
+
+\begin{lemma}\label{correction}
+For any fixed $h\in H$, write the polynomial coordinate of $D^nh$ in $E$ as $u_n k_n$, and let $l_n=1+\len{u_nW_0}{U'}$. After the power used above there are $\eta_n\in\Pi_0$ such that
+\begin{align}
+ \len{\operatorname{pr}_{P}(D^nh\,\eta_n)}{P}&=O_h(l_n),\label{corP}\\
+ \log m(D^nh\,\eta_n)&=O_h(1+n).\label{corM}
+\end{align}
+In particular $1+\len{\pi(D^nh)}{G}=O_h(1+n+l_n)$.
+\end{lemma}
+
+\begin{proof}
+Conjugacy of maximal compact subgroups in $U\rtimes K$ permits writing $T=\Inn(c)(L,\sigma)$, with $c\in U$, $L\in\operatorname{Aut}(U)$ and $\sigma\in\operatorname{Aut}(K)$, where $(L,\sigma)$ preserves the semidirect factors. This uses that maximal compact subgroups are conjugate and that conjugation by the compact coordinate already preserves $K$. Its iterates have inner cocycle $cL(c)\cdots L^{n-1}(c)$. The logarithms of this cocycle grow at most exponentially in $n$: represent $U$ faithfully by unipotent triangular matrices, and use the bounded number of surviving upper triangular factors in each product term, as in Lemma~\ref{matrix}. The same conclusion holds for $L^n(u)$ for any fixed $u$, and conjugation by $K$ is bounded on $\Lie(U)$. Hence $\norm{\log u_n}\leq\exp(O_h(1+n))$ and $l_n\leq\exp(O_h(1+n))$.
+
+Lift a shortest compact-generator word in $U'$ for $u_nW_0$ to $z_n\in U$ of length $O(l_n)$; the logarithmic coordinates of $z_n$ are polynomially bounded in $l_n$ by \eqref{gauge}. Then $u_nz_n^{-1}=w_n\in W_0$ has $\norm{\log w_n}\leq\exp(O_h(1+n))$, by BCH. Correct $w_n$ to a bounded subset of $U$ by $\eta_n=\prod\delta_i^{k_i}$ with $\sum_i|k_i|\leq\exp(O_h(1+n))$. The resulting $E$-length of the polynomial coordinate is $O(l_n)$. As $P_*$ is uniform in $E$, and $P\to P_*$ has compact kernel, this proves \eqref{corP}. Estimate \eqref{corM} follows from the polynomial deck bound and the fixed-input bound in Lemma~\ref{matrix}. The $S$-coordinate is unchanged by $\eta_n$ and has length $O_h(1+n)$, since the induced automorphism of $S$ has an inner power. Lemma~\ref{matrix}(2), followed by projection to $G$, gives the last assertion.
+\end{proof}
+
+We also need a lower bound that is unaffected by conjugation, including conjugation by elements of $G$ which might not belong to the lattice. Define $V'=U'_{\rm ab}$ as a real vector space with a $K$-invariant norm, and denote the induced automorphism by $D_1$.
+
+\begin{lemma}\label{lower}
+For $h=f c$ with $f\in F$, $c\in C$, write $v$ for its vector projection to $V'$. Uniformly over $g\in G$ and $n\geq0$,
+\[
+ \norm{D_1^n v}\leq C\bigl(1+
+                      \len{g\pi(D^nh)g^{-1}}{G}\bigr).
+\]
+\end{lemma}
+
+\begin{proof}
+Lift $g$ to $H$. A word of length $m$ for $g\pi(D^nh)g^{-1}$ in $G$ lifts to a word of length $O(1+m)$ in $H$ (choose a compact lift of the compact generating neighborhood). This word differs from the conjugate in $H$ by a deck element $\delta\in\Pi$. The $S$-coordinate of the conjugate is the identity, because $D$ preserves $FC$. Consequently the projection of $\delta$ in $Z(S)$ has $S$-length $O(1+m)$.
+
+The center of the simply connected semisimple $S$ is finitely generated abelian and undistorted. To see the length statement, take the adjoint quotient of $S$, use its Iwasawa decomposition, and take the inverse image of its simply connected $AN$ subgroup. The inverse image is a closed cocompact subgroup isomorphic to $AN\times Z(S)$ (the simply connected $AN$ lifts and intersects the central kernel trivially). The compact-word comparison and the direct product give the asserted undistortion; each subgroup of the finitely generated abelian center has comparable intrinsic length. Choose fixed deck lifts of a finite generating set of the image of $\Pi$ in $Z(S)$. Multiplying the lifted word by $O(1+m)$ of these deck generators removes the $S$-coordinate of $\delta$, leaving a deck element in $\Pi_0$. This correction has $H$-length $O(1+m)$.
+
+Now project to $E'$. The remaining $\Pi_0$ vanishes by construction. The corrected lift equals the image of the actual $H$-conjugate there. The projected vector in $V'$ is that of $D^nh$ acted on by an element of $K$, and so has norm $\norm{D_1^n v}$. The map from $U'\rtimes K$ to the isometric affine group of $V'$ has bounded translation coordinate on a compact generating neighborhood; the vector norm of any element is therefore bounded by its length times a fixed constant, by the triangle inequality and the isometric compact action. This proves the result using the $O(1+m)$ bound on the corrected lift.
+\end{proof}
+
+\section{Sharp iteration estimates}
+
+\begin{lemma}\label{growth}
+Suppose $\lambda_0=\rho(D_1)>1$, where $\rho$ denotes spectral radius, and let $p$ be the maximal Jordan block size minus one for eigenvalues of modulus $\lambda_0$. For every fixed $x\in E'$,
+\[
+ \len{(T')^n x}{E'}=O_x((1+n)^p\lambda_0^n),
+\]
+where $T'$ is the induced automorphism. If $\rho(D_1)\leq1$ or $U'$ is trivial, these lengths are bounded by a polynomial whose exponent can be chosen independently of $x$.
+\end{lemma}
+
+\begin{proof}
+For an automorphism of $U'$ with first-layer action $D_1$, use a linear splitting of the lower central series. On grade $j$ the bracket map from $(V')^{\otimes j}$ is onto and equivariant. The powers of the diagonal grade-$j$ block have norm $O((1+n)^{jp}\lambda_0^{jn})$. In a corresponding block lower triangular matrix for the Lie-algebra automorphism, the higher grade $j$ only receives contributions from smaller weights $i<j$. Inducting on $j$, convolution of the diagonal grade-$j$ power bound with the previously bounded inputs involves sums bounded by
+\[
+ C\sum_{i<j}\sum_{k=0}^{n-1}
+       (1+n-1-k)^{jp}\lambda_0^{j(n-1-k)}
+       (1+k)^{ip}\lambda_0^{ik}
+ \leq C'(1+n)^{jp}\lambda_0^{jn}.
+\]
+The geometric decay $\lambda_0^{-(j-i)k}$ pays for the polynomial in $k$. The gauge in \eqref{gauge} gives the asserted order in $U'$. If the spectral radius is at most one, all the diagonal bounds are polynomial, and the finitely many convolution steps stay polynomial.
+
+Write $T'=\Inn(c')(L',\sigma)$ by passing the decomposition of $T$ to $E'$. Both $T'|_{U'}$ and $L'$ induce $D_1$ on the first layer. The conjugating cocycle has length bounded by $\sum_{k<n}\len{(L')^k c'}{U'}$, still of order $O((1+n)^p\lambda_0^n)$ in the exponential case, or polynomial otherwise. The middle compact coordinate stays bounded, and $L'$ has the same bounds on the unipotent coordinate. This proves the estimate for all $x\in E'$.
+\end{proof}
+
+In the exponential case, Lemma~\ref{hull} with $W_1=W_0$ implies that the entire generalized eigenspace of each maximal-modulus eigenvalue of $D_1$ lies in the image of $\Lie(F)$. Since $\log\Delta$ spans that Lie algebra, some $\log f_0$ for $f_0\in\Delta$ has nonzero highest coordinate in a maximal Jordan block. Choose a representative $h_0=f_0c_0\in\Lambda\cap FC$. Its $V'$ coordinate $v_0$ then satisfies
+\[
+ \norm{D_1^n v_0}\geq c(1+n)^p\lambda_0^n
+\]
+for all sufficiently large $n$, by the Jordan formula applied in one complex block. The compact factor $C$ projects trivially. By Lemma~\ref{lower}, $\pi(h_0)\neq1$ and every $G$-conjugate of $\pi(D^nh_0)$ has ambient length at least of this order for large $n$. Inclusion of the finitely generated lattice in the ambient compact word metric is Lipschitz for any finite generating set, so the same lower holds in the intrinsic lattice word metric, whether or not the lattice is uniform.
+
+The eigenvalue of modulus $\lambda_0$ just used is an algebraic unit by Lemma~\ref{hull}; its complex conjugate is also one. Their product is the square of $\lambda_0$. Since both square roots of an algebraic unit are algebraic units, $\lambda_0$ is an algebraic unit. If $\Gamma$ is uniform, Lemmas~\ref{correction} and \ref{growth} immediately provide the matching upper on intrinsic lattice generator lengths. We next supply the nonuniform upper bound, where that inference would otherwise be invalid.
+
+\section{Nonuniform lattices: a uniform hybrid subgroup}
+
+The argument in this section applies to every lattice, including genuinely distorted nonuniform ones. Let $\Lambda_S$ be the projection of $\Lambda$ to $S$. The heredity of $A_m$ implies that $\Lambda_S$ is a lattice in $S$, using \cite[Theorem 2.6]{Geng}. The subgroup
+\[
+ Q=A_m\Lambda=A_m\rtimes\Lambda_S
+\]
+is closed and compactly generated; $\Lambda$ is uniform in $Q$. Indeed the quotient $Q/A_m$ is discrete, every component over $\Lambda_S$ meets $\Lambda$, and $\Lambda\cap A_m$ is uniform in $A_m$. In particular $Q$ contains every pure Levi element over $\Lambda_S$, although $\Lambda$ itself need not contain such elements. Intrinsic lengths on $\Lambda$ and restrictions of compact-word lengths on $Q$ are comparable.
+
+After replacing $D$ by a positive power, its induced action on $S$ is inner, given by some $s\in S$. This $s$ normalizes $\Lambda_S$. The normalizer of $\Lambda_S$ in $S$ is discrete: its identity component centralizes the lattice, and the Lie-algebra centralizer is zero by the Borel density theorem in the adjoint representation. This form of Borel density applies also to simply connected semisimple groups with infinite discrete center; in the representation formulation no assumption of finite center is needed \cite{Furstenberg}. The normalizer, a discrete supergroup of a finite-covolume lattice, has finite index over it by the covolume formula. Thus some power of $s$ lies in $\Lambda_S$. Taking a corresponding positive power $D^b$ and choosing an actual $\beta\in\Lambda$ projecting to that power of $s$, put
+\[
+ \widetilde D=\Inn(\beta^{-1})D^b.
+\]
+It preserves $\Pi,\Lambda,A_m,Q$ and induces the identity on $S$. Apply the constructions and lemmas of Sections 2--6 anew to $\widetilde D$ in place of $D$, taking a further fixed power if necessary. Any such power is again an inner twist by an element of $\Lambda$ of a fixed power of the original $D$. We continue calling the adjusted automorphism $D$ until undoing the twist. In particular $D(g)g^{-1}\in\Lambda\cap A_m$ for $g\in\Lambda$.
+
+\begin{lemma}\label{hybrid}
+For the same exponential radical $J$ as in \eqref{jformula},
+\[
+ \len{r}{Q}\leq C\log(2+\norm{\log_F r})\qquad(r\in J).
+\]
+\end{lemma}
+
+\begin{proof}
+The group $\rexp(A)$ has this upper bound already in $A\subset Q$ by \eqref{jformula} for $A$, since its intrinsic nilpotent length is at most linear in $1+\norm{\log_F r}$. We must account for $[S,A]$ using only the discrete Levi projection.
+
+Let $\mathcal A=\Lie(A)$ and let $\rho:S\to\operatorname{GL}(\mathcal A)$ be the conjugation representation. Define $V_0$ to be the real span of the real generalized eigenspaces (taking conjugate pairs together) of all matrices $\rho(\gamma)$, $\gamma\in\Lambda_S$, corresponding to eigenvalues of modulus different from one. It is invariant under $\Lambda_S$ by conjugation of its defining family, hence under $S$ by Borel density \cite{Furstenberg} in the invariant-subspace formulation. By complete reducibility, decompose $\mathcal A$ as the direct sum of its trivial isotypic subspace and the sum of its nontrivial simple $S$-submodules. The definition shows $V_0$ lies in the sum of the nontrivial submodules.
+
+Conversely every $\gamma\in\Lambda_S$ acts on $\mathcal A/V_0$ with all eigenvalues of modulus one. Complexify and restrict to a simple $S$-summand of this quotient, say of dimension $d$. It remains irreducible for $\Lambda_S$ by the same Borel density theorem (or applied to the complex invariant subspace considered over $\R$). By Burnside's matrix algebra theorem, choose finitely many $\gamma_i\in\Lambda_S$ whose matrices span $\operatorname{End}(\C^d)$. For every $\gamma\in\Lambda_S$,
+\[
+ |\operatorname{tr}(\rho(\gamma)\rho(\gamma_i))|
+       =|\operatorname{tr}(\rho(\gamma\gamma_i))|\leq d ,
+\]
+where $\rho$ here denotes the restriction to the summand. Nondegeneracy of the trace pairing proves uniform boundedness of the matrices. The same holds for inverses, hence their closure is compact and preserves a positive definite Hermitian form. The form is $S$-invariant by Borel density (real invariants in the corresponding representation on forms). But a connected semisimple group without compact simple factors has no nontrivial homomorphism into a compact Lie group. Consequently the quotient representation is trivial, proving that $V_0$ is exactly the sum of the nontrivial simple summands, and is contained in $\Lie(F)$.
+
+Choose finitely many vectors $v_i$ spanning $V_0$, each in an expanding or contracting real generalized eigenspace of its own chosen $\rho(\gamma_i)$. Pulling $t v_i$ back by $k=O(\log(2+|t|))$ positive or negative powers of $\rho(\gamma_i)$ (choosing the contracting direction) reduces it to bounded length in $\Lie(F)$. Indeed the polynomial factors in a Jordan block are bounded by a slightly weaker exponential contraction. Conjugation by the corresponding pure element of $\Lambda_S$ in $Q$ thus gives
+\begin{equation}\label{linecompression}
+ \len{\exp(t v_i)}{Q}\leq C_i\log(2+|t|).
+\end{equation}
+The Lie subalgebra $\mathcal B$ generated by these vectors equals the Lie algebra of $[S,A]$. To verify this, write $\mathcal A=V_0+\mathcal A^S$; bracket with a trivial vector preserves $V_0$ by equivariance and complete reducibility. Hence the algebra generated by $V_0$ is an ideal in $\mathcal A$, invariant under $S$, and the quotient action is trivial. Conversely $V_0$ is the span of the infinitesimal nontrivial action and is contained in the commutator ideal. These ideals lie in $\Lie(F)$ where all connected subgroups are closed and integrate uniquely. Therefore the connected commutator group has the asserted Lie algebra.
+
+For completeness, if a finite family $v_i$ generates a nilpotent Lie algebra $\mathcal B$, each $\exp X$, $X\in\mathcal B$, is a product of a bounded number of exponentials of the generators, with parameters bounded by a fixed polynomial in $1+\norm X$. Indeed first match the linear coordinates modulo the second lower central subspace. At each subsequent weight $j$, choose a basis of length-$j$ iterated brackets of the $v_i$ modulo the next subspace. A corresponding nested group commutator with parameter $t$ in one first-layer argument and parameter $1$ in all others has logarithm $t$ times that bracket at weight $j$; all higher terms are polynomials in $t$. Choose parameters to kill the residual coordinates at that weight. At each stage the residual has polynomial bound by the finite BCH formula. There are only finitely many weights and brackets, so the resulting number of factors is uniformly bounded. Together with \eqref{linecompression} this gives the desired logarithmic bound in $Q$ on $[S,A]$.
+
+Finally, enlarge the finite generating family to include a Lie-algebra basis of $\Lie(\rexp(A))$. Each of its one-parameter subgroups already has the required logarithmic bound in $A$. The same finite-weight argument applies to the generated Lie algebra, which is $\Lie(J)$ by \eqref{jformula}. This proves the lemma.
+\end{proof}
+
+Now let $a\in\Lambda\cap A_m$ be fixed. The deck correction of Lemma~\ref{correction} has $\eta_n\in\Pi_0\subseteq\Lambda\cap A_m$. Thus $x_n=D^n(a)\eta_n$ is an actual element of that lattice intersection. Its quotient length in $P$ is $O_a(l_n)$ and $\log m(x_n)=O_a(1+n)$. Lift a shortest $P$-word for its quotient to a word $y_n\in A_m$ of length $O_a(l_n)$ in $Q$. Then $r_n=x_ny_n^{-1}\in J$ and the polynomial logarithm recovery from Lemma~\ref{matrix} gives
+\[
+ \log(2+\norm{\log_F r_n})=O_a(1+n+l_n).
+\]
+Lemma~\ref{hybrid} shows that $\len{x_n}{Q}=O_a(1+n+l_n)$. Since $\Lambda$ is uniform in $Q$, $x_n$ has that same upper in the word metric of $\Lambda$. Projection $\Lambda\to\Gamma$ is Lipschitz for fixed finite generating sets and $\eta_n$ disappears. Lemma~\ref{growth} now shows that for every fixed $a$,
+\begin{equation}\label{intrinsic}
+ \len{\pi(D^n a)}{\Gamma}\leq
+ \begin{cases}
+ O_a((1+n)^p\lambda_0^n),&\lambda_0>1,\\
+ O_a((1+n)^q),&\text{otherwise},
+ \end{cases}
+\end{equation}
+with a common finite exponent in the polynomial case.
+
+For any fixed generator of $\Gamma$ choose a lift $g\in\Lambda$. As $D$ acts identically on $S$, write $D(g)=ag$ with $a\in\Lambda\cap A_m$. Then $D^n(g)=D^{n-1}(a)\cdots D(a)a g$. Summing the estimates \eqref{intrinsic} gives exactly the same exponential order for the word upper on every generator, or another polynomial bound. The single-element lower of Section 6 (\emph{for the adjusted automorphism}) already applies to the intrinsic lattice metric and controls simultaneous conjugation. This finishes the nonuniform part without any use of a reverse ambient-to-lattice word comparison in $H$.
+
+\section{Completion of the proof}
+
+Write $\psi$ for the final adjusted automorphism of $\Gamma$. The original automorphism satisfies $\phi^b=\Inn(\pi(\beta))\psi$ for a fixed integer $b\geq1$ and a fixed $\beta\in\Lambda$, incorporating any subsequent powers. Iterating,
+\[
+ \phi^{bn}=\Inn\bigl(\pi(\beta)\psi(\pi(\beta))\cdots
+             \psi^{n-1}(\pi(\beta))\bigr)\psi^n .
+\]
+The length of the indicated conjugator is at most the sum of the already obtained word upper bounds for iterates of the fixed element $\pi(\beta)$. Summation preserves $O((1+n)^p\lambda_0^n)$ if $\lambda_0>1$, and polynomial boundedness otherwise. Conjugacy lengths under $\phi^{bn}$ and under $\psi^n$ are exactly equal. In particular in the exponential case the witness $f=\pi(h_0)$ from Section 6 still gives the lower bound, and
+\[
+ \clen{\phi^{bn}(f)}\leq \len{f}{\Gamma}\,b_{bn}
+              \leq \len{f}{\Gamma}\,a_{bn}.
+\]
+Undo the fixed power using the finitely many bi-Lipschitz maps $\phi^j$, $0\leq j<b$, on the word metric; they likewise compare conjugacy lengths. This gives the full sequence with $\lambda=\lambda_0^{1/b}$ and the same $p$. Since $\lambda_0$ and its inverse are algebraic integers, so are $\lambda$ and its inverse. In the polynomial case a nontrivial group has $a_n\geq1$, so its growth rate is $1$. The trivial group is immediate (its growth rate can be set to $0$).
+
+For $G$ with finitely many components, $\Gamma_0=\Gamma\cap G^0$ is normal of finite index in $\Gamma$, is a lattice in $G^0$, and is preserved by $\phi$. Its word metric is comparable to the restriction of that of $\Gamma$. Take a power acting identically on $\Gamma/\Gamma_0$. For each fixed coset representative, its image under this power differs from itself by an element of $\Gamma_0$. The product iteration and summation just used give the same exponential upper as on $\Gamma_0$, or a polynomial upper otherwise. If all iterates on $\Gamma_0$ are polynomially bounded, this finishes. In the exponential case the witness in $\Gamma_0$ retains its conjugacy lower when conjugated by $\Gamma$: write the conjugator as a representative from a fixed finite set times an element of $\Gamma_0$. Conjugations by the finite representatives are uniformly bi-Lipschitz on $\Gamma_0$; combine with the finite-index word comparison. The same finite residue argument removes the power, giving Theorem~\ref{main}.
+
+\begin{remark}
+The expanding first-layer spectrum here is taken \emph{after} dividing out the real span of deck logarithms with trivial noncompact semisimple projection. Taking an ambient derivative spectral radius alone, or dividing out the entire projected deck group without controlling its semisimple components, need not give the required word estimate. The proof only classifies the maximal growth of an ambient-preserving automorphism and asserts existence of a maximal-growth conjugacy witness; it is not a classification of all individual conjugacy classes.
+\end{remark}
+
+\section*{AI contribution declaration}
+Generative AI was used substantively in the underlying mathematical development, including the Lie-theoretic reductions, the central deck estimates and the hybrid logarithmic compression argument, and in the literature and proof audit and present manuscript preparation. Named classical structure results are cited separately. This is an ordinary mathematical proof based on those results, not a formally machine-verified proof or a report of independent journal peer review.
+
+\begin{thebibliography}{99}
+\bibitem{Barnes} D.~W. Barnes, Ado--Iwasawa extras, J. Aust. Math. Soc. \textbf{78} (2005), 407--421.
+\bibitem{Notebook} R.~Bowen, \emph{Rufus Bowen's Notebook}, Problems 140--141, PIMS transcription, \href{https://bowen.pims.math.ca/problem/problem-140/}{Problem 140} and \href{https://bowen.pims.math.ca/problem/problem-141/}{Problem 141}.
+\bibitem{Bowen78} R.~Bowen, Entropy and the fundamental group, in \emph{The Structure of Attractors in Dynamical Systems}, Lecture Notes in Math. \textbf{668}, Springer, 1978, pp.~21--29.
+\bibitem{Cornulier} Y.~de Cornulier, Dimension of asymptotic cones of Lie groups, J. Topol. \textbf{1} (2008), 342--361; \href{https://arxiv.org/abs/math/0703192}{arXiv:math/0703192}.
+\bibitem{FJL} A.~Fel'shtyn, J.~H. Jo and J.~B. Lee, Growth rate for endomorphisms of finitely generated nilpotent groups, J. Group Theory \textbf{23} (2020), 945--964; earlier version \href{https://arxiv.org/abs/1411.6360}{arXiv:1411.6360}.
+\bibitem{Furstenberg} H.~Furstenberg, A note on Borel's density theorem, Proc. Amer. Math. Soc. \textbf{55} (1976), 209--212.
+\bibitem{GS} T.~Gelander and R.~Slutsky, On the minimal size of a generating set for lattices in Lie groups, J. Lie Theory \textbf{30} (2020), 33--40; \href{https://arxiv.org/abs/1903.04828}{arXiv:1903.04828}.
+\bibitem{Geng} A.~Geng, When are radicals of Lie groups lattice-hereditary?, New York J. Math. \textbf{21} (2015), 321--331.
+\bibitem{Guivarch} Y.~Guivarc'h, Croissance polynomiale et p\'eriodes des fonctions harmoniques, Bull. Soc. Math. France \textbf{101} (1973), 333--379.
+\bibitem{Koberda} T.~Koberda, Entropy of automorphisms, homology and the intrinsic polynomial structure of nilpotent groups, in \emph{In the Tradition of Ahlfors--Bers, VI}, Contemp. Math. \textbf{590}, Amer. Math. Soc., 2013, pp.~87--99.
+\bibitem{Losert} V.~Losert, On the structure of groups with polynomial growth III, J. Algebra \textbf{554} (2020), 1--40; \href{https://arxiv.org/abs/2002.09197}{arXiv:2002.09197}.
+\bibitem{Rag} M.~S. Raghunathan, \emph{Discrete Subgroups of Lie Groups}, Ergebnisse der Mathematik und ihrer Grenzgebiete \textbf{68}, Springer, 1972.
+\end{thebibliography}
+\end{document}
+

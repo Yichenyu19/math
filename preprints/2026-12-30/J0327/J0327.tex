@@ -1,0 +1,465 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Res}{R_{\mathrm{eff}}}
+\newcommand{\one}{\mathbf 1}
+\title[Counterexamples for the vacant-set transition]{Uniform transience does not imply a sharp\\linear-time transition for the vacant set}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\\ Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J10, 05C81, 60K35}
+\keywords{vacant set, simple random walk, effective resistance, vertex transitive graphs}
+\date{}
+\begin{document}
+\begin{abstract}
+We give counterexamples to the proposed linear-time transition of
+the vacant component in Benjamini's ICM 2010 Conjecture 4.1. Complete graphs
+already disprove its unrestricted formulation. More substantially,
+Cartesian products of a cycle with a transitive expander of the same
+size are uniformly transient and have fixed degree, yet for every
+constant $C<\infty$ their largest vacant component at time $C|V|$
+has macroscopic size with probability bounded away from zero.
+No deterministic window of sublinear width can take the largest
+component from macroscopic to negligible size in probability, at
+any time. The same mechanism yields explicit anisotropic
+four-dimensional tori of degree eight.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction and precise statements}
+For a finite connected simple graph $G=(V,E)$, let $(X_t)_{t\geq0}$
+be discrete-time simple random walk. Write
+\[
+ \begin{aligned}
+ \mathcal V_G(t)&=V\setminus\{X_0,\ldots,X_t\},\\
+ L_G(t)&=\max\{|U|:U\text{ is a component of }G[\mathcal V_G(t)]\}.
+ \end{aligned}
+\]
+with the maximum defined as zero if the vacant set is empty.
+In particular $L_G(t)$ is nonincreasing in $t$.
+Give each edge of $G$ resistance one. Following Benjamini
+\cite[Section 4.1, p.~2185]{B}, we call a sequence $G_j$ uniformly
+transient if
+\[
+ \sup_j\max_{u,v\in V(G_j)}\Res^{G_j}(u,v)<\infty.
+\]
+This is the electrical definition in that article, not a
+condition on the mixing time.
+
+Let $G_j$ be finite vertex-transitive, uniformly transient graphs
+with $N_j=|V(G_j)|\to\infty$. Conjecture 4.1 of \cite{B} asks for a drop
+of the largest vacant component from order $N_j$ to $o(N_j)$,
+within a window of width $o(N_j)$ and before a fixed multiple
+$CN_j$ of the volume. Its wording does not specify a probability
+quantifier. Under the usual high-probability interpretation a
+necessary consequence is that for some fixed $C<\infty$,
+\begin{equation}\label{eq:necessary}
+ \frac{L_{G_j}(\lfloor CN_j\rfloor)}{N_j}
+ \xrightarrow{\ \PP\ }0 .
+\end{equation}
+Here and below convergence in probability to zero of this normalized
+size means that for every $\epsilon>0$ the probability it exceeds
+$\epsilon$ tends to zero. Our results disprove \eqref{eq:necessary}
+even with a degree bound. For unrestricted degrees they also
+disprove a weaker formulation with a random terminal time tight
+on the volume scale.
+
+\begin{theorem}[Complete graphs]\label{thm:complete}
+For $G_n=K_n$ and every finite $C\geq0$,
+\[
+ \frac{L_{K_n}(\lfloor Cn\rfloor)}n
+ \longrightarrow e^{-C}\qquad\text{in }L^2 .
+\]
+Moreover, for any sequence of random integer times $T_n=O_{\PP}(n)$,
+the ratio $L_{K_n}(T_n)/n$ does not converge to zero in probability.
+The graphs $K_n$ are uniformly transient.
+\end{theorem}
+
+Our main counterexample uses fixed-degree vertex-transitive graphs.
+
+\begin{theorem}[Bounded degree]\label{thm:product}
+There exist finite connected simple vertex-transitive graphs $G_j$,
+all of the same degree $D$, such that $N_j\to\infty$, the sequence
+is uniformly transient, and for each fixed $C\geq0$,
+\begin{equation}\label{eq:lower}
+ \liminf_{j\to\infty}
+ \PP\big(L_{G_j}(\lfloor CN_j\rfloor)\geq N_j/3\big)
+ \geq \exp(-4\pi^2 C/D)>0.
+\end{equation}
+In fact we may take $G_j=C_{m_j}\mathbin{\square} H_j$ for transitive
+expanders $H_j$ of size $m_j\to\infty$ and fixed degree,
+or take the abelian Cayley graphs
+$G_j=C_{j^3}\mathbin{\square} C_j\mathbin{\square} C_j
+\mathbin{\square} C_j$ for $j\geq3$, of degree eight.
+Here $\square$ denotes the ordinary Cartesian graph product and
+$C_m$ is the cycle of length $m$.
+\end{theorem}
+
+\begin{corollary}[No deterministic sublinear window]\label{cor:window}
+For either bounded-degree family in Theorem~\ref{thm:product},
+there do not exist deterministic integer times $0\leq s_j\leq t_j$
+with $t_j-s_j=o(N_j)$ such that
+\[
+ L_{G_j}(s_j)/N_j\ \text{does not converge to zero in probability},
+ \qquad
+ L_{G_j}(t_j)/N_j\xrightarrow{\ \PP\ }0 .
+\]
+In addition, the endpoint conclusion fails at any random time
+$T_j$ with $\PP(T_j\leq CN_j)\to1$ for some fixed finite $C$.
+\end{corollary}
+The statements hold for every starting vertex, by transitivity.
+We make no assertion ruling out every tight random transition
+center for the fixed-degree examples.
+
+\subsection*{Related results}
+The complete-graph obstruction is elementary and is included to
+clarify the literal hypotheses of the conjecture. The more
+substantive point of Theorem~\ref{thm:product} is that adding a fixed
+degree bound does not repair the high-probability conclusion.
+The author version of \cite{B} announces positive results with
+Ariel Yadin for large-girth expanders. \v{C}ern\'y, Teixeira and
+Windisch \cite{CTW} prove the sharp phase transition under
+locally tree-like and uniform spectral-gap conditions, with
+random regular graphs and large-girth expanders as examples.
+Cooper and Frieze \cite{CF} obtain a different time scale for
+certain regular graphs of growing degree. Duminil-Copin et al.\
+\cite{DGRST} prove the transition on the equal-side-length discrete
+tori in dimensions at least three, with a threshold characterized
+by random interlacements. Our product graphs do not have the uniform spectral gap required
+in \cite{CTW}, as shown already by their longitudinal coordinate,
+and their degrees do not grow as in \cite{CF}.
+In particular the anisotropic tori below are not the
+equal-side-length tori of \cite{DGRST}. The squared-fiber-size
+time scale and Brownian longitudinal local times on infinite
+discrete cylinders were already central in Sznitman \cite{Szn} and
+Windisch \cite{Wind}. Those works address local vacant configurations
+on $H_j\times\Z$ rather than the largest vacant component on
+the finite cyclic products under the resistance hypothesis.
+The separate cover-time conjecture stated after Conjecture 4.1
+in \cite{B} was proved by Dubroff and Kahn \cite{DK}; it concerns
+covering all vertices rather than the size of the largest component
+of the vacant set.
+
+\section{Complete graphs}
+The combinatorial Laplacian of $K_n$ acts as $nI$ on the mean-zero
+subspace. The electrical resistance between distinct vertices
+is therefore $2/n$ (the energy of its unit electrical flow),
+so the sequence is uniformly transient.
+
+By transitivity assume a fixed starting vertex $x_0$.
+If $v\ne x_0$, the probability of avoiding $v$ through $t$ steps is
+\[
+ p_t=\left(1-\frac1{n-1}\right)^t.
+\]
+For distinct $v,w\ne x_0$, their joint avoidance probability is
+\[
+ q_t=\left(1-\frac2{n-1}\right)^t
+\]
+for $n\geq4$. Both identities follow by conditioning at each step
+on previous avoidance: from every position not in the forbidden
+set all its vertices are possible next states, each with probability
+$1/(n-1)$.
+The vacant graph on $K_n$ is always complete, so
+$L_{K_n}(t)=|\mathcal V_{K_n}(t)|$.
+For $t=\lfloor Cn\rfloor$,
+$p_t\to e^{-C}$ and $q_t\to e^{-2C}$. Writing the size as a sum
+of indicators over $n-1$ vertices gives
+\begin{align*}
+ \E \frac{L_{K_n}(t)}n &=\frac{n-1}{n}p_t,\\
+ \E\left(\frac{L_{K_n}(t)}n\right)^2
+ &=\frac{n-1}{n^2}p_t+\frac{(n-1)(n-2)}{n^2}q_t.
+\end{align*}
+The first limit is $e^{-C}$ and the second is $e^{-2C}$,
+proving convergence in $L^2$.
+
+Suppose now $T_n=O_{\PP}(n)$, in the sense that $T_n/n$ is
+tight, with no requirement that $T_n$ be a stopping time.
+There is some finite $C>0$ for which
+$\PP(T_n\leq\lfloor Cn\rfloor)\geq0.9$ for all sufficiently
+large $n$ (enlarge the tightness constant to account for rounding).
+On this event monotonicity gives $L_{K_n}(T_n)\geq
+L_{K_n}(\lfloor Cn\rfloor)$. The just proved concentration implies
+\[
+ \liminf_{n\to\infty}\PP(L_{K_n}(T_n)/n\geq e^{-C}/2)\geq0.9 .
+\]
+This proves Theorem~\ref{thm:complete}.
+In particular no weakening of the fixed multiple in
+\eqref{eq:necessary} to a merely tight random terminal time
+works for the unrestricted conjecture.
+
+\section{Uniformly transient cycle products}
+Let $H$ be a finite connected simple $d$-regular vertex-transitive
+graph with $m$ vertices. Use the unnormalized combinatorial
+Laplacian $\mathcal L_H=dI-A_H$, and let $\mathcal L_H^+$ be
+its inverse on the mean-zero subspace and zero on constants.
+For any mean-zero divergence vector $f$, a flow with divergence
+$f$ is given by the potential $\mathcal L_H^+f$: its oriented edge
+current from $u$ to $v$ is
+$(\mathcal L_H^+f)(u)-(\mathcal L_H^+f)(v)$, with energy
+\[
+ \sum_{\{u,v\}\in E(H)}
+ \big((\mathcal L_H^+f)(u)-(\mathcal L_H^+f)(v)\big)^2
+ =f^\mathsf T\mathcal L_H^+ f.
+\]
+For a unit flow between two vertices, this is the effective
+resistance, and any unit flow gives an upper bound by
+Thomson's principle.
+
+Write $\mu_H=m^{-1}\one$. Define the energy constant
+\[
+ A_H^{\rm unif}=
+ \max_{x\in V(H)}(\delta_x-\mu_H)^\mathsf T
+ \mathcal L_H^+(\delta_x-\mu_H).
+\]
+The superscript denotes the flow to the uniform probability
+measure, not the adjacency matrix.
+Form $G=C_m\mathbin{\square} H$, which has $N=m^2$ vertices,
+is simple for $m\geq3$, and is vertex-transitive of degree $D=d+2$.
+Then
+\begin{equation}\label{eq:resgeneral}
+ \max_{u,v\in V(G)}\Res^G(u,v)
+ \leq \max\{4A_H^{\rm unif},\,2A_H^{\rm unif}+1/2\}.
+\end{equation}
+Indeed for $u=(i,x)$ and $v=(k,y)$ with distinct $i,k$, first
+spread one unit in the $i$th fiber from $x$ to $\mu_H$. Send
+one unit of total current, divided equally among the $m$
+parallel longitudinal paths, along a shortest cycle arc from
+$i$ to $k$. This horizontal flow has energy at most
+$(m/2)m(1/m)^2=1/2$. Collect the uniform mass at $y$ within
+fiber $k$. The three edge supports are disjoint and the total
+divergence equals $\delta_u-\delta_v$, so the total energy is
+at most $2A_H^{\rm unif}+1/2$. When $i=k$, subtract two
+point-to-uniform flows in that fiber. Their difference has energy
+at most $4A_H^{\rm unif}$ by the triangle inequality for the
+square-root energy. This proves \eqref{eq:resgeneral}.
+
+\subsection*{Expander fibers}
+Let $H_j$ be any transitive fixed-degree expander family, with
+$m_j=|V(H_j)|\to\infty$ and all nonzero eigenvalues of
+$\mathcal L_{H_j}$ at least $\lambda>0$.
+Such families are classical: for example the Cayley graphs of
+$\mathrm{SL}_3(\mathbb F_p)$ with the elementary matrices
+$I\pm E_{ab}$ for $a\ne b$ and primes $p\geq3$ have fixed degree
+$12$ and a uniform gap by Kazhdan's property (T) for
+$\mathrm{SL}_3(\Z)$ and its finite quotients; see
+\cite[Propositions 1.11--1.12]{Lubotzky}.
+The elementary matrices generate these groups and their listed
+reductions are distinct nonidentity elements.
+We regard the resulting Cayley graphs as undirected simple graphs.
+
+Since $\|\delta_x-\mu_{H_j}\|_2^2=1-1/m_j$,
+$A_{H_j}^{\rm unif}\leq1/\lambda$. For vertices in one fiber
+the sharper energy estimate for divergence $\delta_x-\delta_y$
+is $2/\lambda$, so the above argument gives
+\begin{equation}\label{eq:resexp}
+ \max_{u,v\in V(G_j)}\Res^{G_j}(u,v)\leq 2/\lambda+1/2
+ \quad\text{for }G_j=C_{m_j}\mathbin{\square}H_j .
+\end{equation}
+Thus the cycle products of transitive expanders are uniformly transient.
+
+\subsection*{An elementary abelian example}
+One may also use fibers without a uniform spectral gap.
+Take $H_j$ to be the discrete three-dimensional torus
+$C_j\mathbin{\square}C_j\mathbin{\square}C_j$, with $m_j=j^3$ and
+degree six. The Fourier eigenvalues of its combinatorial Laplacian are
+\[
+ \lambda_{\mathbf k}=4\sum_{\ell=1}^3\sin^2(\pi k_\ell/j),
+ \qquad \mathbf k\in(\Z/j\Z)^3.
+\]
+With the orthonormal Fourier basis in counting measure,
+the coefficient of $\delta_x-\mu_{H_j}$ at each nonzero frequency
+has squared modulus $j^{-3}$. Choose integer representatives
+with $|k_\ell|\leq j/2$ (one for each class). The inequality
+$\sin(\pi t/j)\geq2t/j$ for $0\leq t\leq j/2$ gives
+\[
+ A_{H_j}^{\rm unif}
+ =j^{-3}\sum_{\mathbf k\ne0}\lambda_{\mathbf k}^{-1}
+ \leq \frac1{16j}\sum_{0<\|\mathbf k\|_\infty\leq j/2}
+                 |\mathbf k|^{-2}.
+\]
+The shell $\|\mathbf k\|_\infty=r$ has at most
+$(2r+1)^3-(2r-1)^3=24r^2+2$ lattice points, each of
+$|\mathbf k|^2\geq r^2$. Therefore the sum is $O(j)$,
+and $A_{H_j}^{\rm unif}=O(1)$.
+By \eqref{eq:resgeneral} the graphs
+$C_{j^3}\mathbin{\square} C_j\mathbin{\square} C_j
+\mathbin{\square} C_j$, of size $j^6$ and degree eight, form
+a uniformly transient sequence. These are explicit anisotropic
+tori, with no property-(T) input required.
+
+\section{Longitudinal confinement at volume time}
+On $G=C_m\mathbin{\square} H$ with $H$ of size $m$ and degree $d$,
+the longitudinal coordinate of SRW on $G$ has a lift $S_t$ to
+$\Z$ starting at $S_0=0$. Its increments are independent with
+probabilities
+\[
+ \PP(S_{t+1}-S_t=1)=\PP(S_{t+1}-S_t=-1)=1/D,\qquad
+ \PP(S_{t+1}-S_t=0)=d/D .
+\]
+The actual longitudinal coordinate is $S_t$ modulo $m$,
+up to translation by the initial cycle coordinate. These probabilities
+are the same at every vertex of the product. No approximation to
+motion within the fiber is needed. In particular the nonconstant
+cycle character $e^{2\pi i s/m}$ is an eigenfunction of the full
+transition kernel of $G$ with eigenvalue
+$1-(2/D)(1-\cos(2\pi/m))$, so its spectral gap is at most
+$O(m^{-2})$.
+
+For an explicit lower bound on confinement, set
+$k=\lfloor m/4\rfloor$ and $I=\{-k,\ldots,k\}$.
+Let $P_I$ be the substochastic transition matrix of the lifted
+walk killed on exiting $I$. The function
+\[
+ \phi(s)=\cos\left(\frac{\pi s}{2(k+1)}\right),\qquad s\in I
+\]
+is positive there, at most one, and vanishes at the two neighboring
+exterior lattice points $\pm(k+1)$. Direct evaluation using the
+cosine addition formula yields
+\[
+ P_I\phi=\theta_m\phi,\qquad
+ \theta_m=1-\frac2D\left(1-\cos\frac{\pi}{2(k+1)}\right).
+\]
+Consequently, denoting by $\tau_{I^c}$ the exit time from $I$,
+\begin{equation}\label{eq:survive}
+ \PP_0(\tau_{I^c}>t)=(P_I^t\one)(0)
+ \geq(P_I^t\phi)(0)=\theta_m^t.
+\end{equation}
+As $m\to\infty$, $m^2(1-\theta_m)\to4\pi^2/D$. Thus
+\[\theta_m^{\lfloor Cm^2\rfloor}\longrightarrow\exp(-4\pi^2 C/D).\]
+Equivalently the existence of a positive confinement probability
+for every fixed $C$ follows by the invariance principle with
+Brownian variance rate $2/D$; the killed-walk calculation gives
+a direct numerical lower bound.
+
+If the lift has not exited $I$ by time $t$, at most $2k+1$
+consecutive cycle columns have been visited. The complementary
+arc of at least $m-2k-1\geq m/2-1$ columns is wholly vacant.
+Its product with the connected fiber $H$ is connected, so for
+all sufficiently large $m$,
+\[
+ L_G(t)\geq (m-2k-1)m\geq m^2/3=N/3
+ \quad\text{on }\{\tau_{I^c}>t\}.
+\]
+Combining this with \eqref{eq:survive} proves
+\eqref{eq:lower} for both families constructed in Section 3,
+and completes the proof of Theorem~\ref{thm:product}.
+The obstruction is longitudinal motion at precisely the
+volume time scale. For example the lifted displacement
+has variance $2t/D$, while the cycle circumference is
+$m=\sqrt N$.
+
+\section{No deterministic sublinear window}
+We prove Corollary~\ref{cor:window}, including the assertion about
+windows centered at arbitrarily late deterministic times.
+For either of the bounded-degree families above let $M$ be
+a uniform bound on all pair effective resistances.
+For any finite connected $D$-regular graph on $N$ vertices the
+commute identity gives
+\[
+ \E_u\tau_v+\E_v\tau_u=DN\Res^G(u,v),
+\]
+where $\tau_v=\inf\{t\geq0:X_t=v\}$.
+For completeness, $h^v(x)=\E_x\tau_v$ solves
+$\mathcal L_G h^v=D\one-DN\delta_v$ by the first-step equation
+at all $x\ne v$ and summing over vertices, with $h^v(v)=0$.
+Subtract the analogous equation for $u$ and evaluate the potential
+difference between $u$ and $v$ to obtain the identity.
+In particular, from any initial vertex $\E\tau_v\leq DMN$.
+Markov's inequality gives, for $t>0$,
+\[
+ \E\frac{|\mathcal V_G(t)|}{N}
+  =\frac1N\sum_v \PP(\tau_v>t)\leq \min\{1,DMN/t\}.
+\]
+Hence $L_{G_j}(t_j)/N_j$ tends to zero in probability whenever
+$t_j/N_j\to\infty$ along a deterministic sequence.
+
+Suppose now that deterministic times $s_j,t_j$ satisfy the
+two convergence conditions in Corollary~\ref{cor:window}.
+If $t_j/N_j$ has a bounded subsequence, take a finite fixed
+$C$ larger than that bound. Monotonicity and \eqref{eq:lower}
+contradict the endpoint convergence in probability along
+this subsequence. Otherwise $t_j/N_j\to\infty$.
+Since $t_j-s_j=o(N_j)$, necessarily $s_j/N_j\to\infty$ as well,
+so the hitting-time estimate implies $L_{G_j}(s_j)/N_j$ tends
+to zero in probability. This contradicts the starting condition.
+No such deterministic window exists.
+
+Finally if a random time satisfies $\PP(T_j\leq CN_j)\to1$ for a
+fixed finite $C$, monotonicity and the lower bound
+\eqref{eq:lower} again preclude $L_{G_j}(T_j)/N_j\to0$ in
+probability. This uses only the specified high-probability
+upper bound, not a stopping-time assumption.
+The two lower-bound mechanisms are different:
+on complete graphs the normalized largest component concentrates
+at a positive constant for every finite $C$ and hence excludes
+all tight random terminal times. On the fixed-degree products
+we obtain a positive-probability macroscopic component, which
+excludes the fixed-$C$ high-probability formulation and every
+deterministic sublinear transition window. We do not infer that
+the latter refutes all possible random, merely tight transition
+centers, nor do we identify the entire normalized component-size
+process.
+
+\section*{AI use declaration}
+Generative AI made substantial contributions to the research
+development and preparation of this manuscript, including the
+counterexample construction, electrical-flow and spectral
+calculations, probability and window arguments, the abelian
+product variant, literature comparison and English and \LaTeX\
+exposition. This private version has received an internal
+written-proof audit. It has not been formally verified in a proof
+assistant or accepted by an independent human referee, and
+exhaustive priority is not asserted. The author should review
+the final arguments and take responsibility for the claims
+before external submission.
+
+\begin{thebibliography}{99}
+\bibitem{B}
+I. Benjamini, Random planar metrics,
+in \emph{Proceedings of the International Congress of
+Mathematicians, Hyderabad 2010}, Vol.~IV, 2177--2187.
+\href{https://www.mathunion.org/fileadmin/ICM/Proceedings/ICM2010.4/ICM2010.4.pdf#page=21}{Proceedings};
+\href{https://www.stat.berkeley.edu/~aldous/206-SNET/Papers/benjamini_rpm.pdf}{author version}.
+\bibitem{CTW}
+J. \v{C}ern\'y, A. Teixeira, and D. Windisch,
+Giant vacant component left by a random walk in a random $d$-regular graph,
+\emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} \textbf{47} (2011), 929--968.
+\href{https://arxiv.org/abs/1012.5117}{arXiv:1012.5117}.
+\bibitem{CF}
+C. Cooper and A. Frieze,
+A note on the vacant set of random walks on the hypercube and other regular
+graphs of high degree, \href{https://arxiv.org/abs/1405.1702}{arXiv:1405.1702v2}.
+\bibitem{DGRST}
+H. Duminil-Copin, S. Goswami, P.-F. Rodriguez, F. Severo, and A. Teixeira,
+Phase transition for the vacant set of random walk and random interlacements,
+\href{https://arxiv.org/abs/2308.07919}{arXiv:2308.07919}.
+\bibitem{Szn}
+A.-S. Sznitman, Random walks on discrete cylinders and random interlacements,
+\emph{Probab. Theory Related Fields} \textbf{145} (2009), 143--174.
+\href{https://arxiv.org/abs/0805.4516}{arXiv:0805.4516}.
+\bibitem{Wind}
+D. Windisch, Random walks on discrete cylinders with large bases and
+random interlacements,
+\emph{Ann. Probab.} \textbf{38} (2010), 841--895.
+\href{https://doi.org/10.1214/09-AOP497}{DOI}.
+\bibitem{DK}
+Q. Dubroff and J. Kahn, Linear cover time is exponentially unlikely,
+\emph{Ann. Probab.} \textbf{53} (2025), 1--22.
+\href{https://arxiv.org/abs/2109.01237}{arXiv:2109.01237}.
+\bibitem{Lubotzky}
+A. Lubotzky, Expander graphs in pure and applied mathematics,
+\emph{Bull. Amer. Math. Soc.} \textbf{49} (2012), 113--162.
+\href{https://arxiv.org/abs/1105.2389}{arXiv:1105.2389}.
+\end{thebibliography}
+\end{document}
+

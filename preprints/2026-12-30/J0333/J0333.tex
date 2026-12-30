@@ -1,0 +1,429 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\TV}{\mathrm{TV}}
+\title[Coarse curvature of random transpositions]{Sharp coarse curvature of random transpositions and conjugacy-class walks}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J10, 60B15, 05C80}
+\keywords{Coarse Ricci curvature, random transpositions, random graphs, conjugacy classes, critical window}
+\begin{document}
+\begin{abstract}
+For fixed-step random transpositions on the symmetric group, with curvature minimized over pairs at even transposition distance as in Berestycki and \c{S}eng\"ul, we prove that the supercritical limit is \(\theta(c)^4\), not the conjectured \(\theta(c)^2\), where \(\theta(c)\) is the giant-component fraction. The same correction holds under the hypotheses of their general conjugacy-class curvature theorem. We use their lower bound and prove the matching upper bound through a short marked-arc obstruction for probability overlap. We also obtain an exact Borel-distribution coefficient of order \(n^{-1}\) below criticality and in the bounded critical window. In the distinct Poissonized distance-one model, a tree-component comparison gives curvature asymptotic to \(2c/[n(1-c)]\) when \(n(1-c)^3\to\infty\), and of order \(n^{-2/3}\) in the critical window. These two models consequently exhibit different curvature scales at criticality.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}
+Let \(S_n\) be the symmetric group on \([n]\) and let \(d\) be word distance for the generating set of all transpositions. This metric is invariant under both left and right translations. For a central probability measure \(\mu\) on \(S_n\), the Markov kernel given by a random multiplication with law \(\mu\) has coarse Ricci curvature \cite{Ollivier}
+\[
+ \kappa_\mu(x,y)=1-\frac{W_1(x\mu,y\mu)}{d(x,y)}
+ \quad(x\ne y),
+\]
+where \(W_1\) is Wasserstein distance for \(d\). Write \(\kappa_\mu(x,x)=1\). A common-increment coupling shows \(\kappa_\mu(x,y)\ge0\).
+
+For the discrete walk obtained by multiplying \(\ell=\lfloor cn/2\rfloor\) independent uniform transpositions, denote its law from the identity by \(\mu_{n,c}\). Its support has one parity, so opposite-parity starting points have zero curvature. Following Berestycki and \c{S}eng\"ul \cite{BS}, define
+\[
+ K_n(c)=\inf_{d(x,y)\ {\rm even}}\kappa_{\mu_{n,c}}(x,y).
+\]
+Theorem 1.2 of \cite{BS} gives
+\(\theta(c)^4\le\liminf K_n(c)\le\limsup K_n(c)\le\theta(c)^2\),
+where \(\theta(c)\) is the largest solution of
+\(\theta=1-e^{-c\theta}\). In their Conjecture 1.3 they proposed that the upper bound is the limit. The two bounds coincide below and at \(c=1\), but not above it.
+
+\begin{theorem}\label{thm:super}
+For every fixed \(c>0\),
+\[
+                         \lim_{n\to\infty}K_n(c)=\theta(c)^4.
+\]
+For \(c>1\), the assertion contradicts Conjecture 1.3 of \cite{BS}. Moreover the curvature of the pair \(e,(12)(34)\) converges to the same value.
+\end{theorem}
+
+The conclusion generalizes to the complete scope of Theorem 2.3 of \cite{BS}. To be precise, let \(\Gamma_n\) be a nontrivial conjugacy class in \(S_n\), with \(k_j\) cycles of length \(j\) in each member and
+\[
+ k_n=\sum_{j\ge2}jk_j=o(n),\qquad
+ \alpha_{j,n}=jk_j/k_n\longrightarrow\bar\alpha_j
+ \quad\text{for each }j\ge2.
+\]
+Here \(k_n\) counts moved letters, not the cardinality of the conjugacy class. The class walk has \(\lfloor cn/k_n\rfloor\) independent uniform increments from \(\Gamma_n\). Define \(K_n^\Gamma(c)\) by the same even-distance infimum for its law. Let
+\[
+ \psi(x,c)=\exp\!\left[-c\left(1-\sum_{j\ge2}
+           \bar\alpha_j(1-x)^{j-1}\right)\right],
+\]
+and let \(c_\Gamma\) be \(0\) when \(\sum_j\bar\alpha_j<1\), and
+\((\sum_j(j-1)\bar\alpha_j)^{-1}\) otherwise (including \(1/\infty=0\)).
+For \(c>c_\Gamma\) let \(\theta_\Gamma(c)\in(0,1)\) be the solution of
+\(\theta=1-\psi(\theta,c)\); set \(\theta_\Gamma(c)=0\) for \(0<c\le c_\Gamma\).
+
+\begin{theorem}\label{thm:general}
+Under the preceding hypotheses, for each fixed \(c>0\) we have
+\[
+                    K_n^\Gamma(c)\longrightarrow\theta_\Gamma(c)^4.
+\]
+\end{theorem}
+These results retain the lower bound and giant-component theorem of \cite{BS}. They are refinements of its curvature statements; they do not claim a new mixing-time cutoff theorem.
+
+Next define the Borel probabilities, for \(0<c\le1\),
+\[
+ b_j(c)=e^{-cj}(cj)^{j-1}/j!,\qquad j\ge1.
+\]
+The distribution is that of the total progeny of a Poisson(\(c\)) Galton--Watson tree. Let
+\begin{align}
+ D(c)&=2\sum_{a,b,u,v\ge1}
+       \min\{b_{a+b}(c)b_u(c)b_v(c),\,b_a(c)b_b(c)b_{u+v}(c)\},
+       \label{eq:D}\\
+ T(c)&=3\sum_{a,b,u\ge1}
+       \min\{b_{a+b}(c)b_u(c),\,b_{a+u}(c)b_b(c)\}.\label{eq:T}
+\end{align}
+We write \(K_n^{(22)}(c)\) and \(K_n^{(3)}(c)\) for curvature at the respective distance-two pairs \(e,(12)(34)\) and \(e,(123)\).
+
+\begin{theorem}\label{thm:sub}
+For every fixed \(c\in(0,1)\),
+\[
+ nK_n^{(22)}(c)\longrightarrow D(c),\qquad
+ nK_n^{(3)}(c)\longrightarrow T(c),\qquad
+ nK_n(c)\longrightarrow D(c).
+\]
+Both coefficients are finite, and \(T(c)\ge \tfrac32D(c)>D(c)>0\).
+\end{theorem}
+\begin{theorem}\label{thm:crit}
+Suppose \(c_n\to1\) and \(c_n\le1+L n^{-1/3}\) for some fixed \(L\). Then
+\[
+ nK_n^{(22)}(c_n)\longrightarrow D(1)\in(0,\infty),\qquad
+ nK_n^{(3)}(c_n)\longrightarrow\infty.
+\]
+In particular \(nK_n(c_n)\to D(1)\). In both Theorems \ref{thm:sub} and \ref{thm:crit} the infimum equals the double-transposition curvature for all sufficiently large \(n\).
+\end{theorem}
+
+Finally, in continuous time let \(p_{n,c}\) be the law from the identity of the rate-one transposition walk run for time \(cn/2\). Define its ordinary edge curvature
+\[
+                J_n(c)=1-W_1(p_{n,c},(12)p_{n,c}).
+\]
+It equals the global infimum over all distinct pairs in the ordinary word metric, by path coupling along single transpositions. The parity constraint from discrete time does not apply.
+
+\begin{theorem}\label{thm:Poisson}
+Let \(0<c_n<1\) with \(n(1-c_n)^3\to\infty\). Then
+\[
+                      J_n(c_n)\sim\frac{2c_n}{n(1-c_n)}.
+\]
+If \(c_n=1+\lambda_n n^{-1/3}\) with \(\lambda_n\) bounded, then
+\(J_n(c_n)=\Theta(n^{-2/3})\). More precisely, there is an absolute \(\delta>0\) such that if \(\lambda_n\to\lambda\in\mathbb R\),
+\[
+ \liminf_{n\to\infty} n^{2/3}J_n(c_n)
+ \ \ge\ 2\int_{\delta/2}^{\delta}
+ \frac{\exp(-\lambda^2x/2+\lambda x^2/2-x^3/6)}
+      {\sqrt{2\pi x}}\,dx.
+\]
+\end{theorem}
+The integral is a lower bound, not an assertion of the exact critical limiting constant. Theorem \ref{thm:Poisson} concerns the permutation-group curvature studied in \cite{OllivierProblems} in a related large-scale setting, but it does not answer every part of that geometric question or transfer the discrete supercritical theorem to continuous time.
+
+\section{Transport identities and the supercritical limit}
+Use total variation in the convention
+\(\|\mu-\nu\|_{\TV}=\frac12\sum_\sigma|\mu(\sigma)-\nu(\sigma)|\).
+Its complement is probability overlap
+\[
+                      \mathcal O(\mu,\nu)=\sum_\sigma\min(\mu(\sigma),\nu(\sigma)).
+\]
+
+\begin{lemma}\label{lem:overlap}
+Let \(\mu\) be any law supported on a single parity class. If \(g\) is a double transposition or a 3-cycle, then
+\[
+ W_1(\mu,g\mu)=2\|\mu-g\mu\|_{\TV},\qquad
+ \kappa_\mu(e,g)=\sum_\sigma\min\{\mu(\sigma),\mu(g\sigma)\}.
+\]
+For an arbitrary law and a transposition \(g\), the same holds with \(2\) replaced by \(1\) in the Wasserstein identity.
+If \(\mu\) is central with fixed parity, the global even-distance infimum equals the smaller of the two distance-two curvatures.
+\end{lemma}
+\begin{proof}
+The orbits of left multiplication by \(g\) have length two for a double or single transposition and length three for a 3-cycle. Each two distinct members of an orbit have distance \(d(e,g)\). The difference of the two measures sums to zero on each orbit, so after matching the common mass the excess can be moved within its own orbit at exactly that unit cost. Conversely the two measures have common parity in the distance-two case; any nontrivial move costs at least two. For distance one any nontrivial move costs at least one. This proves equality. Reindexing the overlap by left multiplication gives the displayed formula even when \(g\ne g^{-1}\).
+
+A geodesic from \(x\) to \(y\) at positive even distance can be divided into consecutive steps of length two, each with relative element either a 3-cycle or a double transposition. Centrality and translation invariance identify their curvatures with the corresponding values from the identity. The triangle inequality for \(W_1\) bounds the normalized cost along the geodesic by the larger of the normalized costs for these two types. The reverse inequality for the infimum follows by testing these pairs. The same reasoning proves the global distance-one assertion for a central law without a parity constraint.
+\end{proof}
+
+\begin{lemma}\label{lem:arc}
+Let \(\mu\) be central, supported on a parity class, and put \(g=(12)(34)\). For every integer \(R\ge1\),
+\[
+ \kappa_\mu(e,g)
+ \le \PP_\mu(\text{all four marked labels are in cycles of length }>R)
+       +\frac{24R}{n-1}.
+\]
+\end{lemma}
+\begin{proof}
+Write \(S=\{1,2,3,4\}\) and let \(B\) be the event that \(\sigma^j(a)=b\) for some distinct \(a,b\in S\) and \(1\le j\le R\). Centrality implies, for fixed \(a,j\), that the law of \(\sigma^j(a)\) is constant on labels other than \(a\), so \(\mu(B)\le12R/(n-1)\). Let \(E\) be the event that some marked label belongs to a cycle of length at most \(R\). If that cycle contains another mark, \(\sigma\in B\). Otherwise let \(a\) be its sole mark and \(m\) its length. The first \(m-1\) edges along the \(\sigma\)-cycle from \(a\) do not end at marked labels, and left multiplication by \(g\) leaves them unchanged; the final edge is redirected from \(a\) to \(g(a)\ne a\). Hence \((g\sigma)^m(a)=g(a)\) and \(g\sigma\in B\). Thus \(E\subset B\cup g^{-1}B\).
+
+The overlap contribution of \(E\) is at most
+\(\sum_{\sigma\in B}\mu(\sigma)+\sum_{g\sigma\in B}\mu(g\sigma)=2\mu(B)\).
+Its complement contributes at most \(\mu(E^c)\). Apply Lemma \ref{lem:overlap}.
+\end{proof}
+\begin{proof}[Proof of Theorems \ref{thm:super} and \ref{thm:general}]
+The class law at a deterministic step count is central and has one parity. In the random hypergraph of \cite[Section 3]{BS}, each nontrivial cycle of every increment contributes the hyperedge on its support. Every endpoint permutation cycle is contained in a hypergraph component, since each increment preserves each component of the final hypergraph.
+
+For \(c>c_\Gamma\), Theorem 3.1 of \cite{BS} shows that at \(\lfloor cn/k_n\rfloor\) steps the largest hypergraph component has size \(n(\theta_\Gamma(c)+o_{\PP}(1))\), and with probability tending to one every other component has size at most \(C n^{2/3}\log^3 n\). The step count satisfies the required \(sk_n/n\to c\) since \(k_n=o(n)\). Take \(R_n=\lfloor n^{5/6}\rfloor\). If \(L_n(\sigma)\) is the number of vertices in permutation cycles larger than \(R_n\), then with probability tending to one \(L_n\) is at most the size of the largest hypergraph component. Centrality gives
+\[
+ \PP(\text{all four marks in cycles }>R_n)
+           =\E\frac{(L_n)_4}{(n)_4},
+\]
+where \((a)_j=a(a-1)\cdots(a-j+1)\). The limsup is at most \(\theta_\Gamma(c)^4\), by boundedness of the ratio and convergence in probability of the giant fraction. Lemma \ref{lem:arc} gives
+\(\limsup K_n^\Gamma(c)\le\limsup\kappa_\mu(e,g)\le\theta_\Gamma(c)^4\).
+Theorem 2.3 of \cite{BS} gives the matching lower bound for \(K_n^\Gamma(c)\), and also the zero limit for \(c\le c_\Gamma\). The double-transposition curvature has the same limit, using \(\kappa_\mu(e,g)\ge K_n^\Gamma(c)\) in the supercritical case. For transpositions the formulas reduce to \(k_n=2\), \(\bar\alpha_2=1\), \(c_\Gamma=1\), as claimed. For \(c\le1\) the same double-transposition zero limit follows from Lemma \ref{lem:arc} and the elementary subcritical and critical component estimates proved below. Since \(0<\theta(c)<1\) for fixed \(c>1\), the limit is strictly less than the conjectured square.
+\end{proof}
+
+\section{Random graph estimates for the discrete walk}
+In this section \(\ell=\lfloor cn/2\rfloor\) and \(G\) is the multigraph of its \(\ell\) independently sampled unordered transposition pairs, with repetitions retained. Write \(C(v)\) for the component of a vertex \(v\). A tree component means a tree in which each edge occurred exactly once. Components of the endpoint permutation partition are contained in the graph components.
+
+We record estimates both for fixed \(c<1\) and for sequences \(c=c_n\to1\) satisfying \(c_n\le1+L n^{-1/3}\); increasing \(L\) if necessary, assume \(L\ge0\).
+
+\begin{lemma}\label{lem:graph}
+For fixed \(0<c<1\), the sizes \(|C(v)|\) have uniformly bounded moments of every fixed positive order and uniformly vanishing tails of those moments. The probability that \(C(v)\) is not a tree tends to zero. For \(c_n\to1\), \(c_n\le1+L n^{-1/3}\), we have, for any fixed positive integer \(q\),
+\begin{equation}\label{eq:mom}
+ \PP(|C(v)|\ge s)\le C s^{-1/2},\qquad
+ \E |C(v)|^q\le C_q n^{(2q-1)/3}.
+\end{equation}
+Also, for any fixed number \(r\) of distinct marks \(v_i\),
+\begin{equation}\label{eq:joint}
+ \PP(|C(v_i)|\ge s_i,\ i=1,\dots,r)
+      \le C_r\prod_{i=1}^r s_i^{-1/2}\quad(1\le s_i\le n).
+\end{equation}
+The probability of a non-tree marked component still tends to zero. In the critical estimate regime, four specified marks in a common component, or two specified disjoint pairs each in a common component, have probability \(O(n^{-4/3})\); three specified marks in one component have probability \(O(n^{-1})\).
+\end{lemma}
+\begin{proof}
+For fixed \(c<1\), choose \(c'\in(c,1)\) and use the same independent edge stream with a Poisson number of edges of mean \(c'n/2\). The Poisson count is at least \(\ell\) except with exponentially small probability. The Poisson graph has independent pair counts of mean \(c'/(n-1)\); its simple shadow is \(G(n,p)\), \(p=1-e^{-c'/(n-1)}\). Breadth-first search is dominated by a Galton--Watson process with binomial \(\operatorname{Bin}(n,p)\) offspring, whose mean is bounded away from one for large \(n\). Its total progeny has a uniform exponential tail: choose small \(z>0\) with \(\E e^{z(X-1)}<a<1\) uniformly for offspring \(X\); survival up to \(k\) processed particles implies the sum of the first \(k-1\) independent offspring minus one is nonnegative. Chernoff's inequality, followed by bounding the size by \(n\) on the exceptional Poisson count event, proves the fixed subcritical statements on moments.
+
+For the near-critical sequence dominate similarly by a Poisson count of mean \((1+(L+2)n^{-1/3})n/2\). The failure probability is \(e^{-\Omega(n^{1/3})}\) by the Poisson lower-tail bound. Its simple shadow is dominated by \(G(n,p_*)\) with \(p_*=1/n+(L+3)n^{-4/3}\) for large \(n\). We prove the graph-size estimates for this last graph. They transfer to the fixed-step graph whenever the event in question is increasing in edges, with the negligible failure error. Moment bounds also transfer since sizes are at most \(n\).
+
+Put \(p=p_*\) and let \(Z\) be the total progeny of the dominating binomial Galton--Watson process. Its survival probability is \(O(n^{-1/3})\): the offspring generating function \(g(x)=(1-p+px)^n\) has \(g''(x)\ge a>0\) uniformly for \(x\in[0,1]\), and its fixed point \(1-\rho=g(1-\rho)\) implies \(\rho\le 2(np-1)_+/a\). By the total-progeny identity \cite{Dwass} and the binomial maximal atom bound,
+\[
+ \PP(Z=j)=j^{-1}\PP(\operatorname{Bin}(jn,p)=j-1)
+         \le C j^{-3/2}\quad(j<\infty).
+\]
+This shows \(\PP(|C(v)|\ge s)\le C(s^{-1/2}+n^{-1/3})\) for \(s\le n^{2/3}\). Let \(Y\) be the total vertex mass in components of size at least \(n^{2/3}\). By Janson and Spencer \cite[Lemma 5.1]{JS},
+\(\E Y^a\le C_a n^{2a/3}\) for every fixed positive integer \(a\). For \(s\ge n^{2/3}\),
+\[
+ \PP(|C(v)|\ge s)\le n^{-1}\E[Y\mathbf1_{\{Y\ge s\}}]
+ \le C_a n^{-1/3}(n^{2/3}/s)^{a-1}.
+\]
+Taking \(a\ge2\) proves the tail in \eqref{eq:mom}; the same lemma bounds the contribution of large components to \(\E |C(v)|^q\) by \(n^{-1}\E Y^{q+1}\). Integrating the small-size tail gives the corresponding small-component bound. Further, the probability of a component of size at least \(n/(2r)\) is \(O(n^{-h})\) for any fixed \(h\), by choosing \(a\) large in the bound for \(Y\).
+
+To prove \eqref{eq:joint}, partition the marks in the simple dominating graph by their component membership. For a group of \(h\ge2\) prescribed marks in one component of size at least \(M\), expose previously prescribed disjoint components first; the remaining graph has independent edges with the same parameter \(p\). Stop an exposure sequence if fewer than \(n/2\) vertices remain; this discarded event is contained in the preceding negligible large-component event. At each retained step, condition only on the exposed components, not on a global size event. By label symmetry and comparison of its component sizes to those of the whole \(G(n,p)\), the conditional probability is bounded by
+\[
+ C_r n^{-(h-1)}\E[|C(v)|^{h-1}\mathbf1_{\{|C(v)|\ge M\}}].
+\]
+For \(M\le n^{2/3}\) this is \(O(n^{-h/3})\le C M^{-h/2}\) by \eqref{eq:mom}. For \(M>n^{2/3}\) use the \(q\)-th moment, for \(q\ge h-1+h/2\), to bound it by \(C M^{-h/2}\) again. A singleton group is bounded by \(C M^{-1/2}\). Taking \(M\) to be the maximum of thresholds for that group, multiplying conditional bounds, and summing over the finitely many partitions proves \eqref{eq:joint}. The discarded probability can be absorbed by taking \(h\) in the large-component bound arbitrarily large, since the product on the right is at least \(n^{-r/2}\). The resulting joint event is increasing and transfers as above.
+
+For four or three specific marks in one component, average over the other three or two labels, respectively; the bound is \(C\E |C(v)|^3/n^3=O(n^{-4/3})\) or \(C\E |C(v)|^2/n^2=O(n^{-1})\). For two disjoint pairs, either they are all in one component, or the first pair's co-membership has probability \(O(n^{-2/3})\), and exposing that component leaves the second pair with conditional co-membership probability \(O(n^{-2/3})\) when at least \(n/2\) vertices remain. The exceptional size has negligible probability as above. The events transfer by monotonicity (the pairs may merge).
+
+Finally, in either regime the marked Poisson component size is tight by the corresponding tail bound. While exposing a component of size at most a fixed \(R\) in the Poisson multigraph, the probability of a cycle or multiple edge is \(O_R(1/n)\): at most \(R\) processed vertices, \(O(R^2)\) opportunities to close an edge within the discovered set, and at most \(Rn\) tested pairs with repeated-edge probability \(O(1/n^2)\). Letting \(R\to\infty\) proves the non-tree probability tends to zero. This event is increasing under adding multigraph edges, so it holds in the fixed-step graph.
+\end{proof}
+
+\begin{remark}\label{rem:submark}
+For fixed \(c<1\), the same mark-symmetry arguments give probability \(O(n^{-2})\) for any two mark identifications (three marks together or two disjoint pairs). For the latter bound one can condition on component sizes: the count of ordered choices of the two pairs is at most \((\sum_v |C(v)|)^2\le n\sum_v |C(v)|^2\). This is \(O(n^2)\) in expectation, and dividing by \((n)_4\) proves the assertion. For one prescribed shared pair \(i,j\), the probability of a non-tree marked component is \(o(1/n)\) jointly with that co-membership. Indeed, hold the other finitely many marks fixed and relabel \(j\); there are at most \(|C(i)|\) choices and the exceptional event is unchanged if it concerns a mark other than \(j\). If it concerns \(j\) itself, it is equivalent to that for \(i\) on the shared-pair event. Cauchy--Schwarz, the moment bound and vanishing non-tree probability prove the claim. The same argument for component size \(>R\), using the uniform tail, bounds the joint event by \(o_R(1)/n\) in the limsup as \(n\to\infty\).
+\end{remark}
+
+\section{Fixed-step cycle surgery and the coefficients}
+All measures in this section have the fixed-step law \(\mu=\mu_{n,c}\). For a permutation, the partition of marked labels by its cycles is called its marked partition.
+
+With \(g=(12)(34)\), call a marked partition dominant if exactly one of the pairs \(1,2\) or \(3,4\) is in a common cycle and the other two labels are in separate cycles. Applying \(g\) splits the paired cycle into two and joins the other two, so the set of dominant permutations is \(g\)-invariant. If all four marks are in separate cycles then applying \(g\) makes two pairs; if precisely one cross pair shares a cycle then applying \(g\) puts all four into one cycle. Every other exceptional partition already has at least two mark identifications. Thus for fixed \(c<1\) the exceptional overlap is \(O(n^{-2})\) by Remark \ref{rem:submark}. With \(g=(123)\) the dominant configurations have exactly one shared pair. This class is also invariant: multiplication splits the paired cycle and joins one of the resulting cycles to the third. The all-separate pattern maps to the all-together pattern, so its exceptional overlap is again \(O(n^{-2})\) for fixed \(c<1\).
+
+\subsection*{Exact tree subdensity}
+Write \(A_m=m^{m-2}/(m-1)!\) for \(m\ge2\), and \(A_1=1\). A prescribed \(m\)-cycle admits \(m^{m-2}\) ordered minimal factorizations into transpositions, by D\'enes \cite{Denes}. Equivalently, every ordered list of the \(m-1\) distinct edges of a tree multiplies to a single cycle (each successive edge joins the cycles of separate tree components), and every minimal factorization of an \(m\)-cycle has a connected graph with exactly \(m-1\) edges. Counting all ordered trees by Cayley's formula and using conjugation symmetry over the \((m-1)!\) cycles gives the count.
+
+For a permutation \(\sigma\) in the dominant configurations, let \(\mu^{\rm tr}(\sigma)\) be its subdensity from histories in which each marked graph component is a tree. Suppose there are \(r\) marked permutation cycles of sizes \(m_1,\dots,m_r\), total \(M\), and union \(A\). Set \(s=M-r\), \(H=[n]\setminus A\), and \(N_j=\binom j2\). On this tree event the corresponding graph component sets coincide with these cycle supports. The outside law on \(H\), with \(\ell-s\) steps, is denoted \(\mu_{H,\ell-s}\). For bounded fixed marked sizes and sufficiently large \(n\), exact counting gives
+\begin{equation}\label{eq:dens}
+ \mu^{\rm tr}(\sigma)=
+  \frac{(\ell)_s N_{n-M}^{\ell-s}}{N_n^\ell}
+  \mu_{H,\ell-s}(\sigma|_H)\prod_{i=1}^r A_{m_i}.
+\end{equation}
+Indeed each prescribed cycle contributes \(m_i^{m_i-2}\) ordered lists, and the number of slot choices preserving the order of each list is
+\[\frac{(\ell)_s}{\prod_i(m_i-1)!}.\] All remaining steps occur on \(H\). Under either dominant split-and-merge operation, the total set \(A\), \(M,r,s\), and all outside cycles remain the same. Thus the ratio of the two subdensities is the ratio of the products of \(A\)'s, or equally the ratio of products of \(b_j(c)\), since \(b_j(c)=A_j c^{j-1}e^{-cj}\). If the common prefactor vanishes both subdensities vanish, so the same overlap formula holds without division.
+
+We also need the probabilities of marked sizes in this tree subdensity. Fix \(k\) marked labels in \(r\) prescribed groups of sizes \(r_i\) (sum \(k\)). For fixed component sizes \(m_i\ge r_i\), the exact probability of these groups lying in the indicated tree components is
+\begin{equation}\label{eq:treeprob}
+ \frac{(n-k)_{M-k}}{\prod_i(m_i-r_i)!}
+ \frac{(\ell)_{M-r}N_{n-M}^{\ell-M+r}}{N_n^\ell}
+ \prod_i m_i^{m_i-2}.
+\end{equation}
+There are \((n-k)_{M-k}/\prod_i(m_i-r_i)!\) choices of additional vertices, the tree edges can occupy \((\ell)_{M-r}\) slots, and the outside steps are arbitrary. We interpret a singleton's tree count as one. If \(c=c_n\to c_0\in(0,1]\), for fixed \(m_i\) the probability in \eqref{eq:treeprob} is asymptotic to
+\[
+ n^{r-k}\prod_i b_{m_i}(c_0)\frac{(m_i-1)!}{(m_i-r_i)!};
+\]
+use \(\ell/N_n\sim c_0/n\) and \((N_{n-M}/N_n)^{\ell-M+r}\to e^{-c_0M}\). Given these tree components the endpoint cycles on them are independent uniform cycles by the factorization count. Two specified labels in an \(m\)-cycle have each of the \(m-1\) possible positive ordered arc lengths \(a,b\), \(a+b=m\), with equal probability \(1/(m-1)\). This cancels the factor \(m-1\) in the asymptotic law for one paired group.
+
+\subsection*{Evaluation below criticality}
+For the double-transposition dominant side \(1,2\) together, let \(a,b\) be the two arc lengths in their common cycle and \(u,v\) the lengths of the separate cycles of \(3,4\). Multiplication by \(g\) changes the three lengths from \(a+b,u,v\) to \(a,b,u+v\). The tree-subdensity for the old size and arc pattern is asymptotically \(n^{-1}b_{a+b}b_u b_v\). By \eqref{eq:dens}, the overlap subdensity for this pattern therefore has asymptotic coefficient
+\(\min(b_{a+b}b_u b_v,b_a b_b b_{u+v})\), with \(b_j=b_j(c)\). Symmetry of the other dominant side gives the factor two in \eqref{eq:D}.
+
+For the 3-cycle \(g=(123)\), take the shared pair \(1,2\), with arc A starting at \(1\), of length \(a\), and arc B starting at \(2\), of length \(b\). The cycle of \(3\) has length \(u\). Since \(g(1)=2,g(2)=3,g(3)=1\), left multiplication redirects the incoming edges so that arc B closes on itself while arc A concatenates with the cycle of \(3\). The resulting lengths are \(a+u,b\). The old pattern has tree probability asymptotically \(n^{-1}b_{a+b}b_u\). Thus the overlap tree probability has coefficient
+\(\min(b_{a+b}b_u,b_{a+u}b_b)\). Cyclically permuting the labels gives the factor three in \eqref{eq:T}.
+
+For these computations first restrict the marked parameters to bounded sizes. Replacing the true overlap by the tree overlap on the invariant dominant sets incurs an error bounded by twice the lost probability (use \(|\min(x,y)-\min(x',y')|\le |x-x'|+|y-y'|\) and reindex under \(g\)). By Remark \ref{rem:submark} this is \(o(1/n)\) when \(c<1\) is fixed. The same remark bounds the probability of any large marked size on a dominant configuration by \(o_R(1)/n\), so truncation errors vanish after multiplication by \(n\) and then \(R\to\infty\). The sums are finite because \(\sum_{a,b}b_{a+b}=\sum_m(m-1)b_m=c/(1-c)\), using the mean of the subcritical total progeny. Exceptional overlap is \(O(n^{-2})\). This proves the two individual limits of Theorem \ref{thm:sub}.
+
+For their comparison let \(A,B,U,V\) be independent Borel(\(c\)) variables and put \(Q(a,b)=b_{a+b}/(b_a b_b)\). Then
+\[
+ D(c)/2=\E\min\{Q(A,B),Q(U,V)\},\quad
+ T(c)/3=\E\min\{Q(A,B),Q(A,U)\}.
+\]
+At level \(t\ge0\) let \(q_t(a)=\PP(Q(a,B)>t)\). The survival probabilities of the two minima are respectively \((\E q_t(A))^2\) and \(\E q_t(A)^2\). Jensen's inequality and integration give \(T(c)/3\ge D(c)/2\); the all-ones term of \(D(c)\) is positive. Lemma \ref{lem:overlap} now proves Theorem \ref{thm:sub} and the eventual minimizing type.
+
+\section{The critical fixed-step limit}
+Throughout this section \(c=c_n\to1\), \(c_n\le1+L n^{-1/3}\). We prove that the preceding tree subdensity calculation at fixed sizes extends to the full double-transposition overlap. Near-critical moment estimates alone are too large to bound all overlap by the probability of a shared pair.
+
+\subsection*{Dominant overlap tails}
+Partition the parameters \(a,b,u,v\) of the first dominant side for \(g=(12)(34)\) into dyadic bins \([A,2A),[B,2B),[U,2U),[V,2V)\) where \(A,B,U,V\) are powers of two at least one. Denote this pattern event by \(F\). Given the permutation and graph, hold labels \(1,3,4\) fixed and relabel \(2\) uniformly among the other labels. At most \(2\min(A,B)\) choices can have the two indicated arc lengths along the cycle of \(1\). The graph components of \(1,3,4\) have sizes at least \(\max(A,B),U,V\). Applying \eqref{eq:joint} and averaging over the relabelling by joint conjugation invariance, we obtain
+\[
+ \mu(F)\le\frac Cn\frac{\min(A,B)}{\sqrt{\max(A,B)UV}}.
+\]
+Under \(g\), the two unpaired cycles become the paired cycle with arcs \(u,v\); the new unpaired lengths are \(a,b\). It follows that
+\[
+ \mu(gF)\le\frac Cn\frac{\min(U,V)}{\sqrt{\max(U,V)AB}}.
+\]
+By Cauchy--Schwarz the overlap on \(F\) is at most
+\begin{equation}\label{eq:dyadic}
+ \sqrt{\mu(F)\mu(gF)}
+ \le\frac Cn
+ \frac{\min(A,B)^{1/4}}{\max(A,B)^{1/2}}\,
+ \frac{\min(U,V)^{1/4}}{\max(U,V)^{1/2}}.
+\end{equation}
+The pair series is summable since
+\(\sum_{i\ge j\ge0}2^{-i/2+j/4}<\infty\).
+Consequently the contribution with at least one parameter \(>R\) is \(o_R(1)/n\) uniformly in this regime. The same holds on the second dominant side.
+
+For each fixed \(R\), the tree subdensity can replace the true overlap on the bounded dominant set. This set is invariant under \(g\) when all four parameters are at most \(R\). Indeed if a specified marked graph component is not a tree and \(1,2\) share a cycle of size \(\le2R\), hold labels \(1,3,4\) fixed and relabel \(2\); there are at most \(2R\) choices. The bad event for a fixed mark other than \(2\) is unchanged, and for \(2\) it equals the bad event for \(1\) on the sharing event. Lemma \ref{lem:graph} bounds the resulting probability by \(C R/n\) times a vanishing non-tree probability. This gives error \(o(1/n)\) for fixed \(R\). Therefore the bounded-size evaluation in Section 4 applies with \(c_0=1\). The dyadic summability proves the full dominant coefficient \(D(1)\); the same bound on its finite truncations also proves finiteness, and the all-ones term gives positivity.
+
+\subsection*{Exceptional patterns}
+All four marks in one graph component, and two disjoint marked pairs each together, have probabilities \(O(n^{-4/3})\) by Lemma \ref{lem:graph}. Consequently the all-distinct and cross-pair-only permutation patterns give \(o(1/n)\) overlap by their \(g\)-images, and the two-pair and all-four permutation patterns do too.
+
+It remains to bound the pattern of exactly three marks in one permutation cycle and one separate. The sharing probability bound \(O(n^{-1})\) alone is insufficient. By relabelling assume \(1,2,3\) are together and \(4\) separate. Under \(g\), the transposition \((12)\) cuts the triple cycle into two arcs; the arc containing \(3\) is joined to the cycle of \(4\) by \((34)\). The other arc becomes a singleton-mark cycle; denote its length by \(B_*\). Fix \(R\ge1\). If \(B_*\le R\), at least one of the two arcs between \(1,2\) had length \(\le R\). Holding \(1,4\) fixed and averaging over the labels \(2,3\), there are at most \(2R\) choices of \(2\) and at most \(|C(1)|\) choices for \(3\). The probability is bounded by
+\[
+                 C R\,\E |C(1)|/n^2=O(Rn^{-5/3}).
+\]
+
+For \(B_*>R\), the transformed permutation has a marked triple together and a fourth mark in a separate cycle of size \(>R\). If the corresponding graph components coincide, the probability is \(O(n^{-4/3})\). Otherwise consider the simple dominating graph from the proof of Lemma \ref{lem:graph}. On its count-coupling event either all four are in the same component, which has already been bounded, or the triple shares one component and the fourth has size \(>R\) in another. The triple co-membership probability is \(O(n^{-1})\). Upon exposure of that component, the remaining independent graph's component tail is bounded by \(C R^{-1/2}\), by comparison to the whole dominating graph; the probability of fewer than \(n/2\) remaining vertices is negligible. The total probability of this transformed event is at most \(C/(n\sqrt R)+O(n^{-4/3})\). There are finitely many choices of the triple and singleton, so these bounds apply to their union. The overlap is bounded by the original measure on the short-arc part and by the transformed measure on the long-arc part. Multiplying by \(n\), then taking the limsup in \(n\) followed by \(R\to\infty\), gives zero. This handles all exceptional double-transposition configurations.
+
+\subsection*{The three-cycle comparison}
+For the 3-cycle we only need a lower bound. The true density is at least the tree subdensity, so on any fixed finite collection of dominant parameter choices the overlap multiplied by \(n\) has liminf at least the corresponding truncated sum in \(T(1)\), by the same exact enumeration. Now \(T(1)=\infty\). Indeed, two-sided Stirling estimates give \(A_m\asymp e^m m^{-3/2}\), uniformly for \(m\ge1\), and therefore
+\[
+ Q(a,b)=A_{a+b}/(A_a A_b)\ge C \min(a,b)^{3/2}
+ \quad(c=1).
+\]
+Independent Borel(1) variables satisfy \(\PP(A\ge s)\ge C' s^{-1/2}\) for \(s\ge1\). Thus the event that \(A,B,U\) are all at least a suitably large multiple of \(t^{2/3}\) has probability at least \(C''t^{-1}\) and implies
+\(\min(Q(A,B),Q(A,U))\ge t\). Integrating over \(t\ge1\) shows divergence. Letting the finite truncations grow proves \(nK_n^{(3)}(c_n)\to\infty\). The double-transposition coefficient and Lemma \ref{lem:overlap} now give Theorem \ref{thm:crit}.
+
+In addition, \(D(c)\to D(1)\) as \(c\uparrow1\): for \(1/2\le c\le1\), \(b_j(c)\le 2 b_j(1)\), and the finite series for \(D(1)\) provides a summable majorant in \eqref{eq:D}. This continuity alone would not justify the critical sequence limit, which required the preceding overlap estimates.
+
+\section{Poissonized distance-one curvature}
+At time \(cn/2\) of the rate-one walk there are independent Poisson counts of transpositions on each pair, with mean \(\eta=c/(n-1)\). Denote the multigraph of these events by \(G\). Its simple shadow is \(G(n,p)\), \(p=1-e^{-\eta}\). We now work with \(p_{n,c}\) and \(\tau=(12)\), not the fixed-parity law.
+
+\begin{lemma}\label{lem:pois}
+There is an absolute \(a>0\) such that for each integer \(M\ge2\) satisfying \(a\eta^{-1}M^{-3/2}\ge1\),
+\[
+\begin{aligned}
+ J_n(c)&\ge 2\PP(1,2\text{ share a tree component of size }\le M),\\
+ J_n(c)&\le 2\PP(1,2\text{ share a graph component}).
+\end{aligned}
+\]
+\end{lemma}
+\begin{proof}
+By Lemma \ref{lem:overlap}, \(J_n(c)\) is the overlap of \(p_{n,c}\) and its translate by \(\tau\). The map \(\sigma\mapsto\tau\sigma\) exchanges the event that \(1,2\) share a permutation cycle with its complement (it splits or joins cycles). Therefore the overlap is twice its contribution from the shared-cycle event. Since permutation cycles are contained in graph components, the upper bound follows.
+
+Fix \(\sigma\) with the marks in a common \(m\)-cycle of support \(A\); let \(a_1,a_2\) be the split lengths after multiplication by \(\tau\). The contribution to its probability from a tree component of this support is, by the tree count and independent Poisson clocks,
+\[
+ q(\sigma)=p_{A^c}(\sigma|_{A^c})\,
+          e^{-\eta[m(n-m)+\binom m2]}\eta^{m-1} A_m.
+\]
+Here \(p_{A^c}\) is the independent outside law at the same per-pair clock intensity. A specified ordered list of \(m-1\) events inside \(A\), with no others there, has the Poisson-time simplex weight
+\(e^{-\eta\binom m2}\eta^{m-1}/(m-1)!\).
+To lower-bound \(p_{n,c}(\tau\sigma)\), use the two split cycles as separate tree components with no edges connecting them or to the outside. Its subdensity is
+\[
+ q'(\tau\sigma)=p_{A^c}(\sigma|_{A^c})\,
+          e^{-\eta[m(n-m)+\binom m2]}\eta^{m-2} A_{a_1}A_{a_2}.
+\]
+The same exponential factor counts all pairs touching \(A\); the separate Poisson lists have independent time orderings. The ratio (when the common factor is positive) is at least \(a\eta^{-1}m^{-3/2}\) by Stirling's two-sided bounds on \(A_j\) and \(a_1a_2\le m^2/4\). Thus for \(m\le M\), both true densities are at least \(q(\sigma)\). Summing twice this subdensity on shared cycles proves the result.
+\end{proof}
+
+\subsection*{Subcritical regimes}
+Put \(\varepsilon=1-c\) for \(0<c<1\). Counting simple paths from vertex \(1\) in the underlying simple graph gives
+\(\E(|C(1)|-1)\le\sum_{j\ge1}[(n-1)p]^j\le c/(1-c)\).
+Together with Lemma \ref{lem:pois} this yields
+\begin{equation}\label{eq:poisupper}
+                      J_n(c)\le\frac{2c}{(n-1)(1-c)}.
+\end{equation}
+The exact probability that vertex \(1\) is in a tree component of size \(k\) is
+\[
+ P_k=\binom{n-1}{k-1}k^{k-2}\eta^{k-1}
+         e^{-\eta[k(n-k)+\binom k2]},\qquad k\ge1,
+\]
+with tree count one for \(k=1\). Its ratio to the Borel mass is
+\begin{equation}\label{eq:ratio}
+ \frac{P_k}{b_k(c)}
+ =\prod_{j=0}^{k-2}\left(1-\frac{j}{n-1}\right)
+    \exp\left(\frac{c k(k-1)}{2(n-1)}\right).
+\end{equation}
+For fixed \(M_0>2\), on \(2\le k\le M_0\varepsilon^{-2}\) and \(n\varepsilon^3\to\infty\), logarithmic expansion gives
+\[
+ \log\frac{P_k}{b_k(c)}
+  =\frac{(k-1)(2-\varepsilon k)}{2(n-1)}
+       +O(k^3/n^2)=o(1)
+\]
+uniformly, since
+\[
+\begin{gathered}
+ k/n=O(M_0/(n\varepsilon^2)),\qquad
+ \varepsilon k^2/n=O(M_0^2/(n\varepsilon^3)),\\
+ k^3/n^2=O(M_0^3/(n\varepsilon^3)^2).
+\end{gathered}
+\]
+For \(k=1\) the ratio is one. The cutoff \(M=\lfloor M_0\varepsilon^{-2}\rfloor\) satisfies the condition in Lemma \ref{lem:pois} eventually since
+\[a\eta^{-1}M^{-3/2}\ge a'(n-1)\varepsilon^3/M_0^{3/2}\to\infty.\]
+
+If \(c\) is bounded below by \(c_*>0\), Stirling gives
+\(b_k(c)\le C_{c_*} k^{-3/2}e^{-\varepsilon^2 k/2}\) using \(c-1-\log c\ge\varepsilon^2/2\). Hence the weighted Borel tail \(\sum_{k>M}(k-1)b_k(c)\) is at most \(C_{c_*}\varepsilon^{-1}\int_{M_0-1}^\infty x^{-1/2}e^{-x/2}dx\). Dividing by the full weighted mass \(c/\varepsilon\) makes it uniformly small for large \(M_0\). By symmetry
+\(\PP(1,2\text{ same tree of size }k)=(k-1)P_k/(n-1)\). The lower bound from Lemma \ref{lem:pois}, \eqref{eq:ratio} and the weighted tail thus matches \eqref{eq:poisupper} after \(n\to\infty\) and \(M_0\to\infty\).
+
+If \(c=c_n\to0\), use only the shared tree of size two. Its probability is exactly \(\eta e^{-\eta(2n-3)}\sim c/n\); the split ratio is \(\eta^{-1}\ge1\) for large \(n\). This again matches the upper bound. Every subsequence has a further subsequence either bounded below or tending to zero, establishing the first assertion of Theorem \ref{thm:Poisson} in its full stated regime.
+
+\subsection*{The critical Poisson window}
+Let \(c_n=1+\lambda_n n^{-1/3}\) with \(|\lambda_n|\le L\). A fixed small \(\delta>0\) ensures \(a\eta^{-1}(\delta n^{2/3})^{-3/2}\ge1\) for large \(n\), uniformly for bounded \(\lambda_n\). For \(m/n^{2/3}=x\in[\delta/2,\delta]\) and \(\lambda_n\to\lambda\), Stirling in \(b_m(c_n)\) and second-order expansion in \eqref{eq:ratio} give
+\[
+ \PP(1,2\text{ same tree of size }m)
+ =\frac{m-1}{n-1}P_m
+ =(1+o(1))\,n^{-4/3}
+       \frac{e^{-\lambda^2x/2+\lambda x^2/2-x^3/6}}{\sqrt{2\pi x}}.
+\]
+For completeness the Borel formula (as a pointwise expression even above \(c=1\)) has Stirling factor
+\(c_n^{-1}(2\pi)^{-1/2}m^{-3/2}
+ e^{m(\log c_n+1-c_n)}\).
+The exponent tends to \(-\lambda^2x/2\). The linear sum of the log falling-factorial factors in \eqref{eq:ratio}, combined with its exponential, is
+\((m-1)(2+(c_n-1)m)/(2(n-1))\to\lambda x^2/2\).
+The quadratic logarithmic sum tends to \(-x^3/6\) and the remaining error is \(O(m^4/n^3)=o(1)\). All estimates are uniform on this compact \(x\)-interval. Summing over the interval of \(m\)'s and using Lemma \ref{lem:pois} proves the explicit liminf lower bound. The integral has a positive minimum over bounded \(\lambda\)-ranges, so subsequence compactness gives a uniform order lower bound when \(\lambda_n\) is bounded.
+
+For the upper bound, the simple shadow has \(p=1-e^{-c_n/(n-1)}\le n^{-1}+(L+3)n^{-4/3}\) eventually. The moment estimate in the proof of Lemma \ref{lem:graph} for this dominating simple graph gives \(\E|C(1)|=O(n^{1/3})\). Alternatively this is the \(q=2\) case of the component-size sum in \cite[Corollary 5.3]{JS}, after division by \(n\). The graph co-membership upper bound in Lemma \ref{lem:pois} yields \(J_n(c_n)=O(n^{-2/3})\). This completes the proof and establishes the distinct critical-window scales.
+
+\clearpage
+\section*{AI-use declaration}
+Generative AI (OpenAI) contributed substantially to development of the arguments from the existing research notes, independent checking of proof steps and source hypotheses, and drafting and editing the manuscript. The named human author is responsible for assessing the claims before submission. This declaration does not assert independent human verification or guarantee priority.
+
+\begin{thebibliography}{9}\small
+\bibitem{BS}
+N.~Berestycki and B.~\c{S}eng\"ul, \emph{Cutoff for conjugacy-invariant random walks on the permutation group}, Probab. Theory Related Fields \textbf{173} (2019), 1197--1241, \href{https://doi.org/10.1007/s00440-018-0844-y}{doi:10.1007/s00440-018-0844-y}; arXiv:1410.4800v2.
+\bibitem{Denes}
+J.~D\'enes, \emph{The representation of a permutation as the product of a minimal number of transpositions, and its connection with the theory of graphs}, Publ. Math. Inst. Hungar. Acad. Sci. \textbf{4} (1959), 63--71.
+\bibitem{Dwass}
+M.~Dwass, \emph{The total progeny in a branching process and a related random walk}, J. Appl. Probab. \textbf{6} (1969), 682--686.
+\bibitem{JS}
+S.~Janson and J.~Spencer, \emph{A point process describing the component sizes in the critical window of the random graph evolution}, Combin. Probab. Comput. \textbf{16} (2007), 631--658, \href{https://doi.org/10.1017/S0963548306008327}{doi:10.1017/S0963548306008327}.
+\bibitem{Ollivier}
+Y.~Ollivier, \emph{Ricci curvature of Markov chains on metric spaces}, J. Funct. Anal. \textbf{256} (2009), 810--864.
+\bibitem{OllivierProblems}
+Y.~Ollivier, \emph{Discrete Ricci curvature: Open problems}, Problem U, author notes, \url{https://www.yann-ollivier.org/rech/publs/problems_curvmarkov.pdf}.
+\end{thebibliography}
+\end{document}
+

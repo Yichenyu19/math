@@ -1,0 +1,431 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Hcal}{\mathcal H}
+\newcommand{\hpi}{\widehat\pi}
+\newcommand{\hP}{\widehat P}
+\title[Sharp reversible lifting gain]{Sharp logarithmic mixing-time gain by reversible lifting}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\protect\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J10,60J45,60C05}
+\keywords{Markov chain lifting, stationary stopping time, reversible chain, mixing time}
+\date{}
+\begin{document}
+\begin{abstract}
+Chen, Lov\'asz and Pak showed that the stationary-stopping mixing time of a
+finite reversible Markov chain can exceed that of a reversible lift by at most
+a logarithmic factor in the inverse minimum stationary probability of the
+original chain. Their explicit family attained this scale with a
+double-logarithmic loss. We give a family of lazy reversible weighted chains
+which attains the full logarithmic factor. The lift is a tree of order
+$k^2$ and the collapsed chain is a path of order $k$, with minimum
+stationary probabilities exponentially small in $k$. The lift has
+stationary-stopping mixing time $O(k)$, whereas the collapse requires
+$\Omega(k^2)$. The construction uses private paths from traps to a common
+hub, so the strong drift along each private path does not force a large
+inter-level transition probability in the collapsed chain. The upper bound
+for the lift is proved with an exact stationary stopping rule, and the same
+order of gain follows for total-variation mixing of the lazy chains.
+\end{abstract}
+\maketitle
+
+\section{The lifting problem}
+
+For a finite irreducible transition matrix $P$ on $V$, write
+$\pi$ for its stationary law and $Q(x,y)=\pi(x)P(x,y)$ for its
+stationary flow. We use discrete time throughout, and call a chain lazy
+when $P(x,x)\geq 1/2$ for every $x$. The chain is reversible
+if $Q(x,y)=Q(y,x)$.
+
+Let $\hP$ on $\widehat V$ have stationary law $\hpi$ and let
+$f:\widehat V\to V$ be onto. Its collapse $P$ under $f$ is
+defined by
+\begin{equation}\label{eq:collapse}
+\begin{split}
+\pi(u)&=\sum_{f(x)=u}\hpi(x),\\
+\pi(u)P(u,v)&=\sum_{\substack{f(x)=u\\ f(y)=v}}\hpi(x)\hP(x,y).
+\end{split}
+\end{equation}
+Then $\hP$ is a lift of $P$. This definition is that of
+Chen, Lov\'asz and Pak \cite[Section~3]{CLP} and of induced chains in
+Aldous and Fill \cite[Section~4.6.1]{AF}. It matches stationary
+one-step flows, not necessarily the law of the projected process at
+all times. In particular, no strong lumpability condition is imposed.
+
+Our principal mixing parameter is precisely the one in
+\cite[Section~2.1]{CLP}:
+\begin{equation}\label{eq:H}
+ \begin{split}
+ \Hcal(P)&=\max_{x\in V}\inf\{\E_x T:
+ \mathcal L_x(X_T)=\pi,\\ 
+ &\hspace{70pt}T\text{ a finite randomized stopping time}\}.
+\end{split}
+\end{equation}
+Randomization is independent of the chain's future transitions; the
+stop decision at a time may depend on the observed history. The target
+law must be exactly stationary, but $T$ and $X_T$ need not be independent.
+Write $\pi_* = \min_{u\in V}\pi(u)$ and
+$\widehat\pi_* = \min_{x\in\widehat V}\hpi(x)$.
+
+In the reversible setting, the logarithmic bound
+\begin{equation}\label{eq:clp}
+ \Hcal(P)\leq 128\log(1/\pi_*)\Hcal(\hP)
+\end{equation}
+is Corollary~3.4 of Chen, Lov\'asz and Pak \cite{CLP}, obtained from
+their Proposition~3.3 and the comparison with average set-hitting time.
+Here $\pi_*$ is the minimum for the collapsed chain. Their Example~3.5
+exhibits a reversible lift attaining gain of order
+$\log(1/\pi_*)/\log\log(1/\pi_*)$; see also the discussion in
+Ganapathy \cite[Theorem~3.41]{Ganapathy} and the later
+article \cite[Section~6]{Ganapathy07}. The latter also establishes
+related upper bounds by robust mixing methods. In particular, the qualitative
+negative answer to the question of Aldous and Fill concerning a
+constant-factor bound under collapsing was already established by
+Chen, Lov\'asz and Pak. Our purpose is to close the remaining gap in
+the order of the gain in \eqref{eq:clp}.
+
+\begin{theorem}\label{thm:main}
+For each integer $k\geq12$ there is a finite irreducible lazy
+reversible chain $P_k$ on $k+1$ states, with a lazy reversible
+lift $\hP_k$ on $1+k+k(k+1)/2$ states, such that
+\begin{align}
+ \Hcal(\hP_k)&\leq22 k,\label{eq:upper}\\
+ \Hcal(P_k)&\geq\frac{8}{25}k^2,\label{eq:lower}\\
+ \log(1/\pi_*)&=\Theta(k),
+ \qquad \log(1/\widehat\pi_*)=\Theta(k).\label{eq:scale}
+\end{align}
+The non-loop transition graph of $P_k$ is a path, and that of
+$\hP_k$ is a tree. Consequently,
+\[
+ \frac{\Hcal(P_k)}{\Hcal(\hP_k)}
+   =\Theta(k)=\Theta\bigl(\log(1/\pi_*)\bigr)
+   =\Theta\bigl(\log(1/\widehat\pi_*)\bigr).
+\]
+All order constants are absolute.
+\end{theorem}
+
+\section{Private paths and their collapse}
+
+Fix $k\geq12$, and let $m_j=4^j$ for $0\leq j<k$.
+The lifted state space has a hub $h$, traps $t_i$
+for $0\leq i<k$, and vertices $a_{i,j}$ for
+$0\leq i\leq j<k$. For each $i$, form the path
+\[
+ t_i,\ a_{i,i},\ a_{i,i+1},\ \ldots,\ a_{i,k-1},\ h.
+\]
+These paths are disjoint except for the common hub. Write $a_{i,k}=h$
+when referring to an edge on the $i$-th path. Give the first edge
+conductance $m_i/k$, and for $i\leq j<k$ set
+\[
+ c_{i,j}=c(a_{i,j},a_{i,j+1})
+      =\frac{m_i}{k}2^{j-i}.
+\]
+All edge conductances $c(x,y)$ are symmetric and positive on these
+edges, and zero on other distinct pairs. Assign the following
+unnormalized stationary masses:
+\begin{equation}\label{eq:mass}
+ \mu(t_i)=m_i,\qquad
+ \mu(a_{i,j})=2\sum_{y\sim a_{i,j}}c(a_{i,j},y),\qquad
+ \mu(h)=4\cdot4^k .
+\end{equation}
+Let $M=\sum_x\mu(x)$. For $x\ne y$ define
+$\hP_k(x,y)=c(x,y)/\mu(x)$, and use the remaining probability
+for holding at $x$. The probability of departing to a distinct
+vertex is $1/k$ at a trap and $1/2$ at a path vertex.
+At the hub the total incident conductance is
+\[
+ \sum_{i=0}^{k-1}c_{i,k-1}
+ =\frac{4^{k-1}}{k}\sum_{i=0}^{k-1}2^{-(k-1-i)}
+ <\frac{2\cdot4^{k-1}}{k},
+\]
+so the probability of departing is less than $1/(8k)$.
+Thus all rows are valid and the chain is lazy. The underlying tree is
+connected. Symmetry of $c$ verifies detailed balance with
+\(\hpi(x)=\mu(x)/M\), so the chain is reversible and irreducible.
+
+Collapse $t_j$ and each $a_{i,j}$ with $i\leq j$ to level $j$
+for $0\leq j<k$, and collapse $h$ to level $k$.
+Let $\mu_j$ denote the sum of the masses in level $j$.
+The only edges between different levels connect consecutive levels.
+The total conductance between levels $j$ and $j+1$ is
+\begin{equation}\label{eq:Cj}
+ C_j=\sum_{i=0}^{j}c_{i,j}
+   =\frac{4^j}{k}\sum_{r=0}^{j}2^{-r}
+   <\frac{2m_j}{k}
+   \qquad (0\leq j<k).
+\end{equation}
+The incoming edge at $a_{j,j}$ has conductance $c_{j,j}$, and
+at $a_{i,j}$ for $i<j$ it has conductance $c_{i,j}/2$.
+Consequently $\mu(a_{i,j})\leq 4c_{i,j}$. In particular the
+more generous estimate
+\[
+ m_j\leq\mu_j\leq m_j+6C_j
+    \leq(1+12/k)m_j
+\]
+holds for $j<k$, and $\mu_k=\mu(h)$.
+Since $k\geq12$, these estimates yield
+\begin{equation}\label{eq:M}
+ 4\cdot4^k\leq M\leq(4+2/3)4^k,
+ \qquad \pi(k)=\hpi(h)\geq\frac{4}{4+2/3}>\frac45.
+\end{equation}
+
+The collapsed chain $P_k$ is precisely the birth--death chain with
+stationary law $\pi(j)=\mu_j/M$ and off-diagonal transitions
+$P_k(j,j+1)=C_j/\mu_j$, $P_k(j+1,j)=C_j/\mu_{j+1}$;
+the remaining probability is assigned to holding. These formulas
+satisfy \eqref{eq:collapse} for the off-diagonal flows and the diagonal
+flows follow by summing the row. All edge transitions are positive.
+With $C_{-1}=C_k=0$ we have, at $j<k$,
+\begin{equation}\label{eq:jump}
+ 1-P_k(j,j)
+ =\frac{C_{j-1}+C_j}{\mu_j}
+ \leq \frac{5}{2k},
+\end{equation}
+using $m_{j-1}=m_j/4$ for $j\geq1$. At level $k$ this
+bound also holds by the hub calculation. This proves laziness of
+the collapse, and it is reversible by construction.
+
+The use of separate paths is essential to these estimates. Every
+individual path has conductances increasing by a factor of two towards
+the hub, while the trap masses increase by a factor of four with level.
+The earlier paths therefore require only a bounded geometric sum of
+the inter-level conductance scale at each new level. It is this
+difference between the two geometric scales that keeps the collapsed
+chain slow.
+
+\section{Lower bound for the collapse}
+
+Start $P_k$ at level $0$, and let $T$ be any finite randomized
+stopping time with stationary output. If $\E_0 T=\infty$, the
+claimed lower bound for its mean is immediate. Otherwise let
+\[
+ J_T=\sum_{n\geq0}\mathbf 1_{\{T>n\}}
+                  \mathbf 1_{\{X_{n+1}\ne X_n\}}
+\]
+count the nonholding steps before stopping. On $\{X_T=k\}$,
+at least $k$ such steps have occurred, since every nonholding step
+changes the level by one. By \eqref{eq:M},
+\[
+ \E_0J_T\geq k\PP_0(X_T=k)=k\pi(k)>\frac45 k.
+\]
+The event $\{T>n\}$ is measurable before the $(n+1)$-st
+transition is drawn. Conditioning on the past, including the
+randomization used in the stopping decisions, and using \eqref{eq:jump}
+and Tonelli's theorem gives
+\[
+ \E_0J_T\leq\frac{5}{2k}\sum_{n\geq0}\PP_0(T>n)
+             =\frac{5}{2k}\E_0T .
+\]
+It follows that $\E_0T\geq(8/25)k^2$. Taking the infimum
+over all admissible stopping rules from level $0$ proves
+\eqref{eq:lower}.
+
+\section{Upper bound for the lift}
+
+We first bound the time needed to arrive at the hub. For a
+finite reversible weighted tree with masses $\mu$ and
+conductances $c$, let $uv$ be an edge and $A$ the component
+containing $u$ after deleting that edge. The hitting-time identity
+\begin{equation}\label{eq:tree}
+ \E_u \tau_v=\frac{\mu(A)}{c(u,v)}
+\end{equation}
+is classical; it appears in \cite[Example~3.5]{CLP}.
+Indeed, the function $g(x)=\E_x\tau_v$ satisfies
+\[
+ \sum_y c(x,y)(g(x)-g(y))=\mu(x)
+ \quad (x\ne v),\qquad g(v)=0.
+\]
+Summing over $x\in A$ cancels internal edges and leaves
+$c(u,v)g(u)=\mu(A)$. This proves \eqref{eq:tree}.
+
+Consider the edge from $a_{i,j}$ to $a_{i,j+1}$ oriented
+towards $h$. The component on the $a_{i,j}$ side contains
+exactly $t_i,a_{i,i},\ldots,a_{i,j}$. Its mass is bounded by
+\[
+ m_i+4\sum_{r=i}^{j}c_{i,r}\leq m_i+8c_{i,j}.
+\]
+Hence by \eqref{eq:tree} the expected time to traverse this edge
+from its left endpoint is at most
+\[
+ 8+\frac{m_i}{c_{i,j}}=8+k\,2^{-(j-i)}.
+\]
+The expected time from $t_i$ to $a_{i,i}$ is $k$. By adding
+mean passage times along the unique path to $h$, using the
+strong Markov property at each successive vertex, we obtain
+\begin{equation}\label{eq:L}
+ L:=\max_x\E_x\tau_h\leq k+8k+2k=11k.
+\end{equation}
+All the means used here are finite because the chain is finite
+and irreducible.
+
+We next give an exact stationary stopping rule, rather than
+using a stopping rule whose output is merely close to stationarity.
+
+\begin{lemma}\label{lem:stop}
+Let $R$ be a finite irreducible reversible chain with stationary law
+$\nu$ and let $h$ be a state. If $L=\max_x\E_x\tau_h$,
+then $\Hcal(R)\leq2L$.
+\end{lemma}
+\begin{proof}
+Define $e(y)=\E_y\tau_h$, with $e(h)=0$.
+The hitting-time equation gives $((I-R)e)(y)=1$ off $h$.
+Since $\nu(I-R)e=0$, the value at $h$ is $1-1/\nu(h)$.
+Set $v(y)=\nu(y)(L-e(y))\geq0$, now viewed as a row vector.
+Reversibility and stationarity give
+\begin{equation}\label{eq:balance}
+ v(I-R)=\delta_h-\nu.
+\end{equation}
+In fact the $y$-th coordinate of the left side is
+$-\nu(y)((I-R)e)(y)$, which is the stated right side.
+
+Start at $h$. At every arrival at $y$, including time zero,
+stop with probability $s(y)=\nu(y)/(\nu(y)+v(y))$, otherwise
+make one $R$-transition. Holding transitions count as new arrivals.
+All $s(y)>0$, and there are finitely many states, so the rule stops
+almost surely and with finite mean. Its expected arrival-count vector
+$w$, including the terminal arrival, satisfies
+\begin{equation}\label{eq:arrival}
+ w=\delta_h+[w(1-s)]R,
+\end{equation}
+where multiplication by $1-s$ is coordinatewise.
+The row sums of the substochastic kernel
+\(\operatorname{diag}(1-s)R\) are bounded above by
+$1-\min_y s(y)<1$; thus \eqref{eq:arrival} has a unique
+finite solution. By \eqref{eq:balance}, that solution is $w=\nu+v$.
+Therefore the terminal law is $w s=\nu$, and the expected number
+of transitions is
+\[
+ \sum_y w(y)(1-s(y))=\sum_y v(y)\leq L.
+\]
+Starting from any state, first hit $h$, then use this rule with
+fresh independent randomization. The expected total time is at
+most $2L$, and the output has law $\nu$.
+\end{proof}
+
+Applying Lemma~\ref{lem:stop} with $R=\hP_k$ and \eqref{eq:L}
+proves \eqref{eq:upper}.
+
+\section{Sharpness of the order}
+
+The smallest trap mass is $1$. The smallest path-vertex mass
+is $4/k$, attained at $a_{0,0}$. Every other path-vertex
+mass is at least $4/k$, since for $i<j$ it equals $3c_{i,j}$
+and $c_{i,j}\geq 2/k$; for $i=j$ it equals $4c_{i,i}$.
+The hub mass is larger. Thus
+$\widehat\pi_*=(4/k)/M$. For the collapsed chain
+the minimum mass is $\mu_0=1+4/k$: all other levels have
+mass at least $4$. Therefore $\pi_*=(1+4/k)/M$.
+The bounds \eqref{eq:M} imply \eqref{eq:scale}.
+
+Combining \eqref{eq:upper} and \eqref{eq:lower} gives
+\[
+ \frac{\Hcal(P_k)}{\Hcal(\hP_k)}
+ \geq\frac{4}{275}k.
+\]
+The matching upper bound follows from the established
+Chen--Lov\'asz--Pak inequality \eqref{eq:clp}, since both
+chains are finite, irreducible, reversible and satisfy their lifting
+definition. This completes the proof of Theorem~\ref{thm:main}.
+It also gives $\Hcal(\hP_k)=\Theta(k)$ and
+$\Hcal(P_k)=\Theta(k^2)$, by combining the one-sided estimates
+with \eqref{eq:clp}.
+
+\begin{corollary}
+For the same pair of chains the total-variation mixing-time ratio
+satisfies
+\[
+ \frac{t_{\rm mix}(P_k)}{t_{\rm mix}(\hP_k)}
+ =\Theta\bigl(\log(1/\pi_*)\bigr),
+\]
+where
+\[
+ t_{\rm mix}(R)=\min\{t\geq0:
+       \max_x\|R^t(x,\cdot)-\nu\|_{\rm TV}\leq1/4\},
+\]
+and $\nu$ is the stationary law of $R$.
+\end{corollary}
+\begin{proof}
+For finite irreducible lazy reversible chains, $\Hcal$ as
+defined in \eqref{eq:H} and $t_{\rm mix}$ are equivalent up
+to universal factors. This is the standard stationary-time
+comparison, in the formulation of \cite[Corollary~2.5]{PS}
+and \cite[Section~24.1]{LP}; the latter uses the same
+randomized stopping-time parameter and states the comparison for
+already lazy chains. Apply the comparison to both chains.
+\end{proof}
+
+\begin{remark}
+The construction allows arbitrary positive edge weights and holding
+probabilities. It concerns the stationary-flow notion of lifting,
+not a strongly lumpable Markov projection, a uniform stationary
+law, or simple unweighted graphs. Its two minimum stationary
+probabilities have comparable logarithms, not a constant ratio:
+$\widehat\pi_*/\pi_*=4/(k+4)$.
+This result does not address the polynomial-small-mass or group cases
+asked about in \cite[Section~6, Question~1]{Ganapathy07}.
+No assertion is made about the optimal numerical constant in
+\eqref{eq:clp} or the best lift under more restrictive hypotheses.
+\end{remark}
+
+\section*{AI use declaration}
+Generative AI made substantive contributions to the private-path
+construction, its stopping-rule and mixing-time arguments,
+the literature and proof checks, and the preparation of this manuscript.
+The earlier lifting theorem, tree hitting-time identity and qualitative
+counterexample of Chen, Lov\'asz and Pak, and the stationary-time
+comparison results of other authors, are explicitly credited.
+This version underwent internal proof checks. It has not undergone
+external peer review or formal verification. The named author is
+responsible for verifying the mathematics, attribution and author
+contribution before dissemination.
+
+\begin{thebibliography}{9}
+\bibitem{AF}
+D. Aldous and J. A. Fill,
+\emph{Reversible Markov Chains and Random Walks on Graphs},
+unfinished monograph, 2002; recompiled version, 2014.
+Section~4.6.1 (chapter dated 1994).
+\url{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch4.S6.html}.
+
+\bibitem{CLP}
+F. Chen, L. Lov\'asz and I. Pak,
+Lifting Markov chains to speed up mixing,
+\emph{Proceedings of the Thirty-First Annual ACM Symposium on Theory
+of Computing}, ACM, 1999, 275--281.
+\href{https://doi.org/10.1145/301250.301315}{doi:10.1145/301250.301315}.
+
+\bibitem{Ganapathy}
+M. K. Ganapathy,
+\emph{Robust Mixing}, Ph.D. thesis, University of Chicago, 2006.
+\url{https://people.cs.uchicago.edu/~laci/students/ganapathy.pdf}.
+
+\bibitem{Ganapathy07}
+M. K. Ganapathy,
+Robust mixing, \emph{Electron. J. Probab.} \textbf{12} (2007),
+no.~10, 262--299.
+\href{https://doi.org/10.1214/EJP.v12-398}{doi:10.1214/EJP.v12-398}.
+
+\bibitem{LP}
+D. A. Levin and Y. Peres, with contributions by E. L. Wilmer,
+\emph{Markov Chains and Mixing Times}, second edition,
+American Mathematical Society, 2017.
+
+\bibitem{PS}
+Y. Peres and P. Sousi,
+Mixing times are hitting times of large sets,
+\emph{J. Theoret. Probab.} \textbf{28} (2015), 488--519.
+\href{https://doi.org/10.1007/s10959-013-0497-9}{doi:10.1007/s10959-013-0497-9};
+\href{https://arxiv.org/abs/1108.0133}{arXiv:1108.0133}.
+\end{thebibliography}
+
+\end{document}

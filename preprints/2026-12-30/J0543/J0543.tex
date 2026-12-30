@@ -1,0 +1,307 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\whp}{asymptotically almost surely}
+\newcommand{\card}[1]{\lvert #1\rvert}
+\title[Dimension of sparse random graph orders]{The leading exponential order of the dimension of sparse random graph orders}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\linebreak Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{06A07, 05C80}
+\keywords{Random graph order, order dimension, reachability, random graph}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+Let \(P_{n,p}\) be the partial order on \([n]\) obtained by orienting every edge of \(G(n,p)\) in the increasing direction and taking the transitive closure. We prove that for \(p=c/n\), uniformly over \(1\le c\le\log n\), the dimension of \(P_{n,p}\) is between \(e^c/c^{2001}\) and \(Ce^c c^3\) asymptotically almost surely whenever \(c\) exceeds a sufficiently large absolute constant; the upper bound holds throughout the range. In particular, \(\log\dim P_{n,p}=(1+o(1))c\) with high probability for every sequence \(c\to\infty\) in this interval. This establishes the dimension-exponent conjecture of Gao and Kumar, including arbitrary sequences approaching the logarithmic endpoint. The lower bound uses multistage expansion of small sets followed by a geometric-waiting-time estimate for increasing reachability. The upper bound transfers a known comparability-degree theorem and supplements the sublogarithmic result of Gao and Kumar.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+All logarithms are natural. For \(0<p<1\), let \(G(n,p)\) be the random graph on the naturally ordered vertex set \([n]=\{1,\dots,n\}\), each edge present independently with probability \(p\). Write \(x<_{P}y\) in the random graph order \(P=P_{n,p}\) precisely when an increasing path leads from \(x\) to \(y\) in the graph. The dimension \(\dim P\) is the least number of linear extensions whose intersection equals \(P\).
+
+Bollob\'as and Brightwell \cite{BB} studied the dimension for a variety of density regimes. In particular, as recalled in \cite[Theorem~2(c)]{GK}, they established a lower bound of order \(e^{pn}\) and an upper bound of order \(e^{pn}\log^3 n\) for
+\[
+ \frac45\log n\le pn\le \log n-\log\log n.
+\]
+They also obtained a bound of order \(p^{-1}\) for \((\log n)/n\le p\ll1/\log n\). Gao and Kumar \cite[Theorem~11]{GK} proved an exponential lower bound for fixed \(c=pn\), with leading exponent tending to \(1/6\) as \(c\) increases. Their Theorem~12 gives an upper bound \(O(c^4 e^c)\) for sequences with \(1\le c=o(\log n)\). Their Conjecture~13 asks for positive functions \(\beta,\gamma\) tending to one at infinity which sandwich the dimension between \(e^{\beta(c)c}\) and \(e^{\gamma(c)c}\) with probability tending to one, for all sequences \(1\le c\le\log n\).
+
+\begin{theorem}\label{thm:main}
+There exist absolute constants \(C\ge1\) and \(c_0>1\) such that for all sequences \(1\le c=c_n\le\log n\), the following hold \whp:
+\begin{align}
+ \dim P_{n,c/n}&\le C e^c c^3,\label{eq:upper}\\
+ \dim P_{n,c/n}&\ge 2,\label{eq:two}\\
+ \dim P_{n,c/n}&\ge \frac{e^c}{c^{2001}}
+       \qquad\text{on indices with }c\ge c_0.\label{eq:lower}
+\end{align}
+In particular the error probabilities can be taken uniformly over the indicated ranges.
+\end{theorem}
+
+\begin{corollary}\label{cor:conj}
+Conjecture~13 of Gao and Kumar holds. For a sequence \(c\to\infty\) with \(c\le\log n\), one has
+\[
+ \frac{\log\dim P_{n,c/n}}{c}\longrightarrow 1
+ \quad\text{in probability}.
+\]
+\end{corollary}
+\begin{proof}
+Increase \(c_0\), if necessary, so that \(1-2001\log c/c>0\) for \(c\ge c_0\). Use
+\[
+ \beta(c)=
+ \begin{cases}
+  (\log2)/(2c),&1\le c<c_0,\\
+  1-2001\log c/c,&c\ge c_0,
+ \end{cases}
+ \qquad
+ \gamma(c)=1+\frac{\log C+3\log c}{c}.
+\]
+Both functions are positive and tend to one. The conclusion follows from Theorem~\ref{thm:main}.
+\end{proof}
+
+The new lower-bound ingredient is a uniform estimate for comparisons between arbitrary small subsets of two blocks. A multistage exposure produces many seeds from each such subset. We then estimate the probability that a reachability exploration starting from the seeds crosses the middle of the vertex interval. Its failure probability pays for the entropy of choosing both subsets. This is important: a statement about the reachability of a typical vertex would not suffice for all linear extensions.
+
+We do not claim an optimal polynomial prefactor, a sharp fixed-\(c\) constant, the stronger constant-factor extension conjectured by Bollob\'as and Brightwell, or a solution of \cite[Open Problem~14]{GK} concerning small fixed \(c>1\).
+
+\section{Upper bound}
+We use the following known comparability-degree estimate of Groenland, Montgomery, Nenadov and Sauermann \cite[Theorem~1]{GMNS}: if every element of a finite poset \(Q\) is comparable to at most \(d\) other elements, where \(d\) is an integer at least five, then
+\begin{equation}\label{eq:degree}
+ \dim Q\le50d\log d.
+\end{equation}
+It improves the classical F\"uredi--Kahn estimate \cite{FK} by one logarithmic factor.
+
+\subsection*{The logarithmic regime}
+Fix \(v\in[n]\). Scan the vertices after \(v\) in increasing order, starting with the reached set \(\{v\}\). If \(R\) vertices have been reached, the next vertex is reached with conditional probability
+\begin{equation}\label{eq:pR}
+ p_R=1-(1-p)^R.
+\end{equation}
+Indeed, precisely the edges from the reached set to that new vertex are tested, and they are fresh Bernoulli variables.
+
+Let \(Y\) be a continuous-time pure-birth process, started from one particle, with birth rate \(\lambda k\) in state \(k\), where \(\lambda=-\log(1-p)\). Sample \(Y\) at integer times. From state \(k\) its probability of at least one birth in the next unit interval is \(1-e^{-\lambda k}\). A monotone coupling hence dominates the reached count by \(Y\): if the counts agree, couple the increment of the reached count with the occurrence of a birth, while if \(Y\) is larger, a one-step increment cannot overtake it. The birth process at time \(n\) is geometric on the positive integers with parameter \(e^{-\lambda n}\). Uniformly for \(c\le\log n\), we have
+\(\lambda n\le c+1\) for all sufficiently large \(n\).
+With
+\[
+ K_n=\lceil 10e^{c+1}\log n\rceil+1
+\]
+the probability that the forward reached count is at least \(K_n\) is at most
+\[
+ (1-e^{-\lambda n})^{K_n-1}
+ \le \exp(-(K_n-1)e^{-\lambda n})\le n^{-10}.
+\]
+By reflection, the backward count has the same bound. A union bound over all \(2n\) scans implies that the maximum degree \(\Delta\) of the comparability graph satisfies
+\begin{equation}\label{eq:delta}
+ \Delta\le 2K_n=O(e^c\log n)
+\end{equation}
+with probability at least \(1-2n^{-9}\). For \(c\ge\sqrt{\log n}\), this is \(O(e^c c^2)\), and \(\log(\Delta+5)=O(c)\). Applying \eqref{eq:degree} (with a bound on the degree no smaller than five) proves \eqref{eq:upper} on this range.
+
+\subsection*{The sublogarithmic regime}
+For \(1\le c\le\sqrt{\log n}\), we use the actual decomposition in the proof of \cite[Theorem~12, Section~6]{GK}. We record the details needed for the transfer of \eqref{eq:degree}. For a poset, let \(D[S]\) and \(U[S]\) be the closed down-set and up-set generated by \(S\), respectively, and write \(D[x]=D[\{x\}]\), \(U[x]=U[\{x\}]\).
+In the notation of \cite[(14)]{GK}, choose a sufficiently large constant \(K\) and let
+\[
+ \alpha=Kce^c,\qquad
+ S=\{x:\card{D[x]\cup U[x]}\ge10Kc\alpha\}.
+\]
+Their Lemma~30 and its dual give, \whp, that the cover graphs of the induced suborders \(P[D[S]]\) and \(P[U[S]]\) have only tree or unicyclic components. Consequently both dimensions are at most four by their Theorems~3 and~4 (using the usual maximum over components, with dimension at most two for a disjoint sum of components of dimension at most two).
+Writing \(D=D[S]\setminus S\) and \(U=U[S]\setminus S\), the decomposition bound \cite[Theorem~8 and the proof of Theorem~12]{GK} gives
+\[
+ \dim P\le2\big(8+\dim P[D\cup U]+\dim P[[n]\setminus S]\big).
+\]
+Each vertex of the two remaining suborders lies outside \(S\). Its comparability degree is therefore bounded by \(10Kc\alpha=10K^2c^2e^c\). By \eqref{eq:degree}, each of those suborders has dimension \(O(e^c c^3)\). This proves the bound in the sublogarithmic regime, with absolute constants. The logarithmic-regime argument above does not use this decomposition.
+
+The two arguments apply to any sequence in \(1\le c\le\log n\), including one that switches between the two regimes. To apply a sublogarithmic theorem, one can replace \(c_n\) by \(1\) on the indices with \(c_n>\sqrt{\log n}\). Uniformity also follows by a subsequence contradiction: a failure probability bounded away from zero along some choices of \(c_n\) would contradict the corresponding sequential assertion. This proves \eqref{eq:upper}.
+
+\section{Multistage expansion of small sets}
+We now assume \(c_0\le c\le\log n\), where \(c_0\) will be a sufficiently large absolute constant. Fix
+\[
+ M=2000,\qquad K=128,\qquad d=16,\qquad r=4,
+\]
+and define the integers
+\begin{equation}\label{eq:parameters}
+ \begin{gathered}
+ L=\lceil 3\log c/\log4\rceil,\qquad b=\lfloor K n/c\rfloor,\qquad
+ g=\lceil3n\log c/c\rceil,\\
+ s=\lceil ne^{-c}c^M\rceil,\qquad W=r^Ls.
+ \end{gathered}
+\end{equation}
+The restriction \(c\le\log n\) ensures \(ne^{-c}\ge1\), and hence
+\begin{equation}\label{eq:round}
+ c^3\le r^L\le4c^3,\qquad
+ c^M\le s\le2ne^{-c}c^M,\qquad
+ W\le8ne^{-c}c^{M+3}.
+\end{equation}
+In particular \(W/b\) and \(W/(n/c^2)\) are uniformly small for \(c\ge c_0\), after increasing \(c_0\). For sufficiently large \(n\) we have \(W<\lfloor n/c^2\rfloor\), and all the sets below fit in their respective blocks.
+
+Partition \([n]\), in increasing order, into an initial margin of size \(g\), blocks \(E_0,\ldots,E_L\) of size \(b\), a middle interval \(J\), blocks \(F_L,\ldots,F_0\) of size \(b\), and a final margin of size \(g\). Since \(L+1\le5\log c\) for sufficiently large \(c\), the middle interval has length
+\begin{equation}\label{eq:length}
+ |J|=n-2g-2(L+1)b\ge n(1-1286\log c/c)-2.
+\end{equation}
+This is positive by taking \(c_0\) large.
+
+Expose only the edges between consecutive \(E\)-blocks and between consecutive \(F\)-blocks. Define every vertex of \(E_L\) to be good. Recursively, a vertex in \(E_j\) is good if it has at least \(d\) neighbors that are good in \(E_{j+1}\). Define good vertices of the \(F\)-blocks by the analogous recursion, starting with all vertices of \(F_L\), but using incoming edges from \(F_{j+1}\) to \(F_j\). Thus the \(E\)-side grows increasing paths outwards in label order from \(E_0\), and the \(F\)-side grows increasing paths backwards from \(F_0\).
+
+\begin{lemma}\label{lem:good}
+With probability \(1-o(1)\), every block has at least \(3b/4\) good vertices.
+\end{lemma}
+\begin{proof}
+Conditional on the transcript used to identify good vertices of the next block, suppose that their number \(m\) is at least \(3b/4\). The counts of edges into this set from individual vertices of the current block are independent \(\operatorname{Bin}(m,c/n)\) variables. Since \(b=\lfloor128n/c\rfloor\), the mean is at least \(95\) for all sufficiently large \(n\), uniformly \(c\le\log n\). The binomial Chernoff bound makes the probability of a count below \(16\) less than \(0.01\). Another Chernoff bound gives a probability at most \(e^{-\kappa b}\), for an absolute \(\kappa>0\), that fewer than \(3b/4\) vertices are good. The result follows by induction and a union bound over the \(2L\) recursive steps because \(b\ge64n/c\) and \(L=O(\log c)\).
+\end{proof}
+
+\begin{lemma}\label{lem:expand}
+With probability \(1-o(1)\), every subset of \(s\) good vertices of \(E_0\) has at least \(W\) reachable vertices in \(E_L\) through increasing paths in the exposed edges. Similarly every subset of \(s\) good vertices of \(F_0\) has at least \(W\) predecessors in \(F_L\) using those edges.
+\end{lemma}
+\begin{proof}
+Fix two consecutive blocks and the relevant size \(h=r^js\), \(0\le j<L\), in the outer of the two blocks. Consider pairs of sets of sizes \(h,rh\) in the respective blocks with at least \(dh\) edges between them. The expected number of such pairs is bounded above by
+\begin{equation}\label{eq:count}
+ \binom nh\binom n{rh}\binom{rh^2}{dh}(c/n)^{dh}.
+\end{equation}
+If \(dh>rh^2\) this is zero. Otherwise the log of the expression is bounded above by
+\[
+ h\big((1+r-d)\log(n/h)+1+r-r\log r
+                   +d(1+\log(rc/d))\big).
+\]
+We have \(1+r-d=-11\), and by \eqref{eq:round},
+\[
+ \log(n/h)\ge c-(M+3)\log c-\log8\ge c/2
+\]
+for \(c\ge c_0\). All other terms inside the large parentheses are \(O(\log c)\). Increasing \(c_0\), \eqref{eq:count} is at most \(e^{-4ch}\). The total probability of such a pair in any of the \(2L\) relevant block pairs tends to zero: \(h\ge s\ge ne^{-c}c^M\), which tends to infinity along bounded \(c\), and \(s\ge c^M\) controls unbounded \(c\). These two alternatives give a uniform estimate.
+
+Intersect the resulting event with that of Lemma~\ref{lem:good}. For any \(h\)-element subset of good vertices of an outer block, there are at least \(dh\) edges to good vertices of the next block. If these edges have fewer than \(rh\) distinct good endpoints, enlarge the endpoint set to exactly \(rh\) vertices in that block. This contradicts the event just established. Hence every such subset has at least \(rh\) distinct good neighbors in the next block. Iterating with \(h=s,rs,\ldots,r^{L-1}s\) proves both assertions. At each stage take exactly \(rh\) neighbors by a fixed deterministic selection rule. Consequently the reached sets of size exactly \(W\) at the innermost blocks are functions only of the exposed edges.
+\end{proof}
+
+The expected-count estimate in the proof was unconditional. No independence of the good sets from the edges determining those sets has been assumed.
+
+\section{A uniform joining estimate}
+Let \(A\subseteq E_0\) and \(B\subseteq F_0\) be the good vertices, and condition on a layer transcript for which Lemmas~\ref{lem:good} and~\ref{lem:expand} hold. Thus \(|A|,|B|\ge3b/4\).
+For any \(S\subseteq A\) and \(T\subseteq B\) of size \(s\), let \(S_*\subseteq E_L\) and \(T_*\subseteq F_L\) be the selected sets of size \(W\) constructed in Lemma~\ref{lem:expand}. Each member of \(S_*\) has a path from some member of \(S\), and each member of \(T_*\) has a path to some member of \(T\). All other edges of the random graph are still independent Bernoulli variables under the conditioning.
+
+\begin{lemma}\label{lem:join}
+With probability \(1-o(1)\), every \(s\)-element subset \(S\subseteq A\) and every \(s\)-element subset \(T\subseteq B\) contain elements \(x\in S\), \(y\in T\) satisfying \(x<_{P}y\).
+\end{lemma}
+\begin{proof}
+Fix both \(S,T\) in the conditioned transcript. Starting from the set \(S_*\), scan the middle interval \(J\) in increasing order. When a scanned vertex has an incoming edge from any reached vertex, add it to the reached set. Each added vertex is reachable from \(S\), and the increment probability given the past is precisely \(p_R\) from \eqref{eq:pR} when the set has size \(R\).
+
+Set
+\[
+ R_*=\lfloor n/c^2\rfloor,\qquad a=1-\frac1{2c}.
+\]
+We have \(W<R_*\). For \(W\le R\le R_*\), using \(p=c/n\) and \(pR\le1/c\), we have
+\begin{equation}\label{eq:prlower}
+ p_R\ge1-e^{-pR}\ge pR(1-pR/2)\ge acR/n.
+\end{equation}
+We can extend the count process beyond the finite middle interval with fresh independent trials of the same success probabilities. In this extended process the number of scan steps to reach \(R_*\) from \(W\) has the distribution
+\[
+ H=\sum_{R=W}^{R_*-1}G_R,
+\]
+where \(G_R\) are independent geometric variables on \(\{1,2,\ldots\}\) with parameters \(p_R\). In fact the fresh incoming edge bits at each scan make the count a Markov chain with transition rule \eqref{eq:pR}; the consecutive holding times therefore have the asserted independent geometric laws. Reaching \(R_*\) within \(J\) is equivalent to \(H\le|J|\).
+
+From \eqref{eq:prlower} we get
+\begin{align*}
+ \EE H
+ &\le \frac{n}{ac}\left(\log(R_*/W)+\frac1W\right)\\
+ &\le \frac{n}{ac}\left(c-(M+5)\log c+\frac1W\right)\\
+ &\le n(1-(M+4)\log c/c).
+\end{align*}
+Here the second inequality uses \(W\ge ne^{-c}c^{M+3}\) and \(R_*\le n/c^2\), and the last uses \(a^{-1}\le1+1/c\) and sufficiently large \(c_0\). By \eqref{eq:length} and \(M=2000\), the difference \(|J|-\EE H\) is at least \(n\log c/c\) for large \(n\).
+
+For clarity, we give an exponential bound at the scale of this slack. If \(G\) is geometric with parameter \(q\), its logarithmic moment generating function is
+\[
+ f(t)=\log\left(\frac{qe^t}{1-(1-q)e^t}\right).
+\]
+We have \(f(0)=0\), \(f'(0)=1/q\) and \(f''(t)\le 4/q^2\) for \(0\le t\le q/4\), since \(1-(1-q)e^t\ge q/2\) on this interval. Thus
+\[
+ f(t)\le t/q+2t^2/q^2.
+\]
+Choose \(t=acW/(4n)\); then \(t\le p_R/4\) for every relevant \(R\). The quadratic term summed over the holding times satisfies
+\[
+ 2t^2\sum_{R=W}^{R_*-1}p_R^{-2}
+ \le \frac{W^2}{8}\sum_{R=W}^\infty R^{-2}
+ \le W/4.
+\]
+Exponential Markov yields
+\begin{align}
+ \PP(H>|J|)
+ &\le \exp(-t(|J|-\EE H)+W/4)\notag\\
+ &\le \exp(-aW\log c/4+W/4)\le e^{-W},\label{eq:hit}
+\end{align}
+where the last inequality holds for \(c\ge c_0\).
+
+On the event of hitting \(R_*\) within \(J\), stop at the first such time. Test all edges from the resulting \(R_*\) reached vertices to the selected set \(T_*\subset F_L\). They are disjoint from both the original layer exposure and the middle scan. Conditional on the scan, the probability that none is present is
+\[
+ (1-p)^{R_*W}\le e^{-pR_*W}\le \exp(-W/(2c))
+\]
+for \(n\ge2c^2\). A single such edge supplies an increasing path from \(S\) to \(T\). Together with \eqref{eq:hit}, the conditional failure probability for the fixed \(S,T\) is at most \(2\exp(-W/(2c))\).
+
+To simultaneously treat all choices, their number is at most
+\[
+ \binom ns^2\le\exp(2s(1+\log(n/s)))\le\exp(2s(c+1)).
+\]
+Since \(W\ge c^3s\), the conditional probability of any failure is at most
+\[
+ 2\exp(2s(c+1)-c^2s/2)\le2e^{-c^2s/4}
+\]
+after another increase of \(c_0\). This converges uniformly to zero by \eqref{eq:round}: along bounded \(c\) we have \(s\to\infty\), whereas for \(c\to\infty\) we have \(s\ge c^M\). The estimate is independent of the particular conditioned good transcript. Together with the probability of the good layer events, it establishes the lemma.
+\end{proof}
+
+\section{From comparisons to dimension}
+The two margins in the construction ensure that although every two \(s\)-element subsets of \(A,B\) have a comparable pair, most of \(A\times B\) consists of incomparable pairs. Indeed, for fixed \(i\in E_0\) and \(j\in F_0\), we have \(i<j\) naturally and \(j-i\le n-2g\). Summing the expectations of increasing paths, classified by the subset of intermediate labels, gives
+\[
+ \PP(i<_{P}j)\le p(1+p)^{j-i-1}
+ \le \frac cn e^{c-2gc/n}\le \frac{e^c}{nc^5}.
+\]
+Let \(N_{\rm cross}\) be the number of comparable pairs in \(E_0\times F_0\). Then
+\[
+ \EE N_{\rm cross}\le b^2\frac{e^c}{nc^5},\qquad
+ \PP(N_{\rm cross}>b^2/4)\le 4\frac{e^c}{nc^5}=o(1).
+\]
+The last estimate is uniform because \(e^c/c^5\) increases for \(c>5\), and \(e^{\log n}/(n(\log n)^5)=(\log n)^{-5}\). This unconditional estimate remains valid when intersected with the prior high-probability events. In particular, since \(|A|,|B|\ge3b/4\), at least \(b^2/4\) pairs of \(A\times B\) are incomparable on their intersection.
+
+Let \(\mathcal L\) be any linear extension of \(P\). Take \(S\) to be its last \(s\) elements of \(A\) and \(T\) its first \(s\) elements of \(B\). These sets fit by the parameter bounds and the good-block sizes. By Lemma~\ref{lem:join}, there exist \(x\in S\), \(y\in T\) with \(x<_{P}y\). For any \(x'\in A\setminus S\), \(y'\in B\setminus T\), the extension orders
+\[
+ x'<_{\mathcal L}x<_{\mathcal L}y<_{\mathcal L}y'.
+\]
+Consequently \(\mathcal L\) can reverse the natural order of a pair from \(A\times B\) only if one of its endpoints lies in \(S\) or \(T\). This bounds its number of reversed cross pairs by \(s(|A|+|B|)\le2bs\).
+
+Every realizer must reverse every incomparable cross pair in at least one of its linear extensions. There are at least \(b^2/4\) such pairs, so
+\[
+ \dim P\ge\frac{b^2/4}{2bs}=\frac{b}{8s}
+ \ge \frac{128}{32}\frac{e^c}{c^{M+1}}
+ \ge\frac{e^c}{c^{2001}},
+\]
+by \eqref{eq:parameters}--\eqref{eq:round} and \(b\ge128n/(2c)\). This is \eqref{eq:lower}. The reversal-counting principle also appears in the lower-bound approach of Gao and Kumar \cite[Section~5]{GK}; the multistage joining estimate above supplies the stronger property required to reach exponent one.
+
+Finally, a total order \(P\) would require every edge \(i(i+1)\) to be present: adjacent natural labels cannot be joined by a strictly increasing path with an intermediate vertex. Its probability is at most \(p^{n-1}\le(\log n/n)^{n-1}\). Hence \eqref{eq:two} holds uniformly, including \(1\le c<c_0\). This completes Theorem~\ref{thm:main}.
+
+\newpage
+\section*{AI assistance declaration}
+Generative AI made substantial contributions to the preexisting research notes and proof development, including the layered-expansion strategy, reachability estimates, consideration of alternative parameter choices, and mathematical exposition. AI-assisted review was also used to check the inequalities, independence under sequential exposure, uniformity, and the precise scope of the cited results, and to prepare this manuscript. This contribution extends beyond language editing. The work has undergone internal AI-assisted checking but has not been independently refereed by human experts or formally verified. The named author should review the manuscript and assume responsibility for its content before submission.
+
+\begin{thebibliography}{9}
+\bibitem{BB}
+B.~Bollob\'as and G.~Brightwell,
+\emph{The dimension of random graph orders},
+in The Mathematics of Paul Erd\H{o}s II, Springer, 1997, 51--69.
+
+\bibitem{FK}
+Z.~F\"uredi and J.~Kahn,
+\emph{On the dimensions of ordered sets of bounded degree},
+Order \textbf{3} (1986), 15--20.
+
+\bibitem{GK}
+P.~Gao and A.~Kumar,
+\emph{The dimension of sparse and co-sparse random graph orders},
+arXiv:2504.19029v2, 23 January 2026.
+\href{https://arxiv.org/abs/2504.19029v2}{arXiv:2504.19029v2}.
+
+\bibitem{GMNS}
+C.~Groenland, R.~Montgomery, R.~Nenadov and L.~Sauermann,
+\emph{Poset dimension and maximum comparability degree},
+arXiv:2609.17344v1, 15 September 2026.
+\href{https://arxiv.org/abs/2609.17344v1}{arXiv:2609.17344v1}.
+\end{thebibliography}
+\end{document}

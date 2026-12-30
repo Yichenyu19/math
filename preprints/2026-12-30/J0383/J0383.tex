@@ -1,0 +1,326 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Scl}{\mathcal S}
+\newcommand{\core}{\mathcal D}
+\newcommand{\ones}{\mathbf 1}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\dd}{\,\mathrm d}
+\title[Generator of the Brownian net point set]{An explicit generator core for the branching--coalescing point set of the Brownian net}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\linebreak Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J35, 60J60, 60K35}
+\keywords{Brownian net, martingale problem, generator core, avoidance duality, absorbing heat kernel}
+\begin{document}
+\begin{abstract}
+We describe the point-set Feller generator of the Brownian net without killing. The state space is the compact Fell space of all closed subsets of the real line. The test functions integrate avoidance of finite unions of intervals against smooth weights vanishing at endpoint collisions. The generator is explicit: the adjoint drifted Laplacian acts on the weight, and the outward probability flux on collision faces is pushed forward by deleting the colliding pair of endpoints. We establish uniform strong generator differentiability and prove that the indicated test functions form a graph core. The latter follows by annihilating the resolvent range and reflecting an elliptic equation antisymmetrically across the collision walls. Consequently the corresponding martingale problem is well posed for every initial law. This addresses the martingale-problem question in \cite[Section 8.3, item (3)]{SSS} and the explicit generator-core problem in \cite[Chapter 5]{Banff}.
+\end{abstract}
+\maketitle
+
+\section{Setting and result}
+
+The Brownian net was constructed and studied in \cite{SS}. We use its existing no-killing branching--coalescing point-set process, not a new construction of the path-valued net. Write
+\[
+ \Scl=\{K:K\text{ is a closed subset of }\R\},
+\]
+including the empty set, with the Fell topology. Equivalently, identify $K$ with $K\cup\{-\infty,+\infty\}$ in the Hausdorff space of nonempty compact subsets of the two-point compactification of $\R$. This realizes $\Scl$ as a compact metrizable space. Let $X^K$ denote the point-set process started from $K$, with Feller semigroup $P_t$ on $C(\Scl)$ and generator $G$. The existence, Feller property and continuous paths in this topology are established in \cite[Theorem 1.11]{SS}; see also \cite[Section 5.1]{Banff} and \cite[Section 6.2]{BW}. The standard normalization has unit diffusion and left/right drifts $-1,1$. We allow the centered normalization with drifts $-b,b$, $b\geq0$, including the coalescing Brownian web when $b=0$.
+
+For $m\geq1$, put
+\[
+ W_m=\{y\in\R^{2m}:y_1<\cdots<y_{2m}\},\qquad
+ U_m(y)=\bigcup_{j=1}^m[y_{2j-1},y_{2j}].
+\]
+Let $W_0$ be a singleton and $U_0=\varnothing$. Define the avoidance indicator and its weighted integral by
+\[
+ V_m(K,y)=\ones_{\{K\cap U_m(y)=\varnothing\}},
+ \qquad F_m[\phi](K)=\int_{W_m}\phi(y)V_m(K,y)\dd y,
+\]
+where $F_0[c]=c$. In particular $\|F_m[\phi]\|_\infty\leq\|\phi\|_1$.
+
+For any $\phi\in L^1(W_m)$, $F_m[\phi]$ is continuous. Indeed, missing a compact set and hitting an open set are Fell-open conditions. For fixed $K$, the indicator is continuous as a function of the state at $K$ except possibly where an interval meets $K$ only at one or both of its endpoints. Such an endpoint is a finite endpoint of a component of the open complement of $K$. There are at most countably many of them. The exceptional endpoint vectors consequently have Lebesgue measure zero. Dominated convergence proves continuity, also at $K=\varnothing$ and $K=\R$.
+
+Let $\mathcal T_m$ be the restrictions to $\overline W_m$ of $C_c^\infty(\R^{2m})$ functions that vanish on the collision boundary of $W_m$. Let
+\[
+ d_j=(-1)^j b,\quad d=(d_1,\ldots,d_{2m}),\qquad
+ A_m^*\phi=\tfrac12\Delta\phi-d\cdot\nabla\phi.
+\]
+For $1\leq i<2m$, let $S_i$ be the relatively open collision face $y_i=y_{i+1}$ with all other consecutive inequalities strict, and write
+$n_i=(e_i-e_{i+1})/\sqrt2$ for its outward unit normal. The map $\delta_i:S_i\to W_{m-1}$ deletes entries $i,i+1$. For $\phi\in\mathcal T_m$, define $B_m\phi$ by the signed measure
+\begin{equation}\label{eq:flux}
+ B_m\phi=\sum_{i=1}^{2m-1}(\delta_i)_*
+       \left[-\tfrac12\partial_{n_i}\phi\dd S_i\right].
+\end{equation}
+We identify this measure with its Lebesgue density on $W_{m-1}$, or its total mass when $m=1$. It has an integrable density: the $i$th contribution at a strictly ordered retained vector $y'$ is the integral of
+\[
+ \tfrac12(\partial_{i+1}-\partial_i)\phi
+       (y'_1,\ldots,y'_{i-1},z,z,y'_i,\ldots,y'_{2m-2})
+\]
+over $z$ between the adjacent retained endpoints, with the appropriate infinite bound at either exterior end. The Jacobian $\sqrt2$ of the face cancels the normal's denominator. Compact support gives absolute integrability.
+
+\begin{theorem}\label{thm:main}
+The linear space
+\[
+ \core=\operatorname{span}\bigl(\{1\}\cup
+          \{F_m[\phi]:m\geq1,\ \phi\in\mathcal T_m\}\bigr)
+\]
+is a graph core for $G$. Its restriction $G_0$ is given by $G_01=0$ and
+\begin{equation}\label{eq:main}
+ G_0 F_m[\phi]=F_m[A_m^*\phi]+F_{m-1}[B_m\phi].
+\end{equation}
+In particular, the martingale problem for $(G_0,\core)$ on the canonical càdlàg path space of $\Scl$ is well posed for every initial probability law. Its solution is the existing continuous-path point-set process.
+\end{theorem}
+
+The domain is deliberately not restricted to simple, locally finite configurations. The point-set process may have exceptional times of non-local finiteness. The formula is uniform on the full compact state space. A common constant translation drift on the physical paths is handled by negating it on the time-reversed interval endpoints; the analysis below applies to each such constant endpoint-drift vector. We do not treat killing.
+
+The exact question motivating the theorem is the third miscellaneous question of \cite[Section 8.3]{SSS} about a well-posed martingale problem for their branching--coalescing point set, defined in their equation (3.10). Swart's lectures ask more specifically for an explicit dense-domain operator with closure equal to $G$ \cite[p.~88]{Banff}; the problem is reiterated in \cite[p.~151]{BW} and \cite[slide 33]{Budapest}. Formula \eqref{eq:main} and the graph-core assertion give this stronger characterization. Fixed-time Pfaffian descriptions of the point set, for example \cite{GTZ}, address a different question. We make no assertion regarding the distinct numbered Conjecture 8.3 of \cite{SSS}, nor regarding a generator of the whole path-valued net.
+
+\section{The endpoint dual}
+
+We use the established avoidance duality with the expanding interval process (also called the continuum biased voter model), as in \cite[Lemma 5.3, Theorem 5.4]{Banff} and \cite[equations (6.4), (6.6), (6.7)]{BW}. Let
+\[
+ E=\bigsqcup_{j\geq0}W_j.
+\]
+From $W_m$, the endpoint process $Y$ has independent unit Brownian coordinates with drifts $d_i$ up to its first consecutive collision. Delete both colliding coordinates and continue the same rule on $W_{m-1}$. Thus $W_0$ is absorbing. The remaining drifts retain their alternating pattern.
+
+\begin{lemma}\label{lem:dual}
+Let $Q_t$ be the semigroup of this endpoint process and let $j(y)$ denote the stratum index. Then for every $y\in W_m$, $K\in\Scl$ and deterministic $t\geq0$,
+\begin{equation}\label{eq:dual}
+ P_t V_m(\cdot,y)(K)=\E_y V_{j(Y_t)}(K,Y_t).
+\end{equation}
+Here $P_t$ acts on a bounded Borel function.
+\end{lemma}
+
+\begin{proof}
+The established single-interval dual has left and right endpoints of drifts $-b,b$. They are independent up to their first meeting, when the interval disappears. For a finite union the dual flow is additive. Its boundaries use the same time-reversed finite left--right Brownian path system \cite[Section 2.2]{SS}. Distinct active boundaries are independent up to their first collision. A collision of the two boundaries of one component extinguishes that component. A collision of an interior gap closes the gap and removes its two endpoints from the outer boundary of the union.
+
+To justify the latter rule, including after merging, consider adjacent intervals with boundaries $L_1,R_1,L_2,R_2$ before their gap first closes. The same-type boundary paths coalesce on meeting, so their respective orders $L_1\leq L_2$ and $R_1\leq R_2$ are preserved. After the gap closes the order rule of the left--right system gives $L_2\leq R_1$. As long as both intervals remain alive their union is $[L_1,R_2]$. If the first interval subsequently extinguishes at $L_1=R_1$, then $L_1=L_2$ at that meeting; the two left paths coalesce. If the second extinguishes first, the analogous argument gives coalescence of the right paths. The surviving outer pair thus represents the union until it meets, even if one original interval ceases to exist earlier. If both extinguish together, the outer pair also meets. At each merge one may keep just the outer boundaries. This argument and additivity apply successively to the active union, without an original-neighbor collision schedule after deletions.
+
+The finite left--right system is strongly Markov and consistent under discarding coordinates \cite[Section 2.2]{SS}. Its remaining pairs accordingly follow the same rules after a stopping time, giving the deletion dynamics iteratively. Before each collision the gap differences for two distinct proposed adjacent collisions have a nondegenerate two-dimensional Brownian covariance matrix. A two-dimensional Brownian motion with constant drift does not hit a prescribed point (use local absolute continuity with zero-drift motion). Thus simultaneous or triple collisions have probability zero. The collision times have no deterministic positive-time atoms: each candidate one-dimensional gap has an atomless first hitting time on $(0,\infty)$, also conditionally on the preceding collision and strict new endpoint vector. There are at most $m$ deletions.
+
+The closed-interval convention at the exact extinction epoch may retain a singleton, removed immediately afterwards. Since collision epochs have no deterministic positive-time atoms, this does not change any transition kernel used here. The endpoint process therefore represents the established finite-union dual at every deterministic time, and its avoidance duality is \eqref{eq:dual}.
+\end{proof}
+
+For a finite signed measure $\nu$ on $E$, let
+\[
+ \mathcal F[\nu](K)=\int_E V_{j(y)}(K,y)\nu(\mathrm dy).
+\]
+The integrand is Borel and $\|\mathcal F[\nu]\|_\infty\leq\|\nu\|_{\TV}$. Lemma \ref{lem:dual} and Fubini give
+\begin{equation}\label{eq:intertwine}
+ P_t\mathcal F[\nu]=\mathcal F[\nu Q_t].
+\end{equation}
+All measures needed below have integrable densities on finitely many strata and possibly a mass at $W_0$.
+
+\section{Strong differentiability and boundary flux}
+
+Fix $m\geq1$, write $N=2m$, $W=W_m$, and let $\phi\in\mathcal T_m$. Regard $\mu=\phi(y)\dd y$ as a finite signed measure supported on $W$. Denote the killed density at time $t>0$ of the independent drifted Brownian motions, killed on first exiting $W$, by $v_t$.
+
+\begin{lemma}\label{lem:heat}
+On the chamber and its faces respectively,
+\begin{align}
+ \left\|\frac{v_t-\phi}{t}-A_m^*\phi\right\|_{L^1(W)}
+    &\longrightarrow0,\label{eq:heat1}\\
+ \|\partial_{n_i}v_t-\partial_{n_i}\phi\|_{L^1(S_i,\dd S_i)}
+    &\longrightarrow0\qquad(1\leq i<N).\label{eq:heat2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Set $g=e^{-d\cdot y}\phi(y)$ on $\overline W$. Extend it antisymmetrically by all coordinate permutations to $g_{\mathrm{as}}$ on $\R^N$. Since $g$ vanishes on the walls, values match there. At an interior wall point the gradient is normal to the wall, and gradients match under odd reflection. At intersections of distinct walls the gradient is normal to each by continuity from the respective relative interiors, hence zero. Thus the extension is globally $C^1$. It is compactly supported and piecewise smooth with bounded second derivatives on the finitely many permuted chambers. Integration by parts on the chambers shows $g_{\mathrm{as}}\in W^{2,1}(\R^N)$, since there is no jump of values or first derivatives across the walls.
+
+Let $p_t$ be the standard $N$-dimensional Gaussian heat kernel. The chamber reflection principle and constant drift change of measure yield
+\begin{equation}\label{eq:heat}
+ v_t(y)=e^{d\cdot y-|d|^2t/2}(p_t*g_{\mathrm{as}})(y),
+       \qquad y\in W.
+\end{equation}
+Indeed the killed zero-drift transition density is the alternating sum over permutations, by reflecting the first colliding pair. For a path from $x$ to $y$ the constant drift gives the factor $\exp(d\cdot(y-x)-|d|^2t/2)$, also on the survival event. Integrating against $\phi$ gives \eqref{eq:heat}, which vanishes on the walls.
+
+The $W^{2,1}$ property yields the strong heat derivative
+\[
+ t^{-1}(p_t*g_{\mathrm{as}}-g_{\mathrm{as}})
+          \longrightarrow \tfrac12\Delta g_{\mathrm{as}}
+          \quad\text{in }L^1(\R^N).
+\]
+On a fixed ball the exponential gauge in \eqref{eq:heat} is bounded. Outside a sufficiently large fixed ball containing the support, convolution and its derivatives have Gaussian tails: if the support lies in $|x|\leq R$, $t\leq1$ and $|y|\geq 2R+2$, the convolution displacement is at least $|y|-R$. The kernels are bounded by a polynomial in $t^{-1},|y|$ times $\exp(-(|y|-R)^2/(2t))$. After multiplication by $e^{|d||y|}$, integration outside a larger fixed ball is $O(e^{-c/t})$ for some $c>0$, also on wall hyperplanes. Differentiating the gauge factor therefore gives \eqref{eq:heat1}, with derivative
+\[
+ e^{d\cdot y}\bigl(\tfrac12\Delta g-\tfrac12|d|^2g\bigr)
+        =\tfrac12\Delta\phi-d\cdot\nabla\phi.
+\]
+Finally $\nabla g_{\mathrm{as}}$ is continuous and compactly supported, so its Gaussian convolution converges uniformly. On a wall the convolution of $g_{\mathrm{as}}$ itself vanishes; hence the normal derivative of the exponential factor contributes zero. Uniform convergence on bounded wall portions and the surface tail estimates prove \eqref{eq:heat2}.
+\end{proof}
+
+\begin{lemma}\label{lem:tv}
+For $\mu=\phi\dd y$ as above,
+\begin{equation}\label{eq:tv}
+ \frac{\mu Q_t-\mu}{t}
+ \longrightarrow (A_m^*\phi)\dd y\big|_{W_m}
+                     +B_m\phi\big|_{W_{m-1}}
+       \quad\text{in total variation as }t\downarrow0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $\tau$ be the first collision. For the killed process, the joint signed law of the first exit time and exit position on time and $S_i$ has density
+\begin{equation}\label{eq:exit}
+ \dd s\;\bigl(-\tfrac12\partial_{n_i}v_s\bigr)\dd S_i.
+\end{equation}
+For completeness, apply the stopped Itô formula with a smooth compactly supported spacetime test $a(s,z)$ to the independent Brownian motions up to $\tau\wedge t$. Integrate the starting points against $\phi$. The exit functional equals the sum of the initial test and
+$\int_0^t\int_W v_s(\partial_s+\frac12\Delta+d\cdot\nabla)a$ minus the final surviving test. Integrate by parts in time, using $\partial_s v_s=A_m^*v_s$, and in space. Just the outward boundary expression \eqref{eq:exit} remains; the advective boundary term vanishes since $v_s$ vanishes on the faces. Initially take tests supported away from intersections and zero time, then exhaust the faces and times. Intersections carry no exit probability by Lemma \ref{lem:dual}'s simultaneous-collision argument. Convergence and integrability of the face traces at zero follow from Lemma \ref{lem:heat}. This proves the signed identity by linearity.
+
+Push \eqref{eq:exit} forward under the deletion maps. Set
+\[
+ \nu_s=\sum_i(\delta_i)_*
+           [-\tfrac12\partial_{n_i}v_s\dd S_i],\qquad
+ \nu_0=B_m\phi.
+\]
+Contraction under pushforward and \eqref{eq:heat2} give $\|\nu_s-\nu_0\|_{\TV}\to0$. Each $\nu_s$ has an integrable lower-stratum density by integrating in the shared deleted coordinate, or a mass on the singleton for $m=1$.
+
+For any signed $L^1$ density $\eta$ on a strict chamber, $\eta Q_t\to\eta$ in total variation: free drifted heat convolution is strongly continuous in $L^1$, and the absolute mass that exits before $t$ is at most
+\[
+  \int |\eta|(y)\Prob_y(\tau\leq t)\dd y\longrightarrow0.
+\]
+This follows by dominated convergence from strict initial inequalities. On the surviving stratum comparison with free heat costs at most this exit mass; on all descendants their absolute mass is at most the same. The singleton is absorbing, proving strong continuity for the measures $\nu_0$.
+
+By the strong Markov property the full descendant law after the first exit is
+$\int_0^t\nu_s Q_{t-s}\dd s$. All subsequent deletions are already included. After dividing by $t$, its total variation distance to $\nu_0$ is bounded by
+\[
+ \sup_{0<s\leq t}\|\nu_s-\nu_0\|_{\TV}
+   +\sup_{0\leq u\leq t}\|\nu_0 Q_u-\nu_0\|_{\TV}
+   \longrightarrow0.
+\]
+Together with \eqref{eq:heat1} this proves \eqref{eq:tv}; no separate rate estimate for multiple near-corner collisions is required.
+\end{proof}
+
+Applying $\mathcal F$ to \eqref{eq:tv} and using \eqref{eq:intertwine}, we obtain uniform convergence of
+\[
+ \frac{P_t F_m[\phi]-F_m[\phi]}t
+      \longrightarrow F_m[A_m^*\phi]+F_{m-1}[B_m\phi].
+\]
+The right side is continuous by the $L^1$ observation in Section 1. Hence $\core\subset D(G)$ and \eqref{eq:main} is a genuine generator identity, independent of the representation of a function by weighted tests.
+
+\section{Density of the resolvent range}
+
+Fix $\lambda>0$. Let $\zeta$ be a finite signed Borel measure on $\Scl$ annihilating $(\lambda-G_0)\core$. Define
+\[
+ h_m(y)=\int_{\Scl}V_m(K,y)\zeta(\mathrm dK).
+\]
+These are bounded Borel functions with $|h_m|\leq\|\zeta\|_{\TV}$. Testing the constant gives $h_0=\zeta(\Scl)=0$. Assume inductively that $h_{m-1}=0$ almost everywhere (at the singleton if $m=1$). The lower-stratum term in \eqref{eq:main} integrates to zero since $B_m\phi$ is an $L^1$ density or a mass on $W_0$. Therefore
+\begin{equation}\label{eq:weak}
+ \int_{W_m}h_m(y)(\lambda-A_m^*)\phi(y)\dd y=0
+      \qquad(\phi\in\mathcal T_m).
+\end{equation}
+The tests reach collision walls; their normal derivatives need not vanish.
+
+\begin{lemma}\label{lem:range}
+A bounded measurable function $h$ on $W_m$ satisfying \eqref{eq:weak} in place of $h_m$ vanishes almost everywhere.
+\end{lemma}
+
+\begin{proof}
+Put $N=2m$, $u=e^{d\cdot y}h(y)$ on $W_m$, and $\gamma=\lambda+|d|^2/2$. Extend $u$ antisymmetrically across the permuted chambers to the locally integrable function $u_{\rm as}$ on $\R^N$ (wall values are immaterial). We claim
+\begin{equation}\label{eq:ell}
+       (\gamma-\tfrac12\Delta)u_{\rm as}=0
+           \quad\text{in distributions on }\R^N.
+\end{equation}
+For arbitrary $\psi\in C_c^\infty(\R^N)$, let
+$f(y)=\sum_{\pi\in\mathfrak S_N}\operatorname{sgn}(\pi)\psi(\pi y)$.
+This antisymmetric test vanishes on the walls, so $\phi=e^{d\cdot y}f$ restricts to an admissible test. The gauge identity
+\[
+  (\lambda-A_m^*)(e^{d\cdot y}f)
+      =e^{d\cdot y}(\gamma-\tfrac12\Delta)f
+\]
+and \eqref{eq:weak} give $\int_W u(\gamma-\frac12\Delta)f=0$.
+Permutations preserve Lebesgue measure and commute with the Laplacian, so the last integral is precisely
+$\int_{\R^N}u_{\rm as}(\gamma-\frac12\Delta)\psi$ after summing over chambers. This proves \eqref{eq:ell} globally, without a distribution left on the walls.
+
+By constant-coefficient elliptic regularity $u_{\rm as}$ has a smooth representative. It satisfies the bound $|u_{\rm as}(x)|\leq\|h\|_\infty e^{|d||x|}$, initially almost everywhere and hence everywhere. For standard $N$-dimensional Brownian motion $B$ the stopped Itô formula gives
+\[
+ u_{\rm as}(x)=e^{-\gamma t}\E[u_{\rm as}(x+B_t)].
+\]
+Indeed, let the stopping ball radius increase to infinity; the stopped values for fixed $t$ are bounded by a constant times
+$\exp(|d|\sup_{s\leq t}|B_s|)$, integrable by the Gaussian maximal bound. Dominated convergence applies.
+
+For $a=|d|$, the radial Gaussian integral, completing the square $ar-r^2/(2t)=a^2t/2-(r-at)^2/(2t)$, gives
+\[
+ \E e^{a|B_t|}\leq C_{N,a}(1+t^{(N-1)/2})e^{a^2t/2},
+       \qquad t\geq1.
+\]
+For instance set $r=at+\sqrt t\,s$ and bound the power of the positive radius by a sum of powers of $at$ and $\sqrt t|s|$. Hence
+\[
+ |u_{\rm as}(x)|\leq
+ C_{N,a}\|h\|_\infty e^{a|x|}
+         (1+t^{(N-1)/2})e^{-\lambda t}\longrightarrow0.
+\]
+This proves the lemma.
+\end{proof}
+
+Inductively $h_m=0$ almost everywhere on every strict chamber. To infer $\zeta=0$, let $I$ be any nonempty finite union of bounded open intervals with rational endpoints. Merge overlapping intervals into disjoint components (allow components with zero gap). For each component choose nested nondegenerate compact subintervals increasing to it. The joint endpoint vectors can be chosen where $h_m=0$: at each step the available strict choices form a product of open intervals of positive measure, and may additionally be required to be arbitrarily close to the desired endpoints. The compact unions increase to $I$, so their avoidance indicators decrease to $\ones_{\{K\cap I=\varnothing\}}$. Bounded convergence for the signed measure yields
+\[
+           \zeta\{K:K\cap I=\varnothing\}=0.
+\]
+These events with the whole space are a generating $\pi$-system for the Fell Borel field. Indeed hits of rational open intervals generate all open hit events, and each compact $C$ has finite rational open-interval neighborhoods containing $C$ and contained in its $1/n$-neighborhood. A closed $K$ misses $C$ precisely if it misses one of these neighborhoods, by positive distance when disjoint. Thus compact-miss events are generated as well. Since the total mass is zero, uniqueness for signed measures on a generating $\pi$-system gives $\zeta=0$.
+
+Hahn--Banach and Riesz representation imply that $(\lambda-G_0)\core$ is dense. The bounded Feller resolvent $R_\lambda$ maps $C(\Scl)$ onto $D(G)$ and inverts $\lambda-G$ there. Given $f\in D(G)$ choose $f_n\in\core$ with $(\lambda-G_0)f_n\to(\lambda-G)f$ uniformly. Applying $R_\lambda$ gives $f_n\to f$; subtracting the range vectors from $\lambda f_n$ gives $G_0f_n\to Gf$. This is graph density.
+
+\section{Well-posed martingale problem}
+
+A solution of the martingale problem with initial law $\kappa$ is a càdlàg $\Scl$-valued process $Z$ of initial law $\kappa$ such that
+\[
+ f(Z_t)-f(Z_0)-\int_0^t G_0 f(Z_s)\dd s
+\]
+is a martingale for every $f\in\core$. The existing continuous Feller process is a solution by \eqref{eq:main}. For any other solution, graph approximation extends the martingale identities to every $f\in D(G)$ with $G$ in place of $G_0$, by uniform convergence on the compact state space locally uniformly in time.
+
+Fix $f\in D(G)$ and $T>0$. The backward test $u(t)=P_{T-t}f$ belongs to $D(G)$, with $\partial_tu(t)=-Gu(t)$ and both sides continuous in uniform norm. The time-dependent martingale identity follows by partitioning time and applying the fixed-test identities with $u(t_i)$. In the limit the changes of test yield the integral of $\partial_tu(t)(Z_t)$ (right endpoint evaluations converge at all continuity times of the path), while fixed-test generator terms yield the integral of $Gu(t)(Z_t)$. Uniform continuity of $Gu$ and $\partial_tu$, and boundedness on the fixed time interval, justify passage to the limit in conditional expectations. The two terms cancel. Thus for $0\leq s\leq T$,
+\[
+       \E[f(Z_T)\mid\mathcal F_s]= P_{T-s}f(Z_s).
+\]
+Density of $D(G)$ in $C(\Scl)$ extends this to all continuous tests, which determine probability laws on the compact metrizable state space. Iterated conditioning yields exactly the finite-dimensional distributions of the Feller process with initial law $\kappa$. These determine the law on the canonical càdlàg path space. This proves uniqueness, hence the unique solution has continuous paths and Theorem \ref{thm:main} is proved.
+
+\section*{AI use declaration}
+
+This manuscript was prepared with substantial assistance from OpenAI language models. AI assistance contributed to formulating the integrated avoidance domain, developing and checking the collision-flux and antisymmetric resolvent arguments, organizing the mathematical proof, checking source-dependent attribution and scope, and producing and revising the English \LaTeX{} manuscript. This disclosure identifies substantive mathematical assistance, rather than only linguistic editing. The manuscript presents an ordinary mathematical proof, not a formally verified proof. It has not undergone external peer review; no claim of absolute historical priority is made. The named author is responsible for reviewing the arguments and determining whether to submit the manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{GTZ}
+B.~Garrod, R.~Tribe and O.~Zaboronski,
+Examples of interacting particle systems on $\mathbb Z$ as Pfaffian point processes: coalescing--branching random walks and annihilating random walks with immigration,
+\emph{Ann. Henri Poincar\'e} \textbf{21} (2020), 885--908.
+\href{https://doi.org/10.1007/s00023-019-00877-1}{doi:10.1007/s00023-019-00877-1}.
+
+\bibitem{SSS}
+E.~Schertzer, R.~Sun and J.~M.~Swart,
+The Brownian web, the Brownian net, and their universality,
+in \emph{Advances in Disordered Systems, Random Processes and Some Applications},
+Cambridge University Press, Cambridge, 2017, pp.~270--368.
+\href{https://doi.org/10.1017/9781316403877.007}{doi:10.1017/9781316403877.007};
+\href{https://arxiv.org/abs/1506.00724}{arXiv:1506.00724}.
+
+\bibitem{SS}
+R.~Sun and J.~M.~Swart,
+The Brownian net,
+\emph{Ann. Probab.} \textbf{36} (2008), 1153--1208.
+\href{https://doi.org/10.1214/07-AOP357}{doi:10.1214/07-AOP357};
+\href{https://arxiv.org/abs/math/0610625}{arXiv:math/0610625}.
+
+\bibitem{Banff}
+J.~M.~Swart, \emph{The Brownian net, the branching-coalescing point set, and the one-dimensional 1-facilitated Frederickson-Anderson model}, Banff lecture notes (July 11, 2022),
+Chapter 5, pp.~88--89.
+\url{https://staff.utia.cas.cz/swart/lecture_notes/Banff1.pdf}.
+
+\bibitem{BW}
+J.~M.~Swart, \emph{The Brownian web and net}, lecture notes,
+dated July 30, 2024, Section 6.2, pp.~150--151.
+\url{https://staff.utia.cas.cz/swart/lecture_notes/BW24_07_29.pdf}.
+
+\bibitem{Budapest}
+J.~M.~Swart, \emph{The Brownian net and its meshes},
+Budapest lecture slides, March 2025, slide 33.
+\url{https://staff.utia.cas.cz/swart/present/Budapest25.pdf}.
+\end{thebibliography}
+\end{document}

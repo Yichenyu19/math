@@ -1,0 +1,266 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}
+\title[Finitary coding and generalized Bernoulli measures]{Integrable finitary factors and entropy-efficient coding of generalized Bernoulli measures}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\linebreak Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{37A35, 37A45, 60G10, 60K05}
+\keywords{Finitary factors, generalized Bernoulli measures, coding radius, regeneration, entropy}
+\begin{document}
+\begin{abstract}
+We study three questions of Downarowicz and Mauldin. A finite-alphabet finitary factor of a finite iid source with integrable coding radius is generalized Bernoulli, in the sense of stationary concatenation of iid finite words of finite mean and aperiodic lengths. A construction of safe seams proves exact Palm independence of the intervening words. Without integrability the conclusion fails, using the bilaterally deterministic process in a separate companion theorem. Conversely, when the word lengths have exponential tails, every prescribed finite iid source of strictly greater entropy than the unmarked output codes it with an exponential coding radius. The construction uses low-entropy reset anchors and last-in-first-out allocation of finite bit packets. A R\'enyi-information condition characterizes the countable-output subclass admitting finite-source exponential codes.
+\end{abstract}
+\maketitle
+\section{Setting and statements}
+
+A process on a finite or countable alphabet $A$ means a stationary law on $A^{\Z}$. A finitary factor of iid input $U$ is a shift-equivariant map $X=\phi(U)$ such that $X_0$ is determined by $U_{[-R,R]}$ for an almost surely finite nonnegative integer radius $R$. Determination is modulo a null set on the input cylinder. We use a common shift-invariant conull set and may take the minimal determining radius. Integrable means $\E R<\infty$; exponential radius means $\Prob(R>t)\leq Ce^{-ct}$ for positive constants. Entropies are in bits.
+
+For a law $p$ on nonempty finite words over $A$ with length $\ell(w)$ of mean $m=\E_p\ell\in(0,\infty)$, stationary unpacking takes a containing word of law $\ell(w)p(w)/m$, an offset uniform within it, and independent $p$-words both to its left and right. Equivalently this is the integer-roof suspension of the iid word sequence. With boundary markers included, its Palm law conditional on a word start at zero is the iid word law; the boundary event has probability $1/m$. The unmarked law is called generalized Bernoulli when $A$ is finite and $\gcd\{\ell(w):p(w)>0\}=1$. For countable alphabets we explicitly use the broader word presentation. Identical actual words are merged in $p$.
+
+This is the definition in Downarowicz--Mauldin \cite[p.~6]{DM} (page references refer to the March 2004 author version). Their Theorem~3 proves that bounded finite block codes from uniform finite iid sources give generalized Bernoulli measures. On p.~10 they ask whether this extends to any finitary code, or at least one of finite expected length. Their earlier arbitrary measurable-output counterexample via Jewett--Krieger (also p.~10) is not a finitary one. The separate preceding question on the same page asks for finite expected length in their Theorem~2, which gives a finitary coding of generalized Bernoulli laws with exponential word-length tails from uniform iid sources of strictly greater entropy.
+
+\begin{theorem}\label{thm:integrable}
+A finite-alphabet finitary factor of a finite iid source with integrable coding radius is generalized Bernoulli.
+\end{theorem}
+
+\begin{theorem}\label{thm:negative}
+Assuming the companion existence theorem \cite[Theorem~1.2, Section~5]{Companion}, there is a binary positive-entropy bilaterally deterministic finitary factor of a fair binary iid process which is not generalized Bernoulli. It can have ordinary past--future maximal correlation $\rho(n)\leq Cn^{-p}$ for any prescribed $p>0$, with $\E R^s<\infty$ for every $0<s<1$. It admits no integrable-radius finite iid coding.
+\end{theorem}
+
+Theorem \ref{thm:negative} has a precise dependency on the separate ordinary-proof companion manuscript; the needed positive-entropy property and word-swap obstruction are checked below. The other results do not depend on that manuscript.
+
+\begin{theorem}\label{thm:direct}
+Let $X$ have a finite-alphabet generalized Bernoulli presentation with exponential word-length tails. Every prescribed finite iid source $Y$ with $h(Y)>h(X)$ codes $X$ by a finitary factor with exponential radius.
+\end{theorem}
+
+The gap is relative to the unmarked output, not the additional boundary labels. In particular all uniform $d$-symbol sources with $\log_2d>h(X)$ work. No equal-entropy or isomorphism assertion is made.
+
+\begin{theorem}\label{thm:count}
+Suppose $X$ on a countable alphabet has an aperiodic iid-word presentation of exponential length tails and word law $p$. The following are equivalent.
+\begin{enumerate}
+\item $X$ is an exponential-radius finitary factor of some finite iid source.
+\item There exist $c,C>0$ such that for every $n$, at most $e^{Cn}$ different length-$n$ output words carry probability at least $1-Ce^{-cn}$.
+\item $\sum_w p(w)^r<\infty$ for some $r\in(0,1)$.
+\item $h(X)<\infty$ and every finite iid source of strictly greater entropy admits an exponential-radius finitary factor onto $X$.
+\end{enumerate}
+Condition (3) holds for one if and only if it holds for every such presentation of this unmarked law, using actual words with identical strings merged.
+\end{theorem}
+
+We use the renewal clumping lemma of Angel--Spinka \cite[Lemma~6]{AS} and finite-iid strict-gap exponential coding theorem of Harvey--Holroyd--Peres--Romik \cite{HHPR}. The former already establishes exponential coding tails for exponential-return Markov and renewal processes from unrestricted iid input, using continuous uniforms. Meyerovitch--Spinka \cite{MS} give near-entropy finite iid coding without simultaneous control of the radius tails; Spinka's earlier stopped-array theorem \cite{Sp20} can give stretched-exponential tails from sufficiently large finite sources, and the 2025 isomorphism proof \cite{Sp25} concerns finitary isomorphism of exponential-return Markov chains, without the present radius estimate. Our joint strict-gap finite-source exponential bound is specific to iid-word presentations.
+
+\section{Safe seams and Palm regeneration}
+
+First suppose the input is uniform over $D$, enlarged by an independent unused coordinate if necessary so $d=|D|\geq4$. This preserves integrability. Let $R_i$ be the minimal symmetric determining radius at $i$, defined via cylinders where the output coordinate is almost surely constant. Then $\{R_i\leq r\}$ is a union of radius-$r$ cylinders (these windows are nested), and the declared values agree with the actual output simultaneously on a common conull set. We have $\E R_0<\infty$.
+
+The event $E_L=\{R_i\leq L+|i|\text{ for all }i\in\Z\}$ has probability tending to one as $L\to\infty$, since
+\[
+   \Prob(E_L^c)\leq\Prob(R_0>L)+2\sum_{j\geq1}\Prob(R_0>L+j)\to0.
+\]
+A word is unbordered if it has no nonempty proper prefix which is also a suffix. A length-$(2L+1)$ random uniform word is bordered with probability at most $\sum_{j=1}^{L}d^{-j}\leq1/(d-1)$: a shortest nonempty proper border has length at most half the word length (a longer overlapping border of length $b$ supplies a shorter border of length $2b-(2L+1)$). The shorter prefix and suffix are disjoint independent words. Therefore for some $L\geq1$ there is an unbordered buffer $w$ of length $2L+1$ with
+$\Prob(E_L,U_{[-L,L]}=w)>0$.
+
+Declare $t$ a cut when
+\begin{equation}\label{eq:cut}
+ U_{[t-L,t+L]}=w,\qquad R_i\leq L+|i-t|\quad(i\in\Z).
+\end{equation}
+Given the buffer, the safety tests for $i<t$ depend on the left exterior and buffer (their windows end at $t+L$); those for $i\geq t$ depend on the right exterior and buffer (their windows begin at $t-L$). Hence the events of left and right safety are conditionally independent. They both have positive probability by the choice of $w$; write $\vartheta$ for the conditional right-safety probability. The stationary cut set has positive density and is unbounded both ways by ergodicity. With $C$ the event of a cut at zero, $\Prob_C$ its Palm law, and $\tau$ the next-cut distance, Kac's formula gives $\E_C\tau=1/\Prob(C)<\infty$.
+
+\begin{lemma}\label{lem:finite}
+Given buffers $w$ at $0,s$, left safety at $0$ and right safety at $s$, the condition that $0,s$ are consecutive cuts is a finite predicate of $U_{[-L,s+L]}$.
+\end{lemma}
+\begin{proof}
+Unborderedness prevents overlapping buffers, so $s\geq2L+1$ is necessary. Under the assumed external safety, the two endpoints are cuts exactly when the remaining tests
+\begin{equation}\label{eq:min}
+ R_i\leq m_i:=\min(L+i,L+s-i),\qquad 0\leq i<s,
+\end{equation}
+are satisfied. Their windows all lie in the finite segment; for exterior indices the nearer endpoint gives the stronger bound. For any intermediate $c\in(0,s)$ its marker window also lies in the segment. The exterior safety tests for $c$ follow from the endpoints. For $0\leq i<s$, a test with $L+|i-c|\geq m_i$ follows from \eqref{eq:min}; otherwise its window lies within that radius-$m_i$ window. Thus the existence or nonexistence of an intermediate cut is determined by finite predicates, proving the result.
+\end{proof}
+
+For $s\geq2L+1$ let $\mathcal W_s$ be the admissible length-$s$ strings $u$ on $[L+1,s+L]$, including terminal buffer $w$, in Lemma \ref{lem:finite} with initial buffer fixed. Condition only on the initial buffer for a moment. The string has probability $d^{-s}$ and the future beyond $s+L$ is independent. Terminal right safety, given terminal buffer, is an event of that future with probability $\vartheta$. An admissible string and terminal right safety together imply initial right safety and the next-cut assertion. Initial left safety is independent of these observations. Dividing by the initial right-safety probability, we obtain the exact Palm law
+\begin{equation}\label{eq:raw}
+       \Prob_C(\tau=s,U_{[L+1,s+L]}=u)=d^{-s}
+                   \qquad(u\in\mathcal W_s).
+\end{equation}
+It is zero for inadmissible strings. Actual next-cut events are disjoint and exhaustive; no prefix-free property of the strings alone is needed, since the terminal continuation constraint matters.
+
+Conditional on any specified admissible excursion, the future beyond $s+L$ again has the distribution of independent iid future conditioned only on right safety at the fixed terminal buffer. The finite predicate consumes no further information from this future. Iterating gives independent identically distributed forward raw excursions under $\Prob_C$. The induced first-return shift preserves $\Prob_C$; translating finite lists of excursions forward shows the two-sided excursion sequence is iid.
+
+The output on $[0,s-1]$ is determined by the fixed initial buffer and $u$, by the determining windows in \eqref{eq:min}. Thus the Palm output words are iid with finite mean length $\E_C\tau$; coincident output words are merged. The return tower over $C$ reconstructs the original stationary measure by summing normalized Palm masses at each elapsed time less than the roof $\tau$. Applying the output map gives precisely the stationary unpacking with length-biased placement of the origin. If a common divisor $b>1$ divided all supported lengths, the elapsed time since the last cut modulo $b$ would be a measurable cyclic phase incrementing by one under the input shift. The phases have equal positive mass, so their nonconstant exponential is a root-of-unity eigenfunction, contradicting mixing of the iid shift. The support lengths have gcd one.
+
+For an arbitrary finite iid marginal, enlarge its alphabet with an independent unused uniform coordinate to make the sum of squared atom probabilities less than $1/2$. The border bound becomes the geometric sum of powers of this collision probability, by independence of disjoint prefix and suffix, and is bounded away from one. The same proof uses the product probability of $u$ in \eqref{eq:raw} instead of $d^{-s}$. This proves Theorem \ref{thm:integrable}.
+
+\section{The unrestricted inverted question}
+
+Bilateral determinism means that the double-tail sigma-field determines the output modulo null sets. In particular the exterior of any fixed finite interval determines its interior.
+
+\begin{proposition}\label{prop:swap}
+No generalized Bernoulli law of positive entropy is bilaterally deterministic.
+\end{proposition}
+\begin{proof}
+If all positive-probability words commute, they are powers of a common primitive nonempty word: if $AB=BA$ and $|A|\geq|B|$, then $A=BC$ and cancellation gives $CB=BC$. Induction on total length proves common roots, and fixing one support word identifies the unique primitive root for the entire support. Unpacking then has only finitely many phases of a periodic sequence and entropy zero. Otherwise there are positive-probability words $V,W$ with $VW\ne WV$.
+
+In the marked stationary law consider the event of a word start at zero followed by $V,W$, of mass $p(V)p(W)/m$. Exchange the two words on this event, exchange back on its equal-mass counterpart $W,V$, and fix everything else. This is measure preserving by the iid Palm law on the start-at-zero slice, on which the origin remains at a start. The unmarked outputs coincide outside $[0,|V|+|W|-1]$ but differ inside it on a positive-probability event. If the law were bilaterally deterministic, take the conull set where the interior equals a function of the exterior and its inverse image under this involution. On their intersection the interiors must agree, a contradiction.
+\end{proof}
+
+Use the companion's sparse fixed-cell radius-envelope construction \cite[Theorem~1.2 and Section~5]{Companion}. Its hypotheses permit any fixed $p>0$ and positive nonincreasing slowly varying $g$ with $\int_1^\infty g(t)\,dt/t=\infty$. Choosing $g\equiv1/2$ gives a stationary fair binary finitary factor of a single fair binary input, bilateral determinism, $\rho(n)\leq Cn^{-p}$, and radius tail at most $C'/t$. Thus $\E R^s<\infty$ for $0<s<1$. We do not simultaneously invoke the distinct nearly-exponential mixing construction.
+
+The positive entropy needed above follows from its actual sparse geometry. Every edit is at a wildcard center of a fixed radius-$r$ binary template with its $2r$ ordinary bits prescribed. Its construction permits arbitrarily large $r$; the probability that a site is edited is at most the template occurrence probability $2^{-2r}$. Consequently $\eta=\Prob(X_0\ne U_0)\leq2^{-2r}$. The entropy of an $n$-block of raw iid bits conditional on the corresponding output block is bounded by the discrepancy-bit entropy, at most $nH_2(\eta)$ for binary entropy $H_2$. Therefore $h(X)\geq1-H_2(\eta)>0$. Proposition \ref{prop:swap} excludes all generalized Bernoulli presentations and Theorem \ref{thm:integrable} excludes any integrable finite-iid radius. This proves Theorem \ref{thm:negative} with its explicit companion dependency.
+
+\section{Coarse reset anchors for exponential word lengths}
+
+Assume an iid-word presentation with length $T$ of exponential tail and support gcd one. Retain each original boundary independently with probability $\mu\in(0,1)$, clumping successive words between retained boundaries. Under the retained-boundary Palm law, clumps are iid with length $S=T_1+\cdots+T_N$, $N\sim\mathrm{Geom}(\mu)$ on positive integers independent of the iid lengths. Under stationary placement this changes only the labels of boundaries, not the unmarked output. Given their lengths, different clump strings are independent under their respective length-conditional laws.
+
+Use Angel--Spinka's clumping lemma \cite[Lemma~6]{AS}: for small enough $\mu$,
+\[
+            \Prob(S=s)=c b^{-s}+O(b_1^{-s})
+                    \qquad (b_1>b>1,\ c>0).
+\]
+Thus the hazard $q_s=\Prob(S=s\mid S\geq s)$ tends to $1-1/b\in(0,1)$. All its finite values are less than one, since support is unbounded. There are $m_0\geq1$, $u_\ell>0$ and $u_h<1$ such that $q_s>u_\ell$ for $s\geq m_0$ and $q_s<u_h$ for all $s\geq1$.
+
+Temporarily use iid continuous uniforms $U_i$ to describe the desired stationary output: after a reset, reset again at distance $s$ when $U_i\leq q_s$ and otherwise advance the age. This has the desired renewal gap law. Continuous uniforms will not be part of the actual finite source. Choose $\delta>0$ arbitrarily small with $\delta<u_\ell$, $1-\delta>u_h$ and $\delta<1/2$. Observe a three-symbol iid track $J_i$: high $H$ if $U_i>1-\delta$, low $L$ if $U_i<\delta$, and $O$ otherwise. An occurrence of the unbordered word $H^{m_0}L$ forces a reset at its last coordinate, regardless of earlier age, because the $m_0$ high symbols prevent resets and the ensuing low makes the required reset. Call these last coordinates anchors. They have density $\rho=\delta^{m_0+1}$ and exponential gap tails, by testing disjoint windows. The future beyond an occurrence endpoint is fresh iid and there are no overlapping occurrences. Under the Palm law the chunks $C=(J_{i+1},\ldots,J_{i+s})$ between anchors are therefore iid with mean length $1/\rho$ and exponential tails.
+
+Define the stationary age process by starting at the most recent anchor, where all histories reset, and evolving forward. Every actual reset, depending on uniforms up to that site, has fresh iid future and the correct renewal gap law. Conditional on the entire $J$ track, the fine uniforms on distinct sites are independent uniforms on their categorical intervals. Between anchors $i$ and $i+s$ the fine clump cuts are determined by $U_{i+1},\ldots,U_{i+s}$. Paint each clump independently with its length-conditional string law. No clump crosses an anchor, so the word on $[i,i+s)$ has conditional law $Q_C$ depending only on the corresponding categorical chunk. All such words are conditionally independent given $J$. This disintegration is exact for the target unmarked process. When $A$ is finite, $Q_C$ has at most $|A|^s$ atoms.
+
+\section{Fair-bit cost and the unmarked entropy budget}
+
+For a law $Q$ over a finite or countable enumerated set, partition $[0,1)$ into consecutive half-open intervals of lengths equal to the atom probabilities. Read independent fair bits until the specified dyadic interval is contained in a single atom interval, then output its label. This samples $Q$ exactly, up to null endpoint exceptions.
+
+\begin{lemma}\label{lem:bits}
+For the bit count $B$, conditional on the selected atom of mass $p>0$,
+\[
+ \Prob(B>b\mid\text{atom})\leq\min(1,2^{1-b}/p).
+\]
+In particular $\E B\leq H(Q)+4$; if $Q$ has at most $M$ atoms, $\Prob(B>b)\leq\min(1,2M2^{-b})$.
+\end{lemma}
+\begin{proof}
+For the given atom, failure after $b$ bits requires the uniform point to be in one of two layers of width $2^{-b}$ adjacent to the atom's endpoints. Conditioning on that atom divides their total length by $p$. Sum this bound over $b\geq0$ (the initial range through approximately $\log_2(1/p)$ contributes at most that length plus two, and the remaining geometric series at most two), then average over atoms. Summing the unconditional layer bounds over at most $M$ atoms proves the last claim.
+\end{proof}
+
+Apply this sampler to $Q_C$. The Palm chunk length $s$ has an exponential tail, hence for finite $A$ so does the sampling cost $B$: split according to whether $s$ exceeds a small constant multiple of $b$, and on the complement use $M=|A|^s$ in Lemma \ref{lem:bits}. For $|A|=1$ the cost is zero.
+
+The relevant entropy budget is
+\begin{equation}\label{eq:budget}
+             \rho\,\E_{\rm Palm}H(Q_C)\leq h(X).
+\end{equation}
+Indeed, conditional on all $J$, the complete anchor words within $[1,n]$ are independent with the respective $Q_C$ laws. The conditional block entropy dominates the sum of their entropies. By stationarity and Palm summation its expected sum is
+\[
+ \rho\sum_{i=1}^n\E_{\rm Palm}
+           [H(Q_C)\one_{\{s\leq n+1-i\}}].
+\]
+Dividing by $n$, the average of the increasing truncated expectations converges to the Palm expectation, by monotone convergence. Unconditional entropy dominates conditional entropy and its normalized block limit is $h(X)$. This proves \eqref{eq:budget}, irrespective of whether the marker is observable from $X$. By Lemma \ref{lem:bits}, the Palm mean sampling cost per physical site is at most $h(X)+4\rho$. Both this overhead $4\rho$ and $H(J_0)=H(\delta,\delta,1-2\delta)$ tend to zero as $\delta\downarrow0$.
+
+\section{Finite-bit packets and exponential completion}
+
+Fix overhead $\varepsilon>0$ and choose $\delta$ small with $4\rho<\varepsilon/4$ and $H(J_0)<\varepsilon/4$. As actual intermediate input, take the categorical iid track and an independent finite packet track: each site gives no bits with probability $1-p_0$ or offers $K$ independent fair bits with probability $p_0$. Choose integer $K$ sufficiently large and $p_0\in(0,1)$ so
+\begin{equation}\label{eq:pack}
+ h(X)+4\rho<p_0K<h(X)+\varepsilon/2,\qquad H_2(p_0)<\varepsilon/4.
+\end{equation}
+This is achieved by fixing the product in the open interval and increasing $K$, including when $h(X)=0$. The intermediate source is finite and has entropy $H(J_0)+H_2(p_0)+p_0K<h(X)+\varepsilon$.
+
+A chunk of length $s$ supplies capacity $V\sim K\mathrm{Binomial}(s,p_0)$, using sites $(i,i+s]$ for the output chunk $[i,i+s)$. For probability analysis only, attach to each chunk an independent infinite fair-bit tape for sampling $Q_C$. Then the triples $(C,V,B)$ are iid under anchor Palm, with exponential moments for $B,V$ ($V\leq Ks$). By \eqref{eq:pack} and \eqref{eq:budget} we have $\E_{\rm Palm}(B-V)<0$.
+
+The actual finite-source rule operates a last-in-first-out stack. On entering each chunk add a sampling job for $Q_C$, then allocate its packet bits one by one to the most recently added unfinished job. Pop completed jobs (including those requiring zero bits) and revert to the preceding unfinished job; discard bits if the stack is empty. To determine a particular chunk, start there with an empty stack and read consecutive chunks to its right until the initial job finishes. This is independent of any earlier stack: suffix jobs take precedence over all earlier jobs, and when the suffix is empty any discarded bits or bits used by older jobs do not affect later arrivals. Thus runs beginning at different suffixes are consistent for their common jobs.
+
+Conditional on the categorical and offer-indicator metadata, a finite run has exactly the same revealed-prefix joint law as sampling from independent tapes at the jobs. The chosen tape address is always determined by previous revealed bits and metadata; a new address gives a fresh independent fair bit. Induction over the finitely many allocated bits establishes the joint equality, also for completed outputs and unfinished-job indicators.
+
+In the comparison with independent tapes, an initial job unfinished after $l$ chunks has prevented the stack from ever becoming empty and all capacity was used. Hence the event requires $\sum_{j=1}^l (B_j-V_j)>0$. The iid negative-mean exponential-moment estimate gives Palm probability at most $Ce^{-cl}$ by Chernoff's inequality. The finite-run equivalence transfers this to the actual rule. Every job terminates almost surely (stationarity and countably many chunks). For any finite list, simulate from its first job and extend the horizon until all requested jobs complete. By revealed-prefix equality, joint almost sure termination and consistency, the resulting word laws are exactly independent $Q_C$-samples conditional on all $J$; integrating the offer indicators does not change them. The disintegration from Section~4 gives precisely $X$.
+
+For a radius $R$, take $l=\lfloor c_0R\rfloor$ with small positive $c_0$. Needing more than $l$ chunks is exponentially unlikely under Palm; the total length of the first $l$ chunks exceeding $R$ is exponentially unlikely by iid exponential moments and another Chernoff bound. For a stationary ordinary site, the initial chunk is length-biased with uniform offset. Multiplying an exceptional-event indicator by the initial length retains exponential decay by Cauchy--Schwarz and its finite second moment. The backward search to the preceding anchor and recognition of its finite pattern only cost the initial length plus a fixed amount; the forward computation uses only the chunks read and their packet contents. These finite observations certify the output. Everything is shift-equivariant without a global phase. Thus this finite iid source has entropy below $h(X)+\varepsilon$ with exponential coding radius.
+
+For the prescribed finite iid source $Y$, choose $\varepsilon<h(Y)-h(X)$. Harvey--Holroyd--Peres--Romik \cite{HHPR} give a finitary factor of $Y$ onto the intermediate finite iid source with exponential radius. The tails persist under composition: require the second window to have radius at most $\lfloor R/2\rfloor$, then union bound on the deterministic interval of that radius for a first window exceeding $\lfloor R/2\rfloor$. Both errors are exponentially small; independence of the windows is unnecessary. This proves Theorem \ref{thm:direct}.
+
+\begin{corollary}
+Every finite-alphabet one-block observation of a stationary irreducible aperiodic countable-state Markov chain with exponential first return to a state admits exponential-radius coding from every finite iid source of higher entropy than the observation.
+\end{corollary}
+\begin{proof}
+The strong Markov property at the recurrent state yields iid excursion words (include the initial visit and exclude the terminal visit). Their exponential lengths have gcd one by aperiodicity; observing the finite output symbols and merging coincident words yields a stationary word presentation. Apply Theorem \ref{thm:direct}.
+\end{proof}
+
+\section{Countable-output information criterion}
+
+We prove Theorem \ref{thm:count}.
+
+\medskip\noindent\textit{(1) implies (2).}
+For a $d$-symbol iid source, with probability $1-O(ne^{-cn})$ every site in $[1,n]$ is determined with radius at most $n$. Then the word is determined by one of at most $d^{3n}$ input cylinders on $[1-n,2n]$. List only cylinders determining the block. The polynomial factor in the error can be absorbed by decreasing the exponent, proving (2).
+
+\medskip\noindent\textit{(2) implies (3).}
+At a true marked word start, of stationary probability $1/m$, the initial word has law $p$. The probability of atypical length-$n$ output conditional on this start is at most $mCe^{-cn}$, whether or not the start is observable. Since the length of the initial word is at most $n$ except with exponentially small probability, it belongs with exponentially high probability to the list of at most $(n+1)e^{Cn}$ prefixes of the typical output blocks. For word probabilities $p_j$ in decreasing order it follows that
+\[
+       \sum_{j>\lceil e^{C'n}\rceil}p_j\leq C'e^{-c'n}.
+\]
+Use rank bands $I_n=(\lceil e^{C'n}\rceil,\lceil e^{C'(n+1)}\rceil]$. For $0<r<1$, concavity gives
+\[
+   \sum_{j\in I_n}p_j^r\leq |I_n|^{1-r}
+            (\sum_{j\in I_n}p_j)^r
+      \leq C''e^{(C'(1-r)-c'r)n}.
+\]
+Choosing $r$ close enough to one and summing proves (3) for every qualifying word presentation.
+
+\medskip\noindent\textit{(3) implies (2) and finite entropy.}
+In stationary placement let $w_0$ be the containing word with its uniform offset, and $w_1,\ldots,w_n$ the next iid words. These determine the length-$n$ output block since words are nonempty. A particular full description has mass $m^{-1}\prod_{j=0}^n p(w_j)$, since length bias cancels the uniform offset. By (3), $-\log p(W)$ for $W\sim p$ has an exponential moment. Its length-biased version also has a smaller exponential moment by Cauchy--Schwarz with the finite second length moment. Independence and the exponential Markov inequality imply that description information exceeds $Cn$ with exponentially small probability when $C$ is large. The remaining descriptions number at most $e^{Cn}$, proving (2). Also the entropy of the containing word and offset alone is finite by the same bound, thus $H(X_0)$ and $h(X)$ are finite.
+
+\medskip\noindent\textit{(2) implies (4).}
+Retain the categorical anchor construction of Section~4 for countable output strings, and the countable-atom bit sampler. For the typical length-$n$ lists of (2), let $\mathcal L_n$ be the list of all their prefixes, of size at most $(n+1)e^{Cn}$. In the ideal joined process, conditional on an anchor at zero, the probability its chunk length exceeds $n$ or its initial length-$n$ block is atypical is $O(e^{-c'n})$, by exponential Palm length tails and the unconditional atypical probability divided by $\rho$. Otherwise the sampled chunk word is in $\mathcal L_n$. For each $Q_C$ the boundary-layer argument of Lemma \ref{lem:bits} restricted to this deterministic list gives
+\[
+ \Prob(B>b,\ \text{word}\in\mathcal L_n\mid C)
+                      \leq 2|\mathcal L_n|2^{-b}.
+\]
+Choosing $b$ a sufficiently large multiple of $n$ gives an exponential Palm tail, without needing a uniform conditional support-size bound.
+
+Finite output entropy follows from (2) through (3). The entropy budget \eqref{eq:budget} holds by the same sum over complete chunks and monotone convergence. The bit-packet rule of Section~6 therefore has all the hypotheses required (it used only finite costs, exponential moments, and the mean surplus; its sampler allowed countably many atoms). It yields the same finite intermediate-source entropy bound and exponential radius, followed by the strict-gap finite-iid coding theorem to prove (4).
+
+Finally (4) implies (1) by taking a sufficiently large finite uniform source. Since (2) implies (3) for every qualifying presentation, the criterion is presentation independent as stated.
+
+For an irreducible aperiodic stationary Markov chain on a countable state space with exponential first return to a state, the actual excursion strings give such a presentation, so finite iid exponential coding is equivalent to finiteness of their R\'enyi sum at some order below one. The restriction is genuine even for iid chains. For example a countable iid marginal with probabilities proportional to $1/[j(\log j)^3]$, $j\geq2$, has finite entropy and geometric return times, but $\sum_j p_j^r=\infty$ for each $r<1$. If condition (2) held, projecting its typical lists onto the first coordinate would give exponential-rank covers of its marginal with exponential error, hence a finite R\'enyi sum by the same band estimate. This contradicts the chosen marginal. The process trivially codes itself from a countable iid source, which is outside the finite-source criterion. This proves Theorem \ref{thm:count}.
+
+\section*{AI use declaration}
+This manuscript was prepared with substantial assistance from OpenAI language models, including development and checking of the safe-seam and Palm argument, the word-swap obstruction and its companion dependency, the entropy budget and bit-allocation arguments, the countable-word information criterion, comparison with prior sources, and preparation and revision of the English \LaTeX{} manuscript. This identifies substantive mathematical assistance, not merely linguistic editing. The negative inverted assertion explicitly relies on the separate ordinary-proof companion theorem; the other results are proved here using the credited external theorems. No formal verification, external peer review or absolute historical priority is claimed. The named author is responsible for reviewing the arguments and deciding whether to submit the manuscript.
+
+\begin{thebibliography}{99}
+\bibitem{AS}
+O.~Angel and Y.~Spinka, Markov chains with exponential return times are finitary,
+\emph{Ergodic Theory Dynam. Systems} \textbf{41} (2021), 2918--2926.
+\href{https://arxiv.org/abs/1908.06240}{arXiv:1908.06240}.
+
+\bibitem{DM}
+T.~Downarowicz and R.~D.~Mauldin, Some remarks on output measures,
+\emph{Topology Appl.} \textbf{152} (2005), 11--25.
+\href{https://doi.org/10.1016/j.topol.2004.08.012}{DOI}.
+Author version dated March 17, 2004:
+\url{https://sites.cos.unt.edu/~mauldin/papers/no135.pdf}.
+
+\bibitem{HHPR}
+N.~Harvey, A.~E.~Holroyd, Y.~Peres and D.~Romik,
+Universal finitary codes with exponential tails,
+\emph{Proc. London Math. Soc.} \textbf{94} (2007), 475--496.
+\href{https://doi.org/10.1112/plms/pdl018}{doi:10.1112/plms/pdl018}.
+
+\bibitem{MS}
+T.~Meyerovitch and Y.~Spinka, Entropy-efficient finitary codings,
+\emph{J. Mod. Dyn.} (2024).
+\href{https://doi.org/10.3934/jmd.2024001}{doi:10.3934/jmd.2024001}.
+
+\bibitem{Sp20}
+Y.~Spinka, Finitary coding for the sub-critical Ising model with finite expected coding volume,
+\emph{Electron. J. Probab.} \textbf{25} (2020), Paper No.~8; Proposition~3.1. \href{https://arxiv.org/abs/1801.02529}{arXiv:1801.02529}.
+
+\bibitem{Sp25}
+Y.~Spinka, A new proof of finitary isomorphism for Markov chains,
+\href{https://arxiv.org/abs/2506.04069}{arXiv:2506.04069} (2025).
+
+\bibitem{Companion}
+Z.~Wang, Binary bilaterally deterministic finitary factors with nearly exponential maximal-correlation mixing,
+companion manuscript (2026), Theorem~1.2 and Section~5.
+\emph{Private ordinary-proof manuscript; not an externally refereed reference.}
+\end{thebibliography}
+\end{document}

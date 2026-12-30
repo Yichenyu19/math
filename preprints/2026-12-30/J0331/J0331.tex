@@ -1,0 +1,393 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage{amsmath,amssymb,amsthm,needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Superdiffusive simple random walk bridges on transitive graphs},pdfauthor={Zhen Wang}}
+\setlength{\textwidth}{6.25in}
+\setlength{\textheight}{9.1in}
+\setlength{\oddsidemargin}{0.125in}
+\setlength{\evensidemargin}{0.125in}
+\setlength{\topmargin}{0in}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Ctwo}{\mathbb Z/2\mathbb Z}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\supp}{\operatorname{supp}}
+\title[Superdiffusive bridges on transitive graphs]{Superdiffusive simple random walk bridges on transitive graphs}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J10, 60G50, 20F69, 05C81}
+\keywords{random walk bridge, vertex-transitive graph, lamplighter group, maximal displacement, return probability}
+\begin{document}
+\begin{abstract}
+We give negative answers to the two explicit distance questions in Open problem 4 of Benjamini, Izkovsky and Kesten. Stochastic dominance of the bridge distance by the unrestricted walk fails already at time three of a four-step bridge on a simple Cayley graph of $\Z$. For a switch--walk--switch simple random walk on a suitable Cayley graph of $(\Z/2\Z)\wr\Z^d$, both the midpoint distance and the maximal bridge displacement have order $n^{d/(d+2)}$ with stretched exponentially high probability. In dimension $d\ge3$ this excludes all square-root bounds with a fixed logarithmic correction. On one fixed degree-five Cayley graph of an iterated wreath product, the bridge midpoint has distance at least $n^{1-o(1)}$ along a subsequence with probability tending to one. Nevertheless, on every fixed connected locally finite vertex-transitive graph the maximal bridge displacement is $o_{\Pp}(n)$. A spectral estimate quantifies this last assertion in terms of the correction to the exponential return probability.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $G$ be a connected locally finite vertex-transitive graph with a specified vertex $o$. We write $X_k$ for simple random walk from $o$, $p_k(x,y)$ for its transition probabilities and $u_k=p_k(o,o)$ for the return probability. For $n$ with $u_n>0$, the bridge law of length $n$ is
+\[
+ \Pp_n^{\mathrm{br}}(\,\cdot\,)=\Pp_o(\,\cdot\mid X_n=o).
+\]
+Let $|x|=d_G(o,x)$ be graph distance and put $D_n=\max_{0\le k\le n}|X_k|$. Statements about $D_n$ under a bridge law are distinguished from statements about the midpoint only or about the range (number of distinct vertices visited).
+
+Benjamini, Izkovsky and Kesten \cite[Open problem 4, p.~8 of the preprint]{BIK} ask whether $|X_k|$ under the ordinary law stochastically dominates $|X_k|$ under the bridge law, for each fixed $k<n$. They also propose that $D_n$ might always be stochastically of order at most $\sqrt n$, or at most $\sqrt n(\log n)^q$ for some $q$, on vertex-transitive graphs. We give explicit counterexamples to these two assertions.
+
+The main examples are fixed infinite simple Cayley graphs. For the lamplighter over $\Z^d$, a large bridge midpoint arises from the number of lamps visited in both halves of the bridge, rather than from a large distance of the spatial projection alone. The one-dimensional order $n^{1/3}$ for the \emph{expected midpoint distance} in appropriate lamplighter walks was proved earlier by Erschler \cite[Section 7, Theorem 3]{Ers06}; see also \cite[Theorem 5.1 and Proposition 5.1]{Ers09} for general generating sets in the one-dimensional-base setting. Benjamini, Izkovsky and Kesten themselves \cite[after Open problem 4]{BIK} discuss a closely related range tilt and a tight upper bound for the whole bridge on the one-dimensional lamplighter with a nonsymmetric switch--walk law. Our estimate below is for a specified symmetric simple random walk in every dimension and controls both the midpoint and the maximum with stretched exponential failure probability.
+
+Almost linear behavior has also been found for bridges in random environments \cite{GP} and on certain nontransitive Galton--Watson trees \cite{Rosenberg}, while recent work of Benjamini \cite{Ben26} on Ramanujan graphs displays a linear-in-bridge-length regime in a growing \emph{finite} graph family. In contrast, we work on fixed transitive graphs. We prove a near-linear lower bound along a subsequence on a single degree-five example, and complement it by a sublinear upper bound on each fixed graph. These bounds concern the two distance questions above, not the earlier open problems of \cite{BIK} about the bridge range.
+
+\section{Failure of stochastic domination}
+
+\begin{proposition}\label{dominance}
+ On the Cayley graph of $\Z$ with generating set $\{-2,-1,1,2\}$, the ordinary distance at time $k=3$ does not stochastically dominate the distance at that time under $\Pp_4^{\mathrm{br}}$.
+\end{proposition}
+\begin{proof}
+ The event $X_4=0$ has positive probability, for instance by alternating two inverse steps. On that event $X_3$ is a neighbor of the starting vertex, so $|X_3|=1$. But for the ordinary walk the three increments $1,1,-2$ occur with positive probability and yield $X_3=0$. Therefore
+ \[
+ \Pp_o(|X_3|\ge1)<1=\Pp_4^{\mathrm{br}}(|X_3|\ge1),
+ \]
+ which is the reverse of the required tail comparison.
+\end{proof}
+
+This is a literal finite-time counterexample on a simple regular graph. The graph contains triangles; no corresponding result for the restricted class of bipartite graphs is being asserted.
+
+\section{Lamplighter bridges of polynomially superdiffusive order}
+
+Let $\alpha_d=d/(d+2)$, $d\ge1$. The restricted wreath product $(\Ctwo)\wr\Z^d$ consists of pairs $(f,x)$ with $x\in\Z^d$ and finitely supported $f:\Z^d\to\Ctwo$, with multiplication
+ \[
+ (f,x)(h,y)=(f+\tau_xh,x+y),\qquad
+ (\tau_xh)(z)=h(z-x).
+ \]
+Write $a=(1_{\{0\}},0)$ for the lamp toggle at the current site, and identify a coordinate step $s\in\{\pm e_i:1\le i\le d\}$ with $(0,s)$. Consider the symmetric generating set
+\begin{equation}\label{SWS}
+ \mathcal S_d=\{a^\varepsilon s a^\delta:\ 
+ s\in\{\pm e_i:1\le i\le d\},\ \varepsilon,\delta\in\{0,1\}\}.
+\end{equation}
+Its $8d$ elements are distinct: $s$ determines the cursor displacement and the two bits determine the lamp state at the distinct sites $0,s$. Their inverses belong to the set, there are no identity generators, and the set generates the wreath product since it generates both the coordinate steps and $a$. Thus the uniform measure on \eqref{SWS} is simple random walk on a connected $8d$-regular simple Cayley graph. It is the switch--walk--switch law, using independent fair switch bits before and after each nearest-neighbor spatial step.
+
+\begin{theorem}\label{lamp}
+ For the simple random walk on \eqref{SWS}, there are constants $c,C,c'>0$ depending on $d$ such that, for all sufficiently large even $n$,
+ \[
+ \Pp_n^{\mathrm{br}}\bigl(cn^{\alpha_d}\le |X_{n/2}|
+ \le D_n\le Cn^{\alpha_d}\bigr)\ge1-e^{-c'n^{\alpha_d}}.
+ \]
+ In particular, for every $d\ge3$ and every fixed real $q$,
+ \[
+ \frac{D_n}{\sqrt n(\log n)^q}\longrightarrow\infty
+ \quad\text{in probability under }\Pp_n^{\mathrm{br}}
+ \text{ along even }n.
+ \]
+\end{theorem}
+
+We give the argument in several steps.
+
+\subsection*{The range tilt and free energy}
+
+Let $X_j=(f_j,S_j)$, where the spatial path $(S_j)$ is ordinary nearest-neighbor simple random walk on $\Z^d$. Define its range as a set
+\[
+ R_n=\{S_0,S_1,\ldots,S_n\},\qquad t=\log 2.
+\]
+Conditional on a full spatial path of length $n\ge1$, each site in $R_n$ receives at least one independent fair switch bit. The final lamp values are therefore independent fair bits on $R_n$ and zero elsewhere. Consequently
+\begin{equation}\label{tilt}
+ u_n=Z_n(t):=\E\bigl[e^{-t|R_n|}1_{\{S_n=0\}}\bigr],
+\end{equation}
+and the spatial path under the bridge law has density proportional to $e^{-t|R_n|}1_{\{S_n=0\}}$ relative to the ordinary path law. The exact range representation of this return probability is classical; see Pittet and Saloff-Coste \cite[(3.1)]{PSC}.
+
+For $s>0$ set $A_n(s)=\E e^{-s|R_n|}$ and $Z_n(s)=\E[e^{-s|R_n|}1_{\{S_n=0\}}]$. The Donsker--Varadhan range asymptotic \cite{DV}, also stated in \cite[p.~963]{PSC}, is
+\begin{equation}\label{DV}
+ -\log A_n(s)=(c_d(s)+o(1))\,n^{\alpha_d},
+ \qquad 0<c_d(s)<\infty.
+\end{equation}
+Here the definition of the range including the final vertex causes no change in this asymptotic: it differs by at most one from the range excluding that vertex.
+
+\begin{lemma}\label{partition}
+ For every $s>0$ and even $n\ge2$,
+ \[
+ Z_n(s)\le A_n(s)\le (2n+1)^d Z_n(s).
+ \]
+ In particular $-\log Z_n(s)=(c_d(s)+o(1))n^{\alpha_d}$ along even $n$ with the same constant as in \eqref{DV}.
+\end{lemma}
+\begin{proof}
+ Place independent Bernoulli open sites with opening probability $e^{-s}$ on $\Z^d$. For an environment $\omega$ let $P_\omega$ be the ordinary spatial transition matrix killed at a closed site, including the requirement that the starting site be open. Equivalently $P_\omega=I_\omega P I_\omega$, where $I_\omega$ multiplies by the open-site indicator. For $n\ge1$, the environment average of $P_\omega^n(0,x)$ is $\E[e^{-s|R_n|}1_{\{S_n=x\}}]$. If $n=2m$, symmetry and Cauchy--Schwarz give
+ \[
+ P_\omega^{2m}(0,x)\le
+ \bigl(P_\omega^{2m}(0,0)P_\omega^{2m}(x,x)\bigr)^{1/2}.
+ \]
+ Averaging, another Cauchy--Schwarz and translation invariance of the environment bound the expectation by $Z_n(s)$. The endpoint belongs to a box with at most $(2n+1)^d$ vertices, so summation proves the upper bound. The lower bound is immediate. Taking logarithms and using \eqref{DV} proves the final assertion.
+\end{proof}
+
+\subsection*{Overlap of the spatial halves}
+
+Take $n=2m$ and write $R^{(1)}$ and $R^{(2)}$ for the sets of spatial sites visited on times $[0,m]$ and $[m,n]$, respectively. Put $I=R^{(1)}\cap R^{(2)}$. Since the spatial path must itself return to zero, reversing its second half describes a pair of independent length-$m$ spatial walks $S^{(1)},S^{(2)}$ from zero with their endpoints constrained to be equal. Let $R_1,R_2$ denote their ranges. Under the lamplighter bridge law the pair is weighted, relative to the independent law, by
+\[
+ Z_n(t)^{-1}1_{\{S_m^{(1)}=S_m^{(2)}\}}\,
+ e^{-t(|R_1|+|R_2|-|R_1\cap R_2|)}.
+\]
+This follows directly from path reversal and \eqref{tilt} and uses the fact that both half ranges include the midpoint.
+
+\begin{lemma}\label{overlap}
+ For some $\eta,c_1>0$ depending on $d$ and all sufficiently large even $n$,
+ \[
+ \Pp_n^{\mathrm{br}}(|I|\le\eta n^{\alpha_d})
+ \le e^{-c_1 n^{\alpha_d}} .
+ \]
+\end{lemma}
+\begin{proof}
+ In the numerator for this event, bound the factor $e^{t|R_1\cap R_2|}$ by $e^{t\eta n^{\alpha_d}}$ and drop the equal-endpoint constraint. The independent law of the two halves gives
+ \[
+ \Pp_n^{\mathrm{br}}(|I|\le\eta n^{\alpha_d})
+ \le \frac{e^{t\eta n^{\alpha_d}} A_m(t)^2}{Z_n(t)} .
+ \]
+ By \eqref{DV} and Lemma~\ref{partition}, the logarithm of the right side is
+ \[
+ \bigl(t\eta-c_d(t)(2^{1-\alpha_d}-1)+o(1)\bigr)n^{\alpha_d}.
+ \]
+ Since $\alpha_d<1$, take $0<t\eta<c_d(t)(2^{1-\alpha_d}-1)$. This gives a strictly negative limiting coefficient and proves the result.
+\end{proof}
+
+\subsection*{The midpoint lamps and maximum distance}
+
+Conditional on the full spatial path, all of the parity bits of the switch operations in the first half (at each site visited in that half) are independent fair bits, and the analogous assertion holds for the second half independently. Under the additional conditioning $f_n=0$, the first-half parity is zero at each site outside the intersection of the two half ranges, while at each site of the intersection it is an independent fair bit. Thus
+\begin{equation}\label{binomial}
+ |\supp f_m|\ \Big|\ (S_0,\ldots,S_n),\ X_n=(0,0)
+ \quad\sim\quad\operatorname{Bin}(|I|,1/2).
+\end{equation}
+This uses the uniformity and independence of the two switch bits even at the shared spatial midpoint. The same parity idea in dimension one already appears in \cite[proof of Theorem 3]{Ers06}. The overlap estimate of Lemma~\ref{overlap} applies without the interval geometry used in that work.
+
+Each generator in \eqref{SWS} can change at most two lamps, so the distance to $(f,x)$ is at least $|\supp f|/2$. From \eqref{binomial}, Lemma~\ref{overlap} and a binomial Chernoff bound,
+ \[
+ \Pp_n^{\mathrm{br}}\left(|X_{n/2}|<\frac{\eta}{8}n^{\alpha_d}\right)
+ \le e^{-c_1 n^{\alpha_d}}+e^{-c_2 n^{\alpha_d}} .
+ \]
+ Indeed on $|I|>\eta n^{\alpha_d}$ the conditional probability that fewer than $|I|/4$ lamps are lit is at most $e^{-|I|/16}$.
+
+For the upper bound, the connected set $R_n$ contains the origin, every intermediate cursor position and every site that can be lit at any time in the path. Take a spanning tree on this set. For each cursor position $x\in R_n$, a walk starting at zero, visiting every vertex, and ending at $x$ can be chosen of length at most $2(|R_n|-1)$: traverse every tree edge outside the path from zero to $x$ twice, and the edges on that path once. Along this walk choose switch bits so as to produce the target lamp configuration, using one incidence at each site whose lamp is to be lit and no other switches. At least one incidence is available at every site since the spatial range of a positive-length nearest-neighbor walk has at least two sites. This is an actual word in \eqref{SWS} leading to the target state. Therefore for every bridge realization,
+ \[
+ D_n\le 2|R_n|.
+ \]
+Finally the range tilt gives
+ \[
+ \Pp_n^{\mathrm{br}}(|R_n|>L n^{\alpha_d})
+ \le \frac{e^{-tL n^{\alpha_d}}}{Z_n(t)}
+ =\exp\bigl[(c_d(t)-tL+o(1))n^{\alpha_d}\bigr].
+ \]
+Take $L>c_d(t)/t$ and combine the two bounds (reducing the constant in the exponent to absorb fixed factors). This proves Theorem~\ref{lamp}, since $\alpha_d>1/2$ when $d\ge3$. It proves a bound on the whole bridge in its Cayley graph metric, in addition to the midpoint lower bound.
+
+\section{A fixed degree-five example}
+
+Fast decay of the ordinary return probability can also force large bridge displacements without tracking lamps at a midpoint. We use a second, fixed wreath product.
+
+\begin{theorem}\label{near}
+ There is a fixed connected simple vertex-transitive graph of degree five, an increasing sequence of even lengths $N_j\to\infty$, numbers $\varepsilon_j\downarrow0$, and $c>0$ such that
+ \[
+ \Pp_{N_j}^{\mathrm{br}}\bigl(|X_{N_j/2}|\ge c N_j^{1-\varepsilon_j}\bigr)
+ \longrightarrow1 .
+ \]
+ In particular, on this one graph no bound $D_n=O_{\Pp}(n^\beta)$ can hold through even times for any fixed $\beta<1$.
+\end{theorem}
+
+Consider
+\[
+ G_*=(\Ctwo)\wr(\Z\wr\Z).
+\]
+Use the standard two generators $a_0,t_0$ of the inner $\Z\wr\Z$, respectively the increment of the current integer lamp and the unit spatial translation, together with the outer binary toggle $b_0$. The set
+ $\{b_0,a_0,a_0^{-1},t_0,t_0^{-1}\}$ consists of five distinct nonidentity elements, is symmetric, and generates $G_*$. Its Cayley graph has the required degree. Both wreath products are extensions of amenable groups by amenable groups, so $G_*$ is amenable. Theorem 3.6 of Pittet and Saloff-Coste \cite{PSC} gives for every $0<\gamma<1$ constants $c_\gamma,C_\gamma>0$ with
+\begin{equation}\label{psc}
+ u_{2n}\le C_\gamma e^{-c_\gamma n^\gamma}\qquad(n\ge1)
+\end{equation}
+for this fixed simple random walk. The theorem allows any symmetric finitely supported generating probability measure on this group. We use it only in the stated setting.
+
+Let
+\[
+ h(n)=-\log u_{2n},\qquad \Delta(n)=2h(n)-h(2n).
+\]
+By convolution $u_{4n}\ge u_{2n}^2$, so $\Delta(n)\ge0$. By amenability and Kesten's spectral radius theorem \cite{Kesten}, $h(n)/n\to0$; equivalently, the even return probabilities have exponential rate one. Therefore
+\begin{equation}\label{telescope}
+ \frac{h(n)}n=\sum_{i=0}^\infty\frac{\Delta(2^i n)}{2^{i+1}n}.
+\end{equation}
+This follows from telescoping the identity
+ $h(n)/n-h(2n)/(2n)=\Delta(n)/(2n)$.
+
+\begin{lemma}\label{largeDelta}
+ For every $0<\varepsilon<1$ there are arbitrarily large dyadic $n$ with $\Delta(n)\ge n^{1-\varepsilon}$.
+\end{lemma}
+\begin{proof}
+ Otherwise for all sufficiently large dyadic $n$, \eqref{telescope} implies
+ \[
+ h(n)\le n\sum_{i\ge0}\frac{(2^i n)^{1-\varepsilon}}{2^{i+1}n}
+ \le C_\varepsilon n^{1-\varepsilon}.
+ \]
+ Choose $\gamma\in(1-\varepsilon,1)$. This contradicts the lower bound
+ $h(n)\ge c_\gamma n^\gamma-\log C_\gamma$ from \eqref{psc}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{near}]
+ For a bridge of length $4n$, symmetry and the Markov property give
+ \[
+ \Pp_{4n}^{\mathrm{br}}(X_{2n}=x)
+ =\frac{p_{2n}(o,x)^2}{u_{4n}}
+ \le\frac{u_{2n}^2}{u_{4n}}
+ =e^{-\Delta(n)}.
+ \]
+ The inequality is Cauchy--Schwarz applied to the two $n$-step kernels in $p_{2n}(o,x)$, and uses transitivity to make the two diagonal values equal. On a graph of degree $D=5$ the size of a ball of radius $R$ is at most $D^{\lfloor R\rfloor+1}$. Hence
+ \[
+ \Pp_{4n}^{\mathrm{br}}\left(|X_{2n}|
+ \le\frac{\Delta(n)}{2\log D}\right)
+ \le D e^{-\Delta(n)/2}.
+ \]
+ Use Lemma~\ref{largeDelta} to choose $\varepsilon_j\downarrow0$ with $\varepsilon_j\le1/2$ and increasing dyadic $n_j$ for which $\Delta(n_j)\ge n_j^{1-\varepsilon_j}$. Set $N_j=4n_j$. The displayed tail bound proves the theorem with, for example, $c=1/(8\log D)$. All constants in the graph and transition law have been kept fixed.
+\end{proof}
+
+We emphasize that this proof gives a subsequence, not a lower bound of near-linear order at every sufficiently large time. Its only heat-kernel input is the old return estimate \eqref{psc}; the dyadic argument extracts a large midpoint entropy deficit from it.
+
+\section{A universal sublinear upper bound on each fixed transitive graph}
+
+The absence of any universal fixed sublinear polynomial exponent does not permit linear-order bridges on a fixed transitive graph. The next estimate applies to any fixed connected locally finite vertex-transitive graph, not just Cayley graphs. Let $P$ be its transition operator on $\ell^2(V(G))$ with counting measure. It is self-adjoint because the graph is regular. Set $r=\norm{P}_{2\to2}$ and, at each admissible time $u_n>0$, define
+\[
+ g(n)=\log\frac{r^n}{u_n}.
+\]
+
+\begin{theorem}\label{sublinear}
+ For all $R>0$ and admissible $n\ge1$,
+ \[
+ \Pp_n^{\mathrm{br}}(D_n\ge R)
+ \le 2(n+1)\exp\bigl(g(n)-R^2/n\bigr).
+ \]
+ Moreover $g(n)\ge0$ and $g(n)=o(n)$ along admissible times. Consequently
+ \[
+ D_n=O_{\Pp}\bigl(\sqrt{n(g(n)+\log(n+1))}\bigr)
+ \quad\text{and}\quad D_n/n\longrightarrow0
+ \text{ in bridge probability}.
+ \]
+\end{theorem}
+
+\begin{lemma}\label{spec}
+ One has $\lim_{n\to\infty,\ u_n>0}u_n^{1/n}=r$.
+\end{lemma}
+\begin{proof}
+ Since $P$ is self-adjoint, the even return probabilities are moments of the spectral measure $\nu_o$ of $P$ at $\delta_o$:
+ $u_{2m}=\int\lambda^{2m}\,d\nu_o(\lambda)$. Transitivity implies these spectral measures are identical at every vertex. The essential supremum of $|\lambda|$ under $\nu_o$ is consequently $r$: otherwise a nonzero spectral projection corresponding to $|\lambda|$ above that supremum would annihilate every coordinate vector, which is impossible. The elementary limit of even moments yields $u_{2m}^{1/(2m)}\to r$.
+
+ If the graph is bipartite only even times are admissible. Otherwise some fixed odd length $j$ has $u_j>0$, by a closed walk going to an odd cycle, circling it and returning. For every odd $n>j$, $u_n\ge u_j u_{n-j}$ by the Markov property, while $u_n\le r^n$ by the operator norm. Since $n-j$ is even, these bounds imply the same limit for odd times. This proves the assertion and also $g(n)\ge0$, $g(n)=o(n)$.
+\end{proof}
+
+\begin{lemma}\label{tail}
+ For $k\ge1$ and $R>0$,
+ \[
+ \norm{1_{\{|x|\ge R\}}P^k\delta_o}_2
+ \le 2 r^k e^{-R^2/(2k)}.
+ \]
+\end{lemma}
+\begin{proof}
+ Let $Q=P/r$ (the nontrivial graph has $r>0$), and let $T_j$ be the Chebyshev polynomial of the first kind, characterized by $T_j(\cos\theta)=\cos(j\theta)$. The classical transmutation identity used in the Carne bound \cite{Carne,LP} is
+ \[
+ x^k=\E T_{|B_k|}(x),
+ \]
+ where $B_k$ is ordinary simple random walk on $\Z$ from zero, after $k$ steps. Indeed, for $x=\cos\theta$, the right side equals $\E\cos(B_k\theta)=\cos^k\theta$ and both sides are polynomials. Apply this identity to the self-adjoint contraction $Q$. Every $T_j(Q)$ has operator norm at most one, and applied to $\delta_o$ it is supported in the graph ball of radius $j$, since the polynomial has degree $j$. Therefore
+ \[
+ \norm{1_{\{|x|\ge R\}}Q^k\delta_o}_2
+ \le \Pp(|B_k|\ge R)\le 2 e^{-R^2/(2k)}.
+ \]
+ The last step is the standard exponential (Hoeffding) bound for sums of $k$ independent symmetric signs. Multiply by $r^k$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{sublinear}]
+ For $1\le k<n$, the Markov property and symmetry give
+ \[
+ u_n\,\Pp_n^{\mathrm{br}}(|X_k|\ge R)
+ =\sum_{|x|\ge R}p_k(o,x)p_{n-k}(o,x).
+ \]
+ By Cauchy--Schwarz, apply the estimate in Lemma~\ref{tail} to the shorter of $k,n-k$ and the operator norm bound $\norm{P^m\delta_o}_2\le r^m$ to the other. Since $\min(k,n-k)\le n/2$, the right side is at most
+ $2r^n e^{-R^2/n}$. Division by $u_n$ and a union bound over the times of the bridge prove the first assertion (its endpoint distances are zero). Lemma~\ref{spec} gives the stated asymptotic property of $g(n)$. Taking $R=A\sqrt{n(g(n)+\log(n+1))}$ with a fixed $A>1$ makes the bound tend to zero. Since the square-root expression is $o(n)$, the convergence in bridge probability follows.
+\end{proof}
+
+\begin{remark}
+ The same spectral argument applied to both factors of the one-point bridge probability gives, for $0<k<n$,
+ \[
+ \Pp_n^{\mathrm{br}}(X_k=x)
+ \le4 e^{g(n)}
+ \exp\left(-\frac{|x|^2}{2k}-\frac{|x|^2}{2(n-k)}\right).
+ \]
+ This illustrates the role of the spectral return correction in an estimate of Carne type. In particular we do not claim the prefactor-free bound asked about separately in \cite[after Open problem 4]{BIK}.
+\end{remark}
+
+Theorem~\ref{sublinear} is a positive universal bound expressed in terms of each graph's actual return probabilities, rather than a universal diffusive rate. Theorem~\ref{near} shows why it cannot be replaced by any fixed power $n^\beta$, $\beta<1$, uniformly over all large admissible times even on one transitive graph. These conclusions complement the explicit polynomial orders of Theorem~\ref{lamp}.
+
+\section*{AI-use declaration}
+Generative AI contributed substantially to the mathematical investigation and preparation of this manuscript, including proof development and reconstruction, examination of bridge laws and spectral estimates, literature checking, and drafting and revision. The proofs are ordinary mathematical arguments; no formal proof-assistant certification or independent external referee assessment is claimed. The author is responsible for the accuracy, attribution, and final verification of the manuscript before submission.
+
+\begin{thebibliography}{99}
+\bibitem{Ben26}
+I. Benjamini,
+Very sharp distance and range transitions for random walk bridges on Ramanujan graphs,
+preprint, \href{https://arxiv.org/abs/2609.35213}{arXiv:2609.35213} (2026).
+
+\bibitem{BIK}
+I. Benjamini, R. Izkovsky, and H. Kesten,
+On the range of the simple random walk bridge on groups,
+\emph{Electron. J. Probab.} \textbf{12} (2007), 591--612.
+\href{https://doi.org/10.1214/EJP.v12-408}{doi:10.1214/EJP.v12-408};
+\href{https://arxiv.org/abs/math/0605050}{arXiv:math/0605050}.
+
+\bibitem{Carne}
+T. K. Carne,
+A transmutation formula for Markov chains,
+\emph{Bull. Sci. Math.} (2) \textbf{109} (1985), 399--405.
+
+\bibitem{DV}
+M. D. Donsker and S. R. S. Varadhan,
+On the number of distinct sites visited by a random walk,
+\emph{Comm. Pure Appl. Math.} \textbf{32} (1979), 721--747.
+
+\bibitem{Ers06}
+A. Erschler,
+Isoperimetry for wreath products of Markov chains and multiplicity of selfintersections of random walks,
+\emph{Probab. Theory Related Fields} \textbf{136} (2006), 560--586.
+
+\bibitem{Ers09}
+A. Erschler,
+Random mappings of scaled graphs,
+\emph{Probab. Theory Related Fields} \textbf{144} (2009), 543--579.
+
+\bibitem{GP}
+N. Gantert and J. Peterson,
+Maximal displacement for bridges of random walks in a random environment,
+\emph{Ann. Inst. Henri Poincar\'e Probab. Stat.} \textbf{47} (2011), 663--678.
+
+\bibitem{Kesten}
+H. Kesten,
+Symmetric random walks on groups,
+\emph{Trans. Amer. Math. Soc.} \textbf{92} (1959), 336--354.
+
+\bibitem{LP}
+R. Lyons and Y. Peres,
+\emph{Probability on Trees and Networks},
+Cambridge Series in Statistical and Probabilistic Mathematics, 42,
+Cambridge University Press, 2016, Chapter 13.
+
+\bibitem{PSC}
+C. Pittet and L. Saloff-Coste,
+On random walks on wreath products,
+\emph{Ann. Probab.} \textbf{30} (2002), 948--977.
+
+\bibitem{Rosenberg}
+J. Rosenberg,
+Maximal displacement of simple random walk bridge on Galton--Watson trees,
+preprint, \href{https://arxiv.org/abs/1904.07375}{arXiv:1904.07375} (2019).
+\end{thebibliography}
+\end{document}
+

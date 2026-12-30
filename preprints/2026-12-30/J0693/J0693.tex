@@ -1,0 +1,563 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={From a zero-field spectral gap to field-uniform entropy and mixing bounds for weighted ferromagnetic Ising models},pdfauthor={Zhen Wang}}
+\addtolength{\textheight}{16pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\Ent}{Ent}
+\DeclareMathOperator{\arctanh}{arctanh}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\left\|#1\right\|_{\mathrm{op}}}
+\newcommand{\ones}{\boldsymbol 1}
+\newcommand{\KL}{\mathrm{KL}}
+\title[Zero-field spectral gaps and field-uniform Ising mixing]{From a zero-field spectral gap to field-uniform entropy and mixing bounds for weighted ferromagnetic Ising models}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J27, 82C20, 82B20}
+\keywords{Ferromagnetic Ising model, heat-bath dynamics, covariance norm, approximate entropy tensorization, mixing time}
+\begin{document}
+\begin{abstract}
+For discrete-time random-scan heat-bath dynamics of a finite weighted
+ferromagnetic Ising model, a zero-field spectral gap of at least $c/n$
+implies that the operator norms of the covariance and interaction matrices
+are bounded in terms of $c$ alone. Conversely, bounded zero-field covariance
+norm and bounded maximum individual coupling imply a gap of order $1/n$,
+with arbitrary external fields allowed in the conclusion. Combining
+the elementary gap-to-norm estimates with established correlation and stochastic
+localization inequalities yields a uniform approximate block entropy
+factorization; a last-update estimate gives an $O_c(n\log n)$
+total-variation mixing bound independent of the external field. No
+degree, transitivity or maximum weighted row-sum bound is needed. At zero
+field this gives the forward implication of a question of Levin, Peres
+and Wilmer. The argument is a quantitative synthesis of known entropy
+and warm-start methods with a gap criterion, rather than a new
+localization method or a resolution of the reverse implication.
+\end{abstract}
+\maketitle
+
+\section{Statement and context}
+Let $n\geq1$, $V=\{1,\ldots,n\}$ and $\Omega=\{-1,1\}^{V}$.
+Let $J$ be a real symmetric $n\times n$ matrix with $J_{ij}\geq0$
+for $i\ne j$ and $J_{ii}=0$. All entries are finite, but may depend on $n$.
+For $h\in\R^n$ define
+\[
+ \mu_h(\sigma)=Z_h^{-1}\exp\bigl(\tfrac12\sigma^\top J\sigma+h^\top\sigma\bigr),
+ \qquad \sigma\in\Omega.
+\]
+We write $P_{i,h}f=\E_{\mu_h}[f\mid\sigma_{V\setminus\{i\}}]$ for a
+single-site heat-bath operator and $P_h=n^{-1}\sum_iP_{i,h}$.
+One step chooses one site uniformly and performs its update.
+Write $\gamma_h$ for its spectral gap. The operators $P_{i,h}$ are
+orthogonal projections in $L^2(\mu_h)$, so $P_h$ has nonnegative spectrum:
+the ordinary gap equals the absolute gap. All the measures have full
+support, hence the chains are irreducible. The Dirichlet form is
+\begin{equation}\label{eq:Dir}
+ \mathcal E_h(g,g)=\frac1n\sum_i
+ \mu_h\Var_{\mu_h}(g\mid\sigma_{V\setminus\{i\}}).
+\end{equation}
+The relaxation time is $\gamma_h^{-1}$, and $t_{\rm mix,h}(\varepsilon)$
+is the least integer $t$ for which the maximum, over initial states,
+of the total-variation distance to $\mu_h$ at time $t$ is at most
+$\varepsilon$.
+
+For a probability law $\mu$ and $f\geq0$, put
+$\Ent_\mu f=\mu(f\log f)-\mu(f)\log\mu(f)$, using $0\log0=0$.
+For $A\subseteq V$ define the expected conditional entropy
+\begin{equation}\label{eq:block}
+ e_{\mu,A}(f)=\mu\bigl(\Ent_{\mu(\cdot\mid\sigma_{V\setminus A})}f\bigr).
+\end{equation}
+Let $C_0=(\Cov_{\mu_0}(\sigma_i,\sigma_j))_{i,j}$,
+$C=\norm{C_0}$, $M=\norm J$ and $B=\max_{i,j}J_{ij}$.
+In all operator norms we use the Euclidean norm.
+
+\begin{theorem}\label{thm:main}
+For every $J$ as above the following assertions hold.
+\begin{enumerate}
+\item If $n\gamma_0\geq c>0$, then $c\leq1$, and
+\begin{equation}\label{eq:gapnorm}
+ C\leq c^{-1},\qquad B\leq b_c:=\arctanh\sqrt{1-c},\qquad
+ M\leq c^{-1}\ell(b_c),
+\end{equation}
+where $\ell(b)=\max_{0\leq s\leq b}s/\tanh s$ with value $1$ at $s=0$.
+\item For every $h$ and every family of nonnegative real
+weights $(\alpha_A)_{A\subseteq V}$, with
+$r=\min_i\sum_{A\ni i}\alpha_A$, one has
+\begin{equation}\label{eq:Shearer}
+ \sum_{A\subseteq V}\alpha_A e_{\mu_h,A}(f)
+ \ \geq\ \frac rK\,\Ent_{\mu_h} f,\qquad
+ K=\exp((2M+1)C).
+\end{equation}
+Also $M\leq C\ell(B)$, so $K$ can be bounded in terms of $C,B$ alone.
+\item Uniformly in all finite fields $h$, $\gamma_h\geq1/(nK)$.
+For $0<\varepsilon<1$, set
+\begin{align}
+ T&=\left\lceil n(\log n+\log(4/\varepsilon))\right\rceil,\nonumber\\
+ S&=\left\lceil nK\log\max\{1,6nM/\varepsilon^2\}\right\rceil.
+ \label{eq:time}
+\end{align}
+Then $t_{\rm mix,h}(\varepsilon)\leq T+S$.
+\end{enumerate}
+In particular, $n\gamma_0\geq c>0$ gives a block entropy constant
+depending only on $c$ and $t_{\rm mix,h}(\varepsilon)=O_{c,\varepsilon}(n\log(n+1))$
+for every field.
+\end{theorem}
+
+\begin{corollary}\label{cor:criterion}
+Along a sequence of weighted ferromagnetic Ising models, the following
+conditions are equivalent:
+\begin{enumerate}
+\item The zero-field relaxation times are of order $n$.
+\item The zero-field covariance operator norms and maximum individual
+couplings are both bounded uniformly.
+\item The relaxation times are of order $n$ uniformly over all external
+fields.
+\end{enumerate}
+Under any of these conditions, the zero-field mixing times at threshold
+$1/4$ are of order $n\log n$ as $n\to\infty$, and the all-field
+mixing upper bound in Theorem~\ref{thm:main} holds. Bounded $C$ alone
+cannot replace condition \textup{(2)}.
+\end{corollary}
+
+The first edition of Levin--Peres--Wilmer \cite[Chapter~23,
+Question~6]{LPW09}, and the second edition \cite[Chapter~26,
+Question~4]{LP17}, ask whether relaxation of order $n$ and mixing of
+order $n\log n$ for the Ising model on transitive graphs are equivalent
+as temperature varies. The implication from relaxation to mixing is
+included here, for ordinary random-scan dynamics with zero field. The
+converse from rapid mixing to a gap of order $1/n$ is not established
+in this article.
+
+Several substantial ingredients are already in the literature.
+Bauerschmidt and Dagallier \cite[Theorem~1.1 and Remark~1.3]{BD}
+bound a spin-flip logarithmic Sobolev constant in terms of the
+two-point-function spectral radius and the spectral width of the
+interaction. Chen and Eldan \cite[Corollary~54]{CE} use localization to
+bound the modified logarithmic Sobolev constant of heat-bath dynamics
+using the covariance bound, already uniformly in external fields.
+Caputo, Chen and Parisi \cite{CCP} develop the corresponding block
+entropy method. Both covariance methods rely on the all-field
+correlation inequality of Ding, Song and Sun \cite[Corollary~1.3]{DSS}.
+Goel \cite[Section~2.4 and Remark~3.5]{Goel} uses a last-update
+warm-start mechanism on cubic-lattice boxes.
+We make explicit how the single zero-field gap assumption controls the
+norms in the entropy estimates and suffices, with a weighted version
+of the warm start, for a uniform mixing bound without a smallest-mass
+assumption. In particular the entropy and warm-start mechanisms
+themselves are credited to their earlier sources.
+
+\section{Gap and covariance norms}
+\begin{lemma}\label{lem:gap}
+For any $J$, $\gamma_h\leq1/n$ for every finite $h$.
+Moreover,
+\[
+ n\gamma_0 C\leq1,\qquad
+ n\gamma_0\leq1-\tanh^2 J_{ij}\quad(i\ne j),
+ \qquad M\leq C\ell(B).
+\]
+\end{lemma}
+\begin{proof}
+Apply the Poincar\'e inequality to the single coordinate $\sigma_i$.
+Its variance is strictly positive, and the law of total variance gives
+\[
+ n\gamma_h\,\Var_{\mu_h}(\sigma_i)
+ \leq \mu_h\Var_{\mu_h}(\sigma_i\mid\sigma_{-i})
+ \leq \Var_{\mu_h}(\sigma_i),
+\]
+where $\sigma_{-i}$ denotes the configuration outside site $i$.
+At zero field spin-flip symmetry gives $\mu_0\sigma_i=0$ and
+$\Var_{\mu_0}(\sigma_i)=1$. For $a\in\R^n$ apply
+\eqref{eq:Dir} to $g(\sigma)=a^\top\sigma$:
+\[
+ \gamma_0 a^\top C_0 a
+ \leq \frac1n\sum_i a_i^2
+        \mu_0\Var_{\mu_0}(\sigma_i\mid\sigma_{-i})
+ \leq \frac1n\lVert a\rVert_2^2.
+\]
+Since $C_0$ is positive semidefinite, the covariance norm bound follows.
+
+For $i\ne j$, further conditioning reduces expected conditional
+variance:
+\[
+ \mu_0\Var_{\mu_0}(\sigma_i\mid\sigma_{-i})
+ \leq \mu_0\Var_{\mu_0}(\sigma_i\mid\sigma_j)
+ =1-\bigl(\mu_0(\sigma_i\sigma_j)\bigr)^2.
+\]
+The equality follows because $\mu_0(\sigma_i\mid\sigma_j)
+=\mu_0(\sigma_i\sigma_j)\sigma_j$ by spin-flip symmetry.
+The second Griffiths--Kelly--Sherman inequality
+\cite{KS} gives $\mu_0(\sigma_i\sigma_j)\geq\tanh J_{ij}$:
+start with only the bond $ij$ present and monotonically increase
+all the other couplings to their given nonnegative values.
+The gap bound for each individual bond follows. In particular if
+$n\gamma_0\geq c$, then $c\leq1$ and $B\leq b_c$.
+When $n=1$ this last assertion is automatic, as $B=0$.
+
+Finally $J_{ij}\leq\ell(B)(C_0)_{ij}$ for $i\ne j$; the same inequality
+is true on the diagonal. The entries of $C_0$ are nonnegative by the
+ferromagnetic correlation inequalities. For any $a$,
+\[
+ |a^\top Ja|\leq |a|^\top J|a|
+ \leq\ell(B)|a|^\top C_0|a|
+ \leq\ell(B)C\lVert a\rVert_2^2,
+\]
+where $|a|$ is the coordinatewise absolute value. The spectral
+theorem gives $M\leq C\ell(B)$.
+\end{proof}
+
+In the special transitive model with an invariant interaction
+matrix, all row sums of $C_0$ coincide. Its spectral radius is then
+the common row susceptibility. Lemma~\ref{lem:gap} does not use
+transitivity: it tests every linear spin statistic, and bounds
+the strongest individual bond separately.
+
+\section{Uniform entropy from the covariance bound}
+We give the argument for the block form of the entropy estimate,
+including the normalization of the spin variables. The method itself
+is the stochastic-localization entropy method of
+\cite{CE,CCP}.
+
+\begin{lemma}\label{lem:cov}
+Let $0\leq u\leq1$ and $v\in\R^n$. For the Ising measure
+$\nu$ with couplings $uJ$ and field $v$, one has
+\[
+ 0\leq\Cov_\nu(\sigma_i,\sigma_j)\leq(C_0)_{ij},
+ \qquad \norm{\Cov_\nu(\sigma)}\leq C.
+\]
+The same norm bound holds after any further linear field tilt of $\nu$.
+\end{lemma}
+\begin{proof}
+The FKG inequality \cite{FKG} gives the lower bound.
+By Ding--Song--Sun \cite[Corollary~1.3]{DSS}, the connected
+two-point function in any field is bounded above by the
+zero-field two-point function with the same interaction.
+The latter is bounded by $(C_0)_{ij}$ by the second
+Griffiths--Kelly--Sherman inequality. The diagonal bound also follows
+directly from $\sigma_i^2=1$. As in the last part of
+Lemma~\ref{lem:gap}, entrywise domination yields the norm bound;
+a linear tilt merely changes the field.
+\end{proof}
+
+\begin{lemma}\label{lem:tilt}
+If a law $\nu$ on $\Omega$ and all its linear tilts have
+covariance operator norm at most $C$, then for every law $\rho$
+absolutely continuous with respect to $\nu$,
+\begin{equation}\label{eq:dual}
+ \lVert\rho(\sigma)-\nu(\sigma)\rVert_2^2
+ \leq 2C\,D_{\KL}(\rho\Vert\nu).
+\end{equation}
+\end{lemma}
+\begin{proof}
+The Hessian of $\Lambda(v)=\log\nu(e^{v^\top\sigma})$ is the covariance
+matrix of the tilted law. Hence
+$\Lambda(v)\leq v^\top\nu(\sigma)+C\lVert v\rVert_2^2/2$.
+The variational entropy inequality yields
+\[
+ D_{\KL}(\rho\Vert\nu)\geq v^\top(\rho(\sigma)-\nu(\sigma))
+                 -C\lVert v\rVert_2^2/2 .
+\]
+Maximizing over $v$ proves \eqref{eq:dual}.
+Here we use $C>0$, as is true for our application ($C\geq1$).
+The zero-variance case is trivial.
+\end{proof}
+
+\begin{proof}[Proof of the block entropy bound]
+Set $D=J+(M+1)I$, a positive definite matrix satisfying
+$\norm D\leq 2M+1$. Starting from $\mu_h$, consider a stochastic
+localization $\nu_t$, $0\leq t\leq1$, with mean spin vector $m_t=\sum_{\xi\in\Omega}\xi\,\nu_t(\xi)$ and
+\begin{equation}\label{eq:SDE}
+ d\nu_t(\sigma)=\nu_t(\sigma)
+       \langle \sigma-m_t,D^{1/2}dW_t\rangle,
+\end{equation}
+where $W$ is standard $n$-dimensional Brownian motion.
+More explicitly, set
+\[
+ y_t=D^{1/2}W_t+\int_0^t Dm_s\,ds,\qquad
+ \nu_t(\sigma)=
+ \frac{\mu_h(\sigma)e^{-t\sigma^\top D\sigma/2+y_t^\top\sigma}}
+      {\sum_\xi\mu_h(\xi)e^{-t\xi^\top D\xi/2+y_t^\top\xi}}.
+\]
+The mean spin as a function of $(t,y_t)$ is smooth, bounded and
+globally Lipschitz in $y_t$ since the configuration space is finite.
+Thus the equation for $y_t$ is well defined. It\^o's formula on the
+normalized weights gives \eqref{eq:SDE}, with $m_t$ in the
+stochastic coefficient. In particular each $\nu_t(\sigma)$ is a
+bounded martingale and $\E\nu_t=\mu_h$. Diagonal quadratic terms
+are constant on $\Omega$, so $\nu_t$ has interaction $(1-t)J$
+with a random field. At $t=1$ it is a product measure. This is the
+finite-state spin form of the localization in
+\cite[Section~3.2, Lemma~3.1]{CCP}.
+
+For $f>0$, let $F_t=\nu_t(f)$ and $\rho_t=f\nu_t/F_t$.
+Then
+\[
+ dF_t=F_t\langle \rho_t(\sigma)-m_t,D^{1/2}dW_t\rangle.
+\]
+The quantity $\nu_t(f\log f)$ is a martingale. It\^o's formula
+for $F_t\log F_t$ shows that the drift of $\Ent_{\nu_t} f$ is
+\[
+ -\frac{F_t}{2}
+   \lVert D^{1/2}(\rho_t(\sigma)-m_t)\rVert_2^2
+ \ \geq\ -\norm D\, C\,\Ent_{\nu_t}f.
+\]
+Indeed Lemma~\ref{lem:cov} supplies the covariance bound for every
+tilt of $\nu_t$; apply Lemma~\ref{lem:tilt} and use
+$F_tD_{\KL}(\rho_t\Vert\nu_t)=\Ent_{\nu_t}f$.
+Since $f>0$ on a finite set, $F_t$ is bounded above and bounded away
+from zero, so the stochastic integrals have zero mean.
+Multiplying by $\exp(t\norm DC)$ and taking expectations gives
+\begin{equation}\label{eq:preservation}
+ \E\Ent_{\nu_1}f\ \geq\ e^{-\norm DC}\Ent_{\mu_h}f .
+\end{equation}
+The extension to $f\geq0$ follows by replacing $f$ with $f+\delta$
+and letting $\delta\downarrow0$, using continuity and boundedness.
+This is the entropy-preservation estimate of \cite{CE},
+also derived in \cite[Lemma~3.2]{CCP}.
+
+For any fixed $A$, the function $\mu\mapsto e_{\mu,A}(f)$ is
+concave on probability laws. In fact, if $\tau$ runs over the
+configurations outside $A$, put
+$x_\tau=\mu(f\ones_{\{\sigma_{V\setminus A}=\tau\}})$ and
+$z_\tau=\mu(\sigma_{V\setminus A}=\tau)$. Then
+\[
+ e_{\mu,A}(f)=\mu(f\log f)-\sum_\tau x_\tau\log(x_\tau/z_\tau).
+\]
+The perspective $(x,z)\mapsto x\log(x/z)$ is convex, with the
+natural limiting convention when $x=z=0$. Concavity and the
+martingale property give
+\begin{equation}\label{eq:Jensen}
+ \E e_{\nu_1,A}(f)\leq e_{\mu_h,A}(f).
+\end{equation}
+This comparison is the conditional entropy concavity used in
+\cite[Lemma~3.5]{CCP}.
+
+For clarity, the product entropy inequality employed at the terminal
+law follows from the chain rule. Let $\pi=\bigotimes_i\pi_i$ be a
+product law with positive masses. If $\pi(f)>0$, write
+$\lambda=f\pi/\pi(f)$ and
+\[
+ d_i=\E_\lambda D_{\KL}\bigl(
+        \lambda(\sigma_i\mid\sigma_1,\ldots,\sigma_{i-1})\Vert\pi_i\bigr).
+\]
+Then $\sum_i d_i=D_{\KL}(\lambda\Vert\pi)$. For $U\subseteq V$,
+the chain rule on $U$ in the inherited order, and convexity of
+relative entropy upon averaging the missing conditioning variables,
+give
+$D_{\KL}(\lambda_U\Vert\pi_U)\leq\sum_{i\in U}d_i$.
+By the conditional entropy identity,
+\[
+ e_{\pi,A}(f)=\pi(f)
+ \bigl(D_{\KL}(\lambda\Vert\pi)-
+       D_{\KL}(\lambda_{V\setminus A}\Vert\pi_{V\setminus A})\bigr)
+ \geq\pi(f)\sum_{i\in A}d_i .
+\]
+Summing with the weights $\alpha_A$ therefore yields
+$\sum_A\alpha_A e_{\pi,A}(f)\geq r\Ent_\pi f$.
+The case $\pi(f)=0$ is immediate. Apply this inequality to the
+random product measure $\nu_1$, then use \eqref{eq:Jensen}
+and \eqref{eq:preservation}. As $\norm D C\leq(2M+1)C$,
+we obtain \eqref{eq:Shearer}.
+\end{proof}
+
+In particular, taking singleton blocks with unit weights gives
+$\Ent_{\mu_h}f\leq K\sum_i e_{\mu_h,\{i\}}(f)$.
+Apply this inequality to $f=1+\delta g$ for real $g$ and
+sufficiently small $|\delta|$. Expanding on the finite state
+space and dividing by $\delta^2/2$ gives
+\[
+ \Var_{\mu_h}(g)\leq K \sum_i
+ \mu_h\Var_{\mu_h}(g\mid\sigma_{-i}).
+\]
+Thus \eqref{eq:Dir} proves the lower gap bound
+$\gamma_h\geq 1/(nK)$ in Theorem~\ref{thm:main}.
+
+\section{Worst-start mixing without field bounds}
+An entropy factorization does not immediately yield the desired
+field-uniform worst-start estimate if one uses the initial entropy
+$\log(1/\mu_h(x))$, which can be arbitrarily large with $h$.
+We adapt the last-update argument (compare Goel
+\cite[Section~2.4, Remark~3.5]{Goel}) using the total interaction,
+rather than maximum degree.
+
+\begin{lemma}\label{lem:warm}
+Consider any deterministic finite sequence of heat-bath updates in
+which each site occurs at least once, with arbitrary initial
+configuration. Its final law $\lambda$ satisfies
+\[
+ \lambda(x)\leq e^{6L}\mu_h(x)\leq e^{3nM}\mu_h(x),
+ \qquad L=\sum_{i<j}J_{ij}.
+\]
+This also holds for mixtures over such schedules independent of the
+heat-bath resampling randomness.
+\end{lemma}
+\begin{proof}
+Let $\pi_h$ be the product measure with coordinate weights
+$\pi_{h,i}(a)\propto e^{h_i a}$. Put $H_i=\sum_jJ_{ij}$.
+Conditionally on all other spins, the field at site $i$ differs
+from $h_i$ by at most $H_i$. Thus, uniformly in the conditioning
+configuration and for $a\in\{-1,1\}$,
+\[
+ \mu_h(\sigma_i=a\mid\sigma_{-i})\leq
+ e^{2H_i}\pi_{h,i}(a).
+\]
+The exponent includes one factor from the numerator and one
+from the normalization. Also the interaction energy of every
+configuration lies in $[-L,L]$, so
+$\mu_h(x)\geq e^{-2L}\pi_h(x)$.
+
+Order the sites by their distinct last-update times. For a target
+configuration $x$, its occurrence at the end of the schedule
+is exactly the intersection of the events requiring spin $x_i$
+at site $i$'s last update. Each earlier event is measurable before
+the next last update. Successive conditioning therefore bounds
+the probability by the product of the uniform bounds for those
+updates. Consequently
+\[
+ \lambda(x)\leq e^{2\sum_i H_i}\pi_h(x)
+ \leq e^{6L}\mu_h(x),
+\]
+because $\sum_iH_i=2L$. Finally $2L=\ones^\top J\ones\leq nM$.
+The same density bound is preserved by mixture.
+\end{proof}
+
+\begin{proof}[Proof of the mixing bound]
+If $\lambda=f\mu_h$ with $\mu_h(f)=1$, then updating site $i$
+changes this density to $P_{i,h}f$ by reversibility. The entropy
+difference is exactly $e_{\mu_h,\{i\}}(f)$ because $P_{i,h}f$ is
+the conditional mean. Convexity in the density and
+\eqref{eq:Shearer} imply
+\begin{equation}\label{eq:contract}
+ \Ent_{\mu_h}(P_h f)\leq
+ \frac1n\sum_i\Ent_{\mu_h}(P_{i,h}f)
+ \leq (1-1/(nK))\Ent_{\mu_h}f.
+\end{equation}
+After the first $T$ steps in \eqref{eq:time}, the probability that
+some site has never been chosen is at most
+$n(1-1/n)^T\leq\varepsilon/4$.
+Given the complementary event, the law is a mixture of the laws
+in Lemma~\ref{lem:warm}, and hence has relative entropy at most
+$3nM$ with respect to $\mu_h$. The future independent update
+choices are uniform. After $S$ more steps, \eqref{eq:contract}
+makes the entropy of this good branch at most
+$e^{-S/(nK)}3nM\leq\varepsilon^2/2$.
+This also applies when $M=0$, for which the initial entropy
+bound vanishes. Pinsker's inequality bounds the total-variation
+distance of the good branch by $\varepsilon/2$.
+The bad branch, with mass at most $\varepsilon/4$, contributes
+at most that mass. Thus the total distance is at most
+$3\varepsilon/4\leq\varepsilon$, from any initial state.
+This proves \eqref{eq:time} and concludes Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:criterion}]
+The upper bound $\gamma_h\leq1/n$ holds for all fields.
+Theorem~\ref{thm:main} gives
+$(1)\Rightarrow(2)\Rightarrow(3)$, while taking $h=0$
+in (3) gives (1). The asserted zero-field mixing lower bound
+follows from Ding--Peres \cite[Theorem~1]{DP}: their published
+bound is $(1/4+o(1))n\log n$ uniformly over graphs and
+nonnegative interactions, and their 2013 appendix improves
+it to $\tfrac12n\log n-3n\log\log n$ \cite{DPv2}.
+Together with the upper bound this gives the stated order.
+For the last assertion, take $n=2m$ and $m$ disjoint pairs,
+each with coupling $b_n\to\infty$. At zero field the covariance
+matrix is block diagonal with identical blocks
+\[
+ \begin{pmatrix}1&\tanh b_n\\ \tanh b_n&1\end{pmatrix}.
+\]
+Thus $C\leq2$ while Lemma~\ref{lem:gap} gives
+$n\gamma_0\leq1-\tanh^2 b_n\to0$.
+\end{proof}
+
+\section{Scope of the conclusions}
+The equivalence in Corollary~\ref{cor:criterion} concerns a gap,
+covariance norm and largest individual interaction; it is not the
+two-direction mixing-time question in \cite{LPW09,LP17}.
+For transitive zero-field models the spectral gap already bounds
+the row susceptibility and therefore the weighted row sums by the
+elementary estimates here. In that setting earlier log-Sobolev
+technology, notably \cite{BD}, can be combined with such a
+reduction. The broader statement permits unbounded maximum row
+sum and arbitrary finite fields; the norm estimate plus
+heat-bath entropy factorization avoids rate comparisons for
+unbounded fields. The last-update estimate replaces the usual
+smallest-stationary-mass parameter by $3nM$ in the bound on
+relative entropy. It also holds after one systematic sweep, but
+our subsequent contraction argument is for uniform random scan,
+not a comparison theorem for systematic scans. We do not
+assert a new lower bound for arbitrary fields, a solution of the
+reverse implication in the original question, or priority for
+the stochastic-localization and coupon-start ideas.
+
+\subsection*{AI-use and authorship declaration}
+The manuscript is prepared under Zhen Wang's research project.
+Generative AI contributed substantively to developing the source
+arguments, cross-checking the literature, testing the logical
+dependencies and writing the mathematical exposition. AI assistance
+was used for the proofs and their presentation, not merely language
+editing. No claim is made that the proof has been formally verified
+or independently peer reviewed. The author is responsible for the
+work and should verify the mathematical statements and attribution
+before any public submission.
+
+\begin{thebibliography}{99}
+\bibitem{BD} R.~Bauerschmidt and B.~Dagallier,
+\emph{Log-Sobolev inequality for near critical Ising models},
+arXiv:2202.02301v2, 2022.
+\href{https://doi.org/10.1002/cpa.22172}{doi:10.1002/cpa.22172}.
+
+\bibitem{CCP} P.~Caputo, Z.~Chen and D.~Parisi,
+\emph{Factorizations of relative entropy using stochastic localization},
+\href{https://arxiv.org/abs/2503.19419v1}{arXiv:2503.19419v1}, 2025.
+
+\bibitem{CE} Y.~Chen and R.~Eldan,
+\emph{Localization schemes: A framework for proving mixing bounds for Markov chains},
+\href{https://arxiv.org/abs/2203.04163v2}{arXiv:2203.04163v2}, 2022.
+
+\bibitem{DP} J.~Ding and Y.~Peres,
+\emph{Mixing time for the Ising model: A uniform lower bound for all graphs},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{47} (2011), 1020--1028.
+\href{https://doi.org/10.1214/10-AIHP402}{doi:10.1214/10-AIHP402}.
+
+\bibitem{DPv2} J.~Ding and Y.~Peres,
+\emph{Mixing time for the Ising model: A uniform lower bound for all graphs},
+\href{https://arxiv.org/abs/0909.5162v2}{arXiv:0909.5162v2}, 2013,
+appendix added September 24, 2013.
+
+\bibitem{DSS} J.~Ding, J.~Song and R.~Sun,
+\emph{A new correlation inequality for Ising models with external fields},
+\href{https://arxiv.org/abs/2107.09243}{arXiv:2107.09243},
+2021; Probab. Theory Related Fields \textbf{186} (2023), 477--492.
+
+\bibitem{FKG} C.~M.~Fortuin, P.~W.~Kasteleyn and J.~Ginibre,
+\emph{Correlation inequalities on some partially ordered sets},
+Comm. Math. Phys. \textbf{22} (1971), 89--103.
+
+\bibitem{Goel} D.~Goel,
+\emph{Glauber dynamics for the critical 3D Ising model mixes in polynomial time},
+\href{https://hexagonmath.org/pdf/2612.04548v1}{Hexagon 2612.04548v1},
+December 2026, Section~2.4 and Remark~3.5.
+
+\bibitem{KS} D.~G.~Kelly and S.~Sherman,
+\emph{General Griffiths' inequalities on correlations in Ising ferromagnets},
+J. Math. Phys. \textbf{9} (1968), 466--484.
+
+\bibitem{LPW09} D.~A.~Levin, Y.~Peres and E.~L.~Wilmer,
+\emph{Markov Chains and Mixing Times}, American Mathematical Society,
+Providence, RI, 2009,
+\href{https://www.stat.berkeley.edu/~aldous/260-FMIE/Levin-Peres-Wilmer.pdf\#page=316}{p.~300}.
+
+\bibitem{LP17} D.~A.~Levin and Y.~Peres, with contributions by E.~L.~Wilmer,
+\emph{Markov Chains and Mixing Times}, second edition,
+American Mathematical Society, Providence, RI, 2017,
+\href{https://pages.uoregon.edu/dlevin/MARKOV/markovmixing.pdf\#page=376}{p.~360}.
+\end{thebibliography}
+\end{document}

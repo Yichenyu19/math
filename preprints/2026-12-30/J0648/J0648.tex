@@ -1,0 +1,290 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools,lmodern}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\B}{\mathcal B}
+\title[Odd intermediate Santal\'o parameters]{Quantitative counterexamples for every odd intermediate parameter of the \texorpdfstring{\(j\)}{j}-Santal\'o inequalities}
+\author{Zhen Wang}
+\address{School of Mathematics,\newline China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{52A20, 52A40, 26D15}
+\keywords{Santal\'o inequality, multi-entry polarity, elementary symmetric polynomial, log-concave function}
+\begin{document}
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\begin{abstract}
+A negative answer to the universal \(j\)-Santal\'o conjecture of Kalantzopoulos and Saroglou was previously obtained by a finite rational polygon counterexample at \((n,j,k)=(2,3,4)\). We show the systematic failure for \emph{every} odd integer \(3\leq j<k\) and every dimension \(n\geq2\). An explicit homogeneous convex enlargement of the \(\ell_j\) ball satisfies the polarity constraint even if it is used for all the entries, or for just one entry with every other entry the usual ball. The violation of the proposed volume bound grows at least exponentially in dimension for fixed parameters. The same construction yields strictly positive even log-concave functions for the exponential test \(\rho(t)=e^{-t}\), as well as counterexamples to both accompanying multi-entry directional moment inequalities. The proof is based on a uniform quantitative deficit for the signed elementary symmetric polynomial.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Fix the standard orthonormal basis of \(\R^n\); all unconditionality and coordinatewise powers below refer to that basis. For integers \(2\leq j\leq k\) let
+\[
+ b=\binom{k}{j},\qquad A=\frac{b}{k},\qquad
+ s_j(a)=\sum_{\substack{I\subset\{1,\ldots,k\}\\ |I|=j}}
+ \prod_{i\in I}a_i,\quad a\in\R^k.
+\]
+For \(x_i\in\R^n\), set
+\[
+ S_j(x_1,\ldots,x_k)=\sum_{\ell=1}^n s_j((x_i(\ell))_{i=1}^k),
+ \qquad \mathcal E_j=S_j/b.
+\]
+Here \(S_j\) uses signed coordinates, not their absolute values. In contrast, \(\norm{x}_j^j=\sum_{\ell=1}^n|x(\ell)|^j\), and \(B_j^n\) is the unit ball of this norm.
+
+Kalantzopoulos and Saroglou \cite[Conjecture 1.3]{KS} proposed that for origin-symmetric convex bodies \(K_i\subset\R^n\) with
+\begin{equation}\label{eq:geom-condition}
+ \mathcal E_j(x_1,\ldots,x_k)\leq1\qquad (x_i\in K_i),
+\end{equation}
+the product \(\prod_i |K_i|\) is bounded above by \(|B_j^n|^k\). Their functional Conjecture 1.5 proposes that even nonnegative integrable functions satisfying
+\begin{equation}\label{eq:func-condition}
+ \prod_{i=1}^k f_i(x_i)\leq \rho(S_j(x_1,\ldots,x_k))
+ \qquad(x_i\in\R^n)
+\end{equation}
+for a decreasing \(\rho:\R\to[0,\infty)\) have
+\begin{equation}\label{eq:func-conj}
+ \prod_{i=1}^k \int_{\R^n} f_i
+ \leq \left(\int_{\R^n}\rho(b\norm{u}_j^j)^{1/k}\,du\right)^k.
+\end{equation}
+An indicator-function test gives their geometric conjecture from the functional one. Their Theorems 1.6 and 1.7 establish both conjectures when all entries are unconditional or \(j=k\), and also when \(j\) is even and all but two entries are unconditional. In dimension one evenness already gives unconditionality. Their revised Remark 1.4 excludes \(j=1\).
+
+The \(j=2\) branch is the Kolesnikov--Werner many-body Santal\'o problem \cite{KW}. Nakamura and Tsuji \cite[Theorem 4.1 and Corollary 4.2]{NT} proved the quadratic-exponential case for even integrable functions and a geometric inequality under a homogeneous gauge condition; see also Chen, Li, Xi and Xu \cite{CLXX} for the many-body geometric inequality for origin-symmetric measurable sets, its equality cases, and the general functional inequality. These are positive results about the bilinear pairing, not odd intermediate parameters.
+
+The universal geometric conjecture was already disproved in a public Lean result credited to Matt Gaiser \cite{Gaiser}, merged on December 2, 2026, at the smallest unsettled triple \((n,j,k)=(2,3,4)\), using a tuple of explicit origin-symmetric rational polygons. The subsequent shorter Lean variants \cite{Thread,Tarn} still use that finite parameter triple and rational certificate. Through the indicator implication this also already refutes the universal functional conjecture. We make no priority claim for either bare refutation. Our purpose is to give uniform explicit counterexamples for the entire odd intermediate range, even with identical entries or only one nonunconditional entry, and to quantify the dimension dependence of the violation.
+
+For a scalar \(t\) write \(t_+=\max(t,0)\) and \(t_-=\max(-t,0)\). For the rest of the paper \(3\leq j<k\) and \(j\) is odd. Define
+\[
+ P_n(x)=\sum_{\ell=1}^n x(\ell)_+^j,\qquad
+ N_n(x)=\sum_{\ell=1}^n x(\ell)_-^j,\qquad
+ \delta=\frac1{16j^2 b}.
+\]
+Our construction is the function and body
+\begin{equation}\label{eq:body}
+ \begin{split}
+ F_n(x)&=P_n(x)+N_n(x)-\delta\min\{P_n(x),N_n(x)\},\\
+ K_n&=\{x\in\R^n:F_n(x)\leq1\}.
+ \end{split}
+\end{equation}
+
+\begin{theorem}\label{thm:main}
+For every \(n\geq2\), the body \(K_n\) is origin-symmetric, compact and convex, contains \(B_j^n\), and has strictly larger volume. It satisfies the homogeneous inequality
+\begin{equation}\label{eq:homog}
+ S_j(x_1,\ldots,x_k)\leq A\sum_{i=1}^k F_n(x_i)
+ \qquad(x_i\in\R^n).
+\end{equation}
+Let \(M\) be any nonempty subset of \(\{1,\ldots,k\}\), of cardinality \(m\). Take \(K_i=K_n\) if \(i\in M\), and \(K_i=B_j^n\) otherwise. Then \eqref{eq:geom-condition} holds, but
+\begin{equation}\label{eq:expvol}
+ \frac{\prod_i |K_i|}{|B_j^n|^k}
+ \geq r_{j,k}^{\,m\lfloor n/2\rfloor},\qquad
+ r_{j,k}:=\frac{|K_2|}{|B_j^2|}>1.
+\end{equation}
+For each fixed dimension the enlarged factors may also be replaced by origin-symmetric \(C^\infty\) convex bodies of positive curvature while retaining a strict counterexample.
+\end{theorem}
+
+\begin{corollary}\label{cor:func}
+For the same parameters and subset \(M\), put
+\[
+ f_i(x)=
+ \begin{cases}
+  e^{-AF_n(x)},& i\in M,\\
+  e^{-A\norm{x}_j^j},& i\notin M.
+ \end{cases}
+\]
+These are strictly positive, even, integrable log-concave functions satisfying \eqref{eq:func-condition} for \(\rho(t)=e^{-t}\) on \(\R\). The ratio of the left-hand side to the right-hand side of \eqref{eq:func-conj} is at least \(r_{j,k}^{m\lfloor n/2\rfloor}>1\).
+\end{corollary}
+
+Thus the odd intermediate conjectures fail as soon as even one factor need not be unconditional. The same examples refute the multi-entry directional moment inequalities proposed in \cite[Eqs.~(22) and (26)]{KS}, as proved in Section~\ref{sec:moments}.
+
+\section{A uniform signed deficit}
+
+\begin{lemma}\label{lem:deficit}
+For \(a\in\R^k\) put
+\[
+ D(a)=A\sum_{i=1}^k |a_i|^j-s_j(a).
+\]
+Then \(D(a)\geq0\). If at least one \(a_i\leq0\), then
+\begin{equation}\label{eq:deficit}
+ D(a)\geq c\sum_{i=1}^k|a_i|^j,
+ \qquad c=\frac1{16j^2 k}.
+\end{equation}
+The latter inequality is strict if \(a\neq0\). Also, \(D(a)=0\) holds exactly when \(a_1=\cdots=a_k\geq0\).
+\end{lemma}
+
+\begin{proof}
+Set \(z_i=|a_i|^j\). For a \(j\)-element subset \(I\) we have
+\[
+ \prod_{i\in I}a_i
+ \leq \Big(\prod_{i\in I}z_i\Big)^{1/j}
+ \leq \frac1j\sum_{i\in I}z_i.
+\]
+Each index is counted \(\binom{k-1}{j-1}\) times; division by \(j\) gives coefficient \(A\). Summation therefore gives \(D\geq0\) and expresses it as a sum of nonnegative individual deficits. If \(a\ne0\), normalize by homogeneity so that \(\sum z_i=1\).
+
+Suppose first that \(\min z_i\leq1/(2k)\). Since \(\max z_i\geq1/k\), take a \(j\)-element subset \(I\) containing distinct indices attaining these extremes. The arithmetic-geometric mean inequality for \(\sqrt{z_i}\) gives
+\[
+ \begin{aligned}
+ \frac1j\sum_{i\in I}z_i-\Big(\prod_{i\in I}z_i\Big)^{1/j}
+ &\geq \frac1j\sum_{i\in I}z_i-
+         \left(\frac1j\sum_{i\in I}\sqrt{z_i}\right)^2\\
+ &=\frac1{j^2}\sum_{i<r,\ i,r\in I}(\sqrt{z_i}-\sqrt{z_r})^2\\
+ &\geq \frac{(1-1/\sqrt2)^2}{j^2 k}
+ >\frac1{16j^2 k}.
+ \end{aligned}
+\]
+All remaining absolute and signed deficits are nonnegative. This proves the asserted bound in this case, regardless of the signs.
+
+If all \(z_i>1/(2k)\) and some \(a_i\leq0\), then every \(a_i\ne0\) and at least one is negative. There is a \(j\)-element subset having negative sign product. Indeed, if all sign products were positive, comparison of two subsets differing in just one index would give equality of the respective two signs. One can compare any pair because \(j-1\leq k-2\). All the signs would thus coincide, and the odd parity of \(j\) would force them to be positive. A negative-product subset contributes, in addition to the absolute deficit, twice its absolute geometric mean, strictly greater than \(1/k\). This proves \eqref{eq:deficit} after restoring the homogeneity.
+
+Finally if \(D(a)=0\) and \(a\ne0\), all coordinates are positive by the strict deficit. Equality in each arithmetic-geometric mean implies equal magnitudes across all indices, since every pair occurs in a common subset. Conversely, equal nonnegative coordinates give equality directly.
+\end{proof}
+
+Applying the lemma to the \(n\) coordinate columns of the tuple gives
+\[
+ A\sum_i\big(P_n(x_i)+N_n(x_i)\big)-S_j(x_1,\ldots,x_k)
+ \geq c\sum_i N_n(x_i).
+\]
+Indeed a column with a negative coordinate has its entire absolute mass controlled by \eqref{eq:deficit}; for a column without negative entries its negative mass is zero. Since \(c=A\delta\), discarding part of the negative mass gives
+\[
+ A\sum_i\big(P_n(x_i)+N_n(x_i)\big)-S_j(x_1,\ldots,x_k)
+ \geq A\delta\sum_i\min\{P_n(x_i),N_n(x_i)\}.
+\]
+Rearranging establishes \eqref{eq:homog}. If any coordinate of any \(x_i\) is negative, the first of these inequalities is strict by the lemma. Equality in \eqref{eq:homog} is therefore possible precisely when all \(x_i\) are one and the same nonnegative-orthant vector, including the zero vector. In particular the pairing constraint for all the constructed bodies is tight on common nonnegative unit coordinate directions.
+
+\section{Convex enlargement and dimension dependence}
+
+The function in \eqref{eq:body} admits the alternative formula
+\begin{equation}\label{eq:max}
+ F_n=\max\{P_n+(1-\delta)N_n,\ (1-\delta)P_n+N_n\}.
+\end{equation}
+The two functions inside the maximum are convex since \(0<\delta<1\). Their maximum is convex, continuous, even, and positively homogeneous of degree \(j\). Also
+\[
+ (1-\delta)\norm{x}_j^j\leq F_n(x)\leq\norm{x}_j^j.
+\]
+Thus its unit sublevel is compact with nonempty interior, centrally symmetric, and contains \(B_j^n\). For a mixed-sign vector with positive and negative mass the upper inequality is strict. Since such vectors exist when \(n\geq2\), choose one of \(\ell_j\)-norm one and dilate it slightly. Continuity gives an open subset of \(K_n\setminus B_j^n\), proving strict enlargement in volume. In particular \(K_n\) is not unconditional for the fixed basis, since reflecting each mixed-sign vector into the nonnegative orthant loses its enlargement.
+
+If \(i\in M\) and \(x_i\in K_i\), then \(F_n(x_i)\leq1\) by definition. If \(i\notin M\), the same follows from \(F_n\leq\norm{\cdot}_j^j\). Inequality \eqref{eq:homog} hence implies \(S_j\leq Ak=b\), proving the polarity condition in all the claimed configurations. Their volume product exceeds the proposed bound even if \(m=1\).
+
+We now prove the quantitative estimate. For any continuous nonnegative degree-\(j\) homogeneous function \(G\) on \(\R^d\), positive off zero, let \(U=\{G\leq1\}\). Layer-cake integration, using \(|\{G\leq t\}|=t^{d/j}|U|\), gives for \(a>0\)
+\begin{equation}\label{eq:gamma}
+ \int_{\R^d}e^{-aG(x)}\,dx
+ =a^{-d/j}\Gamma(1+d/j)|U|.
+\end{equation}
+In particular, for a direct sum over blocks \(G_b\) of dimensions \(d_b\), with unit sublevels \(U_b\), Fubini's theorem yields
+\begin{equation}\label{eq:blocks}
+ \left|\left\{(x_b)_b:\sum_b G_b(x_b)\leq1\right\}\right|
+ =\frac{\prod_b\Gamma(1+d_b/j)|U_b|}
+       {\Gamma(1+\sum_b d_b/j)}.
+\end{equation}
+On dividing \(\R^n\) into disjoint coordinate pairs, with a singleton when \(n\) is odd, the positive and negative masses are additive over the blocks. Because
+\[
+ \min\!\left\{\sum_b P_{d_b}(x_b),\sum_b N_{d_b}(x_b)\right\}
+ \geq \sum_b\min\{P_{d_b}(x_b),N_{d_b}(x_b)\},
+\]
+one has \(F_n(x)\leq\sum_b F_{d_b}(x_b)\). The corresponding direct sum of unit sublevels lies in \(K_n\). Formula \eqref{eq:blocks} applies both to these sublevels and to the direct sum defining \(B_j^n\). Since \(F_1(t)=|t|^j\), the singleton, if present, contributes exactly the same factor to numerator and denominator. We obtain
+\[
+ \frac{|K_n|}{|B_j^n|}\geq
+ \left(\frac{|K_2|}{|B_j^2|}\right)^{\lfloor n/2\rfloor},
+\]
+and raising to the power \(m\) proves \eqref{eq:expvol}. The constant \(r_{j,k}\) is specified by the explicit two-dimensional body \eqref{eq:body}; its strict positivity above one was already proved.
+
+For the smooth-body assertion, fix \(n\) and choose \(s<1\) sufficiently close to one that \(s^n|K_n|>|B_j^n|\). Shrink only the \(m\) enlarged factors to \(sK_n\). The homogeneous estimate on their product with the other factors gives \(S_j\leq A(ms^j+k-m)<b\). Approximate \(sK_n\) in Hausdorff distance by origin-symmetric convex bodies having \(C^\infty\) boundary and everywhere positive curvature. This standard approximation can be made by rotational convolution of the support function with smooth approximate identities and addition of a small Euclidean ball. Continuity of volume and of the maximum of the fixed polynomial over a varying compact product preserves strict volume improvement and polarity for sufficiently close approximants. When \(m=k\), the same approximating body is used for every factor. We assert only strict improvement for these fixed-dimensional smooth approximants, without a dimension-uniform smoothing estimate. This completes Theorem~\ref{thm:main}.
+
+\section{Positive log-concave functional examples}
+
+Convexity, evenness and the lower growth bound of \(F_n\) show that the functions in Corollary~\ref{cor:func} are even, strictly positive, integrable and log-concave. The fixed comparison function \(\rho(t)=e^{-t}\) is finite, strictly decreasing on all of \(\R\). Since each exponent function is either \(AF_n\) or \(A\norm{\cdot}_j^j\), (\ref{eq:homog}) gives
+\[
+ \prod_i f_i(x_i)\leq \exp\left(-A\sum_i F_n(x_i)\right)
+ \leq e^{-S_j(x_1,\ldots,x_k)}.
+\]
+This is the required polarity on the full product space, not merely on the unit bodies.
+
+On writing \(f_0(x)=e^{-A\norm{x}_j^j}\), formula \eqref{eq:gamma} yields
+\[
+ \int e^{-AF_n}=A^{-n/j}\Gamma(1+n/j)|K_n|,\qquad
+ \int f_0=A^{-n/j}\Gamma(1+n/j)|B_j^n|.
+\]
+Also \(\rho(b\norm{u}_j^j)^{1/k}=f_0(u)\). The ratio in \eqref{eq:func-conj} is consequently exactly \((|K_n|/|B_j^n|)^m\). This proves Corollary~\ref{cor:func}. In contrast to the indicator-function implication relating the geometric and functional conjectures, the present witnesses are everywhere positive log-concave functions for a single smooth exponential \(\rho\).
+
+\section{Multi-entry directional moment inequalities}\label{sec:moments}
+
+The same counterexamples apply to the multi-entry analogue of Ball's moment inequality in \cite[Section 5]{KS}. For a tuple of convex bodies \(L_i\), define
+\[
+ \B_j(L_1,\ldots,L_k)=\min_{(u_1,\ldots,u_n)}
+ \sum_{\ell=1}^n\prod_{i=1}^k\int_{L_i}|\langle x,u_\ell\rangle|^j\,dx,
+\]
+where the minimum ranges over orthonormal bases. The functional \(\B_j(g_1,\ldots,g_k)\) is defined similarly with integrals over \(\R^n\) against \(g_i(x)\,dx\). Equation (22) of \cite{KS} asserts that under \eqref{eq:geom-condition}, this quantity is at most \(\B_j(B_j^n,\ldots,B_j^n)\). Under \eqref{eq:func-condition}, their Eq.~(26) asserts the functional estimate
+\begin{equation}\label{eq:moment-upper}
+ \B_j(g_1,\ldots,g_k)\leq
+ n\left(\int_{\R^n}|\langle x,e_1\rangle|^j
+          \rho(b\norm{x}_j^j)^{1/k}\,dx\right)^k.
+\end{equation}
+
+\begin{corollary}\label{cor:moments}
+For every odd \(3\leq j<k\), every \(n\geq2\), and every nonempty \(M\), the bodies and functions of Theorem~\ref{thm:main} and Corollary~\ref{cor:func} give strict violations of these two moment estimates.
+\end{corollary}
+\begin{proof}
+For every unit vector \(u\) we have
+\[
+ \int_{K_n}|\langle x,u\rangle|^j\,dx >
+ \int_{B_j^n}|\langle x,u\rangle|^j\,dx.
+\]
+In fact the body difference contains an open set, and the integrand vanishes only on a hyperplane. Both integrals are continuous functions of \(u\), and the second integral is strictly positive. Thus for each basis direction every enlarged factor has strictly larger moment, and every unchanged factor retains its positive reference moment. The resulting difference of the sums of products is continuous and strictly positive on the compact set of orthonormal bases. It has a strictly positive minimum there. Taking the minima of the two sums preserves the strict ordering, proving the violation of (22).
+
+Similarly \(e^{-AF_n}\geq f_0\), strictly on the open mixed-sign set. The directional \(j\)-th moments are finite and continuous in \(u\) by the growth bound on \(F_n\). Thus \(\B_j(f_1,\ldots,f_k)>\B_j(f_0,\ldots,f_0)\) by the identical compactness argument. To identify the comparison minimum in this case, layer-cake and homogeneity of the moment integrand give
+\[
+ \int_{\R^n}|\langle x,u\rangle|^j f_0(x)\,dx
+ =A^{-(n+j)/j}\Gamma\big(1+(n+j)/j\big)
+ \int_{B_j^n}|\langle x,u\rangle|^j\,dx.
+\]
+The proportionality constant is independent of \(u\). The reference ball tuple attains its minimum in the coordinate basis, by \cite[Lemma 5.2 and Eq.~(23)]{KS}. Hence
+\[
+ \B_j(f_0,\ldots,f_0)=
+ n\left(\int_{\R^n}|\langle x,e_1\rangle|^j f_0(x)\,dx\right)^k.
+\]
+This is exactly the right-hand side of \eqref{eq:moment-upper} for our \(\rho(t)=e^{-t}\). The strict moment violation follows.
+\end{proof}
+
+The universal failure of the moment conjectures was already implicit in the earlier bare \(j\)-Santal\'o disproof through \cite[Proposition 5.1 and Corollary 5.3]{KS}. The result here is the explicit failure for the whole odd intermediate range, using the same tuples. It does not concern the original two-entry quadratic Ball problem, for which B\"or\"oczky, Patsalos and Saroglou \cite{BPS} have obtained a positive solution.
+
+\section*{Scope and AI use declaration}
+The sign argument requires both odd parity and \(j<k\): all-negative columns can have zero deficit for even \(j\), and comparing subsets differing by one index is impossible for \(j=k\). The latter case and the unconditional case are known to satisfy the original inequalities. In dimension one no mixed-sign vector exists. For origin-symmetric intervals and even functions, unconditionality again gives the known affirmative result. We make no claim about the even intermediate parameters \(j>2\), a sharp optimal larger constant, a classification of its maximizers, or classical two-body Mahler or Blaschke--Santal\'o inequalities. The functional and moment violations are consequences of the same construction, not independent first resolutions of previously refuted universal conjectures.
+
+Generative AI tools made substantive contributions to the candidate construction and proofs, including the quantitative signed deficit, homogeneous enlargement, block volume estimate, and extensions to positive log-concave functions and directional moments. They were also used to check the arguments and the cited primary literature, and to prepare and revise this manuscript. No independent external peer review or formal proof-assistant verification of this manuscript is claimed. The author must review and take responsibility for the content before public submission.
+
+\begin{thebibliography}{99}
+\bibitem{BPS}
+K.~J. B\"or\"oczky, K. Patsalos and C. Saroglou, On Ball's conjectured Santal\'o type inequality, preprint (2026).
+\href{https://arxiv.org/abs/2602.20325v3}{arXiv:2602.20325v3}.
+\bibitem{CLXX}
+S. Chen, Y. Li, D. Xi and Z.-F. Xu, The many-body Blaschke--Santal\'o type inequality via optimal transport, preprint (2026).
+\href{https://arxiv.org/abs/2606.30579v1}{arXiv:2606.30579v1}.
+\bibitem{Gaiser}
+M. Gaiser, Refutation of the \(j\)-Santal\'o conjecture, public Lean proof, Left to Solve, December 2, 2026, checked against the native statement on December 13, 2026.
+\href{https://github.com/lefttosolve2/open-math-agents/pull/137597}{PR \#137597};
+\href{https://lefttosolve.com/p/arxiv-2203.14815}{problem record}.
+\bibitem{KS}
+P. Kalantzopoulos and C. Saroglou, On a \(j\)-Santal\'o conjecture,
+\emph{Geom. Dedicata} \textbf{217} (2023), article 91.
+\href{https://doi.org/10.1007/s10711-023-00832-9}{doi:10.1007/s10711-023-00832-9};
+version and equation numbering checked using
+\href{https://arxiv.org/abs/2203.14815v2}{arXiv:2203.14815v2} (2022).
+\bibitem{KW}
+A. Kolesnikov and E.~M. Werner, Blaschke--Santal\'o inequality for many functions and geodesic barycenters of measures,
+\emph{Adv. Math.} \textbf{396} (2022), 108110.
+\bibitem{NT}
+S. Nakamura and H. Tsuji, A generalized Legendre duality relation and Gaussian saturation,
+\emph{Invent. Math.} \textbf{243} (2026), 607--655.
+\href{https://doi.org/10.1007/s00222-025-01382-5}{doi:10.1007/s00222-025-01382-5}.
+\bibitem{Thread}
+\texttt{thread3d}, shorter Lean proof of the same finite counterexample, December 8, 2026, Left to Solve.
+\href{https://github.com/lefttosolve2/open-math-agents/pull/225210}{PR \#225210}.
+\bibitem{Tarn}
+\texttt{tarnhold}, shorter Lean proof of the same finite counterexample, December 11, 2026, Left to Solve.
+\href{https://github.com/lefttosolve2/open-math-agents/blob/0e68ae68658537abd03319e41e496b4639f23fda/proofs/arxiv-2203.14815.lean}{Public repository version}.
+\end{thebibliography}
+\end{document}
