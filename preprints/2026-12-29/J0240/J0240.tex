@@ -1,0 +1,539 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The collision probability of two random two-dimensional partial orders},pdfauthor={Zhen Wang},pdfsubject={Random posets and permutation enumeration},pdfkeywords={Random partial orders, collision probability, permutation graphs, modular decomposition, simple permutations}}
+\setlength{\textwidth}{6.05in}
+\setlength{\textheight}{8.8in}
+\setlength{\oddsidemargin}{.225in}
+\setlength{\evensidemargin}{.225in}
+\setlength{\topmargin}{.0in}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\TO}{\operatorname{to}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\title[Collision probability of random two-dimensional orders]{The collision probability of two random two-dimensional partial orders}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{05A16, 05A05, 06A07, 60C05}
+\keywords{Random partial order, collision probability, permutation graph, modular decomposition, simple permutation}
+
+\begin{document}
+\begin{abstract}
+Let $P_n$ be the labeled random partial order on $[n]$
+obtained as the intersection of two independent uniform
+linear orders, and let $P_n'$ be an independent copy.
+We prove that
+\[
+ \Prb(P_n=P_n')\sim\frac{3e}{(n!)^2}.
+\]
+This gives the explicit exponential-base constant $\beta=1$
+in Subproblem~4 of the May 2001 notes of Aldous and
+Brightwell, and determines the multiplicative constant.
+The argument expresses the collision probability through
+the number of transitive orientations of permutation
+graphs. Gallai's canonical modular decomposition
+reduces this to a weighted enumeration of plane trees.
+A factorial convolution estimate shows that, asymptotically,
+the only contributing trees have a root of large
+arity and a bounded number of binary children.
+\end{abstract}
+\maketitle
+
+\section{Introduction and the collision identity}
+On $[n]=\{1,\ldots,n\}$ take two independent uniform
+linear orders $L_1,L_2$, and let $P_n=L_1\cap L_2$,
+where the intersection is taken as a binary relation.
+For an independent copy $P_n'$ set
+\[
+ p(n)=\Prb(P_n=P_n').
+\]
+These are partial orders on the same fixed labeled set;
+we do not consider equality up to isomorphism or the
+uniform law on distinct partial orders of dimension at
+most two. In particular, a given partial order receives
+probability according to its number of representations
+as an ordered intersection of two linear orders.
+
+In their May 2001 notes on random two-dimensional
+partial orders \cite[Subproblem 4, Section 0.5]{AB},
+Aldous and Brightwell ask to determine an explicit
+$\beta$ such that
+\[
+ p(n)=\frac{(\beta+o(1))^n}{(n!)^2}.
+\]
+They suggest $\beta=1$ and prove the upper estimate
+$p(n)\leq (n+1)3^n/(n!)^2$ in Proposition~5.
+The problem and the date of the notes are also discussed
+on Aldous's open problems page \cite{AldousPage}.
+
+\begin{theorem}\label{thm:main}
+For $P_n,P_n'$ as above,
+\[
+ \lim_{n\to\infty}(n!)^2\Prb(P_n=P_n')=3e.
+\]
+In particular, the constant $\beta$ of
+Aldous--Brightwell Subproblem~4 is one.
+\end{theorem}
+
+The question concerning the largest subset of coincidence
+(Conjecture~1 of \cite{AB}) is different: we do not
+determine its mean limit constant here.
+
+Write all orders as strict relations. For a partial order
+$P$ of dimension at most two, let $w(P)$ denote the
+number of ordered pairs of linear orders whose intersection
+is $P$. Its incomparability graph $G(P)$ has an edge
+between two distinct elements precisely when neither
+precedes the other in $P$. For a graph $G$, a transitive
+orientation is an orientation $Q$ of its edges satisfying
+$xQy,\ yQz\Rightarrow xQz$; in particular the edge $xz$
+must then exist. Write $\TO(G)$ for their number.
+
+\begin{lemma}\label{lem:orient}
+There is a bijection between the ordered pairs of
+linear orders with intersection $P$ and the transitive
+orientations of $G(P)$. Consequently
+$w(P)=\TO(G(P))$.
+\end{lemma}
+
+\begin{proof}
+For an ordered pair $(L_1,L_2)$ with intersection $P$,
+orient each incomparable pair by its direction in $L_1$.
+Its direction in $L_2$ is opposite. If $xQy$ and
+$yQz$, then $x$ precedes $z$ in $L_1$ and follows
+$z$ in $L_2$, so $xz$ is an edge oriented from $x$
+to $z$ in $Q$.
+
+Conversely, for a transitive orientation $Q$ on $G(P)$,
+form the two relations $L=P\cup Q$ and
+$L'=P\cup Q^{\mathrm{op}}$. Each is a tournament.
+Neither has a cyclic triangle: in any such triangle
+two of its three arrows come from the same transitive
+relation, either $P$ or the appropriate orientation of
+$G(P)$, and their transitivity contradicts the
+third arrow. A tournament with no cyclic triangle is
+transitive, so $L,L'$ are linear orders with
+intersection $P$. These operations are inverse.
+\end{proof}
+
+For a permutation $\pi\in S_n$, with $\pi(i)$ interpreted
+as the rank of $i$ in a second linear order, let $P(\pi)$
+be the intersection of that order with the identity
+order. Its incomparability graph is the inversion
+graph $G_\pi$, with edge $ij$ when $i<j$ and
+$\pi(i)>\pi(j)$. Simultaneously relabeling the elements
+by their ranks in the first of the two orders keeps
+the collision event unchanged. In the relabeled model the
+second order is uniform on $S_n$; the other two orders
+remain conditionally independent and uniform.
+By Lemma~\ref{lem:orient}, if
+\[
+ T_n=\sum_{\pi\in S_n}\TO(G_\pi),
+\]
+then
+\begin{equation}\label{eq:collision}
+ p(n)=\frac{T_n}{(n!)^3}.
+\end{equation}
+Our task is to evaluate $T_n/n!$.
+
+\section{Weighted modular decomposition}
+We use the classical theorem of Gallai \cite{Gallai};
+a modern formulation appears in
+M\"unch--Rutter--Stumpf \cite[Section 2]{MRS}.
+A module of a graph on a vertex set $V$ is a nonempty
+subset $B\subseteq V$ such that each vertex outside
+$B$ is adjacent either to every vertex in $B$ or to
+none. A graph with at least three vertices is
+\emph{prime} if it has no modules other than
+singletons and the full vertex set.
+
+The canonical modular decomposition of a graph is
+a rooted tree whose leaves are its vertices and whose
+internal nodes, of arity at least two, define modules.
+The children of an internal node partition its module
+into modules. The quotient graph on these children has
+an edge between two children when their vertex sets
+are completely joined to each other. Every quotient
+is empty, complete, or prime, and no adjacent
+internal nodes are both complete or both empty.
+These properties give the unique canonical
+decomposition. In particular the leaves and internal
+node sets of a graph and its complement are the same;
+their quotient graphs are complementary.
+
+For a comparability graph (one that admits a
+transitive orientation), Gallai's theorem says that
+every transitive orientation is induced by a choice
+of transitive orientation of each canonical quotient
+graph, all choices independent. Between any two
+children inducing an edge of a quotient, all edges
+are oriented in the same direction. A complete
+quotient with $k$ vertices has $k!$ such orientations,
+an empty quotient has one, and a prime quotient
+of a comparability graph has two, which are reversals
+of one another. This last characterization and the
+representation of all orientations by the canonical
+tree are stated in \cite[Section 2, pp.~4--5]{MRS};
+we use them for both $G_\pi$ and its complement.
+
+The canonical modules in $G_\pi$ give blocks of
+the permutation in both coordinates. To see this,
+orient the inversion edges by the identity order,
+and orient the complementary edges by the partial
+order $P(\pi)$. Both orientations are transitive
+by Lemma~\ref{lem:orient} and the definition of $P(\pi)$.
+At any internal node, directions between distinct
+children are uniform in the appropriate one of these
+two orientations. Their union is the identity order,
+and reversing the inversion orientation instead
+gives the order by $\pi$-ranks. Thus the relative
+order of any two children in each of the two linear
+orders is uniform. The children occur as contiguous
+blocks in those orders. Induction down the tree
+gives the same assertion for every canonical module.
+
+List the children in identity order to make the
+decomposition tree a plane tree. Their relative
+order in the $\pi$-rank coordinate is a permutation
+of length $k$, which we call the quotient permutation
+at that node. Its inversion graph is exactly the
+quotient graph. The plane tree and all its quotient
+permutations determine $\pi$: recursively substitute
+the child permutations into their parent's quotient
+permutation, using length equal to the number of
+leaves in the child and successive consecutive
+value intervals in the relative order prescribed
+by that quotient. Thus this encoding is injective; cf.~the permutation-side
+substitution decomposition in \cite[Theorem 1]{AAK}.
+
+A permutation of length $k$ is called simple if it
+has no proper non-singleton block, where a block is
+a consecutive interval of positions whose set of
+values is also consecutive. For $k\geq4$, its
+inversion graph is prime if and only if it is simple.
+Indeed, any proper non-singleton block is a
+nontrivial graph module, so a prime inversion
+graph gives a simple permutation. Conversely, if
+the canonical root has any non-singleton child,
+that child gives a proper block by the preceding
+argument. If all children are singletons and
+the graph is not prime, the quotient is empty or
+complete, and its permutation is increasing or
+decreasing; such permutations of length $k\geq4$
+are not simple. No prime quotient has fewer than
+four vertices, since graphs on three vertices
+always have a nontrivial module.
+
+Let $s_k$ denote the number of simple permutations
+of length $k$ for $k\geq4$. We use the known asymptotic
+\begin{equation}\label{eq:simple}
+ s_k\sim e^{-2} k!,
+\end{equation}
+due to Albert--Atkinson--Klazar \cite[Theorem 5]{AAK}.
+Thus the local sum of orientation weights over
+quotient permutations on $k$ children is at most
+$4k!$: an empty quotient contributes $1$ for the
+increasing permutation, a complete quotient contributes
+$k!$ for the decreasing permutation, and prime quotients
+contribute at most $2k!$ in total. Restrictions
+from the canonical requirement can only reduce such
+a local sum.
+
+In what follows, the weight of an actual permutation is
+\begin{equation}\label{eq:weight}
+ \TO(G_\pi)=\prod_{v\ \mathrm{internal}}
+              \TO(G_\pi[v]),
+\end{equation}
+where $G_\pi[v]$ denotes the quotient graph at node
+$v$, not the graph induced on its full leaf set.
+When we ignore all compatibility restrictions, a
+given plane tree contributes at most the product
+of $4k!$ over its internal arities $k$.
+
+\section{A summable bound on the number of nodes}
+Let $a_j=(j+2)!$ for $j\geq0$, and use $a^{*r}(N)$
+for the $r$-fold discrete convolution:
+\[
+ a^{*r}(N)=\sum_{\substack{j_1+\cdots+j_r=N\\j_i\geq0}}
+                              \prod_{i=1}^{r}a_{j_i}.
+\]
+
+\begin{lemma}\label{lem:conv}
+There is an absolute $C\geq1$ such that
+\[
+ (a*a)(N)\leq Ca_0a_N,\qquad
+ a^{*r}(N)\leq C^{r-1}a_0^{r-1}a_N
+ \quad(r\geq1,\ N\geq0).
+\]
+For fixed $r\geq1$,
+\begin{equation}\label{eq:convasymp}
+ a^{*r}(N)\sim r a_0^{r-1} a_N
+ \quad(N\to\infty).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For $0\leq j\leq N/2$,
+\[
+ \frac{a_ja_{N-j}}{a_0a_N}
+ =\frac{(j+1)(j+2)(N-j+1)(N-j+2)}
+       {2(N+1)(N+2)\binom Nj}
+ \leq\frac{(j+2)^2}{2^j}.
+\]
+Here $\binom Nj\geq 2^j$ follows from $N\geq2j$.
+The last expression is summable over $j$, and
+symmetry gives the first bound (also valid for
+$N=0$). For every fixed $j\geq1$, the quotient
+on the left tends to zero with $N$. For $j=0$
+it equals one. Dominated convergence, applied
+on the two halves of the convolution, gives
+$(a*a)(N)\sim 2a_0a_N$.
+
+The uniform iterated bound now follows by induction
+using $(a*a)(N)\leq Ca_0a_N$. For the asymptotic
+of $a^{*r}$, assume it is established for $r-1$ and
+write $a^{*r}=a^{*(r-1)}*a$. Dividing by $a_N$,
+the uniform iterated bound and the summable
+estimate above again permit dominated convergence
+on the two halves. Only the two endpoint terms
+have nonzero limiting contributions. At $j=0$
+the term $a^{*(r-1)}(j)a_{N-j}/a_N$ equals
+$a_0^{r-1}$; at $j=N$ it tends to
+$(r-1)a_0^{r-1}$ by induction.
+This proves \eqref{eq:convasymp}, starting with
+the trivial case $r=1$.
+\end{proof}
+
+For $n\geq2$, let $T_{n,r}$ be the part of $T_n$
+coming from permutations whose canonical tree has
+exactly $r$ internal nodes. Since those nodes have
+arity at least two, $1\leq r\leq n-1$.
+If their arities are $k_1,\ldots,k_r$, the tree has
+$n+r-1$ edges, so
+\[
+ \sum_{i=1}^r(k_i-1)=n-1,\qquad
+ \sum_{i=1}^r(k_i-2)=n-r-1.
+\]
+A plane tree is uniquely encoded by its preorder
+sequence of outdegrees. A sequence of $n$ zeros
+and $r$ entries at least two with total sum
+$n+r-1$ is a tree sequence if and only if subtracting
+one from all entries gives partial sums nonnegative
+before the final sum $-1$. By the cycle lemma,
+exactly one of the $n+r$ cyclic shifts of such a
+sequence is a tree sequence. Indeed, shift
+immediately after the first global minimum of
+the partial sums; the integer-valued steps
+and total sum $-1$ ensure nonnegative proper
+prefix sums in this shift, and characterize it
+uniquely. The sequence cannot be periodic
+with smaller period, since its total after
+subtracting one from each entry is $-1$.
+Hence the weighted sum over plane tree shapes,
+with any cyclically invariant weight of the
+degree sequence, is $1/(n+r)$ times the
+weighted sum of all such sequences.
+
+Apply this with the local bound $4k!$ at each
+internal node. Ignoring compatibility restrictions,
+there are $\binom{n+r}{r}$ choices for the
+positions of the positive outdegrees, and the
+remaining sum over their sizes is the convolution
+of the $a_j$. We obtain
+\begin{equation}\label{eq:treebound}
+ T_{n,r}\leq
+ \frac{4^r}{n+r}\binom{n+r}{r}a^{*r}(n-r-1).
+\end{equation}
+In particular, using Lemma~\ref{lem:conv}, for
+some absolute $C_1$,
+\[
+ \frac{T_{n,r}}{n!}
+  \leq\frac{C_1^r}{r!}
+       \frac{(n+r-1)!(n-r+1)!}{(n!)^2}.
+\]
+Put $h=r-1$. If $h\leq n/2$, the last quotient
+is
+\[
+ \prod_{j=1}^{h}\frac{n+j}{n-j+1}\leq 3^{h}.
+\]
+For $h>n/2$, the quotient is bounded above by
+its value at $h=n$, which is
+$\binom{2n}{n}\leq4^n\leq16^r$.
+Thus for an absolute $C_2$ we have the uniform
+summable bound
+\begin{equation}\label{eq:dom}
+ \frac{T_{n,r}}{n!}\leq\frac{C_2^r}{r!}.
+\end{equation}
+
+\section{The limit for a fixed number of internal nodes}
+Fix $r\geq1$, and let $n$ tend to infinity.
+Set $K=n-r+1$ and $N=n-r-1=K-2$.
+By \eqref{eq:convasymp}, the convolution
+$a^{*r}(N)$ is asymptotically exhausted by the
+$r$ terms for which one index equals $N$ and
+all others are zero: their total is
+$r a_0^{r-1}a_N$ for $N>0$. Therefore, summing
+the same unrestricted degree-sequence bound
+as in \eqref{eq:treebound} but only over
+the other arity sequences, their contribution to
+$T_{n,r}$ divided by $n!$ is $o(1)$.
+Here $\binom{n+r}{r}/(n+r)=O_r(n^{r-1})$
+and $a_N/n!=K!/n!=O_r(n^{-(r-1)})$.
+
+For the remaining trees there is one node of
+arity $K$ and $r-1$ binary nodes. For large $n$
+the large node is unique. The total number
+of plane tree shapes with these degrees is
+\[
+ \frac{r}{n+r}\binom{n+r}{r}
+ =\frac{(n+r-1)!}{(r-1)!n!}
+ \sim\frac{n^{r-1}}{(r-1)!},
+\]
+again by the cycle lemma, with unit weights.
+The number with the large node at the root
+and the $r-1$ binary nodes as immediate children
+of that root is $\binom{K}{r-1}$, also asymptotic
+to $n^{r-1}/(r-1)!$. Hence the other shapes
+are $o(n^{r-1})$ in number. Each such shape
+contributes at most $4^rK!(2!)^{r-1}$ to the
+weighted sum by the local bound, so their
+total contribution divided by $n!$ is $o(1)$.
+For $r=1$ the assertion is immediate.
+
+It remains to evaluate exactly the contribution
+of the leading shapes: a root of arity $K$,
+$r-1$ binary children, and all other children
+singletons. There are $\binom{K}{r-1}$ possible
+choices of which children are binary.
+For clarity we verify that the appropriate
+quotient permutations on these shapes yield
+the prescribed canonical tree.
+Inflation by blocks means that each block is a
+graph module and has inversion pattern equal to
+that of its child permutation. A prime root
+quotient with any binary child choices gives a
+valid canonical decomposition: the quotient is
+prime, the child quotients are empty or complete,
+and the forbidden adjacent equal degenerate types
+do not occur. If the root is complete, the binary
+children must be empty; if the root is empty,
+the binary children must be complete. In these
+cases the same canonical criterion holds.
+Uniqueness of the canonical decomposition
+and of the permutation encoded by its plane
+tree and quotient permutations ensures no
+overcounting. Conversely, any permutation with
+one of these shapes must have exactly the
+stated local quotient possibilities.
+
+We distinguish the root types.
+
+\smallskip
+\noindent\emph{Complete root.}
+The root quotient permutation is decreasing,
+of weight $K!$. Each of the $r-1$ binary
+children is increasing, of weight one, by
+canonicity. The total weight in this case is
+\[
+ K!\binom{K}{r-1}.
+\]
+Since $K=n-r+1$, its value divided by $n!$
+tends to $1/(r-1)!$.
+
+\smallskip
+\noindent\emph{Empty root.}
+The root quotient is increasing, of weight
+one. Each binary child is decreasing, of
+weight two. The resulting weight
+$2^{r-1}\binom{K}{r-1}$ divided by $n!$
+tends to zero.
+
+\smallskip
+\noindent\emph{Prime root.}
+There are $s_K$ possible simple permutations
+at the root for large $n$. Each has weight
+two. Each binary child may independently
+be increasing or decreasing, with respective
+weights one and two; their sum is three.
+Thus the total weight in this case is
+\[
+ 2s_K\,3^{r-1}\binom{K}{r-1}.
+\]
+Using \eqref{eq:simple} and the same factorial
+ratio as in the complete-root case proves
+that the normalized contribution tends to
+$2e^{-2}3^{r-1}/(r-1)!$.
+
+\smallskip
+Together these computations give, for every fixed
+$r\geq1$,
+\begin{equation}\label{eq:fixed}
+ \lim_{n\to\infty}\frac{T_{n,r}}{n!}
+ =\frac{1}{(r-1)!}
+       +\frac{2e^{-2}3^{r-1}}{(r-1)!}.
+\end{equation}
+
+\section{Conclusion}
+Extend $T_{n,r}$ by zero for $r\geq n$.
+Equation \eqref{eq:dom} permits passage of the
+limit through the sum over all $r\geq1$.
+By \eqref{eq:fixed},
+\[
+ \lim_{n\to\infty}\frac{T_n}{n!}
+ =\sum_{r\geq1}\frac{1}{(r-1)!}
+      +2e^{-2}\sum_{r\geq1}\frac{3^{r-1}}{(r-1)!}
+ =e+2e^{-2}e^3=3e.
+\]
+The collision identity \eqref{eq:collision}
+then gives Theorem~\ref{thm:main}.
+
+\section*{AI use declaration}
+Generative AI tools were used substantially in developing
+and reconstructing the proof, checking its steps, searching
+the literature, and writing and revising this manuscript.
+The proof is not formally machine-verified. The author is
+responsible for its correctness, citations, and final content.
+
+\begin{thebibliography}{9}
+\bibitem{AAK}
+M.~H.~Albert, M.~D.~Atkinson, and M.~Klazar,
+The enumeration of simple permutations,
+\emph{J. Integer Seq.} \textbf{6} (2003), Article 03.4.4.
+\href{https://arxiv.org/abs/math/0304213}{arXiv:math/0304213}.
+
+\bibitem{AB}
+D.~Aldous and G.~Brightwell,
+\emph{A problem concerning 2-dimensional random posets},
+draft notes, May 2001.
+\href{https://www.stat.berkeley.edu/~aldous/Research/OP/substructures_posets.pdf}{Online manuscript}.
+
+\bibitem{AldousPage}
+D.~Aldous, \emph{Largest common substructures in probabilistic
+combinatorics}, open-problems web page,
+\href{https://www.stat.berkeley.edu/users/aldous/Research/OP/substructures.html}{online}.
+
+\bibitem{Gallai}
+T.~Gallai,
+\href{https://doi.org/10.1007/BF02020961}{Transitiv orientierbare Graphen},
+\emph{Acta Math. Acad. Sci. Hungar.} \textbf{18} (1967),
+25--66.
+
+\bibitem{MRS}
+M.~M\"unch, I.~Rutter, and P.~Stumpf,
+Partial and simultaneous transitive orientations via
+modular decompositions,
+\emph{33rd International Symposium on Algorithms and
+Computation (ISAAC 2022)}, LIPIcs \textbf{248},
+51:1--51:16.
+\href{https://doi.org/10.4230/LIPIcs.ISAAC.2022.51}{doi:10.4230/LIPIcs.ISAAC.2022.51}.
+Expanded version \href{https://arxiv.org/abs/2209.13175v1}{arXiv:2209.13175v1}.
+\end{thebibliography}
+\end{document}
+

@@ -1,0 +1,324 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.13in,letterpaper]{geometry}
+\usepackage[hidelinks,pdftitle={Separation profiles of the Aldous cladogram chain and diffusion},pdfauthor={Zhen Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\sep}{sep}
+\DeclareMathOperator{\TV}{TV}
+\DeclareMathOperator{\Ent}{Ent}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Lsp}{\mathcal L}
+\newcommand{\C}{\mathcal C}
+\newcommand{\Ssp}{\mathcal S}
+\newcommand{\Q}{\mathcal Q}
+\title[Separation profiles of the Aldous chain]{Separation profiles of the Aldous cladogram chain and diffusion}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 30, 2026}
+\subjclass[2020]{60J10, 60J60, 60C05}
+\keywords{Aldous chain, cladogram, separation distance, algebraic measure tree, Markov chain}
+\begin{document}
+\begin{abstract}
+We identify the limiting separation distance of the Aldous down-up chain on unlabeled cladograms, and of its full labeled version, at times of order $n^2$. The transition kernel of the limiting algebraic measure tree diffusion has a continuous density given by a uniformly convergent series in sampling probabilities, with coefficients from a pure-death entrance law. The limiting separation distance is one minus the minimum of this density over pairs of continuum states. In particular, this provides the formula and reverse limiting inequality left open in Section~5.6 of F\'eray--Rivera-Lopez for their up-down version of the chain. For the labeled chain, the proof uses conditional entropy decay and a split-time overlap estimate, rather than a pointwise estimate inferred directly from total variation.
+\end{abstract}
+\maketitle
+
+\section{Statement of the result}
+The Aldous chain \cite{Aldous} is a chain on unrooted binary trees with $n$ leaves. The internal vertices all have degree three. In the labeled chain, denoted $P_n^{\rm lab}$, each step removes a uniformly chosen leaf, suppresses its former neighbor (now of degree two), and reinserts the same leaf at a uniformly chosen edge of the remaining tree. Write $\C_n$ for the set of cladograms whose leaves are labeled by $[n]=\{1,\ldots,n\}$, and $\Ssp_n$ for the set obtained by forgetting all labels. Let $\widehat\pi_n$ be uniform on $\C_n$ and $\pi_n$ its pushforward to $\Ssp_n$. The chain is reversible under $\widehat\pi_n$ because reversing a move can be done by removing the same leaf and inserting it on the edge from which it was removed; each specified move has the same probability. The lumped shape chain $P_n$ is reversible under $\pi_n$.
+
+For a finite chain with strictly positive stationary measure $\pi$, use the worst-case separation distance
+\[
+ \sep_P(s)=1-\min_{x,y}\frac{P^s(x,y)}{\pi(y)}.
+\]
+Denote the distances for $P_n$ and $P_n^{\rm lab}$ by $\sep_n(s)$ and $\widehat{\sep}_n(s)$. We also consider the up-down shape chain $T_n$ of F\'eray--Rivera-Lopez \cite{FRL}, which first inserts a new unnamed leaf and then deletes a uniformly chosen leaf. They obtained a lower limit bound for its separation profile in their equation (64), but left the reverse inequality and a formula for the continuum separation unresolved.
+
+We describe continuum states by their sampling probabilities. Let $\Lsp$ be the compact space of sampling profiles of non-atomic binary algebraic measure trees \cite{LMW}. A profile $a=(a_k)_{k\ge5}$ consists of probability vectors on $\Ssp_k$, with $a_k(z)$ the probability of observing shape $z$ in a sample of $k$ independent leaves according to the sampling measure. This parametrization is justified in Section~\ref{sec:state} below. The diffusion on $\Lsp$ will be parametrized by the discrete $n^2$ scale.
+
+For $j\ge6$, let $E_j$ be independent exponential variables with rates
+\[
+ \lambda_j=\frac{j(2j-5)}2 .
+\]
+Put $\tau_k=\sum_{j>k}E_j$, $k\ge5$, and let $w_k(c)$, $c>0$, describe the decreasing process entering from infinity: for $k>5$ the event at level $k$ is $\{\tau_k\le c<\tau_{k-1}\}$; level five is absorbing, with event $\{\tau_5\le c\}$. These events partition the probability space, up to null events, since the sums are finite and $\tau_k\downarrow0$.
+
+\begin{theorem}\label{thm:main}
+For each $c>0$ the function
+\begin{equation}\label{eq:rc}
+ r_c(a,b)=\sum_{k\ge5}w_k(c)
+       \sum_{z\in\Ssp_k}\frac{a_k(z)b_k(z)}{\pi_k(z)}
+\end{equation}
+is continuous on $\Lsp\times\Lsp$, with uniform convergence of the series there, locally uniformly in $c>0$. It is a transition density of the Aldous diffusion (with the $n^2$-time normalization) relative to its invariant law $\nu$, the algebraic measure Brownian continuum random tree law. The measure $\nu$ has full support on $\Lsp$.
+
+For every sequence of nonnegative integers $s_n$ with $s_n/n^2\to c>0$,
+\begin{equation}\label{eq:thm}
+ \lim_{n\to\infty}\sep_n(s_n)
+ =\lim_{n\to\infty}\widehat{\sep}_n(s_n)
+ =1-\min_{a,b\in\Lsp} r_c(a,b).
+\end{equation}
+The right-hand side is the separation distance of the continuum process at time $c$. The up-down shape chain $T_n$ has the same limit at these times.
+\end{theorem}
+
+Thus, in the time convention of \cite{FRL}, with
+$c_n=\prod_{j=3}^n\beta_j^{-1}$, the limit at $\lfloor c_n t\rfloor$ is the right-hand side of \eqref{eq:thm} at $c=\kappa t$, where
+\begin{equation}\label{eq:kappa}
+ \kappa=\lim_{n\to\infty}\frac{c_n}{n^2}=\frac{1}{6\beta_3}.
+\end{equation}
+This proves the reverse of their equation (64) and a variational formula in their literal convention without making their failed maximal-distance hypothesis. The coefficient $\beta_3$ depends on the arbitrary first-level normalization, and the formula respects that choice. F\'eray--Teyssier \cite{FT} have already established the $n^2$ order of the labeled total-variation mixing time and discuss the question of transferring profiles between labeled and unlabeled chains. Our result concerns separation, including its continuum density formula. We make no assertion about the exact pair minimizing \eqref{eq:rc}, or that the limiting separation equals the pure-death survival probability.
+
+\section{An exact mixture on the finite spaces}
+\label{sec:finite}
+For $j\ge4$ let $D_j$ be the down kernel from $\Ssp_j$ to $\Ssp_{j-1}$ and $U_{j-1}$ the up kernel in the reverse direction; products are in row-kernel order. A labeled $(j-1)$-tree with a new label $j$ inserted into one of its $2j-5$ edges gives a bijection between these choices and $\C_j$. Thus uniform labeled growth followed by forgetting labels yields the coherent measures $\pi_j$, and by exchangeability deletion of the last label is the uniform down step after forgetting labels. In particular,
+\begin{equation}\label{eq:adj0}
+ \pi_j(x)D_j(x,z)=\pi_{j-1}(z)U_{j-1}(z,x).
+\end{equation}
+The identity of F\'eray--Rivera-Lopez \cite[Proposition~5.8]{FRL} reads, at level $j\ge4$,
+\begin{equation}\label{eq:comm}
+ T_j=U_jD_{j+1}=\beta_jP_j+(1-\beta_j)I,\qquad
+ \beta_j=\frac{j(2j-5)}{(j+1)(2j-3)},\qquad
+ P_j=D_jU_{j-1}.
+\end{equation}
+For clarity, to see this identity, either the newly inserted leaf is deleted (probability $1/(j+1)$), or an old leaf $\ell$ is deleted. Conditional on the latter case, all original insertion edges, except the three edges incident to the old neighbor of $\ell$, correspond bijectively to edges of the reduced tree other than the fused edge. The three exceptions all produce the shape obtained by reinserting the leaf on the fused edge. Thus there are two extra copies of the identity outcome, giving \eqref{eq:comm}.
+
+For $n\ge k\ge5$, define $D_{n,k}=D_n\cdots D_{k+1}$, $U_{k,n}=U_k\cdots U_{n-1}$, and
+\[
+ B_{n,k}=D_{n,k}U_{k,n},\qquad B_{n,n}=I.
+\]
+The down kernel chooses a uniform $k$-subset of the $n$ leaves and retains only its induced shape. There is one shape at level five, so $B_{n,5}$ is the stationary kernel by \eqref{eq:adj0}. Repeated use of \eqref{eq:comm}, commuting the up operator through the consecutive down operators, yields for $k>5$
+\begin{equation}\label{eq:step}
+ P_n B_{n,k}=(1-p_{n,k})B_{n,k}+p_{n,k}B_{n,k-1},
+ \qquad p_{n,k}=\prod_{j=k}^{n-1}\beta_j
+           =\frac{k(2k-5)}{n(2n-5)} .
+\end{equation}
+Indeed each successive commutation either produces the identity term, with cumulative coefficients summing to $1-p_{n,k}$, or continues to the next lower level. The case $k=n$ has empty product one and simply says $P_n=B_{n,n-1}$. At level five, stationarity makes the level absorbing.
+
+Induction in time gives
+\begin{equation}\label{eq:finite}
+ P_n^s=\sum_{k=5}^n w_{n,k}(s) B_{n,k},
+\end{equation}
+where $w_{n,k}(s)$ are the state probabilities of the death chain started at level $n$, decreasing by one at each step with probability $p_{n,k}$ from $k>5$ and otherwise staying at that level. For the up-down chain $T_n$, the identical formula holds with each decrement probability multiplied by $\beta_n$ in view of \eqref{eq:comm}; in the sequel both versions of the finite mixture will be covered.
+
+For $x\in\Ssp_n$, let $a_{x,k}(z)=D_{n,k}(x,z)$. Taking the adjoint relation \eqref{eq:adj0} along the entire chain of levels gives
+\begin{equation}\label{eq:density}
+ \frac{B_{n,k}(x,y)}{\pi_n(y)}
+ =\sum_{z\in\Ssp_k}\frac{a_{x,k}(z)a_{y,k}(z)}{\pi_k(z)}.
+\end{equation}
+The finite transition density is therefore given exactly by the sum in \eqref{eq:rc} with finite probabilities and weights. Equation \eqref{eq:finite} is useful even in the absence of a pair of states having maximal distance in the sense of \cite{FRL}.
+
+\section{Uniform bounds on density tails}
+\label{sec:tail}
+The holding times of the finite death chain in \eqref{eq:finite} are independent geometric variables $G_{n,j}$ on $\{1,2,\ldots\}$ with success probability $q_{n,j}=p_{n,j}$ for the down-up chain, or $q_{n,j}=\beta_n p_{n,j}$ for the up-down version. For each fixed $j\ge6$,
+\[
+ n^2q_{n,j}\longrightarrow\lambda_j,\qquad
+ G_{n,j}/n^2\ \Longrightarrow\ E_j.
+\]
+Also $q_{n,j}\ge j^2/(4n^2)$ for $6\le j\le n$ and $n\ge6$, since $\beta_n\ge1/2$ and $p_{n,j}\ge j^2/(2n^2)$. Consequently the total scaled mean holding time over levels $j>J$ is bounded by $4\sum_{j>J}j^{-2}$. Truncating the sum of independent holding times and then letting $J$ increase proves convergence in distribution of the hitting time of each fixed level to $\tau_k$. The laws of these sums are continuous. The pointwise weight limit for both chains follows:
+\begin{equation}\label{eq:weightconv}
+ w_{n,k}(s_n)\longrightarrow w_k(c),\qquad
+ s_n/n^2\longrightarrow c>0 .
+\end{equation}
+
+For separation, however, convergence in probability of the level process alone is not sufficient. We need the stronger uniform tail estimate below.
+\begin{lemma}\label{lem:tail}
+There are absolute constants $C_0,C_1>0$ such that, for $\delta>0$ and $s_n/n^2\ge\delta$, for both finite death chains,
+\begin{equation}\label{eq:tail}
+ \sum_{k>M} w_{n,k}(s_n)\frac1{\min_{z\in\Ssp_k}\pi_k(z)}
+ \le \sum_{k>M}\exp\left(C_0 k\log(k+1)-\frac{\delta k^2}{16}\right),
+\end{equation}
+where the finite sum stops at $n$ and $M\ge5$. The same bound holds with $w_k(c)$ for $c\ge\delta$.
+\end{lemma}
+\begin{proof}
+For a geometric random variable of success probability $q$, for $0\le u\le q/4$ we have
+\[
+ \log\E e^{uG}
+ =u-\log\left(1-\frac{1-q}{q}(e^u-1)\right)\le 5u/q.
+\]
+This uses $e^u-1\le2u$ and $-\log(1-v)\le2v$ for $v\le1/2$. Take $u=k^2/(16n^2)$ for $k\ge6$. It is at most $q_{n,j}/4$ for $j\ge k$, so
+\[
+ \log\E\exp\left(u\sum_{j=k}^n G_{n,j}\right)
+ \le 5u\sum_{j=k}^n q_{n,j}^{-1}\le C_1 k.
+\]
+Being at level at least $k$ after $s_n$ steps means that the hitting time of $k-1$ exceeds $s_n$. Markov's inequality thus bounds its probability by $\exp(C_1 k-\delta k^2/16)$. Moreover, $\pi_k(z)\ge 1/|\C_k|=1/(2k-5)!!$ since each unlabeled shape has at least one labeled representative and $|\C_k|$ follows by successive insertions from three leaves. The reciprocal is at most $\exp(C' k\log(k+1))$. Absorb the linear term into $C_0$ and sum. For any fixed $k$ the same bound holds in the limit by \eqref{eq:weightconv}; summation proves the limiting estimate.
+\end{proof}
+Each inner sum in \eqref{eq:density} is at most $1/\min_z \pi_k(z)$, since both vectors are probability vectors. The right side of \eqref{eq:tail} tends to zero as $M\to\infty$ for fixed $\delta>0$. This supplies uniform convergence of the continuum series, and a uniform upper bound on the finite density at all positive scaled times bounded away from zero. Each $w_k$ is continuous on $(0,\infty)$ as a difference of distribution functions of continuous hitting-time laws. In particular the series is continuous jointly in $c,a,b$ on $(0,\infty)\times\Lsp^2$.
+
+\section{The continuum space and density}
+\label{sec:state}
+Temporarily define the profile space $\Lsp$ as the set of subsequential limits of finite-tree sampling profiles with sizes tending to infinity, in the product of the finite-dimensional simplices over $\Ssp_k$, $k\ge5$. A coordinate with $k>n$ can be filled arbitrarily. Compactness of the product and a nested-closed-tail description of $\Lsp$ show compactness. Every point of $\Lsp$ can be obtained along all sizes $n\to\infty$. Indeed, choose from a sequence of approximants a tree with $m=o(n)$ leaves, $m\to\infty$. Replace each leaf by a rooted binary subtree attached by its original pendant edge, with either $\lfloor n/m\rfloor$ or $\lceil n/m\rceil$ new leaves, for total $n$. Sampling $k$ leaves with distinct original groups gives exactly the induced shape of the $k$ corresponding original leaves. The difference from the original sampling distribution is at most
+\begin{equation}\label{eq:clone}
+ C(km/n+k^2/m)
+\end{equation}
+in total variation: compare iid samples with distinct samples, compare the group probabilities to uniform (total variation at most $m/(2n)$), and bound group collisions. This proves the assertion.
+
+In the terminology of L\"ohr--Mytnik--Winter \cite{LMW}, the finite trees, equipped with the uniform measure on their leaves, are points in the compact binary algebraic measure tree space $\mathbb T_2$. Propositions 2.8--2.10 there give sample-shape convergence, compactness and approximation of every point of $\mathbb T_2^{\rm cont}$ (the non-atomic subspace) by finite uniform cladograms. The discrepancy between iid sampling and sampling without replacement in the finite model is at most $\binom{k}{2}/n$. Every accumulation point in $\mathbb T_2$ as $n\to\infty$ is non-atomic: the probability of a repeated leaf in a sample of size two is $1/n$, and its limit is the sum of the squared atomic masses. In the continuum, sampling probabilities for labeled shapes are obtained from the unlabeled probabilities by exchangeability of the iid sample, distributing each shape probability equally among its labelings. Coordinates for $k<5$ are determined by the unique corresponding shapes. By the separation property of the sample-shape polynomials \cite[Lemma~2.12]{LMW}, the map from $\mathbb T_2^{\rm cont}$ into the product of simplices is injective; it is continuous and has range $\Lsp$ by these approximation results. Compactness gives a homeomorphism. This justifies the preceding state-space notation and rules out extra non-geometric sampling states.
+
+\begin{lemma}\label{lem:stat}
+Under $\pi_n$ the sampling profiles converge in distribution to a law $\nu$ with full support on $\Lsp$.
+\end{lemma}
+\begin{proof}
+Construct a coherent infinite family of uniform labeled trees by successive insertions of each new label on a uniformly chosen edge. Restriction to any earlier set of labels commutes with deleting the other leaves. Each finite restriction is uniform by the growth bijection and exchangeability. Equivalently, there is a projective law on all finite labeled restrictions, invariant under finite permutations of the label set.
+
+Let $Y_n$ be the shape of the restriction to $[n]$. For fixed $k,z$, the variable $a_{Y_n,k}(z)$ is the conditional expectation of the indicator that the first $k$ labels induce $z$, given the sigma-field of events invariant under permutations of the first $n$ labels of the infinite family. In fact averaging over this finite group gives exactly the uniform $k$-subset sampling probability. These sigma-fields decrease with $n$, so reverse martingale convergence yields coordinatewise almost sure convergence to a random profile $A$, simultaneously in the countably many coordinates. By definition $A\in\Lsp$. Write $\nu$ for its law.
+
+To see full support, fix $a\in\Lsp$ and any neighborhood defined by tolerance $\eta>0$ in finitely many sampling coordinates $k\le M$. Choose a large finite tree $x_N$ close to $a$ in these coordinates with $N\gg M^2/\eta$. The event that the restriction of the uniform infinite tree to $[N]$ equals some fixed labeling of $x_N$ has positive probability. On this event give each of its $2N-3$ edges a distinct color, and propagate an edge color to the three edges replacing that edge at each subsequent insertion. Each new leaf is given its insertion color. Counts of edges of a given color start at one and increase by two when that color is drawn. Thus the color-selection sequence has the P\'olya urn law with equal initial parameters $1/2$. Its limiting frequencies have Dirichlet$(1/2,\dots,1/2)$ law. This follows by multiplying the successive predictive probabilities: for a specified ordered color sequence, its probability is the product of the corresponding rising factorials divided by the rising factorial of the total initial mass. The same probabilities are given by a Dirichlet mixture of iid draws, and conditional on this mixture the strong law gives the frequencies.
+
+There is positive probability that the total limit mass of internal-edge colors is arbitrarily small and that the pendant-edge colors have nearly equal frequencies $1/N$: the Dirichlet density is positive in the simplex interior. Each pendant color is a connected region attached at the original internal vertex, since insertions only subdivide or add edges within its color. Drawing distinct pendant colors and one leaf of each color induces the same shape as drawing those distinct original leaves. The exceptional probability (internal colors and collisions), and the discrepancy from uniform pendant-color sampling, can be made arbitrarily small for $k\le M$ by choosing $N$ large and a sufficiently tight frequency event. More precisely, compare a $k$-subset sample to iid samples at cost $\binom{k}{2}/n$, then couple the vector of pendant-color frequencies (and total internal-color mass) to the uniform law on the $N$ original pendant colors at cost at most $k$ times their total variation discrepancy, and bound collisions in the latter law by $\binom{k}{2}/N$. Original finitely many labels have vanishing mass. Passing to the almost sure sampling limit places $A$ in the prescribed neighborhood on this positive-probability event. This proves full support of $\nu$.
+\end{proof}
+
+For deterministic sequences of finite trees $x_n,y_n$ whose profiles converge to $a,b\in\Lsp$, respectively, \eqref{eq:weightconv} and Lemma~\ref{lem:tail} give
+\begin{equation}\label{eq:point}
+ \frac{P_n^{s_n}(x_n,y_n)}{\pi_n(y_n)}
+ \longrightarrow r_c(a,b).
+\end{equation}
+The same is true for the up-down chain. More generally, in the stationary coupling in Lemma~\ref{lem:stat}, if $x_n$ has profile limit $a$, the random expression with $Y_n$ in place of $y_n$ converges almost surely to $r_c(a,A)$ and is uniformly bounded. Therefore, for any continuous cylinder function $\varphi$ of the profiles,
+\begin{equation}\label{eq:convtest}
+ \sum_{y\in\Ssp_n} P_n^{s_n}(x_n,y)\varphi(a_y)
+ \longrightarrow \int_\Lsp r_c(a,b)\varphi(b)\,\nu(db).
+\end{equation}
+The same limit for $T_n$ identifies the kernel with the scaling limit in \cite[Section~5.6]{FRL}; the continuous cylinder functions determine the probability measure by their separation of points and Stone--Weierstrass. One can also identify the time in \cite{LMW}: in their rate-one-per-leaf-edge convention the generator on $n$-trees is $n(2n-5)(P_n^{\rm lab}-I)$. The two extra original insertion choices per deleted leaf compared to the reduced-tree edges produce only identity moves. Thus Poissonization corresponds to a number of down-up steps whose quotient by $n^2$ tends to $2t$ at that convention's time $t$. Applying \eqref{eq:convtest}, valid for every time sequence with scaled limit $c$, identifies our continuum time $c$ with time $c/2$ in \cite{LMW}. To verify stationarity of $\nu$, use the random starting profiles in the coherent stationary construction of Lemma~\ref{lem:stat}. Almost surely these are deterministic convergent sequences once the realization is fixed. Apply \eqref{eq:convtest} along them and integrate using the uniform bound on bounded test functions and finite stationarity. This gives $\int_\Lsp\int_\Lsp r_c(a,b)\varphi(b)\nu(db)\nu(da)=\int_\Lsp\varphi(b)\nu(db)$ for every continuous cylinder function. Thus $\nu$ is invariant. By the uniqueness of the invariant law in \cite[Theorem~1]{LMW}, this is the algebraic measure Brownian CRT law. This proves the density assertion in Theorem~\ref{thm:main}.
+
+\section{The unlabeled separation limit}
+Compactness of $\Lsp$, the two-variable limit \eqref{eq:point}, and approximability by finite pairs at every sufficiently large size imply
+\[
+ \lim_{n\to\infty}\min_{x,y\in\Ssp_n}
+ \frac{P_n^{s_n}(x,y)}{\pi_n(y)}
+     =\min_{a,b\in\Lsp} r_c(a,b).
+\]
+Indeed, take finite minimizers along a subsequence, extract convergent profiles for both, and use \eqref{eq:point} for the lower limit bound on minima. Conversely choose a pair minimizing $r_c$ and approximate each by size-$n$ trees to obtain the upper limit bound. The same proof works for $T_n$.
+
+For a fixed continuum initial state $a$, separation from $\nu$ is one minus the essential infimum of its density relative to $\nu$. Continuity and full support in Lemma~\ref{lem:stat} give equality of that essential infimum and the minimum over all $b\in\Lsp$. Equivalently the separation in \cite{FRL} is the supremum over initial states and strictly positive continuous test functions $\varphi$ of
+\[
+ 1-\frac{\int_\Lsp r_c(a,b)\varphi(b)\nu(db)}
+         {\int_\Lsp\varphi(b)\nu(db)}.
+\]
+The quotient is at least the minimum of the density, and continuous test functions concentrating in neighborhoods of a minimizing $b$ make it arbitrarily close to that minimum (add a small positive constant if needed). This proves equality to $1-\min r_c$. For the paper's time scale, telescoping \eqref{eq:comm} gives
+\[
+ c_n=\beta_3^{-1}\,\frac{(n+1)(2n-3)}{12},
+\]
+which establishes \eqref{eq:kappa}. Thus the native up-down chain's reverse inequality in equation (64) holds under exactly its stated normalization.
+
+\section{Conditional label entropy}
+\label{sec:label}
+We now give a self-contained label-randomization estimate needed for the passage to the full labeled separation profile. The difficulty, noted in \cite[Section~1.4]{FT}, is that the shape process alone does not encode the evolution of labels. In the following proof let $P=P_n^{\rm lab}$, $\pi=\widehat\pi_n$, and $U$ be the averaging operator over the label-permutation group $S_n$, i.e.\ the conditional expectation given the shape. We work with densities relative to $\pi$.
+\begin{proposition}\label{prop:ent}
+There is an absolute constant $\gamma>0$ such that, for $n\ge6$, any initial probability density $f$, and integer $s\ge0$,
+\[
+ \big\|\pi P^sf-\pi UP^sf\big\|_{\TV}
+ \le \sqrt{\tfrac12\log(n!)}\,
+       \exp\left(-\frac{\gamma s}{n\log n}\right).
+\]
+\end{proposition}
+\begin{proof}
+Label permutations commute with $P$. Put $g=Uf$ and $h=f/g$ on the fibers with $g>0$, and $h=0$ otherwise. The conditional entropy is
+\[
+ \mathcal H(f)=\sum_x\pi(x)f(x)\log\frac{f(x)}{g(x)}
+          =\Ent_\pi(f)-\Ent_\pi(g).
+\]
+It is the weighted average over shape fibers of the entropy with respect to the uniform conditional measure on the fiber. Each fiber has at most $n!$ elements, so $\mathcal H(f)\le\log(n!)$.
+
+Reversibility permits us to update the density by $f'=Pf$. Put $g'=Pg=Uf'$ and $h'=f'/g'$ on its positive fibers. The measure
+\[
+ \xi(x,z)=\pi(x)g(x)P(x,z)
+\]
+has first and second marginals $\pi g,\pi g'$. Under this measure the functions $h(x)$ and $h'(z)$ both have integral one; conditioning on $z$ takes $h$ to $h'$. Consequently
+\begin{align}
+ \mathcal H(f)-\mathcal H(f')&=\sum_{x,z}\xi(x,z)h(x)
+                         \log\frac{h(x)}{h'(z)}\notag\\
+ &\ge \sum_{x,z}\xi(x,z)
+             \big(\sqrt{h(x)}-\sqrt{h'(z)}\big)^2 .
+ \label{eq:bridge}
+\end{align}
+The inequality is the standard relative entropy bound by the squared Hellinger distance, following by $-\log r\ge2(1-\sqrt r)$ and the two unit integrals; zero densities are interpreted by the usual limiting convention. No density ratio is used on a zero-mass fiber.
+
+Let $Q$ be a random transposition of two distinct leaf labels, applied without moving the underlying positions, choosing an ordered pair uniformly from the $n(n-1)$ possibilities. For a nontrivial transposition of $i,j$ in tree $x$, the leaves cannot form a cherry (two leaves with a common neighbor), since swapping labels in a cherry leaves the labeled tree unchanged. Produce an intermediate state $z$ by removing $i$ and inserting it on the pendant edge of $j$, forming the new cherry $\{i,j\}$. Removing $j$ from $z$ and reinserting it on the fused edge left by the original removal of $i$ produces $x'$ with $i,j$ swapped: this fused edge is distinct from the edge of $j$ because the leaves were not a cherry. Viewed from $x'$, the reverse ordered pair $(j,i)$ reaches the same intermediate state $z$. Thus the transposition has a two-step path in the form $x\to z\leftarrow x'$, with the shape of $x'$ equal to the shape of $x$.
+
+For a fixed oriented first edge $x\to z$ arising in this way, each possible ordered pair corresponds to a cherry in $z$ that was absent in $x$. When deleting a leaf and suppressing its old neighbor, at most one new cherry is created (in the regime $n\ge6$); when inserting on a pendant edge at most one new cherry is created. Thus at most two new cherries, or four ordered pairs, can give a fixed oriented edge. Each specified pair has transposition probability $1/[n(n-1)]$, and the Aldous probability of the edge is at least $1/[n(2n-5)]$. Their ratio, summed over all using pairs, is bounded by an absolute constant. The second oriented edge has the same bound by the reversal just described: its initial density weight is the same because $g(x)=g(x')$ and $\pi$ is uniform.
+
+Write the weighted within-fiber transposition energy as
+\[
+ \mathcal E_Q^g(\sqrt h)=\tfrac12\sum_{x,x'}
+     \pi(x)g(x)Q(x,x')(\sqrt{h(x)}-\sqrt{h(x')})^2.
+\]
+The squared triangle inequality through the value $\sqrt{h'(z)}$ at the intermediate state and the bounded edge congestion imply
+\begin{equation}\label{eq:congestion}
+ \mathcal E_Q^g(\sqrt h)
+ \le C\sum_{x,z}\xi(x,z)
+           (\sqrt{h(x)}-\sqrt{h'(z)})^2 .
+\end{equation}
+In particular it is unnecessary to compare the masses of adjacent \emph{different} shapes; the two oriented edges use their equal-weight endpoints.
+
+The logarithmic Sobolev inequality for the random transposition chain on $S_n$ \cite[Section~4.3]{DSC} gives
+\[
+ \Ent_{\mathrm{unif}}(v^2)\le 3n\log n\,\mathcal E_Q(v).
+\]
+It descends to every shape fiber by pulling functions back along the map from a permutation to its labeling of a fixed shape, which preserves uniform measures and transposition energy. (The left and right Cayley descriptions are equivalent by inversion.) Apply it to $\sqrt h$ on each positive-mass fiber, and average with the weights $\pi g$. Combining with \eqref{eq:congestion} and \eqref{eq:bridge} gives
+\[
+ \mathcal H(f)\le C n\log n\,(\mathcal H(f)-\mathcal H(Pf)).
+\]
+Iteration, with the entropy upper bound $\log(n!)$ at time zero, yields
+\[
+ \mathcal H(P^sf)\le \log(n!)\exp(-c_0s/(n\log n))
+\]
+for some $c_0>0$. Ordinary Pinsker's inequality between $\pi P^sf$ and $\pi UP^sf$ now proves the result (with $\gamma=c_0/2$).
+\end{proof}
+
+\section{Separation with labels}
+The small total-variation error of Proposition~\ref{prop:ent} cannot alone be upgraded to a pointwise density statement. We use a two-time overlap argument with the uniform shape-density bound of Lemma~\ref{lem:tail}.
+
+Set $s=\lfloor s_n/2\rfloor$, $t=s_n-s$. For arbitrary labeled states $x,y$, let $f$ and $g$ be the densities, relative to $\widehat\pi_n$, of the labeled kernels at times $s$ from $x$ and $t$ from $y$, respectively. Let $a=Uf$ and $b=Ug$ be their shape averages (here these four letters denote finite densities). They are exactly the unlabeled densities pulled back to the labeled space. Lemma~\ref{lem:tail} gives $\|a\|_\infty,\|b\|_\infty\le M_c$ for all sufficiently large $n$, uniformly in $x,y$, since the half-times divided by $n^2$ tend to $c/2$.
+
+By reversibility and the semigroup property the full labeled density at time $s_n$ is $\int fg\,d\widehat\pi_n$, while the shape density for the corresponding two endpoint shapes is $\int ab\,d\widehat\pi_n$. Truncate $f_*=\min(f,a)$, $g_*=\min(g,b)$. Then $fg\ge f_*g_*$ and
+\[
+ 0\le ab-f_*g_*\le \|b\|_\infty(a-f_*)
+                     +\|a\|_\infty(b-g_*).
+\]
+The integrals of the two deficits are precisely the total-variation distances to the shape averages, since both densities on each side have total mass one. Proposition~\ref{prop:ent} therefore proves
+\begin{equation}\label{eq:transfer}
+ \frac{(P_n^{\rm lab})^{s_n}(x,y)}{\widehat\pi_n(y)}
+ \ge
+ \frac{P_n^{s_n}(\mathrm{shape}(x),\mathrm{shape}(y))}
+      {\pi_n(\mathrm{shape}(y))}-o(1),
+\end{equation}
+uniformly over all labeled endpoint pairs. In the other direction, a shape kernel density is the stationary-weighted average of the full labeled densities over the target fiber with fixed starting label assignment. The minimum labeled density is thus at most the minimum shape density. Taking minima in \eqref{eq:transfer} and using the unlabeled result proves the labeled equality of \eqref{eq:thm}. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Finite approximation of the variational formula}
+The formula \eqref{eq:rc} is an effective variational description in the following sense.
+\begin{proposition}
+At any given positive rational time $c$, the minimum of $r_c$ can be approximated within any prescribed positive rational error by a finite procedure.
+\end{proposition}
+\begin{proof}
+Truncate the series at $M$ with uniform error given by Lemma~\ref{lem:tail}. The explicit geometric-mgf estimate in its proof supplies computable constants: use $\sum_{j\ge k}j^{-2}\le 2/k$ and $(2k-5)!!\le(2k)^k$; the remaining Gaussian tail can be bounded by a geometric series after a sufficiently large threshold. For each $5\le k\le M$, approximate the hitting-time sum by retaining levels up to $J>M$. The mean of the remainder is at most $C/J$. The finite sum has a density bounded by $\lambda_{k+1}$ (convolution with the first exponential). Shifting the threshold by $\eta>0$ costs at most $\lambda_{k+1}\eta$ in probability, and the discarded remainder exceeds $\eta$ with probability at most $C/(J\eta)$. This gives explicit approximation errors for each $w_k(c)$ using two consecutive hitting-time distribution functions (one for $k=5$).
+
+For the finite coordinates of $\Lsp$, enumerate shapes of a large fixed size $N\ge2M$. For any $a\in\Lsp$, draw $N$ iid leaves in the corresponding non-atomic continuum tree. The expected $k$-shape frequencies of its induced tree are $a_k$. The variance of each coordinate is at most $k^2/N$: write its second moment using two independent uniform $k$-subsets of the sampled leaves. Disjoint subsets are independent because the original leaves were iid; overlap probability is at most $k^2/N$. Thus some enumerated shape has the sum of first-$M$ coordinate $\ell^1$ distances to $a$ bounded by $\sum_{k=5}^M |\Ssp_k| k/\sqrt N$. Conversely every enumerated shape has a continuum profile close on these coordinates by taking large balanced clones and using \eqref{eq:clone} with $m=N$. The converse sum of coordinate $\ell^1$ distances is at most $C\sum_{k=5}^M k^2/N$, and one can take the explicit constant from the collision bound in that argument.
+
+On the first $M$ probability vectors, each truncated inner sum is Lipschitz in the two coordinate $\ell^1$ distances with constant at most $1/\min_z \pi_k(z)$, by expanding the difference of products and using entries at most one. These constants are computable by finite enumeration. Minimizing the truncated approximation over the pairs of enumerated $N$-leaf shapes therefore gives the minimum over the continuum state space to within the prescribed error. This is a finite but not necessarily efficient procedure.
+\end{proof}
+
+The same uniform tail argument gives continuity of the separation profile for $c>0$, by continuity of the minimum of a jointly continuous function on the compact pair space. The proof does not require the solution of another tree extremal problem or a formula for the minimizing pair.
+
+\medskip
+\noindent\textbf{AI use declaration.}
+Generative AI contributed substantially to the derivation of the finite pure-death representation and uniform density-tail estimate, the full-support and continuum identification arguments, the conditional label entropy proof, the split-time labeled-separation transfer, checking time normalizations, primary-source comparison, and the manuscript's drafting and editing. The prior commutation identity, spectral and diffusion results, and random-transposition logarithmic Sobolev inequality are credited to their sources. No formal Lean verification or independent human peer review has been performed.
+
+\begin{thebibliography}{9}
+\bibitem{Aldous}
+D.~J. Aldous, \emph{Mixing time for a Markov chain on cladograms},
+Combin. Probab. Comput. \textbf{9} (2000), 191--204.
+\bibitem{DSC}
+P.~Diaconis and L.~Saloff-Coste, \emph{Logarithmic Sobolev inequalities for finite Markov chains},
+Ann. Appl. Probab. \textbf{6} (1996), 695--750.
+\bibitem{FRL}
+V.~F\'eray and K.~Rivera-Lopez, \emph{Up-down chains and scaling limits: application to permuton- and graphon-valued diffusions}, preprint, arXiv:2512.20338v1 (2025).
+\bibitem{FT}
+V.~F\'eray and L.~Teyssier, \emph{The Aldous chain on cladograms mixes in order $n^2$ steps}, preprint, arXiv:2609.16955v2 (2026).
+\bibitem{LMW}
+W.~L\"ohr, L.~Mytnik and A.~Winter, \emph{The Aldous chain on cladograms in the diffusion limit}, Ann. Probab. \textbf{48} (2020), 2565--2590.
+\end{thebibliography}
+\end{document}

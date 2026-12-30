@@ -4,7 +4,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 
 本目录收录已在 Zenodo 公开、并同步至本仓库的数学预印本。每行链接到对应版本、论文及材料。它们尚未经过期刊同行评审；准确结论、证明依赖及 AI 使用说明请参阅各论文。论文数不等于已解决猜想数。
 
-**248 independent publication records / 248 条独立发表记录** (2026-12-30).
+**254 independent publication records / 254 条独立发表记录** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -144,7 +144,13 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0227 | Failure of the exact neighborhood waist for scalar maps and compact radial measures | [10.5281/zenodo.25740902](https://doi.org/10.5281/zenodo.25740902) | [Paper and sources](2026-12-29/J0227/README.md) |
 | J0228 | The least one-dimensional waist of an isotropic convex body | [10.5281/zenodo.25777989](https://doi.org/10.5281/zenodo.25777989) | [Paper and sources](2026-12-29/J0228/README.md) |
 | J0230 | Nonendogeny of max-type recursive tree processes under a positive shift | [10.5281/zenodo.25740829](https://doi.org/10.5281/zenodo.25740829) | [Paper and sources](2026-12-29/J0230/README.md) |
+| J0231 | A two-class instability example and expected-average optimality for Poisson batch scheduling | [10.5281/zenodo.25778568](https://doi.org/10.5281/zenodo.25778568) | [Paper and sources](2026-12-29/J0231/README.md) |
+| J0234 | Separation profiles of the Aldous cladogram chain and diffusion | [10.5281/zenodo.25778576](https://doi.org/10.5281/zenodo.25778576) | [Paper and sources](2026-12-29/J0234/README.md) |
+| J0235 | A Polish strong-Feller realization of pseudofinite reversible Markov chains | [10.5281/zenodo.25778586](https://doi.org/10.5281/zenodo.25778586) | [Paper and sources](2026-12-29/J0235/README.md) |
+| J0236 | Posterior concentration and optimal observation times for graph Laplacian spectral gaps | [10.5281/zenodo.25778596](https://doi.org/10.5281/zenodo.25778596) | [Paper and sources](2026-12-29/J0236/README.md) |
 | J0237 | Unique giant components need not have concentrated hitting times: a counterexample and an averaged variance bound | [10.5281/zenodo.25778548](https://doi.org/10.5281/zenodo.25778548) | [Paper and sources](2026-12-29/J0237/README.md) |
+| J0238 | Sharp-order concentration for edge-connectivity and simultaneous Poisson count thresholds | [10.5281/zenodo.25778646](https://doi.org/10.5281/zenodo.25778646) | [Paper and sources](2026-12-29/J0238/README.md) |
+| J0240 | The collision probability of two random two-dimensional partial orders | [10.5281/zenodo.25778662](https://doi.org/10.5281/zenodo.25778662) | [Paper and sources](2026-12-29/J0240/README.md) |
 | J0265 | The false-center theorem over the complex and quaternionic numbers | [10.5281/zenodo.25740693](https://doi.org/10.5281/zenodo.25740693) | [Paper and sources](2026-12-29/J0265/README.md) |
 | J0267 | A sharp fixed-volume inequality for the c-affine surface area of ball-bodies | [10.5281/zenodo.25740497](https://doi.org/10.5281/zenodo.25740497) | [Paper and sources](2026-12-29/J0267/README.md) |
 | J0269 | A counterexample to the whole-sphere fixed-first-eigenvalue Payne-Polya-Weinberger conjecture | [10.5281/zenodo.25740555](https://doi.org/10.5281/zenodo.25740555) | [Paper and sources](2026-12-29/J0269/README.md) |

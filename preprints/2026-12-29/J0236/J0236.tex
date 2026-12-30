@@ -1,0 +1,794 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\title[Poisson observation of the graph spectral gap]{Posterior concentration and optimal observation times for graph Laplacian spectral gaps}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{05C50, 60B20, 62F15, 62L12}
+\keywords{Graph Laplacian, spectral gap, Poisson observations, posterior concentration, stopping time, minimax estimation}
+\hypersetup{pdftitle={Posterior concentration and optimal observation times for graph Laplacian spectral gaps},pdfauthor={Zhen Wang}}
+\begin{document}
+\begin{abstract}
+For Aldous's Poisson observation model with independent flat
+priors on all vertex pairs, the posterior graph Laplacian gap
+concentrates uniformly over connected weighted graphs and
+observation times about
+$\lambda+n/t$, where $\lambda$ is the true gap and $n$ is the
+number of vertices. The raw posterior gap is relatively
+consistent precisely when $t\lambda/n\to\infty$; subtracting the
+prior shift reduces the sharp worst-case scale for this posterior
+statistic to $\sqrt{n\log n}/\lambda$. The corresponding proper
+exponential prior is also treated. Known support changes the
+answer: on unit stars, fixed-time relative concentration about
+the expectation fails and a logarithmic consistency threshold
+arises. Finally, directly from the observed counting graph,
+a universal stopping rule achieves relative error $\varepsilon$
+with confidence $1-\delta$ and expected observation time of order
+$\log(n/\delta)/(\varepsilon^2\lambda)$, which is minimax optimal
+in scale on a family of stars.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let a network have unknown nonnegative edge weights $a_{ij}$.
+For each unordered pair $e=ij$, interactions are observed
+according to an independent Poisson process of rate $a_e$.
+Aldous and Li~\cite{AL} studied estimation of functionals of this
+imperfectly observed network. Their framework treats observation
+time, rather than computation, as the cost. Aldous~\cite{Aldous}
+asks whether the gap of a posterior random network concentrates
+around its expectation and how much observation time is
+required for its gap to approximate the true gap.
+
+There are two model conventions worth distinguishing. The density
+formula printed in \cite{Aldous} has a factor $t^{-1}$ multiplying
+the Poisson likelihood at rate $st$. Its integral over $s>0$ is
+$t^{-2}$, rather than one. Under the natural flat-prior
+interpretation, the normalized density has factor $t$, and is
+defined only for $t>0$. A proper $\Exp(1)$ prior, instead,
+gives the stated independent exponential initialization at
+$t=0$. We work with both normalized interpretations. Also,
+Aldous's 2015 lecture~\cite{Talk} explicitly considers priors on
+all vertex pairs, and anticipates that the flat prior can create
+excess connectivity. We quantify that effect and contrast it
+with priors on known support. All posterior assertions concern
+one-time marginal distributions, not an unspecified joint
+coupling of posterior samples at different times.
+
+The 2015 lecture also asks separately for a universal stopping
+rule for the naive frequentist gap estimator; this is a special
+case of the program in \cite[Section~1.2]{AL}. In
+Sections~\ref{sec:stop}--\ref{sec:lower} we give such a rule and
+matching minimax bounds. Our upper matrix inequality is an
+application of Tropp's master tail bound~\cite{Tropp}, not a
+new general matrix concentration theorem. The problem has also
+been mentioned in connection with edge-exchangeable graphs
+\cite[p.~27, v1]{Erik}.
+
+\section{Model and relative concentration}
+
+Fix $n\geq2$, and let $S$ be a set of unordered vertex pairs.
+It can be all possible pairs or the known true support. We
+assume that the true graph with weights $a_e\geq0$ for $e\in S$
+is connected (only positive weights count as edges). Define
+$b_e=e_i-e_j$ for $e=ij$, and use the positive Laplacian
+\[
+ L=\sum_{e\in S}a_e b_e b_e^\top .
+\]
+Let $P$ be the orthogonal projection onto $\one^\perp$.
+For a nonnegative Laplacian $M$, write
+$\gap(M)=\lambda_{\min}(M|_{\one^\perp})$, including the value
+zero for disconnected graphs. Put $\lambda=\gap(L)>0$.
+This is the same gap as that of the negative generator in
+\cite{Aldous,Talk}.
+
+The count variables $N_e(t)$ are independent $\Pois(t a_e)$
+at each deterministic observation time $t$. Give each pair
+in $S$ an independent gamma prior of shape $\kappa>0$ and rate
+$\beta\geq0$. If $\beta=0$, interpret this as the improper
+density proportional to $w^{\kappa-1}$.
+Write $b=t+\beta>0$. The normalized posterior weights are
+independent conditionally on the counts, with
+\[
+ W_e\mid N_e(t)\sim\operatorname{Gamma}(N_e(t)+\kappa,b),
+\]
+using the shape--rate convention.
+The usual flat prior is $\kappa=1,\beta=0$; the proper
+exponential prior is $\kappa=\beta=1$.
+All expectations and probabilities below include both
+count randomness from the fixed true graph and the posterior
+draw conditional on those counts.
+
+Let
+\[
+ L_W=\sum_{e\in S}W_e b_e b_e^\top,\qquad
+ L_S=\sum_{e\in S} b_e b_e^\top,\qquad
+ H=\E L_W=\frac{tL+\kappa L_S}{b}.
+\]
+On $\one^\perp$, the matrix $H$ is positive definite. Inverses
+and square roots of such matrices below are taken on this
+subspace. Its gap is denoted $\lambda_H$.
+
+\begin{lemma}\label{lem:matrix}
+Let $\mu_e=(t a_e+\kappa)/b$ and put
+$R=\max_{e\in S} b_e^\top H^{-1}b_e$.
+Then for every $u>0$,
+\begin{equation}\label{eq:matrix}
+ \Pp\bigl(\|H^{-1/2}(L_W-H)H^{-1/2}\|\geq u\bigr)
+ \leq 2(n-1)\exp\!\left[-\frac{b}{8R}\min\{u^2,u\}\right].
+\end{equation}
+Moreover $R\leq2/\lambda_H$ and
+\begin{equation}\label{eq:mean}
+ \E\left|\frac{\gap(L_W)}{\lambda_H}-1\right|
+ \leq C\left[\sqrt{\frac{R\log(2n)}{b}}+
+                    \frac{R\log(2n)}{b}\right]
+\end{equation}
+for an absolute constant $C$.
+\end{lemma}
+
+\begin{proof}
+Each $W_e$ is distributed as the sum of a
+$\operatorname{Gamma}(\kappa,b)$ variable and $N_e(t)$
+independent $\Exp(b)$ variables, all independent of the count.
+These representations are independent over edges. Its centered
+scalar log-mgf is
+\[
+ \log\E e^{z(W_e-\mu_e)}
+   =\kappa[-\log(1-z/b)-z/b]
+      +t a_e[(1-z/b)^{-1}-1-z/b].
+\]
+For $|z|\leq b/2$ both series remainders are bounded above
+by $2(z/b)^2$, so the expression is at most
+$2\mu_e z^2/b$.
+
+On the $(n-1)$-dimensional subspace $\one^\perp$ define
+$A_e=H^{-1/2}b_e b_e^\top H^{-1/2}$. It is rank one
+and positive, with norm $R_e=b_e^\top H^{-1}b_e$, and
+$\sum_e\mu_e A_e=I$. On its one-dimensional range,
+$A_e$ acts by $R_e$; on the orthogonal complement it vanishes.
+Thus, for $|\theta|\leq b/(2R)$,
+\[
+ \log\E e^{\theta(W_e-\mu_e)A_e}
+       \preceq \frac{2\theta^2 R_e\mu_e}{b} A_e.
+\]
+Summing gives the upper bound $(2\theta^2R/b)I$. Applying
+Tropp's master tail bound \cite[Theorem~3.6]{Tropp} to the
+sum and to its negative yields
+\[
+ \Pp\!\left(\left\|\sum_e(W_e-\mu_e)A_e\right\|\geq u\right)
+  \leq 2(n-1)\exp(-\theta u+2\theta^2R/b).
+\]
+Take $\theta=(b/(4R))\min\{u,1\}$ to prove
+\eqref{eq:matrix}. The estimate on $R$ follows from
+$\|b_e\|^2=2$ and $\|H^{-1}\|=1/\lambda_H$.
+
+Write $Z=\|H^{-1/2}(L_W-H)H^{-1/2}\|$.
+The Loewner bounds $(1-Z)H\preceq L_W\preceq(1+Z)H$
+imply by the Rayleigh principle
+$|\gap(L_W)/\lambda_H-1|\leq Z$. If $Z>1$, the lower
+bound also follows from nonnegativity. To integrate the tail,
+set $a=8R/b$, $\ell=\log(2n)$ and
+\[
+ f(v)=\sqrt{a(\ell+v)}+a(\ell+v),\qquad v\geq0.
+\]
+Then $\min\{f(v)^2,f(v)\}\geq a(\ell+v)$,
+so $\Pp(Z>f(v))\leq e^{-v}$.
+It follows that $Z$ is stochastically dominated by
+$f(E)$ for an exponential random variable $E$ of mean one.
+Taking expectations, using Jensen's inequality and
+$\ell\geq1$, proves \eqref{eq:mean}.
+\end{proof}
+
+\section{All-pair priors}
+
+Assume now that $S$ contains all $\binom n2$ pairs,
+including the pairs of zero true weight. Then
+$L_S=nP$, so on $\one^\perp$ the mean matrix is a scalar
+shift of a multiple of the true Laplacian. In particular
+\begin{equation}\label{eq:shift}
+ \lambda_H=\frac{t\lambda+\kappa n}{b},\qquad
+ \frac{b}{R}\geq\frac{t\lambda+\kappa n}{2}.
+\end{equation}
+
+\begin{theorem}\label{thm:allpairs}
+For every fixed $\kappa>0$, uniformly over all connected
+weighted graphs on $n$ vertices and all deterministic $t\geq0$
+with $b=t+\beta>0$,
+\begin{align}
+ \Pp\left(\left|\frac{\gap(L_W)}{(t\lambda+\kappa n)/b}
+                        -1\right|\geq u\right)
+   &\leq2(n-1)e^{-(t\lambda+\kappa n)\min\{u^2,u\}/16},
+                                                        \label{eq:alltail}\\
+ \E\left|\frac{\gap(L_W)}{(t\lambda+\kappa n)/b}-1\right|
+   &=O_\kappa\!\left(\sqrt{\frac{\log n}{n}}\right).
+                                                        \label{eq:allmean}
+\end{align}
+Consequently $\gap(L_W)/\E\gap(L_W)\to1$ in $L^1$ uniformly
+as $n\to\infty$.
+
+For the flat prior with $\kappa=1,\beta=0$, along any
+sequence $n\to\infty$ the raw gap $\gap(L_W)$ is relatively
+consistent in probability for $\lambda$ if and only if
+\begin{equation}\label{eq:rawflat}
+              \frac{t\lambda}{n}\longrightarrow\infty .
+\end{equation}
+For the proper $\Exp(1)$ prior the corresponding condition is
+\begin{equation}\label{eq:rawexp}
+            \frac{n/\lambda-1}{t+1}\longrightarrow0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Equations \eqref{eq:alltail} and \eqref{eq:allmean} follow
+from Lemma~\ref{lem:matrix} and \eqref{eq:shift}.
+If $d_n$ bounds the relative $L^1$ error in
+\eqref{eq:allmean}, then
+$|\E\gap(L_W)/\lambda_H-1|\leq d_n$, and the relative
+$L^1$ deviation about the expectation is at most
+$2d_n/(1-d_n)$ for $d_n<1$.
+
+For $\kappa=1$, the positive deterministic factor
+$\lambda_H/\lambda$ equals $1+n/(t\lambda)$ for the flat
+prior and $(t+n/\lambda)/(t+1)$ for the exponential prior.
+Equation \eqref{eq:allmean} shows that the raw gap divided
+by $\lambda$ is this factor times a random variable converging
+to one in probability. Relative consistency holds if and
+only if the factor tends to one: the necessity follows by
+dividing two random quantities tending to one and noting that
+the quotient is deterministic. This proves the stated conditions.
+\end{proof}
+
+When $t\lambda/n\to r\in(0,\infty)$ under the flat prior,
+the raw gap divided by $\lambda$ tends to $1+r^{-1}$.
+If $t\lambda/n\to0$, that ratio diverges in probability.
+Under bounded maximum weighted degree, as in a common
+normalization of \cite{AL}, $\lambda$ is bounded above and
+\eqref{eq:rawexp} is equivalent to \eqref{eq:rawflat}.
+For fixed accuracy and confidence, \eqref{eq:alltail}
+separates the deterministic prior bias from the fluctuation
+bound explicitly. In particular the bias is present even
+for pairs absent in the true graph.
+
+\section{Subtracting the all-pair shift}
+
+For $t>0$ and $\kappa=1$, consider the corrected posterior
+gap
+\begin{equation}\label{eq:corrected}
+           \lambda_{\rm cor}=\frac{b\,\gap(L_W)-n}{t}.
+\end{equation}
+It can be negative; replacing it by its positive part
+can only decrease its absolute error from $\lambda>0$.
+
+\begin{theorem}\label{thm:debias}
+For every $0<\delta<1$, with probability at least $1-\delta$,
+\begin{equation}\label{eq:debiasbd}
+ \frac{|\lambda_{\rm cor}-\lambda|}{\lambda}
+ \leq C\left[
+ \frac{\sqrt{(t\lambda+n)\log(2n/\delta)}}{t\lambda}
+       +\frac{\log(2n/\delta)}{t\lambda}\right].
+\end{equation}
+Consequently
+\begin{equation}\label{eq:debiasthreshold}
+          \frac{t\lambda}{\sqrt{n\log n}}\longrightarrow\infty
+\end{equation}
+is sufficient for uniform relative consistency in probability.
+This is a sharp worst-case threshold for the statistic
+\eqref{eq:corrected}, including after clipping at zero:
+for any sequence with $t\lambda=O(\sqrt{n\log n})$,
+homogeneous complete graphs provide instances along which
+relative consistency fails.
+\end{theorem}
+
+\begin{proof}
+Apply \eqref{eq:alltail} with
+$u=C[\sqrt{\log(2n/\delta)/(t\lambda+n)}
++\log(2n/\delta)/(t\lambda+n)]$, then multiply the relative
+gap error by $(t\lambda+n)/(t\lambda)$, using
+\eqref{eq:shift}. This proves \eqref{eq:debiasbd}.
+For the sufficient condition, one may take $\delta$ fixed
+and arbitrarily small, or tending slowly to zero, in that
+bound.
+
+For the lower bound, let each true edge weight equal
+$\lambda/n$, and write $m=t\lambda$. The scaled posterior
+weights $Y_e=bW_e$ are independent and can be represented as
+\[
+       Y_e=E_e+\sum_{j=1}^{K_e}E_{ej},
+ \qquad K_e\sim\Pois(m/n),
+\]
+where all displayed exponentials have mean one and are
+independent of all the counts. The baseline $E_e$ is
+independent of the extra compound-Poisson contribution.
+Assume $m\leq C_0\sqrt{n\log n}$.
+
+Partition the vertices into $A$ of size
+$k=\lfloor n^{1/3}\rfloor$ and $B$ of size $l=n-k$.
+For $i\in A$, the baseline external sums
+$Z_i=\sum_{j\in B}E_{ij}$ are independent gamma variables of
+shape $l$ and rate one. There is a constant $c_0>0$ such that
+\begin{equation}\label{eq:row}
+        \Pp\left(\min_{i\in A} Z_i
+                      \leq l-c_0\sqrt{n\log n}\right)\to1.
+\end{equation}
+Here is a direct verification. Evaluate the gamma density
+$x^{l-1}e^{-x}/\Gamma(l)$ on the interval
+\[
+ [l-\tfrac12\sqrt{l\log n}-\sqrt l,\ 
+                   l-\tfrac12\sqrt{l\log n}].
+\]
+Stirling's formula and
+$\log(1-v)=-v-v^2/2+O(v^3)$, uniformly for
+$v=O(\sqrt{\log n/l})$, show that its log-density is
+$-\tfrac12\log l-(1/8+o(1))\log n$ uniformly there.
+The probability of this interval is at least
+$n^{-1/8+o(1)}$. Since $k=n^{1/3+o(1)}$, independence
+gives \eqref{eq:row}, for example with any fixed $c_0<1/2$.
+
+Choose $I\in A$ attaining the least $Z_i$, using a fixed
+tie convention. The compound-Poisson external sum of row $I$
+is independent of this selection and has mean $lm/n$
+and variance $2lm/n\leq2m$.
+Chebyshev's inequality gives an error
+$o_{\mathbb P}(\sqrt{n\log n})$ under our bound on $m$.
+The entire internal row sum of $Y_{Ij}$ for
+$j\in A\setminus\{I\}$ is also independent of the selection
+and has mean $(k-1)(1+m/n)=O(n^{1/3})$.
+By Markov's inequality this sum is
+$o_{\mathbb P}(\sqrt{n\log n})$.
+Combining these facts with \eqref{eq:row}, there exists
+$c_1>0$ such that with probability tending to one,
+the scaled degree satisfies
+\[
+        D_I^Y\leq(n-1)(1+m/n)-c_1\sqrt{n\log n}.
+\]
+The vector taking value $1$ at $I$ and $-1/(n-1)$
+at every other vertex is orthogonal to $\one$. Its Rayleigh
+quotient is $nD_I^Y/(n-1)$. Therefore
+\[
+   \gap(L_Y)\leq n+m-c_1\sqrt{n\log n}
+\]
+with probability tending to one (reducing the constant
+if needed). Since $L_Y=bL_W$, equation
+\eqref{eq:corrected} implies
+$t\lambda_{\rm cor}\leq m-c_1\sqrt{n\log n}$ there.
+Under $m=O(\sqrt{n\log n})$, the relative downward
+error is bounded away from zero. Clipping at zero does not
+remove this obstruction: the clipped relative error is at
+least $\min\{1,c_1\sqrt{n\log n}/m\}$. This proves sharpness.
+\end{proof}
+
+This example also shows that the order
+$\sqrt{\log n/n}$ of concentration around the mean-\emph{matrix}
+gap in Theorem~\ref{thm:allpairs} cannot generally be
+improved, by choosing $t\lambda=o(\sqrt{n\log n})$.
+This is not a lower bound on the fluctuations around the
+posterior gap's own expectation.
+
+\section{If only the true support has a prior}
+
+For known support $S$, the mean shift in general is not
+a scalar. Lemma~\ref{lem:matrix} still gives a sufficient
+relative concentration criterion, $b/R\gg\log n$, around
+$\lambda_H$. With the flat prior $\kappa=1,\beta=0$,
+$H=L+L_S/t$; testing on a unit eigenvector $f$ of the
+true gap in $\one^\perp$ gives
+\[
+ 0\leq \lambda_H-\lambda
+      \leq t^{-1}f^\top L_S f\leq 2d_{\max}(S)/t.
+\]
+If all positive weights on this known support are at least
+$a_{\min}>0$, the comparison $L_S\preceq L/a_{\min}$
+instead gives relative bias at most $1/(t a_{\min})$.
+Thus both mean bias and fluctuations can be controlled under
+suitable hypotheses. They are distinct from the unavoidable
+all-pair shift.
+
+The next theorem gives a direct obstruction to graph-uniform
+fixed-time concentration for the known-support interpretation.
+
+\begin{theorem}\label{thm:star}
+Take a unit-weight star on $n$ vertices, with the prior placed
+only on its $n-1$ edges. Let $\kappa=1$, and use either the
+flat or the proper exponential prior. For every fixed
+admissible $t\geq0$,
+\[
+                    \frac{\gap(L_W)}{\E\gap(L_W)}
+                             \ \Longrightarrow\ \Exp(1).
+\]
+If instead $t=t_n\to\infty$ and $t/\log n\to c\in[0,\infty]$,
+then
+\begin{equation}\label{eq:starcurve}
+ \gap(L_W)\ \longrightarrow\
+ \begin{cases}
+  0,&c=0,\\
+  (1-c^{-1/2})_+^2,&0<c<\infty,\\
+  1,&c=\infty
+ \end{cases}
+ \qquad\text{in probability}.
+\end{equation}
+In particular for times tending to infinity the raw gap is
+relatively consistent on these stars precisely when
+$t/\log n\to\infty$.
+\end{theorem}
+
+\begin{proof}
+If the star has positive edge weights $w_i$, write
+$w_*=\min_i w_i$ and let $f_0$ denote the central coordinate.
+For $f\perp\one$,
+\[
+ \sum_i w_i(f_i-f_0)^2
+ \geq w_*\!\left(\sum_{v=0}^{n-1}f_v^2+n f_0^2\right).
+\]
+Conversely testing a leaf of minimum weight against all
+other vertices equal gives the upper bound in
+\begin{equation}\label{eq:starbound}
+          w_*\leq\gap(L(w))\leq \frac{n}{n-1}w_*.
+\end{equation}
+
+The posterior star weights are independent and identically
+distributed. For fixed admissible $t$, denote their
+distribution function by $F$. The event $N_e(t)=0$ has
+probability $e^{-t}$ and its posterior weight is $\Exp(b)$.
+All other posterior gamma distributions have integer shape
+at least two. Thus
+$F(x)=e^{-t}b x+O(x^2)$ as $x\downarrow0$.
+Indeed for sufficiently small $x$, the gamma CDF of every
+shape at least two is bounded by the shape-two CDF.
+With $m=n-1$ and $a=e^{-t}b>0$,
+\[
+     \Pp(ma\,w_*>y)=(1-F(y/(ma)))^m\to e^{-y}.
+\]
+The scaled means converge to one as well: for small
+$x_0>0$, $F(x)\geq a x/2$ on $[0,x_0]$, giving an
+integrable exponential upper bound on the rescaled tail
+there. Above $x_0$,
+$(1-F(x))^m\leq(1-F(x_0))^{m-1}(1-F(x))$;
+the integral of the latter survival function is $\E W_e<\infty$.
+The remaining rescaled tail integral thus vanishes.
+Equation \eqref{eq:starbound} proves the first assertion,
+including $t=0$ for the proper prior.
+
+For growing $t$, the relevant scalar lower-tail rate is,
+for every fixed $0<x<1$,
+\begin{equation}\label{eq:starLD}
+  \lim_{t\to\infty}t^{-1}\log\Pp(W_e\leq x)
+                              =-(1-\sqrt x)^2.
+\end{equation}
+To verify it, set $Y=bW_e$. Its log-mgf is
+\[
+ \log\E e^{\theta Y}=-\log(1-\theta)
+                            +t\frac{\theta}{1-\theta},
+       \qquad\theta<1.
+\]
+The Chernoff upper bound at
+$\theta=1-1/\sqrt x<0$, with $b/t\to1$, gives the
+upper exponent. For the lower bound choose $x'<x$ in
+$(0,1)$ and tilt by $e^{\theta'Y}/\E e^{\theta'Y}$,
+where $\theta'=1-1/\sqrt{x'}<0$.
+Differentiating the log-mgf shows that under the tilted law
+the mean of $W_e$ tends to $x'$ and its variance is
+$O(t^{-1})$. Hence $W_e$ lies in a sufficiently small
+fixed interval about $x'$ contained in $(0,x)$ with tilted
+probability tending to one. Undo the tilt on that interval,
+shrink the interval and let $x'\uparrow x$ to get the
+matching lower exponent. This proves \eqref{eq:starLD}.
+
+If $0<c<\infty$, then
+\[
+   (n-1)\Pp(W_e\leq x)
+        =n^{1-c(1-\sqrt x)^2+o(1)} .
+\]
+Independence and the elementary minimum survival formula
+show that the minimum tends to the nonnegative threshold
+in \eqref{eq:starcurve}: for $c>1$ the exponent changes
+sign at $(1-c^{-1/2})^2$, and for $c\leq1$ it is positive
+for every fixed $x>0$ below one. If $c=0$, the exponent
+is $1+o(1)$ for such $x$. If $c=\infty$, use
+Lemma~\ref{lem:matrix}, since
+$\lambda_H=(t+1)/(t+\beta)\to1$ and $b/R\geq
+(t+1)/2\gg\log n$.
+In all cases \eqref{eq:starbound} transfers the conclusion
+to the gap. If $t/\log n$ does not tend to infinity,
+a subsequence with bounded ratio has a further subsequence
+converging to finite $c$; its gap limit is strictly below
+one. This proves the claimed necessity and sufficiency.
+\end{proof}
+
+\section{A universal observation stopping rule}\label{sec:stop}
+
+For the frequentist problem use only the counts, without
+any posterior draw. The vertex set is known; weights and
+support need not be known. Put
+$C(s)=\sum_e N_e(s)b_e b_e^\top$, summing over all pairs
+(with zero-rate pairs contributing zero). We have
+$\E C(s)=sL$, and the naive estimator at time $s>0$ is
+$\gap(C(s))/s$.
+
+\begin{lemma}\label{lem:pois}
+For $s>0$ and $u>0$,
+\begin{equation}\label{eq:pois}
+ \Pp\bigl(\|L^{-1/2}(C(s)/s-L)L^{-1/2}\|\geq u\bigr)
+ \leq 2(n-1)e^{-s\lambda\min\{u^2,u\}/16}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a positive-rate edge the scalar centered log-mgf is
+\[
+  \log\E e^{z(N_e(s)/s-a_e)}
+            =s a_e(e^{z/s}-1-z/s)
+            \leq 2a_e z^2/s\qquad(|z|\leq s/2).
+\]
+On $\one^\perp$ let $A_e=L^{-1/2}b_e b_e^\top L^{-1/2}$,
+so $\sum_e a_e A_e=I$ and
+$\max_e\|A_e\|\leq2/\lambda$, omitting zero-rate edges.
+The rank-one matrix log-mgf bound and optimization in
+Lemma~\ref{lem:matrix}, now with $s$ in place of $b$,
+give \eqref{eq:pois}. As before it also bounds the
+relative gap error by the Rayleigh principle.
+\end{proof}
+
+\begin{theorem}\label{thm:stopping}
+Let $0<\varepsilon\leq1/4$, $0<\delta\leq1/4$, and put
+$h=A\varepsilon^{-2}\log(2n/\delta)$ for a sufficiently
+large absolute constant $A$. The stopping rule
+\begin{equation}\label{eq:T}
+              T=\inf\{s\geq0:\gap(C(s))\geq h\}
+\end{equation}
+uses only observed counts, $n$, $\varepsilon$, and $\delta$.
+For every connected weighted graph, $T$ is finite almost
+surely and, with probability at least $1-\delta$, both
+$h/T$ and the naive estimator $\gap(C(T))/T$ approximate
+$\lambda$ within relative error $\varepsilon$. Moreover
+\[
+           c\,\frac{\log(2n/\delta)}{\varepsilon^2\lambda}
+             \leq \E T
+             \leq C\,\frac{\log(2n/\delta)}{\varepsilon^2\lambda}
+\]
+for absolute constants $c,C>0$.
+\end{theorem}
+
+\begin{proof}
+The count Laplacian is nondecreasing in Loewner order, hence
+so is its gap. It is a right-continuous step process with
+finitely many jumps on compact intervals. Each
+positive-rate edge has $N_e(s)/s\to a_e$ almost surely
+as $s\to\infty$. For fixed $n$, this implies
+$\gap(C(s))/s\to\lambda>0$ and therefore $T<\infty$
+almost surely.
+
+Set $s_\pm=(1\pm\varepsilon/2)h/\lambda$. If
+$T\leq s_-$, then $\gap(C(s_-))\geq h$, hence its
+relative error at $s_-$ is at least $\varepsilon/2$.
+If $T>s_+$, then $\gap(C(s_+))<h$, and the
+relative error at $s_+$ is at least $\varepsilon/3$.
+Applying \eqref{eq:pois} at just these two deterministic
+times, with $A$ sufficiently large, bounds the sum of
+the two failure probabilities by $\delta$. Thus
+\begin{equation}\label{eq:bracket}
+             s_-<T\leq s_+
+\end{equation}
+with probability at least $1-\delta$.
+Reciprocation proves the assertion for $h/T$.
+No uniform-in-time bound or optional stopping of a
+confidence inequality has been used.
+
+The last jump of $C$ has norm $2$ almost surely, because
+edge processes have no simultaneous arrivals almost surely.
+By the variational characterization of the gap, its
+overshoot satisfies $h\leq\gap(C(T))\leq h+2$.
+Take $A$ large enough also to have $h\geq8/\varepsilon$.
+On \eqref{eq:bracket},
+\[
+ 1-\varepsilon
+  \leq \frac{1}{1+\varepsilon/2}
+  \leq \frac{\gap(C(T))}{T\lambda}
+  \leq \frac{1+\varepsilon/4}{1-\varepsilon/2}
+  \leq1+\varepsilon,
+\]
+where the last inequality holds for $\varepsilon\leq1/4$.
+This proves the assertion for the naive estimator itself,
+as asked in \cite{Talk}.
+
+For $s\geq2h/\lambda$, the event $T>s$ implies
+$\gap(C(s))/s<\lambda/2$. Hence
+\eqref{eq:pois} bounds its probability by
+$2n e^{-s\lambda/64}$. Integrating this tail gives
+\[
+ \E T\leq 2h/\lambda+(128n/\lambda)e^{-h/32}
+                       \leq C h/\lambda.
+\]
+The lower bound follows from
+$\E T\geq(1-\delta)s_-$ by \eqref{eq:bracket}.
+\end{proof}
+
+\section{A lower bound for every stopping rule}\label{sec:lower}
+
+The preceding upper bound has the correct order even
+among arbitrary sequential estimators with the prescribed
+uniform confidence. We state this in a scale-normalized
+minimax form, which avoids attaching a single value of
+$\lambda$ to a heterogeneous graph class.
+
+\begin{theorem}\label{thm:minimax}
+Let $n\geq3$, $q>0$, $0<\varepsilon\leq1/16$ and
+$0<\delta\leq1/10$. Suppose a stopping rule and estimator
+are relatively $\varepsilon$-accurate with probability
+at least $1-\delta$ on every connected graph on $n$
+vertices. There exists a weighted star with gap
+$\lambda\in[q/2,q]$ on which their expected observation
+time is at least
+\[
+             \frac{c\log(n/\delta)}{\varepsilon^2 q}
+\]
+for an absolute constant $c>0$. This lower bound also holds
+for deterministic observation horizons if the procedure
+is restricted to them. Together with Theorem~\ref{thm:stopping}
+this gives the optimal universal order of observation time.
+\end{theorem}
+
+\begin{proof}
+Let $m=n-1$ and $d=8\varepsilon\leq1/2$.
+Under the null $P_0$ all star weights equal $q$;
+under alternative $P_i$, the $i$-th leaf edge has weight
+$(1-d)q$ and the others have weight $q$, for $1\leq i\leq m$.
+The null gap is $q$ (there is a nonzero leaf vector of sum
+zero and central coordinate zero). By \eqref{eq:starbound},
+the alternative gap is at least $(1-d)q$.
+To bound it above, use the vector with central coordinate
+zero, value one on leaf $i$, and value $-1/(m-1)$ on all
+other leaves. Its Rayleigh quotient is
+\[
+ q\frac{(1-d)+1/(m-1)}{1+1/(m-1)}
+         =q(1-d(m-1)/m)\leq q(1-4\varepsilon).
+\]
+So the relative $\varepsilon$-confidence bands of the
+null and all alternatives are disjoint, and all gaps
+are in $[q/2,q]$.
+
+At a deterministic observation horizon $s$, the likelihood
+ratio of $P_i$ relative to $P_0$ on the full data path is
+\[
+          L_i=e^{dqs}(1-d)^{N_i(s)}.
+\]
+In fact, conditional on edge counts, all event times have
+the same law under both measures. By the Poisson pgf,
+$\E_0 L_i=1$ and $\E_0L_i^2=e^{d^2qs}$.
+Distinct $L_i$ are independent under the null.
+For the mixture $\overline P=m^{-1}\sum_i P_i$,
+\begin{equation}\label{eq:chisq}
+ \chi^2(\overline P\|P_0)=\E_0
+       \left(\frac1m\sum_i L_i-1\right)^2
+       =\frac{e^{d^2qs}-1}{m}.
+\end{equation}
+Choose $s_0=(\log m)/(2d^2q)$. Then this divergence
+is $(\sqrt m-1)/m\leq1/4$, since
+$4(\sqrt m-1)\leq m$. Hence the total variation distance
+is at most $1/4$, by Cauchy--Schwarz. Randomized tests
+cannot increase this distance, as their independent random
+seed may be included in the data.
+
+Suppose the expected observation time is at most $s_0/10$
+under the null and every alternative. Under each law,
+the probability that the procedure has not stopped by $s_0$
+is at most $1/10$ by Markov's inequality. From the data
+up to $s_0$ construct a test using the estimator's output
+if it has stopped and an arbitrary output otherwise. The
+disjoint bands give a null/mixture test with both error
+probabilities at most $\delta+1/10\leq1/5$.
+This requires total variation at least $3/5$, contradicting
+\eqref{eq:chisq}. Thus one of these graphs has expected
+observation time at least $c\log n/(\varepsilon^2q)$.
+
+For the confidence dependence, consider just $P_0$ and
+$P_1$. If any expectation is infinite the desired conclusion
+holds. Otherwise the common stopping time $T$ is almost
+surely finite under both measures. The log-likelihood ratio
+of $P_0$ relative to $P_1$ on the stopped data is
+\[
+                  -dqT-N_1(T)\log(1-d).
+\]
+For this identity, on $\{T\leq k\}$ the stopped
+likelihood density follows from the deterministic-horizon
+density martingale and optional sampling at $T\wedge k$;
+take the increasing union over integers $k$. Independent
+algorithm randomization has the same law under both
+measures. The count compensator at $T\wedge k$, followed
+by monotone convergence, gives $\E_0N_1(T)=q\E_0T$.
+Consequently
+\[
+ \KL(P_0^T\|P_1^T)=q[-d-\log(1-d)]\E_0T
+                         \leq C q d^2 \E_0T.
+\]
+Here $P_i^T$ is the law of stopped observations including the
+random seed and stopping time. Data processing through the
+test determined by the accuracy bands gives
+\[
+ \KL(P_0^T\|P_1^T)
+ \geq (1-2\delta)\log\frac{1-\delta}{\delta}
+ \geq c\log(1/\delta)
+\]
+for $0<\delta\leq1/10$. This proves the further lower bound
+$c\log(1/\delta)/(\varepsilon^2q)$ under $P_0$.
+The maximum of the two lower bounds is at least half
+their sum; $\log m$ and $\log n$ are comparable for $n\geq3$.
+The graph attaining this maximum has gap between $q/2$ and $q$,
+which proves the theorem.
+\end{proof}
+
+\section*{Scope and consequences}
+
+For the all-pair interpretation of the normalized posterior,
+Theorem~\ref{thm:allpairs} gives unconditional relative
+concentration around its expectation and exact raw
+consistency conditions, resolving both specified questions
+of \cite{Aldous} in this marginal sense.
+Theorem~\ref{thm:debias} gives the sharp guarantee for the
+particular shift-corrected posterior draw, not for all
+estimators from the observations. The known-support star
+contrasts the two interpretations. Theorems~\ref{thm:stopping}
+and \ref{thm:minimax} concern the separate frequentist
+observation problem of \cite{Talk,AL}, and compare all
+uniformly accurate procedures in expected observation time.
+No optimal leading constant or time-simultaneous posterior
+statement is asserted.
+
+\section*{AI use declaration}
+Generative AI substantially contributed to the proof
+development, including the gamma and Poisson relative
+concentration arguments, posterior threshold and support
+examples, sequential lower bounds, literature checking,
+and manuscript drafting and revision. The manuscript is
+presented for ordinary mathematical assessment. No formal
+proof-assistant verification or external peer review has
+been obtained.
+
+\begin{thebibliography}{9}
+\bibitem{Aldous}
+D.~Aldous, Spectral gap of Bayesian graph Laplacian,
+\href{https://www.stat.berkeley.edu/~aldous/Research/OP/gap_ion.html}
+{author's open-problem page}.
+
+\bibitem{Talk}
+D.~Aldous, Some conceptual issues regarding networks,
+lecture slides (2015), pp.~19--21.
+\href{https://bpb-us-e1.wpmucdn.com/sites.mit.edu/dist/7/1272/files/2020/01/2015_Presentation_Aldous.pdf}
+{Lecture slides}.
+
+\bibitem{AL}
+D.~Aldous and X.~Li, A framework for imperfectly observed
+networks, \emph{J.~Stat.~Phys.} \textbf{173} (2018),
+1303--1320.
+\href{https://doi.org/10.1007/s10955-017-1838-3}
+{doi:10.1007/s10955-017-1838-3}.
+
+\bibitem{Erik}
+E.~Eriksson, Edge exchangeable graphs: connectedness,
+Gaussianity and completeness,
+\href{https://arxiv.org/abs/2501.09511v1}{arXiv:2501.09511v1}
+(2025); revised version~2 (2026).
+
+\bibitem{Tropp}
+J.~A.~Tropp, User-friendly tail bounds for sums of random
+matrices, \emph{Found.~Comput.~Math.} \textbf{12}
+(2012), 389--434.
+\href{https://arxiv.org/abs/1004.4389}{arXiv:1004.4389}.
+\end{thebibliography}
+\end{document}

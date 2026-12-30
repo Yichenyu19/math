@@ -1,0 +1,654 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Greedy}{\textup{\textsc{Greedy}}}
+\newcommand{\Clear}{\textup{\textsc{Clear}}}
+\newcommand{\wait}{\mathsf{wait}}
+\title[Poisson batch scheduling]{A two-class instability example and expected-average optimality for Poisson batch scheduling}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60K25, 90B36, 90C40}
+\keywords{Batch clearing, Poisson arrivals, subadditive service times, semi-Markov decision process, vanishing discount}
+\hypersetup{pdftitle={A two-class instability example and expected-average optimality for Poisson batch scheduling},pdfauthor={Zhen Wang}}
+\begin{document}
+\begin{abstract}
+We give an explicit two-class example with unit holding costs and
+strictly increasing, strictly subadditive service times in which
+the policy maximizing total batch holding rate divided by service
+time is unstable, although batch clearing has finite mean cost.
+Instability of the quotient-maximizing policy was previously
+reported by Aldous, Miyazawa and Rolski (2001), crediting
+J.~Tsitsiklis; the example here specifies the service function and
+the linear growth obstruction. Separately, for marked Poisson
+arrivals, finite positive measurable holding costs and monotone
+service times, we construct a stationary decision rule attaining
+the optimal expected average cost from the empty system when
+deliberate idling is allowed. It is defined by finite-action
+discounted value iteration and a vanishing-discount limit
+inequality. A lower bound for the residual-stage potential gives
+an expected cost bound at every physical horizon. This is an exact
+limit-based characterization, without a finite computational
+algorithm or a pathwise optimality claim.
+\end{abstract}
+\maketitle
+
+\section{Introduction and model}
+
+The batch-service model studied by Aldous, Miyazawa and Rolski
+\cite{AMR} consists of a single server, marked Poisson arrivals,
+and a deterministic service time $S(B)$ for a finite batch $B$.
+Subadditivity of service times reflects the possibility of
+combining work. The authors proved precise stability and moment
+criteria for the policy taking the entire waiting set as its next
+batch. Denote that policy by \Clear.
+
+In an early version of their paper, the authors proposed the
+alternative rule \Greedy, choosing a nonempty waiting subbatch
+$B$ maximizing $C(B)/S(B)$, where $C(B)$ is its total holding
+rate. They asked whether this rule was universally competitive.
+The published paper \cite[p.~632]{AMR}, however, explicitly
+credits John Tsitsiklis with an instability counterexample.
+Thus the general negative answer is already known. We give an
+explicit formula producing this instability even with unit rates,
+two classes underlying continuously distributed marks, and strict
+monotonicity and subadditivity. The example has an explicit
+positive overload rate for every tie-breaking convention.
+
+Aldous's subsequent problem \cite{Aldous} asks for an explicit
+universally competitive online algorithm. The word \emph{greedy}
+on that page denotes \Clear, not the quotient-maximizing rule
+above. Our second result concerns a precise expected-average
+formulation with idling permitted, and gives an optimal
+mathematical limit rule. It does not settle a finite-query or
+work-conserving interpretation of that later problem.
+
+\subsection*{The model}
+Jobs arrive according to a Poisson process of rate one
+with independent identically distributed marks $X$ in a standard
+Borel space $\mathcal X$.
+A nonempty finite batch has deterministic finite service time
+$S(B)>0$; put $S(\varnothing)=0$. We assume that $S$ is
+measurable and monotone under adding jobs. Subadditivity
+will be assumed for the example but is unnecessary for the
+second theorem. Job copies are counted with multiplicity.
+A service is nonpreemptive and all jobs in its batch complete
+at the service endpoint. Newly arriving jobs cannot join a batch
+already in service. The rate $c(x)$ charged to an unfinished
+job of type $x$ is finite, strictly positive and measurable;
+write $C(A)=\sum_{x\in A}c(x)$.
+Rates are charged from arrival until completion, including
+time spent in service.
+
+Let $U_\pi(t)$ be the unfinished set under a measurable
+nonanticipating policy $\pi$. Starting from empty, define
+\begin{equation}\label{eq:criterion}
+ F_\pi(T)=\E\int_0^T C(U_\pi(t))\,dt,\qquad
+ W_\pi=\limsup_{T\to\infty}\frac{F_\pi(T)}{T}.
+\end{equation}
+Unless otherwise specified, deliberate waiting with a nonempty
+backlog is permitted, and policies can use independent
+randomization. The comparator is
+$W_*=\inf_\pi W_\pi$ in this same class.
+
+\section{A strict two-class example}
+
+\begin{theorem}\label{thm:counter}
+There are rate-one Poisson arrivals with marks uniform on
+$[0,1]$, unit holding costs and strictly monotone, strictly
+subadditive positive service times such that:
+\begin{enumerate}
+\item Under \Greedy, for every tie-breaking convention, the
+unfinished population grows at least linearly almost surely;
+the average cost is infinite both almost surely and in expectation.
+\item Under \Clear, the system has a regenerative stationary law
+with finite mean cost, and $W_{\Clear}<\infty$ from empty.
+\end{enumerate}
+Thus the quotient-maximizing rule has infinite competitive ratio
+on this instance.
+\end{theorem}
+
+\begin{proof}
+Partition the mark space into a class $H$ of measure $9/10$
+and a class $L$ of measure $1/10$. For a batch with $n$ jobs
+in $H$ and $m$ jobs in $L$, define
+\begin{equation}\label{eq:S}
+ S(n,m)=\max\{0.8n,3m\}+0.01n+0.9m+
+                0.01(1-e^{-(n+m)}).
+\end{equation}
+This formula also gives $S(0,0)=0$. All decimals are exact.
+The positive linear terms make the function strictly increasing
+on adding any job. The maximum term is subadditive under
+addition of the two counts. For integers $a,b>0$,
+\[
+ (1-e^{-a})+(1-e^{-b})-(1-e^{-(a+b)})
+             =(1-e^{-a})(1-e^{-b})>0.
+\]
+Consequently addition of two nonempty batches yields strict
+subadditivity.
+
+For $n,m\geq1$ we have
+$S(n,m)\geq S(n,0)+0.9m$ and
+$S(n,0)/n\leq0.82<0.9$. Therefore
+\begin{equation}\label{eq:mixed}
+ \frac{n+m}{S(n,m)}
+ \leq \frac{n+m}{S(n,0)+0.9m}
+ < \frac{n}{S(n,0)}.
+\end{equation}
+The pure $H$ portion of the same batch strictly beats the
+mixed batch. Thus every batch chosen by \Greedy\ is
+monochromatic, regardless of ties among pure batches.
+
+Assign workload $0.81$ to each class-$H$ job and $3.9$ to
+each class-$L$ job. For a monochromatic batch, its duration
+in \eqref{eq:S} is at least the sum of these workloads.
+Let $R(t)$ be the sum of workloads of arriving jobs by time
+$t$. By the marked Poisson strong law,
+\[
+ \frac{R(t)}{t}\ \longrightarrow\
+        0.9(0.81)+0.1(3.9)=1.119
+ \qquad\text{almost surely}.
+\]
+Completed jobs under \Greedy\ have total workload at most
+$t$, since their batches' total service time is at most $t$.
+Hence, writing $Q(t)$ for the number of unfinished jobs,
+\[
+ Q(t)\geq\frac{R(t)-t}{3.9},\qquad
+ \liminf_{t\to\infty}\frac{Q(t)}{t}
+           \geq\frac{0.119}{3.9}>0
+ \quad\text{almost surely}.
+\]
+In particular $T^{-1}\int_0^T Q(t)\,dt\to\infty$ almost
+surely. Also $\E R(t)=1.119t$, so the expected time-average
+cost is at least $0.119T/(2\cdot3.9)$ and diverges.
+
+For \Clear, write $N_H(t),N_L(t)$ for arrival counts.
+The same strong law gives
+\[
+ \frac{S(N_H(t),N_L(t))}{t}
+       \longrightarrow
+ \max\{0.8(0.9),3(0.1)\}+0.01(0.9)+0.9(0.1)
+       =0.819.
+\]
+The ratio is bounded above by a fixed constant times the
+total arrival count divided by $t$, which for $t\geq1$
+is uniformly integrable by the Poisson second-moment formula.
+Thus the convergence holds also in expectation, and the
+congestion intensity in \cite[Theorem~3.1]{AMR} is
+$\rho=0.819<1$. Singleton service times are bounded and
+$c\equiv1$. That theorem and \cite[Corollaries~4.1 and
+4.2]{AMR} give a regenerative stationary law and finite
+stationary mean cost.
+
+For clarity, the stationary statement also yields a finite
+expected average from empty in this example. Take regenerative
+cycles starting when the system becomes empty, including the
+initial wait for the next arrival. The cycle lengths have
+finite positive mean; by the regenerative stationary-cost
+formula, the total holding cost $Z$ of one cycle is integrable.
+The cycle pairs of length and reward are independent and
+identically distributed by the strong Markov property.
+At most $N(T)+1$ cycles can begin by time $T$, where $N(T)$
+counts arrivals. The event that a cycle has begun by $T$
+is measurable with respect to the preceding cycles and
+is independent of its complete reward. Thus
+$F_{\Clear}(T)\leq (T+1)\E Z$. The renewal-reward theorem
+also gives a finite almost-sure time average. This proves
+both statements.
+\end{proof}
+
+\section{The expected-average problem with waiting}
+
+We now drop the subadditivity assumption but retain the
+monotonicity and positivity of service times. Assume $W_*<\infty$.
+The cost criterion is \eqref{eq:criterion} and the system
+starts empty. We will prove the following result.
+
+\begin{theorem}\label{thm:opt}
+Under the assumptions above, there exists a Borel deterministic
+decision rule $\pi^*$ which chooses either immediate service of
+a nonempty subbatch, or waiting until the next arrival. It attains
+\[
+       \lim_{T\to\infty}\frac{F_{\pi^*}(T)}{T}=W_*.
+\]
+In fact, with $\mu=\E c(X)$ one has $0<\mu<\infty$,
+$0<W_*<\infty$, and the rule constructed below satisfies
+\begin{equation}\label{eq:bound}
+ F_{\pi^*}(T)\leq W_*T+
+       \max\left\{W_*,\frac{W_*^2}{2\mu}\right\}
+       \qquad(T\geq0).
+\end{equation}
+The rule is specified by monotone discounted value iteration,
+one sequence of discount rates, and a pointwise limit inferior.
+\end{theorem}
+
+This is a semi-Markov decision problem. The classical literature
+distinguishes physical-time expected averages from ratios formed
+at successive jump epochs; see \cite{Ross,Jas}. The latter
+reference uses uniform mean-duration bounds and geometric
+recurrence hypotheses. Discounted dynamic programming and
+average-cost inequalities are standard. The particular issues here are unbounded stage
+lengths and costs, possibly infinite relative values at some
+states, arbitrary measurable type-dependent service times, and
+idle decisions. We address these directly.
+
+\begin{lemma}\label{lem:positive}
+If $W_*<\infty$, then $0<\mu<\infty$ and $W_*>0$.
+\end{lemma}
+\begin{proof}
+Some policy has finite $W_\pi$, which implies finite $F_\pi(T)$
+for every finite $T$ since $F_\pi$ is nondecreasing.
+If $\mu=\infty$ and a first service ever begins with positive
+probability, there exist deterministic $T_0<\infty$, $\delta>0$
+such that with positive probability the service begins by $T_0$
+and lasts at least $\delta$. This event is known at the start.
+Future marked Poisson arrivals are independent of the history
+there. Arrivals during the first $\delta/2$ of that service
+remain unfinished for at least $\delta/2$ before its first
+$\delta$ units expire, and so have infinite expected accumulated
+cost by $T_0+\delta$, a contradiction. If no service ever
+begins almost surely, retaining the arrivals likewise gives
+infinite expected accumulated cost. Thus $\mu<\infty$, and
+positivity follows from $c>0$.
+
+By monotonicity, each job of type $x$ spends at least
+$S(\{x\})>0$ time unfinished after its arrival (if never
+completed, its sojourn is infinite). Campbell's formula gives
+\[
+ F_\pi(T)\geq
+ \int_0^T \E\!\left[c(X)\min\{S(\{X\}),T-u\}\right]du.
+\]
+Restrict the integral to $u\leq T/2$ and let $T$ increase.
+Monotone convergence gives a uniform strictly positive lower
+bound on every $W_\pi$ and hence on $W_*$.
+\end{proof}
+
+\subsection*{Discounted dynamic programming}
+
+At a free server, the state is a finite list $A$ of available
+marks, with jobs labelled by their relative arrival order.
+Use the countable disjoint union of finite products of
+$\mathcal X$ as the state space. The set of subset choices
+is finite at each $A$; repeated marks are allowed. Age is not
+needed for future incremental cost, because the holding rate
+of each job is constant. Let $\lambda>0$ denote the discount
+rate, not the arrival intensity.
+
+There are two forms of elementary action $a$: start a nonempty
+$B\subseteq A$ immediately, or $\wait$ until the next arrival.
+The stage duration $D$ is $d=S(B)$ in the former case and
+exponential of mean one in the latter. The next free-server
+state $A'$ comprises the unserved part of $A$ plus arrivals
+during $d$, or $A$ plus one new mark for $\wait$.
+Let $G_\lambda(A,a)$ be the expected discounted holding cost
+during that stage, with discount clock zero at its start.
+Explicitly,
+\begin{align}
+ G_\lambda(A,B)&=
+ C(A)\int_0^d e^{-\lambda v}\,dv
+       +\mu\int_0^d v e^{-\lambda v}\,dv,\label{eq:gb}\\
+ G_\lambda(A,\wait)&=\frac{C(A)}{1+\lambda}.\label{eq:gw}
+\end{align}
+For a service stage, every job initially present, including
+the chosen batch, is unfinished until its endpoint; arriving
+jobs incur cost without service during the stage. This explains
+the appearance of $C(A)$ rather than $C(A\setminus B)$.
+
+Define $V_{\lambda,0}(A)=0$ and successively
+\begin{equation}\label{eq:iter}
+ V_{\lambda,k+1}(A)=
+ \min_a\{G_\lambda(A,a)+
+              \E[e^{-\lambda D}V_{\lambda,k}(A')]\}.
+\end{equation}
+Both the duration and state-transition kernel are measurable:
+for each list length, the subset labels are finite, and the
+service transition is obtained by a Poisson number of independent
+marks over the specified measurable length. The wait transition
+uses one independent mark. The functions are Borel and increase
+in $k$ by nonnegativity. Let
+$V_\lambda(A)=\lim_{k\to\infty}V_{\lambda,k}(A)$.
+Monotone convergence and the finiteness of the choice set
+at each state give
+\begin{equation}\label{eq:discBE}
+ V_\lambda(A)=\min_a\{G_\lambda(A,a)+
+              \E[e^{-\lambda D}V_\lambda(A')]\}.
+\end{equation}
+We permit the value $+\infty$.
+
+\begin{lemma}\label{lem:discount}
+$V_\lambda(A)$ equals the infimum of the total expected
+discounted holding cost over all online policies from free-server
+state $A$, including arbitrary deliberate waiting durations.
+A minimizing elementary-action rule exists on the finite-value
+states.
+\end{lemma}
+\begin{proof}
+Consider an arbitrary policy. At a free-server episode,
+conditional on the past and its independent random source,
+on the path with no next arrival the planned first service
+would begin after $w\in[0,\infty]$, with a chosen nonempty
+batch $B$ if $w<\infty$. The policy might change its
+decision upon an arrival. Until the first arrival or that
+service start it obtains no further observation. Count a
+decision episode as ending at the first arrival if it
+occurs earlier than $w$, and otherwise at the completion of
+the begun service. The future arrival process at time $w$
+on the latter branch is independent and fresh. If initially
+$A=\varnothing$, there is no possible immediate service and
+$w=\infty$.
+
+For a nonnegative continuation function $v(A')$, the expected
+discounted cost and discounted continuation value of this episode
+are
+\begin{align*}
+ &(1-e^{-(1+\lambda)w})\,
+       \frac{C(A)+\E v(A+X)}{1+\lambda}\\
+ &\hspace{1cm}
+  +e^{-(1+\lambda)w}
+       \{G_\lambda(A,B)+\E[e^{-\lambda S(B)}v(A')]\}.
+\end{align*}
+Here $A+X$ denotes the addition of one new mark; if $w=\infty$
+only the first term is used, and if $w=0$ only the second.
+This formula follows from integrating the exponential
+waiting density and from independence of arrivals after a
+silent time interval. The two displayed action expressions
+are precisely those for waiting until an arrival and for
+immediate service. A mixture cannot improve their minimum.
+Conditional randomization does not change this conclusion.
+
+Induct on the number of episodes using $v=V_{\lambda,k}$.
+It follows that $V_{\lambda,k+1}$ is no larger than the
+expected discounted cost of any policy, from any history having
+the same free state, because the conditional bound on continuation
+holds irrespective of age, previous choices, or time. Taking
+the increasing limit proves one direction.
+
+Conversely, take the first minimizing elementary action in
+\eqref{eq:discBE}, with arbitrary actions at states of infinite
+value. This is a Borel rule by finiteness of the action labels
+for each list length. At a finite-value state the conditional
+discounted next value is integrable and the next state has
+finite value almost surely. Iterating the equality for $k$ stages
+and dropping the nonnegative discounted terminal value bounds
+their expected discounted cost by $V_\lambda(A)$. No infinitely
+many elementary stages can occur in finite time: every wait
+stage ends at an arrival, while every service stage removes
+at least one job. Thus the accrued stage costs increase to
+the entire discounted cost. Monotone convergence completes
+the proof, including the infinite-value case by the first
+direction.
+\end{proof}
+
+\begin{lemma}\label{lem:mono}
+If $A_0$ is a sublist of $A$, then
+$V_\lambda(A_0)\leq V_\lambda(A)$.
+\end{lemma}
+\begin{proof}
+Simulate a policy from $A$ with the same future arrival
+times and marks while starting the real system with $A_0$.
+The extra initial jobs are kept only in the simulation.
+For each simulated batch, serve its real-job subset at
+the simulated start time. Its duration cannot exceed the
+simulated duration by monotonicity. If the real subset is
+empty, idle; if it finishes earlier, wait until the simulated
+completion. All simulated arrival times and scheduling
+decisions remain on their original clock. The simulation is
+online, as it uses only known and simulated jobs and arrivals
+observed so far. Each real job finishes no later than its
+simulated counterpart, and fictitious costs are omitted.
+Taking the infimum and using Lemma~\ref{lem:discount} gives
+the assertion. This step uses permission to idle with
+nonempty backlog.
+\end{proof}
+
+\section{The limit rule}
+
+For any policy from empty, Tonelli's theorem gives the Abel identity
+\[
+ \E\int_0^\infty e^{-\lambda t}C(U_\pi(t))\,dt
+      =\lambda\int_0^\infty e^{-\lambda t}F_\pi(t)\,dt.
+\]
+If $W_\pi<\infty$, the right side is finite for each
+$\lambda>0$ and its product by $\lambda$ has limit superior at
+most $W_\pi$ as $\lambda\downarrow0$. Infimizing over policies
+with finite expected average, Lemma~\ref{lem:discount} yields
+\begin{equation}\label{eq:abel}
+ V_\lambda(\varnothing)<\infty,\qquad
+ \limsup_{\lambda\downarrow0}\lambda V_\lambda(\varnothing)
+       \leq W_*.
+\end{equation}
+
+Define
+\[
+ g=\liminf_{n\to\infty} V_{1/n}(\varnothing)/n.
+\]
+Choose increasing integers $n_j$ with
+$n_j^{-1}V_{1/n_j}(\varnothing)\to g$.
+For example, take successively the first later index
+with value within $1/j$ of the limit inferior.
+Write $\lambda_j=1/n_j$, and define
+\begin{equation}\label{eq:h}
+ h(A)=\liminf_{j\to\infty}
+    [V_{\lambda_j}(A)-V_{\lambda_j}(\varnothing)].
+\end{equation}
+By Lemma~\ref{lem:mono}, $h$ is nonnegative; it is
+Borel, possibly extended-valued, and $h(\varnothing)=0$.
+Also $0\leq g\leq W_*$ by \eqref{eq:abel}.
+Let $G(A,a)$ denote the expected undiscounted stage cost;
+it is the limit of $G_\lambda(A,a)$, finite by
+\eqref{eq:gb}--\eqref{eq:gw}.
+
+Subtract $V_{\lambda_j}(\varnothing)$ from
+\eqref{eq:discBE}. For each fixed action,
+\[
+ (1-\E e^{-\lambda_j D})V_{\lambda_j}(\varnothing)
+       \longrightarrow g\,\E D
+\]
+by dominated convergence, since $D$ has finite mean.
+For the expectation of the discounted difference, nonnegativity
+and Fatou's lemma give
+\[
+ \liminf_j \E\!\left[e^{-\lambda_jD}
+    (V_{\lambda_j}(A')-V_{\lambda_j}(\varnothing))\right]
+    \geq \E h(A').
+\]
+There are finitely many decisions at a given state, so a
+limit inferior commutes with their minimum. We obtain
+\begin{equation}\label{eq:ACOI}
+ h(A)\ \geq\
+ \min_a\{G(A,a)-g\,\E D+\E h(A')\}.
+\end{equation}
+Define $\pi^*$ to take the first minimizing action of
+\eqref{eq:ACOI} at finite-$h$ states (arbitrary otherwise).
+This is Borel and uses only the functions determined by
+the discounted iteration and \eqref{eq:h}. At a finite-$h$
+state every term other than $\E h(A')$ is finite; the chosen
+action has $\E h(A')<\infty$ and next state has finite $h$
+almost surely. From empty, all reached decision states have
+this property.
+
+\section{Control at physical time horizons}
+
+The average-cost inequality is at free-server decision epochs.
+It cannot by itself be used to discard the last incomplete
+service at a fixed physical time. We supply the required
+uniform lower bound on the residual potential.
+
+Let $L(t)=\int_0^t C(U_{\pi^*}(v))\,dv$ and denote the
+successive decision times by $0=\sigma_0<\sigma_1<\cdots$.
+The strict increase and divergence of these times follow from
+positive durations and the non-explosion argument in
+Lemma~\ref{lem:discount}. Let $A_i$ be the state at
+$\sigma_i$ and write $D_i=\sigma_{i+1}-\sigma_i$.
+At a decision before choosing its action, define the potential
+$H_{\sigma_i}=h(A_i)$. For $\sigma_i<t<\sigma_{i+1}$, define
+\begin{equation}\label{eq:potential}
+ H_t=\E\!\left[
+ L(\sigma_{i+1})-L(t)-g(\sigma_{i+1}-t)+h(A_{i+1})
+ \,\middle|\,\mathcal F_t\right],
+\end{equation}
+with the chosen action known. At the instant just after choosing
+the action, this same formula gives a value no greater than
+$h(A_i)$ by \eqref{eq:ACOI}. At the end of the stage, its
+continuation potential is exactly $h(A_{i+1})$.
+
+First note the required finite-stage integrability.
+For a service of deterministic length $d$,
+$G(A_i,a)\geq\mu d^2/2$, because marked arrivals during this
+interval remain unfinished until its end. For a wait stage,
+$\E D_i=1$ and $G(A_i,a)\geq0$. Set
+\[
+             K=\max\{g,g^2/(2\mu)\}.
+\]
+From \eqref{eq:ACOI} it follows, conditionally on a decision
+state, that
+\begin{equation}\label{eq:hint}
+ \E[h(A_{i+1})\mid\mathcal F_{\sigma_i}]
+        \leq h(A_i)+K.
+\end{equation}
+For a service this uses
+$gd-\mu d^2/2\leq g^2/(2\mu)$; for a wait use $g$.
+Induction gives $\E h(A_i)\leq iK$. A service duration $d$
+also satisfies $\mu d^2/2-gd\leq h(A_i)$ and hence
+\[
+        d\leq 2g/\mu+\sqrt{2h(A_i)/\mu}.
+\]
+For wait stages the conditional expected duration is one.
+This proves $\E D_i<\infty$ for each fixed $i$. Moreover
+\eqref{eq:ACOI} gives
+$G(A_i,a)\leq h(A_i)+g\,\E[D_i\mid\mathcal F_{\sigma_i}]$,
+so each stage's actual cost is integrable. In particular
+\eqref{eq:potential} is an ordinary conditional expectation
+for each fixed stage.
+
+The potential has a uniform lower bound. In an ongoing service
+whose remaining time is the known number $r$, the future arrivals
+alone have expected remaining cost $\mu r^2/2$. Current
+unfinished cost and $h(A_{i+1})$ are nonnegative, so
+\[
+              H_t\geq \mu r^2/2-gr\geq -K.
+\]
+In an ongoing wait the residual length has mean one by
+memorylessness, hence $H_t\geq-g\geq-K$. The same lower
+bound holds at decisions where $h\geq0$.
+
+Within each stage $L(t)-gt+H_t$ is the conditional
+expectation of the total cost minus $g$ times elapsed time
+and terminal $h$ at the next decision. It is therefore
+a martingale during that stage, with a nonpositive change
+when a new action is chosen. More precisely, for any fixed
+$T$, stop first at $T\wedge\sigma_n$. On each of the at most
+$n$ stages begun before this time, conditional optional
+sampling of the integrable terminal-payoff martingale
+gives a nonpositive expected increment, including its initial
+decision jump. If the stopping time equals a decision epoch,
+use the value $h(A_i)$ before a new action; in an incomplete
+stage use \eqref{eq:potential}. Summing the finitely many
+increments from $h(\varnothing)=0$ gives
+\[
+ \E[L(T\wedge\sigma_n)-g(T\wedge\sigma_n)
+                         +H_{T\wedge\sigma_n}]\leq0 .
+\]
+All terms at this stopped horizon are integrable by the
+finite-stage estimates. The random variables inside the
+expectation are bounded below by $-gT-K$.
+Since $\sigma_n\to\infty$ almost surely, Fatou's lemma
+and the uniform residual bound imply
+\begin{equation}\label{eq:linear}
+             F_{\pi^*}(T)\leq gT+K.
+\end{equation}
+Thus $W_*\leq W_{\pi^*}\leq g\leq W_*$, and $g=W_*$.
+This already proves expected average optimality in the
+limit-superior sense and the asserted bound \eqref{eq:bound}.
+
+For completeness, the actual expected time-average limit exists.
+By \eqref{eq:linear} and the Abel identity,
+\[
+ \lambda V_\lambda(\varnothing)\leq
+ \lambda^2\int_0^\infty e^{-\lambda t}F_{\pi^*}(t)\,dt
+       \leq g+K\lambda .
+\]
+The definition of $g$ gives convergence
+$\lambda V_\lambda(\varnothing)\to g$ along $\lambda=1/n$.
+Since $V_\lambda(\varnothing)$ is nonincreasing in $\lambda$,
+sandwiching an arbitrary $\lambda$ between successive reciprocals
+gives the same limit for all $\lambda\downarrow0$.
+
+Suppose, towards a contradiction, that for some
+$0<\epsilon<g$ and $T_j\to\infty$ one has
+$F_{\pi^*}(T_j)\leq(g-\epsilon)T_j$. By monotonicity of
+$F_{\pi^*}$, choose $\delta\in(0,1)$ sufficiently small
+that throughout $[(1-\delta)T_j,T_j]$ we have
+$F_{\pi^*}(t)\leq(g-\epsilon/2)t$. Use \eqref{eq:linear}
+elsewhere and set $\lambda=1/T_j$ in the preceding Abel bound.
+This gives
+\[
+ \lambda V_\lambda(\varnothing)\leq
+     g+K/T_j-\frac{\epsilon}{2}\int_{1-\delta}^1 ve^{-v}\,dv,
+\]
+contradicting its limit $g$. Consequently
+$F_{\pi^*}(T)/T\to g=W_*$, and
+Theorem~\ref{thm:opt} is proved.
+
+\section*{Scope of the results}
+
+The instability example is valid without deliberate idling,
+and is independent of the expected-average result. The latter
+is a Borel limit-oracle rule in the idling-permitted model,
+compared with all measurable online policies in precisely that
+model. It depends only on the input functions and mark law
+through the specified integrations and limits; it need not
+terminate in a finite number of oracle calls. No invariant law
+for $\pi^*$, almost-sure optimal time average, individual
+no-starvation guarantee, or solution in the strict no-idling
+model is asserted. These distinctions matter for interpreting
+the broader scheduling question in \cite{Aldous}. If a stationary
+comparator on this finite-backlog model has finite stationary mean
+cost, the coupling of Lemma~\ref{lem:mono} can simulate it from
+empty, treating its initial jobs as fictitious and waiting through
+any initial residual service. This bounds the expected cost from
+empty by the comparator's stationary cost rate times $T$; it does
+not furnish a stationary law for the constructed rule.
+
+\newpage
+\section*{AI use declaration}
+Generative AI substantially contributed to the construction and
+analysis of the two-class example, the dynamic-programming
+argument and residual-time estimate, literature checking, and
+manuscript drafting and revision. The proofs are presented
+for ordinary mathematical assessment. No formal proof-assistant
+verification or external peer review has been obtained.
+
+\begin{thebibliography}{9}
+\bibitem{AMR}
+D.~Aldous, M.~Miyazawa, and T.~Rolski,
+On the stability of a batch clearing system with Poisson
+arrivals and subadditive service times,
+\emph{J.~Appl.~Probab.} \textbf{38} (2001), 621--634.
+\href{https://doi.org/10.1239/jap/1005091027}
+{doi:10.1239/jap/1005091027}.
+
+\bibitem{Aldous}
+D.~Aldous, Bacon and eggs: task scheduling into batches,
+open problem posted March 2009.
+\href{https://www.stat.berkeley.edu/~aldous/Research/OP/bacon.html}
+{Author's problem page}.
+
+\bibitem{Jas}
+A.~Ja\'skiewicz, On the equivalence of two expected average cost
+criteria for semi-Markov control processes, author preprint,
+\href{https://arxiv.org/abs/1309.4928}{arXiv:1309.4928}, 2013.
+
+\bibitem{Ross}
+S.~M.~Ross, Average cost semi-Markov decision processes,
+\emph{J.~Appl.~Probab.} \textbf{7} (1970), 649--656.
+\href{https://doi.org/10.2307/3211944}{doi:10.2307/3211944}.
+\end{thebibliography}
+\end{document}

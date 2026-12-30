@@ -1,0 +1,414 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdftitle={Sharp-order concentration for edge-connectivity and simultaneous Poisson count thresholds},pdfauthor={Zhen Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\title[Concentration of Poisson cut hitting times]{Sharp-order concentration for edge-connectivity and simultaneous Poisson count thresholds}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60E15, 60G55, 05C40}
+\keywords{Poisson multigraph, edge-connectivity, hitting time, concentration, pivotal deletion, count threshold}
+\begin{document}
+\begin{abstract}
+For an arbitrary finite connected graph, let independent Poisson processes add parallel copies of its edges at arbitrary positive rates. We prove that the first time $T_k$ at which the observed multigraph is $k$-edge-connected satisfies $\sd(T_k)/\E T_k\le 6/\sqrt{k}$, uniformly over graphs and rates. This establishes the sharp order of the concentration conjectured by Aldous in 2016: a single-edge graph has exactly the relative standard deviation $1/\sqrt{k}$. More generally, simultaneous integer count thresholds satisfy explicit median tail bounds, with a uniform asymptotic upper constant $\pi/\sqrt{3}$ in the relative standard deviation. The key is a one-sided product inequality controlling pivotal deletions; every pivotal deletion of a successful configuration belongs to a tight constraint containing at least $k$ pivotal copies. A smoothed version gives the same universal concentration order for simultaneous real nonnegative linear count thresholds, expressed in terms of threshold size relative to the largest coefficient. We also identify the fixed-family Gaussian maximum limit.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}
+
+Let $G=(V,E)$ be a finite connected graph with at least two vertices and strictly positive edge rates $(w_e)_{e\in E}$. For $e\in E$, let $N_e(t)$ be independent rate-$w_e$ Poisson counting processes starting at zero. At time $t$, retain $N_e(t)$ parallel copies of edge $e$. This is the observed multigraph process of Aldous \cite[Section 1.3]{aldous}; copies are distinct edges even if their endpoints coincide. In \cite[Proposition 1.4]{aldous}, Aldous established a graph-independent relative standard deviation bound $1/\sqrt{k}$ for the first time when $k$ edge-disjoint spanning trees are present, and conjectured a comparable concentration statement for the first time of $k$-edge-connectivity.
+
+We consider a finite nonempty index set $E$, positive rates $w_e$, a finite nonempty family $\mathcal C$ of nonempty subsets of $E$, and integer thresholds $b_C\ge k$ for $C\in\mathcal C$, where $k\ge1$ is an integer. Define
+\begin{equation}\label{eq:T}
+ T=\inf\left\{t\ge0:\ \sum_{e\in C}N_e(t)\ge b_C
+                       \text{ for every }C\in\mathcal C\right\}.
+\end{equation}
+The graph problem is the special case $\mathcal C=\{\delta(S):\varnothing\ne S\subsetneq V\}$ with $b_C=k$, where $\delta(S)$ consists of the available edge types crossing the cut.
+
+\begin{theorem}\label{thm:integer}
+The stopping time \eqref{eq:T} has a unique median $m>0$. For $u\ge0$ and $0\le v\le1$,
+\begin{align}
+ \PP(T>(1+u)m)&\le \frac{1}{1+(1+u)^{\sqrt{k}}},\label{eq:right}\\
+ \PP(T<(1-v)m)&\le
+       \frac{(1-v)^{\sqrt{k}}}{1+(1-v)^{\sqrt{k}}}.\label{eq:left}
+\end{align}
+In particular,
+\begin{equation}\label{eq:cv}
+ \frac{\sd(T)}{\E T}\le \min\left(1,\frac{6}{\sqrt{k}}\right).
+\end{equation}
+If the index set, rates, family and thresholds are all allowed to depend on $k$, then
+\begin{equation}\label{eq:limsup}
+ \limsup_{k\to\infty}\ \sup_{E,w,\mathcal C,(b_C\ge k)}
+ \frac{\sqrt{k}\,\sd(T)}{\E T}\le \frac{\pi}{\sqrt{3}}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}\label{cor:graph}
+For the observed multigraph process on every finite connected graph with at least two vertices, the first $k$-edge-connectivity time satisfies \eqref{eq:right}--\eqref{eq:limsup}. The relative standard deviation bound \eqref{eq:cv} also holds for the number of arrivals in the corresponding discrete-time model, in which edges arrive independently with probabilities proportional to their rates. The order $k^{-1/2}$ cannot be improved uniformly in continuous time.
+\end{corollary}
+
+This gives an affirmative answer to the concentration-order question in \cite[Section 1.3, p.~929, following (1.16)]{aldous}. We do not assert that the optimal graph-uniform constant is $1$. Our method differs from the spanning-tree coupling in \cite{aldous}, and works when constraints overlap without restriction. It uses a delete-one-point rather than an add-one-point gradient. Functional product isoperimetry and associated sharp-threshold arguments originate in the discrete work of Talagrand \cite{talagrand}, Bobkov and G\"otze \cite{bobkovgotze}, and the Poisson-space work of Houdr\'e and Privault \cite{houdreprivault}. In particular, the latter treat intensity differentiation and addition-gradient bounds. The graph-reliability literature (see Krivelevich, Sudakov and Vu \cite{ksv} and the references therein) studies ordinary connectivity after independent Bernoulli retention of edges of a highly edge-connected base graph. Here the parameter $k$ is instead the target edge-connectivity of the observed multigraph, with unrestricted edge rates and repeated arrivals. Below we give the short deletion inequality needed for our argument, and use the combinatorial fact that each nonempty inner boundary has a large number of pivotal deletions.
+
+The method extends beyond integer unit-coefficient constraints. For a finite nonempty collection of nonnegative vectors $(a_{C,e}:e\in E)$, none identically zero, and positive real thresholds $b_C$, let
+\begin{equation}\label{eq:Tweighted}
+ T=\inf\left\{t\ge0:\sum_e a_{C,e}N_e(t)\ge b_C
+                        \text{ for every }C\right\},\qquad
+ \kappa=\min_C\frac{b_C}{\max_e a_{C,e}}.
+\end{equation}
+\begin{theorem}\label{thm:weighted}
+There exists an absolute constant $C_0$ such that, for all the families in \eqref{eq:Tweighted},
+\[
+ \frac{\sd(T)}{\E T}\le \min\left(1,\frac{C_0}{\sqrt{\kappa}}\right).
+\]
+In particular the constant does not depend on the number of constraints or the index set. The order $\kappa^{-1/2}$ is optimal as $\kappa\to\infty$.
+\end{theorem}
+A fixed-family limit in Section~\ref{sec:fixed} gives a second description of the fluctuation size. A real-weighted LP-dual application, with an explicit threshold margin, is given in Section~\ref{sec:flow}.
+
+\section{A one-sided product inequality}
+
+Let $J(a)=a(1-a)$ for $a\in[0,1]$. For a coordinatewise increasing function $f:\{0,1\}^M\to[0,1]$ write
+\[
+ D_i^-f(x)=f(x)-f(x^{i=0}),
+\]
+where $x^{i=0}$ is $x$ with coordinate $i$ set to zero.
+
+\begin{lemma}\label{lem:bern}
+Under an arbitrary product of Bernoulli laws (the coordinate probabilities need not agree),
+\begin{equation}\label{eq:bern}
+ J(\E f)\le \E\sqrt{J(f)^2+\sum_i (D_i^-f)^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For a single Bernoulli variable of parameter $p$, write $a=f(0)\le b=f(1)$ and $d=b-a$. A direct expansion gives
+\[
+ J((1-p)a+pb)=(1-p)J(a)+pJ(b)+p(1-p)d^2.
+\]
+We have $J(b)+(1-p)d^2\le\sqrt{J(b)^2+d^2}$: after squaring it suffices, when $d>0$, to use
+\[
+ 2(1-p)J(b)+(1-p)^2d^2
+ \le 2b(1-b)+b^2\le1.
+\]
+This proves the one-coordinate case, including $p=0,1$.
+
+Split the variables into a block $x$ and a block $y$, and let $g(x)=\E_y f(x,y)$. The block forms of the inequality give a bound for $J(\E_x g)$ by the mean of the Euclidean norm with first coordinate $J(g(x))$ and remaining coordinates $D_i^-g(x)$, $i$ in the $x$-block. At each fixed $x$,
+\[
+ J(g(x))\le \E_y\sqrt{J(f(x,y))^2+
+                        \sum_{j\text{ in }y}(D_j^-f(x,y))^2},
+ \quad D_i^-g(x)=\E_y D_i^-f(x,y).
+\]
+Substitute the bound for the nonnegative first coordinate and apply the Euclidean triangle inequality to the expectation in $y$. The resulting norm is exactly the one on the right of \eqref{eq:bern}. Averaging in $x$ proves the block induction and hence the lemma.
+\end{proof}
+
+For a count vector $n\in\N_0^E$ write $\mathbf 1_e$ for the coordinate unit vector and set
+\[
+ D_e f(n)=
+ \begin{cases}
+ f(n)-f(n-\mathbf 1_e),& n_e\ge1,\\
+ 0,&n_e=0 .
+ \end{cases}
+\]
+\begin{lemma}\label{lem:pois}
+For independent Poisson counts $N_e$ of arbitrary finite means and any increasing $f:\N_0^E\to[0,1]$,
+\begin{equation}\label{eq:poisson}
+ J(\E f(N))\le \E\sqrt{J(f(N))^2+\sum_e N_e (D_e f(N))^2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Approximate a Poisson variable of mean $\lambda_e$ by a sum of $M$ independent Bernoulli variables of probability $\lambda_e/M$, independently over $e$. For a present Bernoulli slot the deletion derivative of the lifted function is $D_e f$; absent slots have zero derivative. Thus the sum of squares in \eqref{eq:bern} is precisely $\sum_e N_e^{(M)}(D_e f(N^{(M)}))^2$, where $N^{(M)}$ denotes the approximating count vector. The finite vector converges in total variation to $N$, and the integrand on the right is bounded by $\sqrt{1+\sum_e N_e^{(M)}}$. Uniform boundedness of the first moments of the total counts gives a uniform $L^2$ bound for these integrands, hence uniform integrability. This allows passage to the limit for both sides.
+\end{proof}
+
+In particular, if $f=\mathbf1_A$ for an increasing count event $A$, define the number of pivotal present copies by
+\begin{equation}\label{eq:h}
+ h_A(n)=\sum_e n_e D_e\mathbf1_A(n).
+\end{equation}
+The derivatives are zero or one, and the count is zero outside $A$. Equation \eqref{eq:poisson} becomes
+\begin{equation}\label{eq:pivot}
+ \PP(N\in A)(1-\PP(N\in A))\le \E\sqrt{h_A(N)} .
+\end{equation}
+
+For later use we record the usual Poisson differentiation formula. For bounded $f$ and the independent rate-$w_e$ counting processes,
+\begin{equation}\label{eq:russo}
+ t\frac{d}{dt}\E f(N(t))
+ = t\sum_e w_e \E\big[f(N(t)+\mathbf 1_e)-f(N(t))\big]
+ = \E\sum_e N_e(t)D_e f(N(t)).
+\end{equation}
+The first equality follows from independent increments and the bounded-test-function birth semigroup, or direct differentiation of the finite product Poisson series. The second follows from size bias for a Poisson random variable, conditioning on all the other coordinates. This is the finite-vector form of the intensity differentiation used in \cite[Proposition 2.2 and Section 4]{houdreprivault}.
+
+\section{Integer thresholds and graph connectivity}
+
+For the event $A$ in \eqref{eq:T}, let $F(t)=\PP(T\le t)=\E\mathbf1_A(N(t))$. If a successful count vector has a pivotal present copy of type $e$, deleting it breaks some constraint $C$ containing $e$. Since the counts and thresholds are integers, that constraint must have been exactly tight:
+\[
+ \sum_{e'\in C}n_{e'}=b_C.
+\]
+Deleting any one of those $b_C$ present copies also breaks the same constraint. Consequently $h_A(n)=0$ or $h_A(n)\ge k$, pointwise. It follows from \eqref{eq:pivot} and \eqref{eq:russo} that
+\begin{equation}\label{eq:ode}
+ \sqrt{k}\,F(t)(1-F(t))\le \E h_A(N(t))=t F'(t).
+\end{equation}
+This is the central estimate. No regularity of the family of constraints, beyond the common lower bound on its integer thresholds, is used.
+
+For $t>0$, the all-zero vector has positive probability, as does a vector sufficiently large in every coordinate. Thus $0<F(t)<1$, $F(0)=0$ and $F(t)\to 1$. The function is continuously differentiable for $t>0$ by \eqref{eq:russo}; \eqref{eq:ode} yields strict increase. This gives a unique median $m>0$ and
+\[
+ \frac{d}{d\log t}\log\frac{F(t)}{1-F(t)}\ge\sqrt{k}.
+\]
+Integration to and from $m$ bounds the odds $F(t)/(1-F(t))$ by $(t/m)^{\sqrt{k}}$ from above for $t\le m$, and from below for $t\ge m$. This is exactly \eqref{eq:right}--\eqref{eq:left}; continuity of $F$ removes any endpoint ambiguity.
+
+\begin{lemma}\label{lem:surv}
+Let $T$ be the first hitting time of an increasing count event, starting from zero, with finite second moment and positive mean. Its survival function $S(t)=\PP(T>t)$ satisfies $S(s+t)\le S(s)S(t)$ for $s,t\ge0$, and $\Var(T)\le(\E T)^2$.
+\end{lemma}
+\begin{proof}
+Failure at time $s+t$ implies failure at $s$ and failure for the increment vector $N(s+t)-N(s)$ alone, because both vectors are coordinatewise bounded by $N(s+t)$. The two vectors are independent; this proves the survival inequality, the monotonicity argument also used in \cite[Section 2(b), p.~933]{aldous} and \cite[(22)]{aldousli}. Then
+\[
+ \frac{\E T^2}{2}=\int_0^\infty\int_0^\infty S(s+t)\,ds\,dt
+ \le\left(\int_0^\infty S(t)\,dt\right)^2=(\E T)^2.
+\]
+\end{proof}
+
+In our setting, $T$ is bounded by the latest of finitely many coordinate arrival times sufficient to meet all constraints, so has moments of every order (the same holds for \eqref{eq:Tweighted}). Put $s=\sqrt{k}$. If $s\ge4$, discard the $1$ in the denominators of \eqref{eq:right}--\eqref{eq:left} as appropriate to get
+\begin{align*}
+ \E(T/m-1)^2
+ &\le 2\int_0^\infty u(1+u)^{-s}\,du
+       +2\int_0^1 u(1-u)^s\,du\\
+ &=\frac{2}{(s-1)(s-2)}+\frac{2}{(s+1)(s+2)}
+ \le \frac8k.
+\end{align*}
+The last estimate uses $s-1\ge3s/4$, $s-2\ge s/2$ and $(s+1)(s+2)\ge s^2$. Since $\E T\ge m/2$, we get $\Var(T)/(\E T)^2\le32/k$. For $1\le k<16$, Lemma~\ref{lem:surv} gives the bound $1$. This proves \eqref{eq:cv}.
+
+For the asymptotic constant, set $Y=s\log(T/m)$. Equations \eqref{eq:right}--\eqref{eq:left} are equivalent to
+\begin{equation}\label{eq:logtails}
+ \PP(Y>x),\ \PP(Y<-x)\le (1+e^x)^{-1}\quad (x\ge0).
+\end{equation}
+Hence $\E Y^2\le4\int_0^\infty x/(1+e^x)\,dx=\pi^2/3$, using the alternating exponential series. These same tails bound $\E[|Y|^j e^{|Y|/2}]$ uniformly for each fixed integer $j\ge0$. For $s\ge4$,
+\[
+ |s(e^{Y/s}-1)|\le |Y|e^{|Y|/s},\qquad
+ |s(e^{Y/s}-1)-Y|\le \frac{|Y|^2e^{|Y|/s}}{2s}.
+\]
+Multiplying the second bound by $|Y|+|s(e^{Y/s}-1)|$ and taking expectations shows
+\[
+ \E\big[(s(T/m-1))^2\big]=\E Y^2+O(s^{-1})
+ \le \pi^2/3+O(s^{-1}),
+\]
+where all constants are uniform. Also $\E T/m=1+O(s^{-1})$ by Cauchy--Schwarz. Since variance is bounded above by mean squared deviation about the median, \eqref{eq:limsup} follows. This completes the proof of Theorem~\ref{thm:integer}.
+
+\subsection*{Graph and discrete-time applications}
+A multigraph on at least two vertices is $k$-edge-connected exactly when every nontrivial cut contains at least $k$ edges, counting copies. This proves the continuous-time part of Corollary~\ref{cor:graph}. If zero-rate edges are included in a description of the graph, they may be omitted, provided the positive-rate support is connected. A disconnected support would give an infinite hitting time; the one-vertex graph would have no nontrivial constraints and a degenerate zero time. These cases do not have a positive finite relative standard deviation.
+
+Taking only cuts separating two prescribed vertices gives the identical statement for the first time there are $k$ edge-disjoint paths between them, by the integral max-flow min-cut theorem. Directed versions follow by using all required directed cuts, whenever each such cut has positive total rate. The partition criterion for edge-disjoint spanning trees also has integer cut thresholds, although the stronger bound with constant $1$ was already proved by Aldous in \cite[Proposition 1.4]{aldous}.
+
+To pass to discrete arrival counts, rescale time to make $\sum_e w_e=1$. In the superposed rate-one Poisson process, the interarrival times $X_i$ are independent rate-one exponential variables, independent of the iid edge marks. If $K$ denotes the number of marks required for success, then $K$ depends only on the marks and $T$ has the law of $\sum_{i=1}^K X_i$. Consequently
+\[
+ \E T=\E K,\qquad \Var(T)=\Var(K)+\E K.
+\]
+Finiteness of these quantities follows, for example, by waiting until each mark has occurred enough times, or by the corresponding conditional exponential sum identities. Thus the same relative variance upper bound holds for $K$. Finally, a graph with exactly two vertices and one edge type gives $T\sim\operatorname{Gamma}(k,w_e)$, with rate $w_e$ and shape $k$. Then $\sd(T)/\E T=1/\sqrt{k}$. The sharp claim is the exponent; \eqref{eq:limsup} and this example leave a gap between $1$ and $\pi/\sqrt{3}$ for the optimal uniform asymptotic constant.
+
+\section{The fixed-family asymptotic law}\label{sec:fixed}
+
+Fix $E$, $w$ and $\mathcal C$, with all thresholds equal to $k$. Define the minimum total rate
+\[
+ \lambda=\min_{C\in\mathcal C}\sum_{e\in C}w_e>0,
+\]
+and write $\mathcal C_{\min}$ for the minimizing subsets. For independent standard normal random variables $(Z_e:e\in E)$ set
+\[
+ G_C=\sum_{e\in C}\sqrt{w_e/\lambda}\,Z_e,\qquad
+ W=\max_{C\in\mathcal C_{\min}}(-G_C).
+\]
+Each $G_C$ in this maximum has variance one.
+
+\begin{theorem}\label{thm:clt}
+As $k\to\infty$,
+\[
+ \frac{\lambda T_k-k}{\sqrt{k}}\ \Longrightarrow\ W ,
+\]
+with convergence of first and second moments. In particular,
+\[
+ \E T_k=\frac{k+\sqrt{k}\E W+o(\sqrt{k})}{\lambda},\qquad
+ \frac{\sqrt{k}\,\sd(T_k)}{\E T_k}\ \longrightarrow\
+             \sqrt{\Var(W)}\le1 .
+\]
+The last bound is an equality if there is a unique minimizing subset, and is strict if there are distinct minimizing subsets.
+\end{theorem}
+\begin{proof}
+At time $t=(k+x\sqrt{k})/\lambda$ with fixed $x\in\R$ and $k$ large, the independent Poisson central limit theorem gives the joint convergence
+\[
+ \left(\frac{\sum_{e\in C}N_e(t)-k}{\sqrt{k}}:
+                            C\in\mathcal C_{\min}\right)
+ \Longrightarrow (x+G_C:C\in\mathcal C_{\min}).
+\]
+Every nonminimizing constraint is satisfied with probability tending to one, since its mean exceeds $k$ by order $k$ and its variance is order $k$. The family is finite. The distribution function of $W$ is continuous, as each linear Gaussian variable in the maximum is nondegenerate. This proves convergence of the distribution functions at every $x$.
+
+The medians of the standardized hitting times are bounded, by choosing two fixed points where the limiting distribution is below and above $1/2$, respectively. Therefore $\lambda m_k/k\to1$, where $m_k$ is the median of $T_k$. By \eqref{eq:logtails}, the variables $\sqrt{k}(T_k/m_k-1)$ have uniformly bounded third moments in absolute value for all sufficiently large $k$ (use $|s(e^{Y/s}-1)|\le |Y|e^{|Y|/s}$ and $s\ge6$). Thus
+\[
+ \frac{\lambda T_k-k}{\sqrt{k}}
+ =\frac{\lambda m_k}{k}\sqrt{k}(T_k/m_k-1)
+   +\frac{\lambda m_k-k}{\sqrt{k}}
+\]
+have uniformly integrable squares. This proves moment convergence and the displayed asymptotic formulas.
+
+For the last inequality, $W$ is a maximum of linear forms whose Euclidean coefficient vectors all have norm one. It is therefore $1$-Lipschitz, and the Gaussian Poincar\'e inequality yields $\Var(W)\le1$. With one minimizing subset it is a standard normal up to sign. With distinct minimizing subsets the coefficient vectors are distinct (all $w_e>0$), and a maximum of distinct unit-norm linear functionals is not affine: each one is strictly maximized over the other vectors when evaluated at its own coefficient vector. Equality in Gaussian Poincar\'e for a Lipschitz function requires an affine function, by the usual Gaussian Hermite expansion in which degrees $j\ge2$ are weighted by $j$ in the Dirichlet form. This proves strictness.
+\end{proof}
+
+\section{Real nonnegative thresholds}\label{sec:weighted}
+
+We prove Theorem~\ref{thm:weighted}. Write $k=\kappa$ (a positive real in this section). Normalize each constraint independently by multiplying both sides by $k/b_C$, so the coefficients are all in $[0,1]$ and the thresholds equal $k$. Let
+\[
+ Z(n)=\min_C\sum_e a_{C,e}n_e
+\]
+for the normalized coefficients. Thus $T=\inf\{t:Z(N(t))\ge k\}$. For $n_e\ge1$,
+\[
+ 0\le Z(n)-Z(n-\mathbf1_e)\le1.
+\]
+More precisely, choose a single active minimizing constraint $C$ at $n$. For every $e$ with $n_e\ge1$ the decrease is at least $a_{C,e}$, since the new minimum is no larger than the value of that constraint at $n-\mathbf1_e$. Consequently
+\begin{equation}\label{eq:grad-Z}
+ \sum_e n_e\big[Z(n)-Z(n-\mathbf1_e)\big]\ge Z(n)
+\end{equation}
+with terms at $n_e=0$ omitted. This is the smoothed replacement for the tight-constraint pivotal argument.
+
+\subsection*{Logistic smoothing}
+Let $\ell(x)=(1+e^{-x})^{-1}$ and put $f_z(n)=\ell(Z(n)-z)$. Recall $J(f_z)=\ell'(Z-z)$, and $|(\log\ell')'|\le1$. If $\Delta=Z(n)-Z(n-\mathbf1_e)\in[0,1]$, then
+\[
+ e^{-1}\Delta J(f_z(n))\le D_e f_z(n)\le e\Delta J(f_z(n)).
+\]
+Here the letter $e$ in the numerical factors $e^{\pm1}$ is the base of the natural logarithm. Set
+\[
+ A_z(n)=\sum_e n_eD_e f_z(n),\qquad
+ B_z(n)=\sum_e n_e(D_e f_z(n))^2.
+\]
+Using \eqref{eq:grad-Z} for the lower bound, and $D_e f_z(n)\le e J(f_z(n))$ for the upper bound, we obtain
+\begin{equation}\label{eq:AB}
+ A_z\ge e^{-1} Z J(f_z),\qquad
+ B_z\le e J(f_z) A_z .
+\end{equation}
+Let $F_z(t)=\E f_z(N(t))$. The two differentiation identities are
+\begin{equation}\label{eq:twoder}
+ t\partial_t F_z(t)=\E A_z(N(t)),\qquad
+ -\partial_z F_z(t)=\E J(f_z(N(t))).
+\end{equation}
+The first is \eqref{eq:russo}, while the second follows by bounded differentiation.
+
+For sufficiently large $k$, restrict $z$ to $[3k/4,5k/4]$. On $Z\ge k/2$, \eqref{eq:AB} gives
+\[
+ J(f_z)\le 2e A_z/k,\qquad \sqrt{B_z}\le \sqrt{2}e A_z/\sqrt{k}.
+\]
+On $Z<k/2$, $f_z\le e^{-k/4}$, and
+\[
+ J(f_z)\le e^{-k/4},\quad
+ \sqrt{B_z}\le(e e^{-k/4}A_z)^{1/2}
+ \le A_z/\sqrt{k}+(e\sqrt{k}/4)e^{-k/4}.
+\]
+The last bound is the arithmetic--geometric mean inequality. Use these inequalities in \eqref{eq:poisson}, with $\sqrt{x^2+y}\le x+\sqrt y$, and invoke \eqref{eq:twoder}. There exists an absolute constant $C$ such that, throughout this range of $z$ and all $t>0$,
+\begin{align}
+ J(F_z(t))&\le \frac{C}{\sqrt{k}}t\partial_t F_z(t)
+                         +C\sqrt{k}e^{-k/4},\label{eq:weighted-ode}\\
+ -\partial_z F_z(t)&\le \frac{2e}{k}t\partial_t F_z(t)+e^{-k/4}.
+ \label{eq:z-ode}
+\end{align}
+
+There exists $m>0$ with $F_k(m)=1/2$: at zero $F_k(0)=\ell(-k)<1/2$, and as time tends to infinity all finitely many nonzero forms tend to infinity almost surely. The function $F_k$ is continuous and nondecreasing. From \eqref{eq:weighted-ode}, using $J(u)\ge u/2$ on $u\le1/2$ and $J(u)\ge(1-u)/2$ on $u\ge1/2$, we find constants $a=c\sqrt{k}$ and $d=C'k e^{-k/4}$, with positive absolute $c,C'$, such that
+\[
+ \frac{d F_k(t)}{d\log t}\ge
+ \begin{cases}aF_k(t)-d,&t\le m,\\
+               a(1-F_k(t))-d,&t\ge m.
+ \end{cases}
+\]
+Solving the respective linear differential inequalities, backward and forward from $m$, gives
+\begin{equation}\label{eq:smooth-tails}
+ F_k(t)\le \tfrac12(t/m)^a+d/a\quad(t\le m),\qquad
+ 1-F_k(t)\le\tfrac12(m/t)^a+d/a\quad(t\ge m).
+\end{equation}
+
+\subsection*{Comparison with the hard threshold}
+Let $\Delta=4\log k$ and $r=2e\Delta/k$, taking $k$ large enough that $\Delta<k/4$. Along any path $z=z_0+s$, $t=t_0\exp(2es/k)$ within the range of thresholds in \eqref{eq:z-ode}, that inequality states
+\[
+ \frac{d}{ds}F_{z_0+s}(t_0\exp(2es/k))\ge-e^{-k/4}.
+\]
+Integrating twice, once from $z_0=k$ and once from $z_0=k-\Delta$, gives
+\begin{equation}\label{eq:transport}
+ F_{k+\Delta}(t)\ge F_k(te^{-r})-\Delta e^{-k/4},\qquad
+ F_{k-\Delta}(t)\le F_k(te^{r})+\Delta e^{-k/4}.
+\end{equation}
+The true distribution function $G(t)=\PP(T\le t)$ is bracketed by the logistic values:
+\begin{equation}\label{eq:bracket}
+ F_{k+\Delta}(t)-e^{-\Delta}\le G(t)
+       \le \frac{F_{k-\Delta}(t)}{1-e^{-\Delta}}.
+\end{equation}
+Indeed $f_{k+\Delta}\le e^{-\Delta}$ on $Z<k$, and $f_{k-\Delta}\ge1-e^{-\Delta}$ on $Z\ge k$. No assumption on the spacing or arithmetic of the real count levels is needed.
+
+We claim that for $0\le u\le1$ these comparisons imply
+\begin{equation}\label{eq:localtails}
+ \PP(T>(1+u)m),\ \PP(T<(1-u)m)
+ \le C_1 e^{-c_1\sqrt{k}u}+C_1 k^{-4}
+\end{equation}
+with absolute positive constants. In the upper tail, whenever $t=(1+u)m\ge me^r$, \eqref{eq:smooth-tails}--\eqref{eq:bracket} yield the principal bound $\tfrac12 e^{ar}(1+u)^{-a}$ plus an error of size
+\[
+ O(\sqrt{k}e^{-k/4}+\Delta e^{-k/4}+e^{-\Delta})=O(k^{-4}).
+\]
+Since $ar=O(\log k/\sqrt{k})$ and $\log(1+u)\ge u/2$, this proves the desired bound in that range. When $t<me^r$, $u\le e^r-1=O(\log k/k)$, so enlarging the absolute constant covers the trivial bound $1$. For the lower tail, use the second inequality in \eqref{eq:transport} and the upper bound in \eqref{eq:bracket}. When $(1-u)me^r\le m$ with $u<1$, the principal power is at most $e^{ar}(1-u)^a$ times an absolute factor, and $-\log(1-u)\ge u$. The complementary range has $u=O(\log k/k)$ and is covered as before. At $u=1$ the left tail is zero. This proves \eqref{eq:localtails}.
+
+Integrating $2u$ times the bounds over $0\le u\le1$ gives a contribution $O(k^{-1})$ to $\E(T/m-1)^2$. For the remaining upper tail, $p=\PP(T>2m)=O(k^{-4})$ by \eqref{eq:localtails}. Lemma~\ref{lem:surv} gives $\PP(T>2jm)\le p^j$ for $j\ge1$. Integrating over intervals $[2j-1,2j+1]$ of $T/m-1$ therefore contributes at most $C\sum_{j\ge1} j p^j=O(k^{-4})$. Consequently $\E(T/m-1)^2=O(k^{-1})$ and $\E T/m=1+O(k^{-1/2})$, yielding $\sd(T)/\E T=O(k^{-1/2})$. All constants are absolute. For bounded $k>0$ the universal survival bound absorbs the range by increasing $C_0$. For integer $k$, a single coefficient equal to one and a single threshold $k$ again give the Gamma example. This finishes the proof of Theorem~\ref{thm:weighted}.
+
+\section{A margin bound for fractional flows}\label{sec:flow}
+
+Here we record a scoped application of Theorem~\ref{thm:weighted}, distinct from the unrestricted connectivity assertion of Corollary~\ref{cor:graph}. In the multicommodity functional of \cite[Section 4.1]{aldousli}, every ordered-pair commodity has volume at most $n^{-2}$, where $n=|V|$, and each edge resource $e$ has capacity $\alpha N_e(t)$, $\alpha>0$. The objective $\Gamma_\alpha$ is the maximum total volume. Work with paths in the positive-rate support, using finite lists of simple paths and their $0$--$1$ resource incidences. The capacity convention (joint capacity on an undirected edge or separate directed resources) is fixed in the definition of the LP. The following dual argument applies to the corresponding capacity list, with equal counts on two orientations combined into one coefficient if needed.
+
+For the undirected shared-capacity convention, LP duality gives
+\[
+ \Gamma_\alpha(N)=\min_{(r,l)}
+ \left\{n^{-2}\sum_{x,y}r_{xy}+\alpha\sum_e l_eN_e\right\},
+\]
+where $r_{xy},l_e\ge0$ and $r_{xy}+\sum_{e\in p}l_e\ge1$ for every available simple $x$--$y$ path $p$. If $x=y$ is included, the empty path has the same constraint. All dual variables may be clipped at $1$ without losing feasibility or increasing the objective: any affected constraint contains a clipped variable which alone is then equal to one. The clipped polytope is compact and has finitely many vertices $D$. Write $R_D=n^{-2}\sum_{xy} r_{D,xy}$. Fix a target $0<q\le1$ above the zero-capacity objective. Then $\Gamma_\alpha(N)\ge q$ is equivalent to the finite family
+\[
+ \alpha\sum_e l_{D,e}N_e\ge q-R_D\qquad(D:R_D<q).
+\]
+The family is nonempty because the target is above the zero-capacity objective. On a connected support, every retained row has some positive coefficient, since otherwise all pair dual variables must equal one and $R_D=1\ge q$. Applying Theorem~\ref{thm:weighted}, for $T_q=\inf\{t:\Gamma_\alpha(N(t))\ge q\}$ we get
+\[
+ \frac{\sd(T_q)}{\E T_q}\le
+ \min\left(1,\frac{C_0}{\sqrt{\kappa_*}}\right),\qquad
+ \kappa_*=\min_{D:R_D<q}\frac{q-R_D}{\alpha\max_e l_{D,e}}.
+\]
+In particular, with $a_*=\min_{D:R_D<q}(q-R_D)>0$, this is at most $\min(1,C_0\sqrt{\alpha/a_*})$. The same LP statement with aggregate coefficients applies to separate directed capacities.
+
+This bound involves the threshold margin. It does not yield a graph-uniform concentration rate in $\alpha$ alone. For example, take $n$ a multiple of four, two cliques of sizes $3n/4-1$ and $n/4+1$ joined by a single bridge, with $n\ge8$. Let the bridge rate be one and all clique-edge rates tend to infinity. In the absence of a bridge copy, the total possible volume is at most
+\[
+ q_0=\big((3n/4-1)^2+(n/4+1)^2\big)/n^2
+    =5/8-1/n+2/n^2.
+\]
+For $q=5/8$ and $\alpha=2/n$, a single observed bridge can carry the additional volume $q-q_0<\alpha$. Once every clique edge has capacity at least one, all within-clique demand and this additional cross-clique demand can be routed by simple paths: the total volume is at most one, and the cross-pair demand capacity exceeds $q-q_0$. Let $H$ be the time at which every clique edge has capacity at least one, and $B$ the first bridge arrival. Then $B\le T_q\le\max(B,H)$. For each fixed $n$, $H\to0$ in $L^2$ as the clique-edge rates tend to infinity. Thus the relative standard deviation of $T_q$ can be made arbitrarily close to one even as $n\to\infty$ and $\alpha\to0$, with $q$ fixed. This explains why the separate, margin-free flow question cannot be inferred from the integer cut theorem.
+
+\section*{AI use declaration}
+Generative AI was used substantially in the mathematical research leading to this manuscript, including the development of the one-sided pivotal argument, the real-threshold smoothing and comparison estimates, proof drafting, literature searches and critical proof checks. AI also assisted with English exposition and \LaTeX{} preparation. The arguments are presented in full so that they can be independently checked. This contribution was not limited to editing or proofreading, and the manuscript has not been represented as externally refereed or formally verified.
+
+\enlargethispage{3\baselineskip}
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{aldous}
+D. J. Aldous, \emph{Weak concentration for first passage percolation times on graphs and general increasing set-valued processes}, ALEA Lat. Am. J. Probab. Math. Stat. \textbf{13} (2016), 925--940.
+\href{https://doi.org/10.30757/ALEA.v13-35}{doi:10.30757/ALEA.v13-35}.
+\bibitem{aldousli}
+D. Aldous and X. Li, \emph{A framework for imperfectly observed networks}, J. Stat. Phys. \textbf{173} (2018), 1303--1320.
+\href{https://doi.org/10.1007/s10955-017-1838-3}{doi:10.1007/s10955-017-1838-3}.
+\bibitem{bobkovgotze}
+S. G. Bobkov and F. G\"otze, \emph{Discrete isoperimetric and Poincar\'e-type inequalities}, Probab. Theory Related Fields \textbf{114} (1999), 245--277.
+\href{https://doi.org/10.1007/s004400050225}{doi:10.1007/s004400050225}.
+\bibitem{houdreprivault}
+C. Houdr\'e and N. Privault, \emph{Isoperimetric and related bounds on configuration spaces}, Statist. Probab. Lett. \textbf{78} (2008), 2154--2164.
+\href{https://doi.org/10.1016/j.spl.2008.02.002}{doi:10.1016/j.spl.2008.02.002}.
+\bibitem{ksv}
+M. Krivelevich, B. Sudakov and V. H. Vu, \emph{A sharp threshold for network reliability}, Combin. Probab. Comput. \textbf{11} (2002), 465--474.
+\href{https://doi.org/10.1017/S0963548302005199}{doi:10.1017/S0963548302005199}.
+\bibitem{talagrand}
+M. Talagrand, \emph{Isoperimetry, logarithmic Sobolev inequalities on the discrete cube, and Margulis' graph connectivity theorem}, Geom. Funct. Anal. \textbf{3} (1993), 295--314.
+\end{thebibliography}
+\end{document}
+
