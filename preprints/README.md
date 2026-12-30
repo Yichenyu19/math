@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**451 preprints / 451 篇预印本** · **451 Zenodo DOI links / 451 条 Zenodo DOI 链接** (2026-12-30).
+**453 preprints / 453 篇预印本** · **453 Zenodo DOI links / 453 条 Zenodo DOI 链接** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -69,6 +69,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0088 | Dimension-free Lipschitz extension in bounded curvature | [10.5281/zenodo.25746078](https://doi.org/10.5281/zenodo.25746078) | [Paper and sources](2026-12-29/J0088/README.md) |
 | J0089 | Uniform fractional Carleson estimates across integer exponents and sharp growth near zero | [10.5281/zenodo.25746109](https://doi.org/10.5281/zenodo.25746109) | [Paper and sources](2026-12-29/J0089/README.md) |
 | J0091 | Counting nonlinear eigenvalues of elliptic polynomial pencils by real-axis tests | [10.5281/zenodo.25746607](https://doi.org/10.5281/zenodo.25746607) | [Paper and sources](2026-12-29/J0091/README.md) |
+| J0095 | A scalar proof of the Helmholtz reflection norm and localization of the sharp Meyers interval | [10.5281/zenodo.25796076](https://doi.org/10.5281/zenodo.25796076) | [Paper and sources](2026-12-30/J0095/README.md) |
 | J0096 | Sharp volume and surface terms in lattice-point counting | [10.5281/zenodo.25794968](https://doi.org/10.5281/zenodo.25794968) | [Paper and sources](2026-12-30/J0096/README.md) |
 | J0097 | Sharp width inequalities for first nonlinear Dirichlet eigenvalues and Sobolev quotients | [10.5281/zenodo.25746659](https://doi.org/10.5281/zenodo.25746659) | [Paper and sources](2026-12-29/J0097/README.md) |
 | J0098 | A counterexample to the three-ball conjecture for the third Dirichlet eigenvalue | [10.5281/zenodo.25738159](https://doi.org/10.5281/zenodo.25738159) | [Paper and sources](2026-12-29/J0098/README.md) |
@@ -458,4 +459,5 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J1902 | Finite polynomial convexity of regular arcs and explicit hulls on the unit circle | [10.5281/zenodo.25741334](https://doi.org/10.5281/zenodo.25741334) | [Paper and sources](2026-12-29/J1902/README.md) |
 | J1963 | Lower-set obstructions and adaptive exact interpolation for bivariate Padé approximation | [10.5281/zenodo.25740819](https://doi.org/10.5281/zenodo.25740819) | [Paper and sources](2026-12-29/J1963/README.md) |
 | J1993 | A projective counterexample to the two-body flat-shadow conjecture of Zawalski | [10.5281/zenodo.25738654](https://doi.org/10.5281/zenodo.25738654) | [Paper and sources](2026-12-29/J1993/README.md) |
+| J2034 | Neves's singular tori and the literal Thomas–Yau volume condition | [10.5281/zenodo.25796074](https://doi.org/10.5281/zenodo.25796074) | [Paper and sources](2026-12-30/J2034/README.md) |
 | J2145 | A counterexample to Salkowski's reciprocal equal-arc chord rigidity | [10.5281/zenodo.25738089](https://doi.org/10.5281/zenodo.25738089) | [Paper and sources](2026-12-29/J2145/README.md) |
