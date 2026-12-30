@@ -1,0 +1,560 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[round]{natbib}
+\usepackage[hidelinks]{hyperref}
+\title{Linear Proper Sample Compression for Graph Balls}
+\author{Zhen Wang\\{\small School of Mathematics, China University of Mining and Technology}\\{\small Xuzhou, China}\\{\small\texttt{w1957474816@gmail.com}}}
+\date{December 30, 2026}
+\usepackage{amsmath,amssymb}
+\newtheorem{gthm}{Theorem}
+\newtheorem{glem}[gthm]{Lemma}
+\newtheorem{gcor}[gthm]{Corollary}
+\newtheorem{gprop}[gthm]{Proposition}
+\newenvironment{gproof}{\par\noindent\textit{Proof.}\ }{\hfill\(\square\)\par}
+\newcommand{\Ccal}{\mathcal C}
+\newcommand{\Tcal}{\mathcal T}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\clo}{\operatorname{cl}}
+\newcommand{\lca}{\operatorname{lca}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\tw}{\operatorname{tw}}
+\newcommand{\cw}{\operatorname{cw}}
+\newcommand{\nlc}{\operatorname{nlcw}}
+\newcommand{\lab}{\operatorname{lab}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\lgg}{\log_2}
+\newcommand{\subs}[1]{\text{\textsc{#1}}}
+\usepackage{lmodern}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+Bourneuf, Hodor, Micek and Rambaud gave proper sample compression of size
+\(O(t\log(t+2))\) for balls in graphs of treewidth or cliquewidth \(t\).
+We obtain \(O(t+1)\), counting retained labeled examples and every auxiliary
+bit. The scheme works for every prescribed nonempty subclass and extends to
+unions of at most \(k\) balls with size \(O(k(t+1))\). Both orders are optimal
+in the worst case. The key is to assign each positive example to the first
+one of a public list of initial segments that covers it. The extremal
+examples for the occupied segments can then be returned to their segments
+greedily from an unordered set. For several balls, a shared set of sample
+anchors locates all their centers without encoding a permutation or a list
+of \(k\) separate pointers. The treewidth result also holds for
+out-balls in digraphs with nonnegative lengths.
+\end{abstract}
+\section{Introduction}
+An ordinary compression message is an unordered labeled subsample together
+with bits. A proper decoder must return a concept from the prescribed class,
+even when the bits it receives do not come from a valid encoding. For graph
+balls, the distinction between an array of examples and an unordered
+subsample matters. A vertex separator of size \(t+1\) provides a natural
+index for a list of extremal examples, but the list order is not part of an
+ordinary message. Encoding it as a permutation can cost \(\Theta(t\log t)\)
+bits. Our decoder recovers the needed correspondence instead.
+
+For a finite graph \(G\), write \(\Bcal(G)\) for its closed balls and
+\(\Bcal_{\le k}(G)\) for the unions of at most \(k\) such balls (including
+the empty union). A ball with center \(c\) and finite radius \(r\ge0\)
+is \(\{x:\dist_G(c,x)\le r\}\); unreachable vertices have distance
+\(+\infty\). An optional empty single-ball concept, as when negative radii
+are allowed, can be handled by a separate tag.
+\begin{gthm}[Ordinary proper compression]\label{thm:main}
+Let \(k\ge1\), and fix a nonempty subclass \(\Ccal\subseteq\Bcal_{\le k}(G)\).
+If \(\tw(G)\le t\) or \(\cw(G)\le t\), then \(\Ccal\) has proper labeled
+sample compression of total size \(O(k(t+1))\).
+For a subclass of single balls, treewidth \(t\) requires at most \(4t+7\)
+retained examples and \(2t+O(\log(t+2))\) bits; cliquewidth \(t\) requires
+at most \(4t+3\) examples and \(2t+O(\log(t+2))\) bits.
+The total order \(k(t+1)\) is necessary in the worst case for either width
+parameter (\(t\ge1\)). The treewidth upper bounds include directed
+nonnegative-length out-balls with treewidth measured on the underlying
+undirected graph.
+\end{gthm}
+
+\paragraph{Relation to earlier work.}
+\citet{CCIRV} gave proper compression schemes for several
+graph families and raised questions about chordal and planar graphs.
+\citet{BHMR} proved ordinary proper bounds
+\(O(t\log(t+2))\) for both graph widths, with linear bounds for the array
+model. Their Question~2 (Section~9) asks whether the logarithmic factor is
+necessary. We use their localization and distance representations; our
+change is to the witnesses sent through those representations. The lower
+bound for single balls is also already implicit in their shattering
+example. A bound on VC dimension, including one obtained from a sparse
+support for a ball system as studied by \citet{BC}, does not
+by itself furnish the linear proper scheme here. The near-quadratic general bound of \citet{Cai} does not require a proper decoder, and the general proper bound of \citet{Chernikov} is exponential in the VC dimension. Our bound is in the width
+parameter, not in the VC dimension of each individual subclass. We do not
+claim side-information-free compression, optimal leading constants, or a
+general linear compression theorem for all VC classes.
+
+\paragraph{Proof overview.}
+First compress any family presented as a union of initial segments of a
+short list of public orders, allowing arbitrary couplings of the segment
+endpoints. A graph decomposition supplies such orders after a few sample
+examples locate a center region. Locating all occupied center regions
+together handles unions without a \(k\log k\) overhead. Appendix~\ref{app:match}
+gives an independent matching-based recovery argument. The quantitative
+distinction between examples and bits is discussed in
+Appendix~\ref{app:trade}.
+
+\section{Compressing unions of initial segments}\label{sec:greedy}
+Let \(X\) be a finite domain. A realizable sample consists of disjoint
+\(P,N\subseteq X\) such that some \(C\in\Ccal\) contains \(P\) and misses
+\(N\). Write \(S=P\cup N\). Fix tie-breaking orders throughout. A scheme of
+size \((s,b)\) retains at most \(s\) labeled members of \(S\) and sends at
+most \(b\) bits; its total size is \(s+b\). All bit fields may be padded to
+public maxima. No ordering of the retained examples is free: the only order
+used to parse pointers or masks is a public ordering of the whole domain.
+
+A \emph{chart} specifies a set \(D\subseteq X\), total preorders
+\(\preceq_1,\ldots,\preceq_m\) of \(D\), and a set of candidate
+representations \(u\). Each \(u\) gives a permitted concept \(C(u)\in\Ccal\)
+and downward-closed sets \(I_i(u)\) in the respective preorders with
+\[
+ C(u)\cap D=\bigcup_{i=1}^m I_i(u).
+\]
+A downward-closed set includes the whole equivalence class of each of its
+elements. The \(I_i(u)\) need not be chosen independently. Different
+representations may denote the same concept. The chart selected by an encoder
+must have \(S\subseteq D\) and include a representation \(u_*\) of some
+realizer. The decoder must be able to compute the chart from the locator
+portion of the message alone.
+
+\begin{glem}[Unordered witness recovery]\label{lem:greedy}
+For a fixed chart the witness portion uses at most \(2m\) examples and
+\(m\) bits. Suppose instead that the chart is identified by at most \(h\)
+sample anchors in specified slots and a \(b_0\)-bit tag, with \(m\le M\).
+The combined message uses at most \(L=2M+h\) examples and
+\[
+ M + h\ceil{\lgg(L+1)}+h+b_0
+\]
+bits. Bounds for a fixed chart do not require any anchors.
+\end{glem}
+\begin{gproof}
+Fix a realizer \(u_*\) in the selected chart. For every positive \(x\) let
+\(i(x)\) be the first index admitting \(x\). At each used index \(i\), choose
+\(w_i\) maximal in order \(i\) among the positives assigned there. Witnesses
+for different indices are distinct. For every \(i\), if \(N\ne\varnothing\),
+also choose a least member \(v_i\) of \(N\) in order \(i\). These negatives
+can coincide; retain their set. The \(m\)-bit field specifies the occupied
+indices. Include anchors in the retained set. Encode each anchor slot as its
+position, or zero for an empty slot. One additional bit per slot says whether
+its anchor is a positive witness. An anchor occurring more than once has
+consistent flags. All positive nonanchors are witnesses, so the decoder
+recovers \(W=\{w_i\}\) exactly.
+
+Process occupied indices in increasing order. Once the earlier witnesses
+have been removed, every \(w_j\) with \(j>i\) lies outside \(I_i(u_*)\):
+otherwise its own assignment would be at most \(i\).
+Since \(w_i\in I_i(u_*)\), downward closure implies
+\(w_i\prec_i w_j\). Thus the unique least remaining witness in order \(i\)
+is \(w_i\), even if the underlying preorder has ties. Remove it and repeat.
+
+In order \(i\), any minimum among the retained negatives has the same rank
+as \(v_i\): the retained negatives form a subset of \(N\) containing \(v_i\).
+Pick any available \(u\) whose \(I_i(u)\) contains \(w_i\) at all used
+indices and excludes this minimum in every order with negatives. The
+original \(u_*\) is feasible. Every original positive assigned to \(i\)
+is at most \(w_i\), hence belongs to \(I_i(u)\).
+Every original negative is at least the excluded minimum in every order,
+hence belongs to none of the segments. Output \(C(u)\). If a message is
+invalid or there is no feasible representation, output a fixed member
+of \(\Ccal\). This also defines the decoder on its entire input space.
+\end{gproof}
+
+\paragraph{Pseudocode.} The loop operates on the labeled set, not an array
+of witnesses. Its input includes the decoded chart and the occupied-index
+set \(A\).
+\begin{quote}\small
+\(\subs{Encode}(P,N)\): choose a feasible chart and realizer \(u_*\).\\
+\hspace*{1em}For \(x\in P\), assign \(x\) to \(\min\{i:x\in I_i(u_*)\}\).\\
+\hspace*{1em}Take one maximal assigned positive per used row and one minimal
+negative per row if any.\\
+\hspace*{1em}Return their labeled set with the anchors, locator fields,
+witness-role fields, and occupancy mask.\\[2pt]
+\(\subs{Decode}\): parse the locator and recover the positive-witness set \(W\).\\
+\hspace*{1em}For \(i\in A\) in increasing order, take a least \(w\in W\)
+in order \(i\); set \(w_i=w\) and delete \(w\).\\
+\hspace*{1em}In each row with retained negatives take a least one, \(v_i\).\\
+\hspace*{1em}Find an allowed representation containing \(w_i\) in each
+occupied row and excluding \(v_i\) in each applicable row; output its concept.
+\end{quote}
+A row that is everywhere false may be padded in as an empty segment.
+If \(m=0\) the represented concept has empty trace on \(D\); no negative
+witness is then needed. Empty \(S\) can always use a separate constant tag.
+
+\section{Locating centers in a decomposition tree}\label{sec:locator}
+We describe a variant of the locator of \cite[Section~4]{BHMR}, including
+the form needed for several centers. Fix a rooted binary tree \(T\) with
+public node ordering. A home map \(h:X\to V(T)\) is also public. Write
+\(Z=h(S)\), and set
+\[
+ K(Z)=\{\lca(z,z'):z,z'\in Z\}.
+\]
+Equal arguments are allowed. Call each node of \(K(Z)\) a singleton chart
+and each nonempty component of \(T-K(Z)\) an open chart, even if such a
+component happens to have one node. These tagged charts partition \(V(T)\).
+
+\begin{glem}[Shared locator]\label{lem:locator}
+Suppose \(Z\ne\varnothing\). A selected chart can be encoded by at most
+three sample anchors and four chart-index bits. For \(\ell\) selected
+charts, at most \(4\ell\) anchors and a bitmap of \(O(\ell)\) bits suffice
+to identify the selected charts once the anchor subset is known.
+\end{glem}
+\begin{gproof}
+The set \(K=K(Z)\) is LCA-closed: the LCA of any finite nonempty subset
+is witnessed either by a member or by two members in different child
+subtrees. An open component \(Q\) has at most two neighbors in \(K\).
+Indeed, two incomparable boundary nodes have their LCA strictly inside
+their connecting path, whose interior lies in \(Q\), contradicting closure.
+Thus the boundary nodes are on a chain. Three on a chain are impossible,
+since the middle one lies inside the path between the other two. In a tree,
+each boundary node meets \(Q\) by just one edge.
+
+Each node of \(K\) can be retained in the closure of at most two anchors.
+For a singleton choose these directly. For an open component with just one
+boundary do the same for that boundary. With two boundary nodes \(a,b\),
+where \(a\) is a proper ancestor of \(b\), retain at most two witnesses
+below or equal to \(b\) whose LCA is \(b\). If \(a\in Z\), retain \(a\)
+as well; otherwise \(a\) has a witness in the child branch not containing
+\(b\), which suffices as the third anchor. A home anchor is transmitted by
+any sample point having that home. If \(Y\) denotes the transmitted home
+set then \(K(Y)\subseteq K(Z)\). Every selected singleton is retained in
+\(K(Y)\); every selected open component remains exactly the same component
+of \(T-K(Y)\), since its interior is untouched and all its boundary nodes
+remain deleted.
+
+For \(p=|Y|\ge1\), \(|K(Y)|\le 2p-1\): after suppressing unmarked unary
+nodes in the tree spanning the anchors and their common ancestor, every
+added closure node branches into two anchor-containing branches. Deleting
+\(a'\) nodes of a tree of maximum degree three leaves at most \(2a'+1\)
+components. The total number of candidate charts, including the singleton
+nodes, is therefore at most \(3a'+1\). For three anchors this is at most
+16: enumerate the candidates canonically and send the four-bit index.
+For several charts take the union of the witnesses of their singletons and
+boundaries; even the bound of two per boundary gives at most \(4\ell\)
+anchors. There are \(O(\ell)\) candidate charts in the resulting tree
+partition. Send their selection bitmap in canonical order. No order of
+centers, nor an assignment of anchor indices to centers, is sent.
+\end{gproof}
+
+\section{Single-ball charts}\label{sec:charts}
+\subsection{Treewidth}
+Fix a binary width-\(t\) tree decomposition with bags \(B_y\).
+The bags covering each vertex form a nonempty connected subtree, and each
+edge is covered by a bag. Choose any covering bag as each vertex's home.
+Locate the chart \(Q\) containing the home of a realizer center.
+For a singleton node \(y\) set \(A=B_y,D=V(G)\). For an open component
+put \(A=\bigcup_{y\in Q} B_y\) and \(D=\bigcup_{y\notin Q} B_y\).
+All sample points belong to \(D\). The intersection \(H=A\cap D\) in the
+open case is the union of the bag intersections on the boundary edges:
+this follows by taking the tree path connecting any inside and outside
+occurrences of a vertex. No edge can go from \(A\setminus D\) to
+\(D\setminus A\), by the edge-covering axiom. In either case
+\(|H|\le 2(t+1)\), and \(c\in A\).
+
+If \(c'\) has its home in \(Q\), then for \(x\in D\),
+\begin{equation}\label{eq:separator}
+ \dist_G(c',x)=\min_{s\in H}\bigl(\dist_G(c',s)+\dist_G(s,x)\bigr).
+\end{equation}
+Every path meets \(H\); conversely any pair of finite paths through \(s\)
+can be concatenated. Endpoints on \(H\) are allowed. With no path both
+sides are \(+\infty\), taking \(\min\varnothing=+\infty\). The proof for
+a singleton also follows by choosing \(s=c'\). Use one row per \(s\), with
+public order by increasing \(f_s(x)=\dist_G(s,x)\), and segment specified
+by \(\dist_G(c',s)+f_s(x)\le r'\). The same proof applies verbatim to
+out-distances in a directed graph with nonnegative arc lengths: any
+directed path is still a path in the undirected separation, and the order
+of the distance terms in \eqref{eq:separator} is the required one.
+Use \(h=3,M=2(t+1)\) in Lemma~\ref{lem:greedy}.
+
+\subsection{Cliquewidth}
+Here \(G\) is undirected and unweighted. We use the binary NLC decomposition
+of \cite[Sections~2.2 and 6]{BHMR}. Its leaves are the vertices. For each
+child subtree, its leaves admit a partition into at most \(q\) label
+classes such that members of the same class have identical neighbors
+outside the subtree. Indeed, equal labels are relabeled together at every
+ancestor, and every join with outside vertices tests only these labels.
+One may take \(q\le t\) when \(\cw(G)\le t\), using
+\(\nlc(G)\le\cw(G)\). Only the bound on the child-subtree side of a cut
+is used.
+
+A singleton chart can contain a center leaf only if that leaf is sampled.
+Retain the leaf as an anchor identifying the center. There is one public
+row \(f(x)=\dist_G(c,x)\) on \(D=V(G)\). This handles any allowed
+subclass, including positive-only and negative-only samples.
+
+Otherwise let \(Q\) be the open chart containing the center leaf. At each
+boundary edge, write \(C\) for the leaves on the side containing \(Q\) and
+\(E\) for the leaves on the opposite side. The union of the \(E\)'s contains
+the entire sample, since sampled leaves lie outside \(Q\). The required
+formula depends on which side is a child subtree:
+\begin{itemize}
+\item If \(E\) is the child side, for each nonempty label class \(U\subset E\)
+use
+\[
+ a_U(c')=\dist_{G[C\cup U]}(c',U),\qquad f_U(x)=\dist_G(U,x)
+ \quad (x\in E).
+\]
+\item If \(C\) is the child side, for each nonempty label class \(V\subset C\)
+use
+\[
+ a_V(c')=\dist_G(c',V),\qquad f_V(x)=\dist_{G[E\cup V]}(V,x)
+ \quad (x\in E).
+\]
+\end{itemize}
+Distances to or from a nonempty set are minima over its vertices.
+In both formulas \(\dist_G(c',x)=\min_i(a_i(c')+f_i(x))\) for \(c'\in C\),
+\(x\in E\). For the first formula take the first vertex at which a shortest
+\(c'\)-to-\(x\) path enters \(E\); its class gives a term no larger than
+the path length. Conversely take a shortest induced path from \(c'\) to
+the class \(U\), stopped at its first vertex in \(U\). Its predecessor lies
+in \(C\) and is adjacent to every member of \(U\). Redirect its last edge
+to a member minimizing \(\dist_G(U,x)\), then follow a shortest suffix.
+This proves the reverse bound for every finite term, and proves the claim
+for unreachable pairs as well. The second formula is the first one with
+the path reversed and the sides interchanged. No weighted-twin or directed
+analogue of this argument is assumed.
+
+Extend \(f_i\) by \(+\infty\) off its indicated side inside the chart
+domain \(D=\bigcup E\). Take as candidates balls whose center leaf belongs
+to \(Q\). Each row test \(a_i(c')+f_i(x)\le r'\) is an initial segment in
+its public distance order. There are at most \(2q\le2t\) rows over the
+two cuts. Lemmas~\ref{lem:greedy} and~\ref{lem:locator} give \(4t+3\)
+examples and \(2t+O(\log(t+2))\) bits. The same maxima cover the
+sampled-center chart and the constant mode tags. This completes the
+single-ball upper bounds.
+
+\section{Unions, lower bounds and computation}\label{sec:unions}
+Choose a permitted realizing tuple of at most \(k\) balls. A tuple of zero
+balls is a possible candidate precisely when its empty union is allowed;
+if it realizes the sample, a special tag suffices. Otherwise locate the
+distinct charts occupied by the centers using Lemma~\ref{lem:locator}.
+Enumerate the selected charts in public order. Use the single-ball
+construction separately in each one, with a public joint domain equal to
+the intersection of the selected chart domains; it still contains \(S\).
+For a sampled NLC singleton leaf use the one distance row from the
+preceding section. Select candidates consisting of tuples of at most \(k\)
+balls, with center homes in the selected charts and union in \(\Ccal\).
+
+Consider one fixed row in a chart. The balls in that chart each specify
+an initial segment of its preorder. Their union is itself an initial
+segment; if the chart has no ball, the segment is empty. Equivalently, for
+a distance row \(f_i\), a nonempty collection of balls in that chart passes
+exactly the test
+\[
+ \min_{(c,r)\ \mathrm{in\ chart}}\bigl(a_i(c)-r\bigr)+f_i(x)\le0 .
+\]
+Take the minimum over no offsets to be \(+\infty\). Therefore the union
+of all rows is exactly the candidate union on the joint domain. The
+candidate tuple, not separately chosen row thresholds, certifies membership
+in the prescribed subclass. The greedy theorem uses one list of rows
+across all charts and recovers their witnesses globally.
+
+For clarity, let \(M=2k(t+1)\), \(H=4k\), and \(L=2M+H\), valid maxima for
+either graph parameter. Retain the at most \(2M\) row witnesses and the
+at most \(H\) anchors, with duplicate points removed. Over the public
+ordering of this union, send one mask to identify the anchors and a second
+mask to identify the positive row witnesses (each mask padded to \(L\)).
+After reconstructing the anchors, the candidate-chart bitmap needs at
+most \(3(2H-1)+1\le6H\) bits. The row-occupancy bitmap needs at most
+\(M\) bits. With constant mode flags, the resulting size is at most \(L\)
+examples and \(2L+6H+M+O(1)\) bits. In particular there is no \(k\log k\)
+term. The proof of consistency is exactly Lemma~\ref{lem:greedy} on the
+joint domain, including samples with a single label.
+
+\paragraph{Optimal order.}
+Use the incidence graph of \cite{BHMR}: on one side put \(d\) marked
+vertices; on the other put a vertex \(u_J\) adjacent precisely to \(J\)
+for each subset \(J\) of the marked set. The radius-one trace at \(u_J\)
+is \(J\). Bags of all marked vertices plus one center show treewidth at
+most \(d\). A cliquewidth expression uses \(d\) distinct labels for the
+marked vertices, one temporary center label, and one retired label: add
+each \(u_J\), join it to the indicated marks and retire it. On \(k\)
+disjoint copies, at most one such ball per copy shatters \(kd\) marks;
+disjoint union does not increase the width bound. Use \(d=t\) in the
+treewidth case and \(d=t-2\) when \(t\ge3\) in the cliquewidth case. For
+the remaining positive cliquewidths an edgeless graph with \(k\) marks
+(and one extra vertex if an empty single-ball trace is needed) already
+gives \(k\) shattered points using radius-zero balls.
+
+On \(D>0\) shattered points all \(2^D\) full labelings have distinct
+messages. Let \(M\) count subsets of size at most \(s\) of the \(2D\)
+possible labeled points (even contradictory labels). For \(b\) padded
+bits, \(2^D\le M2^b\). Since
+\(\sum_{R\subseteq[2D]}4^{2D-|R|}=5^{2D}\), we have
+\(M4^{2D-s}\le5^{2D}\) for \(s\le2D\).
+Suppose \(10(s+b)\le D\). Combining the bounds gives
+\(2^{5D}\le2^{b+2s}25^D\); raising to the fifth power and using
+\(5(b+2s)\le D\) gives \((2^{25})^D\le(2\cdot25^5)^D\),
+contradicting \(2^{25}>2\cdot25^5\).
+Hence \(D<10(s+b)\). For variable strings of length at most \(b\)
+the count gains at most a factor two, so \(D<10(s+b+1)\).
+The lower bound concerns the worst case, not every subclass.
+
+\paragraph{Computational model.}
+The encoder may search for a realizer. Given the decomposition, all home
+operations, chart maps and greedy steps are polynomial in the graph and
+decomposition size. For rational nonnegative lengths, use polynomial-bit
+shortest paths. At one center there are at most \(n+1\) distinct ball
+sets on \(n\) vertices. Fix one representative radius for each distinct set
+at each center \emph{before} computing any witnesses; its individual row
+thresholds can depend on this choice. The unrestricted class thus permits
+a polynomial-time enumeration for one ball, and at most \(n^{O(k)}\)
+work for tuples. For restricted classes the same statements require that
+admissibility of the resulting set (or supplied representative tuple)
+can be checked efficiently; include that cost and the size of the
+supplied representation. Without an effective description of an arbitrary
+subclass the scheme is an existence statement. No claim about finding a
+minimum-width decomposition or polynomial time for variable \(k\) is
+needed.
+
+\paragraph{Further directions.}
+The graph statements leave open whether the same order can be obtained
+without auxiliary bits, or with a uniformly efficient decoder for unbounded
+\(k\). A second question is how sharply the number of retained points can
+be traded against side information; the two resources are not freely
+interchangeable even with bounded treewidth.
+
+\section*{AI use and review status}
+Generative AI was used in the research and preparation of this preprint,
+including work on the mathematical arguments and their exposition.
+The present version was prepared with AI assistance from the author's
+research materials. No external peer review or end-to-end formal
+verification of this manuscript is claimed.
+\begin{thebibliography}{9}
+\bibitem[Bourneuf et al.(2026)]{BHMR}
+R.~Bourneuf, J.~Hodor, P.~Micek, and C.~Rambaud.
+Sample compression schemes for balls in structurally sparse graphs.
+arXiv:2604.02949, 2026. \url{https://arxiv.org/abs/2604.02949}.
+\bibitem[Browne and Chang(2026)]{BC}
+R.~Browne and H.-C.~Chang.
+Single-criteria metric \(r\)-dominating set problem via minor-preserving
+support. In \emph{SoCG}, LIPIcs 367, article 24, 2026.
+\url{https://doi.org/10.4230/LIPIcs.SoCG.2026.24}.
+\bibitem[Cai et al.(2026)]{Cai}
+Y.~Cai, V.~Gupta, Y.~Jiang, C.~Liaw, A.~Mehta, S.~Moran, G.~Velegkas,
+D.~Wang, and M.~K.~Warmuth. Near-quadratic sample compression for all
+VC classes. arXiv:2611.25011, 2026.
+\url{https://arxiv.org/abs/2611.25011}.
+\bibitem[Chalopin et al.(2022)]{CCIRV}
+J.~Chalopin, V.~Chepoi, F.~Mc Inerney, S.~Ratel, and Y.~Vax\`es.
+Sample compression schemes for balls in graphs. In \emph{MFCS}, LIPIcs
+241, article 31, 2022. \url{https://doi.org/10.4230/LIPIcs.MFCS.2022.31}. Journal version: \emph{SIAM J. Discrete Math.}, 37(4):2585--2616, 2023. \url{https://doi.org/10.1137/22M1527817}.
+\bibitem[Chernikov(2026)]{Chernikov}
+A.~Chernikov. Proper sample compression schemes for VC classes.
+arXiv:2611.40502, 2026. \url{https://arxiv.org/abs/2611.40502}.
+\bibitem[Dochtermann et al.(2012)]{DJS}
+A.~Dochtermann, M.~Joswig, and R.~Sanyal.
+Tropical types and associated cellular resolutions.
+\emph{J. Algebra}, 356:304--324, 2012.
+\url{https://doi.org/10.1016/j.jalgebra.2011.12.028}.
+\bibitem[Joret and Rambaud(2024)]{JR}
+G.~Joret and C.~Rambaud. Neighborhood complexity of planar graphs.
+\emph{Combinatorica}, 44:1115--1148, 2024.
+\url{https://doi.org/10.1007/s00493-024-00110-6}.
+\end{thebibliography}
+\appendix
+\section{An alternative decoder for min-plus charts}\label{app:match}
+Suppose the localized representation is
+\[
+ x\in C(u)\ \Longleftrightarrow\
+ \min_i\{a_i(u)+f_i(x)\}\le r(u)\quad (x\in D),
+\]
+where the public \(f_i\) and the offsets \(a_i(u)\) take real values or
+\( +\infty\), and \(r(u)\) is finite. The following reconstruction is
+independent of greedy first-coverage assignment. Minimum-cost assignments
+and type data have also appeared in the tropical-combinatorial setting
+of \cite{DJS}; we use the assignment to connect unordered retained
+examples to their original rows.
+
+For a realizer \(u_*\), assign each positive \(x\) to the least index
+minimizing \(a_i(u_*)+f_i(x)\). The minimum for every positive is finite.
+In each occupied row \(i\), retain a positive \(w_i\) maximizing \(f_i\)
+over its assigned positives. Record occupied rows, negative minima and
+locator roles exactly as before. Form a bipartite assignment problem:
+rows are the occupied indices \(A\), columns the recovered positive
+witnesses \(W\), and cost at \((i,w)\) is \(f_i(w)\). Delete edges of
+infinite cost. The original bijection is finite. Adding \(a_i(u_*)\) to
+each remaining entry of row \(i\in A\) changes the cost of every perfect
+matching by the same finite amount. In the shifted matrix the original
+choice is columnwise minimum and hence globally optimal.
+
+In any competing optimum every assigned entry must be columnwise equal
+to the minimum. Its row index in that column is therefore no smaller than
+the original tie-broken index. Since both matchings use each element of
+\(A\) once, the sums of assigned indices agree. Thus every assigned index
+agrees: the original matching is the unique optimum. With \(M_i\) denoting
+the minimum negative feature value (or \(+\infty\) if there are no
+negatives), find any permitted \(u\) such that
+\[
+ a_i(u)+f_i(w_i)\le r(u)\quad(i\in A),\qquad
+ r(u)<a_i(u)+M_i\quad(\text{every }i).
+\]
+The original realizer is feasible, and monotonicity proves consistency
+with all the original labels. Rows all of whose negative values are
+infinite impose no restriction since the radius is finite. This special
+optimization does not apply to an abstract preorder whose top equivalence
+class may itself be included.
+
+\section{Two consequences of the encoding model}\label{app:trade}
+\paragraph{Subclasses of boxes.}
+For any fixed nonempty subclass of axis-aligned boxes in \(\mathbb R^d\),
+the complement of a box is a union of \(2d\) initial segments in public
+orders: ascending and descending orders in each coordinate describe the
+two possible violations. Negate the sample labels, apply
+Lemma~\ref{lem:greedy}, then complement the proper feasible output.
+The bounds are \(4d\) examples and \(2d\) bits, also allowing open or
+closed sides when specified. The encoder returns the retained labels in
+their original convention; decoder and encoder flip them internally.
+The proof only takes extrema of finite samples, so it applies to this
+infinite domain assuming a fixed selection of a feasible output.
+We do not assert a measurability or computation guarantee for arbitrary
+subclasses. The unrestricted closed-box class has a simpler scheme that
+keeps coordinate extrema of positives; such a box need not belong to an
+arbitrary prescribed subclass.
+
+\paragraph{A retained-point versus bit tradeoff.}
+We give the counting consequence explicitly, following the private paths
+and distance profiles of \citet[Section~8.1 and Lemma~8]{JR}.
+Fix \(t\ge2,m\ge1,L=m+1\). Introduce portals \(p_1,\dots,p_t\) and a
+center \(c_a\) for every \(a\in\{0,\dots,m\}^t\). Join \(c_a\) to \(p_i\)
+by a path of length \(L+a_i\), internally disjoint from all the other
+paths. From each portal hang a path with marks \(x_{i,1},\ldots,x_{i,m}\)
+at distances \(L+1,\ldots,L+m\). The center-to-portal distance is
+exactly \(L+a_i\): a nondirect simple route in the bipartite core must use
+at least three private paths, of total length at least \(3L>L+m\).
+Thus at the fixed radius \(2L+m\), the trace at \(c_a\) in block \(i\)
+consists exactly of the marks \(x_{i,j}\) with \(j\le m-a_i\).
+These are \((m+1)^t\) distinct labelings of \(tm\) marks.
+The unsubdivided core has a decomposition with all \(t\) portals and one
+center in each bag. To replace an edge between a center and a portal by
+a path, attach a chain of bags containing the portal and two consecutive
+path vertices to the corresponding core bag; attach pendant paths by
+two-vertex bags. All bags have size at most \(\max(t+1,3)=t+1\).
+
+For any scheme retaining at most \(s\) examples and \(b\) fixed bits,
+\[
+ (m+1)^t\le 2^b\sum_{j=0}^{\min(s,tm)}2^j\binom{tm}{j}.
+\]
+At fixed \(t\), if \(s,b\) depend only on \(t\) and \(s<t\), the right
+side is \(O(m^s)\), a contradiction for large \(m\). Thus at least \(t\)
+examples can be necessary even with any fixed \(t\)-dependent bit
+allowance. If \(m=t\), \(s\le t\), then
+\(\sum_{j\le s}2^j\binom{t^2}{j}\le (s+1)(2e t^2/s)^s\)
+for \(s\ge1\). Taking logs and using \(s\log(t/s)=O(t)\) gives
+\(b\ge (t-s)\lgg t-O(t)\); \(s=0\) is immediate. These statements
+concern two resources separately, not a superlinear lower bound on their
+sum.
+
+For fixed \(t\ge1\) one can strengthen the retained-point lower bound to
+\(t+1\) using the existing construction of \cite[Theorem~36 and
+Corollary~37, with Lemma~8]{JR}. It gives graphs of treewidth at most
+\(t\) with \(\Omega_t(r^{t+1})\) different fixed-radius traces on
+\((r+1)(t+1)\) probes. For fixed \(b=b(t)\), a message with at most
+\(t\) retained points has only \(O_t(2^b r^t)\) possibilities. The stronger
+fixed-width exponent is a counting consequence of their construction;
+the preceding explicit uniform bound in \(t\) records the bit--point
+tradeoff separately.
+\end{document}
+

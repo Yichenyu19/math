@@ -1,0 +1,371 @@
+\documentclass[10pt]{article}
+\usepackage[margin=0.85in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\title{Geometry of Finite-Precision Attention:\\Algebraic Dimensions, Analytic Separations, and Bit Complexity}
+\author{Zhen Wang\\{\small School of Mathematics, China University of Mining and Technology}\\{\small Xuzhou, China}\\{\small\texttt{w1957474816@gmail.com}}}
+\date{December 30, 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We determine the precision dependence of bounded, fixed-temperature scalar attention when keys and queries lie in a fixed compact semialgebraic set. If its dimension is \(s\) and \(L=\log(1/\eps)\), the optimal retained information is of order \(L\min\{n,(L/\log L)^s\}\) bits, and the uniform separable approximation rank of the corresponding Gaussian and exponential dot-product kernels is of order \((L/\log L)^s\). These conclusions do not follow from metric dimension: a single regular \(C^\infty\) curve has the full ambient-dimensional cost. Even analyticity is not enough for the algebraic precision rate: on the fixed analytic arc \(t\mapsto c(e^t,e^{\sqrt2 t})\) both the rank and the bit count divided by \(L\) instead grow as \(L/\log\log L\) before the finite-length cutoff. Matching lower bounds allow randomized summaries that succeed only for each fixed query separately. A determinant--entropy reduction connects separation widths to attention memory for general positive kernels.
+\end{abstract}
+
+\section{Model and main results}
+Given a public compact domain \(M\subset\RR^d\), temperature parameter \(\beta>0\), and \(n\) pairs \((k_i,v_i)\in M\times[-1,1]\), define
+\[
+ f(q)=\frac{\sum_i K(q,k_i)v_i}{\sum_i K(q,k_i)},\qquad
+ K(q,k)=\exp(\beta q\cdot k),\quad q\in M.
+\]
+A summary has at most \(b\) retained bits before seeing the query, with a common decoding rule. Off-line processing is allowed for lower bounds, as is public randomness independent of the stream. A pointwise guarantee means that for every fixed stream and every fixed query, its additive error is at most \(\eps\) with probability at least \(2/3\). We do not require one execution to answer every query successfully in lower bounds. For online upper bounds we state when the length or public clock is known. We count retained state, not public geometric information or arithmetic used transiently to compute a state update. The results do not constrain an arbitrary transformer interface.
+
+Let \(r_\eps(K)\) be the least \(r\) for which \(\sum_{j=1}^r u_j(q)w_j(k)\) approximates \(K\) in pointwise uniform error \(\eps\); no continuity or positivity is required of the factors. Logarithms in growth laws are natural; entropy uses base two. Constants may depend on the fixed domain and \(\beta\).
+\begin{theorem}\label{thm:alg}
+If \(M\) is nonempty, compact and semialgebraic, of dimension \(s\), then as \(\eps\downarrow0\),
+\[
+ b=\Theta_{M,\beta}\!\left(L\min\{n,(L/\log L)^s\}\right),\qquad
+ r_\eps(K)=\Theta_{M,\beta}\!\left((L/\log L)^s\right).
+\]
+The rank statement is also true for \(e^{-\beta\|q-k\|^2/2}\). Matching bit upper bounds hold off-line, deterministically online if \(\log n=O(L)\), and by randomized one-pass with a free public clock, at any fixed terminal time, without a length restriction.
+\end{theorem}
+\begin{theorem}\label{thm:arc}
+On the compact analytic arc \(M=\{c(e^t,e^{\sqrt2t}):0\le t\le1\}\subset\RR^2\), for any fixed \(c>0\), the matching rank is \(\Theta(L/\log\log L)\) and the matching bit count is \(\Theta(L\min\{n,L/\log\log L\})\). The same rank conclusion holds for the Gaussian kernel. Replacing \(\sqrt2\) by a positive rational gives the semialgebraic one-dimensional rate of Theorem~\ref{thm:alg}.
+\end{theorem}
+\begin{theorem}\label{thm:smooth}
+For each \(d\ge2\) there is a compact regular embedded \(C^\infty\) curve in \(\RR^d\), of both Hausdorff and box dimension one, whose two rates are those of a full-dimensional set in Theorem~\ref{thm:alg} (set \(s=d\) in that theorem's formulas).
+\end{theorem}
+
+\section{Bit bounds from stable features and sampled kernels}
+\begin{lemma}\label{lem:upper}
+Let \(a\le K\le B\) for fixed \(a>0\). A bounded uniform rank-\(r\) approximant at error \(c_a\eps\) gives \(O(rL)\) terminal bits off-line, and \(O(r(L+\log(nr)))\) deterministic streaming bits; it also gives \(O(r\log(r/\eps))\) bits in a randomized stream of known length. Here \(r\) grows at most polynomially in \(1/\eps\) in our applications.
+\end{lemma}
+\begin{proof}
+The approximant's query sections belong to an at most \(r\)-dimensional space \(V\) of bounded functions. There is a basis \(u_j\) of unit sup norm whose coordinate functionals have norm one: in any auxiliary coordinate system maximize the absolute basis determinant over the unit ball of \(V\), then use replacement of each column to bound the corresponding dual norm. The kernel approximant's section coordinates are therefore \(O(B)\). Its empirical numerator and denominator have uniformly bounded coordinates, irrespective of \(n\). A volumetric \(O(\eps)\)-net in each sup-norm ball in \(V\) has size \((C/\eps)^r\), proving the off-line bound. For one pass quantize each coordinate contribution on an \(\eta\asymp_a\eps/r\) grid and maintain integer sums, then divide by \(n\). There are \(2r\) counters. Division of reconstructed numerator by denominator is stable because the latter stays at least \(a/2\) and the true numerator is at most the denominator in absolute value. For randomized known \(n\), sample each token independently with rate \(p=\min(1,H/n)\), with \(H=C\eta^{-2}\log(4r)\). Accumulate rounded contributions and normalize by \(np\). If \(p<1\), Bernstein and a union bound give all \(2r\) coordinate errors \(O(\eta)\), with probability at least \(2/3\) even if we declare failure on more than \(2H\) samples. If \(p=1\), sums are deterministic and \(n\le H\). Counter lengths are \(O(\log(r/\eps))\) in both cases. The guarantees are simultaneous for each fixed stream at its terminal length. A free public clock also allows unknown terminal length: on each coordinate keep a bounded grid-valued running mean \(Z_t\), using unbiased stochastic rounding of \(((t-1)Z_{t-1}+x_t)/t\). Choose a uniform mesh \(\eta'\) on an interval containing all true contributions. Given the past, rounding variance is at most \(\eta'|x_t-Z_{t-1}|/t\), since \(Z_{t-1}\) is itself a grid point and one can bound rounding variance by the mesh times distance to the nearest grid point. Thus \(t(Z_t-\bar x_t)\) is a martingale of variance \(O(\eta't^2)\). For each fixed time, Chebyshev and a union bound, with \(\eta'\asymp\eps^2/r^3\), give all \(2r\) coordinate errors \(O(\eps/r)\) with probability at least \(2/3\), using \(O(r\log(r/\eps))\) retained bits. This does not give one joint event over every stopping time.
+\end{proof}
+For small \(n\), independently retain keys and values on an ambient \(O(\eps)\) grid. Since the score, kernel and normalization are uniformly Lipschitz on the fixed bounded domain, this gives \(O_d(nL)\) bits. Rounded keys need not remain in \(M\).
+
+\begin{lemma}\label{lem:lower}
+Suppose \(m\le n\) fixed queries and keys give a square kernel matrix \(G\) with smallest singular value \(\sigma>0\). If \(\sigma\ge\exp(-L/3)\) and \(m\) grows at most polynomially in \(L\), then every pointwise randomized summary uses \(\Omega(mL)\) bits. Moreover \(r_\eps(K)\ge m\) if \(m\eps<\sigma\).
+\end{lemma}
+\begin{proof}
+Duplicate each key \(c_j\) times with \(c_j\in\{\lfloor n/m\rfloor,\lceil n/m\rceil\}\), taking the same value on copies. The answer vector on the fixed queries is \(A v\) with \(A=\operatorname{diag}(Gc)^{-1}G\operatorname{diag}(c)\). Since \(c_{\max}/c_{\min}\le2\), \(\|A^{-1}\|_\infty\le2B m^{3/2}/\sigma\). The image of the value cube contains \([-e^{-L/2},e^{-L/2}]^m\) for large \(L\). In each coordinate encode a uniformly random independent symbol from a grid of spacing \(4\eps\), giving \(\Theta(L)\) bits per symbol. The requested pointwise success decodes each symbol individually with error at most \(1/3\). Average over the \(q^m\) equiprobable input words and the independent seed, where \(q\) is the alphabet size. The mean number of coordinate errors is at most \(m/3\). Fix a seed with word-average error at most \(m/3\); this is valid for an arbitrary measurable seed, since the finite rounded-answer table has a finite law. At least \(q^m/3\) words differ from their decoded word in at most \(\lfloor m/2\rfloor\) coordinates by Markov's inequality. A Hamming ball of this radius contains at most \(2^m q^{\lfloor m/2\rfloor}\) words. Counting the \(2^b\) messages gives
+\[
+ q^m\le3\,2^b\,2^m q^{\lfloor m/2\rfloor},
+\]
+and hence \(b\ge\lceil m/2\rceil\log_2 q-m-\log_2 3=\Omega(mL)\). No simultaneous success is required. Optional rounding of the chosen values to precision \(\eps/4\) preserves symbol decoding because \(A\) is row-stochastic. For the rank claim, uniform kernel error \(\eps\) gives matrix operator error at most \(m\eps\); a lower-rank matrix has a unit null vector and error at least \(\sigma\).
+\end{proof}
+
+\section{Algebraic precision law}
+The space of traces on \(M\) of degree at most \(h\) polynomials has dimension \(O_M((h+1)^s)\). Indeed its ideal is the vanishing ideal of the affine Zariski closure, whose dimension equals the semialgebraic dimension; apply the cumulative Hilbert polynomial \cite{coste,ap}. This is a classical step, not a contribution. Truncating the exponential score's Taylor series at total degree \(h\asymp L/\log L\) gives sup error \(O(\eps)\) uniformly on \(M^2\) and a separated expression whose query sections are in that trace space. Lemma~\ref{lem:upper} yields the bit upper bounds and the trace dimension yields the rank upper bound.
+
+For the converse if \(s\ge1\), some coordinate projection of a smooth highest-dimensional semialgebraic cell contains a fixed \(s\)-box (its tangent projection has full rank locally). Take a tensor grid of side count \(h\) in the box and lift each point into \(M\). For lifts \(x_i=(u_i,w_i)\), the full exponential Gram matrix is \(G\circ H\), where \(G\) is the Gram matrix on the projected grid and \(H_{ij}=e^{\beta w_i\cdot w_j}\). The power series gives \(H-\mathbf 1\mathbf 1^\top\succeq0\), so \(G\circ H\succeq G\) by the Schur product theorem. The projected grid is a Kronecker product of one-dimensional matrices. On each coordinate, for \(t_i=b+i\Delta\) with \(\Delta\asymp 1/h\), the matrix \(e^{\beta t_i t_j}\) is a bounded positive diagonal scaling of \((z_i^j)_{ij}\), where \(z_i=e^{\beta\Delta^2 i}\). The inverse matrix entries are coefficients of cardinal polynomials. For each such polynomial, its coefficient sum is bounded by
+\[
+ \frac{\prod_{j\ne i}(1+|z_j|)}{\prod_{j\ne i}|z_i-z_j|}
+ \le (C h^2)^{h-1}.
+\]
+Thus the smallest eigenvalue is at least \(\exp(-C h\log(2h))\), also after taking the fixed-dimensional tensor product and lifting. Choose \(h\) the largest integer up to a sufficiently small constant times \(L/\log L\), with \(h^s\le n\) for the bit bound. Lemma~\ref{lem:lower} applies. If \(s=0\) the set is finite, and a single arbitrary constant value needs \(\Omega(L)\) bits; rank at least one is enough for the lower claim. Gaussian kernels differ from the exponential by separate positive bounded factors in the two arguments (diagonal congruence for the Gram matrix). This completes Theorem~\ref{thm:alg}.
+
+\section{An irrational analytic arc with an intermediate law}
+After parametrization, \(K(t,u)=\exp(a e^{t+u}+a e^{\sqrt2(t+u)})\) with \(a=\beta c^2>0\). For \(|t|\le R\) complex and \(u\in[0,1]\), its log absolute maximum is \(O(e^{\sqrt2 R})\). Cauchy's estimate for Taylor coefficients, followed by the geometric tail on \([0,1]\), gives uniform approximation by a degree-\(h\) polynomial in \(t\) with log error at most \(-h\log\log h+O(h)\), taking \(R=(\log h)/(2\sqrt2)\). Its sections span dimension at most \(h+1\); take \(h\asymp L/\log\log L\) for upper bounds. More generally, an entire parametrized kernel section bounded by \(U(R)\) on the complex radius-\(R\) polydisc has tensor Taylor rank \(O_s(((L+\log^+U(R))/\log R+1)^s)\) for \(R\ge2\). One sums the geometric tail outside the coordinatewise degree cutoff; compact chart domains are rescaled into the unit polydisc. This is a sufficient complexity estimate, not a characterization.
+
+For the arc's lower bound use its exact positive expansion
+\[
+ K(t,u)=\sum_{p,q\ge0}\frac{a^{p+q}}{p!q!}\,
+       e^{(p+\sqrt2 q)t}e^{(p+\sqrt2 q)u}.
+\]
+For large integer \(m\), put \(J=\lfloor m/\log m\rfloor\). The fractional parts of \(q\sqrt2\), \(0\le q\le J\), form a \(C/J\)-net of the unit circle. Indeed consecutive convergent denominators of \(\sqrt2=[1;2,2,\ldots]\) grow by a factor at most three. Use a last denominator \(Q\le J\) with \(Q\ge J/3\), take the corresponding rational grid of period \(Q\), and compare pointwise via the error \(<Q^{-2}\). Now place \(m\) equally spaced target frequencies in \([3J,4J]\). Each can be approximated within \(C/J\) by \(p_j+\sqrt2 q_j\) with \(0\le p_j\le5J, 0\le q_j\le J\). As \(J^2/m\to\infty\), the ordered frequencies \(\lambda_j\) satisfy \(|\lambda_i-\lambda_j|\ge c(J/m)|i-j|\). Their expansion weights are all at least \(e^{-C J\log J}\). On the time grid \(t_i=i/(m-1)\), selecting these features gives a Vandermonde matrix in nodes \(z_j=e^{\lambda_j/(m-1)}\). Its node gaps are at least \(c(J/m^2)|i-j|\), with bounded node magnitudes. The product denominator of the cardinal polynomial is at least
+\[
+ (c J/m^2)^{m-1} j!(m-1-j)!\ge (c' J/m)^{m-1}
+\]
+by the elementary factorial bound. The numerator coefficient sum is \(\exp(O(m))\), so the inverse matrix has norm at most \(\exp(Cm\log\log m)\). The discarded features are PSD. Thus the Gram eigenvalue is at least \(\exp(-Cm\log\log m)\) on a grid of size \(m\). Lemma~\ref{lem:lower} with \(m\asymp \min(n,L/\log\log L)\), using sufficiently small constants and the trivial one-point fallback, proves Theorem~\ref{thm:arc}. Uniform Gaussian separation rank again follows by diagonal congruence and bounded separated factors.
+
+
+All of these compact arcs are definable in the restricted analytic
+structure. For irrational \(\alpha\), polynomial traces of total
+degree \(h\) on the arc have dimension exactly \(\binom{h+2}{2}\):
+the exponents \(p+\alpha q\) are distinct, and exponential functions at
+distinct real exponents are linearly independent by a derivative
+Vandermonde matrix. Thus polynomial trace dimension is not by itself
+an exact width predictor on real-analytic (even definable) domains.
+
+\paragraph{Arithmetic oscillation (a complementary example).}
+In the same family \(c(e^t,e^{\alpha t})\), \(\alpha\in[1,2]\),
+the upper rate \(O(L/\log\log L)\) is uniform in \(\alpha\).
+For any irrational \(\alpha\) and any large convergent denominator
+\(Q\), set \(m=\lfloor e^{Q/32}\rfloor\). In the frequency construction
+use the first \(Q\) residues (instead of the last denominator below
+\(J\)); their mesh is at most \(3/(2Q)\), while target spacing is
+of order \(1/\log m\). One may take \(J=\lfloor m/\log m\rfloor\)
+and targets \(3J+j/\log m\), whose gaps are at least
+\(1/\log m\) before moving by at most \(3/(2Q)\). The same
+Vandermonde argument shows a matching lower along an infinite
+sequence of precisions. Nevertheless one can choose an irrational
+\(\alpha\) by large continued-fraction coefficients so that along
+another sequence its rank is \(o(L/\log\log L)\):
+for a convergent \(p_j/q_j\), set \(L_j=e^{q_j^2}\) and choose the
+next denominator greater than \(e^{2L_j}\). Kernel sections
+parametrized by \(t,u\) differ from the rational-arc kernel by
+\(O(e^{-2L_j})\) uniformly, by the mean value theorem in \(\alpha\).
+A degree-\(h\) ambient Taylor expansion on the rational arc has
+rank at most \(2q_jh+1\), since monomials reduce to exponents
+\((m q_j+n p_j)/q_j\) with \(m+n\le h\) and \(p_j/q_j\le2\).
+At \(h=O(L_j/\log L_j)\) this rank is
+\(O(q_j L_j/\log L_j)=o(L_j/\log\log L_j)\).
+The same two subsequence comparisons hold for the saturated bit
+count divided by \(L\) by Lemmas~\ref{lem:upper}--\ref{lem:lower}.
+The exponential curves and their arithmetic behavior in a different
+observable (complex polynomial restriction constants) are classical
+in the work of Coman--Poletsky \cite{cp}. The resource quantity
+studied here is real uniform kernel rank and normalized summary bits.
+
+
+
+
+There is also a strict rational/irrational distinction at the
+lower scale: for every irrational \(\alpha\), the ratio of rank to
+\(L/\log L\) tends to infinity, even if the uniform
+\(L/\log\log L\) law fails. Fix an arbitrary integer \(h\).
+Use the \(h\) fractional residues of \(b\alpha\) for
+\(0\le b<h\), which have a positive minimum circular gap.
+Repeat them in consecutive integer blocks starting at \(2h\):
+each frequency is \(m+b\alpha\) with \(m\ge0\).
+For \(N\) such ordered frequencies the largest index is
+\(N/h+O_h(1)\), so the factorial weight costs at most
+\((N/h)\log N+O_h(N)\) in log inverse scale. The
+Vandermonde conditioning costs only \(O_h(N)\), because
+frequency gaps have a fixed lower bound for that \(h\). Take
+\(N=\lfloor c h L/\log L\rfloor\) with fixed small \(c>0\).
+For sufficiently large \(L\) depending on \(h\), the rank and
+normalized saturated-bit lower bounds have order at least \(N\).
+Let \(h\) be arbitrarily large. The rational rate is therefore
+characterized by rationality, not just by one badly approximable
+irrational example.
+
+\subsection*{An exact arithmetic boundary for a uniform rate}
+Let \(q_j,q_{j+1}\) be consecutive convergent denominators of an
+irrational \(\alpha\in[1,2]\). The full asymptotic
+\(r_\eps(K)=\Theta(L/\log\log L)\), uniformly for all small
+\(\eps\), holds if and only if
+\[
+ \limsup_j\frac{\log\log q_{j+1}}{q_j\log q_j}<\infty.
+\]
+It also characterizes the same rate for the saturated bit count
+divided by \(L\). Necessity follows by the rational approximation
+above with \(L=(\log q_{j+1})/2\).
+Writing \(U=\log\log q_{j+1}\), the normalized upper bound there
+is \(O(q_j\log U/U)\), which tends to zero on a subsequence
+whenever \(U/(q_j\log q_j)\to\infty\).
+
+For sufficiency suppose \(\log\log Q\le A q\log q\) for successive
+denominators \(q,Q\) beyond a constant. At target grid size \(N\)
+let \(k=\lfloor N/\log N\rfloor\) and choose successive denominators
+\(q<16\log N\le Q\), with \(p/q\) the smaller convergent.
+All constants may depend on \(A\). If \(Q\le k\), its rational
+mesh (within \(3/(2Q)\) for each target) yields the previous
+Vandermonde lower with \(N\) nodes separated in frequency by
+\(\Omega(1/\log N)\), and with monomial indices \(O(k)\).
+
+If \(Q>k\) and \(\log N\le B q\log q\), fix \(B>2A+1\) and
+use frequencies near \(x_b=3q+4b/q\), \(0\le b<N\).
+Write \(x_b=m_b+r_b p/q\) exactly with \(0\le r_b<q\),
+\(m_b\ge0\), by coprimality. Replacing \(p/q\) by \(\alpha\)
+moves them by at most \(1/q\). Their separation is \(\Omega(1/q)\),
+with distance between ordered frequencies at least
+\(2|b-b'|/q\). Indices are \(O(q+N/q)\), so the log inverse
+minimum weight is \(O(N\log N/q+q\log q)=O_B(N\log\log N)\).
+For sample times \(i/(N-1)\), node gaps in the exponential
+Vandermonde are \(\Omega(|b-b'|/(qN))\), with bounded
+node magnitudes. The factorial products in the Lagrange
+denominators give log inverse norm \(O(N\log q)\).
+
+Otherwise \(Q>k\), \(\log N>B q\log q\) and
+\(\log Q\le\sqrt N\). Put \(H=\lceil\log N/q\rceil\),
+\(G=\lceil N/H\rceil\), \(M'=GH\in[N,N+H)\).
+Use the same centers \(x_b\) for \(0\le b<G\), but now use
+monomial index pairs \((m_b+(H-\ell)p,r_b+\ell q)\) for
+\(0\le\ell<H\). The frequencies are
+\[
+ Hp+x_b+(r_b+\ell q)(\alpha-p/q)
+\]
+and the indices are \(O(G/q+Hq+q)=O(k)\).
+The frequencies within a cluster differ successively by
+\(|q\alpha-p|>1/(Q+q)\), and all cluster perturbations have
+size \(O(H/Q)=o(1/q)\).
+At times \(i/(M'-1)\), the Vandermonde nodes are bounded.
+For any node in cluster \(b\), the distance product over
+other clusters is at least
+\[
+ \left(\frac{c}{qM'}\right)^{H(G-1)}
+       (b!(G-1-b)!)^H\ge (c'/(qH))^{M'-H}.
+\]
+Within its cluster the distance product is at least
+\((1/(2QM'))^{H-1}\). Thus the log inverse norm is
+\(O(M'\log(qH)+H\log(QM'))=O(N\log\log N)\).
+The features' factorial weight cost in this case is only
+\(e^{O(N)}\) in inverse scale. All three cases yield the required
+Gram lower at order \(N\); in the last case take any \(N\)-point
+principal submatrix (min eigenvalue cannot decrease). Lemma~\ref{lem:lower}
+finishes the uniform criterion.
+
+\section{A single smooth curve with full ambient cost}
+A related digit-graph construction for nonpluripolarity is documented in \cite{pome}. Here we require explicit finite cardinal interpolation, not merely nonpluripolarity. Let \(C=\{\sum_{j\ge1}b_j4^{-j}:b_j\in\{0,1\}\}\).
+For each \(j\), choose a smooth digit reader \(\psi_j:[0,1]\to[0,1]\)
+that equals \(b_j\) on \(C\), with
+\(\|\psi_j^{(k)}\|_\infty\le C_k4^{jk}\).
+For example, place smooth plateaus on the level-\(j\) cylinders
+with digit one, using their gaps of order \(4^{-j}\) for transitions.
+Their support intervals can be disjoint; a rescaled fixed plateau
+gives the derivative bound. Split digits into \(d\) cyclic channels.
+Set
+\[
+ y_\ell(x)=\sum_{p\ge1} e^{-p^2}\psi_{d(p-1)+\ell}(x),\quad
+ \ell=2,\ldots,d,\qquad
+ \gamma(x)=(x,y_2(x),\ldots,y_d(x)).
+\]
+The derivative series converges uniformly at every fixed order, so
+the graph is a compact regular \(C^\infty\) embedding, bi-Lipschitz
+to its interval. Coordinate rescaling into any fixed ball changes
+only constants.
+
+Fix \(h\), set \(q=2^h\), and allow the first \(h\) digits of each
+channel to vary freely, all later digits zero. These are \(q^d\)
+points on the graph. For any one \(y\)-coordinate, two of its \(q\)
+levels first differing at digit \(p\) are separated by at least
+\(c e^{-p^2}\), since the remaining tail is less than a fixed
+fraction of that leading entry. For any chosen level there are
+\(2^{h-p}\) others first differing there. The product of all its
+distances to other levels is therefore at least
+\[
+ \exp\!\left(-\sum_{p=1}^h 2^{h-p}(p^2+C)\right)
+ \ge e^{-C' q}.
+\]
+When all \(y\)-coordinates are fixed, the \(q\) first coordinates
+form a translate of the first-channel Cantor grid. The analogous
+distance product is \(\ge e^{-C'q}\), now with \(O(dp)\) instead
+of \(p^2\) in the exponent. For each target point, multiply the
+\(d-1\) univariate cardinal Lagrange polynomials in its
+\(y\)-coordinates by the first-coordinate cardinal polynomial
+on its particular fiber. The product vanishes at every other
+graph point in the grid, equals one at the target, has total
+degree at most \(d(q-1)\), and has monomial coefficient
+\(\ell^1\)-norm \(e^{O_d(q)}\), by the distance-product bound and
+bounded nodal locations.
+
+Use the feature expansion
+\(e^{\beta x\cdot y}=\sum_\nu \beta^{|\nu|}x^\nu y^\nu/\nu!\).
+Each cardinal polynomial is an inner product with that feature
+map, whose coefficient vector has norm at most
+\(e^{O(q\log(2q))}\): rescaling each coefficient by
+\(\sqrt{\nu!/\beta^{|\nu|}}\) costs at most this factor at the
+stated degree. Thus the grid feature matrix has an explicit
+inverse on evaluations with operator norm at most
+\(q^{d/2}e^{O(q\log(2q))}\) (stack the cardinal coefficient
+vectors). Equivalently its Gram smallest eigenvalue is at
+least \(e^{-O(q\log(2q))}\). Choosing the largest feasible
+dyadic \(q\) in Lemma~\ref{lem:lower} gives the full ambient
+rank and bit lower bounds. Ambient Taylor features attain
+both. This proves Theorem~\ref{thm:smooth}, without any
+slowly growing loss or restriction to finite smoothness.
+
+\section{A general width-to-bits inequality}
+Let \(K\) be any continuous kernel on two compact domains, bounded between fixed positive \(a,B\). Let \(d_j\) be the infimum of uniform error of rank-\(j\) separated approximation, and \(D_m\) the maximum absolute determinant of an \(m\times m\) sampled kernel submatrix. Max-volume skeleton interpolation gives \(D_m\ge\prod_{j=0}^{m-1} d_j\) when these widths are positive: a maximizing nonzero \(j\)-minor defines a rank-\(j\) cross approximant; each entry residual is the determinant of its bordered minor divided by the seed determinant by Schur complementation. If the relevant widths vanish, the lower statement is vacuous. This uses classical skeleton interpolation \cite{gtz}.
+
+For any \(m\le n\) with a nonzero minor, apply balanced duplications as in Lemma~\ref{lem:lower}; \(|\det A|\ge D_m/(2mB)^m\). Draw marks independently and uniformly from \([-1,1]\). The answer vector has differential entropy \(m+\log_2|\det A|\). Let \(S\) be the summary and \(R\) independent full random seeds including a decoder seed for each fixed query. Given \((S,R)\), an individual coordinate has support length at most \(2\eps\) on decoding success and at most two otherwise. Splitting the differential entropy by the success flag gives
+\[
+ h_2(Y_i\mid S,R)\le1+h_2^{\rm bin}(\delta)-(1-\delta)\log_2(1/\eps)
+\]
+if failure probability is at most \(\delta\le1/2\). Conditional entropy is subadditive and \(b\ge I(Y;S\mid R)\), so
+\[
+ b\ge\sum_{j=0}^{m-1}\log_2\frac{d_j}{2mB}
+    +m\big[(1-\delta)\log_2(1/\eps)-h_2^{\rm bin}(\delta)\big].
+\]
+For example, if all those widths are at least \(\eps^\alpha\) with \(\alpha<1-\delta\) and \(\log m=o(L)\), this is a matching-order \(\Omega(mL)\) lower bound. The theorem uses continuous values and measurable summaries. It is not a same-precision equivalence for arbitrary irregular width decay.
+
+
+\paragraph{Spectral counterpart.}
+For any two probability measures on the domains, let \(\sigma_j\)
+be the singular values of the Hilbert--Schmidt integral operator
+defined by \(K\). Expanding a finite singular-vector truncation
+and integrating orthonormal determinants gives
+\[
+ \mathbb E |\det(K(q_i,k_j))|^2
+   =(m!)^2\sum_{j_1<\cdots<j_m}
+        \prod_{\ell=1}^m\sigma_{j_\ell}^2 .
+\]
+The formula passes to the limit in \(L^2\) of the determinant:
+for each permutation its product uses independent pairs, and
+telescoping products bounds the difference by the individual
+kernel \(L^2\) error times bounded \(L^2\) norms of the other factors.
+Hence \(D_m\ge m!\prod_{j=1}^m\sigma_j\) and the same entropy proof
+can replace its first sum by \(\sum_{j=1}^m\log_2(\sigma_j/(2eB))\)
+(here \(e\) is Euler's number). For example, the fixed-time heat
+kernel on \(\mathbb T^d\) is strictly positive, and its singular
+values under Haar measure are \(e^{-t|k|^2}\).
+A Fourier cutoff gives uniform rank \(O(L^{d/2})\), and the inequality
+gives \(\Omega(L\min(n,L^{d/2}))\) bits. This matches the upper in the
+long-stream regime; a small-stream cutoff additionally follows
+for that smooth bounded-domain kernel by grid quantization.
+The same method for the periodic Poisson kernel gives exponent
+\(d+1\) instead of \(d/2+1\) for long-stream bits.
+
+
+\section{Deterministic one-pass memory at unrestricted lengths}
+Let \(R(L)\) denote any of the precision scales proved above by
+matching rank and well-conditioned finite witnesses: the algebraic
+rate, the uniform-rate irrational arc, or the full ambient smooth
+rate. In the usual time-inhomogeneous one-pass finite-state model
+(the length and position may be public), the deterministic optimal
+retained bits at fixed terminal length \(n\) are
+\[
+ \Theta\!\left(\min\{nL, R(L)(L+\log(n+1))\}\right).
+\]
+The upper bounds follow from storing an input grid or from the
+deterministic accumulator in Lemma~\ref{lem:upper}. For the lower,
+the previous terminal information bound suffices when
+\(\log n=O(L)\). Otherwise choose a witness of size
+\(m\asymp R(L)\) with normalized inverse norm at most
+\(e^{L/2}\) (taking its constant small enough). Form a
+parallel approximate counting instance with \(m\) counters and
+\(T=\lfloor n/m\rfloor\) words: each word contributes one binary
+mark with each of the same ordered witness keys. Padding with known
+zero tokens gives exactly \(n\) tokens. If \(G\) is the
+unscaled witness, its normalized response map for the \(m\)
+counts divided by \(T\) is
+\(A=\operatorname{diag}(G c)^{-1}G\,T\), where \(c_j=T\) or
+\(T+1\) after padding. Its inverse still has norm at most
+\(O(e^{L/2})\) by the same bound as in Lemma~\ref{lem:lower}.
+Decoding at each of the fixed queries then gives each count to
+additive error less than \(T/3\) for small \(\eps\).
+Bundling \(m\) consecutive deterministic transitions into one
+word transition uses the same state width, so Wang's parallel
+approximate-counting lower bound \cite{wang} gives
+\(\Omega(m\log T)=\Omega(R(L)\log n)\) bits.
+This strengthens the precision law at very long streams; the
+extra term does not apply to bounded-error randomized accumulation.
+
+\section{Literature and limitations}
+Altschuler--Parrilo \cite{ap} give algebraic-variety kernel rank upper bounds via the Hilbert function. Our use of that upper mechanism is explicit; the candidate additions are explicit finite-size witnesses, normalized bit laws even for pointwise randomness, and the sharp analytic and smooth separations. Gaussian RKHS entropy bounds on cubes \cite{kuhn} already predict the same ambient precision exponent and imply a cube rank lower by width/entropy comparison. We do not claim first occurrence of that exponent. Recent streaming attention lower bounds and sketches study different assumptions on growing dimension, memory interface, or precision \cite{attentionprior}; we make no claims about the expressivity or speed of trained models. The following remain open here: an intrinsic complete classification on all real-analytic or definable compact sets, an exact same-precision width--bits equivalence for irregular kernels, and strong tracking with a single run succeeding at all adaptive stopping times.
+
+\section*{AI use and review status}
+Generative AI was used in the research and preparation of this preprint,
+including work on the mathematical arguments and their exposition.
+The present version was prepared with AI assistance from the author's
+research materials. No external peer review or end-to-end formal
+verification of this manuscript is claimed.
+\begin{thebibliography}{9}
+\bibitem{ap} J. M. Altschuler and P. A. Parrilo. Kernel approximation on algebraic varieties. \emph{SIAM Journal on Applied Algebra and Geometry}, 2023. \href{https://doi.org/10.1137/21M1425050}{DOI}.
+\bibitem{coste} M. Coste. \emph{An Introduction to Semialgebraic Geometry}. Theorem 3.20 (real Zariski closure dimension); see also standard cumulative Hilbert polynomial theory.
+\bibitem{cp} D. Coman and E. A. Poletsky. Polynomial estimates, exponential curves and Diophantine approximation. \href{https://arxiv.org/abs/1009.4408}{arXiv:1009.4408}.
+\bibitem{pome} Pome contributors. Smooth curves which are not pluripolar, Theorem 5.51.1. \href{https://mingchenxia.github.io/Pome/sections/smooth-curves-which-are-not-pluripolar/}{Chapter}.
+\bibitem{kuhn} T. K\"uhn. Covering numbers of Gaussian reproducing kernel Hilbert spaces. \emph{Journal of Complexity}, 27, 2011. \href{https://www.sciencedirect.com/science/article/pii/S0885064X11000069}{Publisher}.
+\bibitem{wang} Approximate counting with deterministic branching programs, parallel approximate counting theorem (Theorem 1.7, v1). \href{https://arxiv.org/html/2406.12149v1#S1.Thmtheorem7}{arXiv:2406.12149}.
+\bibitem{gtz} S. A. Goreinov, E. E. Tyrtyshnikov, and N. L. Zamarashkin. A theory of pseudoskeleton approximations. \emph{Linear Algebra and its Applications}, 261:1--21, 1997.
+\bibitem{attentionprior} For the differing online streaming model and problem statement see \href{https://arxiv.org/abs/2606.07205}{arXiv:2606.07205}.
+\end{thebibliography}
+\end{document}

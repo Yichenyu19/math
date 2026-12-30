@@ -1,0 +1,322 @@
+
+\documentclass[10pt]{article}
+\usepackage[margin=0.82in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}
+\title{Adaptivity Gaps for Exact Graph Parity Retrieval\protect\\under Bounded Static Corruption}
+\author{Zhen Wang\\{\small School of Mathematics, China University of Mining and Technology}\\{\small Xuzhou, China}\\{\small\texttt{w1957474816@gmail.com}}}
+\date{December 30, 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+Each edge of a known graph records the XOR of its endpoints' unknown
+binary labels. An adversary corrupts at most \(e\) distinct edge records;
+the reader must recover the XOR between designated terminals exactly.
+We prove a quadratic conversion from optimal adaptive to optimal
+nonadaptive query complexity for every error budget. Consequently,
+for any fixed positive error budget, the largest possible adaptivity
+factor on \(M\)-edge graphs is of order \(\sqrt M\), already on simple
+planar two-terminal series--parallel graphs. The proof compresses
+the relevant counterfactual query runs by using the ordered level cuts
+of an integral min-cost-flow dual. On series chains of heterogeneous
+parallel path bundles we also give an exact adaptive and nonadaptive
+minimax formula for arbitrary positive edge costs.
+\end{abstract}
+
+\section{Model}
+The physical dictionary is a finite undirected graph \(G=(V,E)\) with
+two distinct terminals \(s,t\), no loops, and possibly parallel
+edges. Unknown \(x\in\{0,1\}^{V}\) determines clean edge labels
+\(x_u\oplus x_v\). At most \(e\) positions are flipped before a query
+is made; a read is exact for the stored (possibly corrupted) bit,
+and repeated readings give no extra information. A reader is
+required to give \(x_s\oplus x_t\) for every allowed input.
+Let \(D\) denote optimal worst-case adaptive cost and \(N\) optimal
+nonadaptive cost, with unit costs unless explicitly weighted. Cost
+is infinite if exact retrieval is impossible. Randomized algorithms
+with zero error and a worst-case cap do not change these minima:
+the input-and-error space is finite, so a common seed can be fixed.
+We do not study stochastic errors, bounded-error retrieval, or
+randomized expected costs.
+
+\section{A sharp quadratic graph bound}
+\begin{theorem}\label{thm:main}
+Let \(M=|E|\) and assume finite exact complexity. For \(e\ge1\),
+\[
+ N\le\min\left\{M,\ D+(D-1)\left\lfloor\frac{D-e+1}{2}\right\rfloor\right\}
+ \le \min\{M,D(D+1)/2\}.
+\]
+In particular \(N/D\le(1+\sqrt{1+8M})/4\).
+For every fixed \(e\ge1\) and all sufficiently large \(M\), some
+simple planar two-terminal series--parallel graph with exactly
+\(M\) edges has \(N/D=\Omega_e(\sqrt M)\).
+When \(e=0\) both costs equal the shortest terminal-to-terminal path
+length.
+\end{theorem}
+
+\paragraph{Nonadaptive benchmark.}
+The difference between clean edge strings with opposite target answers
+is exactly the indicator of an \(s\)--\(t\) cut. Hamming balls of radius
+\(e\) intersect precisely at distance at most \(2e\). Thus a set of
+edges is sufficient precisely when it meets every terminal cut in
+at least \(K=2e+1\) positions. For positive edge costs, the least cost
+is the cost of the minimum-total-cost \(K\) edge-disjoint terminal
+paths: use Menger in the selected subgraph, and discard unneeded
+edges. In particular, with unit costs, \(N\) is the unit-cost
+minimum-cost \(K\)-flow value on the bidirected graph, with capacity
+one per arc. By integrality and positive cost, oppositely used
+arcs on an edge can be canceled and are absent in an optimum.
+
+\paragraph{Ordered cut certificate.}
+Residual-graph shortest-path potentials of an integral optimum give
+integer vertex potentials \(p\). Complementary slackness yields
+\[
+ N=K(p_t-p_s)-\sum_{uv\in E}(|p_u-p_v|-1)_+ .
+\]
+Indeed the reduced cost of the arc \(u\to v\) is
+\(1-(p_v-p_u)\). An unused arc has nonnegative reduced cost, a
+used arc nonpositive, and replacing costs by reduced costs
+telescopes through the flow balance. At most one direction
+has strictly negative reduced cost. This also gives the
+displayed identity when some arc has zero reduced cost. For
+integers \(p_s<j\le p_t\) consider the cut at level \(j\);
+each edge crosses a contiguous interval of levels. Since \(N>0\)
+there is at least one level.
+
+Run the reader on the zero labeling with no flips, and let \(Q_0\)
+be its probes. Each level cut contains at least \(e+1\) of these
+probes: otherwise the cut difference and at most \(e\) flips
+on its queried edges would match the clean transcript. Discard
+intervals of \(Q_0\) that cross no level. Starting at the first
+uncovered level select from its containing intervals the \(e\)
+with right endpoints farthest to the right. Use the same set
+\(F\) of \(e\) edges through their minimum right endpoint; then
+restart at the next level. In a nonfinal cell at least two
+different intervals retire: one among the selected attaining
+the minimum endpoint and one unselected with endpoint no later
+(there are \(e+1\) or more at the cell start). At least \(e+1\)
+intervals cover the last cell's starting level. Therefore the
+number \(h\) of cells satisfies
+\(2(h-1)+e+1\le |Q_0|\le D\).
+
+For each cell, run the reader on zero with precisely its set
+\(F\) flipped, generating probes \(Q_F\).
+For any level \(j\) of that cell, the cut-labeling differs from this
+transcript only at probes in \(\delta_j\setminus F\) because
+\(F\subseteq\delta_j\); at least \(e+1\) such probes must occur to
+prevent a consistent opposite input. The union
+\(U=Q_0\cup\bigcup_F Q_F\) therefore crosses every \emph{level}
+cut at least \(K\) times. No claim about all cuts is needed.
+Every replay shares the first query with the clean run, so
+\(|U|\le D+h(D-1)\). Count level crossings, then use the dual:
+\[
+ K(p_t-p_s)\le |U|+\sum_{uv\in E}(|p_u-p_v|-1)_+
+ \quad\Longrightarrow\quad N\le |U|.
+\]
+Together with \(N\le M\) this proves the upper bounds. For \(e=0\)
+the clean transcript itself needs a terminal path since otherwise
+a component relabeling flips only the target; querying a shortest
+path suffices. The matching lower family follows below.
+
+\section{Exact weighted minimax on series path bundles}
+Consider a chain of \(k\ge1\) stages; each is a bundle of internally
+vertex-disjoint paths linking successive junctions, with no other
+connections. Let \(S_i(j)\) be the sum of the \(j\) cheapest path costs
+in stage \(i\).
+\begin{theorem}
+If a stage has fewer than \(2e+1\) paths, exact retrieval is impossible
+even if all edges are read. Otherwise put
+\[
+ A_i=S_i(2e+1)-S_i(e+1),\qquad B_i=S_i(e+1)-S_i(1).
+\]
+Index the stages by nonincreasing \(A_i\). The exact nonadaptive and
+adaptive worst-case costs are respectively
+\[
+ N_e=\sum_i S_i(2e+1),\qquad
+ D_e=\sum_i S_i(e+1)+\max_{1\le j\le k}
+       \left(A_j-\sum_{h>j} B_h\right).
+\]
+The adaptive lower bound holds even for arbitrary interleavings,
+individual-edge probes, and zero-error randomization measured by a
+worst-case cost cap.
+\end{theorem}
+\begin{proof}
+A stage bit is the XOR at its two junctions. Any assignment of stage
+bits gives some labeling of all junctions, and the answer is the XOR
+of the stage bits. Fix a transcript. A path votes only when all its
+edges have been read; then its vote is their observed XOR. A proposed
+assignment of stage bits is consistent with the transcript precisely
+when the number of completed paths whose votes disagree with their
+stage bits is at most \(e\). Necessity holds path by path. For
+sufficiency, flip one queried edge in every completed disagreeing
+path. Keep all queried labels on incomplete paths and extend their
+edge labels using an unqueried edge to enforce the prescribed XOR.
+These clean edge labels arise by propagation along each path from
+its junction, and agree at the other junction. The changes give one
+static corruption set. In particular, arbitrary partial path
+information cannot improve the compatibility criterion.
+
+Reading \(2e+1\) cheapest paths in each stage and taking majorities
+works nonadaptively. Any fixed set of probes completing at most \(2e\)
+paths in some stage admits observations split between two parities
+with at most \(e\) of each; all other stages can be clean. Either bit is
+then compatible at that stage, giving opposite answers. This proves
+both the nonadaptive formula and infeasibility if a stage is too small.
+
+Consider any deterministic exact adaptive reader on the all-zero
+clean edge labeling. It must complete at least \(e+1\) paths in each
+stage before stopping, else changing the stage bit and spending at
+most \(e\) flips gives an indistinguishable input. Let \(\pi\) be the
+order of the \((e+1)\)-st path completions, which are distinct steps.
+For each \(j\), branch from this run at the completion of that path in
+stage \(\pi_j\): give an opposite vote there and at the next
+\(e-1\) path completions in the same stage, by toggling the last
+queried edge of each such path. Give clean replies on all other probes,
+including later completions. For \(e>0\), until \(2e+1\) paths in
+stage \(\pi_j\) are completed, its votes contain at most \(e\) of
+either sign, so both target answers remain feasible with every other
+stage kept at zero. Thus \(2e+1\) must be completed there. Every later
+stage needs at least one completed path (changing a stage with zero
+completed paths costs nothing extra in the consistency criterion).
+Every earlier stage already completed at least \(e+1\). This forces
+cost at least
+\[
+ \sum_i S_i(e+1)+
+       \max_j\left(A_{\pi_j}-\sum_{h>j} B_{\pi_h}\right).
+\]
+The adversarial run is realizable by a fixed corrupt vector against
+the deterministic policy, since each altered reply is on a distinct
+edge. When \(e=0\), one completed path per stage is necessary and
+sufficient directly. For randomized policies with universal zero
+error and a worst-case cap, fix a seed from the intersection of the
+finitely many input-and-corruption events of probability one; the
+deterministic lower bound applies.
+
+For the upper bound, process stages sequentially; within each, read
+paths from shortest to longest, maintaining the remaining discrepancy
+budget \(r\) from the original \(e\). Stop reading that stage once some
+sign reaches \(r+1\) votes. It must be correct. If \(f_i\) wrong path
+votes have been seen there, subtract \(f_i\) from \(r\). This is safe
+even when an observed correct vote hides an even number of corrupt
+edges: each wrong path vote charges only one necessary disjoint
+corruption, so the new \(r\) may overestimate actual remaining flips.
+The total cost for order \(\pi\) is
+\[
+ \sum_j S_{\pi_j}\left(e+1-\sum_{h<j}f_{\pi_h}+f_{\pi_j}\right),
+ \qquad f_i\ge0,\quad\sum_i f_i\le e.
+\]
+Each piecewise-linear extension of \(S_i\) is convex, since lengths
+are sorted. Therefore the sum is bounded by its largest value at a
+vertex of the discrepancy simplex: zero discrepancies, or all
+\(e\) discrepancies at one stage. These are exactly the claimed
+baseline and the displayed lower bounds. The last stage's surcharge
+is nonnegative, so the baseline is redundant.
+
+Finally, consider adjacent stages \(a,b\) with \(A_a\ge A_b\).
+After removing their common tail subtraction, the local maximum in
+order \(a,b\) is \(\max(A_a-B_b,A_b)\le A_a\), whereas in order
+\(b,a\) it is \(\max(A_b-B_a,A_a)\ge A_a\). All other terms
+are unchanged by that exchange. Thus descending \(A_i\) minimizes
+the worst cost and attains the lower bound.
+\end{proof}
+
+\begin{corollary}
+For fixed \(e\ge1\), adaptive versus nonadaptive exact retrieval can
+differ by an arbitrarily large multiplicative factor, even for a chain
+whose stages are internally disjoint path bundles. With \(e+1\)
+length-one paths and \(e\) length-\(L\) paths in every stage,
+\[
+ D_e=k(e+1)+eL,\qquad N_e=k(e+1+eL).
+\]
+For \(L/k\to\infty\), the ratio is asymptotic to \(k\).
+For a simple-graph construction replace all length-one paths by
+internally disjoint length-two paths; the same conclusion holds.
+\end{corollary}
+
+
+\paragraph{Exact edge counts without leaving the graph class.}
+For fixed \(e\), take \(k\) stages, each with \(e+1\) private
+length-two paths and \(e\) private length-\(k\) paths, with \(k\ge2\).
+This simple planar two-terminal series--parallel graph has
+\(M_0(k)=k[2(e+1)+ek]\), \(N=M_0(k)\), and
+\(D=2k(e+1)+ek\) by the stage formula. For exact sufficiently
+large \(M\), choose the largest \(k\) with \(M_0(k)\le M\) and
+lengthen one long path by \(M-M_0(k)=O_e(k)\).
+The graph remains in the same class; all edges are still required
+nonadaptively, and the adaptive strategy adds at most that extra length
+when it reads the modified path. This proves the lower part of
+Theorem~\ref{thm:main} for all sufficiently large exact \(M\).
+
+
+\paragraph{Why the general graph factor is an unweighted statement.}
+In each of \(k\) stages take \(e+1\) internally disjoint two-edge paths
+with total cost one and \(e\) further two-edge paths with total cost
+\(L\). Then \(M=2k(2e+1)\), but
+\(N/D=k(e+1+eL)/(k(e+1)+eL)\sim k\) when \(L/k\to\infty\) at
+fixed \(e\). Thus arbitrary weights really change the edge-count
+extremal factor. Also, the replay union in the graph proof
+need not constitute a valid set of queries: on six private two-edge
+terminal paths, with potentials \(0,1,2\) at their successive levels,
+take the first edges of three paths and the last edges of the other
+three. Both level cuts have three edges, yet no terminal path is
+present. The conversion is a bound on the optimal value via the dual.
+
+\section{Scope beyond graphs}
+\begin{theorem}[General linear dictionaries]
+For any finite binary linear measurement dictionary with \(M\)
+physical positions and a fixed binary linear target, let \(D\) be
+the finite adaptive worst-case number of probes and \(N\) the
+minimum nonadaptive number. Then
+\[
+N\le \min\left\{M,\ \sum_{j=0}^{e}\binom{D}{j+1}\right\}.
+\]
+\end{theorem}
+\begin{proof}
+Use an optimal deterministic decision tree. Include in \(U\) every
+probe on a path consistent with the zero hidden vector and at most
+\(e\) corrupted replies. At depth \(d\) there are at most
+\(\sum_{j=0}^e\binom{d}{j}\) such nodes. Summing over
+\(d=0,\ldots,D-1\) gives the claimed size bound. Suppose a target-flipping
+difference vector disagrees with zero on at most \(2e\) positions in
+\(U\). Partition those positions into two sets of size at most \(e\).
+Run the reader on the zero secret with exactly the first set flipped.
+Every read stays in \(U\) by definition. All replies can also be
+generated by the difference vector with the second set flipped, a
+contradiction. Thus the minimum distance on \(U\) between opposite
+target classes exceeds \(2e\), using linearity to pass from
+differences to any pair. Reading all of \(U\) suffices.
+
+\end{proof}
+The linear bound and the graph result for \(e=1\) agree up to constants.
+For \(e\ge2\), the graph proof uses the order structure of dual level cuts;
+its conclusion for general linear dictionaries does not follow from the
+transcript bound. Matroid max-flow min-cut is a different classical statement
+\cite{seymour}: it concerns static circuit packings against cocircuits, with a
+distinguished target and its capacities. It neither justifies unrestricted
+binary path packing nor supplies the adaptive interval replay.
+
+\paragraph{Comparison with earlier work.}
+Maharjan--Watson \cite[Lemma 2 and Observation 3]{mw} already give
+residual-budget stopping and the clean-run last-variable adversary
+for limited-lie query models; these ideas specialize to the unit-cost,
+unit-length parity chain. Kenyon--Yao \cite{ky} study earlier
+unreliable Boolean queries. These do not supply the heterogeneous
+positive-cost formula or the ordered-cut replay on arbitrary graphs. Menger, the flow
+duality, Hamming distance and matroid packing are standard; the manuscript's
+candidate increment is the min-cost dual interval replay and the exact
+heterogeneous-stage minimax. An unrestricted priority claim is not made.
+\section*{AI use and review status}
+Generative AI was used in the research and preparation of this preprint,
+including work on the mathematical arguments and their exposition.
+The present version was prepared with AI assistance from the author's
+research materials. No external peer review or end-to-end formal
+verification of this manuscript is claimed.
+\begin{thebibliography}{8}
+\bibitem{mw} R. Maharjan and T. Watson, \emph{Complexity of Fault Tolerant Query Complexity}, FSTTCS 2022, \href{https://doi.org/10.4230/LIPIcs.FSTTCS.2022.26}{DOI}.
+\bibitem{ky} C. Kenyon and A. C.-C. Yao, \emph{On Evaluating Boolean Functions with Unreliable Tests}, 1990, \href{https://www.cs.princeton.edu/research/techreps/789}{Princeton report}.
+\bibitem{seymour} P. D. Seymour, \emph{The matroids with the max-flow min-cut property}, J. Combinatorial Theory B 23 (1977), 189--222, \href{https://doi.org/10.1016/0095-8956(77)90031-4}{DOI}.
+\end{thebibliography}
+\end{document}

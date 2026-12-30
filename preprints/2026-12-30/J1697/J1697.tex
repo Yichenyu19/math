@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1.05in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,hyperref,microtype}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\relu}{\sigma}
+\title{A Continuous Lov\'asz Extension of\\Arithmetic Depth Separation}
+\author{Zhen Wang\\{\small School of Mathematics, China University of Mining and Technology}\\{\small Xuzhou, China}\\{\small\texttt{w1957474816@gmail.com}}}
+\date{December 30, 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study a bounded convex Lov\'asz extension of a multiplicative set function. A sorting-and-integration construction realizes it exactly with at most $4d$ hidden layers and width $d$ in a ReLU architecture with affine skips. Conversely, any fixed architecture with widths $n_1,\ldots,n_L$ that approximates this target to arbitrarily small uniform error must satisfy $\prod_{\ell=1}^L(n_\ell+1)\ge 2^{d-1}$. The obstruction uses rational linear independence of directional slopes, extending the arithmetic path-counting method for Boolean inputs of Krishnan and Mossel to a continuous-domain setting. We give an explicit positive error bound below this path budget. The bound is small and does not imply exponential separation at constant accuracy. This is an author-side research note, not a submitted manuscript.
+\end{abstract}
+
+\section{Model and target}
+Let $\relu(s)=\max\{0,s\}$. A dense affine-skip network is a scalar-output feedforward ReLU network in which each hidden layer may read the inputs and every earlier hidden layer, and the output may read all of them. Its hidden widths are $n_1,\ldots,n_L$; biases and all weights may be arbitrary real numbers. A fixed-architecture uniform limit keeps the widths fixed while parameters may diverge. For an ordinary architecture without skips, the lower bound below uses the ordinary path count.
+
+Write $d=k+1$, $k\ge1$, and let $M=2^k$,
+\[
+ \alpha=2^{1/M},\qquad a_i=\alpha^{2^{i-1}},
+ \quad C=\prod_{i=1}^k(1+a_i),\quad c_i=(1+a_i)^{-1}.
+\]
+For $S\subseteq[k]$, put $\lambda_S=C^{-1}\prod_{i\in S}a_i$. Define on $[0,1]^d$
+\begin{equation}\label{eq:target}
+ F_k(x,v)=-\sum_{S\subseteq[k]}\lambda_S
+ \min\bigl(\{v\}\cup\{x_i:i\in S\}\bigr).
+\end{equation}
+The term for $S=\varnothing$ is $-\lambda_\varnothing v$. All coefficients are positive and sum to one; hence $F_k$ is convex, takes values in $[-1,0]$, and is $1$-Lipschitz for the supremum norm. It is a Lov\'asz extension in its M\"obius-minimum expansion. Eisenstein's criterion applied to $X^M-2$ shows that the $M$ numbers $\lambda_S$ are linearly independent over $\Q$.
+
+\begin{theorem}\label{thm:main}
+The function \eqref{eq:target} admits an exact dense affine-skip ReLU representation with at most $4d$ hidden layers of width at most $d$. Every fixed dense affine-skip architecture approximating it uniformly to arbitrary accuracy satisfies
+\[
+ R:=\prod_{\ell=1}^L(n_\ell+1)\ge M=2^{d-1}.
+\]
+For an ordinary architecture without skips the corresponding necessary condition is $\prod_\ell n_\ell\ge M$. More quantitatively, if $R<M$, every network with the stated dense skip widths satisfies
+\[
+ \|N-F_k\|_\infty\ge
+ \frac{1}{8 R M!\,3^k(2M M!)^{M-1}}>0.
+\]
+No parameter bounds are assumed.
+\end{theorem}
+
+\section{Path slopes and the lower bound}
+\begin{lemma}\label{lem:path}
+Fix a finite ReLU directed acyclic architecture and an input coordinate $i$. Let $p_i$ be the number of directed paths from input $i$ to the scalar output, including a direct edge if present. For any finite family of line segments parallel to $e_i$, the rational span of any finite list of interior affine slopes of a CPWL target in the uniform closure of this architecture has dimension at most $p_i$. For slope jumps the direct path, if present, can be subtracted from this count.
+\end{lemma}
+\begin{proof}
+For each network, refine a line into intervals on which the activation choices of every hidden neuron are fixed. At a layer of width $n_\ell$, every previously affine interval is cut at most $n_\ell$ times, since each new preactivation is affine there. An identically zero preactivation introduces no cut. The common refinement therefore has at most $\prod_\ell(n_\ell+1)$ intervals. The bound is independent of the parameters.
+
+Along any affine interval, differentiating the affine branch in the input direction expresses the slope as a sum of path-weight products, each multiplied by a zero-one activation product. Biases contribute no directional derivative. The same vector of path products serves every interval on every parallel line.
+
+For a uniformly convergent sequence, pass to a subsequence along which the finitely many refinement endpoints converge on every tested line, padding with endpoints as necessary. Choose a fixed subinterval within each required affine target region avoiding all limiting endpoints. Along a further subsequence its activation pattern is fixed. Affine slopes converge by taking a difference quotient between two fixed points of that subinterval. Thus the limiting slope vector belongs to the column space of a fixed binary matrix with $p_i$ columns: the path-product vector may diverge, but the column space is closed. A rational matrix of this size represents every coordinate of the limiting vector as a rational combination of at most $p_i$ scalars. For jumps, take differences of two such rows; the direct path cancels.
+\end{proof}
+
+For each $A\subseteq[k]$, fix $x_i=3/4$ if $i\in A$ and $x_i=1/4$ otherwise, and vary $v$ in $[3/8,5/8]$. The target is affine there with slope
+\[
+ s_A=-\sum_{S\subseteq A}\lambda_S.
+\]
+The Boolean zeta matrix $Z=(\mathbf1_{S\subseteq A})_{A,S}$ is invertible over $\Q$. Consequently these $M$ slopes are rationally linearly independent. Lemma~\ref{lem:path} gives $p_v\ge M$. In a dense skip architecture there are exactly $\prod_\ell(n_\ell+1)$ paths from $v$ (a path either chooses one neuron in a layer or skips it). In an ordinary architecture the path count is $\prod_\ell n_\ell$. This proves the necessary inequalities of Theorem~\ref{thm:main}.
+
+For the quantitative statement consider a single network of error $\varepsilon$. On each tested segment, which has length $1/4$, a longest activation interval has length at least $1/(4R)$. Its slope differs from $s_A$ by at most $8R\varepsilon$ by comparing its two endpoints. Collect these slopes in a vector $s'=A p$, where $A$ is a binary path matrix with $M$ rows and at most $R$ columns. Since $R<M$, there is a nonzero integer $u$ with $u^T A=0$ and $\|u\|_1\le M!$. Indeed, take a nonsingular minor of maximal rank $r$, add one more row, and use its signed $r$-row minors as a dependence; each minor has absolute value at most $r!$. If $r=0$, use a coordinate vector.
+
+Let $b=Z^T u$. It is a nonzero integer vector and $\|b\|_1\le M M!$. Put $P(X)=\sum_{S}b_S X^{\sum_{i\in S}2^{i-1}}$. Its degree is less than $M$ and $P(\alpha)\ne0$. Since $\alpha$ is an algebraic integer, the nonzero norm of $P(\alpha)$ is a nonzero integer. Each other conjugate of $P(\alpha)$ has modulus at most $2M M!$ because the conjugates of $\alpha$ have modulus $\alpha$. Also $C\le3^k$. It follows that
+\[
+ 3^{-k}(2M M!)^{-(M-1)}
+ \le |u^T s|=|u^T(s-s')|\le 8R M!\varepsilon.
+\]
+This establishes the asserted bound without any compactness of network parameters.
+
+\section{An exact continuous sorting-integral decoder}
+Expanding the product gives the identity
+\begin{equation}\label{eq:integral}
+ F_k(x,v)=-\int_0^v\prod_{i=1}^k
+ \bigl(c_i+(1-c_i)\mathbf1_{x_i\ge t}\bigr)\,dt.
+\end{equation}
+This formula holds for all real inputs in the cube, including ties: the integral of each expanded product of indicators is the corresponding minimum in \eqref{eq:target}.
+
+Sort the $d$ numbers $x_1,\ldots,x_k,v$ into $t_1\le\cdots\le t_d$, with $t_0=0$. Use the classical odd-even transposition comparator network, which has $d$ stages of disjoint adjacent comparisons. Each comparator is realized by
+\[
+ (a,b)\longmapsto(a-\relu(a-b),\ b+\relu(a-b)).
+\]
+Nonnegative wire values can be read through an identity ReLU, so each comparator stage requires at most two hidden layers of width at most $d$ in the skip architecture. Alternatively, elementary sequential insertion sorting gives a depth $O(d^2)$ implementation without using the optimal stage count.
+
+Let $h_j=t_j-t_{j-1}$ and initialize
+\[
+ g_j^{(0)}=h_j-\relu\bigl(h_j-\relu(v-t_{j-1})\bigr),
+ \qquad 1\le j\le d.
+\]
+This is the length of the $j$th interval inside $[0,v]$. Indeed, because $v$ is a sorted input, it is never strictly inside a positive gap. Now for $i=1,\ldots,k$, update all gaps in parallel:
+\begin{align*}
+ p_{ij}&=\relu(x_i-t_{j-1}),\\
+ r_{ij}&=\relu(g_j^{(i-1)}-p_{ij}),\\
+ g_j^{(i)}&=g_j^{(i-1)}-(1-c_i)r_{ij}.
+\end{align*}
+The invariant $0\le g_j^{(i)}\le h_j$ holds. If the positive gap is below $x_i$, then $p_{ij}\ge h_j$ and the update leaves $g$ unchanged. If it is above $x_i$, then $p_{ij}=0$ and the update multiplies $g$ by $c_i$. A zero gap remains zero. Every positive gap is of one of the two types since $x_i$ is also a sorted input. Thus $g_j^{(k)}$ equals the length of the contributing part of that gap times the constant integrand on its interior. The output $-\sum_j g_j^{(k)}$ equals \eqref{eq:integral} exactly.
+
+Initialization uses two layers, each update uses two, and the sorted values and the affine expression for $g_j^{(i-1)}$ are available through skips. The width is at most $d$ and the depth is at most $2d+2+2k=4d$. Carrying the nonnegative state and original inputs explicitly instead gives an ordinary network with linear width and depth. This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Scope and relation to prior work}
+For fixed $L$, Theorem~\ref{thm:main} implies a maximum-width lower bound $2^{k/L}-1$ and a total hidden-width lower bound $L(2^{k/L}-1)$ for the skip architecture. It is a fixed-architecture arbitrary-accuracy separation, not a claim about a fixed nonvanishing accuracy or bounded bit complexity. In particular the displayed error floor is extremely small as $k$ grows.
+
+Krishnan and Mossel already prove arithmetic depth separation for Boolean-input product functions using rational linear independence and path lifting \cite{KM}. We do not claim the path-counting method or the Boolean product construction as new. The proposed contribution here is the continuous convex Lov\'asz target, the exact continuous-input sorting-integral implementation, and the directional-slope closure and error estimates. Sorting networks and the Lov\'asz/Choquet integral formula are classical; ReLU sorting has also been studied explicitly \cite{sorting}. A full priority audit, including all versions of the cited work, remains pending. This result does not determine the optimal first width with arbitrary finite second width, and it does not demonstrate a strict drift-versus-fixed-comparison advantage for a Lov\'asz target. Those questions are separate from the path-budget obstruction.
+
+\paragraph{Status.} Author-side mathematical proof, pending independent review. No external peer review is claimed. AI assisted exploration, proof drafting, and verification-code preparation.
+\begin{thebibliography}{9}
+\bibitem{KM} N.~Krishnan and E.~Mossel. Depth lower bounds for ReLU networks with binary inputs. Preprint, 2026. \url{https://arxiv.org/abs/2606.18540}.
+\bibitem{sorting} D.~Huybrechs. On the algorithmic construction of deep ReLU networks. Preprint, 2025. \url{https://arxiv.org/abs/2506.19104}.
+\end{thebibliography}
+\end{document}

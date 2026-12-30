@@ -1,0 +1,304 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\G}[2]{\genfrac{[}{]}{0pt}{}{#1}{#2}_q}
+\newcommand{\Gr}{\operatorname{Gr}_q}
+\newcommand{\F}{\mathbb F_q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\A}{\mathcal A}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title[Inverse Theorems for Subspace Convolution]{Inverse Theorems for Subspace Convolution and Spectral Extremality}
+\author{Zhen Wang}\address{School of Mathematics,\newline China University of Mining and Technology, Xuzhou, China}\email{w1957474816@gmail.com}
+\date{December 30, 2026}
+\subjclass[2020]{05D05,05C50,05B25}
+\keywords{Cross-union families, Grassmann scheme, convolution, spectral stability}
+\begin{document}
+\begin{abstract}
+We prove exact, quantitative and asymptotic inverse theorems for the direct-sum convolution of multicoloured subspace families. A nonzero Boolean convolution is the complete layer of a common subspace. Quantitatively, approximation of a convolution by a subspace indicator controls every constituent family in relative symmetric difference. Over any fixed finite field, an asymptotically Boolean convolution with negligible higher harmonic energy and mean at most the hyperplane density converges to a single hyperplane indicator when the minimum constituent dimension and complementary rank tend to infinity. This does not require a middle-level restriction or a priori high directness probability. A tight frame of hyperplane indicators, reverse spectral estimates along the merge tree, and a dimension-free hyperplane concentration argument replace the use of an FKN theorem. As a spectral extremal application we establish an exact mixed-dimensional product theorem, including equality, for sufficiently large common dimension dilations admitting a suitable two-block partition. We also record shared harmonic constraints for all span ranks.
+\end{abstract}
+\maketitle
+\section{Setting and main product theorem}
+Write $G(n,d)=\G nd$. Let $V=\F^n$ and let $\A_i\subseteq\Gr(d_i,V)$ be nonempty families such that every choice $A_i\in\A_i$ has $\sum_i A_i\ne V$. Put $p_d=G(n-1,d)/G(n,d)=(q^{n-d}-1)/(q^n-1)$ for $1\le d<n$, and $p_n=0$. The $t=1$ Frankl--Tokushige product conjecture in dual notation asserts $\prod_i|\A_i|\le\prod_iG(n-1,d_i)$ for $r\ge3$, $1\le d_i<n\le r\min_i d_i$; see \cite{LLW,ST}. We do not assume the conjecture in this paper.
+\begin{theorem}[Two-block dilation theorem]\label{thm:main}
+Fix a prime power $q$ and positive integers $n,d_1,\ldots,d_r$ with $1\le d_i<n$. Suppose the colours admit a partition $I\sqcup J=[r]$, with $|I|,|J|\ge2$. Write $h=\sum_{i\in I}d_i$, $k=\sum_{i\in J}d_i$, $D=h+k$, and assume
+\[
+ D\ge n,\qquad D+\max(h,k)<2n.
+\]
+For every sufficiently large integer $t$, any cross-union families of dimensions $td_i$ in $\mathbb F_q^{tn}$ satisfy
+\[
+ \prod_i |\A_i|\le\prod_iG(tn-1,td_i).
+\]
+Equality holds precisely when all colours are the complete families on a common hyperplane.
+\end{theorem}
+The assumptions imply $h,k<n$; neither block is required to have dimension at least $n/2$. The conjectured admissibility $n\le r\min_i d_i$ is not needed for this restricted partition theorem. The inverse theorem (Theorem~\ref{thm:asymptotic}) is independent of cross-union and is the main structural result. Its proof does not rely on an FKN theorem. The classical Grassmann spectra underlying the argument are not new; for related stability and spectral extremal work see \cite{FW,Srinivasan,FLM,ST,LLW}.
+\section{Rank masses and common first harmonics}
+For every nonempty block $I$ of colours, independently sample its members uniformly from the full Grassmann levels, without conditioning on family membership. Let $\gamma_{I,h}$ be the probability that their span has dimension $h$. On each positive-probability rank let $f_{I,h}(U)$ be the conditional probability that all its members belong to their prescribed families, given span $U$. The conditional span is uniform by linear transitivity. Write $b_{I,h}=\E f_{I,h}$ and $M_{I,h}=\gamma_{I,h} b_{I,h}$. Thus
+\begin{equation}\label{eq:mass}
+ \sum_hM_{I,h}=\prod_{i\in I}\frac{|\A_i|}{G(n,d_i)},\qquad M_{I,n}=0.
+\end{equation}
+The second identity follows because any successful partial tuple extends to a full transversal using the nonempty omitted families.
+For a split $I=J\sqcup K$ with child ranks $h,k$, let
+\[
+ \pi_{h,k,t}=\frac{G(h,t)G(n-h,k-t)q^{(h-t)(k-t)}}{G(n,k)}.
+\]
+This is the probability that independent uniform spans intersect in dimension $t$: fix their intersection in the first span, select the projected subspace in the quotient, and count graph lifts. Conditioned on $t$, the two spans form a uniform incidence pair, and conditioned on the spans the two internal choices are independent. Denote by $e_t$ the conditional expectation of $f_{J,h}(U)f_{K,k}(W)$ on that incidence orbit (with $J,K,h,k$ implicit). Then
+\begin{align}
+ M_{I,l}&=\sum_{h+k-t=l}\gamma_{J,h}\gamma_{K,k}\pi_{h,k,t}e_t,\label{eq:convolution}\\
+ \sum_t\pi_{h,k,t}e_t&=b_{J,h}b_{K,k}.\label{eq:cons}
+\end{align}
+All splits of the same block share the very same rank masses. The baseline rank probabilities satisfy \eqref{eq:convolution} with every $e_t=1$. These identities include ranks with dimension loss; impossible ranks are omitted.
+
+We use uniform probability inner products on each Grassmann level. Let $\mathcal P$ be the set of lines in $V$, and let $\mathcal H=\{a\in\mathbb R^{\mathcal P}:\sum_L a_L=0\}$ with its usual Euclidean inner product. For $1\le h<n$ put
+\[
+ r_h=\frac{q^h-1}{q^n-1},\qquad
+ \tau_h=r_h\frac{q^n-q^h}{q^n-q},\qquad
+ (T_ha)(U)=\frac{\sum_{L\subseteq U}a_L}{\sqrt{\tau_h}}.
+\]
+\begin{proposition}[Shared first harmonic]\label{prop:common}
+$T_h$ is an isometry onto the centered first inclusion layer. Let $P_{h,k,t}$ average a function on $k$-spaces over those with intersection dimension $t$ with the input $h$-space. Then $P_{h,k,t}^*=P_{k,h,t}$ and
+\begin{equation}\label{eq:xi}
+ P_{h,k,t}T_k=\xi_{h,k,t}T_h,\quad
+ \xi_{h,k,t}=\sqrt{\frac{\tau_h}{\tau_k}}\left(\frac{G(t,1)}{G(h,1)}-\frac{G(k,1)-G(t,1)}{G(n,1)-G(h,1)}\right).
+\end{equation}
+For functions $f=x+T_ha+f_{\ge2}$ and $g=y+T_kb+g_{\ge2}$, with the displayed parts orthogonal,
+\begin{equation}\label{eq:shared}
+ e_t=xy+\xi_{h,k,t}\ip ab+R_t,\qquad
+ |R_t|\le\sigma_{\ge2}(h,k,t)\|f_{\ge2}\|_2\|g_{\ge2}\|_2,
+\end{equation}
+where $\sigma_{\ge2}$ is the norm on the higher inclusion layers. Moreover $\sum_t\pi_{h,k,t}\xi_{h,k,t}=\sum_t\pi_{h,k,t}R_t=0$.
+\end{proposition}
+\begin{proof}
+The line containment probability is $r_h$; the joint probability for two distinct lines is $r_h(q^h-q)/(q^n-q)$. Expanding the inner product of two line sums and using their zero-sum coefficients gives $\tau_h\ip ab$, proving the isometry and the description of its image. Biregularity gives the adjoint identity. Given $U$, the probability a specified line lies in $W$ is $G(t,1)/G(h,1)$ for a line of $U$, and $(G(k,1)-G(t,1))/(G(n,1)-G(h,1))$ for any other line; this proves \eqref{eq:xi}. Constants and centered first layers are invariant in both directions, so higher layers contribute only the remainder in \eqref{eq:shared}, bounded by Cauchy--Schwarz. Averaging the orbit operators with weights $\pi$ gives the independent averaging operator, which kills both centered layers. This proves the two cancellations.
+\end{proof}
+In particular all vectors $a$ indexed by block and rank belong to a single Hilbert space. Their Gram matrix is positive semidefinite of rank at most $G(n,1)-1$. The same inner product in \eqref{eq:shared} must be used for every intersection orbit of a given pair of blocks and ranks. This is stronger than independently assigning a mixing-error sign in each orbit. Together with \eqref{eq:mass}--\eqref{eq:cons} it is a necessary simultaneous constraint system, not a characterization of realizability.
+
+For completeness the remaining orbit norms can be obtained by inclusion filtration. For $j\le\min(h,k,n-h,n-k)$ and a fixed $j$-space $S$ meeting the input in dimension $s$, the conditional probability that $S\subseteq W$ is
+\[
+ g_j(s)=\frac{G(h-s,t-s)G(n-j-h+s,k-j-t+s)q^{(h-t)(k-j-t+s)}}{G(h,t)G(n-h,k-t)q^{(h-t)(k-t)}}.
+\]
+Infeasible terms are zero. This follows by counting in $V/S$. Expanding $g_j(s)$ in the basis $G(s,u)$ gives the leading coefficient
+\[
+ c_j(h,k,t)=\sum_{s=0}^j(-1)^{j-s}q^{\binom{j-s}{2}}G(j,s)g_j(s).
+\]
+On the $j$-th inclusion quotient, the operator sends a containing-$S$ indicator to $c_j$ times its counterpart. The adjoint gives squared singular value $c_j(h,k,t)c_j(k,h,t)$ on the orthogonal layer; zero layers may be omitted. Beyond the displayed range, the image is in lower layers: the orbit indicator for fixed opposite span is a polynomial in $q^{\dim(U\cap W)}$ of degree at most the number of possible intersections minus one. The basis $G(s,u)$ spans such polynomials. The same interpolation argument shows that the full inclusion filtration terminates at $\min(h,n-h)$ on the $h$-level. Thus taking the maximum over $j\ge2$ gives a valid higher-layer norm bound. These are standard Grassmann-scheme ingredients, not a new classification of its spectrum.
+\section{Calibrated disjointness and the odds deficit}
+\begin{lemma}[Disjointness estimate]\label{lem:disjoint}
+If $h+k\le n$ and $h,k>0$, the centered norm of the disjointness averaging operator is
+\[
+ \sigma_1=\sqrt{\eta_h\eta_k},\qquad \eta_d=\frac{q^d-1}{q^d(q^{n-d}-1)}.
+\]
+Its first-layer coefficient is $-\sigma_1$, and the higher-layer norm is at most $\sigma_1/q$. For functions in $[0,1]$ of means $x,y$, their joint density in a uniform disjoint pair is at least
+\[
+ L_{h,k}(x,y)=\left[xy-\sqrt{\eta_h\eta_kxy(1-x)(1-y)}\right]_+.
+\]
+This function is nondecreasing in each variable, and $L_{h,k}(p_h,p_k)=p_{h+k}$.
+\end{lemma}
+\begin{proof}
+The inclusion calculation above at $t=0$ gives $c_j(h,k,0)=(-1)^jq^{\binom j2-hj}G(n-h-j,k-j)/G(n-h,k)$. Ratios of successive absolute values are $q^{j-h}(q^{k-j}-1)/(q^{n-h-j}-1)$ and the swapped expression. For $j<\min(h,k)$ each ratio is at most $q^{-1}$. Their geometric mean bounds successive singular values; the nonzero first layer and \eqref{eq:xi} give the asserted negative coefficient. Cauchy--Schwarz and $\operatorname{Var}(f)\le x(1-x)$ give the joint bound. On the interior, $L=xy[1-\sqrt{\eta_h\eta_k}\sqrt{(1-x)(1-y)/(xy)}]_+$; both factors are nonnegative and nondecreasing in each variable. Continuity handles endpoints. Finally $\eta_d=(1-p_d)/(q^np_d)$ and direct substitution give $p_hp_k-(1-p_h)(1-p_k)/q^n=p_{h+k}$.
+\end{proof}
+For a block $I$ with $h=\sum_{i\in I}d_i\le n$, let $g_I$ be the success function conditioned on an ordered direct-sum decomposition of an $h$-space, and $b_I=\E g_I$. For a split into child blocks of dimensions $h_1,h_2$, conditional on directness their spans form a uniform disjoint pair: the number of internal ordered decompositions of each child span depends only on dimensions. The internal decompositions are conditionally independent. Consequently
+\begin{equation}\label{eq:tree}
+ b_I\ge L_{h_1,h_2}(b_{I_1},b_{I_2}).
+\end{equation}
+This holds along every binary tree. Its two-sided form is $|b_I-b_{I_1}b_{I_2}|\le\sqrt{\eta_{h_1}\eta_{h_2}b_{I_1}b_{I_2}(1-b_{I_1})(1-b_{I_2})}$. It is a bound on successful mass conditioned on directness, not on the density of the support of successful spans.
+
+For disjoint colour blocks of direct dimensions $h,k<n$ with $h+k\ge n$, cross-union forbids any successful pair with intersection $h+k-n$. On annihilator levels $n-h,n-k$, this is a disjoint pair. By Lemma~\ref{lem:disjoint} its centered norm is $\sigma=\sqrt{p_hp_k/((1-p_h)(1-p_k))}$. Annihilation preserves the first inclusion layer: a containing-line indicator maps to a contained-hyperplane indicator, which is an affine function of the number of lines of the input lying in that hyperplane. Thus on the original levels the higher-layer norm is at most $\sigma/q$, and the first coefficient in \eqref{eq:xi} is $-\sigma$ (the minimal-intersection conditional probability for a line in the input is strictly smaller than for one outside). We obtain the following quantitative form of the odds constraint.
+\begin{theorem}[Joint spectral deficit]\label{thm:deficit}
+Let $f,g$ take values in $[0,1]$ on the two levels, have means $x,y\in(0,1)$, and have zero joint expectation on the forbidden minimal-intersection orbit. Put $A=x(1-x)$, $B=y(1-y)$,
+\[
+ \mathcal R=\frac{xy}{(1-x)(1-y)}\frac{(1-p_h)(1-p_k)}{p_hp_k}.
+\]
+In the decompositions of Proposition~\ref{prop:common}, set $u=\E f(1-f)$, $v=\E g(1-g)$, $U=\|f_{\ge2}\|_2^2$, $W=\|g_{\ge2}\|_2^2$. Then
+\begin{align}
+ 2(1-\sqrt{\mathcal R})\ge{}&\frac uA+\frac vB+(1-q^{-1})\left(\frac UA+\frac WB\right)\notag\\
+ &+\left\|\frac a{\sqrt A}-\frac b{\sqrt B}\right\|^2.\label{eq:deficit}
+\end{align}
+\end{theorem}
+\begin{proof}
+Since the joint expectation is zero, $xy=\sigma\ip ab-R_t$ with $|R_t|\le(\sigma/q)\sqrt{UW}$. Divide by $\sigma\sqrt{AB}$; the left side becomes $\sqrt{\mathcal R}$. The squared norms of the normalized vectors are $1-u/A-U/A$ and $1-v/B-W/B$. Use the squared distance identity for their inner product, and $2\sqrt{UW/(AB)}\le U/A+W/B$. Rearrangement gives \eqref{eq:deficit}.
+\end{proof}
+Thus $\mathcal R\le1$ and the deficits simultaneously control fiber ambiguity, higher-degree energy, and disagreement in shared first harmonic coordinates. The last term can be propagated along a path of block-pair constraints by the triangle inequality. No assumption that different block pairs are independent is required.
+\section{Inverse convolution and exact rigidity}
+\begin{lemma}[Boolean inverse]\label{lem:boolean}
+Let $s\ge2$, $d_i\ge1$, $h=\sum_i d_i\le n$. If the direct-sum convolution $g$ is nonzero and Boolean, then there is a unique $H\le V$ of dimension at least $h$ with every $\A_i=\Gr(d_i,H)$ and $g(S)=\mathbf1_{S\subseteq H}$.
+\end{lemma}
+\begin{proof}
+A successful span $S$ admits only successful ordered decompositions, so every $d_i$-space in $S$ belongs to colour $i$. Fix one such span $S_0$. Any original member $B$ can be completed using the other dimensions inside $S_0$, by choosing independent vectors in $S_0$ modulo $B$. It thus lies in a successful span. In particular all colours have the same union of support lines, say $\mathcal L$.
+For two distinct lines $l,m$ in $\mathcal L$, choose a member $B$ of one colour containing $l$. If $m$ lies in $B$, all lines in $l+m$ lie in $\mathcal L$. Otherwise choose a successful span containing $m$ and, in that span, a member of a different colour containing $m$ and disjoint from $B$. This is possible since the span has dimension $h$ and the quotient by its intersection with $B$ has dimension at least the second colour's dimension. Complete the two members inside $S_0$. The resulting successful span contains $l+m$, so all its lines belong to $\mathcal L$. Thus $\mathcal L$ is the set of lines of a subspace $H$.
+To see every $d_i$-space $D$ of $H$ belongs to colour $i$, insert its basis lines one at a time into successful spans. If the first $t<d_i$ basis lines span $T$ in a successful span $S$, choose another colour $j$ and a member $B$ of that colour containing the next line and disjoint from $T$. Such a member exists inside a successful span containing the next line since $h-t\ge d_j$. Inside $S$ choose a $d_i$-space containing $T$ and disjoint from $B$ (since $h-d_j\ge d_i$). Complete all other colours inside $S$. The resulting successful span contains the enlarged $T$. Starting with $T=0$ proves the claim. The converse and uniqueness follow from the definition and the shared support.
+\end{proof}
+\begin{theorem}[Quantitative inverse]\label{thm:inverse}
+In the same direct-sum model, let $H$ have dimension $m\ge h$, set $p=G(m,h)/G(n,h)$, and define
+\[
+ e_- =p^{-1}\E[\mathbf1_{S\subseteq H}(1-g)],\qquad
+ e_+ =p^{-1}\E[\mathbf1_{S\not\subseteq H}g].
+\]
+If $(s-1)e_-\le1/4$, every colour satisfies
+\[
+ \frac{|\A_i\triangle\Gr(d_i,H)|}{G(m,d_i)}\le e_-+4e_+.
+\]
+\end{theorem}
+\begin{proof}
+Let $a_i$ be its missing fraction in $H$, and $b_i$ its outside count divided by $G(m,d_i)$. Given a direct decomposition whose span lies in $H$, every member is uniform on its level in $H$, so $a_i\le e_-$.
+Fix an outside member $B$ of colour $i$. Independent uniform other members inside $H$ are jointly direct with $B$ with probability at least $c=1-q^{-(m-h+1)}/(q-1)\ge1/2$. Indeed generate $h-d_i$ independent uniform vectors in $H$ grouped in the other dimensions. Their sequential independence modulo $B\cap H$ fails with probability at most $\sum_{j=0}^{h-d_i-1}q^{d_i-1+j-m}\le q^{-(m-h+1)}/(q-1)$. Conditioning on internal independence of each group only increases the probability of this event, and gives the desired uniform subspaces. The union bound for other colours' membership costs at most $(s-1)e_-$.
+Put $p_i=G(m,d_i)/G(n,d_i)$. In the unconditioned independent ambient model, the successful direct tuples with $i$ outside and others inside have probability at least $b_i\prod_jp_j[c-(s-1)e_-]$. On the other hand the entire successful outside-span probability is $\gamma p e_+$, where $\gamma$ is the ambient directness probability. By linear transitivity $\gamma p=\gamma_H\prod_jp_j$, with $\gamma_H$ the directness probability in $H$. Hence $b_i\le\gamma_H e_+/[c-(s-1)e_-]\le4e_+$. Add $a_i$. This argument also proves the stronger bound using the displayed denominator whenever positive.
+\end{proof}
+\begin{proposition}[Exact odds equality]\label{prop:eq}
+If two nonempty direct-sum colour blocks partition a cross-union system of at least three colours, have $h,k<n$, $h+k\ge n$, positive successful densities, and $\mathcal R=1$, all colours are complete on a common hyperplane.
+\end{proposition}
+\begin{proof}
+By Theorem~\ref{thm:deficit} both functions are Boolean and of degree at most one. At least one block has two colours, so Lemma~\ref{lem:boolean} gives its function $\mathbf1_{S\subseteq H}$. Its rank $h$ is at least two. Since both densities are positive, it is nonconstant (a full block would admit a spanning pair with the other block). If $\dim H=m\le n-2$, average its first-degree line-sum representation under the stabilizer of $H$. The result is an affine function of $G(\dim(S\cap H),1)$. The values $h,h-1,h-2$ of the intersection dimension are feasible because $m\ge h\ge2$, $n-m\ge2$. A nonconstant affine function cannot have the required Boolean values on three distinct inputs. Hence $H$ is a hyperplane and $x=p_h$. A successful outside $k$-span would have an $h$-space in $H$ spanning $V$ with it (use $h+k\ge n$), a contradiction. Odds equality now gives $y=p_k$, so the other function is exactly the full indicator on $H$. Apply Theorem~\ref{thm:inverse} with both errors zero, or the singleton case directly.
+\end{proof}
+A finite-size rounding bound valid over every field is also immediate. If $F$ is the number of ordered decompositions of an $h$-space into the block dimensions, then $g$ takes values in $F^{-1}\mathbb Z$. For $s\ge2$, $F>1$, and a nonzero non-Boolean fiber forces $\E g(1-g)\ge(F-1)/(G(n,h)F^2)$. Below this threshold Lemma~\ref{lem:boolean} applies. This threshold deteriorates with dimension and is not used in the dilation theorem.
+\section{Asymptotic inverse without FKN or a directness assumption}
+\begin{theorem}[Asymptotic convolution inverse]\label{thm:asymptotic}
+Fix a prime power $q$ and a number of colours $s\ge2$. Along a sequence with $n\to\infty$, let $h=\sum_i d_i<n$, $\min_i d_i\to\infty$ and $n-h\to\infty$. Let $g$ be the direct-sum convolution of nonempty families of $d_i$-spaces, with mean $0<x\le p_h$. Suppose
+\[
+ u=\E g(1-g),\qquad v=\|P_{\ge2}g\|_2^2,\qquad u+v=o(x(1-x)).
+\]
+Then the probability of directness under independent uniform family sampling tends to one. There exists a hyperplane $H$ (depending on the sequence index), asymptotically unique in the sense of relative $o(1)$ approximation, such that
+\[
+ x/p_h\to1,\qquad \E|g-\mathbf1_{S\subseteq H}|=o(p_h),\qquad
+ |\A_i\triangle\Gr(d_i,H)|=o(G(n-1,d_i))\quad(1\le i\le s).
+\]
+There is no assumption on the ratio $h/n$. The theorem does not assume the cross-union property.
+\end{theorem}
+All asymptotic notation in this section is for the displayed sequence with $q,s$ fixed. Norms on Grassmann levels use uniform probability, whereas norms on the list of hyperplanes use counting measure.
+
+\begin{lemma}[Inclusion averaging]\label{lem:inclusion}
+For $1\le d<h<n$, the operator $Q_{d,h}$ that averages a function on $h$-spaces over those containing a given $d$-space has squared centered norm at most
+\[
+ q^{h-d}\frac{G(d,1)G(n-h,1)}{G(h,1)G(n-d,1)}\le p_h/p_d.
+\]
+\end{lemma}
+\begin{proof}
+For adjacent levels $l,l+1$, use the inclusion filtration $E_j$ by indicators of containing a specified $j$-space. On the common $j$-th quotient ($j\le\min(l,n-l-1)$), the coefficient of downward averaging is $1-G(j,1)/G(n-l,1)=q^jG(n-l-j,1)/G(n-l,1)$. Indeed, given an $l$-space $A$, the conditional probability of containing a fixed $j$-space $S$ is $1$ if $S\subseteq A$, $1/G(n-l,1)$ if $\dim(S\cap A)=j-1$, and zero otherwise. Expanding in the Gaussian basis as in the intersection-operator calculation gives this coefficient. The adjoint averages over $l$-spaces of an $(l+1)$-space and has quotient coefficient $G(l+1-j,1)/G(l+1,1)$ by counting. The squared singular values on the common orthogonal layers are the products of these coefficients; any higher layers in the domain are killed, by the inclusion filtration and the adjoint relation (or the incidence Jordan decomposition \cite{Srinivasan}). The products decrease in $j$: the ratio is $q$ times two factors $G(m-1,1)/G(m,1)<1/q$. The first nonconstant layer therefore gives the largest centered norm. Compose adjacent averages, which equals uniform inclusion averaging by flag transitivity. Multiplying their squared norm bounds telescopes to the displayed expression. The last inequality follows from $q^{h-d}G(d,1)\le G(h,1)$ and $G(n-h,1)/G(n-d,1)=p_h/p_d$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:asymptotic}]
+Write $p=p_h$, $p_i=p_{d_i}$, $M=G(n,1)$ and $a=\sqrt{p/x}\ge1$. Let $m(H)$ be the probability that the span of a successful direct tuple lies in the hyperplane $H$; let $m_i(H)$ be the probability that an independent uniform member of $\A_i$ lies in $H$. Write $\mu_i=|\A_i|/G(n,d_i)$.
+
+\smallskip\noindent\emph{1. Tight frame and a lower density bound.}
+On any proper nonzero level $l$, the $M$ centered hyperplane indicators form a regular simplex spanning the centered first inclusion layer: their squared norms are $p_l(1-p_l)$, their sum is zero, and distinct inner products are $-p_l(1-p_l)/(M-1)$ by transitivity. They belong to that layer because the number of lines of an $l$-space in a fixed hyperplane has just two values. Their Gram rank $M-1$ is the full centered first dimension. Hence, since the successful-span law has density $g/x$,
+\begin{equation}\label{eq:frame}
+ \|m-p\|_{\mathrm{count},2}^2=\frac{M}{M-1}p(1-p)\frac{\|P_1g\|_2^2}{x^2}=(1+o(1))a^2.
+\end{equation}
+Here $\|P_1g\|_2^2=x(1-x)-u-v$, and $p\to0$. Since $\sum_H m(H)=Mp=G(n-h,1)$ and $0\le m\le1$, the left side is at most $Mp$. Thus $x\ge(1-o(1))/M\gg_q q^{-n}$. This argument does not involve independent-family directness.
+
+\smallskip\noindent\emph{2. Recovering directness from the root density.}
+Fix a binary merge tree for the block. At a node with success mean $b$ and product $z$ of child means, the two-sided version of the spectral estimate of Lemma~\ref{lem:disjoint} gives $|b-z|\le\sqrt{E z}$ with $E=4q^{h-2n}$, since $\eta_l\le2q^{l-n}$ and the node dimension is at most $h$. The elementary inequalities $z-\sqrt{Ez}\le b\le z+\sqrt{Ez}$ imply $|\sqrt b-\sqrt z|\le\sqrt E$. Each child mean is at least $z$. Starting at the root $b=x$ and descending at most $s-1$ steps, every node mean has square root at least $\sqrt x-(s-1)\sqrt E$, so is at least $x/2$ eventually: $E/x=O_q(q^{h-n})=o(1)$. At each merge $z/b=1+O(\sqrt{E/x})$. Multiplying these relations over the fixed tree yields
+\[
+ x/\prod_i\mu_i=1+O_s(\sqrt{E/x}).
+\]
+The ambient independent-tuple directness probability $\gamma$ satisfies $1-\gamma=O_q(q^{h-n})$ by sampling $h$ independent random vectors, a sequential union bound, and conditioning on internal independence of the groups. Under independent uniform family sampling the directness probability is exactly $\gamma x/\prod_i\mu_i$. Thus its failure probability $\varepsilon$ satisfies
+\begin{equation}\label{eq:directauto}
+ \varepsilon=O_{q,s}(a q^{h-n})=o(1),
+\end{equation}
+using $p\ge q^{-h}/2$ and $a^2\le(1+o(1))Mp=O_q(q^{n-h})$. This proves the first assertion of the theorem, with a rate useful below.
+
+\smallskip\noindent\emph{3. Resampling and uniform marginal moments.}
+Given a successful direct tuple and its span $S$, resample a uniformly random ordered direct decomposition of $S$. The original conditional law on the fiber is uniform on the successful decompositions, so its total variation distance to the full fiber is $1-g(S)$. Averaging under the successful-span law gives distance $u/x=o(1)$. The original independent uniform family tuple differs from its directness-conditioned law by total variation $\varepsilon$. In the resampled model, the probability its $i$-th subspace lies in $H$ is $1$ when $S\subseteq H$, and otherwise $r_i=G(h-1,d_i)/G(h,d_i)\le q^{-d_i}$. Consequently, uniformly in $H$ and $i$,
+\begin{equation}\label{eq:marginal}
+ m_i(H)=r_i+(1-r_i)m(H)+O(\varepsilon+u/x)=m(H)+o(1).
+\end{equation}
+The resampled marginal density on the $d_i$-level is $Q_{d_i,h}(g/x)$. The entire resampled decomposition succeeds with probability $\E g^2/x=1-u/x$, so the marginal assigns at least this much probability to $\A_i$. Cauchy--Schwarz and Lemma~\ref{lem:inclusion} imply
+\[
+ \mu_i\ge\frac{(1-u/x)^2}{1+p/(p_i x)}.
+\]
+Applying the tight frame on level $d_i$ to the indicator of $\A_i$, we obtain
+\[
+ \|m_i-p_i\|_{\mathrm{count},2}^2\le\frac{M}{M-1}p_i(1-p_i)\frac{1-\mu_i}{\mu_i}=O(a^2).
+\]
+In particular this is uniform even when $a$ grows.
+
+\smallskip\noindent\emph{4. Dichotomy and centered moment concentration.}
+Independent family sampling gives $(1-\varepsilon)m(H)\le\prod_i m_i(H)$. By \eqref{eq:marginal} and $s\ge2$, all $m(H)$ are uniformly either $o(1)$ or $1-o(1)$: an intermediate subsequential limit $z\in(0,1)$ would satisfy $z\le z^s$. Put $T=\{H:m(H)\ge1/2\}$. On $T$ all values tend uniformly to one. On $T^c$ the $m_i$ and $p_i$ uniformly tend to zero. Telescoping the product, and using the marginal moment bounds, yields
+\begin{equation}\label{eq:telescoping}
+ \left\|\prod_i m_i-\prod_i p_i\right\|_{\mathrm{count},2,T^c}=o(a).
+\end{equation}
+Indeed in each telescoping term all $s-1$ other factors are uniformly $o(1)$. Also $\prod_i p_i/p=1+O_{q,s}(q^{h-n})$. The constant shift has small counting norm even below the middle level: by \eqref{eq:directauto},
+\begin{equation}\label{eq:shift}
+ \sqrt M\left|\prod_i p_i-(1-\varepsilon)p\right|=O_{q,s}(a q^{-n/2})=o(a).
+\end{equation}
+By the one-sided product inequality, the positive part of $m-p$ on $T^c$ therefore has norm $o(a)$. On $T$ its squared norm is $(1+o(1))|T|$, and \eqref{eq:frame} already gives $|T|=O(a^2)$.
+
+We control the negative part differently on the two sides of the middle level. If $h\ge n/2$, then $p\sqrt M\le1$. Since $\sum_H(m(H)-p)=0$ and $m\ge0$, the squared norm of the negative part is at most $p$ times the sum of the positive part, hence is at most $p(|T|+\sqrt M\,o(a))=o(a^2)$.
+
+If $h<n/2$, let $R(H)$ be the probability under independent uniform family sampling that all subspaces lie in $H$ but the tuple is not direct. There is now an exact identity
+\[
+ \prod_i m_i(H)=(1-\varepsilon)m(H)+R(H).
+\]
+Every non-direct tuple still has span of rank at least $d_{\max}=\max_i d_i$. Thus $0\le R(H)\le\varepsilon$ and $\sum_H R(H)\le\varepsilon G(n-d_{\max},1)$. In particular
+\[
+ \|R\|_{\mathrm{count},2}\le\varepsilon\sqrt{G(n-d_{\max},1)}
+ =O_{q,s}(a q^{h-(n+d_{\max})/2})=o(a).
+\]
+The last step uses $h<n/2$ and $d_{\max}\to\infty$. The exact identity, \eqref{eq:telescoping}, and \eqref{eq:shift} show that the full centered norm on $T^c$ is $o(a)$. Combining either case with \eqref{eq:frame} proves
+\begin{equation}\label{eq:cardT}
+ |T|=(1+o(1))a^2.
+\end{equation}
+
+\smallskip\noindent\emph{5. A dimension-free hyperplane concentration argument.}
+The set $T$ is eventually nonempty. We claim its size stays bounded, without any assumption on $h/n$. Otherwise pass to a subsequence with $N_T=|T|\to\infty$, and put $j=\lfloor\log_q N_T\rfloor-2$ (eventually $j\ge2$). With probability $1-o(1)$ a successful span belongs to at least $N_T/2$ hyperplanes of $T$, by averaging their failure probabilities and Markov's inequality. Fix such a span. Sample $j$ hyperplanes independently uniformly from $T$. At each step, among the at least $N_T/2$ that contain this span, at most $G(j,1)\le q^j\le N_T/4$ have annihilator lines in the span of previously selected annihilator lines. Hence the probability that all selected hyperplanes contain the successful span and their annihilators are independent is at least $4^{-j}$. Averaging over the successful span gives a lower bound $4^{-j}/2$ eventually. Conversely, for any fixed independent $j$ hyperplanes, the probability the successful span lies in their intersection is at most $G(n-j,h)/(G(n,h)x)\le q^{-jh}/x$, since $g\le1$ (if $n-j<h$ the probability is zero). It follows that $x\le 2\cdot4^j q^{-jh}$. But \eqref{eq:cardT} and $p\ge q^{-h}/2$ give $x\ge c q^{-h}/N_T$, with $c>0$ absolute eventually. Using $N_T<q^{j+3}$ yields
+\[
+ q^{(j-1)h}\le C4^j q^{j+3},
+\]
+which is impossible as $h\to\infty$ and $j\ge2$ (divide logarithms by $j-1$). Thus $N_T=O(1)$.
+
+If two distinct hyperplanes lie in $T$ along a subsequence, a successful span lies in their codimension-two intersection with probability $1-o(1)$. This forces $x\le(1+o(1))q^{-2h}$, contradicting $x\ge c_q p$ for some $c_q>0$ by \eqref{eq:cardT} and boundedness of $T$. Therefore $T=\{H\}$ eventually, $a^2\to1$ and $m(H)\to1$. In particular
+\[
+ \E|g-\mathbf1_{S\subseteq H}|=p+x-2xm(H)=o(p).
+\]
+Theorem~\ref{thm:inverse} now gives the original-family conclusions. Two distinct hyperplane indicators have relative $L^1$ distance $2(1-G(n-2,h)/G(n-1,h))\to2$, so any relative $o(1)$ approximation has asymptotically the same hyperplane. This completes the proof.
+\end{proof}
+\begin{lemma}[Uniform hyperplane completion]\label{lem:completion}
+Let $H$ be a hyperplane in $\mathbb F_q^n$ and let $B$ be a $k$-space not in $H$. Suppose $a_1,\ldots,a_m\le n-1$ and $\sum_j a_j\ge n-k$. Independent uniform subspaces $C_j\in\Gr(a_j,H)$ satisfy $B+\sum_j C_j=V$ with probability greater than $1/4$. Consequently, if $\sum_j |\Gr(a_j,H)\setminus\A_j|/G(n-1,a_j)<1/4$, some such completion uses only prescribed members.
+\end{lemma}
+\begin{proof}
+The quotient $H/(B\cap H)$ has dimension $N=n-k$. Select integers $0\le a'_j\le a_j$ summing to $N$. Generate $N$ independent uniform random vectors in $H$ grouped according to the $a'_j$ (independent here means independent random draws). Their images form a basis of the quotient with probability $\prod_{l=1}^N(1-q^{-l})$. This event implies internal linear independence in every group. Conditioning on the internal independence can only increase its probability and gives independent uniform $a'_j$-spaces. Extend each independently and uniformly to its prescribed $a_j$-space, preserving uniform marginals and the spanning event. The probability is greater than $1/4$: for $q\ge2$ the infinite product is at least $(1-1/2)(1-1/4)(1-1/8)(1-\sum_{l\ge4}2^{-l})=147/512>1/4$. The last assertion follows by a union bound.
+\end{proof}
+
+\section{Spectral extremality over every fixed finite field}
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Argue by contradiction along an unbounded sequence of dilations with product at least the target and not all families complete on a common hyperplane. Use the scaled parameters $n,d_i,h,k,D$ in what follows. Put $b_i=|\A_i|/G(n,d_i)$ and $P=\prod_i b_i\ge\prod_i p_{d_i}\ge2^{-r}q^{-D}$. Fix binary trees in the two blocks. At each node of dimension $l\le\max(h,k)$, if its children satisfy the multiplicative lower bounds already obtained, their mean product is at least $(1-\delta)^{r-2}P\ge P/2$ for sufficiently large dilation, where
+\[
+ \delta=2^{(r+3)/2}q^{(D+\max(h,k))/2-n}=o(1).
+\]
+By Lemma~\ref{lem:disjoint}, the relative loss of the merge is at most $\sqrt{\eta_{l_1}\eta_{l_2}}/\sqrt{b_{I_1}b_{I_2}}\le\delta$, using $\eta_d\le2q^{d-n}$. Induction thus gives the two root means $x,y>0$ with
+\[
+ \frac{xy}{p_hp_k}\ge(1-\delta)^{r-2}\frac{\prod_i p_{d_i}}{p_hp_k}=1+o(1),
+\]
+where the ratio of Gaussian densities tends to one (each block dimension stays a fixed fraction below $n$). In particular $xy/(p_hp_k)\ge1-o(1)$; its limit is not assumed.
+
+The forbidden spanning orbit implies both $x,y<1$; a full-density block would have positive incidence with every successful span of the other block. Theorem~\ref{thm:deficit} gives $\mathcal R\le1$, so
+\[
+ 1\ge\mathcal R\ge(1-o(1))\frac{(1-p_h)(1-p_k)}{(1-x)(1-y)}.
+\]
+Consequently $x,y\to0$, $xy/(p_hp_k)\to1$, and $\mathcal R\to1$. At least one block has mean at most its target density, as otherwise the odds ratio would exceed one. Pass to a subsequence on which this is the first block. Its Boolean defect and higher energy divided by $x(1-x)$ tend to zero by Theorem~\ref{thm:deficit}. Both blocks have at least two colours; the fixed dilation makes their minimum constituent dimension and their complementary ambient dimension tend to infinity. Theorem~\ref{thm:asymptotic} applies to the first block, giving $x/p_h\to1$ and relative $o(1)$ approximation by the indicator of a hyperplane $H$. No assumption $h\ge n/2$ is used. The product of root densities gives $y/p_k\to1$ as well.
+
+For clarity, transfer geometry to the other block as follows. If it has a successful $k$-span $B$ outside $H$, Lemma~\ref{lem:completion} shows that a uniform $h$-space of $H$ spans the ambient space with $B$ with probability greater than $1/4$. The first block's mean failure conditional on lying in $H$ is $o(1)$, so some such $h$-space has positive success function. Its successful decomposition together with a successful decomposition of $B$ forms a forbidden transversal. Thus the second block's function vanishes outside $H$. Since its mean is $(1-o(1))p_k$, it too is within relative $o(1)$ of the hyperplane indicator. Theorem~\ref{thm:inverse} gives $o(1)$ relative symmetric differences for every constituent family.
+
+Finally, if any original member $B$ is outside $H$, the other dimensions sum to at least $n-\dim B$ because $D\ge n$. Their total missing fraction inside $H$ is $o(1)$. Lemma~\ref{lem:completion} produces a spanning transversal, a contradiction. Thus every member lies in $H$ and the product is at most its target, with equality forcing each family complete. This contradicts the choice of the sequence. Conversely the common hyperplane attains equality.
+\end{proof}
+\section{Scope and open problems}
+The exact and quantitative inverse theorems hold in all dimensions of their stated direct-sum model. The asymptotic theorem works for any fixed finite field, with no middle-level restriction or independently assumed directness. Its minimum constituent dimension, complementary rank and upper density assumptions are retained. The two-block dilation theorem requires a partition with two nontrivial blocks, total dimension at least the ambient dimension, and strict spectral localization condition $D+\max(h,k)<2n$. We do not assert that these hypotheses follow from the general mixed-dimensional conjecture. We give no explicit optimal dilation threshold, uniform-in-$q$ statement, or complete all-rank geometric stability theorem. The all-rank mass and harmonic constraints are necessary, not sufficient for realizability. A remaining problem is to localize the full mixed-dimensional extremal problem to nearly saturated spanning orbits, including configurations with large internal rank losses or no suitable direct-sum partition.
+\section*{AI use and review status}
+Generative AI was used in the research and preparation of this preprint,
+including work on the mathematical arguments and their exposition.
+The present version was prepared with AI assistance from the author's
+research materials. No external peer review or end-to-end formal
+verification of this manuscript is claimed.
+\begin{thebibliography}{9}
+\bibitem{FLM} Y. Filmus, A. Li and D. Minzer, An FKN theorem for the binary Grassmann scheme, \href{https://arxiv.org/abs/2608.11320}{arXiv:2608.11320} (2026), Theorem 1.3.
+\bibitem{Srinivasan} M. K. Srinivasan, The Goldman--Rota identity and the Grassmann scheme, \emph{Electron. J. Combin.} \textbf{21} (2014), \#P1.37. \href{https://arxiv.org/abs/1304.6244}{arXiv:1304.6244}.
+\bibitem{FW} P. Frankl and R. M. Wilson, The Erd\H{o}s--Ko--Rado theorem for vector spaces, \emph{J. Combin. Theory Ser. A} \textbf{43} (1986), 228--236.
+\bibitem{LLW} Y. Li, B. Lv and J. Wen, On the Frankl--Tokushige conjecture and almost complete $r$-cross $t$-intersection theorems for vector spaces, \href{https://arxiv.org/abs/2609.05848}{arXiv:2609.05848} (2026).
+\bibitem{ST} T. Shimizu and N. Tokushige, A product theorem for $r$-cross intersecting families of subspaces, \href{https://arxiv.org/abs/2608.28013}{arXiv:2608.28013} (2026).
+\end{thebibliography}
+\end{document}
