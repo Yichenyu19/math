@@ -1,0 +1,251 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PP}{\mathbb P}\newcommand{\EE}{\mathbb E}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\one}{\mathbf1}
+\newcommand{\loc}{\ell}\newcommand{\F}{\mathcal F}
+\DeclareMathOperator{\Exp}{Exp}
+\title[Upper functions of favourite sites]{A sharp Brownian favourite-site tail and the upper functions of simple random walk}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 60J55; Secondary 60G50, 60J65}
+\keywords{Favourite site, local time, integral test, Ray--Knight theorem}
+\begin{document}
+\begin{abstract}
+The probability that the favourite point of Brownian motion at time one lies above $u$ is of order $u^{-3}\exp(-u^2/2)$. For a simple symmetric walk and a positive nondecreasing sequence $a_n$, a favourite site exceeds $\sqrt n\,a_n$ infinitely often exactly when $\sum_n (n a_n)^{-1}\exp(-a_n^2/2)$ diverges. In the divergent case all favourites exceed the threshold at the same infinitely many times. The proofs use a spatial decomposition at a tilted first passage. It produces both a bound uniform over earlier times and a lower event that controls the endpoint and the local-time advantage. These estimates allow a second-moment argument on an adaptive deterministic time grid.
+\end{abstract}
+\maketitle
+\section{Two upper-rate questions}
+Let $B$ be standard Brownian motion from zero. Write $\loc(t,z)$ for its jointly continuous occupation density relative to Lebesgue measure, $M_t=\max_z\loc(t,z)$ and $U_t$ for a point attaining this maximum. At a fixed deterministic $t>0$ it is almost surely unique \cite{ST}. Let $S$ be simple symmetric random walk from zero and set
+\[
+ \xi(n,k)=\#\{0\le j\le n:S_j=k\},\qquad
+ \mathcal V_n=\{k\in\Z:\xi(n,k)=\max_m\xi(n,m)\}.
+\]
+Erd\H os and R\'ev\'esz \cite{ER} and Bass and Griffin \cite{BG} identified the iterated-logarithm scale of favourite sites. That leading scale alone does not specify which functions they cross infinitely often. Cs\'aki and Shi \cite{CS} studied a related but distinct question, the distance of a favourite from the extremity of the range. Here we address the paired conjectures in Shi and T\'oth \cite[\S2.2]{ST}.
+\begin{theorem}[The one-time tail; Conjecture 2.3]\label{th:tail}
+For some $0<c<C<\infty$ and all sufficiently large $u$,
+\[
+ c\,p(u)\le\PP(U_1>u)\le C\,p(u),\qquad
+ p(u)=u^{-3}e^{-u^2/2}.
+\]
+Thus the exponent in the two-sided order conjecture is uniquely $3$.
+\end{theorem}
+\begin{theorem}[Upper functions; Conjecture 2.4]\label{th:test}
+For every deterministic nondecreasing $a_n>0$, define
+\[
+ J(a)=\sum_{n\ge3}\frac{e^{-a_n^2/2}}{n a_n}.
+\]
+If $J(a)<\infty$, then almost surely $\max\mathcal V_n<\sqrt n\,a_n$ eventually. If $J(a)=\infty$, almost surely $\min\mathcal V_n>\sqrt n\,a_n$ infinitely often. The same statements hold for Brownian favourites at integer times. For a positive nondecreasing $a(t)$, the continuous-time Brownian statements hold with $\int_3^\infty e^{-a(t)^2/2}\,dt/(t a(t))$.
+\end{theorem}
+The upper-function test concerns large positive excursions; reflection gives the negative counterpart. It does not characterize the lower escape rate of the distance from the origin. Nor does Theorem~\ref{th:tail} give a limiting prefactor. For example, if eventually $a_n^2=2\log\log n+b\log\log\log n$, the test diverges exactly for $b\le1$: put $y=\log\log n$ to obtain an integral comparable to $\int^\infty y^{-(b+1)/2}\,dy$. At $b=1$, adding $d\log\log\log\log n$ puts the new boundary at $d=2$, with equality again divergent.
+\medskip
+
+We prove a pair of estimates stronger than the marginal tail. At horizon $T$ put $s=\sqrt T/u$ and $x=u\sqrt T$. The upper estimate permits a competitor whose local time at any earlier time is within $s$ of the maximum. The lower estimate gives a competitor at distance at least $2s$ beyond $x$, a local-time margin of $s$, and an endpoint in $[x+3s,x+4s]$. The endpoint makes short time separations tractable; at distant times the old path is spatially disjoint from the prospective high favourite. All constants below are absolute unless stated otherwise; $c,C$ may change from line to line.
+\section{Local times on a tilted first passage}
+Use a Brownian motion with drift $+1$ up to its first hitting time $H_D$ of $D>0$. Denote its local-time field by $F_D$ and its maximum by $K_D$. Read from right to left, $F_D(D-v)$ has the following two pieces: up to spatial time $D$, a diffusion $Y^{(2)}$ from zero; subsequently, a diffusion $Y^{(0)}$ started at its current value and absorbed at zero. The respective generators, indexed by $\delta=2,0$, are
+\begin{equation}\label{eq:gen}
+ A_\delta f(y)=2yf''(y)+(\delta-2y)f'(y).
+\end{equation}
+Indeed the first Ray--Knight theorem \cite[Ch.~XI]{RY} for zero drift gives squared Bessel pieces with generators $G_\delta=2y\partial_y^2+\delta\partial_y$. Tilting the stopped path multiplies its law by $\exp(D-H_D/2)$, by Girsanov first restricted to $H_D\le T$ and then $T\uparrow\infty$. By occupation density $H_D$ is the area under the field. For $b(y)=e^{-y/2}$,
+$(G_\delta-y/2)b=-(\delta/2)b$. For dimension zero the expectation of the exponential of minus half the area to extinction is $b(y)$: apply the bounded martingale $e^{-\int_0^tY_v\,dv/2}b(Y_t)$ stopped at extinction, which is finite a.s. for the untransformed squared Bessel process. This supplies the terminal weight $b(Y_D)$ for the dimension-two piece. Its transform by $b$ contributes the compensating scalar $e^D$ and has generator \eqref{eq:gen}; transforming the continuation likewise gives $A_0$. This proves the claim about the entire field.
+The drifted passage density is
+\begin{equation}\label{eq:density}
+ f_D(t)=\frac{D}{\sqrt{2\pi t^3}}\exp\!\left(-\frac{(D-t)^2}{2t}\right).
+\end{equation}
+This follows from the reflection principle at zero drift and the same change of measure. Substitution $t=Dv$ gives $\sup_t f_D(t)\le C D^{-1/2}$ for $D\ge1$. Uniformly for $0\le v\le(\log L)^2$, $f_L(L-v)\sim(2\pi L)^{-1/2}$ as $L\to\infty$. By strong Markov, passages through successive spatial increments are independent in their own coordinates, and their durations add.
+\begin{lemma}\label{lem:profile}
+For $D\ge1$ and $h\ge2$,
+\[
+ \PP(K_D\ge h)\le C(D+1)(1+h)e^{-h},\qquad
+ \PP(K_D<h)\le2e^{-cDhe^{-h}}.
+\]
+For a subinterval of $[0,D]$ of length $r$, the first bound holds for its maximum with $D+1$ replaced by $r+1$; on the negative half-line it holds with $D+1$ replaced by $1$. Moreover, with $g(h)=(1+h)e^{-h}$,
+\begin{equation}\label{eq:small}
+ \PP(g(K_D)\ge v)\le C e^{-cDv}\quad(0<v\le1),\qquad
+ \EE g(K_D)\le C/D.
+\end{equation}
+\end{lemma}
+\begin{proof}
+$Y^{(2)}$ has the law of the squared norm of a two-dimensional Ornstein--Uhlenbeck process $dZ=dW-Z\,dv$, and its stationary law is $\Exp(1)$. The scalar square-root SDE is order-preserving when coupled with common Brownian noise (pathwise uniqueness and continuity); thus initialization at zero is dominated by stationarity. If a stationary path hits $[h,\infty)$ during an interval of length $r$, its expected time above $h-1$ in the following $1/(2h)$ time units is at least $1/(4h)$. Indeed, from a vector of squared length at least $h$, nonnegative projection of the Gaussian increment on its initial direction gives squared length at least $e^{-2v}h\ge h-1$ up to $1/(2h)$. Strong Markov and stationarity therefore bound the hitting probability by $4h(r+1/(2h))e^{1-h}$. For $Y^{(0)}$ started at $0<y<h$, its probability of hitting $h$ before absorption is $(e^y-1)/(e^h-1)$, by the scale function of $A_0$. Integrating this expression (equal to $1$ for $y\ge h$) against the dominating exponential law gives $C(1+h)e^{-h}$.
+\par
+If $\tau_h$ is the upper hitting time for $Y^{(2)}$, the function $v(y)=\tfrac12\int_y^h(e^z-1)\,dz/z$ solves $A_2v=-1$, is regular at zero, and vanishes at $h$. Stopped It\^o gives $\EE_y\tau_h=v(y)\le v(0)\le C e^h/h$ (the expectation bound first gives finiteness, and bounded convergence then the identity). In successive intervals of length $2v(0)$ the conditional chance of no hit is at most $1/2$. Since $K_D$ dominates the spatial maximum up to time $D$, this gives the lower-tail inequality. By continuity in the level the same bound works with $\le h$. Inverting the decreasing $g$ gives \eqref{eq:small} for $v\le g(2)$ since $g(h)\asymp h e^{-h}$ there; for $v>g(2)$ use the bound at $2$ and reduce $c$. Integrate over $v$.
+\end{proof}
+\section{A directional local-time peak}
+Let $W$ be an independent driftless Brownian motion, let $G_v(z)$ be its local time, and write $M^W_v=\sup_zG_v(z)$. Take $E\sim\Exp(1/2)$ independently. We use Borodin's distribution reproduced in \cite[(4.1)]{CFS}:
+\begin{equation}\label{eq:killed}
+ \PP(M_E^W\ge h)=\frac{4h e^h}{(e^h-1)^2}\frac{I_1(h/2)}{I_0(h/2)}
+ \le C(1+h)e^{-h}\qquad(h>0),
+\end{equation}
+where $I_j$ are the modified Bessel functions; the bound follows from $I_1\le I_0$ for large $h$ and from the trivial bound otherwise. A directional event is needed for a matching lower estimate.
+\begin{lemma}\label{lem:witness}
+Fix $C_0$ and set $h=\log L+\log\log L+C_0$, $r=4\log L$, $b_L=(\log L)^2$. Let $D_v$ be the event
+\[
+ \begin{gathered}
+  W_v\in[3,4],\qquad \sup_{t\le v}|W_t|\le r,\\
+  \max_{2\le z\le3}G_v(z)\ge h+1,\qquad \sup_{z\le0}G_v(z)\le h/2 .
+ \end{gathered}
+\]
+For all sufficiently large $L$, $\PP(D_E,\ E\le b_L)\ge c h e^{-h}$.
+\end{lemma}
+\begin{proof}
+At the exponential time, $(W_E,G_E(0))$ has density $\tfrac12e^{-|y|-z}$ for $y\in\R$, $z>0$. Conditional on $y>0,z$, the middle local-time field on $[0,y]$ is $Y^{(2)}$ from $z$, and the negative field read outwards is an independent $Y^{(0)}$ from $z$. These are Ray's exponential-time laws \cite[pp.~190--192]{CFS}; see also \cite[Theorem 3.1]{BS} at skew parameter $1/2$ and killing rate $1/2$, with Lebesgue local times. In particular, conditional on $y\in[3,4]$, the field on $[0,3]$ is stationary since $z$ has law $\Exp(1)$.
+\par
+Write $H=h+1$ and take the mesh points $2+j/H$, $0\le j\le\lfloor H\rfloor$. Under the stationary law the number $N$ of samples at least $H$ satisfies $\EE N\asymp H e^{-H}$. For two sample times at distance $s=j/H\le1$, the stationary Gaussian representation gives $Z_s=e^{-s}Z_0+\sqrt{1-e^{-2s}}A$, where $A$ is independent and $|A|^2\sim\Exp(1)$. Discard $|Z_0|^2\ge H(1+s/2)$ at cost $e^{-H}e^{-Hs/2}$. On $H\le |Z_0|^2<H(1+s/2)$ the mean norm is at most $(1-cs)\sqrt H$ since $e^{-s}\sqrt{1+s/2}\le e^{-3s/4}$. Thus an exceedance at both times costs at most $C e^{-H}e^{-cj}$. Summing yields $\EE N^2\le C\EE N$ and hence $\PP(N>0)\ge c H e^{-H}$.
+\par
+We may require $z=|Z_0|^2\le h/4$. Indeed, given a sample at a time $t\ge2$ with squared norm in $[H,2H]$, reversibility gives the same Gaussian transition backwards, with mean norm at most $e^{-2}\sqrt{2H}<\sqrt h/4$ for large $h$. The conditional probability that the initial norm exceeds $\sqrt h/2$ is $O(e^{-c h})$. Samples above $2H$ cost $e^{-2H}$ each. A union bound loses $o(H e^{-H})$. Given such an initial state, the negative field independently reaches $h/2$ with probability at most $C e^{-h/4}$ by the scale formula. This preserves a fixed fraction of the bound. The restriction $W_E\in[3,4]$ already had fixed positive probability. Finally the probabilities of visiting $r$ or $-r$ before $E$ are each $e^{-r}$ by the Brownian hitting-time transform; and $\PP(E>b_L)=e^{-b_L/2}$. All are $o(h e^{-h})$ for fixed $C_0$. Subtracting them completes the proof.
+\end{proof}
+\section{Two estimates at a fixed horizon}
+\begin{lemma}\label{lem:pair}
+Let $T>0$, $x=u\sqrt T$, and $s=\sqrt T/u$. Uniformly for large $u$,
+\begin{equation}\label{eq:window}
+ \PP\{\exists\,t\in(0,T],\ z\ge x:\ \loc(t,z)>0,\
+                    \loc(t,z)\ge M_t-s\}\le C p(u).
+\end{equation}
+There is also an $\F_T$-measurable event $A(T,u)$ of probability between $c p(u)$ and $C p(u)$ on which
+\begin{align}
+ &x+3s\le B_T\le x+4s,\qquad
+  \sup_{t\le T}B_t\le x+4s\log(u^2),\label{eq:position}\\
+ &\max_{x+2s\le y\le x+3s}\loc(T,y)
+     \ge \sup_{z\le x}\loc(T,z)+s. \label{eq:gap}
+\end{align}
+\end{lemma}
+\begin{proof}
+Scale space by $1/s$ and time by $1/s^2$; both the horizon and the target become $L=u^2$, and the permitted local-time error becomes one. Change to drift $+1$ until the first hit of $L$, leaving the independent future driftless. If this hit occurs at $t=L-v\le L$, the Radon--Nikodym factor for the original law relative to the new one is $e^{-L+t/2}=e^{-L/2}e^{-v/2}$. For \eqref{eq:window} a hit is necessary: at or to the right of $L$ local time is zero up to the hit, including at the hitting time. At the time of any competitor, its local time is attributable to the future alone, while the existing maximum dominates that of the first passage through $L/2$. The future maximum by duration $v$ is therefore at least $K_{L/2}-1$.
+\par
+The second passage through the remaining distance $L/2$ is independent of the first and has density bounded by $C/\sqrt L$. Condition on the first piece, integrate out the second duration and enlarge the remaining-time integral to $[0,\infty)$. The probability in question is bounded by
+\[
+ \frac{C e^{-L/2}}{\sqrt L}\,
+ \EE\int_0^\infty e^{-v/2}
+          \PP(M^W_v\ge K_{L/2}-1\mid K_{L/2})\,dv
+ \le \frac{C'e^{-L/2}}{\sqrt L}\EE g(K_{L/2}).
+\]
+Here the integral is twice the independent exponential-time probability, bounded using \eqref{eq:killed} with a unit shift, also when $K_{L/2}<1$. Now \eqref{eq:small} yields \eqref{eq:window}.
+\par
+For the lower bound split the drifted passage into three successive increments of size $D=L/3$. Use $h,r,b_L$ of Lemma~\ref{lem:witness}. Call a piece good if in its own coordinates its total maximum is at most $h$, its maximum on $[-r,r]\cup[D-r,D]$ is at most $h/4$, and it never goes below $-r$. For any prescribed $\delta>0$ the failure probability is at most $\delta$ once $C_0$ is fixed sufficiently large and $L$ is sufficiently large. Indeed Lemma~\ref{lem:profile} bounds these failures by $C(D+1)g(h)$ and $C(r+1)g(h/4)$, respectively, for the two local-time requirements. The first is $O(e^{-C_0})$ and the second vanishes. The downcrossing costs at most $e^{-2r}$ by the hitting formula for unit drift.
+\par
+If all pieces are good, adjacent supports overlap only within $r$ to the left of a common endpoint, where their combined profile is at most $h/2$. There is no triple overlap. Thus the total old field is bounded by $h$, and on $[L-r,L]$ it is at most $h/4$. This event preserves a lower density for the hitting time even though duration and profile of one piece are correlated: the submeasure of the total duration for which a specified piece fails has density at most $\delta\sup f_{2D}\le C\delta/\sqrt L$ by independence of the other two durations. Subtract all three bad submeasures from $f_L$ using the union bound. By \eqref{eq:density}, the good submeasure has density at least $c/\sqrt L$ a.e.\ on $[L-b_L,L]$ if $\delta$ is small enough.
+\par
+Require all old pieces to be good and the future, started at $L$, to satisfy $D_v$ in relative coordinates, with $v\le b_L$. To the left of $L-r$ the future adds zero; between $L-r$ and $L$ it adds at most $h/2$. Some point in $[L+2,L+3]$ has local time at least $h+1$. This gives \eqref{eq:gap}, and the endpoint and range requirements give \eqref{eq:position}. This event is defined in terms of the actual path and its stopping times. Its original probability is at least
+\[
+ \frac{c e^{-L/2}}{\sqrt L}\int_0^{b_L}e^{-v/2}\PP(D_v)\,dv
+ \ge\frac{c' e^{-L/2}}{\sqrt L} h e^{-h}
+ \ge c'' e^{-L/2}L^{-3/2}.
+\]
+Its upper bound follows from \eqref{eq:gap} and \eqref{eq:window}. Scaling back proves the lemma.
+\end{proof}
+Theorem~\ref{th:tail} follows immediately by taking $T=1$: the gap event forces every favourite strictly past $x$, while any such favourite triggers \eqref{eq:window}.
+\begin{corollary}\label{cor:height}
+Under the conditional law given $U_1>u$, the variables
+$uM_1-\log(u^2)-\log\log(u^2)$ are tight as $u\to\infty$.
+Write $Q_u(z)=\PP(u(U_1-u)>z\mid U_1>u)$. For every fixed $z\ge0$,
+\[
+ ce^{-z}\le\liminf_{u\to\infty}Q_u(z)
+ \le\limsup_{u\to\infty}Q_u(z)\le Ce^{-z}.
+\]
+\end{corollary}
+\begin{proof}
+Put $L=u^2$, $d=\log L+\log\log L$. On $U_L>L$ the final maximum is attained in the driftless future. In the split upper proof just given, impose also $M_L>d+z$; the exponential-time comparison costs at most $Cg(d+z)$. Dividing by Theorem~\ref{th:tail} yields a conditional upper-tail limsup bounded by $Ce^{-z}$. For $M_L\le d-z$ the first-piece maximum must be at most $d-z$; retaining this restriction, the conditional bound is $CL\,\EE[V\one_{\{V\ge v\}}]$ where $V=g(K_{L/2})$ and $v=g(d-z)$. From \eqref{eq:small} this is at most $C(1+Lv)e^{-cLv}$, and $Lv\to e^z$ for each fixed $z$. This gives tightness, since $(U_L,M_L)$ has law $u(U_1,M_1)$. The overshoot estimate is the quotient of the one-time bounds at $u+z/u$ and $u$.
+\end{proof}
+\section{An adaptive grid and its dependence estimates}
+Write $w(u)=u^{-1}e^{-u^2/2}=u^2p(u)$. Initially assume that eventually
+\begin{equation}\label{eq:clip}
+ A\le u_n\le 2\sqrt{\log\log n},
+\end{equation}
+where $u_n$ is nondecreasing and the fixed $A$ is sufficiently large that Lemma~\ref{lem:pair} applies even after a shift of size $O(1/u_n)$ in the instances below. Start at a sufficiently large $n_1$ and set
+\[
+ n_{i+1}=n_i+\lfloor n_i/u_{n_i}^2\rfloor,\qquad T_i=n_i,\qquad u_i^*=u_{n_i}.
+\]
+For this section abbreviate $u_i^*$ by $v_i$. The floor is harmless since $n/u_n^2\to\infty$. Then
+\begin{equation}\label{eq:mesh}
+ c/v_i^2\le\log(T_{i+1}/T_i)\le C/v_i^2,\qquad
+ \sum_n w(u_n)/n=\infty\ \Longleftrightarrow\ \sum_i p(v_i)=\infty .
+\end{equation}
+In fact the harmonic mass of one block is comparable to $v_i^{-2}$. Its weighted mass lies between $c w(v_{i+1})/v_i^2$ and $C w(v_i)/v_i^2$; the differences $(w(v_i)-w(v_{i+1}))/v_i^2$ sum to at most $w(v_1)$ by monotonicity. No regularity across jumps is needed.
+\par
+In the convergent case an exceedance within $[n_i,n_{i+1})$ entails a competitor at least $x_i=v_i\sqrt{n_i}$. At horizon $T=n_{i+1}$ its normalized threshold $\tilde v_i=x_i/\sqrt T$ is in $[v_i-C/v_i,v_i]$, so $p(\tilde v_i)\le Cp(v_i)$. By \eqref{eq:window} and Borel--Cantelli, eventually no such point can have positive local time within $\sqrt T/\tilde v_i$ of the current maximum anywhere in the block. This proves the Brownian convergence assertion and leaves a tolerance for transferring it to the walk.
+\begin{lemma}\label{lem:pz}
+Suppose $v_i\ge A$ is nondecreasing, the log-increments of $T_i$ lie between $c_0/v_i^2$ and $C_0/v_i^2$ for fixed $0<c_0<C_0$, and $\sum_i p(v_i)=\infty$. Then $\PP(A(T_i,v_i)\text{ infinitely often})\ge c_*>0$, where $c_*$ depends only on these uniform constants.
+\end{lemma}
+\begin{proof}
+Write $A_i=A(T_i,v_i)$, $q=T_j/T_i>1$. On $A_i$ the endpoint is at most $(v_i+4/v_i)\sqrt{T_i}$ and the previous upper path maximum is at most $2v_i\sqrt{T_i}$, by increasing $A$ so that $4\log(v_i^2)\le v_i^2$. Since $A_j$ requires endpoint at least $v_j\sqrt{T_j}$, its conditional probability given $\F_{T_i}$ on $A_i$ is bounded by the standard Gaussian upper tail at
+\[
+ d_{ij}=\frac{v_j\sqrt q-v_i-4/v_i}{\sqrt{q-1}} .
+\]
+We sum this bound in the following ranges.
+\smallskip
+
+\noindent\emph{Nearby times, $1<q\le2$.} For $v_j\le 2v_i$ and $q-1\ge C_1/v_i^2$, one has $d_{ij}\ge c v_i\sqrt{q-1}$ since $\sqrt q-1\ge(q-1)/(1+\sqrt2)$. In this group successive $q$'s are spaced by at least $c/v_i^2$ by the mesh bound; monotonicity puts all intervening indices in the same band. The $O(1)$ earliest indices can be bounded by one, and the rest sum to $O(1)$ by geometric decay. For $v_j>2v_i$, split into $b\le v_j<2b$, $b=2^k v_i$, $k\ge1$. Within this band there are $O(1+b^2)$ indices with $q\le2$ by log-spacing, and $d_{ij}\ge c b$. The summed Gaussian tail is uniformly bounded even after summing over $k$.
+\smallskip
+
+\noindent\emph{Intermediate times, $2<q<Kv_i^2v_j^2$.} Here $K$ is a fixed sufficiently large constant. We have $d_{ij}\ge c v_j$ since $v_i+4/v_i\le 1.1v_j$ and $\sqrt q\ge\sqrt2$. A band $b\le v_j<2b$, $b=2^k v_i$, $k\ge0$, contributes at most $C(1+b^2\log b)$ indices: its logtime span is at most $\log(4Kv_i^2 b^2)$. Multiplication by $e^{-cb^2}$ makes the sum over bands uniformly finite.
+\smallskip
+
+\noindent\emph{Distant times, $q\ge Kv_i^2v_j^2$.} Here the entire old path lies below $x_j=v_j\sqrt{T_j}$ on $A_i$. If $A_j$ also occurs, the high point of \eqref{eq:gap} has no contribution from the old path. Removing its prefix only decreases local times on the competing side. Hence an independent Brownian increment of duration $T_j-T_i$, started at $B_{T_i}$, has a favourite strictly above $x_j$. The corresponding normalized threshold is at least
+\[
+ \frac{v_j\sqrt q-v_i-4/v_i}{\sqrt{q-1}}
+ \ge v_j-\frac{v_i+4/v_i}{\sqrt{q-1}}\ge v_j-C/v_j .
+\]
+Theorem~\ref{th:tail} thus gives $\PP(A_j\mid\F_{T_i})\le C p(v_j)$ on $A_i$. This step uses the favourite tail, not just the Gaussian endpoint bound.
+\par
+For $Z=\sum_{i=I}^J\one_{A_i}$ and $P_{I,J}=\sum_{i=I}^J p(v_i)$, the preceding bounds and Lemma~\ref{lem:pair} give
+\[
+ \EE Z\ge cP_{I,J},\qquad \EE Z^2\le C(P_{I,J}+P_{I,J}^2).
+\]
+Cauchy--Schwarz gives $\PP(Z>0)\ge(\EE Z)^2/\EE Z^2\ge c_*$ for $J$ large, independently of $I$. Let first $J$ and then $I$ tend to infinity.
+\end{proof}
+\section{Probability one, coupling, and arbitrary thresholds}
+Merely obtaining a positive probability for a favourite event on the grid does not suffice for the walk. The useful strengthening is the following event $R_i$: at time $n_i$ some $y\ge v_i\sqrt{n_i}+\sqrt{n_i}/v_i$ satisfies
+\begin{equation}\label{eq:robust}
+ \loc(n_i,y)\ge \sup_{z\le v_i\sqrt{n_i}}\loc(n_i,z)
+                      +\frac{\sqrt{n_i}}{4v_i}.
+\end{equation}
+Assume now $\sum_i p(v_i)=\infty$. Fix an integer $m$. Apply Lemma~\ref{lem:pz} to the Brownian increments after $m$, with times $n_i-m$ and thresholds $\hat v_i=v_i+1/v_i$. They are nondecreasing, and $p(\hat v_i)\asymp p(v_i)$. For $n_i\ge2m$, subtracting $m$ leaves the time differences unchanged and changes relative increments by a factor between one and two. The mesh condition therefore holds with constants independent of $m$.
+\par
+Translate the new threshold by $B_m$. Since \eqref{eq:clip} holds,
+\[
+ \begin{aligned} B_m+\hat v_i\sqrt{n_i-m}-v_i\sqrt{n_i}
+ &= B_m+\frac{\sqrt{n_i-m}}{v_i}
+       -\frac{mv_i}{\sqrt{n_i}+\sqrt{n_i-m}}
+ \\ &=(1+o(1))\frac{\sqrt{n_i}}{v_i}.\end{aligned}
+\]
+For all sufficiently large $i$ this difference is positive. The new unit $s'_i=\sqrt{n_i-m}/\hat v_i$ is at least $0.9\sqrt{n_i}/v_i$ eventually if $A$ was chosen large, including when $v_i$ stays bounded. By \eqref{eq:gap} the suffix high point is a further $2s'_i$ beyond its threshold and exceeds every lower competitor by $s'_i$ in local time. Restoring the prefix reduces the gap by at most its finite maximum $M_m=o(\sqrt{n_i}/v_i)$. Thus each sufficiently late suffix witness implies $R_i$. Conditional on $\F_m$, infinitely many suffix witnesses have probability at least $c_*$ by independence. For each integer $m$ it follows that $\PP(R_i\ {\rm i.o.}\mid\F_m)\ge c_*$ almost surely. The upward martingale convergence theorem makes the limit the indicator of this full-path event; hence $R_i$ occurs infinitely often almost surely. In particular all Brownian favourites exceed the threshold at those same times.
+\par
+For the walk we use R\'ev\'esz's strong approximation \cite{Rev}: on a coupling, for every $\eta>0$,
+\begin{equation}\label{eq:couple}
+ \sup_{k\in\Z}|\xi(n,k)-\loc(n,k)|=o(n^{1/4+\eta})\quad\text{a.s.}
+\end{equation}
+This is precisely \cite[(3.3)]{ST}; changing the convention at step zero costs at most one. We record why interpolation to real sites does not cost the margin. For $|y-x|=\delta\le1$ and even $p>2$, Tanaka's formula and the Burkholder--Davis--Gundy inequality imply
+\[
+ \EE|\loc(n,x)-\loc(n,y)|^p
+ \le C_p\{\delta^p+\delta^{p/2}n^{p/4}\}.
+\]
+Indeed the bounded-variation endpoint terms are at most $2\delta$, and the martingale's bracket is at most four times the occupation of the intervening interval. Its $p/2$-th moment is bounded by $C_p(\delta\sqrt n)^{p/2}$: order the time variables and bound each conditional transition density by the reciprocal square root of the time gap times an absolute constant. The resulting simplex integral is finite after rescaling. On one unit interval the $L^p$ norm of the largest level-$j$ dyadic increment is at most $C_p 2^{j/p-j/2}n^{1/4}$. Sum over $j$ and use continuity to bound the $p$-th moment of the oscillation by $C_p n^{p/4}$. The range is in $[-n,n]$ eventually a.s.\ by the reflection principle and Borel--Cantelli. A union bound over $O(n)$ intervals and Markov's inequality give a summable probability $O(n^{1-p\eta})$ when $p\eta>2$. Hence, almost surely,
+\begin{equation}\label{eq:space}
+ \sup_{k\in\Z,\,|y-k|\le1}|\loc(n,k)-\loc(n,y)|=O(n^{1/4+\eta}).
+\end{equation}
+Pick $0<\eta<1/4$. Under \eqref{eq:clip} these errors are $o(\sqrt n/u_n)$. In a convergent block, a walk favourite at or beyond the tested level would give, via \eqref{eq:couple}--\eqref{eq:space}, a Brownian competitor of that accuracy: compare it to an integer next to a continuous maximizer. Its local time is positive eventually, because the Brownian range is contained in $[-\sqrt n\log n,\sqrt n\log n]$ eventually a.s.\ by the reflection bound. Thus $M_n\ge\sqrt n/(2\log n)$ by occupation density. Throughout the block $n\asymp n_i$ and the absolute interpolation error is $O(n_i^{1/4+\eta})=o(\sqrt{n_i}/v_i)$, below the tolerance in \eqref{eq:window}. This contradicts the convergence conclusion of the preceding section.
+\par
+On the divergent side round the high location in \eqref{eq:robust} to its nearest integer. It remains strictly above the threshold, and the margin survives rounding and both local-time errors. Its walk local time beats that at every integer at or below the threshold. This excludes \emph{all} tied favourites from the lower side on the same infinitely many occasions.
+\par
+Finally clip the original threshold to $u_n=\max\{A,\min(a_n,c_n)\}$, $c_n=2\sqrt{\log\log n}$, for sufficiently large $n$. The cap itself has a convergent test. If $J(a)<\infty$ then $a_n\to\infty$; eventually $u_n\le a_n$ and the clipped test is still finite by the convergent cap series. If $J(a)=\infty$, clipping leaves divergence: for unbounded $a_n$ only the upper clip acts eventually, and bounded positive nondecreasing thresholds have divergent tests. The infinitely many all-favourite exceedances of $u_n$ cannot occur infinitely often where $a_n>c_n$, since the cap is upper class. At all remaining times $u_n\ge a_n$.
+\par
+For Brownian motion in real time, take $T_{i+1}=T_i(1+1/u(T_i)^2)$, with the same caps. Its times tend to infinity (on a bounded time interval a nondecreasing clipped threshold is bounded). Replace harmonic block masses in \eqref{eq:mesh} by $\log(T_{i+1}/T_i)$ and apply the same telescoping difference. The whole-window estimate rules out every real-time competitor in a convergent block, and the second-moment and suffix arguments use arbitrary deterministic time values, so give infinitely many real-time witnesses in the divergent case. Remove the cap as above. This completes Theorem~\ref{th:test}.
+\section*{AI use declaration}
+AI systems contributed substantially to developing and testing the proof strategy, deriving probability estimates, cross-checking the cited formulas, and preparing and revising the English manuscript. The mathematical arguments are given in the text; the work has not been formally verified or externally refereed.
+\begin{thebibliography}{99}
+\bibitem{BG} R.~F. Bass and P.~S. Griffin, The most visited site of Brownian motion and simple random walk, \emph{Z. Wahrsch. Verw. Gebiete} \textbf{70} (1985), 417--436.
+\bibitem{BS} A.~N. Borodin and P. Salminen, On the local time process of a skew Brownian motion, \href{https://arxiv.org/abs/1811.07185}{arXiv:1811.07185}, 2018.
+\bibitem{CFS} E. Cs\'aki, A. F\"oldes and P. Salminen, On the joint distribution of the maximum and its location for a linear diffusion, \emph{Ann. Inst. H. Poincar\'e Probab. Statist.} \textbf{23} (1987), 179--194. \href{https://www.numdam.org/item/AIHPB_1987__23_2_179_0/}{NUMDAM}.
+\bibitem{CS} E. Cs\'aki and Z. Shi, Large favourite sites of simple random walk and the Wiener process, \emph{Electron. J. Probab.} \textbf{3} (1998), paper no.~14, 1--31. \href{https://doi.org/10.1214/EJP.v3-36}{doi:10.1214/EJP.v3-36}.
+\bibitem{ER} P. Erd\H os and P. R\'ev\'esz, On the favourite points of a random walk, in \emph{Mathematical Structures---Computational Mathematics---Mathematical Modelling}, vol.~2, Sofia, 1984, 152--157.
+\bibitem{Rev} P. R\'ev\'esz, Local time and invariance, in \emph{Analytical Methods in Probability Theory}, Lecture Notes in Math., vol.~861, Springer, 1981, 128--145.
+\bibitem{RY} D. Revuz and M. Yor, \emph{Continuous Martingales and Brownian Motion}, 3rd ed., Springer, 1999.
+\bibitem{ST} Z. Shi and B. T\'oth, Favourite sites of simple random walk, \emph{Period. Math. Hungar.} \textbf{41} (2000), 237--249. \href{https://arxiv.org/abs/math/0006173}{arXiv:math/0006173}.
+\end{thebibliography}
+\end{document}
+

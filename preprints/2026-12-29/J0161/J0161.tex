@@ -1,0 +1,218 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,pdftitle={The Ruelle operator theorem for Bowen potentials},pdfauthor={Zhen Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\N}{\mathbb N}
+\newcommand{\one}{\mathbf 1}\newcommand{\dd}{\,\mathrm d}
+\newcommand{\osc}{\operatorname{osc}}\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Prob}{\mathcal P}\newcommand{\Lop}{\mathcal L}
+\title[The Ruelle operator theorem for Bowen potentials]{The Ruelle operator theorem for Bowen potentials\\ via semicontinuous envelopes}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{Primary 37D35; Secondary 47B65, 37B10, 28D20}
+\keywords{Bowen potential, transfer operator, positive eigenfunction, Feller kernel, equilibrium measure}
+\date{December 2026. Private draft.}
+\begin{document}
+\begin{abstract}
+We establish the existence of a strictly positive continuous eigenfunction for the Ruelle operator of a Bowen potential under the positively expansive local-homeomorphism and weak-specification hypotheses of Walters. His equivalence theorem then gives uniform Ruelle--Perron--Frobenius convergence. The proof uses a maximum principle for the ratio of two semicontinuous asymptotic envelopes of normalized iterates of the constant function. In fact, for any positive operator on the continuous functions of a compact metric space whose iterated transition supports reach every open set, uniform positive upper and lower bounds on these iterates characterize the existence of a strictly positive continuous eigenfunction. We also prove the Ruelle--Perron--Frobenius conclusion for a full shift over an arbitrary compact metric alphabet with a full-support a priori probability, including uniform convergence and the corresponding equilibrium state.
+\end{abstract}
+\maketitle
+\section{Introduction and statements}
+For a continuous surjection $T:X\to X$ of a nonempty compact metric space, write $S_n\phi(x)=\sum_{i=0}^{n-1}\phi(T^i x)$. Assume that $T$ is a positively expansive local homeomorphism with Walters's weak specification property \cite[Theorem 1.2]{Wal01}. In particular, arbitrarily fine nets of preimages can be found at a common depth for all points of $X$. The transfer operator on $C(X,\R)$ is
+\[
+ (\Lop_\phi F)(x)=\sum_{Ty=x}e^{\phi(y)} F(y).
+\]
+The sum is finite; local homeomorphism and compactness give continuity. The Bowen condition used here is that there exist $\delta,D>0$ such that
+\begin{equation}\label{eq:bowen}
+ |S_n\phi(x)-S_n\phi(y)|\le D
+ \quad\text{if }d(T^i x,T^i y)\le\delta,\quad 0\le i<n.
+\end{equation}
+All $n\ge1$ are required.
+
+Walters \cite{Wal01} established existence of a bounded measurable positive eigenfunction, uniqueness of the equilibrium state, and several forms of convergence, but left the existence of a continuous density open at the end of his article (p.~347). For infinite compact alphabets with a reference probability, Cioletti, Lopes and Stadlbauer \cite[Corollary 8.5 and Remark 8.6]{CLS} obtained a bounded eigenfunction in the integrable-function space and explicitly raised the remaining continuity question. Additional context includes Walters's treatment of regularity classes \cite{Wal07}, product potentials \cite{CDLS}, and recent work on Dyson models \cite{JOP}; the latter considers substantially different regularity assumptions. Cioletti, van Enter and Ruviaro \cite{CER} construct eigenvectors in bidual and integrable function settings; their concluding remarks distinguish recovery of a continuous eigenfunction for H\"older and Walters potentials from lower regularity cases.
+
+\begin{theorem}\label{th:walters}
+Under the hypotheses above, assume $\phi\in C(X,\R)$ satisfies \eqref{eq:bowen}. For $\lambda=r(\Lop_\phi)=e^{P(T,\phi)}$ there exist a unique eigenprobability $\nu$ of $\Lop_\phi^*$ and a unique strictly positive $h\in C(X,\R)$ with
+\[
+ \Lop_\phi h=\lambda h,\qquad
+ \Lop_\phi^*\nu=\lambda\nu,\qquad \int h\dd\nu=1.
+\]
+Here uniqueness of $\nu$ is among eigenprobabilities at $\lambda$.
+For every $F\in C(X,\R)$,
+\begin{equation}\label{eq:rpf}
+ \lambda^{-n}\Lop_\phi^n F\longrightarrow h\,\nu(F)
+ \quad\text{in the uniform norm}.
+\end{equation}
+The unique equilibrium state is $h\nu$, and its normalized backward transition weights are continuous.
+\end{theorem}
+The key existence argument does not require a transfer operator arising from a map. Let $L:C(X,\R)\to C(X,\R)$ be linear and positive. It is bounded because $|LF|\le\|F\|_\infty L\one$. The Riesz representation theorem gives finite positive measures $k_x$ with $LF(x)=\int F\dd k_x$; the map $x\mapsto k_x$ is weakly continuous. We use the same integral notation for bounded Borel functions. We call $L$ irreducible when
+\begin{equation}\label{eq:irreduc}
+ \overline{\bigcup_{n\ge0}\supp (L^*)^n\delta_x}=X
+ \quad\text{for every }x\in X.
+\end{equation}
+For $C(X)$ this is the closed-ideal version of irreducibility: a nonempty proper closed subset carrying all the transitions from its own points is forbidden.
+
+\begin{theorem}\label{th:abstract}
+Suppose $L$ is positive and irreducible in the sense of \eqref{eq:irreduc}, and $\lambda>0$. There exists a strictly positive $h\in C(X,\R)$ with $Lh=\lambda h$ if and only if for some $0<c\le C<\infty$,
+\begin{equation}\label{eq:bounds}
+ c\le\lambda^{-n}L^n\one(x)\le C
+ \qquad(x\in X,\ n\ge0).
+\end{equation}
+Such an eigenfunction is unique up to multiplication by a positive scalar; the whole real eigenspace at $\lambda$ is one-dimensional. The scalar $\lambda$ equals the spectral radius of $L$.
+\end{theorem}
+
+For the compact-alphabet result let $M$ be any nonempty compact metric space, $\pi$ a full-support Borel probability on $M$, and $X=M^{\N}$ with the product topology and the one-sided shift $T$. Indices start at one. A finite word $w\in M^n$ concatenated with $x\in X$ is denoted $wx$. The transfer operator is
+\[
+ (\Lop_f F)(x)=\int_M e^{f(ax)}F(ax)\dd\pi(a).
+\]
+The compact-alphabet Bowen condition of \cite{CLS} is
+\begin{equation}\label{eq:compactbowen}
+ \sup_{n\ge1,\ w\in M^n,\ x,y\in X}
+ |S_n f(wx)-S_n f(wy)|<\infty .
+\end{equation}
+\begin{theorem}\label{th:compact}
+For every continuous $f$ satisfying \eqref{eq:compactbowen}, $\Lop_f$ has a unique eigenprobability $\nu$ at $\lambda=r(\Lop_f)>0$ and a strictly positive continuous eigenfunction $h$ unique with $\nu(h)=1$. Conclusion \eqref{eq:rpf} holds with $f$ in place of $\phi$. The probability $\mu=h\nu$ is shift-invariant and is the unique equilibrium state for the entropy relative to $\pi$ specified in Section~\ref{sec:entropy}.
+\end{theorem}
+The alternative definition allowing a fixed number $k$ of additional common symbols beyond $n$ gives the same class: use its bound for $S_{n-k}f$ on states sharing $n$ symbols, and bound the final $k$ terms by $2k\|f\|_\infty$. The finitely many shorter lengths also obey a uniform bound.
+
+For finite alphabets the theorem uses the reference probability, which may be chosen uniform; ordinary counting weights and the uniform probability yield the same normalized data after the elementary scalar change of $\lambda$. For uncountable alphabets the integral operator is essential.
+
+\section{The maximum principle for asymptotic envelopes}
+We prove Theorem~\ref{th:abstract}. Put $A=\lambda^{-1}L$ and $u_n=A^n\one$. Assuming \eqref{eq:bounds}, consider the upper and lower joint limits
+\begin{align*}
+ U(x)&=\inf_{j\ge1,\ \rho>0}\sup_{\substack{n\ge j\\ d(x,y)<\rho}}u_n(y),\\
+ V(x)&=\sup_{j\ge1,\ \rho>0}\inf_{\substack{n\ge j\\ d(x,y)<\rho}}u_n(y).
+\end{align*}
+They satisfy $c\le V\le U\le C$. For a fixed $j$, denote by $U_j$ the first expression with $j$ fixed (infimum over $\rho$), and define $V_j$ analogously. The upper envelope $U_j$ is upper semicontinuous: if $U_j(x)<b$, some neighborhood has the corresponding supremum less than $b$, and a smaller neighborhood of each of its points has the same property. Dually $V_j$ is lower semicontinuous. As $j$ increases, $U_j\downarrow U$ and $V_j\uparrow V$; consequently $U$ is upper semicontinuous and $V$ lower semicontinuous.
+
+\begin{lemma}\label{lem:envelope}
+These envelopes obey
+\begin{equation}\label{eq:subsuper}
+ U\le A U,\qquad V\ge A V.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $x\in X$, choose $n_i\ge i$ and $x_i$ with $d(x_i,x)<1/i$ so that $u_{n_i}(x_i)\to U(x)$, by approaching the supremum within $1/i$ at these shrinking tails. The analogous construction approaches $V(x)$. Let $\widetilde k_x=\lambda^{-1}k_x$ be the kernel of $A$. For every fixed $j$, eventually $u_{n_i-1}\le U_j$ pointwise. Thus
+\[
+ U(x)\le\limsup_i\int U_j\dd\widetilde k_{x_i}
+ \le\int U_j\dd\widetilde k_x.
+\]
+The second inequality is the upper semicontinuous case of Portmanteau for weakly convergent finite positive measures. Total masses converge, since the constant function is continuous. By bounded convergence as $j\to\infty$ we obtain the first inequality. For the lower envelope the identical argument with infima and the lower semicontinuous Portmanteau inequality gives the second. Applying Portmanteau only to the fixed $j$ envelopes avoids any assumption of equicontinuity of $(u_n)$.
+\end{proof}
+
+Let $r=\max_X U/V$. This maximum exists since $U$ is positive upper semicontinuous and $V$ is positive lower semicontinuous; their ratio is upper semicontinuous. Put $F_0=\{x:U(x)=rV(x)\}$, which is nonempty and closed. At every $x\in F_0$, \eqref{eq:subsuper} and positivity give
+\[
+ U(x)\le AU(x)\le r\,AV(x)\le rV(x)=U(x).
+\]
+All inequalities are equalities. Hence $\int(rV-U)\dd\widetilde k_x=0$ for $x\in F_0$. The integrand is everywhere nonnegative and lower semicontinuous. If it is positive at a point of the support of $\widetilde k_x$, it is bounded below by a positive constant on some neighborhood of positive measure, a contradiction. Therefore $\supp k_x\subset F_0$ whenever $x\in F_0$. For $x_0\in F_0$ this implies
+\[
+ \supp (L^*)^n\delta_{x_0}\subset F_0\qquad(n\ge0).
+\]
+Indeed if a finite positive measure is supported there, integration of the transition kernel keeps it there. Alternatively, any nonnegative continuous function vanishing on $F_0$ has $L$-image vanishing there. Now \eqref{eq:irreduc} gives $F_0=X$. Thus $U=rV$ everywhere; $U$ is both upper and lower semicontinuous. The equality chain proves $AU=U$ at every point. This is the continuous positive eigenfunction.
+
+Conversely, given $Lh=\lambda h$ with $0<a=\min h\le b=\max h$, the inequalities $h/b\le\one\le h/a$ imply $h/b\le u_n\le h/a$. This proves \eqref{eq:bounds}. For two positive continuous eigenfunctions $h_1,h_2$, replace $U,V$ in the maximum argument by $h_1,h_2$; their maximum-ratio set propagates and equals $X$, so they are proportional. For an arbitrary real continuous eigenfunction $q$ at $\lambda$, add a sufficiently large multiple of $h$ to make it strictly positive and apply the same uniqueness. Finally positivity gives $\|L^n\|=\|L^n\one\|_\infty$ and \eqref{eq:bounds} gives $r(L)=\lambda$. The norm identity also holds on the natural complexification by the integral representation. This proves Theorem~\ref{th:abstract}.
+
+\begin{remark}
+The conclusion is $U=rV$, not necessarily $U=V$. For example, on two points exchange their values with weights $2$ and $1/2$: $L(a,b)=(2b,a/2)$. Then $L^2=I$, \eqref{eq:irreduc} holds, $U=(2,1)$ and $V=(1,1/2)$. There is a strictly positive fixed function but the original iterates of $\one$ alternate. The abstract theorem makes no mixing assertion. This example also shows why compactness of the maximum-ratio set, rather than equality of the envelopes, is the relevant mechanism.
+\end{remark}
+
+\section{The original Walters hypotheses}
+In \cite[Theorem 1.2(i)]{Wal01}, the weak specification property is equivalent, under the map hypotheses there, to the existence at each positive accuracy of one common depth at which every preimage set is a net of that accuracy. Since $e^\phi>0$ everywhere, $\supp (\Lop_\phi^*)^n\delta_x=T^{-n}(x)$. It follows that $\Lop_\phi$ is irreducible.
+
+Walters's Theorem 2.16 supplies the eigenprobability, the positive scalar $\lambda=r(\Lop_\phi)=e^{P(T,\phi)}$, and the uniform upper and strictly positive lower bounds of \eqref{eq:bounds}; see part (v) of that theorem. Theorem~\ref{th:abstract} now produces continuous positive $h$. Rescaling by $\nu(h)$ gives the normalization. Existence of such an $h$ is precisely condition (ii) in Walters's Corollary 2.17, which proves \eqref{eq:rpf} and all the other equivalent convergence and equicontinuity conclusions there. The identification of the equilibrium state uses \cite[Theorem 4.5]{Wal01}. Its normalized continuous weights are
+\[
+ g(z)=\frac{e^{\phi(z)}h(z)}{\lambda\,h(Tz)},\qquad
+ \sum_{Tz=x}g(z)=1.
+\]
+This supplies the continuous normalization discussed in \cite[Theorem 4.10]{Wal01}; on a one-preimage fiber the weight is one, and on fibers of size at least two all weights lie strictly between zero and one. In particular the result includes mixing finite subshifts of finite type and expanding maps of compact connected manifolds, as in the original paper. Walters's Section 5 already used upper and lower semicontinuous envelopes of a measurable density and obtained almost-everywhere continuity of suitable versions. The additional point here is to use a maximum-ratio set and its closed-set invariance to obtain a continuous version everywhere. This does not rely on the existence of a point of continuity of the original measurable density.
+
+\section{Compact symbols: construction and uniform convergence}
+\label{sec:compact}
+We give the proof of Theorem~\ref{th:compact} independently of the finite-preimage convergence theorem. Continuity on $M\times X$ and compactness imply that $\Lop_f$ is positive and maps $C(X)$ into itself. Its $n$-step kernel comes from the measure on $M^n$ with strictly positive density $e^{S_n f(wx)}$ relative to $\pi^n$, pushed forward by $w\mapsto wx$. Since $\pi$ has full support, its support contains every point of $\{wx:w\in M^n\}$. The union over $n$ is dense in $X$ for every fixed $x$, proving \eqref{eq:irreduc}.
+
+With $Z_n=\Lop_f^n\one$, let $m_n=\min_X Z_n$, $M_n=\max_X Z_n$. These are positive. For the finite distortion constant $D$ in \eqref{eq:compactbowen}, comparison of weights at the same word gives $M_n/m_n\le e^D$. Positivity yields
+\[
+ m_{n+k}\ge m_n m_k,\qquad M_{n+k}\le M_n M_k .
+\]
+The superadditive and subadditive forms of Fekete's lemma applied to their logarithms produce the common exponential rate $\lambda$ (positive and finite since $f$ is bounded). More precisely,
+\[
+ \lambda=\sup_{n\ge1}m_n^{1/n}=\inf_{n\ge1}M_n^{1/n}.
+\]
+Consequently $m_n\le\lambda^n\le M_n$, and the ratio estimate implies
+\[
+ e^{-D}\le\lambda^{-n}Z_n(x)\le e^D .
+\]
+This comparison is also the one used in \cite[Corollary 8.5]{CLS} in the presence of an eigenprobability. Theorem~\ref{th:abstract} now proves the required $h>0$ continuously, with $\lambda=r(\Lop_f)$.
+
+Normalize the operator to a Markov operator on $C(X)$:
+\[
+ PF(x)=\frac{\Lop_f(hF)(x)}{\lambda h(x)}
+      =\int_M G(a,x)F(ax)\dd\pi(a),
+ \qquad G(a,x)=\frac{e^{f(ax)}h(ax)}{\lambda h(x)}.
+\]
+The identity $\Lop_fh=\lambda h$ gives $P\one=\one$. Iteration yields
+\[
+ P^nF(x)=\int_{M^n}G_n(w,x)F(wx)\dd\pi^n(w),\qquad
+ G_n(w,x)=\frac{e^{S_nf(wx)}h(wx)}{\lambda^n h(x)}.
+\]
+All are probability densities. Writing $C_0=e^D(\max h/\min h)^2\ge1$, the Bowen condition gives $G_n(w,x)/G_n(w,y)\in[C_0^{-1},C_0]$ for all arguments. With $c_0=C_0^{-1}$, the measure with density $\min(G_n(w,x),G_n(w,y))$ has mass at least $c_0$. In particular the two word measures admit a common submeasure of mass exactly $c_0$ (scale their minimum if necessary). Comparing integrals over this shared submeasure and the two positive residuals of mass $1-c_0$ shows, for any real $F\in C(X)$,
+\begin{equation}\label{eq:osc}
+ \osc(P^nF)\le(1-c_0)\osc(F)+c_0\,\omega_F(n),
+\end{equation}
+where
+\[
+ \omega_F(n)=\sup\{|F(z)-F(z')|: z_i=z'_i\ (1\le i\le n)\}.
+\]
+Indeed the shared word leads to two states with exactly that common prefix, so their difference is at most $\omega_F(n)$; residual integrals differ by at most $(1-c_0)\osc(F)$. In product topology $\omega_F(n)\to0$ uniformly by compactness and continuity, for example using the metric $\sum_{i\ge1}2^{-i}\min\{1,d_M(z_i,z_i')\}$. This argument does not require a positive atom of $\pi$.
+
+Since $P$ is Markov, $\osc(P^m F)$ decreases to some $\ell\ge0$. Apply \eqref{eq:osc} to the fixed function $P^m F$ and let $n\to\infty$. The left side tends to $\ell$, and the last term tends to zero because $P^m F$ is continuous. Letting $m\to\infty$ gives $\ell\le(1-c_0)\ell$, so $\ell=0$.
+
+A $P$-invariant probability $\mu$ exists by the compactness of the space of probabilities and Ces\`aro averaging of $(P^*)^n\delta_x$; the difference between a Ces\`aro average and its $P^*$ image tends to zero weakly. As $\mu(P^nF)=\mu(F)$, vanishing oscillation implies $\|P^nF-\mu(F)\|_\infty\to0$. This also implies uniqueness of $\mu$. Set
+\[
+ \nu=\frac{h^{-1}\mu}{\int h^{-1}\dd\mu}.
+\]
+Rescale $h$ so that $\nu(h)=1$; this preserves $P$ and gives $\mu=h\nu$. The conjugacy implies $\Lop_f^*\nu=\lambda\nu$, and conversely any eigenprobability at $\lambda$, multiplied by $h$ and normalized, is $P$-invariant, proving uniqueness. From $\lambda^{-n}\Lop_f^nF=hP^n(F/h)$ we conclude \eqref{eq:rpf}. Because $P(F\circ T)=F$, $\mu$ is shift-invariant.
+
+\section{The relative-entropy equilibrium statement}
+\label{sec:entropy}
+For completeness, use the entropy convention relative to the a priori probability, as in \cite{ACR}. For Borel probability measures $\eta,\rho$ on the same space, write $D_{\rm KL}(\eta\Vert\rho)$ for relative entropy, with value $+\infty$ if $\eta\not\ll\rho$. If $\eta$ is $T$-invariant and $\eta_n$ its distribution on the first $n$ coordinates, define
+\[
+ h_\pi(\eta)=-\lim_{n\to\infty}\frac1n
+             D_{\rm KL}(\eta_n\Vert\pi^{n}).
+\]
+This may be $-\infty$. We verify existence of the limit and the relevant variational principle. Write $\widehat\eta$ for the law of $(x_1,Tx)$ when $x$ has law $\eta$, viewed on $M\times X$. Let $d_k$ be the relative entropy of the restriction of $\widehat\eta$ to the first symbol and first $k$ symbols of the tail, relative to the corresponding restriction of $\pi\otimes\eta$, including $k=0$. By the chain rule for relative entropy and stationarity,
+\[
+ D_{\rm KL}(\eta_n\Vert\pi^{n})=\sum_{k=0}^{n-1}d_k.
+\]
+This equality holds also for infinite relative entropies by the nonnegative-valued chain rule. The $d_k$ increase to $D_{\rm KL}(\widehat\eta\Vert\pi\otimes\eta)$, by monotonicity and convergence of relative entropy on increasing coordinate sigma-algebras generating the product sigma-algebra. For the latter fact one can use the variational formula for relative entropy with bounded measurable tests: such tests are approximable in $L^1$ for the sum of the two probability measures by uniformly bounded finite-coordinate tests, by conditional expectation. Thus $h_\pi(\eta)=-D_{\rm KL}(\widehat\eta\Vert\pi\otimes\eta)$.
+
+The normalized density $G(a,x)$ above is continuous, positive and bounded away from zero, with $\int_M G(a,x)\dd\pi(a)=1$. Let $\rho_\eta$ be the probability $G(a,x)\pi(da)\eta(dx)$. Since $\eta$ is stationary and $\log G(a,x)=f(ax)+\log h(ax)-\log h(x)-\log\lambda$, the change-of-density identity for relative entropy gives
+\begin{align*}
+ D_{\rm KL}(\widehat\eta\Vert\rho_\eta)
+ &=D_{\rm KL}(\widehat\eta\Vert\pi\otimes\eta)
+     -\int\log G\dd\widehat\eta\\
+ &=\log\lambda-h_\pi(\eta)-\eta(f).
+\end{align*}
+Therefore $h_\pi(\eta)+\eta(f)\le\log\lambda$, and equality is equivalent to $\widehat\eta=\rho_\eta$. By identifying $(a,x)\leftrightarrow ax$, the latter condition is exactly $P^*\eta=\eta$. The invariant probability in Section~\ref{sec:compact} is unique. It follows that $\mu$ uniquely maximizes the relative-entropy free energy and the maximum is $\log\lambda$. For a finite alphabet with uniform $\pi$, $h_\pi$ equals ordinary entropy rate minus the logarithm of the alphabet cardinality. Thus the constant-shift convention in the transfer operator and pressure is consistent.
+
+\section*{Scope and AI use declaration}
+The argument leaves arbitrary continuous non-Bowen potentials outside its claims; no spectral gap or rate of convergence is asserted. The operator theorem requires the full-support reachability condition, and does not by itself imply a unique invariant measure after normalization or convergence of powers. Earlier measurable existence, uniqueness of equilibrium states in the original finite-preimage case, and the old equivalences are due to the cited works. The substantive assertion is continuous positive eigendata under the stated boundedness conditions and the resulting extension to the full Bowen class.
+
+This is a private research manuscript for independent evaluation. Generative AI contributed substantially to developing the envelope argument, deriving the compact-symbol extension and relative-entropy formulation, checking proofs and the literature, and preparing the text. It has not undergone external peer review or formal proof verification.
+
+\begin{thebibliography}{9}
+\bibitem{ACR} D.~Aguiar, L.~Cioletti and R.~Ruviaro, \emph{A variational principle for the specific entropy for symbolic systems with uncountable alphabets}, Math. Nachr. \textbf{291} (2018), 2506--2515, \href{https://mat.unb.br/~cioletti/preprints/acr-arxiv.pdf}{author preprint}.
+\bibitem{CDLS} L.~Cioletti, M.~Denker, A.~O.~Lopes and M.~Stadlbauer, \emph{Spectral properties of the Ruelle operator for product type potentials on shift spaces}, J. Lond. Math. Soc. \textbf{95} (2017), 684--704, \href{https://arxiv.org/abs/1605.07936}{arXiv:1605.07936}.
+\bibitem{CER} L.~Cioletti, A.~van Enter and R.~Ruviaro, \emph{The double transpose of the Ruelle operator}, \href{https://mat.unb.br/~cioletti/preprints/cer-mfm-hp.pdf}{author's February 2023 text}, Theorems 3 and 5.
+\bibitem{CLS} L.~Cioletti, A.~O.~Lopes and M.~Stadlbauer, \emph{Ruelle operator for continuous potentials and DLR-Gibbs measures}, Discrete Contin. Dyn. Syst. \textbf{40} (2020), 4625--4652, \href{https://doi.org/10.3934/dcds.2020195}{doi:10.3934/dcds.2020195}. Corollary 8.5 and Remark 8.6 in the \href{https://mat.unb.br/cioletti/preprints/rcontinuas.pdf}{author's October 2019 text}.
+\bibitem{JOP} A.~Johansson, A.~\"Oberg and M.~Pollicott, \emph{Continuous eigenfunctions of the transfer operator for Dyson models}, \href{https://arxiv.org/abs/2304.04202}{arXiv:2304.04202}.
+\bibitem{Wal01} P.~Walters, \emph{Convergence of the Ruelle operator for a function satisfying Bowen's condition}, Trans. Amer. Math. Soc. \textbf{353} (2001), 327--347, \href{https://doi.org/10.1090/S0002-9947-00-02656-8}{doi:10.1090/S0002-9947-00-02656-8}.
+\bibitem{Wal07} P.~Walters, \emph{A natural space of functions for the Ruelle operator theorem}, Ergodic Theory Dynam. Systems \textbf{27} (2007), 1323--1348, \href{https://doi.org/10.1017/S0143385707000028}{doi:10.1017/S0143385707000028}.
+\end{thebibliography}
+\end{document}

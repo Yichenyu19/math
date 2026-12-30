@@ -4,7 +4,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 
 本目录收录已在 Zenodo 公开、并同步至本仓库的数学预印本。每行链接到对应版本、论文及材料。它们尚未经过期刊同行评审；准确结论、证明依赖及 AI 使用说明请参阅各论文。论文数不等于已解决猜想数。
 
-**208 independent publication records / 208 条独立发表记录** (2026-12-30).
+**218 independent publication records / 218 条独立发表记录** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -86,14 +86,24 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0135 | Number rigidity and single-deletion singularity for independent random points: the Peres–Sly conjecture | [10.5281/zenodo.25777286](https://doi.org/10.5281/zenodo.25777286) | [Paper and sources](2026-12-29/J0135/README.md) |
 | J0136 | Disconnected free uniform spanning forests for every generating set of high-dimensional amalgams | [10.5281/zenodo.25777292](https://doi.org/10.5281/zenodo.25777292) | [Paper and sources](2026-12-29/J0136/README.md) |
 | J0137 | The 2/5 threshold for increasing subsequences of random permutations and a continuum polymer limit | [10.5281/zenodo.25777304](https://doi.org/10.5281/zenodo.25777304) | [Paper and sources](2026-12-29/J0137/README.md) |
+| J0139 | Lower bounds on bound-state counts from a single conformal end of a quantum layer | [10.5281/zenodo.25777394](https://doi.org/10.5281/zenodo.25777394) | [Paper and sources](2026-12-29/J0139/README.md) |
 | J0140 | An isometrically self-dual Banach space of quasi-reflexive order one | [10.5281/zenodo.25777308](https://doi.org/10.5281/zenodo.25777308) | [Paper and sources](2026-12-29/J0140/README.md) |
 | J0144 | Isometric embeddings of commutative radical Banach algebras into metric-amenable radical algebras | [10.5281/zenodo.25744956](https://doi.org/10.5281/zenodo.25744956) | [Paper and sources](2026-12-29/J0144/README.md) |
+| J0146 | Constant Dirichlet heat flow and isoparametric tubes on smooth manifolds | [10.5281/zenodo.25777396](https://doi.org/10.5281/zenodo.25777396) | [Paper and sources](2026-12-29/J0146/README.md) |
 | J0147 | A uniform exponential lower bound for the contact process on general finite connected graphs | [10.5281/zenodo.25741641](https://doi.org/10.5281/zenodo.25741641) | [Paper and sources](2026-12-29/J0147/README.md) |
 | J0149 | Entire realization of radial slit stars and a negative answer to Scottish Book Problem 189 | [10.5281/zenodo.25741464](https://doi.org/10.5281/zenodo.25741464) | [Paper and sources](2026-12-29/J0149/README.md) |
 | J0150 | Universal blow-up of rational-line polynomials: the Mazur-Orlicz problem in the Scottish Book | [10.5281/zenodo.25741466](https://doi.org/10.5281/zenodo.25741466) | [Paper and sources](2026-12-29/J0150/README.md) |
+| J0151 | A sharp Brownian favourite-site tail and the upper functions of simple random walk | [10.5281/zenodo.25777409](https://doi.org/10.5281/zenodo.25777409) | [Paper and sources](2026-12-29/J0151/README.md) |
+| J0152A | The exponential cost of factoring words under the double commutator relation | [10.5281/zenodo.25777420](https://doi.org/10.5281/zenodo.25777420) | [Paper and sources](2026-12-29/J0152A/README.md) |
+| J0152B | A corner singularity in the finite root filtration of the Volterra operator | [10.5281/zenodo.25777430](https://doi.org/10.5281/zenodo.25777430) | [Paper and sources](2026-12-29/J0152B/README.md) |
 | J0153 | Arbitrarily high Euclidean small-ball volume contact on compact homogeneous manifolds | [10.5281/zenodo.25742167](https://doi.org/10.5281/zenodo.25742167) | [Paper and sources](2026-12-29/J0153/README.md) |
 | J0154 | The Steklov spectrum determines intrinsic Gevrey boundary regularity on orientable surfaces | [10.5281/zenodo.25741683](https://doi.org/10.5281/zenodo.25741683) | [Paper and sources](2026-12-29/J0154/README.md) |
+| J0155 | The sharp high-index slope of the topological Laplace spectrum on closed surfaces | [10.5281/zenodo.25777436](https://doi.org/10.5281/zenodo.25777436) | [Paper and sources](2026-12-29/J0155/README.md) |
+| J0157A | Positive unit spheres that do not determine their Banach lattice planes | [10.5281/zenodo.25777443](https://doi.org/10.5281/zenodo.25777443) | [Paper and sources](2026-12-29/J0157A/README.md) |
+| J0157B | Isometries of the positive unit sphere of arbitrary C*-algebras | [10.5281/zenodo.25777447](https://doi.org/10.5281/zenodo.25777447) | [Paper and sources](2026-12-29/J0157B/README.md) |
 | J0158 | Two-sided universal hypercyclicity with singleton spectrum on reflexive Lebesgue spaces | [10.5281/zenodo.25741695](https://doi.org/10.5281/zenodo.25741695) | [Paper and sources](2026-12-29/J0158/README.md) |
+| J0161 | The Ruelle operator theorem for Bowen potentials via semicontinuous envelopes | [10.5281/zenodo.25777456](https://doi.org/10.5281/zenodo.25777456) | [Paper and sources](2026-12-29/J0161/README.md) |
+| J0165 | Asymptotic independence of Hamilton compatibility for random perfect matchings | [10.5281/zenodo.25777460](https://doi.org/10.5281/zenodo.25777460) | [Paper and sources](2026-12-29/J0165/README.md) |
 | J0170 | Global convex intersection-body dynamics and fixed-frame polar limits | [10.5281/zenodo.25741552](https://doi.org/10.5281/zenodo.25741552) | [Paper and sources](2026-12-29/J0170/README.md) |
 | J0172 | Counterexamples to the stable Payne-Polya-Weinberger conjecture | [10.5281/zenodo.25741474](https://doi.org/10.5281/zenodo.25741474) | [Paper and sources](2026-12-29/J0172/README.md) |
 | J0180 | High-frequency conformal counterexamples to Osserman's entropy upper bound | [10.5281/zenodo.25740484](https://doi.org/10.5281/zenodo.25740484) | [Paper and sources](2026-12-29/J0180/README.md) |

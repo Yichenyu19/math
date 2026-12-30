@@ -1,0 +1,310 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\C}{\mathbb C}
+\newcommand{\U}{\mathcal U}
+\newcommand{\M}{\mathcal M}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\KL}{\mathrm{KL}}
+\title[Hamilton compatibility of random matchings]{Asymptotic independence of Hamilton compatibility for random perfect matchings}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{}
+\subjclass[2020]{Primary 05C80; Secondary 05C45, 05E10, 60C05}
+\keywords{Perfect matching, Hamilton cycle, association scheme, entropy, random regular graph}
+\hypersetup{pdftitle={Asymptotic independence of Hamilton compatibility for random perfect matchings},pdfauthor={Zhen Wang}}
+\begin{document}
+\begin{abstract}
+Let $F$ be a fixed simple graph and associate to each of its vertices an independent uniform perfect matching on $[n]$, where $n$ is even. We prove that the probability that the union of the two matchings at every edge of $F$ is Hamiltonian is asymptotic to $(\pi/(2n))^{|E(F)|/2}$. In particular, taking $F$ complete proves the asymptotic probability in Wormald's Conjecture 4.20. Our input is the uniform two-sided estimate of Glock and Sgueglia for common partners. Relative entropy and partial-matching incidence frames control the products of centered Hamilton compatibility kernels in the low-degree constituents of the perfect matching association scheme. Large representation dimensions control the remaining constituents. The result concerns independently sampled input matchings, rather than uniform asymptotics for arbitrary deterministic input tuples.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For an even integer $n$, let $\M_n$ be the perfect matchings of $K_n$ and let $\mu$ be their uniform law. Write $A(x,y)$ for the indicator that the two-colored union of $x,y\in\M_n$ consists of one alternating Hamilton cycle. A shared edge is regarded as a cycle of length two; for $n\ge4$, $A(x,y)=1$ in particular implies edge-disjointness. By symmetry the probability of compatibility with a fixed matching does not depend on that matching. If $m=n/2$, this probability is
+\begin{equation}\label{p}
+ p=p_n=\frac{2^{m-1}(m-1)!}{(n-1)!!}
+       \sim \sqrt{\frac{\pi}{2n}}.
+\end{equation}
+Indeed, arrange the $m$ edges of the fixed matching in cyclic order and choose their orientations to specify the bridging edges of its partner, dividing by the $2m$ rotational and reversal symmetries. Stirling's formula gives the asymptotic.
+
+\begin{theorem}\label{main}
+Let $F$ be any fixed simple graph and let $(X_i)_{i\in V(F)}$ be independent with law $\mu$. Then, as even $n\to\infty$,
+\[
+ \Pp\big(A(X_i,X_j)=1\text{ for every }ij\in E(F)\big)
+   =p_n^{|E(F)|}(1+o(1)).
+\]
+In particular, for each fixed $d\ge4$, the probability that $d$ independent uniform matchings form a perfect one-factorization of a $d$-regular graph is asymptotic to
+\[
+ \left(\frac{\pi}{2n}\right)^{d(d-1)/4}.
+\]
+\end{theorem}
+
+The last assertion is precisely \cite[Conjecture 4.20]{W}. The case $d=3$ is classical. In fact Kim and Wormald \cite[Corollary 3]{KW} proved the probability asymptotic for two-degenerate constraint graphs (and with more uniformity than needed here). The complete graph $K_d$ for $d\ge4$ does not satisfy their degeneracy hypothesis.
+
+A key input below is a theorem of Glock and Sgueglia \cite[Theorem 4.1]{GS}: even a deterministic collection of a bounded number of sufficiently nonoverlapping matchings admits a common Hamilton partner with the correct probability \emph{order}. We derive the sharp relative constant in Theorem~\ref{main} from their two-sided bounds, not from any sharp deterministic-tuple asymptotic. Indeed the latter is proposed in Section~8 of \cite{GS}; it is substantially stronger than the independent-sample statement that we establish here. Nor does our probability computation establish that a uniformly chosen simple $d$-regular graph has a perfect one-factorization with high probability, the distinct Conjecture 4.19 in \cite{W}.
+
+Throughout, the notation $O_r(\cdot)$ or $\Theta_r(\cdot)$ permits constants depending only on the indicated fixed parameter; the analogous notation applies to several parameters. We only consider sufficiently large even $n$ when a fixed parameter is present.
+
+\section{Common partners and small marginals}
+We record the specific consequences of \cite{GS} that are needed.
+
+\begin{lemma}[Glock--Sgueglia]\label{GS}
+Fix $k\ge1$. If $x_1,\ldots,x_k\in\M_n$ satisfy
+$\sum_{i\ne j}|x_i\cap x_j|\le n^{1/8}$, there are constants $c_k,C_k>0$ such that
+\[
+ c_k p^k\le
+ \Pp_{Z\sim\mu}\big(A(x_i,Z)=1\ \forall i\le k\big)
+ \le C_k p^k .
+\]
+\end{lemma}
+\begin{proof}
+This is \cite[Theorem 4.1]{GS}, whose counting formulation bounds the number of partners above and below by constants times $n^{-k/2}(n/e)^{n/2}$. Dividing by $(n-1)!!\sim\sqrt2(n/e)^{n/2}$ and using \eqref{p} gives the stated form.
+\end{proof}
+
+Call a tuple of a fixed number of matchings good if every pair shares at most $\log n$ edges, counting distinct positions in the tuple. Every subtuple of a good tuple meets Lemma~\ref{GS} for large $n$. An independent tuple is good except with superpolynomially small probability, in the following precise sense: for each fixed $B>0$ the exceptional probability is $O(n^{-B})$. For two independent matchings, $R=|X\cap Y|$ satisfies
+\[
+ \E\binom{R}{s}
+ =\frac{\binom{n/2}{s}}{(n-1)(n-3)\cdots(n-2s+1)}
+ \le \frac{C^s}{s!}\qquad(s\le 2\log n).
+\]
+Take $s=\lfloor\log n\rfloor$ and apply Markov's inequality, then a union bound to the tuple.
+
+Let $\mathcal P_r$ be the set of partial matchings with $r$ disjoint edges, with $r$ fixed. Write $f_P(z)=\mathbf1_{\{P\subset z\}}$ and
+\[
+ q_r=\E_\mu f_P=\prod_{j=0}^{r-1}(n-2j-1)^{-1}.
+\]
+The empty product is one. For a good deterministic tuple $(x_i)_{i=1}^k$, write $Q$ for the law of $Z\sim\mu$ conditioned to be Hamilton-compatible with every $x_i$. If $k=0$ we set $Q=\mu$.
+
+\begin{lemma}\label{marg}
+Uniformly over good $k$-tuples and $P\in\mathcal P_r$, for fixed $k,r$ one has
+\[
+ Q(P\subset Z)\le C_{k,r} n^{-r}, \qquad
+ \KL(Q\Vert\mu)=O_k(\log n).
+\]
+\end{lemma}
+\begin{proof}
+The second assertion follows from Lemma~\ref{GS}, because conditioning on an event of probability $u$ has relative entropy $\log(1/u)$. For the first, the case $k=0$ is immediate. Given $P$, if $P\cup x_i$ already contains an alternating cycle for some $i$, no Hamilton extension is possible for $n>2r$. Otherwise delete the vertices matched by $P$. The alternating paths of $x_i\cup P$ join the uncovered vertices in pairs. They define a residual perfect matching $x_i'$ on the remaining $n'=n-2r$ vertices. A uniform completion of $P$ corresponds to a uniform matching $Z'$ there, and compatibility is equivalent to $Z'\cup x_i'$ being Hamiltonian for each $i$. This is the same contraction operation used in \cite[Proposition 2.5 and Section 6]{GS}.
+
+Each single edge contraction deletes its two endpoints and replaces two edges of each residual matching by one edge. If the two endpoints were matched to each other in any residual matching, a cycle would already have been closed; that case was excluded. In any pair the number of shared edges can increase by at most two, since each matching gains at most one edge. After $r$ contractions the total overlap is $O_{k,r}(\log n)$, still within the hypothesis of Lemma~\ref{GS} on $n'$ vertices. The conditional compatibility probability, given $P\subset Z$, is at most $C_k p_{n'}^k$. Since $r$ is fixed, \eqref{p} gives $p_{n'}=O_r(p_n)$. Divide $q_r C_k p_{n'}^k$ by the lower bound $c_k p_n^k$ for the original conditioning event. This proves the claim.
+\end{proof}
+
+\begin{proposition}\label{entropy}
+For the law $Q$ in Lemma~\ref{marg},
+\[
+ \sum_{P\in\mathcal P_r}\big(Q(P\subset Z)-q_r\big)^2
+    =O_{k,r}\left(\sqrt{\frac{\log n}{n}}\right).
+\]
+\end{proposition}
+\begin{proof}
+It suffices to treat $r\ge1$. Put $c_P=Q(P\subset Z)-q_r$. The fixed size of a perfect matching gives $\sum_P c_P=0$, since every perfect matching contains exactly $\binom{n/2}{r}$ partial matchings of size $r$. The function
+\[
+ G(z)=\sum_{\substack{P\subset z\\ |P|=r}}c_P
+\]
+therefore has $\E_\mu G=0$ and $\E_Q G=\sum_P c_P^2$. All coefficients satisfy $|c_P|\le C_{k,r}n^{-r}$ by Lemma~\ref{marg}. Switching two edges in $z$ affects only subsets containing a removed or added edge, at most $4\binom{n/2-1}{r-1}$ in total. Thus the change in $G$ is at most $b/n$ for a fixed $b=b(k,r)$.
+
+Generate a uniform matching by pairing consecutive entries of a uniform permutation of $[n]$. A transposition of two entries changes the matching by at most one such switch. Reveal the permutation sequentially. To compare the conditional distributions for two possible next entries with the same revealed prefix, swap these two labels among the unrevealed positions. This is a bijection preserving the uniform conditional law, and changes $G$ by at most $b/n$. Thus the conditional range of each Doob martingale increment has length at most $b/n$. Conditional Hoeffding's lemma and iteration give
+\[
+ \log \E_\mu e^{tG}\le \frac{b^2t^2}{8n}\qquad(t\in\mathbb R).
+\]
+For $t>0$, the entropy inequality is
+$t\E_Q G\le \KL(Q\Vert\mu)+\log\E_\mu e^{tG}$. For example, it follows from nonnegativity of the relative entropy of $Q$ against the exponentially tilted $\mu$. Taking $t=\sqrt{n\log n}$, and using Lemma~\ref{marg}, proves the result.
+\end{proof}
+In particular the normalized relative partial-matching probabilities are asymptotically uniform in mean square over a uniformly chosen $P\in\mathcal P_r$: indeed $|\mathcal P_r|q_r^2=\Theta_r(1)$. This is not a pointwise relative estimate. A partial matching containing an edge forbidden by one of the inputs can have probability zero.
+
+\section{Incidence frames and spectral cutoffs}
+Let $\mathcal H=L^2(\M_n,\mu)$, with its normalized inner product. Complexify when using representations. The symmetric group on $[n]$ acts on $\mathcal H$ by relabeling. We use the classical decomposition
+\begin{equation}\label{decomp}
+ \mathcal H=\bigoplus_{\nu\vdash n,\,\nu\text{ even}} S^\nu ,
+\end{equation}
+where a partition is even when every row length is even, and $S^\nu$ is its Specht module. Each constituent occurs exactly once; see \cite[(2)]{Sr}. We say that $S^\nu$ has degree $(n-\nu_1)/2$. Let $\Pi_s$ project onto the sum of all constituents of degree $s$ and let $\Pi_{\le s}=\sum_{j=0}^s\Pi_j$. In this notation degree zero consists of constants.
+
+We shall need a lower bound for the incidence frame, not just a description of the Fourier support. The support containment and the large-dimension separation below also appear in work of Lindzey \cite[Theorem 27 and Lemma 17]{L}; we include arguments for the normalization we require.
+
+\begin{lemma}\label{frames}
+For every fixed $r$, the space $\U_r=\operatorname{span}\{f_P:P\in\mathcal P_r\}$ equals $\Pi_{\le r}\mathcal H$ for sufficiently large $n$. Moreover the positive operator
+\[
+ B_r=\sum_{P\in\mathcal P_r} f_P\otimes f_P
+\]
+satisfies $B_r\ge c_r n^{-r}\Pi_{\le r}$ for some $c_r>0$. Here $f\otimes f$ sends $g$ to $f\langle f,g\rangle$.
+\end{lemma}
+\begin{proof}
+We induct on $r$, the assertion being immediate for $r=0$. The extension identity
+\[
+ \sum_{P\supset Q,\ |P|=r} f_P=(n/2-r+1)f_Q
+ \qquad(Q\in\mathcal P_{r-1})
+\]
+proves $\U_{r-1}\subset\U_r$. Cauchy--Schwarz, and the fact that each $P$ has $r$ submatchings $Q$ of size $r-1$, yield
+\[
+ \sum_{Q\in\mathcal P_{r-1}}|\langle f_Q,g\rangle|^2
+ \le \frac{r\binom{n-2r+2}{2}}{(n/2-r+1)^2}
+        \sum_{P\in\mathcal P_r}|\langle f_P,g\rangle|^2 .
+\]
+The ratio is bounded in $n$ for fixed $r$. Thus the induction hypothesis already provides the required lower bound on degrees less than $r$.
+
+Fix a vertex set $V$ of size $2r$. The $f_P$ with $P$ perfect on $V$ are mutually orthogonal and have squared norm $q_r$. Their span is the local perfect matching representation of $S_{2r}$, with even constituents $S^\alpha$, $\alpha\vdash 2r$, by \eqref{decomp} at size $2r$. The permutation group of the complement of $V$ acts trivially. The global orbit of such a local constituent lies in a quotient of the representation induced from $S_{2r}\times S_{n-2r}$ of $S^\alpha\otimes 1$. By Pieri's rule \cite[Ch.~I, Section~5]{Mac}, the possible partitions $\nu$ obey
+\[
+ \nu_1\ge\alpha_1\ge\nu_2\ge\alpha_2\ge\nu_3\ge\cdots.
+\]
+In particular, $\sum_{i\ge2}\nu_i\le 2r$, so all constituents have degree at most $r$. Equality forces $\nu=(n-2r,\alpha)$, the single possible degree-$r$ constituent for this local type. As the global orbit of the entire local span generates $\U_r$, this proves the support containment.
+
+We next show that the degree-$r$ components do not vanish. For a fixed $P$ of size $r$ the induction frame bound gives
+\begin{equation}\label{prior}
+ \|\Pi_{\le r-1}f_P\|^2\le
+ C_r n^{r-1}\sum_{Q\in\mathcal P_{r-1}}|\langle f_Q,f_P\rangle|^2 .
+\end{equation}
+For $Q$ incompatible with $P$ the inner product vanishes. Those compatible with $P$ and sharing exactly $\ell$ edges number at most $C_r n^{2(r-1-\ell)}$, and the inner product is $q_{2r-1-\ell}=O_r(n^{-(2r-1-\ell)})$. Thus each of the finitely many $\ell$ classes contributes $O_r(n^{-2r})$ to the sum, making \eqref{prior} $O_r(n^{-r-1})$.
+
+Choose on $V$ a nonzero vector $f=\sum_{P\text{ on } V}a_P f_P$ in local type $\alpha$, with $\sum |a_P|^2=1$. The number of summands is bounded in terms of $r$ and hence $\|\Pi_{\le r-1}f\|^2=O_r(n^{-r-1})$ by \eqref{prior} and Cauchy--Schwarz. On the other hand $\|f\|^2=q_r=\Theta_r(n^{-r})$. Thus its global projection to the only possible degree-$r$ type $\nu=(n-2r,\alpha)$ has squared norm at least $c_r n^{-r}$. Every degree-$r$ type is of this form when $n$ is sufficiently large. Consequently all these constituents lie in $\U_r$.
+
+It remains to estimate their frame eigenvalues. By invariance and multiplicity one, $B_r$ is scalar, say $b_\nu$, on $S^\nu$. Write $P_\nu$ for the orthogonal projection onto that constituent. Transitivity of the global action on partial matchings and Cauchy--Schwarz give, for any $P_0\in\mathcal P_r$,
+\[
+ c_r n^{-r}\le\|P_\nu f\|^2
+ \le\sum_{P\text{ on }V}\|P_\nu f_P\|^2
+ =(2r-1)!!\|P_\nu f_{P_0}\|^2.
+\]
+Tracing $B_r$ on this constituent yields
+\[
+ b_\nu\dim S^\nu=|\mathcal P_r|\,\|P_\nu f_{P_0}\|^2
+ \ge c'_r n^r.
+\]
+The dimension of a shape $(n-2r,\alpha)$ is at most $C_r n^{2r}$: assign the entries outside the first row in a standard Young tableau, with the first row then uniquely determined. This proves $b_\nu\ge c''_r n^{-r}$ on degree $r$. The lower-degree bound was established at the start, and $B_r$ annihilates $\U_r^\perp$. This completes the induction.
+\end{proof}
+
+In particular for any $g\in\mathcal H$ and fixed $s$,
+\begin{equation}\label{frameproj}
+ \|\Pi_s g\|^2\le C_s n^s
+       \sum_{P\in\mathcal P_s}|\langle g,f_P\rangle|^2 .
+\end{equation}
+
+\begin{lemma}\label{dims}
+For fixed $s\ge1$, every degree-$s$ constituent in \eqref{decomp} has dimension at least $c_s n^{2s}$. For fixed $R\ge0$, every constituent of degree greater than $R$ has dimension at least $c_R n^{2(R+1)}$, uniformly over all such constituents.
+\end{lemma}
+\begin{proof}
+Here is an elementary tableau count. If a diagram has first row of length $L$ and at least $t$ boxes below it, and $L\ge t$, restrict to a Young subdiagram with that entire first row and $t$ lower boxes. Such a subdiagram is obtained by adding lower boxes in row order. Choose its $t$ lower entries from $\{t+1,\ldots,L+t\}$ and place them increasingly in row order. Place the remaining entries increasingly in the first row. Each lower column has index at most $t$, so all column comparisons with the first row hold (the first $t$ upper entries are $1,\ldots,t$). These are $\binom{L}{t}$ distinct standard tableaux. They extend to the full shape by putting larger entries in the remaining boxes in an order respecting columns and rows.
+
+For degree exactly $s$, take $L=n-2s$ and $t=2s$. For degree larger than $R$, put $L$ equal to the longer of the first row and first column and transpose if necessary, preserving dimension. We have $L\ge\sqrt n$. If $L\ge n/4$, there are at least $2(R+1)$ boxes below the row: this follows from degree in the untransposed case and from the fact that an even diagram has at most $n/2$ rows in the transposed case. Take $t=2(R+1)$. Otherwise take $t=4(R+1)$, since there are more than $3n/4$ lower boxes. The resulting binomial bounds give the required dimension estimates.
+\end{proof}
+
+\section{The centered kernel}
+Normalize the compatibility kernel by setting
+\[
+ h(x,y)=A(x,y)/p-1,\qquad (Tg)(x)=\E_{Y\sim\mu}h(x,Y)g(Y).
+\]
+This operator is relabeling invariant, self-adjoint, and zero on constants, since $\E_Y A(x,Y)=p$. The Hilbert--Schmidt identity is
+\begin{equation}\label{hs}
+ \|T\|_{\HS}^2=\E_{X,Y}h(X,Y)^2=p^{-1}-1=O(n^{1/2}),
+\end{equation}
+with independent uniform $X,Y$. By Schur's lemma and \eqref{decomp}, $T$ acts on each constituent as a single real scalar $\lambda_\nu$. Its contribution to \eqref{hs} is $\dim(S^\nu)\lambda_\nu^2$. Lemma~\ref{dims} therefore gives, for each fixed $s\ge1$ and $R\ge0$,
+\begin{equation}\label{eigen}
+ \|T\Pi_s\|_{2\to2}\le C_s n^{1/4-s},\qquad
+ \|T(I-\Pi_{\le R})\|_{2\to2}\le C_R n^{1/4-(R+1)}.
+\end{equation}
+No explicit character formula for the Hamilton relation is required.
+
+For a deterministic good tuple $x_1,\ldots,x_a$ consider the function
+\[
+ g(z)=\prod_{i=1}^a h(x_i,z).
+\]
+The case $a=0$ denotes the constant one. Expanding $h^2\le 1+p^{-2}A$ and applying Lemma~\ref{GS} to each subset of the inputs yields
+\begin{equation}\label{gnorm}
+ \|g\|_2^2\le C_a p^{-a}=O_a(n^{a/2}).
+\end{equation}
+The next, stronger low-degree estimate is the reason arbitrary fixed constraint graphs are allowed.
+
+\begin{lemma}\label{lowdeg}
+Uniformly for all good tuples of fixed length $a$, for each fixed $s\ge1$,
+\[
+ \|\Pi_s g\|_2^2
+ \le C_{a,s}n^s\sqrt{\frac{\log n}{n}} .
+\]
+\end{lemma}
+\begin{proof}
+For $J\subseteq[a]$ let $E_J$ be the event that $Z$ is compatible with all $x_j$, $j\in J$. Let $Q_J$ be the conditional law and $\rho_J=dQ_J/d\mu$. (For $J=\varnothing$, $\rho_J=1$.) Since degree $s$ is orthogonal to constants, apply \eqref{frameproj} to $\rho_J-1$ to obtain
+\[
+ \|\Pi_s\rho_J\|_2^2
+ \le C_s n^s \sum_{P\in\mathcal P_s}
+             |Q_J(P\subset Z)-q_s|^2
+ \le C_{a,s} n^s\sqrt{\frac{\log n}{n}},
+\]
+by Proposition~\ref{entropy}. In the expansion of $g$ the summand for $J$ is
+\[
+ (-1)^{a-|J|}p^{-|J|}\mathbf1_{E_J}
+ =(-1)^{a-|J|}\frac{\mu(E_J)}{p^{|J|}}\rho_J .
+\]
+All coefficients are bounded uniformly for good tuples by Lemma~\ref{GS}. The triangle inequality over the $2^a$ terms gives the claim.
+\end{proof}
+
+\section{Centered constraints and the sharp probability}
+First note a coarse bound that holds for any fixed graph $H$, without any degeneracy assumption:
+\begin{equation}\label{coarse}
+ \E\prod_{ij\in E(H)} |h(X_i,X_j)|\le C_H.
+\end{equation}
+Indeed $|h|\le1+A/p$. To bound the expectation of each resulting term it suffices to show that a joint compatibility event on a fixed graph with $b$ edges has probability $O_H(p^b)$. Induct on the number of vertices. Given all but the last matching, on the good event for this earlier tuple the probability of fulfilling the last vertex's $l$ requirements is at most $C_H p^l$ by Lemma~\ref{GS}. Integrate this against the indicator of the earlier requirements and use the induction hypothesis. On a bad earlier tuple, bound all event indicators by one and use the superpolynomial overlap estimate. The latter contribution is $o(p^b)$ because $b$ is fixed. This proves the event-probability upper bound and hence \eqref{coarse}.
+
+\begin{proposition}\label{center}
+For every fixed simple graph $H$ with a nonempty edge set,
+\[
+ \E\prod_{ij\in E(H)} h(X_i,X_j)=o(1).
+\]
+\end{proposition}
+\begin{proof}
+A vertex of degree one makes the expectation zero by conditioning on all other matchings. Isolated vertices may be omitted. For the remaining graphs choose any edge $uv$. Condition on the matchings at all vertices other than $u,v$. With $a=\deg_H(u)-1$ and $b=\deg_H(v)-1$ define
+\[
+ f(z)=\prod_{i\in N_H(u)\setminus\{v\}} h(X_i,z),\quad
+ g(z)=\prod_{i\in N_H(v)\setminus\{u\}} h(X_i,z),
+\]
+and write $J$ for the product of the centered factors on edges not incident to $u,v$. Conditional integration over the independent $X_u,X_v$ gives the centered expectation as
+\begin{equation}\label{cut}
+ \E\big[J\langle f,Tg\rangle\big].
+\end{equation}
+The contribution of a bad conditioned tuple is $o(1)$, since each factor $h$ is bounded in absolute value by $1+p^{-1}=O(\sqrt n)$ and the number of edges is fixed. On a good tuple, both neighbor lists are good, even if they have some matching variables in common.
+
+Apply the orthogonal degree decomposition to $\langle f,Tg\rangle$. Degree zero vanishes. For each fixed $s\ge1$, by \eqref{eigen} and Lemma~\ref{lowdeg},
+\[
+ \big|\langle\Pi_s f,T\Pi_s g\rangle\big|
+ \le C_{H,s} n^{1/4-s}\,n^s\sqrt{\frac{\log n}{n}}
+ =O_{H,s}(n^{-1/4}\sqrt{\log n}) .
+\]
+Choose a fixed integer $R$ large enough that $1/4-(R+1)+(a+b)/4\le -1/4$. Then the contribution of all degrees above $R$ together is, by \eqref{gnorm} and \eqref{eigen},
+\[
+ \big|\langle(I-\Pi_{\le R})f,T(I-\Pi_{\le R})g\rangle\big|
+ \le C_{H,R}n^{1/4-(R+1)+(a+b)/4}.
+\]
+This bound is $O_H(n^{-1/4})$. The number of low degrees retained is fixed. Thus uniformly over every good conditioned tuple,
+\[
+ |\langle f,Tg\rangle|\le C_H n^{-1/4}\sqrt{\log n}.
+\]
+In \eqref{cut} the expected value of $|J|$ is bounded by \eqref{coarse}, since the edges defining $J$ form a fixed graph on the remaining independent matchings. This proves the proposition; in fact the bad event contributes less than any fixed inverse power of $n$, and the good part has rate $O_H(n^{-1/4}\sqrt{\log n})$.
+\end{proof}
+
+To prove the main theorem, simply expand
+\[
+ p^{-|E(F)|}\E\prod_{ij\in E(F)}A(X_i,X_j)
+   =\E\prod_{ij\in E(F)}(1+h(X_i,X_j)).
+\]
+The empty term is one and Proposition~\ref{center} makes every other term $o(1)$. There are only finitely many such terms. If desired the relative error from the displayed estimates is $O_F(n^{-1/4}\sqrt{\log n})$ for fixed $F$. Taking $F=K_d$ and applying \eqref{p} proves Theorem~\ref{main}.
+
+\section*{Scope}
+The cutoff in this argument is allowed to depend on the fixed constraint graph. There is no estimate here uniform over growing $d$. The proof uses the average over independent input matchings in \eqref{coarse} and \eqref{cut}; relative-entropy control of the marginals does not by itself give the number of common partners of every deterministic good tuple to relative error $o(1)$. The statements about random regular graph perfect one-factorization existence and the original Kotzig conjecture for $K_n$ are separate problems.
+
+\section*{AI use and verification}
+Generative AI contributed substantially to the mathematical construction in the underlying research notes, including the partial-incidence frame, entropy argument, and spectral-cut count. AI was also used to review the original proof, verify the scope of the external inputs against primary sources, and write this English manuscript. Lemma~\ref{GS} is an external theorem and is expressly credited. This private candidate has not undergone external peer review or formal proof verification.
+
+\begin{thebibliography}{9}
+\bibitem{GS} S. Glock and A. Sgueglia, On Kotzig's conjecture in random graphs, \emph{J. Combin. Theory Ser. B} \textbf{182} (2027), 1--39.
+\href{https://doi.org/10.1016/j.jctb.2026.09.001}{doi:10.1016/j.jctb.2026.09.001}; theorem numbering in this text follows \href{https://arxiv.org/abs/2510.01949v2}{arXiv:2510.01949v2} (accepted manuscript, 25 September 2026).
+\bibitem{KW} J.~H. Kim and N.~C. Wormald, Random matchings which induce Hamilton cycles and Hamiltonian decompositions of random regular graphs, \emph{J. Combin. Theory Ser. B} \textbf{81} (2001), 20--44. \href{https://doi.org/10.1006/jctb.2000.1991}{doi:10.1006/jctb.2000.1991}.
+\bibitem{L} N. Lindzey, Intersecting families of perfect matchings (2018), \href{https://arxiv.org/abs/1811.06160}{arXiv:1811.06160}.
+\bibitem{Mac} I.~G. Macdonald, \emph{Symmetric Functions and Hall Polynomials}, second ed., Oxford University Press, 1995.
+\bibitem{Sr} M.~K. Srinivasan, The perfect matching association scheme, \emph{Algebr. Comb.} \textbf{3} (2020), 559--591. \href{https://doi.org/10.5802/alco.104}{doi:10.5802/alco.104}.
+\bibitem{W} N.~C. Wormald, Models of random regular graphs, in \emph{Surveys in Combinatorics, 1999}, London Math. Soc. Lecture Note Ser. \textbf{267}, Cambridge University Press, 1999, pp. 239--298. \href{https://doi.org/10.1017/CBO9780511721335.010}{doi:10.1017/CBO9780511721335.010}.
+\end{thebibliography}
+\end{document}
+
