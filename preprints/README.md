@@ -4,7 +4,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 
 本目录收录已在 Zenodo 公开、并同步至本仓库的数学预印本。每行链接到对应版本、论文及材料。它们尚未经过期刊同行评审；准确结论、证明依赖及 AI 使用说明请参阅各论文。论文数不等于已解决猜想数。
 
-**308 independent publication records / 308 条独立发表记录** (2026-12-30).
+**316 independent publication records / 316 条独立发表记录** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -183,11 +183,13 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0277 | An obstruction to global second-order smooth convex approximation on Hilbert space | [10.5281/zenodo.25779713](https://doi.org/10.5281/zenodo.25779713) | [Paper and sources](2026-12-29/J0277/README.md) |
 | J0278 | Critical continuous-time excursions on Galton–Watson trees: moment thresholds, subtree rewards, and root local time | [10.5281/zenodo.25779740](https://doi.org/10.5281/zenodo.25779740) | [Paper and sources](2026-12-29/J0278/README.md) |
 | J0279 | Quenched critical invariance principles on multitype Galton–Watson trees at finite second moments | [10.5281/zenodo.25780222](https://doi.org/10.5281/zenodo.25780222) | [Paper and sources](2026-12-29/J0279/README.md) |
+| J0281 | A sharp strong-reinforcement threshold and the large-exponent limit set of simultaneous competing-subset urns | [10.5281/zenodo.25781531](https://doi.org/10.5281/zenodo.25781531) | [Paper and sources](2026-12-29/J0281/README.md) |
 | J0282 | Rotational symmetry of the critical spectrum of a strongly continuous semigroup | [10.5281/zenodo.25779744](https://doi.org/10.5281/zenodo.25779744) | [Paper and sources](2026-12-29/J0282/README.md) |
 | J0283 | Point holes and the inradius-normalized q-spectrum: failure of hexagonal optimality at large exponents and the critical covering constant | [10.5281/zenodo.25780040](https://doi.org/10.5281/zenodo.25780040) | [Paper and sources](2026-12-29/J0283/README.md) |
 | J0284 | A nonlinear reverse Kohler–Jobin inequality by torsion-profile transplantation | [10.5281/zenodo.25780055](https://doi.org/10.5281/zenodo.25780055) | [Paper and sources](2026-12-29/J0284/README.md) |
 | J0285 | A uniform Jensen defect for Sobolev functions above the dimension | [10.5281/zenodo.25780073](https://doi.org/10.5281/zenodo.25780073) | [Paper and sources](2026-12-29/J0285/README.md) |
 | J0286 | A simplex bound and near-equality obstructions for the mean-to-inradius ratio | [10.5281/zenodo.25780089](https://doi.org/10.5281/zenodo.25780089) | [Paper and sources](2026-12-29/J0286/README.md) |
+| J0287 | Diffusive random conductances with no nonconstant linear-growth harmonic functions | [10.5281/zenodo.25781601](https://doi.org/10.5281/zenodo.25781601) | [Paper and sources](2026-12-29/J0287/README.md) |
 | J0289 | Algebraic recurrence of countable abelian, nilpotent and virtually abelian groups | [10.5281/zenodo.25780107](https://doi.org/10.5281/zenodo.25780107) | [Paper and sources](2026-12-29/J0289/README.md) |
 | J0290 | Renorming non-strongly regular Banach spaces with the strong diameter two property | [10.5281/zenodo.25780247](https://doi.org/10.5281/zenodo.25780247) | [Paper and sources](2026-12-29/J0290/README.md) |
 | J0293 | Persistence of Landau levels under curve interactions: circle rigidity and exceptional couplings | [10.5281/zenodo.25780129](https://doi.org/10.5281/zenodo.25780129) | [Paper and sources](2026-12-29/J0293/README.md) |
@@ -212,7 +214,13 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0313 | Finite modification invariance of collisions on recurrent graphs | [10.5281/zenodo.25781063](https://doi.org/10.5281/zenodo.25781063) | [Paper and sources](2026-12-29/J0313/README.md) |
 | J0314 | A pathwise criterion for multiplicative cascades and tree trail detection | [10.5281/zenodo.25781116](https://doi.org/10.5281/zenodo.25781116) | [Paper and sources](2026-12-29/J0314/README.md) |
 | J0315 | Critical ergodic inputs and an active-ray criterion for dependent-sibling multiplicative cascades | [10.5281/zenodo.25781360](https://doi.org/10.5281/zenodo.25781360) | [Paper and sources](2026-12-29/J0315/README.md) |
+| J0317 | When template Jacobians are convex: the parallelotope classification and ambient Finsler current mass | [10.5281/zenodo.25781621](https://doi.org/10.5281/zenodo.25781621) | [Paper and sources](2026-12-29/J0317/README.md) |
+| J0319 | Heat properties and Fourier classes of twisted group algebras | [10.5281/zenodo.25781640](https://doi.org/10.5281/zenodo.25781640) | [Paper and sources](2026-12-29/J0319/README.md) |
+| J0321 | Point convergence of vertex-reinforced walks with positive symmetric matrices | [10.5281/zenodo.25781657](https://doi.org/10.5281/zenodo.25781657) | [Paper and sources](2026-12-29/J0321/README.md) |
+| J0322 | The ball is not a smooth local maximizer of the first real Fourier zero | [10.5281/zenodo.25782091](https://doi.org/10.5281/zenodo.25782091) | [Paper and sources](2026-12-29/J0322/README.md) |
+| J0324 | Dangling paths and amenability of traces of transient branching random walks | [10.5281/zenodo.25782140](https://doi.org/10.5281/zenodo.25782140) | [Paper and sources](2026-12-29/J0324/README.md) |
 | J0329 | Local times and range in genealogical balls of the four-dimensional infinite snake | [10.5281/zenodo.25742152](https://doi.org/10.5281/zenodo.25742152) | [Paper and sources](2026-12-29/J0329/README.md) |
+| J0330 | Parabolicity of the infinite Wiener sausage with reflecting boundary conditions | [10.5281/zenodo.25782205](https://doi.org/10.5281/zenodo.25782205) | [Paper and sources](2026-12-29/J0330/README.md) |
 | J0335 | A smooth three-torus with systolic ratio greater than that of every flat three-torus | [10.5281/zenodo.25741018](https://doi.org/10.5281/zenodo.25741018) | [Paper and sources](2026-12-29/J0335/README.md) |
 | J0339 | Steiner symmetrization can decrease the relative isoperimetric profile | [10.5281/zenodo.25739711](https://doi.org/10.5281/zenodo.25739711) | [Paper and sources](2026-12-29/J0339/README.md) |
 | J0345 | Global regularity of strictly positive periodic solutions of dissipative scalar stretching equations | [10.5281/zenodo.25741516](https://doi.org/10.5281/zenodo.25741516) | [Paper and sources](2026-12-29/J0345/README.md) |

@@ -1,0 +1,627 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Sph}{\mathbb S^{d-1}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\grad}{\nabla_{\!S}}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\title[Convergence of symmetric vertex-reinforced walks]{Point convergence of vertex-reinforced walks\\with positive symmetric matrices}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\\ Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60K35, 60F15, 37C10}
+\keywords{vertex reinforcement, stochastic approximation, Markov noise, gradient inequality, occupation measure}
+\date{}
+\begin{document}
+\begin{abstract}
+We prove almost-sure point convergence of the empirical occupations
+of finite vertex-reinforced random walks for any entrywise positive
+symmetric reinforcement matrix and any positive power of the counts. For the linear power this gives the
+affirmative answer to Conjecture 1.2 in Bena\"im's 1997 formulation of
+Pemantle's question. Equilibria need not be isolated. For sublinear powers we also allow symmetric nonnegative matrices
+whose underlying finite graph is connected: all limiting proportions are
+then bounded below by a positive deterministic constant. The proof changes
+to square-root coordinates on a sphere, controls the true Markov noise by
+a uniform Poisson equation, and uses an augmented Kurdyka--\L ojasiewicz
+argument to obtain point convergence even at a boundary or a continuum
+of equilibria.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Model and results}
+Fix $d\geq 1$, a real symmetric $d\times d$ matrix $R$ with nonnegative
+entries and no zero row, and $a>0$. The process $(Z_n)_{n\geq0}$ has state
+space $E=\{1,\ldots,d\}$, arbitrary starting vertex, and deterministic
+initial counts $S_i(0)>0$. Write
+\[
+ S_i(n)=S_i(0)+\sum_{k=1}^n{\boldsymbol 1}_{\{Z_k=i\}},
+ \qquad T_n=n+T_0,\qquad X_i(n)=S_i(n)/T_n,
+\]
+where $T_0=\sum_iS_i(0)$, and $\F_n=\sigma(Z_0,\ldots,Z_n)$.
+The transition law is
+\begin{equation}\label{eq:law}
+ \PP(Z_{n+1}=j\mid\F_n)=
+ P_{Z_nj}(X(n)), \qquad
+ P_{sj}(x)=\frac{R_{sj}x_j^a}{\sum_k R_{sk}x_k^a}.
+\end{equation}
+The normalized occupations lie in the simplex
+$\Delta=\{x\in\R^d:x_i\geq0,\ \sum_i x_i=1\}$.
+Whenever the denominators are positive, put
+\begin{equation}\label{eq:pi}
+ A_i(x)=\sum_jR_{ij}x_j^a,\quad
+ h(x)=\sum_i x_i^a A_i(x),\qquad
+ \pi_i(x)=\frac{x_i^a A_i(x)}{h(x)}.
+\end{equation}
+Here $h(x)>0$, and symmetry gives detailed balance:
+\[\pi_s(x)P_{sj}(x)=R_{sj}x_s^ax_j^a/h(x).\]
+An equilibrium means a point $x$ with $\pi(x)=x$ where these
+formulae are defined.
+
+\begin{theorem}[Point convergence]\label{thm:main}
+Assume one of the following:
+\begin{enumerate}
+\item $R_{ij}>0$ for every $i,j$ and $a>0$;
+\item $0<a<1$ and the undirected graph with edges $\{i,j\}$ for
+$i\ne j$ and $R_{ij}>0$ is connected.
+\end{enumerate}
+Then $X(n)$ converges almost surely to one random equilibrium $X_\infty$.
+In the second case, and also in the first case when $a<1$, there is a
+deterministic $\delta>0$ such that almost surely
+$\min_iX_i(n)\geq\delta$ for all sufficiently large $n$.
+\end{theorem}
+No positivity in the sense of positive definiteness is imposed.
+The first case includes diagonal entries in the strict entrywise hypothesis.
+For a singleton vertex the conclusion is immediate, so in the proof we
+may assume $d\geq2$.
+
+\begin{corollary}\label{cor:native}
+Conjecture 1.2 of Bena\"im \cite{B97}, in his model with strictly positive
+symmetric matrix $R$, is true.
+\end{corollary}
+Indeed $a=1$ and positive integer initial counts are a special case of
+Theorem~\ref{thm:main}. The conjecture requests point convergence without
+the generic finiteness assumption on the equilibrium set.
+
+\subsection*{Relation to previous results}
+Pemantle \cite{P92} introduced the finite model with symmetric nonnegative
+entries, including zero entries and positive row sums. His general
+limit-set theorem allows reducible boundary states and his Conjecture 1
+asks for almost-sure existence of an occupation limit. Bena\"im
+\cite[pp.~361--362]{B97} formulates the entrywise positive model and
+restates the convergence question as Conjecture 1.2; his
+Corollary 7.3 settles it under the additional restriction
+$\min R_{ij}/\max R_{ij}>1/2$. The different nonsymmetric conjecture in
+that paper was disproved there.
+
+The invariant probability \eqref{eq:pi}, the Lyapunov approach and
+Poisson corrections have precedents in \cite{P92,B97,BT11,BRS13}.
+In particular, Bena\"im, Raimond and Schapira \cite[Sections 2--3]{BRS13}
+consider powers $a>1$ with positive off-diagonal entries and constant
+row sums, obtain convergence to a connected subset of equilibria in
+Proposition 3.5, and give stability and localization theorems; their
+complete-graph example, including the discussed uniform diagonal-weight
+variant, has finer conclusions. Bena\"im \cite[Example 5.11 and
+Theorem 5.16]{B14} treats the gradient-like ODE and analytic
+single-point convergence for an omega-limit set meeting the simplex
+interior. Such an ODE statement alone does not control stochastic
+perturbations near a boundary or along a continuum of equilibria.
+The geometric inter-transition model of Coelho and Prado
+\cite[Sections 2--3]{CP26} uses a resampling-plus-holding kernel
+and its point-convergence criterion assumes countable equilibria.
+These results concern either special matrices, limit sets, deterministic
+trajectories or different transition laws. Our proof below is directly
+for the position-dependent kernel \eqref{eq:law}.
+
+\section{Interior occupation in the sublinear regime}
+\begin{lemma}\label{lem:interior}
+Suppose $0<a<1$ and the underlying graph is connected. There exists
+$\delta>0$, depending only on the model and initial counts, such that
+almost surely $\min_i X_i(n)\geq\delta$ eventually.
+\end{lemma}
+
+\begin{proof}
+Put $U_i(n)=S_i(n)^{1-a}$ and let
+$I_{n+1,i}={\boldsymbol 1}_{\{Z_{n+1}=i\}}$.
+For $s\geq S_i(0)>0$, the mean-value theorem gives
+\[
+ c_i s^{-a}\leq (s+1)^{1-a}-s^{1-a}\leq C_i s^{-a}.
+\]
+If $R_{ji}>0$, the denominator of the transition probability in
+count coordinates is at most
+$(\max R_{sk})d\,T_n^a$. Consequently
+\begin{equation}\label{eq:drift}
+ \E[U_i(n+1)-U_i(n)\mid\F_n]
+ \geq c_{ji} T_n^{-a}{\boldsymbol 1}_{\{Z_n=j\}},
+\end{equation}
+with $c_{ji}>0$. Let $M_i(n)$ be the centered martingale obtained by
+subtracting the initial value and the sum of these conditional
+expectations (the actual conditional expectations, not their lower
+bounds). Orthogonality of its increments and compensation yield
+\begin{align*}
+ \E[M_i(n)^2]
+ &\leq C\,\E\sum_{k=0}^{n-1} S_i(k)^{-2a} I_{k+1,i}\\
+ &\leq C\sum_{r=0}^{n-1}(S_i(0)+r)^{-2a}.
+\end{align*}
+The last inequality is pathwise before expectation: at successive
+actual visits to $i$ the previous counts run once through consecutive
+values. The right side is respectively $O(n^{1-2a})$,
+$O(\log(n+2))$ or $O(1)$ as $2a$ is below, equal to or above one.
+Doob's inequality therefore implies, for each $\varepsilon>0$,
+\[
+ \sum_{\ell\geq1}
+ \PP\left(\max_{k\leq 2^\ell}|M_i(k)|
+   >\varepsilon 2^{\ell(1-a)}\right)<\infty.
+\]
+Using rational $\varepsilon$, Borel--Cantelli, and interpolation
+between dyadic times gives $M_i(n)=o(T_n^{1-a})$ almost surely.
+
+Sum \eqref{eq:drift}, bound $T_k^{-a}\geq T_n^{-a}$ for $k<n$, and
+note that the number of departures from $j$ differs from
+$S_j(n)-S_j(0)$ by at most one. Dividing by $T_n^{1-a}$ gives, simultaneously
+for every directed positive off-diagonal entry,
+\begin{equation}\label{eq:propagate}
+ X_i(n)^{1-a}\geq c_{ji}X_j(n)-o(1)
+ \quad\text{almost surely}.
+\end{equation}
+All errors tend to zero on one event of probability one because
+there are finitely many vertices and edges.
+
+To make propagation uniform, take $c=\min(1,\min_{j\ne i:R_{ji}>0}c_{ji})$
+and let $b_0=1/d$,
+$b_{r+1}=(cb_r/2)^{1/(1-a)}$ for $0\leq r<d-1$.
+This is a finite decreasing list of positive constants.
+For sufficiently large $n$ all errors in \eqref{eq:propagate}
+are at most $cb_{d-2}/2$ (for $d=2$ this is $cb_0/2$).
+At every such $n$ some vertex has occupation at least $b_0$.
+Following paths of length at most $d-1$ from that vertex shows
+$X_i(n)\geq b_{d-1}$ for all $i$.
+This proves the assertion with $\delta=b_{d-1}$.
+\end{proof}
+
+\section{Square-root coordinates and frozen chains}
+Let $y_n=(\sqrt{X_i(n)})_i\in\Sph$, with nonnegative coordinates.
+For $a\geq1$ work on the full signed sphere, put $w_i(y)=|y_i|^{2a}$,
+and define
+\begin{equation}\label{eq:H}
+ B_s(y)=\sum_j R_{sj}w_j(y),\qquad
+ H(y)=\sum_{s,j}R_{sj}w_s(y)w_j(y).
+\end{equation}
+For $0<a<1$ only a fixed positive-coordinate neighborhood is needed
+by Lemma~\ref{lem:interior}, so use the same formula there.
+On the full sphere in the strictly positive case all $B_s$ and $H$ are
+uniformly bounded below by positive constants. In the sublinear case
+they have the same property on compact subsets of the positive sphere.
+The frozen transition matrix and stationary probability in these
+coordinates are
+\[
+ \widetilde P_{sj}(y)=R_{sj}w_j(y)/B_s(y),\qquad
+ \widetilde\pi_i(y)=w_i(y)B_i(y)/H(y).
+\]
+We henceforth use these tildes for the sphere versions to distinguish
+them from \eqref{eq:law}--\eqref{eq:pi}.
+
+The function $H$ is $C^2$ on an open neighborhood of the full sphere
+when $a\geq1$, and is smooth on the positive-coordinate region when
+$a<1$. Its Euclidean partial derivatives and radial component are
+\[
+ \partial_iH(y)=4a\,\operatorname{sgn}(y_i)|y_i|^{2a-1}B_i(y),
+ \qquad \langle y,\nabla H(y)\rangle=4aH(y).
+\]
+On the sphere define the vector field
+\begin{equation}\label{eq:F}
+ F_i(y)=\frac12\left(
+ \frac{\operatorname{sgn}(y_i)|y_i|^{2a-1}B_i(y)}{H(y)}
+ -y_i\right).
+\end{equation}
+At zero coordinates for $a\geq1$, the first term is defined as zero.
+For positive $y_i$ this equals
+$(\widetilde\pi_i(y)-y_i^2)/(2y_i)$. Thus, with the spherical gradient
+$\grad H=\nabla H-\langle y,\nabla H\rangle y$,
+\begin{equation}\label{eq:spherical}
+ F(y)=\frac{1}{8aH(y)}\grad H(y).
+\end{equation}
+In particular $F$ is tangent, $C^1$, and Lipschitz on the relevant compact
+regions. The usual simplex drift degenerates at a boundary; the exact
+identity \eqref{eq:spherical} avoids that issue.
+
+\begin{lemma}[Uniform Poisson inverse]\label{lem:poisson}
+In the positive-matrix case with $a\geq1$, on the whole signed sphere
+$\widetilde P(y)$ has exactly one recurrent class, stationary
+probability $\widetilde\pi(y)$, and a uniformly bounded $C^1$ inverse
+of $I-\widetilde P(y)+\one\widetilde\pi(y)$.
+In the sublinear connected case the same claims hold on each compact
+subset of the positive sphere.
+\end{lemma}
+\begin{proof}
+For a strictly positive matrix the states with $w_i(y)>0$ form a
+closed irreducible class. Every other state moves into that class in
+one transition. For a connected graph with all coordinates positive,
+the entire chain is irreducible, possibly periodic. In both cases
+the space of real right eigenvectors at eigenvalue one is exactly
+the constants. If
+$(I-\widetilde P+\one\widetilde\pi)v=0$, left multiplication by
+$\widetilde\pi$ gives $\widetilde\pi v=0$. Then
+$(I-\widetilde P)v=0$, hence $v$ is constant and therefore zero.
+This proves invertibility. The entries are $C^1$ on an open
+neighborhood of the given region, with positive denominators there.
+Continuity, the matrix inverse formula, and compactness give
+uniform boundedness of the inverse and its derivative.
+The possibility of nontrivial periodic eigenvalues is irrelevant to
+the invertibility argument.
+\end{proof}
+
+Define a state-dependent vector $g(y,s)$ by
+\begin{equation}\label{eq:g}
+ g_i(y,s)=\frac12\left(
+ \frac{R_{si}\operatorname{sgn}(y_i)|y_i|^{2a-1}}{B_s(y)}
+ -y_i\right).
+\end{equation}
+This is uniformly $C^1$ on the full sphere in the positive case with
+$a\geq1$, and on compact positive-coordinate regions otherwise.
+At actual $y_n$ its $i$th coordinate is
+$(\widetilde P_{si}(y_n)-y_{n,i}^2)/(2y_{n,i})$.
+Using stationarity in this identity (and continuity at zero), one has
+$\sum_s\widetilde\pi_s(y)g(y,s)=F(y)$.
+The Poisson equation for the centered function $g-F$ is solved by
+\begin{equation}\label{eq:psi}
+ \psi(y,\cdot)=
+ (I-\widetilde P(y)+\one\widetilde\pi(y))^{-1}(g(y,\cdot)-F(y)).
+\end{equation}
+The inverse acts on each coordinate of the vector. In particular,
+$\widetilde\pi\psi=0$ and $(I-\widetilde P)\psi=g-F$.
+It follows from Lemma~\ref{lem:poisson} that $\psi$ is bounded and
+Lipschitz uniformly on the corresponding compact regions.
+
+\section{A pathwise perturbation with decaying tails}
+Write $\gamma_n=1/(T_n+1)$. The exact simplex recursion is
+\[
+ X(n+1)=X(n)+\gamma_n(e_{Z_{n+1}}-X(n)),
+\]
+where $e_j$ is the $j$th coordinate vector.
+
+\begin{lemma}[Corrected recursion]\label{lem:noise}
+Under either hypothesis of Theorem~\ref{thm:main}, almost surely
+\begin{equation}\label{eq:recursion}
+ y_{n+1}=y_n+\gamma_n F(y_n)+\varepsilon_{n+1}
+\end{equation}
+has a convergent error series whose tail
+$E_n=\sum_{k=n}^\infty\varepsilon_{k+1}$ satisfies
+$\norm{E_n}=O(n^{-b})$ for each fixed $0<b<1/2$.
+\end{lemma}
+
+\begin{proof}
+We first work in the strictly positive case with $a\geq1$.
+Taylor expansion of the square root in each coordinate gives
+\begin{equation}\label{eq:taylor}
+ y_{n+1,i}-y_{n,i}
+ =\gamma_n\frac{I_{n+1,i}-X_i(n)}{2\sqrt{X_i(n)}}+r_{n+1,i},
+ \qquad
+ |r_{n+1,i}|\leq
+ C\gamma_n^2\frac{(I_{n+1,i}-X_i(n))^2}{X_i(n)^{3/2}}
+\end{equation}
+for all sufficiently large deterministic $n$.
+Indeed the intermediate coordinate is at least
+$(1-\gamma_n)X_i(n)\geq X_i(n)/2$.
+Strict positivity and compactness give
+$P_{si}(x)\leq Cx_i^a\leq Cx_i$ on the simplex. Thus conditional
+expectation of $(I_{n+1,i}-X_i(n))^2$ is at most $CX_i(n)$.
+Since $X_i(n)\geq S_i(0)/T_n$, we obtain
+\[
+ \E[|r_{n+1,i}|\mid\F_n]\leq C\gamma_n^2/\sqrt{X_i(n)}
+ =O(n^{-3/2}).
+\]
+In particular
+$\E\sum_{k\geq n}|r_{k+1,i}|=O(n^{-1/2})$.
+For any fixed $b<1/2$, Markov's inequality at $n=2^\ell$
+and Borel--Cantelli give $\sum_{k\geq n}|r_{k+1,i}|=O(n^{-b})$
+almost surely, using monotonicity of the absolute tail to interpolate.
+
+The martingale difference
+\[
+ D_{n+1,i}=\gamma_n
+ \frac{I_{n+1,i}-\widetilde P_{Z_ni}(y_n)}{2y_{n,i}}
+\]
+has conditional second moment at most
+$C\gamma_n^2P_{Z_ni}(X(n))/X_i(n)\leq C\gamma_n^2$.
+Its martingale sum converges in $L^2$ and almost surely, and its
+remaining tail is $O(n^{-b})$ almost surely for every fixed $b<1/2$.
+For clarity, for any sequence of martingale differences with these
+second-moment bounds, the $L^2$ maximal inequality gives
+\[
+ \PP\left(\sup_{m\geq N}
+ \left|\sum_{k=N}^{m}D_{k+1,i}\right|>N^{-b}\right)
+ \leq C N^{2b-1}.
+\]
+Summing over dyadic $N$ proves the claimed terminal-tail bound,
+including intermediate times. The same argument will apply below
+to another martingale difference.
+
+The remaining first-order term in \eqref{eq:taylor} is
+$\gamma_ng(y_n,Z_n)$. The Poisson identity yields
+\begin{align}
+ g(y_n,Z_n)-F(y_n)
+ &=\psi(y_n,Z_n)-\psi(y_n,Z_{n+1})+\zeta_{n+1},\label{eq:decomp}\\
+ \zeta_{n+1}
+ &=\psi(y_n,Z_{n+1})-\widetilde P(y_n)\psi(y_n,\cdot)(Z_n).
+ \notag
+\end{align}
+The vector $\gamma_n\zeta_{n+1}$ is a martingale difference with
+conditional second moment $O(\gamma_n^2)$.
+The first difference in \eqref{eq:decomp} telescopes after weighting:
+\begin{align*}
+ &\sum_{k=n}^m\gamma_k
+ [\psi(y_k,Z_k)-\psi(y_k,Z_{k+1})]\\
+ &=\gamma_n\psi(y_n,Z_n)-\gamma_m\psi(y_m,Z_{m+1})\\
+ &\quad+\sum_{k=n+1}^m
+ [\gamma_k\psi(y_k,Z_k)-\gamma_{k-1}\psi(y_{k-1},Z_k)].
+\end{align*}
+The boundary term at $m$ tends to zero. Since
+$|\sqrt u-\sqrt v|\leq\sqrt{|u-v|}$ for nonnegative $u,v$,
+$\norm{y_k-y_{k-1}}=O(k^{-1/2})$ deterministically.
+Boundedness and Lipschitz continuity of $\psi$, and
+$|\gamma_k-\gamma_{k-1}|=O(k^{-2})$, give an
+$O(n^{-1/2})$ bound for the entire telescoping tail.
+Combining these bounds proves \eqref{eq:recursion}
+with the required error tail in this case.
+
+For $a<1$ localize using $\delta$ from Lemma~\ref{lem:interior}. Set
+\[K=\{y\in\Sph:y_i\geq\sqrt{\delta/2}\ \forall i\},\]
+and use a smooth cutoff on the sphere to extend $\psi$ from
+a neighborhood of $K$ to a bounded Lipschitz function on the sphere.
+The Taylor bound and direct-noise variance are now uniformly
+$O(n^{-2})$ whenever $\min_i X_i(n)\geq\delta/2$.
+Multiply these increments by the predictable indicator of that event.
+Their estimates are valid for all sufficiently late deterministic
+indices, whether or not the eventual-entry time has yet occurred.
+Apply the same martingale and absolute-tail arguments to the localized
+increments. Use the extended $\psi$ for the second martingale and the
+telescoping difference, making the second-martingale conditional
+expectation with the actual transition law. Those bounds remain
+unconditional and deterministic. Almost surely the localization
+indicator equals one and the extension equals the original Poisson
+solution from some finite time onward. Consequently the original
+recursion has exactly the tails just proved after that time; any
+earlier terms are finite and do not affect the asymptotic statement.
+\end{proof}
+
+\section{Point convergence via a finite-length argument}
+We work on a path satisfying Lemma~\ref{lem:noise}, fix one
+$b\in(0,1/2)$, and discard finitely many terms if necessary. Define
+\[
+ z_n=y_n+E_n,\qquad q_n=z_n/\norm{z_n}.
+\]
+Because $E_n-E_{n+1}=\varepsilon_{n+1}$, the noise is canceled exactly:
+\begin{equation}\label{eq:z}
+ z_{n+1}-z_n=\gamma_nF(y_n).
+\end{equation}
+Moreover $\norm{q_n-y_n}=O(n^{-b})$.
+If $a<1$, the $q_n$ remain in a compact positive-coordinate
+neighborhood by Lemma~\ref{lem:interior}; otherwise they may have
+signed coordinates, for which \eqref{eq:H} and \eqref{eq:F} are defined.
+
+The normalization map $z\mapsto z/\norm z$ is smooth on a
+neighborhood of the unit sphere. Its derivative is
+$v\mapsto(v-q\langle q,v\rangle)/\norm z$ at $q=z/\norm z$.
+The tangency and Lipschitz continuity of $F$, and \eqref{eq:z}, give
+\begin{equation}\label{eq:q}
+ q_{n+1}-q_n=\gamma_n(F(q_n)+\rho_n),\qquad
+ \norm{\rho_n}=O(n^{-b}).
+\end{equation}
+Indeed the derivative applied to $F(y_n)$ differs from $F(q_n)$
+by $O(n^{-b})$, and the second-order normalization remainder is
+$O(\gamma_n^2)$.
+
+Let $v_n=\grad H(q_n)$. The function $H$ has bounded second derivatives
+on the relevant compact region and, by \eqref{eq:spherical},
+$F(q_n)=v_n/(8aH(q_n))$. Apply Taylor's theorem to the radially
+constant extension of $H$ in an annulus around the sphere.
+Using \eqref{eq:q}, the uniform positive upper and lower bounds on
+$H$, and Young's inequality yields, for some positive constants,
+\begin{align}
+ H(q_{n+1})-H(q_n)&\geq c\gamma_n\norm{v_n}^2
+                  -C\gamma_n n^{-2b}, \label{eq:ascent}\\
+ \norm{q_{n+1}-q_n}&\leq C\gamma_n(\norm{v_n}+n^{-b}).
+ \label{eq:speed}
+\end{align}
+In detail the linear Taylor term is
+$\gamma_n\norm{v_n}^2/(8aH(q_n))+\gamma_n\langle v_n,\rho_n\rangle$.
+The quadratic remainder is bounded by
+$C\gamma_n^2(\norm{v_n}^2+n^{-2b})$, so it is absorbed by the
+leading quadratic term for sufficiently large $n$.
+
+To make ascent genuine, choose $0<b'<b$, set $s_n=T_n^{-b'}$, and
+consider the function and iterates
+\[
+ G(q,s)=H(q)-s^2,\qquad W_n=(q_n,s_n).
+\]
+By the mean-value theorem,
+$s_n-s_{n+1}=O(\gamma_ns_n)$ and
+$s_n^2-s_{n+1}^2\geq b'\gamma_ns_n^2$ eventually.
+Since $n^{-2b}=o(s_n^2)$,
+\eqref{eq:ascent}--\eqref{eq:speed} imply
+\begin{align}
+ G(W_{n+1})-G(W_n)&\geq c_1\gamma_n\norm{\nabla G(W_n)}^2,
+ \label{eq:G1}\\
+ \norm{W_{n+1}-W_n}&\leq c_2\gamma_n\norm{\nabla G(W_n)}.
+ \label{eq:G2}
+\end{align}
+Here the gradient is that for the product of the sphere and the
+real line, namely $(\grad H(q),-2s)$; the step norm is the ambient
+Euclidean product norm. Constants may depend on the chosen path.
+These bounds hold from a finite path-dependent index onward.
+
+The $W_n$ lie in a compact subset of the domain, and $G(W_n)$
+increases to a finite value $g_*$.
+Every accumulation point is critical. To see this, use boundedness
+and Lipschitz continuity of the ambient representation of $\nabla G$
+on a neighborhood of the compact set. If
+$\norm{\nabla G(W_n)}\geq\eta>0$ for arbitrarily large $n$, then
+\eqref{eq:G2} implies that the gradient stays above $\eta/2$
+over an ensuing cumulative $\gamma$-time of a fixed positive
+length, independent of sufficiently late $n$. Such intervals exist
+because $\sum_n\gamma_n=\infty$ and $\gamma_n\to0$.
+There are infinitely many disjoint such intervals, which would force
+unbounded increases of $G$ by \eqref{eq:G1}. This is impossible.
+Thus $\nabla G(W_n)\to0$.
+
+The last step invokes the Kurdyka--\L ojasiewicz inequality.
+For reference, we use the following precise form
+\cite[Theorem 1]{K98}, \cite[Theorem 10 and Remark 8]{BDLS07}.
+On a bounded definable submanifold, if a differentiable definable
+function $f$ is positive, then for some $\eta>0$ there is an
+increasing definable $C^1$ function $\varphi$ on $(0,\eta)$,
+continuous at zero with $\varphi(0)=0$, such that
+$\varphi'(f)\norm{\nabla f}\geq1$ whenever $0<f<\eta$.
+The desingularizing function may be taken concave after reducing
+$\eta$: definable monotonicity makes $\varphi'$ monotone near zero;
+if it is nonincreasing we keep it, and otherwise it is bounded above
+on a smaller interval, so a positive linear function with a
+sufficiently large slope works.
+
+All fixed real powers with their zero extensions are definable in the
+o-minimal real exponential field \cite{W96,K98}: for $r>0$,
+\[r^{2a}=\exp(2a\log r).\]
+Thus $H$, the sphere and $G$ are definable with real parameters.
+For the sublinear case restrict to an open sphere region with
+all coordinates bounded away from zero, containing the late $q_n$. For $a\geq1$ use the full signed sphere. In both cases take the
+product with $(-1,1)$ and intersect it with the open definable region
+$G<g_*$. This is a bounded definable submanifold, on which
+$f=g_*-G>0$ is $C^1$. The preceding theorem supplies
+\begin{equation}\label{eq:KL}
+ \varphi'(g_*-G(W_n))\norm{\nabla G(W_n)}\geq1
+\end{equation}
+for all sufficiently late iterates.
+For the linear exponent one can also use the classical analytic
+\L ojasiewicz inequality, since $H$ is a polynomial in the signed
+sphere coordinates. In the sublinear case the function is analytic
+in the compact interior neighborhood.
+
+Set $u_n=g_*-G(W_n)$. It decreases to zero and is strictly positive:
+$s_n>0$ gives $\nabla G(W_n)\ne0$, so \eqref{eq:G1} prevents
+$G(W_n)$ from reaching its limiting value at any late finite index.
+Concavity of $\varphi$, \eqref{eq:G1}, and \eqref{eq:KL} give
+\begin{align*}
+ \varphi(u_n)-\varphi(u_{n+1})
+ &\geq \varphi'(u_n)(u_n-u_{n+1})\\
+ &\geq c_1\gamma_n\varphi'(u_n)\norm{\nabla G(W_n)}^2\\
+ &\geq c_1\gamma_n\norm{\nabla G(W_n)}\\
+ &\geq \frac{c_1}{c_2}\norm{W_{n+1}-W_n},
+\end{align*}
+where the last bound is \eqref{eq:G2}.
+Telescoping gives finite total length of $(W_n)$.
+Hence $q_n$ converges, and $y_n$ converges to the same point
+$y_\infty$ since $\norm{q_n-y_n}\to0$.
+The latter has nonnegative coordinates and norm one.
+The convergence of the gradients proved above gives
+$\grad H(y_\infty)=0$, equivalently $F(y_\infty)=0$.
+For each positive coordinate of $y_\infty$, \eqref{eq:F} implies
+$\widetilde\pi_i(y_\infty)=y_{\infty,i}^2$.
+For a zero coordinate in the positive-matrix case this equation
+holds directly by the definition of $\widetilde\pi$.
+In the sublinear case there are no zero coordinates by
+Lemma~\ref{lem:interior}.
+Thus $X_\infty=(y_{\infty,i}^2)_i$ is an equilibrium of
+\eqref{eq:pi}, and $X(n)\to X_\infty$.
+This completes the proof of Theorem~\ref{thm:main}.
+
+\section{Scope of the conclusion}
+The limit is a random point and need not be deterministic.
+For example $a=1$ and $R_{ij}=1$ for all $i,j$ give the usual
+P\'olya urn in which every point of the simplex is an equilibrium.
+Thus no condition that equilibria be isolated is implicit in the
+argument.
+
+Our conclusion is point convergence to an equilibrium.
+It does not assert that every limiting equilibrium is linearly
+stable, that every equilibrium can be attained, that the law of the
+limit has no atoms, or that the walk visits exactly the support of
+its limiting occupations infinitely often.
+Earlier stability and localization results in
+\cite{P92,BT11,BRS13} address other questions under their respective
+hypotheses. Conjecture 1.2 in \cite{B97} requires existence of the
+occupation limit, which is the assertion proved here.
+The broader Conjecture 1 of \cite{P92}, for linear weights and
+arbitrary symmetric nonnegative matrices, is not resolved here:
+when there are zero entries the limiting support may be reducible,
+and the uniform Poisson bounds used in the proof may fail.
+The sublinear argument avoids this obstruction by proving strict
+interior occupation, without an aperiodicity assumption.
+No statement about infinite graphs, nonsymmetric matrices, or
+interacting multiple walks is made.
+
+\section*{AI use declaration}
+Generative AI made substantial contributions to the research
+development and preparation of this manuscript. It assisted in
+deriving and checking the square-root gradient representation,
+the sublinear occupation estimate, the boundary and localized
+Poisson/martingale bounds, and the augmented finite-length argument;
+it also assisted with literature comparison and English and
+\LaTeX\ exposition. This private version is an AI-assisted
+mathematical manuscript checked by an internal proof audit. No
+formal proof-assistant certification, independent human referee
+acceptance, or exhaustive priority determination is asserted.
+The author should review the final arguments and take responsibility
+for the claims before any external submission.
+
+\begin{thebibliography}{99}
+\bibitem{P92}
+R. Pemantle,
+Vertex-reinforced random walk,
+\emph{Probab. Theory Related Fields} \textbf{92} (1992), 117--136.
+Author preprint: \href{https://arxiv.org/abs/math/0404041}{arXiv:math/0404041}.
+\bibitem{B97}
+M. Bena\"im,
+Vertex-reinforced random walks and a conjecture of Pemantle,
+\emph{Ann. Probab.} \textbf{25} (1997), 361--392.
+\href{https://doi.org/10.1214/aop/1024404292}{DOI}.
+\bibitem{BT11}
+M. Bena\"im and P. Tarr\`es,
+Dynamics of vertex-reinforced random walks,
+\emph{Ann. Probab.} \textbf{39} (2011), 2178--2223.
+\href{https://doi.org/10.1214/10-AOP609}{DOI}.
+\bibitem{BRS13}
+M. Bena\"im, O. Raimond, and B. Schapira,
+Strongly vertex-reinforced-random-walk on a complete graph,
+\emph{ALEA Lat. Am. J. Probab. Math. Stat.} \textbf{10} (2013), 841--856.
+\href{https://arxiv.org/abs/1208.6375}{arXiv:1208.6375}.
+\bibitem{B14}
+M. Bena\"im,
+On gradient like properties of population games, learning models
+and self reinforced processes,
+\href{https://arxiv.org/abs/1409.4091}{arXiv:1409.4091v3}.
+\bibitem{K98}
+K. Kurdyka,
+On gradients of functions definable in o-minimal structures,
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{48} (1998), 769--783.
+\href{https://doi.org/10.5802/aif.1638}{DOI}.
+\bibitem{BDLS07}
+J. Bolte, A. Daniilidis, A. Lewis, and M. Shiota,
+Clarke subgradients of stratifiable functions,
+\emph{SIAM J. Optim.} \textbf{18} (2007), 556--572.
+\href{https://doi.org/10.1137/060670080}{DOI}.
+Theorem 10 and Remark 8 in the
+\href{https://arxiv.org/abs/math/0601530}{author preprint}.
+\bibitem{W96}
+A. J. Wilkie,
+Model completeness results for expansions of the ordered field of
+real numbers by restricted Pfaffian functions and the exponential
+function,
+\emph{J. Amer. Math. Soc.} \textbf{9} (1996), 1051--1094.
+\bibitem{CP26}
+M. G. Coelho and F. P. A. Prado,
+Reinforced random walks with geometric inter-transition times,
+\href{https://arxiv.org/abs/2606.05386}{arXiv:2606.05386v1} (2026).
+\end{thebibliography}
+\end{document}
+

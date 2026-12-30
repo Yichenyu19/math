@@ -1,0 +1,673 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\BR}{\mathsf{B}}
+\newcommand{\SR}{\mathsf{P}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\vol}{\operatorname{vol}}
+\title[Amenability of branching random walk traces]{Dangling paths and amenability of traces\\of transient branching random walks}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\\ Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J80, 60J10, 05C80}
+\keywords{branching random walk, trace, amenability, spectral radius, first returns}
+\date{}
+\begin{document}
+\begin{abstract}
+Let a locally transient branching random walk move by simple random walk
+on an arbitrary infinite connected graph of bounded degree. Assume a
+homogeneous offspring law with no extinction and positive probability
+of branching. We show that its trace almost surely contains infinitely
+many vertex-disjoint dangling paths of every prescribed length.
+Consequently its unweighted trace is amenable and the simple random
+walk on it has spectral radius one. This answers Question 4.4 of
+Benjamini and M\"uller in the transient regime, including the
+recurrence threshold. The proof uses exponential hitting-overlap
+bounds in both directions between a fresh branching random walk and
+an ordinary random walk endpoint, including at criticality, and a
+finite forced excursion shielded by a random buffer.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction and main results}
+Let $G=(V,E)$ be an infinite connected simple graph with maximum degree
+at most $D<\infty$. We consider a branching random walk (BRW) which
+starts at one vertex $o$. Each particle, independently and at each
+integer time, has a finite number of children with common distribution
+$(p_k)_{k\geq0}$, and then each child independently takes one simple
+random walk (SRW) step from the parent's position. Throughout
+$p_0=0$ and $p_1<1$. Write $\BR_x$ for the law starting from one particle
+at $x$, and $\SR_x$ for ordinary SRW. A BRW is transient if it visits
+each fixed vertex only finitely many times almost surely.
+The trace $\Tr$ consists of the vertices visited and the edges actually
+traversed by particles, with each edge included once irrespective of
+its traversal count; it is not the induced subgraph on visited vertices.
+
+Write $p^{(n)}(x,y)$ for the $n$-step SRW transition probability.
+The spectral radius of SRW on a connected graph $G'$ is
+\[
+ \rho(G')=\limsup_{n\to\infty}p_{G'}^{(n)}(x,x)^{1/n}
+          =\|P_{G'}\|_{\ell^2(\deg_{G'})\to\ell^2(\deg_{G'})},
+\]
+independent of $x$, where $P_{G'}$ is its SRW operator.
+The norm equality follows by reversibility and irreducibility
+(as also recalled below). We use the definition of amenability given
+by vanishing edge isoperimetric constant
+$\inf_{0<|K|<\infty}|\partial_E K|/\vol(K)$, where $\vol(K)$ is the
+sum of degrees in the graph under consideration. Under bounded degree
+and no isolated vertices this agrees with the vertex-count
+denominator definition.
+
+\begin{theorem}\label{thm:main}
+If the BRW on $G$ is transient, then almost surely the following
+holds. For every integer $L\geq1$, its trace contains infinitely many
+pairwise vertex-disjoint simple paths $(v_0,v_1,\ldots,v_L)$ with
+\[
+ \deg_{\Tr}(v_i)=2\quad(1\leq i<L),\qquad \deg_{\Tr}(v_L)=1.
+\]
+There is no restriction on the degree of the attachment vertex $v_0$.
+In particular $\Tr$ is amenable and $\rho(\Tr)=1$.
+\end{theorem}
+
+We refer to paths satisfying the displayed degree constraints as
+dangling paths. For any specified finite set of vertices of $G$ and
+each $L$, such a path can be found disjoint from that set,
+including its attachment vertex. The statement includes the
+critical transient mean $m=1/\rho(G)$.
+
+Benjamini and M\"uller \cite[Section 4.2, p.~244]{BM} asked in
+Question 4.4 whether the trace has spectral radius one and is
+almost surely amenable. The immediately preceding discussion refers
+to a transient BRW; \cite[Section 2.1]{BM} assumes precisely the
+bounded-degree base graph and non-extinguishing nontrivial
+offspring law used above. Their Lemma 3.6 gives a positive
+probability of finding long line segments and their Corollary 3.8
+proves spectral radius one almost surely on a unimodular random
+base. Our result removes the homogeneity and unimodularity
+assumptions and produces the stronger explicit dangling paths.
+The method does not assume summability of the unrestricted Green function
+at the critical branching mean. Hutchcroft
+\cite{Hutchcroft} proves important non-intersection and
+infinite-ends results in the transitive/unimodular setting;
+the overlap estimates below are for an ordinary test walk
+on an arbitrary fixed bounded-degree graph.
+
+The transience qualification is important. If one reads the
+question without it, a strongly recurrent BRW on a nonamenable
+regular tree gives a counterexample: the trace is the base graph.
+Theorem~\ref{thm:main} answers the transient interpretation and not
+the distinct finite-boundary recurrence conjecture numbered
+Conjecture 4.4, nor the strong recurrence question numbered
+Conjecture 4.6 in \cite{BM}.
+
+\section{First returns at the transient threshold}
+Put $m=\sum_k k p_k$, initially allowing infinity. Let
+$(X_t)_{t\geq0}$ be ordinary SRW, and set
+\[
+ \tau_x^+=\inf\{t\geq1:X_t=x\},\qquad
+ \tau_x=\inf\{t\geq0:X_t=x\}.
+\]
+A genealogical first-return particle to $x$ is a descendant located
+at $x$ with no intervening ancestor at $x$ after the starting particle.
+In a fresh BRW started from $x$, let $N_x$ be their number.
+Stopping each genealogical line at its first return yields a
+Galton--Watson return genealogy with offspring law $N_x$:
+after exposing an excursion up to its first-return stopping line,
+the descendants of each first-return particle are fresh independent
+BRWs. This follows from the independent reproduction and movement
+variables at all genealogical labels, first for finite exploration
+and then for the increasing union of explored labels.
+Transience from $o$ implies transience from every $x$: otherwise
+forcing a first-child path from $o$ to $x$ would give positive
+probability of infinitely many visits to some vertex. Hence the return
+genealogy at each $x$ has finite total progeny almost surely.
+
+The many-to-one expectation for the first-return descendants is
+\begin{equation}\label{eq:return}
+ \E N_x=\sum_{t\geq1}m^t\SR_x(\tau_x^+=t)\leq1.
+\end{equation}
+Indeed the expectation at each fixed generation is obtained by
+multiplying the SRW path probability by $m$ at each step, and then
+summing nonnegative terms. This identity is initially understood
+also for infinite mean. A Galton--Watson process with mean greater
+than one has positive survival probability (also for infinite mean
+by truncation), so the inequality follows from transience.
+There is a positive two-step return probability at every vertex;
+hence $m<\infty$. The offspring hypotheses imply $m>1$.
+
+We recall the elementary spectral facts needed here. The SRW
+operator $P$ is a self-adjoint contraction on $\ell^2(\deg_G)$.
+For any vertex $x$ the root spectral radius
+$\limsup p^{(2n)}(x,x)^{1/(2n)}$ is its operator norm.
+For a brief justification, the even-time diagonal is proportional
+to $\|P^n{\boldsymbol 1}_{\{x\}}\|_2^2$. Positive-probability fixed
+paths between any two vertices show that their diagonal
+exponential growth rates are the same. The growth rate of
+$\|P^nf\|_2^{1/n}$ for finitely supported $f$ is at most this
+common rate, by the triangle inequality. The spectral theorem
+and density of such $f$ then give the norm bound in that direction,
+and the other direction follows from the operator norm inequality.
+Odd times cannot increase the limsup beyond the norm.
+Likewise fixed paths show the two-point limsup in the definition
+of spectral radius agrees with the diagonal one. Let
+$\rho=\rho(G)=\|P\|$.
+
+For $0<z<m$, \eqref{eq:return} gives
+$\sum_{t\geq1} z^t\SR_x(\tau_x^+=t)<1$.
+The ordinary first-return decomposition makes
+$\sum_{t\geq0}z^t p^{(t)}(x,x)$ finite, by the geometric series
+of excursions. Thus its radius of convergence is at least $m$,
+which proves $m\rho\leq1$. In particular $\rho<1$.
+Equivalently transience occurs when $m\rho\leq1$ in this model:
+the first-return series for $z<m$ must then be less than one
+because the unrestricted Green series is finite; passing to
+$z=m$ gives \eqref{eq:return}. The return genealogy with mean at
+most one and positive probability of two or more offspring
+dies out almost surely. For arbitrary starting vertex $z$ and target $x$, a positive
+probability of infinitely many visits to $x$ would, by forcing a
+first-child path from $x$ to $z$, contradict extinction of the
+return genealogy at $x$. This is the
+usual first-return criterion, cf.\ \cite[Theorem 2.1]{BM}.
+
+Self-adjointness and Cauchy--Schwarz give the following uniform
+kernel bound for every $x,y\in V$ and $t\geq0$:
+\begin{equation}\label{eq:kernel}
+ p^{(t)}(x,y)\leq\sqrt{\frac{\deg_G(y)}{\deg_G(x)}}\,\rho^t
+              \leq \sqrt D\,\rho^t.
+\end{equation}
+For diagonal entries the factor is one.
+
+\begin{lemma}[Uniform return-genealogy tail]\label{lem:tail}
+There is $C<\infty$ depending only on $D$ and the offspring law
+such that the total progeny $T_x$ of the return genealogy satisfies
+$\BR_x(T_x>N)\leq C N^{-1/2}$ for all integers $N\geq2$ and all $x$.
+\end{lemma}
+\begin{proof}
+Choose $k\geq2$ with $p_k>0$. At the initial particle require
+$k$ children, require the first two to move to one selected
+neighbor of $x$, and require each of these two children's first
+child to move back to $x$. Since $p_0=0$, these first-child moves
+always exist. This gives
+$\PP(N_x\geq2)\geq\eta:=p_kD^{-4}>0$ uniformly in $x$.
+For $0<z<1$ and integer $j\geq2$,
+$(1-z)^j\geq1-jz+z^2$; the difference
+$(1-z)^j-1+jz$ is nondecreasing in $j\geq2$.
+Consequently the offspring generating function satisfies
+$f_x(1-z)\geq1-z+\eta z^2$ using \eqref{eq:return}.
+For $s\in(0,1)$, let $z=1-\E s^{T_x}$. The Galton--Watson
+generating identity $1-z=s f_x(1-z)$ entails
+$s\eta z^2\leq1-s$. Taking $s=1-1/N$ gives
+$1-\E s^{T_x}\leq C N^{-1/2}$.
+On $T_x>N$ we have $1-s^{T_x}\geq1-e^{-1}$, proving the bound.
+\end{proof}
+
+\section{Two uniform overlap estimates}
+For deterministic vertices $x,y$ let
+\[
+ h(x,y)=\BR_x(\text{some particle visits }y).
+\]
+Include the starting particle, so $h(x,x)=1$.
+
+\begin{lemma}\label{lem:overlap}
+There are $C<\infty$ and $r<1$, uniform over all vertices,
+such that for every $x$ and integer $a\geq0$,
+\begin{equation}\label{eq:overlap}
+ \E_{\SR_x}h(x,X_a)\leq Cr^a,\qquad
+ \E_{\SR_x}h(X_a,x)\leq Cr^a.
+\end{equation}
+The BRW probabilities in these averages concern fresh independent
+processes.
+\end{lemma}
+\begin{proof}
+Decompose the BRW started from $x$ into excursions from the particles
+of the return genealogy, each excursion stopping its genealogical
+lines at their next return to $x$. For $y\ne x$ the expected number
+of visits to $y$ in one such excursion is
+\[
+ G_x^\circ(y)=
+ \sum_{t\geq1}m^t\SR_x(X_t=y,\tau_x^+>t).
+\]
+This is a killed, rather than an unrestricted, occupation sum.
+
+Consider an independent test SRW starting at $x$, run for $a$ steps.
+The probability that it returns to $x$ at a time $s\geq a/2$
+(up to time $a$) is at most $C\rho^{a/2}$ by \eqref{eq:kernel}
+(for $a\geq2$). On this event we simply bound all hit probabilities
+by one. Otherwise its last visit to $x$ is at $s<a/2$, and the
+suffix of length $b=a-s>a/2$ avoids $x$.
+
+For a fixed $b\geq1$, path reversal of a length-$b$ SRW path
+from $x$ to $y$ avoiding $x$ after time zero gives
+\[
+ \SR_x(X_b=y,\tau_x^+>b)
+ =\frac{\deg_G(y)}{\deg_G(x)}\SR_y(\tau_x=b).
+\]
+Using this formula, the many-to-one expression, and \eqref{eq:return},
+we obtain
+\begin{align}
+ &\sum_{y\ne x}\SR_x(X_b=y,\tau_x^+>b)G_x^\circ(y)\notag\\
+ &\quad\leq Dm^{-b}\sum_{t\geq1}\sum_{y\ne x}m^{t+b}
+     \SR_x(X_t=y,\tau_x^+>t)\SR_y(\tau_x=b)\notag\\
+ &\quad=Dm^{-b}\sum_{t\geq1} m^{t+b}\SR_x(\tau_x^+=t+b)
+       \leq Dm^{-b}. \label{eq:split}
+\end{align}
+For each fixed $b$, each first-return path of length $t+b$ has
+a unique split at time $t$; no multiplicative number of splits
+appears. This observation permits the bound at $m\rho=1$.
+All sums are nonnegative, so no a priori Green-function
+integrability is needed.
+
+Summing over the possible early last-return times $s<a/2$ with
+weights $p^{(s)}(x,x)$, whose total is at most $(1-\rho)^{-1}$,
+proves that one root excursion has expected visits to the
+test endpoint, restricted to the early-last-return event, at most
+$Cm^{-a/2}$. To apply this estimate to the whole BRW, expose
+excursions successively in breadth-first order in the return
+genealogy. Whether a next excursion exists is determined before
+exposing its independent future. The test walk is independent of
+every excursion. Therefore the probability that any of the first
+$N$ exposed excursions, if they exist, hits the test endpoint on
+the early-last-return event is at most $CNm^{-a/2}$. This uses
+independence at the return stopping lines, not independence of the
+random total number of excursions. If $T_x>N$, bound its probability
+by Lemma~\ref{lem:tail}. On the event $T_x\leq N$ these excursions
+account for every visit to vertices other than $x$.
+Consequently
+\[
+ \E_{\SR_x}h(x,X_a)
+ \leq C\rho^{a/2}+CN^{-1/2}+CNm^{-a/2}.
+\]
+Choose $N=\max(2,\lfloor m^{a/4}\rfloor)$, which proves
+the first estimate after adjusting the constants.
+
+For the reverse direction, for $y\ne x$ the first-hit descendant
+count to $x$ has expectation
+\[
+ F_x(y)=\sum_{b\geq1}m^b\SR_y(\tau_x=b)\geq h(y,x).
+\]
+For every $t\geq1$, concatenation at time $t$ yields
+\begin{align*}
+ &\sum_{y\ne x}\SR_x(X_t=y,\tau_x^+>t)F_x(y)\\
+ &\qquad=m^{-t}\sum_{b\geq1}m^{t+b}\SR_x(\tau_x^+=t+b)
+      \leq m^{-t}.
+\end{align*}
+Apply the same early-last-return decomposition with
+$t=a-s>a/2$, and add the late-return probability.
+This proves the second estimate of \eqref{eq:overlap}.
+Small values of $a$ are absorbed by increasing $C$.
+\end{proof}
+
+We record consequences of these bounds for later use.
+For vertices $x,z$ at distance $j$, forcing a particular length-$j$
+path from $z$ to $x$ in the test walk gives
+\begin{equation}\label{eq:pathcomp}
+ p^{(a)}(x,y)\leq D^j p^{(a+j)}(z,y).
+\end{equation}
+Therefore both estimates in \eqref{eq:overlap} hold with the test
+walk started at $x$ and with $z$ in place of $x$ in the BRW hitting
+probabilities, with an extra factor $D^j$.
+Also, writing $B(y,R)$ for the closed base-graph ball,
+\begin{equation}\label{eq:ballhit}
+ \BR_z(\text{hits }B(y,R))\leq D^R h(z,y).
+\end{equation}
+To see this, select the first hitting particle by generation
+and a fixed within-generation order. Conditional on history up to
+that particle, its first-child line can take a fixed shortest path to
+$y$ with probability at least $D^{-R}$.
+Here and throughout the no-extinction condition ensures that a
+first-child line always exists.
+Similarly if $z$ is a neighbor of $x$, for any deterministic set
+$U$,
+\begin{equation}\label{eq:neighbor}
+ \BR_z(\text{hits }U)\leq D\,\BR_x(\text{hits }U),
+\end{equation}
+by requiring the first child of the particle at $x$ to move to $z$.
+All of these estimates concern actual hitting probabilities.
+
+\section{A protected finite excursion from a candidate particle}
+Fix a length $L\geq1$. For $j\geq0$ let
+$V_D(j)=1+D+\cdots+D^j$, which bounds every radius-$j$ ball.
+Choose an integer $R_0$ so large that
+\[
+ L\sqrt D\,\rho^{R_0}/(1-\rho)<1/4.
+\]
+We next describe a local event for a candidate particle at an arbitrary
+base vertex $x$.
+
+Expose only the path of its first-child line for $H$ steps, for
+the moment with $H$ fixed, ending at $b$. It is an ordinary SRW path,
+possibly with repetitions. Denote the set of its vertices
+by $U_H$; this includes $x$ and $b$ and has size at most $H+1$.
+By Cauchy--Schwarz, the kernel norm bound implies
+\begin{equation}\label{eq:volume}
+ 1\leq |B(b,R)|\sum_u p^{(R)}(b,u)^2
+   \leq |B(b,R)|D\,\rho^{2R}.
+\end{equation}
+For the last inequality, sum the squares of the kernel using
+reversibility:
+$\sum_u p^{(R)}(b,u)^2\leq D p^{(2R)}(b,b)$.
+Thus there is an integer $R=R(H,L)$ of order $O_L(\log(H+2))$
+such that for every $b$
+\begin{equation}\label{eq:ballvolume}
+ |B(b,R)|>(H+1)V_D(L+2)+V_D(L+R_0+2).
+\end{equation}
+Constants here may depend on $D$ and $\rho$, but not on the
+particular candidate or buffer path.
+
+Fix an enumeration of the countable vertex set and of finite
+paths to make all choices deterministic. By \eqref{eq:ballvolume}
+choose $y\in B(b,R)$ outside the radius-$L+2$ balls around $U_H$
+and the radius-$(L+R_0+2)$ ball around $b$.
+Take a shortest path from $b$ to $y$, and denote its final $L$
+edges by $(v_0,\ldots,v_L=y)$. Let
+$K=\{v_1,\ldots,v_L\}$. Then $K$ is disjoint from $U_H$,
+$K\subset B(b,R)$, and $\operatorname{dist}(b,K)>R_0$.
+The chosen path is simple, and no edge other than the designated
+path edges incident to $K$ is used by the walk from $b$ to $y$
+and directly back to $b$.
+
+We will also use a finite escape route from $b$ avoiding $K$,
+ending at $z$ with $\BR_z(\text{hits }K)\leq1/2$.
+For ordinary SRW from $b$ the probability of ever visiting $K$
+is at most
+\[
+ \sum_{u\in K}\sum_{t\geq R_0}p^{(t)}(b,u)<1/4.
+\]
+On the other hand, by the reverse estimate in Lemma~\ref{lem:overlap}
+and the path comparison \eqref{eq:pathcomp}, since
+$\operatorname{dist}(b,u)\leq R$ for $u\in K$,
+\[
+ \E_{\SR_b}\BR_{X_A}(\text{hits }K)
+ \leq \sum_{u\in K}\E_{\SR_b}h(X_A,u)
+ \leq L D^R C r^A .
+\]
+Choose a finite $A=A(H,L)$ making this smaller than $1/8$.
+By Markov's inequality the probability that
+$\BR_{X_A}(\text{hits }K)>1/2$ is less than $1/4$.
+With probability greater than $1/2$, the entire $A$-step test
+walk avoids $K$ and its endpoint has the desired bound.
+This proves existence of a deterministic escape route with that
+length, chosen by the fixed enumeration. It need not remain
+within $B(b,R)$.
+
+Pick an integer $k\geq1$ with $p_k>0$.
+Conditional on the already sampled $H$-step first-child line,
+require all particles descended from the candidate, through
+generation $H$, to follow that buffer path with exactly $k$
+offspring per particle. The sampled steps of the distinguished
+line already agree; all remaining offspring counts and movement
+choices have the required conditional probabilities bounded below
+by positive constants. At time $H$ there are exactly $k^H$
+descendants at $b$.
+Now require all of them and their descendants to follow the
+route from $b$ to $y$ and back to $b$, and then the escape path
+to $z$, again with exactly $k$ children per particle at every
+step. The number of further forced generations is at most $2R+A$.
+Finally require all descendant processes rooted at the terminal
+particles at $z$ to avoid $K$ for their entire future; the
+conditional probability for each such process is at least $1/2$,
+and they are independent. This defines a local success event $S$
+in the candidate's descendant tree.
+
+For the fixed $H,L$, the number of forced variables and of final
+particles is bounded by a deterministic finite function of
+$H,R,A,k$. Each forced offspring count has probability $p_k>0$;
+each newly forced movement has probability at least $1/D$.
+Consequently there is a uniform $\varepsilon=\varepsilon(H,L)>0$
+such that
+\begin{equation}\label{eq:localprob}
+ \PP(S\mid\text{buffer path})\geq\varepsilon.
+\end{equation}
+This bound is also valid conditional on the history up to the
+candidate and all data outside its descendant tree, using
+the independence of branching and movement variables in
+different genealogical subtrees. In particular the event may
+require avoidance forever within its own subtree without
+conditioning on, or using, the future of any other subtree.
+No edge incident to $K$ is used within the candidate subtree
+except the designated $L$ path edges. If the complement of the
+candidate subtree and the earlier history never visit $K$,
+these edges give a dangling path in the whole unweighted trace.
+
+\section{Isolation from all other genealogical subtrees}
+We now choose $H$ and the location of the candidate in the genealogy
+so that its locally protected excursion is not spoiled from outside.
+Let $\F_n$ denote the full BRW history through generation $n$.
+Since $p_0=0$, at least one particle is present at every generation;
+each generation is finite almost surely. Fix also a deterministic
+finite set $F\subset V$ to be avoided by the whole dangling path.
+
+Given $\F_n$, designate the lexicographically first generation-$n$
+particle at vertex $x$; label children by their ordinal number.
+Follow its distinguished first-child line for $T$ steps to the
+candidate, and then for the $H$ buffer steps of Section 4.
+Let $X_i$ denote the spine location at step $i$ from generation $n$,
+so that the candidate is at $X_T$ and $b=X_{T+H}$.
+Conditional on $\F_n$ this entire path is ordinary SRW from $x$.
+Here $T$ will be a finite integer chosen from the observed history.
+
+Let $\mathcal B$ be the event that $B(b,R)$ meets the prescribed
+set $F$, the observed past, or any trajectory outside the
+candidate subtree after generation $n$.
+We show that its probability, conditional on $\F_n$, is less than
+$1/2$ for suitable choices of the parameters.
+There are three types of potentially interfering data.
+
+\smallskip
+\noindent\textbf{Observed vertices and the set $F$.}
+For each such vertex $u$, \eqref{eq:kernel} gives
+\[
+ \PP(b\in B(u,R)\mid\F_n)\leq V_D(R)\sqrt D\,\rho^{T+H}.
+\]
+There are finitely many such vertices, so for fixed $H,R$ this
+contribution tends to zero as $T\to\infty$.
+
+\smallskip
+\noindent\textbf{Other generation-$n$ particles.}
+Their future subtrees start from known vertices $x_j$ and are
+independent of the sampled spine path. Equations~\eqref{eq:overlap},
+\eqref{eq:pathcomp}, and \eqref{eq:ballhit} bound the conditional
+probability of at least one of these subtrees entering $B(b,R)$ by
+\begin{equation}\label{eq:other}
+ D^R C\sum_j D^{\operatorname{dist}(x,x_j)} r^{T+H}.
+\end{equation}
+The sum is finite conditional on $\F_n$, and the bound tends to
+zero with $T$.
+
+\smallskip
+\noindent\textbf{Spine ancestors and siblings before the candidate.}
+At time $0\leq i<T$ the vertex $X_i$ belongs to the pre-candidate
+spine. Its probability of lying in $B(b,R)$ conditional on $X_i$
+is at most $V_D(R)\sqrt D\,\rho^{T+H-i}$.
+At that step the first child continues the spine and all other
+children initiate off-spine subtrees. Their number has mean $m-1$,
+because every reproduction has a first child. Their starting
+vertices are neighbors of $X_i$. Given $X_i$ and these starting
+vertices and counts, the subsequent distinguished spine is an
+ordinary SRW from $X_i$, independent of their descendant
+processes. More explicitly the first-child move is independent
+of the count and the other child moves, because there is no
+conditioning on survival of that child or its descendants.
+Using \eqref{eq:neighbor} for each sibling, then
+\eqref{eq:ballhit} and the forward estimate in
+Lemma~\ref{lem:overlap}, bounds the expected sum of their
+conditional hit probabilities by
+\[
+ (m-1)D^{R+1}C r^{T+H-i}.
+\]
+Sibling edges whose endpoint is in the ball are included in
+these events; their parent endpoint is accounted for by the
+spine ancestor term. Summing the geometric bounds over $i<T$
+shows that the contribution of this third group is bounded by
+\begin{equation}\label{eq:ancestors}
+ C'\big(V_D(R)\rho^H+D^{R+1}r^H\big),
+\end{equation}
+uniformly in $\F_n$ and $T$.
+
+Recall $R=R(H,L)=O_L(\log(H+2))$.
+Both terms of \eqref{eq:ancestors} tend to zero as $H\to\infty$
+because $\rho,r<1$ and the other factors grow at most polynomially.
+Fix $H$ large enough that \eqref{eq:ancestors} is below $1/4$.
+This fixes the constants $R,A$ and the positive $\varepsilon$
+in \eqref{eq:localprob}, independently of $\F_n$ and $F$.
+Then, for any observed history, let $T$ be the first sufficiently
+large integer such that the sum of the bounds for the first
+two groups is less than $1/4$. The resulting $T$ is finite and is
+measurable with respect to $\F_n$. We have obtained
+\begin{equation}\label{eq:bad}
+ \PP(\mathcal B\mid\F_n)<1/2 .
+\end{equation}
+
+We must combine this estimate with the very small probability of
+local success. We do so by conditioning on an appropriate
+sigma-field. Given $\F_n$, expose the path and reproduction and
+sibling-movement data before step $T$, all complete subtrees not
+descending from the candidate, and the $H$ buffer path of the
+candidate. Let $\mathcal H$ be the resulting sigma-field,
+including $\F_n$.
+This determines $b$, the chosen $y$ and $K$ and escape route, and
+whether $\mathcal B$ occurs. It does not expose the remaining
+candidate-tree variables. Independence of the branching and
+movement variables, and the uniform conditional bound
+\eqref{eq:localprob}, give $\PP(S\mid\mathcal H)\geq\varepsilon$.
+The assertion can also be seen by realizing the process on independent
+offspring variables at all genealogical labels and independent
+movement variables on child edges. Because the first child always
+exists, exposing its $H$-step path does not bias the unexposed
+offspring counts. The choice of $T$ is based only on $\F_n$,
+and the ancestors reveal no candidate descendant variables.
+Hence, using \eqref{eq:bad},
+\begin{align}
+ \PP(S\cap\mathcal B^c\mid\F_n)
+ &=\E[{\boldsymbol 1}_{\mathcal B^c}\PP(S\mid\mathcal H)\mid\F_n]\notag\\
+ &\geq\varepsilon\,\PP(\mathcal B^c\mid\F_n)>\varepsilon/2.
+ \label{eq:factor}
+\end{align}
+This is a conditional lower bound, not the subtraction of a
+raw exceptional probability from the small forcing probability.
+The event $S\cap\mathcal B^c$ produces a dangling path
+$(v_0,\ldots,v_L)$ all of whose vertices lie in $B(b,R)$ and
+thus are disjoint from $F$. In particular the forbidden outside
+data do not visit $K$, while the candidate subtree uses no other
+edges incident to $K$.
+
+\section{Almost-sure amplification and consequences}
+For fixed $F,L$ let $\mathcal A_{F,L}$ be the event that a dangling path
+of length $L$ exists in the final trace with all vertices outside $F$.
+It is measurable with respect to $\F_\infty=\sigma(\bigcup_n\F_n)$:
+existence is a countable union over finite paths, and occurrence
+or nonoccurrence of a given trace edge is countable-time measurable.
+By \eqref{eq:factor}, every $n$ satisfies
+\[
+ \PP(\mathcal A_{F,L}\mid\F_n)\geq\varepsilon/2
+ \quad\text{almost surely}.
+\]
+The constant $\varepsilon>0$ is independent of $n$ and of the
+observed history. L\'evy's upward theorem yields
+$\PP(\mathcal A_{F,L}\mid\F_n)\to
+{\boldsymbol 1}_{\mathcal A_{F,L}}$ almost surely.
+Thus $\mathcal A_{F,L}$ has probability one.
+Intersect these events for all $L\geq1$ and all finite balls
+$F=B(o,j)$, $j\geq0$. On the resulting probability-one event,
+after any finite collection of dangling paths choose a ball
+containing all their vertices and find another dangling path
+of the prescribed length outside that ball. This constructs
+infinitely many vertex-disjoint examples for each $L$.
+
+For a dangling path of length $L$ put $K=\{v_1,\ldots,v_L\}$.
+The degree constraints imply
+\[
+ |\partial_E^{\Tr}K|=1,\qquad \vol_{\Tr}(K)=2L-1.
+\]
+The denominators diverge with $L$, so $\Tr$ is amenable.
+The SRW operator $P_{\Tr}$ has Rayleigh quotient
+\[
+ \frac{\langle{\boldsymbol 1}_K,P_{\Tr}{\boldsymbol 1}_K\rangle_{\deg_{\Tr}}}
+      {\langle{\boldsymbol 1}_K,{\boldsymbol 1}_K\rangle_{\deg_{\Tr}}}
+ =1-\frac1{2L-1}.
+\]
+As $P_{\Tr}$ is a self-adjoint contraction and these quotients
+tend to one, $\rho(\Tr)=1$ by the spectral characterization in
+Section 2. This proves Theorem~\ref{thm:main}.
+
+\begin{corollary}\label{cor:secondary}
+Almost surely the trace supports locally surviving secondary BRWs
+with any homogeneous offspring law of mean greater than one:
+from every trace vertex, a secondary BRW with this law and SRW
+movement has positive probability of infinitely many visits to a
+fixed vertex of the trace.
+\end{corollary}
+\begin{proof}
+For a finite mean $m'>1$, choose $L$ so that the Rayleigh quotient
+above exceeds $1/m'$. The killed transition matrix on $K$ obtained
+by restricting the original trace SRW to $K$ has maximal eigenvalue
+at least that quotient. Choose a vertex $u\in K$.
+By irreducibility within the path and the finite spectral
+radius formula, some integer $n$ satisfies
+$(m')^n p_K^{(n)}(u,u)>1$, where $p_K^{(n)}$ is the $n$-step killed
+kernel. Sampling descendants at multiples of $n$, retaining
+only those returned to $u$ along paths staying in $K$, gives a
+single-type supercritical Galton--Watson process.
+It survives with positive probability.
+A secondary BRW started elsewhere has positive probability to
+send a descendant to $u$ along a fixed finite path, since the
+trace is connected and there is positive probability of at least
+one child. This proves the claim for any starting point.
+For infinite mean, first truncate offspring at a finite level
+with mean still greater than one.
+To see positive local survival at any other fixed target vertex,
+on the event of infinitely many visits to $u$ there are infinitely
+many opportunities for a fixed finite descendant path to the
+target, each with a uniform positive conditional probability;
+choose successive trials separated by the path length.
+The conditional Borel--Cantelli lemma implies infinitely many
+successful visits.
+\end{proof}
+
+\begin{remark}
+This is positive-probability local survival, not strong recurrence
+of the secondary BRW, and does not resolve Conjecture 4.6 in \cite{BM}.
+Nor does the theorem concern traversal-count-weighted traces,
+arbitrary unbounded-degree graphs, offspring laws with extinction
+in the primary BRW, or the SRW transience conjecture on the trace.
+After any fixed finite deletion, for each $L$ some remaining
+component contains a dangling path of length $L$; we do not
+assert that one component works for every $L$.
+\end{remark}
+
+\section*{AI use declaration}
+Generative AI made substantial contributions to the mathematical
+development and preparation of this manuscript. It assisted with
+the return-genealogy and two-sided overlap estimates, the
+buffer/forced-excursion construction, the conditional isolation
+and martingale amplification, the proof checking and
+literature comparison, and the English and \LaTeX\ exposition.
+This private version is an AI-assisted mathematical manuscript
+checked by an internal written-proof audit. It has not been
+formally verified in a proof assistant or accepted by an independent
+human referee; exhaustive priority is not claimed.
+The author should review the arguments and take responsibility
+for the claims before external submission.
+
+\begin{thebibliography}{99}
+\bibitem{BM} I. Benjamini and S. M\"uller,
+On the trace of branching random walks,
+\emph{Groups Geom. Dyn.} \textbf{6} (2012), 231--247.
+\href{https://doi.org/10.4171/GGD/156}{DOI};
+\href{https://arxiv.org/abs/1002.2781}{arXiv:1002.2781}.
+\bibitem{Hutchcroft} T. Hutchcroft,
+Non-intersection of transient branching random walks,
+\emph{Probab. Theory Related Fields} \textbf{178} (2020), 1--23.
+\href{https://doi.org/10.1007/s00440-020-00964-z}{DOI}.
+\end{thebibliography}
+\end{document}
+

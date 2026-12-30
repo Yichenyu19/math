@@ -1,0 +1,925 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\DeclareMathOperator{\diag}{diag}
+\title[Strong reinforcement in simultaneous urns]{A sharp strong-reinforcement threshold and the large-exponent limit set of simultaneous competing-subset urns}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60K35, 60J10, 37C10, 90C27}
+\keywords{Reinforced urn, graph interaction, stochastic approximation, Kurdyka--\L{}ojasiewicz inequality, stable equilibria}
+\begin{document}
+\begin{abstract}
+We consider the graph-interacting urn of Bena\"im, Benjamini, Chen and Lima in which every edge independently selects one of its endpoints in the same round, with selection probabilities proportional to the current counts raised to a power $\alpha>1$. We prove almost-sure point convergence and exclusion of all linearly unstable equilibria, without an isolation hypothesis. In particular the limit lies almost surely on the simplex boundary for every finite connected graph with at least two vertices when $\alpha\geq 2$. This answers the large-exponent assertion in their Problem 11.1, and the threshold is optimal uniformly over graphs. For a general fixed finite family of competing subsets with positive weights, we classify all possible limits for sufficiently large $\alpha$: there is exactly one strictly stable equilibrium per assignment whose winner in each subset has strictly higher accumulated assignment weight than every competitor. Equilibria approach these discrete scores exponentially in $\alpha$, and each occurs with positive probability. The same classification applies to the single-subset random-selection model. The optimal universal threshold for families with all subset sizes at least $r\geq 2$ is $r/(r-1)$.
+\end{abstract}
+\maketitle
+
+\section{Models and results}
+
+In the graph-interacting urn of Bena\"im, Benjamini, Chen and Lima
+\cite{BBCL}, a ball is added on behalf of every edge at each discrete
+time. The edge samples its endpoint using the counts before the round.
+Their Problem~11.1 (Section~11, p.~632 of the published paper) asks
+about the limiting proportions for all finite connected graphs and
+exponents. For strong reinforcement it specifically proposes that the
+limit exists and is on the boundary almost surely once $\alpha$ is
+sufficiently large, with a graph-dependent threshold. We establish a
+sharp graph-independent threshold and give a finite combinatorial
+description considerably more precise than boundary concentration
+for each fixed graph at large exponents.
+
+We work with the following common notation. Take a finite set of
+colours $V=[d]$ and a nonempty family $\cA$ of nonempty subsets of
+$V$, with $p_A>0$ for $A\in\cA$ and $\sum_{A\in\cA}p_A=1$. All
+initial counts $B_i(0)$ are positive integers. Write
+\[
+ \Delta=\{x\in[0,\infty)^d:\textstyle\sum_i x_i=1\},\qquad
+ \Delta_*=\{x\in\Delta:\textstyle\sum_{i\in A}x_i>0\quad(A\in\cA)\}.
+\]
+For $\alpha>1$ and $x\in\Delta_*$ define
+\[
+ q_{iA}(x)=\frac{\mathbf 1_{\{i\in A\}}x_i^\alpha}
+                         {\sum_{j\in A}x_j^\alpha},\qquad
+ h_i(x)=\sum_Ap_A q_{iA}(x),\qquad F(x)=h(x)-x.
+\]
+There are two sampling mechanisms.
+\begin{enumerate}
+\item {\it Simultaneous competitions.} Fix positive integers
+$m_A$. Set $M=\sum_A m_A$ and $p_A=m_A/M$. Each round consists of $m_A$
+independent samples from each $A$, with probabilities $q_{iA}(x)$,
+all mutually independent conditionally on the past. All $M$ counts
+are incremented simultaneously, using the proportions $x$ at the
+start of the round. The graph model of \cite{BBCL} is $A=\{i,j\}$
+for the edges of a finite simple graph and $m_A=1$.
+\item {\it Single-subset competitions (WARM).} Choose a single $A$
+independently of the past with probabilities $p_A$, then sample $i$
+from $A$ by $q_{iA}(x)$ and add one ball. Here the $p_A$ may be
+arbitrary positive reals.
+\end{enumerate}
+The models share the field $F$ but not the one-round law. In the
+usual WARM on a graph \cite{HHKR}, the colours are {\it edges} and
+the competing subsets are the families of incident edges at vertices.
+This is not the simultaneous graph urn with colours the vertices.
+
+An equilibrium means $v\in\Delta_*$ with $F(v)=0$. The formula for
+$F$ extends to a $C^1$ field near every such point by replacing the
+powers with absolute powers when necessary. A linearly unstable
+equilibrium has a Jacobian with a positive-real-part eigenvalue;
+strict linear stability means that all eigenvalues have negative real
+parts. Equilibria which are not linearly unstable may be critical.
+As proved below the eigenvalues at equilibria are real, and the
+spectrum is the union of the radial eigenvalue $-1$ and the
+spectrum on the tangent of the simplex.
+
+\begin{theorem}\label{Tconv}
+For either model and every $\alpha>1$, the proportions
+$x(n)=B(n)/\sum_i B_i(n)$ converge almost surely to an equilibrium
+which is not linearly unstable. Moreover each colour with zero
+limiting proportion receives only finitely many balls almost surely.
+\end{theorem}
+The single-subset conclusion, including convergence and instability
+exclusion, is already contained in the work of Hirsch, Holmes and
+Kleptsyn \cite[Theorem~1 and Section~5]{HHK}. We give a proof that
+also covers the synchronous law, for which conditional noise can be
+singular on the full simplex tangent after deleting extinct colours.
+
+\begin{theorem}\label{Tthreshold}
+Suppose $d\geq 2$, and $|A|\geq r$ for every $A\in\cA$, where $r\geq2$
+is an integer. In either sampling model, for
+$\alpha\geq r/(r-1)$ the limit lies almost surely in $\partial\Delta$.
+This threshold is sharp: for every $1<\alpha<r/(r-1)$, some
+such family has a fully positive equilibrium attained with positive
+probability from any positive initial counts.
+\end{theorem}
+\begin{corollary}\label{Cgraph}
+For the simultaneous urn on any finite connected graph with at least
+two vertices and every $\alpha\geq2$, the limit exists and almost
+surely has a zero coordinate. For each $1<\alpha<2$ there is a complete
+graph on which convergence to the uniform positive vector has
+positive probability.
+\end{corollary}
+
+To describe the exact list of values at large $\alpha$, call a map
+$a$ assigning $a(A)\in A$ to each $A\in\cA$ an assignment. Its
+score vector is
+\[
+   s_i(a)=\sum_{\{A:a(A)=i\}}p_A.
+\]
+It is {\it strict} if
+\begin{equation}\label{strict}
+ s_{a(A)}(a)>s_j(a)\quad
+ (A\in\cA,\ j\in A\setminus\{a(A)\}).
+\end{equation}
+The graph model expresses this as an orientation of every edge
+toward a vertex whose indegree is strictly larger than that of the
+other endpoint.
+
+\begin{theorem}\label{Tlarge}
+Fix $(V,\cA,p)$. There exist $\alpha_0>1$, $C<\infty$ and
+$\rho\in(0,1)$, depending only on these data, such that for every
+$\alpha\geq\alpha_0$ the set of equilibria that are not linearly
+unstable is in bijection with the strict assignments. More precisely,
+for each strict assignment $a$ there is exactly one such equilibrium
+$v_a(\alpha)$ in a fixed small neighbourhood of $s(a)$, it is
+strictly linearly stable, and
+\[
+   \norm{v_a(\alpha)-s(a)}_\infty\leq C\rho^\alpha,\qquad
+   \{i:v_{a,i}(\alpha)>0\}=\{i:s_i(a)>0\}.
+\]
+There are no other equilibria that are not linearly unstable.
+For either of the specified sampling laws the random limit takes
+precisely these finitely many values, each with positive probability
+from arbitrary positive initial counts.
+\end{theorem}
+At least one strict assignment always exists. If the weights are
+rational, the list of strict assignments and a sufficient
+large-exponent threshold can be determined effectively. For each
+computable exponent in the guaranteed regime the complete finite
+law is computable in the sense of approximating its atom locations
+and probabilities to arbitrary prescribed accuracy
+(Section~\ref{SecEffective}). This does not provide a closed
+formula for the probabilities, nor assert their convergence as
+$\alpha\to\infty$.
+
+\section{Convergence even at the simplex boundary}
+
+Let $\cF_n$ be the history through round $n$, and $Y_{n+1}$ the
+vector of newly added proportions in round $n+1$ (one categorical
+vector in the WARM). Put $b=\sum_i B_i(0)/M$, taking $M=1$ in the WARM.
+Then
+\begin{equation}\label{SA}
+\begin{aligned}
+ x(n+1)-x(n)&=\gamma_n(Y_{n+1}-x(n)),\\
+ \gamma_n&=(b+n+1)^{-1},\quad
+ \E[Y_{n+1}\mid\cF_n]=h(x(n)).
+\end{aligned}
+\end{equation}
+Here $Y_{n+1}\in\Delta$. The mass in any $A$ is at least the number
+of balls added on behalf of $A$, divided by the total number of balls.
+In the simultaneous case this gives a deterministic lower bound
+asymptotic to $p_A$; in the WARM the strong law for the chosen subsets
+gives the same eventual lower bound. Almost surely, for all
+sufficiently large $n$,
+\begin{equation}\label{safe}
+ x_i(n)\geq c_0/(n+1),\qquad
+ \sum_{i\in A}x_i(n)\geq p_A/2\quad (A\in\cA).
+\end{equation}
+The first inequality follows from the initial counts alone. On this
+compact safe region there is a constant $C$ such that
+$h_i(x)\leq C x_i^\alpha$, since every denominator in $h$ is bounded
+away from zero.
+
+\begin{lemma}\label{Lsqrt}
+Almost surely $x(n)$ converges to an equilibrium in $\Delta_*$.
+\end{lemma}
+\begin{proof}
+Put $y_i(n)=\sqrt{x_i(n)}$. On the open subset of $\R^d$ where
+each indicated logarithm has positive argument define
+\[
+ \cL(y)=-\sum_i y_i^2+
+  \frac{1}{\alpha}\sum_A p_A\log\Big(\sum_{j\in A}|y_j|^{2\alpha}\Big).
+\]
+It is $C^2$ for every real $\alpha>1$, and is definable in the
+o-minimal structure $\R_{\exp}$ \cite{Wilkie}. In particular no
+rationality assumption on $\alpha$ is needed. Along positive $y$,
+\[
+ \partial_i\cL(y)=2F_i(y^2)/y_i.
+\]
+For the next estimates we work from any deterministic starting index
+$N$ until the first failure of the subset mass inequalities in
+\eqref{safe}; the countable union of events on which there is no
+failure from $N$ onwards has probability one. Constants here may
+depend on the fixed model.
+
+Since $x_i(n+1)\geq(1-\gamma_n)x_i(n)$, the square-root Taylor
+remainder on the update segment has absolute conditional mean
+bounded by
+\[
+ C\gamma_n^2\frac{x_i(n)^2+h_i(x(n))}{x_i(n)^{3/2}}.
+\]
+Indeed $0\leq Y_i\leq1$ gives $\E[Y_i^2\mid\cF_n]\leq h_i(x(n))$.
+Using \eqref{safe}, this remainder is
+$O(n^{-\min(2,\alpha+1/2)})$. Also the square of the
+increment in $y_i$ has conditional mean at most
+\[
+ C\gamma_n^2\big(x_i(n)+h_i(x(n))/x_i(n)\big)
+ \leq C'\gamma_n^2.
+\]
+Consequently there are martingale differences $\xi_{n+1}$ and
+predictable errors $b_n$ with
+\begin{equation}\label{SAsqrt}
+ y(n+1)-y(n)=\tfrac14\gamma_n\nabla\cL(y(n))+\xi_{n+1}+b_n,
+ \quad
+ \begin{cases}
+ \E[\norm{\xi_{n+1}}^2\mid\cF_n]\leq C\gamma_n^2,\\
+ \norm{b_n}\leq Cn^{-\min(2,\alpha+1/2)}
+ \end{cases}
+\end{equation}
+on the stopped segment. For the martingale estimates set increments
+to zero after the first failure of safety. The resulting martingale
+has convergent tails
+$R_n=\sum_{k\geq n}\xi_{k+1}$ with
+$\norm{R_n}=O(n^{-\beta})$ almost surely for any fixed $0<\beta<1/2$.
+Indeed the conditional second moment bounds give tail second
+moment $O(1/n)$ and the dyadic maximal inequality followed by
+Borel--Cantelli gives this almost-sure estimate, uniformly between
+consecutive dyadic indices.
+
+Fix a path with eventual safety and this tail estimate.
+Set $z_n=y(n)+R_n$ for large $n$. The $z_n$ remain in a compact
+neighbourhood where the logarithms are defined and the Hessian is
+bounded. On this path \eqref{SAsqrt} becomes
+\[
+ z_{n+1}-z_n=\gamma_n\big(\tfrac14\nabla\cL(z_n)+e_n\big),
+ \qquad \norm{e_n}=O(n^{-\beta}).
+\]
+Here we used $R_n-R_{n+1}=\xi_{n+1}$ and the bounded Hessian,
+and $\min(2,\alpha+1/2)-1>1/2$. Let $s_n=n^{-\beta}$ for $n\geq1$.
+For a sufficiently large (path-dependent) constant $K>0$ define
+$W(z,s)=\cL(z)-Ks^2$ and $w_n=(z_n,s_n)$.
+Since $s_n-s_{n+1}$ is bounded above and below by positive
+multiples of $\gamma_n s_n$, Taylor's formula and the estimate
+$|\ip{\nabla\cL(z_n)}{e_n}|\leq
+ \norm{\nabla\cL(z_n)}^2/16+C s_n^2$
+give, for all sufficiently large $n$,
+\begin{align}
+ W(w_{n+1})-W(w_n)&\geq c\gamma_n
+       \big(\norm{\nabla\cL(z_n)}^2+s_n^2\big),\label{ascent}\\
+ \norm{w_{n+1}-w_n}&\leq C\gamma_n
+       \big(\norm{\nabla\cL(z_n)}+s_n\big).\label{step}
+\end{align}
+The second-order term in the first estimate is bounded by
+\[
+ C\gamma_n^2 \big(\norm{\nabla\cL(z_n)}^2+s_n^2\big).
+\]
+The gain from $K(s_n^2-s_{n+1}^2)$ absorbs the remaining
+$O(\gamma_n s_n^2)$ error. Constants in these pathwise inequalities
+are independent of $n$.
+
+The bounded increasing sequence $W(w_n)$ has a finite limit $W_*$,
+with $W(w_n)<W_*$ eventually by \eqref{ascent}.
+The definable gradient inequality of Kurdyka
+\cite[Theorem~1]{Kurdyka} applied to the positive function
+$W_*-W$ on a bounded safe open subdomain yields, for all large $n$,
+\[
+ \varphi'(W_*-W(w_n))\,\norm{\nabla W(w_n)}\geq1,
+\]
+where $\varphi$ is continuous at zero, $\varphi(0)=0$,
+and is $C^1$ with positive derivative on a small positive interval.
+It can be taken concave there: the derivative of the definable
+desingularizing function is eventually monotone, and if it is
+increasing one can replace the function by a linear majorant in
+derivative. The domain used here can contain all sufficiently late
+$w_n$ with $W<W_*$, for example by restricting the variables to a
+large bounded box and all logarithm arguments to uniformly positive
+values. As $\norm{\nabla W(w_n)}$ is comparable to
+$\norm{\nabla\cL(z_n)}+s_n$, \eqref{ascent}--\eqref{step} and
+concavity imply
+\[
+ \varphi(W_*-W(w_n))-\varphi(W_*-W(w_{n+1}))
+ \ \geq\ c'\norm{w_{n+1}-w_n}.
+\]
+Summing proves finite length of $(w_n)$ along this path.
+It follows that $z_n$, and hence $y(n)$, converge. The limit $y$
+satisfies $\nabla\cL(y)=0$: otherwise \eqref{ascent} contradicts
+$\sum_n\gamma_n=\infty$. Since $x=y^2$ satisfies the safety
+bounds, and $F_i(x)=y_i\partial_i\cL(y)/2$ (also at zero), $x$ is
+an equilibrium in $\Delta_*$.
+\end{proof}
+
+\begin{lemma}\label{Lextinct}
+On the event $x_i(n)\to0$, $B_i(n)$ has a finite limit almost surely.
+\end{lemma}
+\begin{proof}
+Choose $0<\epsilon<1-1/\alpha$. On the safe region and for $x_i$
+sufficiently small, the conditional increment of $B_i$ satisfies
+\[
+ \E[B_i(n+1)-B_i(n)\mid\cF_n]
+ \leq MC x_i(n)^\alpha \leq \frac{\epsilon B_i(n)}{n+b}.
+\]
+Work from a deterministic index $N$ until the first failure of
+safety or of this smallness condition. Dividing the stopped count
+by the product of $1+\epsilon/(k+b)$ over pre-stop indices gives
+a nonnegative supermartingale. The product is $O(n^\epsilon)$.
+On each event of no failure from $N$ onwards, supermartingale
+convergence gives $B_i(n)=O(n^\epsilon)$ almost surely. Such events
+cover the event of a zero limit up to a null set. There the
+conditional probability of any increment is at most
+$MC x_i(n)^\alpha=O(n^{-\alpha(1-\epsilon)})$. This upper bound is
+summable, with a random finite constant allowed. Conditional
+Borel--Cantelli proves the claim.
+\end{proof}
+
+\section{Exclusion of all linearly unstable equilibria}
+
+We detail the local stochastic argument to avoid an issue with
+uncountably many equilibria: excluding convergence to each single
+fixed point is not by itself sufficient. The following form of the
+centre-stable escape argument uses bounded noise with local
+nondegenerate covariance. It is in the tradition of
+\cite[Section~9]{Benaim}; see also
+\cite[Theorem~4.3]{BenaimStrict} for an earlier general repulsiveness
+result. We include the stopped-process proof to make the
+covariance and countable-cover requirements explicit.
+
+\begin{lemma}\label{Lescape}
+Let $(X_n)$ be a stochastic approximation in an open subset of a
+finite-dimensional affine space with increments
+$\gamma_n(G(X_n)+\zeta_{n+1})$, where $\gamma_n=(b+n+1)^{-1}$,
+$\E[\zeta_{n+1}\mid\cF_n]=0$. Suppose $G$ is $C^2$,
+the noise is bounded, and its conditional covariance is uniformly
+positive definite on each sufficiently small closed interior
+neighbourhood of the equilibria under consideration.
+At every equilibrium under consideration suppose the linearization
+is diagonalizable over $\R$ with at least one positive eigenvalue.
+Then the event of convergence to any such equilibrium has
+probability zero.
+\end{lemma}
+\begin{proof}
+Fix one of these equilibria. By the local $C^2$ centre-stable
+manifold theorem \cite{HPS}, after diagonalizing the linear part
+and subtracting the centre-stable graph from the expanding
+coordinates, there is a $C^2$ coordinate chart with expanding
+coordinate $u$. Write $g(X)=Du(X)G(X)$. Local invariance of the
+graph gives $g=0$ on $u=0$. At the central equilibrium the derivative
+of $g$ in the $u$ directions is a diagonal matrix with strictly
+positive entries. Shrinking to a relatively compact chart $U$,
+the fundamental theorem of calculus in the $u$ variables gives
+\[
+ \ip{u}{g(X)}\geq c\norm{u}^2,\qquad X\in U.
+\]
+Every equilibrium in $U$ therefore has $u=0$. We shrink $U$ further
+below as needed, retaining a larger chart in which the first exit
+step from $U$ can still be evaluated for large $n$.
+
+Taylor expansion in this larger chart gives, before first exit,
+\[
+ u_{n+1}-u_n=\gamma_n(g(X_n)+\eta_{n+1})+\mathcal R_{n+1},
+ \qquad \norm{\mathcal R_{n+1}}\leq C\gamma_n^2,
+\]
+where $\eta_{n+1}=Du(X_n)\zeta_{n+1}$ is a bounded martingale
+difference. The rank of $Du$ and the covariance assumption give
+$\E[\norm{\eta_{n+1}}^2\mid\cF_n]\geq c_0>0$ uniformly on $U$.
+Set $S_n=\norm{u_n}$. The triangle inequality, conditional Jensen
+inequality, and $\ip{u}{g}\geq0$ yield
+\[
+ |S_{n+1}-S_n|\leq C\gamma_n,\qquad
+ \E[S_{n+1}-S_n\mid\cF_n]\geq-C\gamma_n^2.
+\]
+For the square of $S$, expand the last displayed vector update:
+the first-order expected term is $2\gamma_n\ip{u_n}{g(X_n)}$,
+and the squared leading increment has conditional mean at least
+$c_0\gamma_n^2$. The remainder contributes at worst
+$-C\norm{u_n}\gamma_n^2-O(\gamma_n^3)$. Taking $U$ small and
+$n$ large ensures the simultaneous estimates
+\begin{equation}\label{escapeineq}
+ \E[S_{n+1}^2-S_n^2\mid\cF_n]\geq c_1\gamma_n^2,\qquad
+ \E[S_{n+1}-S_n\mid\cF_n]\geq-C\gamma_n^2 .
+\end{equation}
+
+We now obtain a uniform conditional positive probability of
+either leaving $U$ or not having $S_m\to0$ while remaining in $U$.
+At a large initial index $n$ with $X_n\in U$, choose a small fixed
+$a>0$. If $S_n<a/\sqrt n$, stop at the first $T\geq n$ for which
+$X_T\notin U$ or $S_T\geq a/\sqrt n$. By the bounded increments,
+$S_{k\wedge T}\leq a/\sqrt n+C/n$. Iterating the square drift in
+\eqref{escapeineq} gives
+\[
+ (a/\sqrt n+C/n)^2\geq
+ c_1\sum_{j=n}^{k-1}\gamma_j^2\PP(T>j\mid\cF_n).
+\]
+Letting $k\to\infty$ and using $\sum_{j\geq n}\gamma_j^2\asymp1/n$
+shows $\PP(T=\infty\mid\cF_n)\leq1/2$ for $a$ sufficiently small
+and all sufficiently large $n$. If the initial $S_n$ already
+exceeds the barrier, take $T=n$. Exits are already successful
+for the desired alternative.
+
+Suppose the barrier is reached at $T=t$ in $U$. Then
+$S_t\geq a/\sqrt n\geq a/\sqrt t$.
+Freeze the scalar process at its next exit from $U$.
+By the second part of \eqref{escapeineq} its Doob decomposition,
+starting at $t$, has the form
+\[
+ S_k\geq S_t+M_k-C'/t,\qquad k\geq t,
+\]
+where $M_t=0$ and $\E[M_k^2\mid\cF_t]\leq C''/t$ uniformly in $k$,
+by the increment bound. For a real square-integrable martingale
+with conditional variance bound $V$, the probability of ever
+crossing below $-b_1$ is at most $V/(V+b_1^2)$: stop at the first
+crossing, apply the one-sided second moment inequality to the
+bounded-time stopped martingales, and take the time horizon to
+infinity. With $b_1=a/(4\sqrt t)$ and $V=C''/t$, there is a fixed
+positive conditional probability of no such crossing, independent
+of $t$. As $C'/t\leq a/(4\sqrt t)$ for large $t$, on this event
+either an exit occurs or $S_k\geq a/(2\sqrt t)$ for all later $k$.
+Combining both stages proves the claimed uniform probability
+bound, using conditioning at the stopping time in the second stage.
+
+For any fixed $N$ the event that the process stays in $U$ from
+$N$ onward and that $S_k\to0$ is thus null, by convergence of
+conditional probabilities to its indicator as $n\to\infty$.
+If the process converges to any equilibrium lying in $U$, it
+eventually stays there and necessarily has $S_k\to0$. The
+neighbourhoods just constructed cover all equilibria under
+consideration; second countability supplies a countable subcover.
+This proves the lemma without an isolation assumption.
+\end{proof}
+
+We next check the hypotheses for the urns, including the boundary
+where the original covariance can vanish. At an equilibrium $v$,
+write $S=\{i:v_i>0\}$. The Jacobian entries on this support are
+\begin{align}
+ J_{ii}&=-1+\frac{\alpha}{v_i}\sum_A p_Aq_{iA}(v)(1-q_{iA}(v)),
+   \label{Jdiag}\\
+ J_{ij}&=-\frac{\alpha}{v_j}\sum_Ap_Aq_{iA}(v)q_{jA}(v)
+ \quad (i\ne j).\label{Joff}
+\end{align}
+The remaining coordinates give a separate $-I$ block, because the
+derivatives of $x_i^\alpha$ at zero are zero for $\alpha>1$.
+With $D=\diag(\sqrt{v_i}:i\in S)$, $D^{-1}J_{SS}D$ is symmetric.
+Homogeneity of $h$ and $\sum_i h_i=1$ give $Jv=-v$ and
+$\boldsymbol 1^T J=-\boldsymbol 1^T$. Thus all eigenvalues are
+real, there is a direct sum decomposition into the radial direction
+and the simplex tangent, and any positive eigenvalue belongs to
+the tangent. If $v$ is not linearly unstable all diagonal entries
+on its support must be nonpositive, since the similar symmetric
+matrix is negative semidefinite.
+
+By Lemmas~\ref{Lsqrt} and \ref{Lextinct}, almost surely the limiting
+support $S$ meets every $A$ and from some finite random time no
+ball is added to a colour in $V\setminus S$. For a fixed $S$ and
+a fixed deterministic time $N$ construct the process from time
+$N$ by coupling the choices as follows. For a selected subset $A$
+first sample whether the winner is in $A\cap S$, using the
+probability prescribed by the full counts. Independently sample
+an inside winner with the probabilities restricted to $A\cap S$;
+if the first decision is inside, use that winner. Otherwise
+sample outside with the appropriate restricted probabilities.
+The same independent inside-choice random variables, starting
+from the counts in $S$ at time $N$, generate the reduced process
+that always uses $A\cap S$. They use the same subset choices in
+the single-subset case, and the same multiplicities in the
+simultaneous case. On the event of no outside choices from $N$
+onwards the reduced counts agree exactly with the original inside
+counts. We do not condition the reduced process on this event:
+any null event for the reduced process is still null when
+intersected with agreement. The possible initial count vectors
+at time $N$ are countable. This coupling permits the use of
+interior exclusion results for the reduced law.
+
+For the reduced single-subset law a categorical outcome has
+positive probabilities for every surviving colour at a positive
+equilibrium (each must occur in some subset). The variance in
+any nonzero simplex-tangent direction is strictly positive.
+It is uniformly positive on the tangent unit sphere in a small
+compact interior neighbourhood. The field there is smooth and
+Lemma~\ref{Lescape} applies.
+
+For the reduced simultaneous law the noise may be singular on the
+whole simplex tangent. Form a graph on $S$ by joining two distinct
+colours if some reduced subset contains them both. Every reduced
+subset lies in one connected component $C$ of this graph. Write
+$M_C$ for the total multiplicity of subsets in $C$ and
+$P_C=M_C/M$. On the event under consideration every component
+has $M_C>0$, since otherwise no positive limiting coordinate is
+possible there. Its total counts grow deterministically at rate
+$M_C$ per round. Its internally normalized proportions evolve
+as a simultaneous process with weights $m_A/M_C$ for its subsets.
+For any tangent direction $z\in\R^C$ the conditional variance
+of its projected normalized increment before multiplication by
+the step size is
+\[
+ \frac{1}{M_C^2}\sum_{\{A:A\cap S\subset C\}}
+    m_A\operatorname{Var}(z_{I_A}),
+\]
+where $I_A$ is the restricted draw in $A\cap S$.
+Each term vanishes exactly when $z$ is constant on this subset
+at an interior point. Connectedness makes the whole sum positive
+on the nonzero tangent vectors, and compact interior
+neighbourhoods give the uniform bound. One-colour components
+have no tangent directions.
+
+For precision about eigenvalues, on the relative interior of
+the support face write $x_i=t_C u_i$ for $i\in C$ with
+$\sum_{i\in C}u_i=1$. Homogeneity within a component yields
+the deterministic equations
+\[
+ \dot t_C=P_C-t_C,\qquad
+ \dot u_i=(P_C/t_C)(h_{C,i}(u)-u_i),
+\]
+where $h_C$ is the normalized component map. At equilibrium
+$t_C=P_C$ and $h_C(u)=u$. The linearization in these coordinates
+is the direct sum of $-I$ in component masses and the component
+tangent linearizations, because the factor $P_C/t_C$ multiplies
+a vanishing field at equilibrium. A positive eigenvalue must
+therefore occur in an interior component, where
+Lemma~\ref{Lescape} excludes convergence. The countable union over
+$N$ and the finite sets $S$ completes the instability exclusion
+and proves Theorem~\ref{Tconv}.
+
+\section{A universal threshold including its endpoint}
+
+Assume that each subset has size at least $r\geq2$. If a fully
+positive equilibrium $v$ exists, every colour must belong to
+some subset. Choose a colour $i$ minimizing $v_i$.
+For each $A$ containing $i$, one has $q_{iA}(v)\leq1/r$.
+The equilibrium identity $v_i=\sum_Ap_Aq_{iA}(v)$ in
+\eqref{Jdiag} gives
+\[
+ J_{ii}\geq -1+\alpha(1-1/r).
+\]
+If $\alpha>r/(r-1)$ this is positive, hence $J$ has a positive
+eigenvalue by symmetric similarity. At $\alpha=r/(r-1)$,
+if the inequality is strict the same conclusion holds; if
+$J_{ii}=0$, some off-diagonal entry of its row in the similar
+symmetric matrix is strictly negative, since $i$ occurs in a
+subset with another positive colour. A real symmetric negative
+semidefinite matrix with a zero diagonal entry must have its
+whole corresponding row zero, by its $2\times2$ principal
+minors. This contradiction also gives a positive eigenvalue.
+Theorem~\ref{Tconv} proves the asserted boundary concentration,
+including the endpoint.
+
+For sharpness let $\cA$ consist of all $r$-subsets of $[d]$ with
+equal weights, where $d\geq r$. The uniform vector $v$ is an
+equilibrium by symmetry. By \eqref{Jdiag},
+$J_{ii}=-1+\alpha(r-1)/r$. The other entries in each row are
+equal and the row sum is $-1$ (homogeneity at the uniform vector);
+thus the tangent eigenvalue is
+\[
+ -1+\frac{\alpha(r-1)d}{r(d-1)}.
+\]
+It is negative if $\alpha<r(d-1)/(d(r-1))$. For any
+$1<\alpha<r/(r-1)$ choose $d$ sufficiently large that this holds.
+The uniform point is then strictly stable, with a symmetric
+negative definite tangent linearization.
+
+Here and later we use the following simple stochastic attraction
+criterion. Suppose an equilibrium $v$ has a relative Euclidean ball
+of radius $R>0$ in $\Delta_*$ on which
+\begin{equation}\label{radial}
+ \ip{x-v}{F(x)}\leq-\lambda\norm{x-v}^2,\qquad \lambda>0.
+\end{equation}
+If $x(N)$ is within $R/4$ of $v$ at a sufficiently large
+deterministic time $N$, stop at the first exit from the ball.
+Expansion of the squared distance using \eqref{SA} gives its
+conditional drift before exit at most
+$-2\lambda\gamma_n\norm{x(n)-v}^2+C\gamma_n^2$, with deterministic
+$C$ since $Y_{n+1}$ lies in $\Delta$. Summing to the stopped time
+and taking limits bounds the conditional exit probability by
+\begin{equation}\label{exitbound}
+ \frac{\norm{x(N)-v}^2+C\sum_{n\geq N}\gamma_n^2}{R^2}.
+\end{equation}
+On no exit the almost-supermartingale convergence theorem
+\cite{RS} implies that the squared distance has a limit and
+$\sum_{n\geq N}\gamma_n\norm{x(n)-v}^2<\infty$; since the
+steps sum to infinity, the limit is zero. Thus the conditional
+probability of convergence is positive.
+
+For the uniform point \eqref{radial} holds locally by the
+negative symmetric tangent linearization. In the simultaneous
+model prescribe in successive rounds each subset's winners in
+cyclic order through its elements, with every copy of a subset
+using that order. At arbitrarily late multiples of $r$ the
+counts divided by their total are arbitrarily near the uniform
+point by symmetry. For the WARM prescribe a finite repeated
+block choosing every $r$-subset with each of its $r$ winners
+once. Every prescribed finite path has strictly positive
+probability from arbitrary positive counts. Taking the path
+long enough permits application of \eqref{exitbound}.
+This proves sharpness and completes Theorem~\ref{Tthreshold}.
+For $r=2$ the family is precisely a complete graph and this
+establishes Corollary~\ref{Cgraph}.
+
+\section{Exact classification for sufficiently large exponents}
+
+We start with observations related to the champion and
+$p$-ordered equilibrium results of Holmes and Kleptsyn
+\cite[Theorem~4]{HK}. We will need a stronger quantitative
+description uniformly over all equilibria that are not linearly
+unstable, followed by the construction of the equilibrium for
+every admissible score.
+
+First, strict assignments are nonempty: choose an assignment
+maximizing $\sum_i s_i(a)^2$ over the finite set of all
+assignments. If a subset $A$ is assigned to $i$ but $j\in A$
+is distinct and $s_j\geq s_i$, changing that assignment alone to
+$j$ increases the squared sum by
+$2p_A(s_j-s_i)+2p_A^2>0$. This is impossible.
+
+Let $p_*=\min_A p_A$ and let $v$ be any equilibrium that is not
+linearly unstable. From \eqref{Jdiag}, for every $i,A$,
+\[
+ q_{iA}(v)(1-q_{iA}(v))\leq \frac{1}{\alpha p_*}.
+\]
+For $v_i>0$ this follows from $J_{ii}\leq0$ and $v_i\leq1$;
+it also holds when $v_i=0$. Set $\epsilon=2/(\alpha p_*)$.
+Each probability is at most $\epsilon$ or at least
+$1-\epsilon$. For large $\alpha$ with $d\epsilon<1$ and
+$\epsilon<1/2$, exactly one winner $a(A)$ in each subset has
+probability at least $1-\epsilon$. This winner is the unique
+largest coordinate within its subset. The equilibrium relation
+therefore gives
+\begin{equation}\label{prec}
+ \norm{v-s(a)}_\infty\leq\epsilon.
+\end{equation}
+If $s_i(a)=0$ but $v_i>0$, every corresponding $q_{iA}$ is at
+most $\epsilon$, so that
+\[
+ J_{ii}\geq -1+\frac{\alpha(1-\epsilon)}{v_i}
+                   \sum_A p_Aq_{iA}=-1+\alpha(1-\epsilon)>0
+\]
+for large $\alpha$, a contradiction. Conversely, positive
+scores are at least $p_*$, so by \eqref{prec} they give
+positive $v_i$. The supports agree.
+
+All scores belong to a fixed finite set of possible subset sums
+of the weights. Denote its minimum positive gap by $g_*>0$.
+If a winner $i=a(A)$ and a loser $j\in A$ satisfied
+$s_i<s_j$, choosing $2\epsilon<g_*$ would contradict $v_i>v_j$.
+Suppose instead $s_i=s_j$. The common score is at least $p_*$,
+and for $\epsilon<p_*/2$ we have
+\[
+ \frac{v_i}{v_j}\leq\frac{s_i+\epsilon}{s_i-\epsilon}
+                   \leq1+4\epsilon/p_* .
+\]
+But then
+\[
+ \frac{1-\epsilon}{\epsilon}
+ \leq\frac{q_{iA}(v)}{q_{jA}(v)}
+ =\Big(\frac{v_i}{v_j}\Big)^\alpha
+ \leq \exp(8/p_*^2),
+\]
+which is impossible for all sufficiently large $\alpha$.
+Thus the assignment necessarily satisfies \eqref{strict}.
+
+Conversely, fix any strict assignment and abbreviate its score by
+$s$. For a small fixed $\delta>0$ take the closed convex set
+\[
+ Q_s=\{x\in\Delta:\norm{x-s}_\infty\leq\delta\}.
+\]
+Define $\delta$ small enough that all the winners remain bounded
+away from zero in $Q_s$ and that the ratio of every competitor
+to its winning coordinate in each subset is at most $\rho_s<1$
+throughout $Q_s$. Such a choice exists by strictness. In
+particular $Q_s\subset\Delta_*$. For every $x\in Q_s$,
+\[
+ 1-q_{a(A),A}(x)\leq(d-1)\rho_s^\alpha,\qquad
+ q_{jA}(x)\leq\rho_s^\alpha\quad (j\ne a(A)),
+\]
+and hence $\norm{h(x)-s}_\infty\leq C_s\rho_s^\alpha$.
+
+We claim also $\norm{Dh(x)}\leq C_s'\alpha\rho_s^{\alpha-1}$
+on $Q_s$, for either the Euclidean or maximum norm operator
+norm. To see this, if $w=a(A)$ and $j\in A$ is a losing
+coordinate, differentiating any of the probabilities with respect
+to $x_j$ gives an absolute value at most
+$\alpha x_j^{\alpha-1}/x_w^\alpha$ up to a fixed numerical
+constant, bounded by $C\alpha\rho_s^{\alpha-1}$.
+This includes $x_j=0$ by continuous extension. Differentiating
+with respect to $x_w$ gives at most
+$C\alpha(1-q_{wA})/x_w$ for the winning probability and
+$C\alpha q_{iA}/x_w$ for losing ones. Both are bounded by
+$C'\alpha\rho_s^\alpha$. Terms absent from the subset are zero;
+for a singleton subset all derivatives vanish. Summing verifies
+the claim.
+
+For all sufficiently large $\alpha$, $h$ maps $Q_s$ into itself
+and is a contraction there with Euclidean Lipschitz constant
+less than $1/2$. There is a unique fixed point $v_a$ in $Q_s$.
+The face of $Q_s$ with all the zero-score coordinates identically
+zero is also invariant under $h$. Uniqueness gives that $v_a$
+belongs to this face. Conversely the positive scores remain
+positive by choice of $\delta$. The derivative bound makes
+$Dh(v_a)-I$ strictly linearly stable, and
+$\norm{v_a-s}_\infty\leq C_s\rho_s^\alpha$.
+The contraction estimate applies even when the ball is relative
+to the boundary face, since the derivative bound was proved on
+the entire simplex box.
+
+Different strict assignments give different scores, since the
+strict comparisons recover every winner from the score itself.
+There are finitely many, so all boxes can be chosen disjoint,
+and we can take the maximum of the finitely many required
+thresholds. By \eqref{prec}, every equilibrium that is not
+linearly unstable then lies in one of the boxes. This proves the
+deterministic bijection and the uniform exponential estimate.
+
+It remains to show that every candidate has positive mass in the
+random limit. The contraction in Euclidean norm implies
+\[
+ \ip{x-v_a}{h(x)-x}\leq-\tfrac12\norm{x-v_a}^2
+ \quad(x\in Q_s).
+\]
+Choose a relative ball about $v_a$ of radius, say, $\delta/4$,
+contained in $Q_s$ for sufficiently large $\alpha$.
+A finite prescribed path choosing only $a(A)$ in every copy
+of each simultaneously sampled subset makes $x(N)$ arbitrarily
+close to $s$ for arbitrarily large $N$. For the WARM prescribe
+a sequence of subsets with empirical frequencies arbitrarily
+close to the weights $p_A$, always selecting $a(A)$.
+Such sequences are possible by rational approximation of the
+finite probability vector. In either case the finite path has
+positive probability, and $\norm{v_a-s}_\infty$ tends
+exponentially to zero as $\alpha$ increases. Increase the common
+threshold if necessary so that these finite paths place
+$x(N)$ within one fourth of the chosen ball's radius of $v_a$,
+taking $N$ sufficiently large. The attraction estimate
+\eqref{exitbound} gives positive probability of convergence.
+By Theorem~\ref{Tconv} the list of candidates accounts for all
+limiting values almost surely. This completes Theorem~\ref{Tlarge}.
+
+\section{Effective finite law}\label{SecEffective}
+
+Suppose the weights are rational and $\alpha$ is a computable
+real in the guaranteed strict-score regime. The finite assignment
+enumeration and all strict comparisons \eqref{strict} are
+decidable by rational arithmetic. In the preceding proof the
+positive numbers $p_*$ and $g_*$ and the margins for the disjoint
+boxes can be chosen rationally. The displayed sufficient
+inequalities on $\epsilon=2/(\alpha p_*)$, the strict coordinate
+ratios, and the bounds $C_s'\alpha\rho_s^{\alpha-1}$ and
+$C_s\rho_s^\alpha$ give an effective sufficient threshold:
+one can require them beyond a computably large integer at which
+the exponential bounds are already decreasing. The constants
+in the derivative bounds are bounded explicitly using the
+positive lower bound on winning coordinates, the dimension and
+the finite family. Fixed point iteration of the contraction
+then computes every $v_a$ with geometric certified error.
+
+We give a stopping procedure for computing the atom weights;
+there is no claimed efficient running time. Choose small disjoint
+relative balls about the finitely many $v_a$, each inside its
+contraction box. Within each ball of radius $R_a$ the inward
+estimate \eqref{radial} holds. For a prescribed error $\eta>0$,
+take smaller inner radii $r_a\ll R_a$, and a large $N_0$, such
+that the bound \eqref{exitbound} from any point at distance
+$<r_a$ at time $N\geq N_0$ is at most $\eta$. The constants for
+the noise bound and tail-step sum are effective. By convergence
+to the finite list, the probability that $x(N)$ is outside the
+union of the inner balls tends to zero.
+
+For an effective implementation choose closed rational rectangular
+boxes whose interiors contain the corresponding $v_a$, all lying
+within distance $r_a$ of it; membership in those boxes is decidable
+by rational comparisons, even for points exactly on an edge of
+a box. The fixed point approximation supplies such boxes effectively.
+At each finite time only finitely many integer count
+configurations can occur, with rational proportion vectors.
+Transition probabilities for either process can be approximated
+to arbitrary accuracy using the computable weights and exponent,
+and all count configurations have positive initial counts in
+the denominators. Consequently the mass of each inner box
+and their union is computable to arbitrary accuracy at any
+finite $N$. Search through $N\geq N_0$ until the certified
+mass outside their union is less than $\eta$; convergence
+ensures the search terminates. If $P_a(N)$ is the mass in
+one such box, the conditional exit bound implies
+\[
+ (1-\eta)P_a(N)\leq\PP(x(\infty)=v_a)
+ \leq P_a(N)+\eta+
+          \eta\sum_{a'\ne a}P_{a'}(N).
+\]
+Thus the difference is at most $2\eta$, plus the chosen finite
+table approximation error. This proves computability of all
+atom weights for rational weights and computable $\alpha$ in
+the stated regime. For arbitrary real weights the classification
+in Theorem~\ref{Tlarge} is mathematical; even for computable
+nonrational weights, exact score comparisons need not be
+uniformly decidable.
+
+\section*{Relation to earlier work and scope}
+
+For $\alpha<1$ the graph result on convergence to a positive
+point is established in \cite{BBCL}. The linear case was treated
+in \cite{ChenLucas,Lima}. We only claim the strong-reinforcement
+large-exponent assertion of Problem~11.1 and the additional
+results stated above. The original paper's limit-set theorem
+applies much more generally but does not assert point convergence
+for all $\alpha>1$. Its proof of the star case, Remark~8.1,
+and Section~5 already establish useful partial results about
+boundary events and instability. Its Section~9.2 also introduces
+simultaneous hypergraph interactions in a linear variant.
+
+For ordinary random-subset WARM, \cite{HHKR} developed the
+common averaging field and equilibrium analysis. Generic
+convergence and noninstability were addressed in the subsequently
+withdrawn 2016 preprint \cite{BHH}; convergence and
+noninstability for all finite WARM parameters are proved in
+\cite[Theorem~1, Section~5]{HHK}. The latter proof uses a
+square-root coordinate transformation, stochastic-gradient
+convergence and removal of inactive colours. These facts are
+credited, rather than counted as new conclusions in the
+single-subset model. The point-convergence proof here treats
+the whole safe region and extends to simultaneous batches.
+The component argument in Section~3 explicitly resolves the
+potential covariance degeneracy for the synchronous law.
+
+For the deterministic shared field, \cite[Theorem~4]{HK} proves
+that every supported colour is a champion of some subset for
+$\alpha>2$, and that every equilibrium that is not linearly
+unstable is $p$-ordered at sufficiently large $\alpha$.
+Its Lemma~4 already implies the deterministic exclusion of
+fully interior equilibria that are not linearly unstable in
+the pair-subset setting for $\alpha>2$. Its proof uses
+near-deterministic subset probabilities. Earlier
+\cite[version 1, Corollary~3.1]{HHKRv1} gives the stability
+threshold of uniform subset equilibria. In this context our
+contribution is the inclusive sharp universal threshold for
+the actual stochastic laws, and the exact converse, uniqueness
+and exponential approximation of all large-exponent equilibria
+via the strict score comparisons. The old graph-WARM
+whisker-forest theorem \cite{HK} is not claimed here.
+In particular the paper does not classify the limit distributions
+for every intermediate $\alpha>1$, the positive attainability
+of all possible critical equilibria, or rates of convergence
+in the urn time $n$.
+
+\section*{AI-use declaration}
+Generative AI contributed substantially to the mathematical
+exploration and proof development, including the boundary
+square-root convergence proof, local stochastic instability
+exclusion, the covariance analysis of simultaneous draws, the
+sharp threshold, the large-exponent score classification, and
+the effective limit-law argument. AI also assisted with literature
+checks, proof auditing and preparation of this manuscript. The
+proof is an AI-assisted ordinary mathematical argument; neither
+independent human referee verification nor formal proof-assistant
+certification is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{Benaim}
+M.~Bena\"im, \emph{Dynamics of stochastic approximation algorithms},
+S\'eminaire de Probabilit\'es XXXIII, Lecture Notes in Math. 1709,
+Springer, 1999, pp. 1--68.
+\bibitem{BenaimStrict}
+M.~Bena\"im, \emph{On strict convergence of stochastic gradients},
+arXiv:1610.03278 (2016).
+\bibitem{BBCL}
+M.~Bena\"im, I.~Benjamini, J.~Chen and Y.~Lima,
+\emph{A generalized P\'olya's urn with graph based interactions},
+Random Structures Algorithms \textbf{46} (2015), 614--634.
+doi:10.1002/rsa.20523.
+\bibitem{BHH}
+A.~Basu and M.~Bena\"im,
+\emph{Generic behaviour of strongly reinforced P\'olya urns:
+convergence and stability}, arXiv:1606.04569v1 (2016),
+withdrawn in v2.
+\bibitem{ChenLucas}
+J.~Chen and C.~Lucas, \emph{A generalized P\'olya's urn with graph
+based interactions: convergence at linearity}, Electron. Commun. Probab.
+\textbf{19} (2014), no. 67, 1--13. doi:10.1214/ECP.v19-3094.
+\bibitem{HHK}
+C.~Hirsch, M.~Holmes and V.~Kleptsyn,
+\emph{Infinite WARM graphs III: strong reinforcement regime},
+Nonlinearity \textbf{36} (2023), 3013--3042.
+doi:10.1088/1361-6544/acc9a0.
+\bibitem{HPS}
+M.~W. Hirsch, C.~C. Pugh and M.~Shub, \emph{Invariant manifolds},
+Lecture Notes in Math. 583, Springer, 1977.
+\bibitem{HHKR}
+R.~van der Hofstad, M.~Holmes, A.~Kuznetsov and W.~Ruszel,
+\emph{Strongly reinforced P\'olya urns with graph-based competition},
+Ann. Appl. Probab. \textbf{26} (2016), 2494--2539.
+\bibitem{HHKRv1}
+R.~van der Hofstad, M.~Holmes, A.~Kuznetsov and W.~Ruszel,
+\emph{Strongly reinforced P\'olya urns with graph-based competition},
+arXiv:1406.0449v1 (2014).
+\bibitem{HK}
+M.~Holmes and V.~Kleptsyn, \emph{Proof of the WARM whisker
+conjecture for neuronal connections}, Chaos \textbf{27} (2017),
+043104. doi:10.1063/1.4978683.
+\bibitem{Kurdyka}
+K.~Kurdyka, \emph{On gradients of functions definable in o-minimal
+structures}, Ann. Inst. Fourier (Grenoble) \textbf{48} (1998),
+769--783. doi:10.5802/aif.1638.
+\bibitem{Lima}
+Y.~Lima, \emph{Graph-based P\'olya's urn: completion of the linear
+case}, Stoch. Dyn. \textbf{16} (2016), 1660007.
+\bibitem{RS}
+H.~Robbins and D.~Siegmund, \emph{A convergence theorem for
+nonnegative almost supermartingales and some applications},
+in Optimizing Methods in Statistics, Academic Press, 1971,
+pp. 233--257.
+\bibitem{Wilkie}
+A.~J. Wilkie, \emph{Model completeness results for expansions of
+the ordered field of real numbers by restricted Pfaffian functions
+and the exponential function}, J. Amer. Math. Soc. \textbf{9}
+(1996), 1051--1094.
+\end{thebibliography}
+\end{document}
