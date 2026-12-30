@@ -1,0 +1,302 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\B}{\mathbb B}
+\begin{document}
+\raggedbottom
+\title[A transfer to Lin's quadratic singular-set conjecture]{A singular-set counterexample to Lin's quadratic frequency bound from nodal counterexamples}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{35B05,35J15,35P20,58J50}
+\keywords{Elliptic equations, singular set, Hausdorff measure, frequency function, nodal geometry}
+\date{}
+\begin{abstract}
+A recent theorem of OpenAI produces one fixed smooth Riemannian metric on the three-sphere with a sequence of eigenfunctions whose nodal areas grow faster than the square roots of their eigenvalues. Taking this external theorem as input, we obtain a counterexample to Fang-Hua Lin's 1991 quadratic singular-set conjecture for one fixed smooth uniformly elliptic divergence-form operator in five-dimensional Euclidean space. Our construction multiplies the eigenfunctions by a sine factor and an exponential harmonic lift, turning regular nodal hypersurfaces into disjoint sheets of genuine second-order singular points. A direct Rellich argument bounds the original weighted Euclidean-ball frequency simultaneously at all required centers and at each fixed interior radius. The new contribution is the codimension-two transfer, not the upstream nodal counterexample. The precise upstream theorem has a published Lean proof with independently reported kernel checks; the transfer itself is not formally verified here.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For an open Euclidean ball \(B(p,r)\) write \(\nu\) for its outer unit normal. Let \(A\) be a smooth symmetric uniformly elliptic matrix and let \(v\) solve
+\[
+ \operatorname{div}(A\nabla v)=0.
+\]
+The weighted Euclidean-ball frequency used below is
+\begin{equation}\label{eq:frequency}
+ \NN_{v,A}(p,r)
+ =\frac{r\int_{B(p,r)}\langle A\nabla v,\nabla v\rangle\dd x}
+ {\int_{\partial B(p,r)}v^2\langle A\nu,\nu\rangle\dd\sigma}.
+\end{equation}
+The simultaneous zero set of the function and its gradient will be denoted
+\[
+ S(v)=\{v=0,\ \nabla v=0\}.
+\]
+
+In \cite[Section~3, Conjecture~2 and (3.1)]{Lin91}, Lin asked whether
+\begin{equation}\label{eq:Lin}
+ \HH^{d-2}(S(v)\cap B(0,1/2))\le C N^2
+\end{equation}
+whenever \(v\) is a nonzero solution of a uniformly elliptic divergence-form equation with Lipschitz leading coefficients and bounded lower order terms on \(B(0,1)\), and its frequency at a fixed radius \(r_0\) is at most \(N\) at every center in \(B(0,1-r_0)\). The radius is as in \cite[Theorem~1.3]{Lin91}, and the constant \(C\) depends on the dimension and coefficient bounds, not on the solution. Our examples have both lower order terms zero. The weight in the original frequency has positive upper and lower bounds depending only on the coefficients; it is thus uniformly comparable to the weight in \eqref{eq:frequency} on our fixed compact coordinate domain. The formulation of \cite[Conjecture~1]{FGJW} uses exactly \eqref{eq:frequency}.
+
+Theorem 1.2 of \cite{FGJW} gives the quadratic bound for critical sets of Euclidean harmonic functions, with a multiplicity weight, and its Section~7 establishes a real-analytic metric extension. Our result is for genuinely variable smooth coefficients. There is no contradiction with these positive subcases.
+
+\begin{theorem}\label{thm:main}
+Assume the fixed-metric nodal-counterexample theorem on \(S^3\) of \cite[Theorem~1.1]{OpenAI}. There exist a single smooth symmetric uniformly elliptic matrix field \(A\) on an open neighborhood of \(\overline B(0,3)\subset\R^5\), and nonzero smooth real functions \(v_j\) on that neighborhood, satisfying \(\operatorname{div}(A\nabla v_j)=0\). For every fixed \(r\in(0,1]\),
+\begin{equation}\label{eq:diverge}
+ \frac{\HH^3(S(v_j)\cap B(0,1/2))}
+ {\bigl(1+\sup_{p\in\overline B(0,1)}\NN_{v_j,A}(p,r)\bigr)^2}
+ \longrightarrow +\infty .
+\end{equation}
+The numerator can be restricted to the points where the vanishing order of \(v_j\) is exactly two.
+\end{theorem}
+
+In particular, with the cited nodal theorem as input this refutes the unrestricted assertion \eqref{eq:Lin}, already in dimension five with one smooth leading coefficient and no lower order terms. The constant \(C\) and the required radius \(r_0\) may depend on this fixed operator. The conclusion does not assert a counterexample in each smaller dimension, or to the Euclidean harmonic and real-analytic results.
+
+The use of a product of two oscillatory factors and an exponential lift already appears in the Euclidean sharpness construction of \cite[Example~1.9]{FGJW}; see also the classical eigenfunction lift in \cite{Logunov}. Here the first factor instead carries an unbounded normalized nodal measure in a fixed smooth metric. We give the local transfer in any dimension where such a compact nodal counterexample is available. We keep the external input explicit to make clear the mathematical dependency and attribution. The input concerns ordinary eigenfunctions in one fixed metric, not quasimodes, approximate solutions, or eigenfunctions of metrics chosen anew for each eigenvalue. The exact formalized upstream statement and its reported verification status are recalled at the end.
+
+\section{A product transfer of nodal measure}
+Let \((M^m,g)\) be a connected closed smooth Riemannian manifold of dimension \(m\ge2\). Suppose there are nonzero real smooth eigenfunctions
+\begin{equation}\label{eq:upstream}
+ -\Delta_g u_j=\lambda_j u_j,\qquad
+ \lambda_j\longrightarrow\infty,\qquad
+ \frac{\HH_g^{m-1}(\{u_j=0\})}{\sqrt{\lambda_j}}
+       \longrightarrow\infty .
+\end{equation}
+Here the Hausdorff measure is defined by the intrinsic Riemannian distance. Normalize \(\|u_j\|_{L^\infty(M)}=1\). The regular portion of the zero set,
+\[
+ Z_j^{\rm reg}=\{u_j=0,\ \nabla_g u_j\ne0\},
+\]
+has the same \((m-1)\)-dimensional measure as the entire zero set, by the classical codimension-two singular-set dimension estimate \cite[Theorem~2.1]{Lin91}. To apply that theorem, in each relatively compact coordinate chart the eigenfunction equation is a smooth elliptic divergence-form equation with potential \(\lambda_j\sqrt{\det g}\). The coefficient bounds for this dimension statement may depend on \(j\); only a zero-measure conclusion is needed here.
+
+Choose finitely many smooth coordinate embeddings \(\psi_i:B^m(0,4)\to M\), also defined on neighborhoods of their closed chart balls, such that the images of \(B^m(0,1/8)\) cover \(M\). These exist by compactness and rescaling of local charts. Subadditivity of Hausdorff measure and passage to a subsequence give one fixed chart \(\psi\) in which
+\begin{equation}\label{eq:localmeasure}
+ \frac{\HH_g^{m-1}(Z_j^{\rm reg}\cap\psi(B^m(0,1/8)))}
+ {\sqrt{\lambda_j}}\longrightarrow\infty.
+\end{equation}
+All subsequent functions are taken along this subsequence.
+
+Write coordinates in \(\R^{m+2}\) as \((x,t,s)\in\R^m\times\R\times\R\). On a fixed open neighborhood of the closed ball of radius 3 use the product metric and matrix
+\[
+ h=\psi^*g+\dd t^2+\dd s^2,\qquad
+ A=\sqrt{\det h}\,h^{-1}.
+\]
+Thus the coefficients are real symmetric, smooth, and uniformly elliptic there, with fixed finite bounds on their derivatives on a slightly enlarged closed ball. For \(k_j=\lceil\sqrt{\lambda_j}\rceil\) and \(\alpha_j=\sqrt{\lambda_j+k_j^2}\), set
+\begin{equation}\label{eq:construction}
+ v_j(x,t,s)=u_j(\psi(x))\sin(k_jt)e^{\alpha_js}.
+\end{equation}
+The metric formula for the Laplace--Beltrami operator and separation of variables give
+\[
+ \frac{1}{\sqrt{\det h}}\operatorname{div}(A\nabla v_j)
+ =\Delta_hv_j=(-\lambda_j-k_j^2+\alpha_j^2)v_j=0 .
+\]
+These are actual solutions, all for the same coefficient matrix. They are nonzero on every open coordinate ball since the original eigenfunctions cannot vanish on an open set by unique continuation.
+
+For every \(t=\ell\pi/k_j\in(-1/8,1/8)\) the set
+\[
+ \bigl(\psi^{-1}(Z_j^{\rm reg})\cap B^m(0,1/8)\bigr)
+          \times\{t\}\times(-1/8,1/8)
+\]
+is contained in \(B^{m+2}(0,1/2)\) and in \(S(v_j)\). In fact, since both factors in \eqref{eq:construction} vanish, all the first derivatives vanish. At such a point choose a direction \(\xi\) in which \(\partial_\xi(u_j\circ\psi)\ne0\). Then
+\[
+ \partial_\xi\partial_t v_j
+ =\partial_\xi(u_j\circ\psi)\,k_j(-1)^\ell e^{\alpha_js}\ne0 ,
+\]
+so the vanishing order is exactly two. The sheets at distinct values of \(t\) are disjoint Borel smooth submanifolds of dimension \(m\). Their induced \(h\)-area is the original \((m-1)\)-dimensional Riemannian area in the chart times \(1/4\), by the block-diagonal product metric on the sheets. On the fixed compact chart this area is comparable to the Euclidean Hausdorff measure with fixed constants. For sufficiently large \(j\), the number of distinct sine zero levels in the chosen interval is at least \(c k_j\) for an absolute \(c>0\). Hence
+\begin{equation}\label{eq:singularmass}
+ \HH^m(S_2(v_j)\cap B(0,1/2))\ge
+ c_g k_j\,\HH_g^{m-1}(Z_j^{\rm reg}\cap\psi(B^m(0,1/8))),
+\end{equation}
+where \(S_2(v_j)\) is the order-two portion of the singular set, and \(c_g>0\) is independent of \(j\). In view of \eqref{eq:localmeasure} and \(k_j\ge\sqrt{\lambda_j}\), the left side divided by \(\lambda_j\) tends to infinity.
+
+\section{An all-center Euclidean frequency estimate}
+For completeness we prove the needed frequency estimate directly in the original Euclidean coordinate balls. This avoids changing the geometry of the spheres or normalizing the leading coefficient depending on the center.
+
+\begin{lemma}\label{lem:frequency}
+Suppose \(A\) is a fixed smooth symmetric uniformly elliptic matrix field on a neighborhood of \(\overline B(0,3)\subset\R^d\), and \(v\) is a smooth solution of \(\operatorname{div}(A\nabla v)=0\) there, nonconstant on every ball. For each \(p\in\overline B(0,1)\) put
+\[
+ H_p(\rho)=\int_{\partial B(p,\rho)}
+               v^2\langle A\nu,\nu\rangle\dd\sigma .
+\]
+There is a constant \(C\) depending only on the dimension, the uniform ellipticity and fixed coefficient bounds, such that for all \(0<r\le1\),
+\begin{align}
+ \NN_{v,A}(p,r)&\le C\left(1+
+           \log^+\frac{H_p(2r)}{H_p(r)}\right),\label{eq:NfromH}\\
+ \int_{B(p,r)\setminus B(p,r/2)}v^2\dd x
+     &\le C r H_p(r).\label{eq:HfromL2}
+\end{align}
+Here \(\log^+ a=\max(0,\log a)\).
+\end{lemma}
+
+\begin{proof}
+Fix \(p\). Write \(q=x-p\), \(\rho=|q|\), \(\nu=q/\rho\), \(\mu=\langle A\nu,\nu\rangle\), and
+\[
+ Z=\rho A\nu/\mu .
+\]
+On the punctured ball \(B(p,2)\), ellipticity and bounded first derivatives of the coefficients give
+\[
+ Z\cdot\nu=\rho,\qquad |Z|\le C\rho,\qquad |DZ|\le C.
+\]
+For the last bound differentiate in the radial and angular variables, using \(|D\nu|\le C/\rho\) and the positive lower bound on \(\mu\). No hypothesis that \(A(p)\) is the identity is used.
+
+Suppress the center in the notation and define
+\begin{align*}
+ e&=\langle A\nabla v,\nabla v\rangle,&
+ D(\rho)&=\int_{B(p,\rho)}e\dd x,\\
+ H(\rho)&=\int_{\partial B(p,\rho)}\mu v^2\dd\sigma,&
+ Q(\rho)&=\int_{\partial B(p,\rho)}
+             \frac{(A\nabla v\cdot\nu)^2}{\mu}\dd\sigma .
+\end{align*}
+Integration by parts gives \(D=\int_{\partial B(p,\rho)}v A\nabla v\cdot\nu\dd\sigma\), so \(D^2\le HQ\). Also \(D>0\) because \(v\) is nonconstant on every ball; hence \(H>0\) by the same boundary identity.
+
+Differentiating the spherical integral gives
+\[
+ H'=\frac{d-1}{\rho}H+
+    \int_{\partial B(p,\rho)}(\partial_\nu\mu)v^2\dd\sigma
+    +2\int_{\partial B(p,\rho)}\mu v\partial_\nu v\dd\sigma .
+\]
+Write \(Z_\tau=Z-\rho\nu\), the tangential component. Since \(A\nu=\mu(\nu+Z_\tau/\rho)\), tangential integration by parts on the actual Euclidean sphere yields
+\[
+ 2\int\mu v\partial_\nu v
+   =2D+\frac1\rho\int v^2\operatorname{div}_\tau(\mu Z_\tau),
+\]
+where these integrals are over the sphere. The surface divergence of \(\mu Z_\tau\) is uniformly bounded: \(Z_\tau=O(\rho)\), its tangential derivative is bounded, and \(D\mu=O(1+1/\rho)\). The radial derivative \(\partial_\nu\mu\) is bounded because \(\nu\) is constant on each ray. Since \(\mu\) is bounded above and below, we obtain
+\begin{equation}\label{eq:Hprime}
+ H'=2D+O(H/\rho).
+\end{equation}
+
+The Rellich vector field
+\[
+ eZ-2(Z\cdot\nabla v)A\nabla v
+\]
+has divergence bounded in absolute value by \(Ce\). Indeed, differentiation cancels the Hessian terms, by symmetry of \(A\), and the divergence equation eliminates the other second-order term. The remaining terms contain only \(DZ,\operatorname{div}Z,Z\cdot DA\) multiplying quadratic gradient expressions, all controlled by \(Ce\). Its flux across \(\partial B(p,\rho)\) is \(\rho D'-2\rho Q\), because \(Z\cdot\nu=\rho\) and \(Z\cdot\nabla v=\rho A\nabla v\cdot\nu/\mu\). To justify the divergence theorem remove a concentric ball of radius \(\epsilon\); the interior boundary flux is \(O(\epsilon^d)\), using local smoothness of \(v\) and \(|Z|\le C\epsilon\), and tends to zero. Consequently
+\begin{equation}\label{eq:Dprime}
+ D'=2Q+O(D/\rho).
+\end{equation}
+
+Set \(N(\rho)=\rho D/H\). Differentiating its logarithm using \eqref{eq:Hprime} and \eqref{eq:Dprime}, and using \(QH\ge D^2\), gives
+\[
+ (\log N)'\ge-C_0/\rho,\qquad
+ (\log H)'=(2N+O(1))/\rho .
+\]
+All constants are uniform in the center. In particular
+\[
+ N(\rho)\ge(r/\rho)^{C_0}N(r)\quad(r\le\rho\le2r).
+\]
+Integration over \([r,2r]\) gives
+\[
+ \log H(2r)-\log H(r)\ge c_0 N(r)-C_1
+\]
+with \(c_0>0\) and \(C_1\) fixed. This is \eqref{eq:NfromH} after increasing the fixed constant. For \(r/2\le\rho\le r\), the lower derivative bound \((\log H)'\ge-C_2/\rho\) gives \(H(\rho)\le2^{C_2}H(r)\). Integration in true Euclidean polar coordinates, using the lower bound on \(\mu\), gives \eqref{eq:HfromL2}.
+\end{proof}
+
+\section{Uniform growth estimates for the lifted eigenfunctions}
+For each fixed positive chart radius \(\delta\), the original normalized eigenfunctions have a uniform-in-center lower bound on the supremum on every coordinate ball of radius \(\delta\) contained in the compact inner chart. Here we recall the argument to keep track of the dependence on \(j\). The classical Donnelly--Fefferman doubling estimate \cite{DF} for eigenfunctions on the fixed closed smooth metric, as used in \cite[proof of Theorem~6.2]{Logunov}, gives constants \(C_g,\rho_g>0\) with
+\[
+ \sup_{B_g(a,2\rho)}|u_j|\le
+  e^{C_g\sqrt{\lambda_j}}\sup_{B_g(a,\rho)}|u_j|
+       \quad(0<\rho<\rho_g,\ a\in M).
+\]
+For any fixed small radius, join an arbitrary center to a global maximum by a chain of balls of that radius, consecutive centers separated by less than the radius. The length of the chain is bounded independently of the center and of \(j\), by compactness and connectedness of \(M\) and finiteness of its diameter. Including each next ball in the doubled preceding one gives a lower bound \(e^{-C_\delta\sqrt{\lambda_j}}\) for the supremum on the initial ball. The compact chart and its collar allow an intrinsic ball of uniformly positive radius inside each coordinate ball of the prescribed radius. Thus the same type of lower bound holds for \(u_j\circ\psi\).
+
+Every coordinate ball of a prescribed fixed radius \(\delta>0\) contained in the domain of our lifted functions contains a product of an \(m\)-ball of some fixed radius and two intervals, of lengths bounded below in terms of \(\delta\). For sufficiently large \(j\) the \(t\)-interval has a point with \(|\sin(k_jt)|=1\), uniformly over its position. Also \(e^{\alpha_j s}\ge e^{-C\alpha_j}\) on the fixed compact chart. We conclude that
+\begin{equation}\label{eq:supbound}
+ \sup_{B(a,\delta)} |v_j|\ge e^{-C_\delta\sqrt{\lambda_j}},
+ \qquad
+ \sup_{B(0,3)} |v_j|\le e^{3\alpha_j}
+        \le e^{C\sqrt{\lambda_j}}
+\end{equation}
+for all large \(j\), uniformly over the balls in the closed inner chart. This uses \(\alpha_j=O(\sqrt{\lambda_j})\). In particular the lifted functions are nonconstant on every such ball: on a product neighborhood where \(u_j\circ\psi\ne0\) and the sine is nonzero, their \(s\)-derivative is nonzero.
+
+Fix \(r\in(0,1]\) and \(p\in\overline B(0,1)\). The annulus \(B(p,r)\setminus B(p,r/2)\) contains the ball of radius \(r/16\) centered at \(p+(3r/4)e_t\), where \(e_t\) is the coordinate unit vector in the sine direction. The standard local elliptic \(L^2\)-to-sup estimate for solutions of the fixed uniformly elliptic divergence equation bounds the supremum on its concentric half-ball by \(C_r\) times the \(L^2\)-norm on the full ball; see, for example, \cite[Chapter~8]{GT}. Apply the first bound in \eqref{eq:supbound} on that half-ball. By \eqref{eq:HfromL2} this proves
+\[
+ H_p(r)\ge c_r e^{-C_r\sqrt{\lambda_j}}.
+\]
+The second bound in \eqref{eq:supbound} and the uniform coefficient bound give \(H_p(2r)\le C_r e^{C\sqrt{\lambda_j}}\). Substituting in Lemma~\ref{lem:frequency}, we have proved
+\begin{equation}\label{eq:uniformfreq}
+ \sup_{p\in\overline B(0,1)}\NN_{v_j,A}(p,r)
+       \le C_r(1+\sqrt{\lambda_j}).
+\end{equation}
+The constants are finite for each fixed positive radius and the one fixed operator; it is not necessary to control them as the radius tends to zero.
+
+\begin{proposition}[Transfer principle]\label{prop:transfer}
+Under \eqref{eq:upstream} in dimension \(m\), the construction produces in \(\R^{m+2}\) one smooth uniformly elliptic symmetric coefficient matrix and genuine solutions of its homogeneous divergence equation for which the ratio in \eqref{eq:diverge}, with \(\HH^3\) replaced by \(\HH^m\), tends to infinity for every fixed \(0<r\le1\).
+\end{proposition}
+
+\begin{proof}
+By \eqref{eq:uniformfreq} the denominator in the ratio is bounded by a fixed constant (depending on \(r\)) times \((1+\sqrt{\lambda_j})^2\). By \eqref{eq:singularmass} and \eqref{eq:localmeasure}, the numerator on the smaller subset of order-two points divided by \(\lambda_j\) tends to infinity. The conclusion follows.
+\end{proof}
+
+\section{The five-dimensional application and its scope}
+The external theorem in \cite[Theorem~1.1]{OpenAI} states that there exists one fixed smooth metric on \(S^3\), together with nonzero smooth real eigenfunctions and positive eigenvalues tending to infinity, for which \eqref{eq:upstream} holds with \(m=3\). The authors prove a stronger assertion allowing that metric to lie in an arbitrary smooth neighborhood of the round metric; the closeness condition is not needed for our application. Substituting this theorem into Proposition~\ref{prop:transfer} gives Theorem~\ref{thm:main}.
+
+To compare the result with the original all-center hypothesis of Lin, restrict our fields and solutions to the unit Euclidean ball. Their coefficient bounds are independent of \(j\). The original frequency's numerator is the same energy integral times \(r_0\), and its boundary weight is uniformly comparable to that in \eqref{eq:frequency} by \cite[Theorem~1.3]{Lin91}. Consequently the supremum of the original frequency at its fixed radius \(r_0\) is bounded by a fixed multiple of \eqref{eq:uniformfreq}. The quadratic right side of \eqref{eq:Lin} is at most a constant times \(1+\lambda_j\), whereas the left side divided by \(\lambda_j\) tends to infinity. This proves the claimed refutation from the stated external input. Any nonzero scalar normalization of \(v_j\) leaves its singular set and its frequency unchanged.
+
+\begin{remark}
+The Lean comparator for the upstream paper defines the nodal measure with the intrinsic Riemannian path metric and takes all eigenfunctions from a single smooth positive-definite metric. Its declaration \texttt{sphere\_three} and the predicate \texttt{HasUnboundedNodalRatio} formalize the precise statement used here. The public proof of that declaration is separate from the comparator target file. Independent reports describe acceptance by Lean and the independent nanoda kernel, as well as a separate sandboxed Comparator acceptance \cite{Toledo,MathVet}. These reported checks are not repeated by us. We use only the three-sphere unbounded-ratio theorem, not a stronger power-law assertion from other work in that family.
+\end{remark}
+
+The upstream metric construction and Yau nodal counterexamples are not new claims of this work. It gives a codimension-two implication for the original PDE question, preserving fixed coefficients, the frequency at all centers, and Euclidean Hausdorff measure. The dependency is a particular publicly formalized external theorem; the proof of the transfer here is given in ordinary mathematical form.
+
+\section*{Acknowledgment and AI disclosure}
+OpenAI language models contributed substantially to the mathematical arguments, literature searching, internal proof checks, and manuscript preparation. This article provides the transfer argument in full for independent scrutiny. No external peer review or Lean formalization of the transfer is claimed; the reported kernel checks concern the cited upstream theorem.
+
+\begin{thebibliography}{10}
+\bibitem{Lin91}
+F.-H. Lin,
+\emph{Nodal sets of solutions of elliptic and parabolic equations},
+Comm. Pure Appl. Math. \textbf{44} (1991), 287--308.
+\href{https://doi.org/10.1002/cpa.3160440303}{doi:10.1002/cpa.3160440303}.
+
+\bibitem{FGJW}
+B. Foster, J. Greilhuber, X. Jiang and Z. Wang,
+\emph{Sharp upper bounds for critical sets of harmonic functions},
+\href{https://arxiv.org/abs/2612.11442}{arXiv:2612.11442v1} (2026).
+
+\bibitem{DF}
+H. Donnelly and C. Fefferman,
+\emph{Nodal sets of eigenfunctions on Riemannian manifolds},
+Invent. Math. \textbf{93} (1988), 161--183.
+
+\bibitem{Logunov}
+A. Logunov,
+\emph{Nodal sets of Laplace eigenfunctions: polynomial upper estimates of the Hausdorff measure},
+Ann. of Math. (2) \textbf{187} (2018), 221--239.
+\href{https://arxiv.org/abs/1605.02587}{arXiv:1605.02587}.
+
+\bibitem{GT}
+D. Gilbarg and N. S. Trudinger,
+\emph{Elliptic partial differential equations of second order},
+Springer, Berlin, 2001.
+
+\bibitem{OpenAI}
+OpenAI,
+\emph{Smooth counterexamples to Yau's nodal upper bound in dimensions three and four},
+23 September 2026.
+\href{https://github.com/openai/math/blob/main/preprints/Smooth-counterexamples-to-Yaus-nodal-upper-bound-in-dimensions-three-and-four-September-23-2026/paper.pdf}{Preprint};
+\href{https://github.com/openai/math/blob/main/lean/ComparatorChallenges/SmoothYau.lean}{Lean comparator statement};
+\href{https://github.com/openai/math/blob/main/lean/OAI/Geometry/SmoothYau/SphereMetric/ThreeSphere.lean}{proof declaration}.
+
+\bibitem{Toledo}
+C. Toledo,
+\emph{OpenAI's math release: what it claims beyond what it checks},
+10 October 2026,
+\url{https://carlostoledo.co/reports/openai-math.html}.
+
+\bibitem{MathVet}
+MathVet,
+\emph{OpenAI math challenge-status report},
+8 October 2026,
+\href{https://github.com/mathvet/mathvet/blob/14c7f918cd336d0da03a02aae5a0eed4a429d4db/reviews/openai-math/challenge-status.csv}{archived report}.
+
+\end{thebibliography}
+\end{document}

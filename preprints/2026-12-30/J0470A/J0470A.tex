@@ -1,0 +1,96 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Tor}{Tor}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\Ext}{Ext}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\title[Finite detectors for trivial shape]{Finite polyhedral detectors for trivial shape in bounded shape dimension}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{55P55, 55S45, 20F65}
+\keywords{Shape dimension, trivial shape, finite detector, Postnikov tower}
+\begin{document}
+\begin{abstract}
+Assuming the universal type $\mathrm F_\infty$ group theorem reported by OpenAI in September 2026, we construct, for each finite bound on shape dimension, one finite polyhedron which detects trivial shape among all nonempty compact metrizable spaces of that shape dimension. The construction detects the fundamental pro-group and integral cohomology separately. A two-step universal coefficient argument and a finite Postnikov induction then prove the claimed equivalence. This gives a transfer to Problem 1.8 of Dydak--Segal (1990), relying essentially on the cited external group theorem.
+\end{abstract}
+\maketitle
+\section{Statement and dependency}
+In Problem 1.8 of \cite[p.~460]{DS}, Dydak and Segal ask for a finite target, depending only on $n$, into which every map from a compactum of shape dimension at most $n$ is null-homotopic exactly when the compactum has trivial shape. They record an affirmative result for $n\le 2$. Unlike their preceding Problem 1.7, the target need not lie in a prescribed Euclidean space.
+
+We use the following result as an external input: there is one group $U$ admitting a classifying CW complex $K(U,1)$ with finitely many cells in each dimension, and every finitely presented group admits an embedding in $U$ \cite[Theorem~1.1]{OAI}. The cited paper is dated September 23, 2026; its accompanying formalization scope document \cite{OAIscope} explicitly identifies this fixed universal group assertion, without a decidable-word-problem hypothesis. An independent Comparator report \cite{MathVet} dated October 8 records kernel acceptance of the external Lean solution. We use the group theorem as a credited external input; we neither reprove it nor independently replay its formalization.
+\begin{theorem}\label{main}
+Assume the external group theorem just stated. For every integer $n\ge 0$ there exists a finite polyhedron $D_n$ such that, for every nonempty compact metric space $X$ with shape dimension at most $n$,
+\[
+ \operatorname{Sh}(X)=\operatorname{Sh}(\{*\})
+ \quad\Longleftrightarrow\quad
+ \text{every map }X\longrightarrow D_n
+ \text{ is null-homotopic}.
+\]
+The detector may be chosen to have two components, one of which is a point.
+\end{theorem}
+
+We recall the particular shape-theoretic facts needed below. A compact metric space of shape dimension at most $n$ is shape equivalent to a compact metric space of covering dimension at most $n$ (Holszty\'nski's theorem; \cite[\S7, Theorem~7.1]{BD}), and hence has an expansion by finite polyhedra of dimension at most $n$. For a connected compactum these can be chosen connected, taking nerves of covers of a connected representative. Indeed connectedness is determined by the existence of a nontrivial continuous map to a two-point discrete set, a shape invariant. For such an expansion $(X_i,f_{ij})_{j\ge i}$ and any finite polyhedron $P$,
+\[
+ [X,P]=\varinjlim_i[X_i,P].
+\]
+Here brackets denote free homotopy classes, and the maps in the direct limit are given by precomposition. The corresponding pro-homotopy system is isomorphic to a point if and only if for each $i$ some $f_{ij}$ is null-homotopic. These are standard expansion facts \cite{MS}.
+
+\section{The detector}
+For $n\ge1$ take the finite $\max\{2,n\}$-skeleton $A$ of $K(U,1)$. For each $1\le k\le n$ let $B_k$ be the finite $n$-skeleton of a connected finite-type CW model of $K(\Z,k)$. Such models exist: for $k=1$ take $S^1$, and for $k\ge 2$ successively kill the higher homotopy groups of $S^k$ using finitely many cells at each stage, by the finite generation theorem for homotopy groups of simply connected finite complexes \cite{Serre}. Each finite CW complex in this construction has a finite polyhedral representative, by the usual inductive mapping cylinder construction and simplicial approximation. Use connected representatives for $A,B_k$, with chosen vertices, and let
+\[
+ D_n=\bigl(A\vee B_1\vee\cdots\vee B_n\bigr)\amalg\{*\}.
+\]
+Here and below maps involving these representatives and the CW skeleta are understood up to homotopy equivalence. For $n=0$ take $D_0$ to be a two-point set.
+
+Suppose every map into $D_n$ is null-homotopic. Disconnected compacta have a nontrivial clopen partition, which defines a map into two distinct components of $D_n$ that cannot be contracted. Hence $X$ is connected. For $n=0$, its zero-dimensional representative is also connected, thus a point. For $n\ge1$, each wedge summand of the connected component is a retract; a contraction within $D_n$ of a map into that component takes place in that component. Consequently every map of $X$ into $A$ or any $B_k$ is null-homotopic.
+
+Take the connected dimension-bounded expansion in Section~1. Fix $i$. Embed the finitely presented group $\pi_1(X_i)$ into $U$. This homomorphism is realized by a map $X_i\to K(U,1)$: on the one-skeleton send loops according to the homomorphism, extend across the two-cells using their relations, and across higher cells by asphericity. Cellular approximation places the map in $A$. Since its class over $X$ is null, for some $j\ge i$ the composite through $f_{ij}$ is null. The original embedding into $U$ implies $(f_{ij})_*$ on $\pi_1$ is trivial (the choice of basepoint paths only introduces conjugations). Thus the fundamental pro-group is trivial.
+
+Each class of $H^k(X_i;\Z)$ for $1\le k\le n$ is represented by a map into $K(\Z,k)$, again landing in $B_k$ by cellular approximation. Its class upon passage to $X$ is null, so some later pullback is zero. This shows that the positive-degree integral cohomology direct limits vanish. We next make this statement sufficiently strong for all obstruction groups.
+
+\section{A universal coefficient argument}
+\begin{lemma}\label{uct}
+Let $(P_i,f_{ij})$ be an inverse sequence of connected finite CW complexes of uniformly bounded dimension. If $\varinjlim_i H^k(P_i;\Z)=0$ for all $k>0$, then for each $i$ there exists $j\ge i$ such that $(f_{ij})_*$ vanishes on all reduced integral homology groups. For every abelian group $B$ and every $i$ there exists $j\ge i$ such that $f_{ij}^*$ vanishes on all positive-degree $B$-cohomology groups.
+\end{lemma}
+\begin{proof}
+Finite generation of each $H^k(P_i;\Z)$ and the dimension bound give one $j$ such that pullback vanishes in all positive degrees. For $m\ge1$, put $h=(f_{ij})_*:H_m(P_j;\Z)\to H_m(P_i;\Z)$. Naturality of the universal coefficient sequence
+\[
+0\to\Ext^1(H_{m-1}(P_\ell;\Z),\Z)
+\to H^m(P_\ell;\Z)\to\Hom(H_m(P_\ell;\Z),\Z)\to0
+\]
+implies $\Hom(h,\Z)=0$ and, using degree $m+1$, $\Ext^1(h,\Z)=0$. The first assertion puts $\operatorname{im}h$ inside the torsion subgroup. On finitely generated abelian groups, the natural identification $\Ext^1(C,\Z)\cong\Hom(\Tor C,\Q/\Z)$ follows from the coefficient sequence $0\to\Z\to\Q\to\Q/\Z\to0$ and the freeness of $C/\Tor C$. The second assertion thus says $h$ kills the torsion of its domain. Applying the same argument to a later bond from $P_k$ to $P_j$ makes the composite from $P_k$ to $P_i$ homologically zero. Degree zero is reduced and vanishes by connectedness.
+
+For arbitrary coefficients $B$, take two successive such homologically zero bonds. On the natural universal coefficient sequence with coefficients $B$, each induces zero on both outer terms in positive degree; at degree one use $\Ext^1(\Z,B)=0$. The first pullback has image in the $\Ext^1$ term, and the second kills this term. Their composite is zero, proving the lemma.
+\end{proof}
+
+\section{From vanishing to trivial shape}
+Fix $i$ and choose $j$ with $\pi_1$-trivial bond $f_{ij}$. Lift it to the universal cover $Y$ of $X_i$. The cover is a simply connected CW complex, and may be infinite. Write $Y_m$ for its $m$-th Postnikov stage, with $Y_1=*$ and the maps $Y_m\to Y_{m-1}$ modeled by fibrations with fiber $K(\pi_mY,m)$ for $m\ge2$. The coefficient groups need not be finitely generated.
+
+We show inductively, for $1\le m\le n$, that after passing sufficiently far down the sequence the lifted bond is null at stage $Y_m$. The first stage is automatic. Given nullity at $Y_{m-1}$ for the current domain $X_\ell$, lift a null-homotopy in that stage, starting at the relevant map into $Y_m$. At the endpoint we have a map into the fiber $K(\pi_mY,m)$, representing a class of $H^m(X_\ell;\pi_mY)$. By Lemma~\ref{uct}, this class pulls back to zero at a later index. The map into the fiber is then null; concatenating homotopies proves nullity in $Y_m$ at that index.
+
+For the final index $k$, the map $X_k\to Y$ is null after composition to $Y_n$. The map $Y\to Y_n$ has $n$-connected homotopy fiber: the homotopy exact sequence gives this, since the homotopy of $Y_n$ vanishes above $n$ and agrees with that of $Y$ through degree $n$. Replace it by a fibration. For any finite CW domain $T$ with $\dim T\le n$, a null-homotopy of the projected map lifts relative to the two ends of $T\times I$, with one end the original lift and the other a constant lift. The relative CW dimension is at most $n+1$, and the obstruction groups involve homotopy of the fiber only through degree $n$, all zero. Thus nullity in $Y_n$ implies nullity in $Y$. Composing the null-homotopy with the covering map gives $f_{ik}\simeq *$. Since $i$ was arbitrary, the expansion is pro-isomorphic to a point.
+
+Conversely, a compactum of trivial shape has only null-homotopic maps to any finite polyhedron by the expansion property. This completes Theorem~\ref{main}.
+
+\begin{remark}
+The theorem is conditional on the explicitly cited external universal group result. It gives the dimension-bounded finite-target implication for the question as printed in 1990. It does not give the Euclidean embedding required in Problem 1.7, a single detector valid for unbounded shape dimension, or an independent proof of the external group theorem.
+\end{remark}
+\section*{AI contribution declaration}
+Generative AI contributed substantially to the underlying mathematical argument, including the finite-detector construction, the universal coefficient and Postnikov deductions, source comparison, proof auditing and preparation of this manuscript. The external universal group theorem and its reported formalization are separately credited to OpenAI. This manuscript has not been formally verified or independently refereed; its proof and attribution require author and expert review before public submission.
+\begin{thebibliography}{9}
+\bibitem{BD} K. Borsuk and J. Dydak, What is the theory of shape?, Bull. Austral. Math. Soc. \textbf{22} (1980), 161--198.
+\bibitem{DS} J. Dydak and J. Segal, A list of open problems in shape theory, in \emph{Open Problems in Topology}, J. van Mill and G. M. Reed (eds.), North-Holland, 1990, Chapter 27, Problem 1.8, p.~460.
+\bibitem{MS} S. Marde\v{s}i\'c and J. Segal, \emph{Shape Theory}, North-Holland, 1982.
+\bibitem{OAI} OpenAI, A universal group of type $\mathrm F_\infty$, preprint, September 23, 2026, Theorem 1.1, \href{https://github.com/openai/math/tree/main/preprints/A-universal-group-of-type-F-infinity-September-23-2026}{official repository}.
+\bibitem{OAIscope} OpenAI, Boone--Higman embeddings with higher finiteness, formalization scope note, \href{https://github.com/openai/math/blob/main/lean/docs/250.md}{repository document 250}.
+\bibitem{MathVet} MathVet, UniversalFInfinity Comparator report, October 8, 2026, \href{https://github.com/mathvet/mathvet/blob/main/reviews/openai-math/evidence/cloud/UniversalFInfinity.comparator.txt}{verification receipt}.
+\bibitem{Serre} J.-P. Serre, Groupes d'homotopie et classes de groupes ab\'eliens, Ann. of Math. \textbf{58} (1953), 258--294.
+\end{thebibliography}
+\end{document}

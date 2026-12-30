@@ -1,0 +1,212 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\raggedbottom
+\emergencystretch=3em
+\addtolength{\textheight}{.4in}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cB}{\mathcal B}
+\title[Moment-free planar first-passage percolation]{A downward-resampling transfer for bigeodesics in moment-free planar first-passage percolation}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\hypersetup{pdftitle={A downward-resampling transfer for bigeodesics},pdfauthor={Zhen Wang}}
+\subjclass[2020]{60K35, 82B43}
+\keywords{First-passage percolation, bigeodesics, truncation, finite energy, Busemann functions}
+\begin{document}
+\begin{abstract}
+We give a transfer of the stationary-weight no-bigeodesics argument of Armstrong and Bou-Rabee to independent nonatomic finite weights on the square lattice, without a moment assumption. A random cap determined by finite dual clusters preserves all minimizing paths between vertices of the infinite good-edge component and hence preserves geometric bigeodesics. Its stationary dependent law has moments of every order. A status-preserving one-edge coupling furnishes the local decreases needed in Part IV of the cited proof, despite the absence of upward finite energy or all-edge downward finite energy. The remaining metric and stationary parts of that proof are checked under the weakened hypotheses. This is an alternative derivation of the moment-free statement previously obtained conditionally by Kang from a different stipulated input, rather than a claim of firstness for the statement itself.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+On the undirected nearest-neighbor edges $E$ of $\Z^2$, let $t_e$ be independent with common nonatomic probability law $\nu$ on $[0,\infty)$. Every edge weight is finite and is almost surely positive. For a finite walk the cost is the sum of its weights, including multiplicities; $T(x,y)$ denotes the infimum of these costs. A bigeodesic is a two-sided sequence of distinct adjacent vertices whose every finite segment realizes the distance between its endpoints.
+
+The moment-free conjecture on the absence of such paths is stated explicitly in Damron and Hanson \cite[Conjecture 1]{DH}, where it is attributed to Furstenberg through Kesten \cite[Remark 9.22]{Kesten}. The September 2026 preprint of OpenAI \cite[Theorem 1.1]{OAI} gives absence under the second-moment condition on the minimum of four independent weights. Subsequently, Kang \cite{Kang} obtained the full moment-free statement conditional on specified inputs, using a dependent circuit cap and additional transfers within the OpenAI approach. In particular, a moment-free statement and a circuit-based cap are already present in that work.
+
+Our contribution is a different transfer, using the later proof of Armstrong and Bou-Rabee \cite{AB}. Their Theorem E assumes the minimum-of-four moment condition, and their Theorem F assumes a stationary dependent-weight hypothesis including upward and downward finite energy. We do not apply Theorem F as stated. We isolate a weaker sufficient local resampling condition in its proof and verify it for a cap adapted to clusters of dual edges, with no support-gap restriction.
+
+\begin{theorem}\label{thm:main}
+For every nonatomic probability law $\nu$ supported on finite nonnegative real weights, planar first-passage percolation with independent identically distributed edge weights of law $\nu$ almost surely has no bigeodesic.
+\end{theorem}
+The proof is a derivation from Parts II and IV of the November 28, 2026 draft \cite{AB}, with an explicit modification of the one-block argument. It does not rely on Part III of that draft or on the structural theorems of Ahlberg and Hoffman \cite{AH} as independent inputs. The cited draft describes AI-generated proofs and formalizations of particular statements; the weakened criterion here is not its formally stated A2 theorem, and this manuscript has no formal verification.
+
+\section{A cap preserving bigeodesics}
+Let $M\geq 1$ be large enough that $q=\nu((M,\infty))<1/128$. An edge is good when $t_e\leq M$. Write $\eta_e$ for its good/bad status. On the dual square lattice, retain precisely the edges crossing bad primal edges. Let $C$ denote a connected retained component with at least one edge and $N_C$ its number of vertices. A rooted component has at least $n$ vertices only if there is a rooted $n$-vertex tree of retained edges. Recording a depth-first traversal of the tree and using independence gives, for each deterministic dual vertex $v$,
+\begin{equation}\label{eq:cluster}
+ \Pp(\abs{C(v)}\geq n)\leq 4^{2(n-1)}q^{n-1}=(16q)^{n-1},\qquad n\geq2.
+\end{equation}
+Thus all retained components are almost surely finite.
+
+Associate to $C$ the finite union of closed unit primal squares centered at its dual vertices, with all bounded holes filled in the following discrete sense: adjoin the cells centered at vertices of finite components of the complement of $C$ in the dual lattice (using all nearest-neighbor adjacencies). Denote the resulting closed cell union by $F_C$. The filled cell set and its dual complement are edge-connected. Every primal bond separating a filled cell from an exterior cell is good: the interior dual vertex must lie in $C$, and a bad bond would connect the exterior dual vertex to $C$. There are at most $4N_C$ such boundary bonds.
+
+For clarity, these bonds form a connected finite boundary graph. Each lattice vertex has even boundary degree by cyclically counting changes between the two cell labels. Any nonempty such graph contains a simple cycle. Across an edge of that cycle the two types of cells lie on opposite sides; connectivity of each type, using cell adjacency, prevents it from occurring on both sides. Every boundary edge consequently belongs to the same cycle, since the segment joining its adjacent cell centers must cross that cycle. In particular boundary vertices can be joined by a good walk of length at most $4N_C$. (Only connectivity and this length bound are needed.) The filled union is contained in the bounding box of $C$ and has at most $(N_C+2)^2$ lattice vertices, by the diameter bound on a connected $N_C$-vertex dual set.
+
+Let $(U_e)$ be independent uniform variables on $(0,1)$, independent of the original weights. Put
+\[
+ D_C=100M(N_C+2)^2,
+\]
+\[
+ X_e=\begin{cases}
+ t_e,&\eta_e\text{ is good},\\
+ \min(t_e,D_C+U_e),&\text{otherwise (component }C\text{)}.
+ \end{cases}
+\]
+An edge on which $X_e\ne t_e$ has weight strictly greater than $D_C$ in both environments. All good edges remain unchanged, and $D_C>M$.
+
+\begin{lemma}\label{lem:circuits}
+Almost surely there is an infinite good-edge component $H$ and every one-sided infinite simple lattice path meets $H$ at arbitrarily late indices.
+\end{lemma}
+\begin{proof}
+At the chosen value of $q$, almost surely all sufficiently large dyadic square annuli contain a good circuit surrounding the origin. Indeed failure implies a bad-dual crossing of the annulus. Such a crossing contains a simple dual path of length at least a constant times the inner radius, and the union bound over starting edges and at most $4^\ell$ paths of length $\ell$ is summable over the dyadic scales. If one of these good circuits lay in a finite good component, the component's exterior would contain a closed-dual circuit surrounding it, hence surrounding the inner square. Dual circuits of length $\ell$ enclosing the origin have at most $O(\ell^2)4^\ell$ possible descriptions, so the analogous bad-circuit estimate is again summable. Thus the large surrounding circuits lie in infinite good components. Any infinite good component meets every sufficiently large surrounding circuit, by taking a simple path to infinity from one of its vertices; all those circuits therefore lie in a single component $H$. Finally any simple infinite lattice path escapes each finite box and crosses these circuits at lattice vertices.
+\end{proof}
+
+\begin{lemma}\label{lem:exact}
+In any sample with the preceding properties, if minima exist then for all $a,b\in H$ the distances and sets of minimizing paths from $a$ to $b$ are identical in the $t$ and $X$ metrics.
+\end{lemma}
+\begin{proof}
+Consider a path from $a$ to $b$ using an altered edge of dual component $C$. The altered edge belongs to $F_C$. Take the portion of the path between its first and last visits to $F_C$. Its endpoints are boundary vertices unless they are the original endpoints inside $F_C$. In the latter case, a simple good path from the endpoint to infinity (available since the endpoint belongs to $H$) reaches the boundary in at most $(N_C+2)^2$ steps. Entry or exit from the union of cells necessarily passes through a boundary vertex. Join the two boundary points by the good boundary walk described above. This replaces the entire portion containing the altered edge by a walk of cost at most
+\[
+ M(2(N_C+2)^2+4N_C)<D_C.
+\]
+The edge being replaced already costs more than $D_C$ in each metric. Positivity allows loop erasure if needed, so no minimizing path in either metric uses an altered edge. Every minimizing path in either metric then has the same cost in the other, giving both identities.
+\end{proof}
+
+In particular, once minima exist, any original bigeodesic is also a capped bigeodesic: pad any of its finite segments on both ends to vertices in $H$ using Lemma \ref{lem:circuits}, and apply Lemma \ref{lem:exact} to the padded segment. The converse holds by the same argument. We next supply existence and the stochastic hypotheses for the new metric.
+
+\section{Properties of the capped law}
+Denote by $\Pp_X$ the physical law of the $X$ configuration. It is invariant under translations and the dihedral symmetries of the square lattice and is ergodic under translations, as an equivariant factor of an iid array. By \eqref{eq:cluster}, for every finite $r>0$,
+\[
+ \E_X X_e^r<\infty.
+\]
+Indeed a bad edge belongs to the component of either one of its dual endpoints, and $X_e\leq D_C+1$.
+
+Given all statuses, the original coordinates remain conditionally independent, with the good conditional law $\nu_+=\nu(\,\cdot\,\mid[0,M])$ and, when bad edges occur with positive probability, the bad conditional law $\nu(\,\cdot\,\mid(M,\infty))$. The cap thresholds are determined by the statuses and the auxiliary uniforms are independent. Therefore the capped weights are conditionally independent and nonatomic: for each bad coordinate an equality $\min(t_e,D_C+U_e)=s$ implies $t_e=s$ or $D_C+U_e=s$, both null conditional on the statuses. All good coordinates are nonatomic as well. Distinct edge sets of two simple finite paths yield unequal costs almost surely by conditioning on the statuses and all but one coordinate in their symmetric difference. Countability makes this simultaneous, including paths with different endpoints.
+
+Increase $M$ if necessary, and choose
+\[
+ 0<a<b<M,\qquad \nu([0,a])>0,\qquad
+ q_*=\nu([0,b)\cup(M,\infty))<1/64.
+\]
+Such a choice is possible because a nonatomic probability law has zero mass at its essential infimum. Call a coordinate eligible when $b\leq X_e\leq M$. This is exactly the event $b\leq t_e\leq M$, so the indicators are iid, including after the cap. For a specified simple path of length $\ell$, the probability of fewer than $\ell/2$ eligible edges is at most $2^\ell q_*^{\ell/2}$. Taking the union over all simple paths of that length starting from a given vertex gives the bound $(8\sqrt{q_*})^\ell$. Borel--Cantelli supplies, simultaneously at every fixed vertex, a length cutoff beyond which all simple paths have cost at least $b\ell/2$ in both metrics. Minimization reduces to finitely many candidate simple paths by comparison with the cost of any proposed path. Thus all minima exist, and the capped metric has unique minimizers.
+
+For every fixed $A,c>0$, the same estimate, summed over starting vertices of $[-An,An]^2\cap\Z^2$ and lengths $\ell\geq cn$, is $o(1)$. In particular on an event of probability $1-o(1)$ every simple path joining the boundaries of nested squares of radii $n,2n$ contains more than $\gamma$ times its length in eligible edges, for any fixed $0<\gamma<1/2$. This holds for any deterministic center. The pathwise lower bound on costs implies that the time constant of the capped metric is nondegenerate: Kingman's theorem gives the limit in lattice directions, and the eventual lower bound from the origin gives
+\[
+ \inf_{k\geq1}\frac{\E_X T_X(0,kz)}{k}\geq b\abs{z}_1/2.
+\]
+Here the infimum equals the directional limit of normalized means by subadditivity. These are exactly the hypotheses on moments, symmetry, nondegeneracy and unique paths needed for the metric part of \cite{AB}. Uniform box shape then also gives the usual linear length bound for minimizing paths with endpoints in a box, by the simultaneous eligible-edge estimate.
+
+The remaining point is the local modification. For each fixed edge $e$, couple two samples according to the following experiment. In the conditional representation given all statuses, redraw the good coordinate $e$ independently from $\nu_+$ if it is good, and do nothing otherwise. Leave every other coordinate unchanged. Since the thresholds are status-measurable and a good redraw preserves its status, both configurations have the physical law $\Pp_X$. This is a coupling of the physical configurations themselves, since good status is also exactly the event $X_e\leq M$. For an eligible input the probability of a new weight at most $a$ is the fixed positive number $\nu_+([0,a])$. Choose
+\[
+ 0<\delta<\min\{b-a,\nu_+([0,a])\}.
+\]
+Then every eligible input decreases by more than $\delta$ with conditional probability at least $\delta$. Neither upward finite energy nor a decrease operation on ineligible inputs is asserted.
+
+\section{The downward-only criterion}
+Here and below we use $K_n=[-n,n]^2\cap\Z^2$ and write $T$ for the metric of the law in question.
+\begin{theorem}\label{thm:criterion}
+Consider a translation-ergodic, square-lattice-symmetric law of positive finite edge weights with a finite marginal moment of order $p>2$, nondegenerate time constant, and almost surely unequal costs for every pair of simple finite paths with different edge sets. Suppose measurable eligible-edge tests have the following properties:
+\begin{enumerate}
+\item eligible edges have weight at least $b>0$;
+\item with probability $1-o(1)$ as $n\to\infty$, every minimizing path from $\partial K_n$ to $\partial K_{2n}$ has more than $\gamma$ times its length in eligible edges, for a fixed $\gamma>0$;
+\item for every deterministic edge there is a coupling of two samples of the law, identical off that edge, with conditional probability at least $\delta>0$ of a decrease greater than $\delta$ on an eligible input, with the same $\delta$ for all edges.
+\end{enumerate}
+Assume the eligible tests translate with the configuration. Then the law almost surely has no bigeodesic.
+\end{theorem}
+We prove this transfer using the actual proof of \cite[Part IV]{AB}. To specify our external inputs precisely, we refer to the fixed November 28, 2026 source revision in the bibliography; label names quoted below refer to that source. The metric theory of its Part II needs only the initial hypotheses of Theorem \ref{thm:criterion}. Lemma \texttt{P:lem:shape} explicitly works without A2(v)--(vii): directional subadditivity and full-group ergodicity give a deterministic time constant, and the $p>2$ local Sobolev oscillation estimate yields rooted and uniform box shape. Its subsequent metric lemmas require no local modification. In particular:
+\begin{itemize}
+\item The supporting-functional difference bounds (Part II, Sect. 3, \texttt{P:eq:two-bounds}) follow from the planar intrinsic-boundary switch inequality and stationarity along rational staircases. They apply simultaneously to sample-dependent rays and to varying sites and directions.
+\item The common-tail calibration lemma \texttt{P:lem:compactness} and the cyclic variation bound \texttt{P:lem:variation} use positivity, uniqueness and planarity.
+\item The face-area identity, perimeter proposition \texttt{P:prop:perimeter} and three-color lemma \texttt{P:lem:three-colors} use the metric statements, stationarity and square integrability of nearest-neighbor distances, without finite energy.
+\end{itemize}
+We give the changed step in full, and then identify how these inputs complete the argument.
+
+\subsection{Large avoidance costs on selected lines}
+For a bigeodesic $q=(q_i)_{i\in\Z}$ through $o=q_0$, an interval $q[i,j]$ has avoidance cost at least $L$ if every finite walk joining $q_s$ to $q_t$ with $s<i\leq j<t$, avoiding the vertices of this interval, has cost at least $T(q_s,q_t)+L$. It suffices to test arbitrarily far padded endpoints: a violating walk may be extended along the two outer portions of the line without changing its excess. We will select, measurably at each occupied site, a line such that for each integer $k\geq1$ and each sign $\sigma$ an interval $q^\sigma[k,m]$ on its $\sigma$-arm has avoidance cost at least $k$; here $q^\sigma_j=q_{\sigma j}$.
+
+Prescribe a finite central word and finitely many earlier avoidance conditions at fixed index intervals with integer thresholds; fix the next $k,\sigma$. For $h\geq0$ let $J_h$ be the event that a line realizes all prescriptions and has an interval $q^\sigma[k,m]$, for some $m\geq k$, with avoidance cost at least $h\delta$. At each fixed $m$ these conditions are closed in weights and the compact space of two-sided increment words: each comparison is between finite sums on a clopen condition on letters, and there are countably many competitors. Simplicity and all minimizing-segment tests are closed as well. Compact projection and the countable union over $m$ make the events Borel. Choose the first feasible $m$, and choose the line by successively taking the first extendible letter in a fixed interleaving of the two arms.
+
+On $A_h=J_h\setminus J_{h+1}$ take this chosen line and select an eligible edge $e$ on its tested arm after all prescribed indices and after $m$. Use the fixed-edge coupling of hypothesis (3); condition on the full input configuration. On a successful decrease by $d>\delta$ the entire line remains minimizing: pad any segment to contain $e$, and compare against simple competitors which save at most $d$. Every previous avoidance bound is preserved by the same padded comparison, using loop erasure for competitors in the punctured graph. Extend the new avoidance interval through $e$. A competitor avoiding the enlarged interval misses the edited edge, while the padded line saves $d$. Its old excess was at least $h\delta$, so the new bound exceeds $(h+1)\delta$. Hence the output lies in $J_{h+1}$.
+
+Moreover, any output witness for $J_{h+1}$ must contain $e$. If a witness avoided $e$, restoring the larger old weight would leave its own costs fixed while only increasing competitor costs, preserving its witness properties and contradicting the input membership in $A_h$. On success the output chosen line for $J_{h+1}$ and the input chosen line therefore share $e$ in the output metric. Both traverse it outward from $o$ toward its endpoint farther in that metric. By positivity and uniqueness their prefixes to that endpoint coincide.
+
+To count edits, center $K_n,K_{2n}$ at $o-ne_1$, so $o$ is on the inner boundary. The tested input arm's first prefix to the outer boundary is minimizing, has length $\ell\geq n$, and is contained in the outer square. By (2) it has more than $\gamma\ell$ eligible edges except on an event of probability $o(1)$. Rooted shape gives cost at most $L_0n$ with probability $1-o(1)$ for a deterministic $L_0$. Thus by (1) its length is at most $s_n=\lceil L_0n/(b\gamma)\rceil$. Fix a finite-cylinder event $D$ with finite coordinate set $E_D$. Exclude $E_D$ and the finite initial piece through every chosen prescription index. On $A_h$, except on an event of probability $o(1)$, at least $\gamma n/2$ choices remain.
+
+Sum the success probabilities of the individual fixed-edge experiments over the deterministic outer square outside $E_D$, restricted to inputs in $A_h\cap D$. Each surviving candidate succeeds with conditional probability at least $\delta$. On success the output belongs to $J_{h+1}\cap D$ and, by prefix equality, $e$ appears among its chosen line's first $s_n$ steps on one of its two arms. Since every experiment has the same physical output marginal, the sum is bounded above by the expected count of such edges in the chosen output line. Consequently
+\[
+ \frac{\delta\gamma n}{2}\bigl[\Pp(A_h\cap D)-o(1)\bigr]
+ \leq 2s_n\,\Pp(J_{h+1}\cap D).
+\]
+Divide by $n$ and pass to the limit. Finite-cylinder events approximate $A_h$ in probability in the product Borel sigma-field. Because $A_h$ is disjoint from $J_{h+1}$, this proves $\Pp(A_h)=0$.
+
+There are only countably many roots, finite prescriptions, levels, signs and integers $k$. Feasibility of a prescription implies $J_0$ by minimization; on the simultaneous full event it therefore implies every $J_h$. Impose the required intervals in alternating signs and increasing $k$, choosing the first feasible endpoint $m$. Interleave these choices with prescriptions of the first extendible successive letters. The nested compact sections remain nonempty and determine a line with all the bounds. All tests and choices are relative to the root, so the selected collection translates with the weights. At unoccupied sites select no line.
+
+\subsection{Represented ends}
+An end is a common-tail class of one-sided rays. Fix $y$ and one arm of a selected line through $o$. Choose its prescribed interval $q^\sigma[k,m]$ with $k>2T(o,y)$ and beyond every index of the line met by the fixed minimizer from $o$ to $y$. For $j>m$, the route made by two minimizers from $o$ through $y$ to $q^\sigma_j$ has excess at most $2T(o,y)$. Pad $o$ along the opposite arm. The avoidance bound forces the route to hit the prescribed interval in its second leg. Uniqueness of finite minimizers makes the suffix follow the line through $q^\sigma_m$. All these geodesics from $y$ therefore have a common prefix to that vertex and coincide with the arm thereafter. This proves that every selected end has a representative ray from every lattice vertex. Its Busemann function
+\[
+ B_g(x,y)=\lim_{z\to\infty\text{ along }g}\bigl(T(x,z)-T(y,z)\bigr)
+\]
+is independent of the representative, additive, dominated by $T$, and has just one tight step at each vertex, by the common-tail lemma of \cite[Part II]{AB}. The selected ends are countably indexed by site and sign.
+
+\section{Completion by the metric argument}
+For completeness we describe the remaining, unchanged argument of \cite[Part IV, Sects.~3--5]{AB}, making explicit that no additional resampling assumption is needed. Let $\mu$ be the deterministic time-constant norm and $\cB$ its unit ball. A direction is smooth if it gives a unique supporting form $r$ of $\cB$; write $S_r=\{v\in S^1:r(v)=\mu(v)\}$. The supporting-functional bounds in Part II imply the following pathwise statement: if $u_j$ is an accumulation direction of ray $g_j$, $u_j\to u$, $R_j\to\infty$, $x_j,y_j=O(R_j)$ and $(y_j-x_j)/R_j\to v$, then all limiting normalized values $B_{g_j}(x_j,y_j)/R_j$ lie between the minimum and maximum of $r(v)$ over supports at $u$. In particular a ray with a smooth accumulation direction is asymptotically linear to its unique support and its directions lie in the corresponding contact sector. Otherwise its connected accumulation set lies in the countable set of corners and is a single corner.
+
+Partition the countable selected ends into groups at each corner direction, at each nontrivial exposed face with a qualifying smooth direction, and at each remaining smooth singleton contact direction. The former two types have a countable deterministic index set; the singleton groups are countably enumerated by their realized rays. The tests are measurable and covariant. In a face group, smooth qualifying directions can be exhausted by compact subsets of its contact sector which omit any nonsmooth endpoints. Each group has a slightly larger cone of width less than $\pi$ containing its directions with angular margin, on which the relevant supporting forms are strictly positive (for a corner, all supports at that corner). Indeed square symmetry gives each contact sector width at most $\pi/2$. The supporting-functional bounds show that for each end $g$ in the group and fixed vertex $w$,
+\[
+ B_g(w,z)>0
+\]
+for all sufficiently remote $z$ in any translate of this cone. On the opposite arm of a line supplying $g$, calibration gives a negative distance from $w$ on the line. Thus the opposite arm has no accumulation direction in the cone.
+
+If three selected ends lie in one group, choose an opposite end $E$ to one of them and arrange their circular order as $a,b,c,E$. The construction of \cite[Part II, \texttt{P:lem:three-colors}]{AB} joins representative rays for $a,b$ by a bond to a proper line. The side away from the $c$-tail is also away from the $E$-tail, by the circular-order side test. Translate the cone sufficiently far backwards so that it contains the constructed line; its connected exterior contains late points of $E$. The side in question is contained in the translated cone. Any ancestor $z$ of a fixed vertex $w$ for end $c$ has $B_c(w,z)=-T(w,z)$; hence in that side there are only finitely many such ancestors. The three-color lemma implies positive offset area $H_F(a,b,c)>0$ on at least one unit face $F$.
+
+On the other hand the perimeter proposition from Part II forces this area to vanish. For a group $C$ let $V_C(x,y)$ be the supremal cyclic variation of $B_g(x,y)$ over its finite ordered lists, and $R_C(x,y)$ their range. The planar order lemma bounds $V_C(x,y)\leq4T(x,y)$. For the smooth singleton groups taken collectively, their disjoint angular blocks give
+\[
+ \sum_C V_C(x,y)\leq8T(x,y).
+\]
+For each corner group use staircase chords $p_j=ja+\lfloor\beta j\rfloor b$ directed towards that corner, for suitable signed coordinate units $a,b$ and $|\beta|\leq1$. All supports at a corner agree on the chord direction. For the smooth singleton groups use $p_j=je_1$ simultaneously, and use the same chords for each compact smooth exhaustion in a fixed face group. The supporting-functional bounds give $R_C(0,\pm p_j)/j\to0$: approximate a violation by choosing ends at each scale, and use compactness of the qualifying directions where applicable. These conditions are precisely the hypotheses of the perimeter proposition. Its metric proof compares interpolated cyclic score integrals around a square with their integrals on a column projection. The former sum face areas and the latter vanish; the bound is a sum over perimeter links of long-chord ranges times short-link variations plus squared short-link distances. By stationarity, square integrability and the sublinear ranges, the expected perimeter sum is $o(n^2)$. Neither this estimate nor the positive-area construction uses resampling. Counting the deterministic corner, face-exhaustion and face tests, and taking all singleton groups simultaneously, yields that each group has at most two distinct selected ends.
+
+An ordered pair of ends determines at most one geometric bigeodesic, by finite uniqueness. Every pair of groups therefore supplies at most four geometric lines. If one arm has smooth singleton direction $v$ and support $r$, the opposite directions $h$ satisfy $r(h)=-\mu(h)$ by calibration and the supporting-functional bound. Hence the other arm has direction $-v$, also smooth singleton. Any line not of this type has both arms in the deterministic countable list of corner and face groups. For any fixed pair from that list, choose a lattice row direction outside both contact sectors, possible since each has angular width at most $\pi/2$. On a row mark sites whose chosen line has this pair of groups. The at most four lines can have only bounded positive row coordinates, otherwise that direction would be an accumulation direction of a ray. A stationary subset of an integer row is almost surely empty if bounded above: the disjoint events of a last marked integer have equal probabilities by stationarity. Count the pairs and the parallel rows. This excludes all non-singleton-type selected lines.
+
+Finally consider a chart of forward smooth singleton directions in an angular arc $J$ contained in $v\cdot n>0$ for some signed coordinate unit $n$. On rows in the perpendicular direction $\tau$ consider the nonnegative excess of a selected line $q$ through $o$,
+\[
+ d_q(y)=\lim_{N\to\infty}
+  [T(q_{-N},y)+T(y,q_N)-T(q_{-N},q_N)]
+  =\sum_{\sigma=\pm} B_{q^\sigma}(y,o).
+\]
+Monotonicity follows by padding. Along $y=o+i\tau$ this tends to infinity as $|i|\to\infty$: otherwise an escaping subsequence with excess bounded strictly below an integer $k$ would, by the chosen avoidance interval of toll at least $k$, force the two legs through $y$ to hit that interval for arbitrarily late terminals. For a subsequence of such terminals, one fixed sign $\sigma$ and one interval vertex $w$ are hits, and uniqueness and cancellation give $T(y,w)=B_{q^\sigma}(y,w)$. Choose one pair $(\sigma,w)$ on an escaping subsequence of sites. Shape and the singleton asymptote force either $\widehat{\tau}$ or $-\widehat{\tau}$ to lie in the opposite contact of $\sigma v$, impossible since $v\cdot n>0$.
+
+On a fixed row $(x_i)$ mark the selected lines with forward direction in the chart and retain the last marked site of each direction. The last site exists by the four-line bound and transversality, and the retention is covariant along the row. Subdivide $J$ into nested dyadic angular cells. For each cell the stationary set of retained sites is empty or unbounded above, by the last-site argument. At depth $d$ assign to each retained site $i$ the next retained $j_d(i)>i$ in its cell. Since retained directions are distinct, $j_d(i)\to\infty$. Additivity gives
+\[
+ d_{q_i}(x_j)+d_{q_j}(x_i)
+   =\sum_{\sigma=\pm}(B_{q_j^\sigma}-B_{q_i^\sigma})(x_i,x_j).
+\]
+Define the charge at $i$ to be zero if unretained and otherwise the sum of the absolute increments on the right along individual row links from $i$ to $j_d(i)$. It dominates $d_{q_i}(x_{j_d(i)})$ and thus diverges at every retained site. On each row link, at most one pair per cell charges that link. Their signed angular cells lie in disjoint circular blocks (since $J$ and $-J$ are disjoint), so the cyclic variation estimate bounds total link charge by $4T(x_\ell,x_{\ell+1})$. Stationarity and Tonelli's theorem move the charges back to their starting sites, giving a uniform expectation bound $4\E T(0,\tau)<\infty$. Fatou's lemma excludes every specified retained site, and countability excludes every original mark. Countably many charts and translated rows cover all possible forward directions. This proves Theorem \ref{thm:criterion}.
+
+\section{Conclusion and scope}
+The eligible-edge construction in Sect.~3 supplies all assumptions of Theorem \ref{thm:criterion} for the physical capped law. In particular the square-lattice symmetries are preserved by the cap; the coupling is defined separately at each edge without altering any other coordinate and preserves the exact law. Hence the capped environment almost surely has no bigeodesics. Lemmas \ref{lem:circuits} and \ref{lem:exact} then yield Theorem \ref{thm:main} for the original environment. The argument makes no assertion about raw shape convergence or Busemann asymptotics for a moment-free input, nor about atomic laws, infinite edge weights, or other dimensions.
+
+The contribution relative to \cite{AB} is the changed hypothesis in the local selection argument and an exact cap realizing it. Relative to \cite{Kang}, the conclusion is the same moment-free statement, and the circuit-cap strategy is precedent. This manuscript instead relies on the later stationary-law metric argument of \cite{AB}, requiring no stipulated transfer of limiting graphs or upward edits from the earlier proof of \cite{OAI}. It establishes the implication from those explicitly identified published proof inputs; it should not be described as a first resolution of the moment-free statement or an independently formalized proof of the underlying planar geometric theory.
+
+\section*{AI use declaration}
+Generative AI contributed substantively to the research and preparation of this manuscript, including the formulation and development of the cap and resampling transfer, mathematical drafting, comparison of the hypotheses and proof dependencies of the cited works, and adversarial internal review and revision of the proof. The external Armstrong--Bou-Rabee draft itself reports AI-generated mathematics and Lean formalizations for its stated theorems. No Lean verification of the changed hypotheses or the proof in this manuscript was performed, and this manuscript has not received external human peer review. The named author is responsible for checking and accepting all mathematical and bibliographic claims before dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{AH} D. Ahlberg and C. Hoffman, \emph{Random coalescing geodesics in first-passage percolation}, preprint, arXiv:1609.02447v2.
+\bibitem{AB} S. Armstrong and A. Bou-Rabee, \emph{Geodesics and the limit shape in planar first-passage percolation}, draft of November 28, 2026, Parts II and IV. \href{https://github.com/nitromannitol/FPP-Geodesics/tree/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd}{Fixed source revision}; see the \href{https://raw.githubusercontent.com/nitromannitol/FPP-Geodesics/9e730be7ed4d18f8fbc5b5d78447c65f77e258cd/papers/simplified/Combined/paper.tex}{combined text} and repository documentation.
+\bibitem{DH} M. Damron and J. Hanson, \emph{Bigeodesics in first-passage percolation}, Comm. Math. Phys. \textbf{349} (2017), 753--776; \href{https://arxiv.org/abs/1512.00804}{arXiv:1512.00804v2}.
+\bibitem{Kang} M. Kang, \emph{Removing the moment assumption from a stipulated planar no-bigeodesics theorem}, preprint, version 2 (November 17, 2026), \href{https://doi.org/10.5281/zenodo.24322515}{doi:10.5281/zenodo.24322515}; \href{https://aixiv.online/abs/2611.01829}{aiXiv:2611.01829}.
+\bibitem{Kesten} H. Kesten, \emph{Aspects of first passage percolation}, in \emph{\'Ecole d'\'Et\'e de Probabilit\'es de Saint-Flour XIV--1984}, Lecture Notes in Math. \textbf{1180}, Springer, 1986, pp.~125--264.
+\bibitem{OAI} OpenAI, \emph{No bigeodesics in planar first-passage percolation}, preprint (September 24, 2026), \href{https://github.com/openai/math/tree/main/preprints/No-bigeodesics-in-planar-first-passage-percolation-September-24-2026}{source}.
+\end{thebibliography}
+\end{document}
+
