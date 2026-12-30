@@ -1,0 +1,282 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Disconnected free uniform spanning forests for every generating set of high-dimensional amalgams},pdfauthor={Zhen Wang}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\FUSF}{\operatorname{FUSF}}
+\newcommand{\WUSF}{\operatorname{WUSF}}
+\newcommand{\Cay}{\operatorname{Cay}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\T}{\mathbb T}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title[Disconnected forests for every generating set]{Disconnected free uniform spanning forests for every generating set of high-dimensional amalgams}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 2026}
+\subjclass[2020]{Primary 60K35, 60D05; Secondary 05C81, 20E06}
+\keywords{Free uniform spanning forest, Cayley graph, amalgamated free product, trace random walk, Fourier analysis}
+\begin{document}
+\begin{abstract}
+Pete and Tim\'ar asked whether each finitely generated treeable group with distinct free and wired uniform spanning forests admits a finite generating set for which the free forest is connected. We answer their Problem 6.1 negatively, proving the counterexample $\Z^5*\Z^5$ suggested by Hutchcroft. More generally, for every free product $\Z^d*B$ with $d\geq5$ and $B$ finitely generated, its free uniform spanning forest has infinitely many components for every finite generating set. The result extends to finite amalgamated free products with a virtually $\Z^d$ factor. The connection probability along a finite-index lattice in that factor is $O((1+|a|)^{4-d})$. The argument uses an exhaustion by periodic amenable tubes and a uniform Green-function convolution estimate for the random-walk traces on a fixed core.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+For an infinite connected locally finite graph $G$, its free uniform spanning forest $\FUSF(G)$ is the weak limit of the uniform spanning trees on finite connected induced exhaustions. The wired uniform spanning forest $\WUSF(G)$ is defined by contracting the complement of each finite exhaustion set. We use standard facts about both measures from \cite{BLPS,LP}.
+
+Pete and Tim\'ar \cite{PT} showed that a virtually free group can have a connected FUSF on one Cayley graph and a disconnected FUSF on another. They asked whether this variation occurs for every finitely generated treeable group with distinct free and wired forests \cite[Problem 6.1]{PT}. Hutchcroft suggested $\Z^5*\Z^5$ as a possible counterexample (see the paragraph following that problem). We show that it is indeed a counterexample, and give a stronger result for arbitrary finite amalgams.
+
+\begin{theorem}\label{thm:main}
+Let $d\geq5$, and let
+\[
+       \Gamma=A*_C B
+\]
+where $A$ is a finitely generated virtually $\Z^d$ group, $B$ is finitely generated, and $C$ is a finite common subgroup via injective homomorphisms. Fix a finite-index subgroup $L\cong\Z^d$ of $A$ and identify it with $\Z^d$. For every finite symmetric generating set $S$ of $\Gamma$, on the unweighted Cayley graph $G=\Cay(\Gamma,S)$ there exists a constant $K<\infty$ such that
+\begin{equation}\label{eq:main}
+ \Prob_{\FUSF(G)}(1\leftrightarrow a)
+       \leq K(1+|a|)^{4-d}\qquad(a\in L).
+\end{equation}
+Here $|a|$ is the Euclidean lattice norm in the chosen identification, and $1\leftrightarrow a$ denotes connection by a finite forest path. Almost surely $\FUSF(G)$ has infinitely many components.
+\end{theorem}
+
+The constant is allowed to depend on the group data, the chosen lattice and the generating set. The estimate is only an upper bound, not an assertion of an asymptotic equivalent or a uniform bound over different generating sets. The theorem allows a trivial $C$, in which case $\Gamma=A*B$, and it places no amenability condition on $B$ for the forest conclusion.
+
+\begin{corollary}\label{cor:pt}
+If additionally $B$ is infinite amenable, then $\Gamma$ is treeable with $\beta_1^{(2)}(\Gamma)=1/|C|>0$. Consequently every such group is a negative example to Problem 6.1 of \cite{PT}. In particular this holds for $\Z^5*\Z^5$.
+\end{corollary}
+
+The already known standard-generator example $\Z^d*\Z_2$ is discussed in \cite[Example 9.9]{BLPS}; its proof uses the separating edges between lattice pieces. Those edges need not be separating for another generating set. Our strategy is to avoid an assertion of free-wired equality on the entire Cayley graph, and instead use a nested exhaustion of it by connected periodic subgraphs, each with an amenable lattice action. A uniform estimate through this exhaustion is essential because connection probabilities are not continuous for local weak limits.
+
+Throughout the proof below all graphs have unit edge conductances. The notation $K$ for positive constants may change between inequalities. We may remove the identity from a generating set, and use the right-multiplication convention for Cayley edges so that left multiplication acts by graph automorphisms.
+
+\section{Periodic tubes and their core}
+
+Choose a finite symmetric generating set $S_0$ consisting of generators of the two factors, including all nonidentity elements of $C$. Write $\dist_0$ for its word metric and
+\[
+       r(x)=\dist_0(x,A),\qquad
+       J=\max_{s\in S}|s|_{S_0},\qquad
+       M=\max_{t\in S_0}|t|_S.
+\]
+We use the following geometric consequences of the free product with amalgamation.
+
+\begin{lemma}\label{lem:geometry}
+In the standard graph $\Cay(\Gamma,S_0)$, every connected component of the complement of the vertex set $A$ can attach to $A$ only through one coset $bC$ with $b\in A$. Moreover the subgraph on $A$ with its standard factor generators is isometrically embedded in this graph.
+\end{lemma}
+\begin{proof}
+The Bass--Serre tree for the amalgam has vertices the left cosets of $A$ and $B$, and edges the left cosets of $C$, with their two containing factor cosets as endpoints. It is a tree by the amalgam normal-form theorem \cite{Serre}. Every standard graph edge lies in some factor coset, and the adjacent factor cosets meet along their incidence coset of $C$.
+
+Remove the root vertex $A$ from the incidence tree. Each branch is incident to the root by one edge, whose coset is some $bC\subseteq A$. A standard-graph path avoiding $A$ lies in a single branch: indeed any vertex outside $A$ corresponds to an incidence edge that is not incident to the root, and two neighboring such vertices correspond to edges having a common factor-coset vertex. Thus any entrance into $A$ from this branch is through the indicated coset. This proves the attachment statement. For a standard path with endpoints in $A$, replace each excursion away from $A$ by the single edge between its endpoints in $bC$ (or by a path of length zero if the endpoints coincide), using the inclusion of $C\setminus\{1\}$ in $S_0$. This produces a path entirely in $A$ of no greater length. The induced factor-word distance therefore equals the ambient distance. If there are no vertices outside $A$, the assertions hold directly.
+\end{proof}
+
+Fix an integer $R\geq J$, and let
+\[
+ U=\{x:r(x)\leq R\}.
+\]
+Left multiplication by $L$ acts freely on every tube $\{x:r(x)\leq N\}$, with finitely many orbits for each fixed $N$. Indeed, each tube is contained in the product of $A$ with the finite standard ball of radius $N$, and $L$ has finite index in $A$. Fix one finite set of representatives $\mathcal K$ for $U$, containing $1$ as a representative, and write $U=L\times\mathcal K$ via $(z,h)\mapsto zh$. Write $h_0=1$ and use additive lattice notation for the $L$ coordinate. For each chosen representative $h$ choose a nearest point $q(h)\in A$ in standard distance, and put $q(zh)=zq(h)$ in multiplicative group notation. This is an equivariant map $U\to A$ satisfying $\dist_0(x,q(x))\leq R$.
+
+For $N\geq R+MJ$, let $G_N$ be the component containing $A$ of the $S$-graph induced by $\{x:r(x)\leq N\}$. All vertices of $A$ lie in one such component: replace the standard steps of a path within $A$ by $S$-words of length at most $M$; the resulting path stays at distance at most $MJ$ from $A$ in the standard metric. Similarly, replacing the steps of a standard shortest path from a vertex of $U$ to $A$ gives a path inside the $N$-tube. Thus $U\subseteq V(G_N)$. The graphs $G_N$ are connected, nested, invariant under left $L$ with finite quotient, and exhaust $G$. To see exhaustion, any fixed finite $S$-path from the identity lies in a sufficiently large tube, hence in its component. Edges are inherited from the induced subgraphs, so every fixed finite edge set eventually appears.
+
+We next record two uniform geometric estimates. For any fixed bound $D_1$, if $u,v\in U$ satisfy $\dist_0(q(u),q(v))\leq D_1$, their lattice coordinates differ by an element of a fixed finite set. In fact writing $u=zh$ and $v=z'k$, the quantity $q(h)^{-1}z^{-1}z'q(k)$ belongs to a finite standard ball of $A$. There are only finitely many choices for $h,k$, proving the assertion. Every direct $S$-edge between core vertices has this property with $D_1=2R+J$.
+
+An $S$-edge between two vertices outside $U$ admits a standard replacement path of length at most $J$ avoiding $A$, since the starting vertex has distance greater than $R\geq J$ from $A$. Thus every excursion outside $U$ stays in one standard connected component of the complement of $A$. Suppose an excursion begins with an edge from $u\in U$ to $v\notin U$. A standard shortest path from $v$ to $A$ has length at most $R+J$ and by Lemma~\ref{lem:geometry} ends in the coset $bC$ attaching that standard component. Hence there is $b_1\in bC$ with $\dist_0(u,b_1)\leq R+2J$. The chosen point $q(u)$ is within $R$ from $u$, giving
+\begin{equation}\label{eq:attach}
+      \dist_0(q(u),b_1)\leq2R+2J .
+\end{equation}
+The same estimate holds for a returning endpoint. It follows from the bounded diameter (at most one) of $bC$ and from the preceding finite-coordinate observation that the endpoints in $U$ of any excursion differ by a lattice displacement in a fixed finite set, independent of the tube depth $N$.
+
+The same estimate applies to two departures into the same standard component, even if they belong to different walks. In particular if two walks starting in $U$ ever meet outside $U$, then their ranges in $U$ contain vertices whose cell coordinates differ by an element of one fixed finite set $\mathcal D\subseteq L$. A meeting inside $U$ has equal cell coordinates. We may and do choose $\mathcal D$ symmetric, including zero. This argument needs only the attachment estimate \eqref{eq:attach}; it does not assert that arbitrary standard branches have a uniform total volume. For a fixed $N$, however, the intersection of any one standard component with the $N$-tube is finite: a shortest path to $A$ from every point in it ends in its finite attachment coset, so the intersection lies in the standard $N$-neighborhood of that coset.
+
+\section{Uniform ellipticity of the core trace}
+
+On $G_N$ consider the continuous-time random walk with rate one along each incident edge. Its jump chain is simple random walk and its total jump rate is at most $D=|S|$. Start it in $U$. Delete all times spent away from $U$ to obtain its trace on that fixed set. Each off-core excursion returns almost surely: it is confined to a finite set in a fixed standard component, and in the connected graph $G_N$ each of its states has a path to $U$. The finite-state chain thus cannot avoid $U$ forever.
+
+The exact trace is a conservative symmetric continuous-time Markov chain. For two distinct core vertices $u,v$ its jump conductance $c_N(u,v)$ is the total rate of an initial step out of $u$ followed by first return to the core at $v$, counting a direct edge as a transition. To verify this, use the strong Markov property at attempted departures from a core vertex; excursions returning to the same vertex cause no change of state. The total rate of genuine departures is at most $D$. Symmetry follows by summing the probabilities of finite excursion paths: a path of length $m$ with all interior vertices outside $U$ has initial-edge rate one multiplied by the reciprocal degrees at its $m-1$ intermediate vertices. Its reversal has the same product. Summing over these paths gives $c_N(u,v)=c_N(v,u)$. There is no killing, and the jump rates are bounded, so infinite trace time is well defined.
+
+These rates are invariant under $L$. By the estimates in the previous section, they have only a fixed finite set of relative cell displacements, independent of $N$. All their coefficients are bounded by $D$. We also need a uniform lower bound on finitely many comparison paths. For each $h\in\mathcal K$ fix an $S$-path joining $(0,h)$ to $(0,h_0)$ in some tube; for each lattice coordinate unit vector $e_j$ fix an $S$-path joining $(0,h_0)$ to $(e_j,h_0)$ in some tube. There are finitely many such paths, all contained in $G_N$ when $N$ is large enough; henceforth increase the lower cutoff for $N$ accordingly. Partition each path into successive visits to $U$. Any piece with distinct endpoints and length $m$ induces a positive trace conductance at least $D^{-(m-1)}$, by requiring traversal of that exact segment. Pieces returning to their starting point can be omitted. Therefore the comparison paths consist of a bounded number of trace edges of conductances bounded below by a common positive constant for all such $N$.
+
+Use Fourier transform in $L=\Z^d$, with dual variable $\theta\in\T^d=[-\pi,\pi]^d$ and normalized Haar measure. The nonnegative generator Laplacian of the trace is a Hermitian matrix $L_N(\theta)$ on $\C^\mathcal K$ with quadratic form
+\begin{equation}\label{eq:form}
+ \langle v,L_N(\theta)v\rangle
+  =\frac12\sum_{h,k\in\mathcal K}\sum_{z\in\Z^d}
+  c_N((0,h),(z,k))\,|v_h-e^{i\theta\cdot z}v_k|^2 .
+\end{equation}
+Only a fixed finite set of shifts $z$ can occur. Thus the matrices are trigonometric polynomials with all coefficients and derivatives of each fixed order uniformly bounded.
+
+\begin{lemma}\label{lem:ellip}
+There exists $c>0$, independent of $N$, such that
+\begin{equation}\label{eq:ellip}
+ \langle v,L_N(\theta)v\rangle
+ \geq c\left(\sum_{h\in\mathcal K}|v_h-v_{h_0}|^2
+      +\sigma(\theta)|v_{h_0}|^2\right),
+ \qquad
+ \sigma(\theta)=\sum_{j=1}^d|1-e^{i\theta_j}|^2 .
+\end{equation}
+Consequently $L_N(\theta)\geq c'\sigma(\theta)I$ for some fixed $c'>0$.
+\end{lemma}
+\begin{proof}
+Along a comparison path, telescope the complex amplitudes $e^{i\theta\cdot z}v_h$ at its successive core vertices. Each successive difference, up to a phase factor of modulus one, is one of the summands in \eqref{eq:form}. By Cauchy--Schwarz, the square of the whole difference is bounded by the path length times the sum of the squares of its differences. The path carries a common strictly positive lower bound on its trace conductances, and uses at most a fixed number of steps. Hence it is controlled by a fixed multiple of \eqref{eq:form}, including possible repetitions of the same edge type. For the paths from $(0,h)$ to $(0,h_0)$ the whole difference is $v_h-v_{h_0}$. For the paths in lattice directions it is $(1-e^{i\theta_j})v_{h_0}$. Summing the finitely many bounds proves \eqref{eq:ellip}. Finally,
+\[
+ \norm v^2\leq
+ 2\sum_h|v_h-v_{h_0}|^2+2|\mathcal K||v_{h_0}|^2.
+\]
+Multiplying by the bounded function $\sigma$ proves the final assertion.
+\end{proof}
+
+At $\theta=0$ the kernel is exactly the constant vectors, and \eqref{eq:ellip} yields a uniform spectral gap on their orthogonal complement. Away from $\theta=0$ the matrix is invertible. The bound $\sigma(\theta)\geq c_d|\theta|^2$ near zero and its positive lower bound on closed sets away from zero will be used below.
+
+\section{A uniform Green-function convolution estimate}
+
+Write $g_N(u,v)$ for the trace Green function, integrating its transition kernel over continuous time. Fourier transform of the resolvent of the trace gives $(L_N(\theta)+\varepsilon I)^{-1}$, $\varepsilon>0$. The pointwise bound from Lemma~\ref{lem:ellip} is at most $K\sigma(\theta)^{-1}$ away from zero. Since $d\geq5$, this bound is integrable and also square-integrable on the torus. Monotone convergence for the time-integral kernel and dominated convergence in Fourier inversion establish that $g_N$ is the kernel of the Fourier multiplier $L_N(\theta)^{-1}$; in particular it is finite everywhere. For each fixed starting vertex its row is square-summable. The trace is transient, and the original walk on the connected graph $G_N$ is also transient. Indeed occupation time at a core vertex equals that of the trace, has finite expectation, and would be infinite almost surely on infinitely many visits to that vertex (the exponential holding times at each visit have the same positive mean). Transience then holds by irreducibility of the original walk.
+
+For the trace started at $x\in U$, the strong Markov property at first hitting a core vertex $u$ gives
+\begin{equation}\label{eq:hit}
+ \Prob_x(\text{visit }u)\leq D g_N(x,u).
+\end{equation}
+After first hitting $u$, the trace's mean holding time is at least $1/D$, since the trace rates have total at most $D$; the Green kernel includes this time. The irreducible trace has positive leaving rate at every vertex. Therefore the probability of visiting cell $z$ is at most $D\sum_h g_N(x,(z,h))$.
+
+For independent original walks started at $1=(0,h_0)$ and $a=(a,h_0)$, with $a\in L$, every range intersection entails visits to core cells differing by some $\delta\in\mathcal D$, by Section 2. Write $G_{N,x}(z)=\sum_{h\in\mathcal K}g_N(x,(z,h))$. By independence, a union bound and \eqref{eq:hit},
+\begin{equation}\label{eq:intersection}
+ \Prob(\text{ranges intersect})
+  \leq D^2\sum_{z\in L}\sum_{\delta\in\mathcal D}
+     G_{N,1}(z)G_{N,a}(z+\delta).
+\end{equation}
+All terms are nonnegative, and the sum is finite by Cauchy--Schwarz and square-summability. Let $J_{\mathcal K}$ be the all-ones matrix of size $|\mathcal K|$, and set
+\[
+      P(\theta)=
+          \sum_{\delta\in\mathcal D}e^{i\theta\cdot\delta}J_{\mathcal K}.
+\]
+Parseval's identity shows that, up to the factor $D^2$, the sum in \eqref{eq:intersection} is the $(h_0,h_0)$ matrix-entry Fourier coefficient at displacement $a$ of
+\begin{equation}\label{eq:mult}
+      Q_N(\theta)=L_N(\theta)^{-1}P(\theta)L_N(\theta)^{-1}.
+\end{equation}
+To see this explicitly, the convolution operator on the core with kernel one between cells of displacement in $\mathcal D$ and zero otherwise has multiplier $P(\theta)$. Pairing its action on one Green row with the other Green row yields the displayed coefficient, since the Green operator is symmetric. The inverse matrices are in $L^2$ and $P$ is bounded, so $Q_N\in L^1$. 
+
+
+\begin{lemma}\label{lem:deriv}
+For every multi-index $\alpha$ there is $K_\alpha<\infty$, independent of $N$, such that for $\theta\ne0$ near zero,
+\begin{equation}\label{eq:deriv}
+ \begin{split}
+ \norm{\partial^\alpha L_N(\theta)^{-1}}
+       &\leq K_\alpha|\theta|^{-2-|\alpha|},\\
+ \norm{\partial^\alpha Q_N(\theta)}
+       &\leq K_\alpha|\theta|^{-4-|\alpha|}.
+ \end{split}
+\end{equation}
+On closed sets disjoint from zero all such derivatives are uniformly bounded.
+\end{lemma}
+\begin{proof}
+The assertion away from zero follows by Lemma~\ref{lem:ellip} and differentiation of the inverse. At zero, by the uniform gap on the orthogonal complement of the constants, there is one small isolated eigenvalue $\lambda_N(\theta)$ for $|\theta|\leq r_0$ with $r_0>0$ independent of $N$. Its spectral projection $E_N(\theta)$ has rank one. The projection, the eigenvalue and the inverse on the complementary subspace have uniformly bounded derivatives of every fixed order in this ball. For detail, at $\theta=0$ choose a circular contour centered at zero inside the uniform spectral gap. Uniform bounds on the first derivatives of $L_N$ give a fixed ball in which its perturbation norm is small enough that the resolvent on the contour has uniformly bounded norm. The Riesz projection is the integral of this resolvent; differentiating resolvent products gives the asserted derivative bounds. The small eigenvalue is $\operatorname{tr}(L_NE_N)$, and the complementary inverse can be written $(L_N+E_N)^{-1}(I-E_N)$, whose derivatives are uniformly bounded by the spectral gap. If there is no nontrivial complement, these conclusions hold with the constant zero complementary inverse.
+
+Since the nonnegative eigenvalue vanishes at zero, also $\nabla\lambda_N(0)=0$. The uniform second derivative bound gives $\nabla\lambda_N(\theta)=O(|\theta|)$ and $\lambda_N(\theta)=O(|\theta|^2)$, while Lemma~\ref{lem:ellip} gives $\lambda_N(\theta)\geq c|\theta|^2$. Differentiating the reciprocal, or inducting on the order in $\lambda_N\cdot\lambda_N^{-1}=1$, gives
+\[
+       |\partial^\alpha(\lambda_N^{-1})|
+              \leq K_\alpha|\theta|^{-2-|\alpha|}.
+\]
+Indeed each first derivative of the eigenvalue contributes $O(|\theta|)$, each derivative of order at least two is bounded, and every inverse factor contributes at most $K|\theta|^{-2}$. Use
+\[
+       L_N^{-1}=\lambda_N^{-1}E_N+
+                           (L_N+E_N)^{-1}(I-E_N)
+\]
+to prove the first line of \eqref{eq:deriv}. The second follows by Leibniz's rule because $P$ is a fixed trigonometric polynomial.
+\end{proof}
+
+Choose a smooth dyadic partition of unity near zero on $\T^d$ with annular pieces of radius comparable to $s=2^{-j}$, and a smooth outside piece supported away from zero. For clarity, on each annulus the cutoffs have derivatives of order $m$ bounded by $K_m s^{-m}$; such cutoffs are obtained by scaling one compactly supported smooth function of the radius and taking consecutive differences. By \eqref{eq:deriv}, the coefficient of the annularly cut off function $Q_N$ at displacement $a$ is bounded in norm by $Ks^{d-4}$. Integrating by parts $m$ times in a coordinate with $|a_j|\geq |a|/\sqrt d$ improves this to $K_m s^{d-4}(s|a|)^{-m}$ for $a\ne0$. There are no boundary contributions on a torus, and the cutoff ensures integrability of the differentiated function. Thus the coefficient is bounded by
+\begin{equation}\label{eq:dyadic}
+       K_m s^{d-4}\min\{1,(s|a|)^{-m}\}.
+\end{equation}
+Choose the integer $m>d-4$. Since $d>4$, the sum over $s\leq |a|^{-1}$ is at most $K|a|^{4-d}$; the other scales sum to the same bound by $m>d-4$. The outside smooth part has coefficient $O(|a|^{-m})$ by integration by parts. The sum of the annular pieces converges in $L^1$ by $d>4$, so these bounds apply to the coefficient of $Q_N$ itself. The case $a=0$ follows from its uniform $L^1$ bound. We conclude from \eqref{eq:intersection} that
+\begin{equation}\label{eq:raw}
+       \sup_{N}\Prob(\text{ranges from $1$ and $a$ intersect in }G_N)
+          \leq K(1+|a|)^{4-d}.
+\end{equation}
+Here the supremum is over all depths at least the fixed cutoff chosen in Section 3. In particular the estimate does not deteriorate as arbitrarily many vertices in the standard branches are added to the tube.
+
+\section{Free and wired forests on each tube}
+
+We now compare forests using \eqref{eq:raw}. The graph $G_N$ has finitely many vertex orbits under the free $L$ action. Fix $N$ and take a set of representatives $\mathcal K_N$. Every edge changes the cell coordinate for this representation by an element of some finite set (for this step the set may depend on $N$). Thus the boxes of all cells in $[-t,t]^d$ have edge boundary negligible compared to their volume as $t\to\infty$.
+
+\begin{lemma}\label{lem:equality}
+For each retained depth $N$, $\FUSF(G_N)=\WUSF(G_N)$.
+\end{lemma}
+\begin{proof}
+For any forest, the sum of degrees at the vertices of a finite box is at most twice its vertex count plus the number of edges in its boundary, because internal forest edges form an acyclic graph. By $L$-invariance of the free forest and the preceding boxes, its expected degree averaged over $\mathcal K_N$ is at most two.
+
+The graph $G_N$ is transient by Section 4. The oriented wired forest, from Wilson's method rooted at infinity, has one outgoing edge at every vertex and its law is invariant under graph automorphisms \cite[Theorem 5.1 and Proposition 5.3]{BLPS}. Average expected indegree over $\mathcal K_N$ equals average expected outdegree: simply sum each oriented-edge class under the free $L$ action, once with its tail translated to the representative and once with its head translated to the representative. The sums are finite by finite quotient and bounded degrees. Thus the wired average expected degree is exactly two. The wired forest is stochastically dominated by the free forest \cite[Section 5]{BLPS}, so every individual edge-inclusion probability for the free forest is at least its wired counterpart. Equality of average degrees therefore forces equality of every incident edge probability on the representative set, hence of every edge probability by invariance. A monotone coupling then identifies the forests almost surely, by countability of the edge set. This proves the lemma.
+\end{proof}
+
+This argument uses amenable boxes in the periodic tube, not an assertion that the whole amalgamated Cayley graph is amenable. In Wilson's algorithm for the wired forest on $G_N$, begin with a transient walk from $1$, and then run an independent walk from $a$ until it hits the first infinite loop erasure, if it does. If it never hits that path, later steps of the algorithm attach to at most one existing component and cannot join these two distinct components. Hence the connection event in the wired forest implies intersection of the original independent walk ranges. By Lemma~\ref{lem:equality} and \eqref{eq:raw},
+\begin{equation}\label{eq:tubeforest}
+ \Prob_{\FUSF(G_N)}(1\leftrightarrow a)
+             \leq K(1+|a|)^{4-d}
+\end{equation}
+uniformly over the tube depths.
+
+We pass to the full Cayley graph without assuming that connectivity is a cylinder event. First, the free forests on the nested infinite graphs $G_N$ converge locally to $\FUSF(G)$. One can use the finite-energy free resistance characterization and transfer-current formulas to see this. An elementary exhaustion argument also suffices: given an increasing enumeration of the finite edge sets of $G$, each is eventually included in $G_N$. Along any sequence of depths tending to infinity, pass to a subsequence containing the first $j$ enumerated edges at its $j$th step. On each such infinite tube choose a finite connected induced subgraph containing the preceding chosen finite subgraph and the first $j$ edges. Enlarge it so that the finite uniform spanning tree marginals on these edges differ from those of the tube free forest by at most $1/j$ in total variation. This is possible by the existence and exhaustion independence of the free forest \cite[Section 5]{BLPS}. The selected finite subgraphs exhaust $G$, and their free spanning tree laws converge locally to $\FUSF(G)$. In particular any sequence of tube laws has a subsequence converging locally to this same limit, as asserted.
+
+For fixed $a$ and a fixed finite subgraph $H\subset G$ containing $1,a$, connection by a forest path wholly in $H$ is a cylinder event. Its tube probabilities are bounded by \eqref{eq:tubeforest} once $H$ is included in the tube. Passing to the local limit and then increasing $H$ along an exhaustion yields \eqref{eq:main}, since any connection in a tree is witnessed by a finite path. This order of limits is crucial.
+
+It remains to count components. For any integer $m\geq2$ choose $m$ lattice vertices pairwise so far apart that \eqref{eq:main} and left-translation invariance bound every pairwise connection probability by $1/m^2$. The union bound gives positive probability that all $m$ points belong to distinct components. The free forest on a Cayley graph is ergodic under graph automorphisms \cite[Corollary 8.2]{BLPS}. Its number of components is invariant, hence almost surely constant (possibly infinite). Since the preceding event has positive probability for every $m$, the component count must be infinite almost surely. Theorem~\ref{thm:main} is proved.
+
+\section{Treeability and the original problem}
+
+We finish by establishing the group-side hypotheses of Corollary~\ref{cor:pt}. We give the details because the graph statement does not require $B$ to be amenable, while this group-side conclusion does.
+
+Suppose $B$ is infinite amenable. The virtually abelian $A$ is also infinite amenable. Consider a free probability measure preserving action of $\Gamma$, for example a Bernoulli action with a non-atomic label space. On almost every orbit the incidence of the $A$-, $B$- and $C$-classes is the Bass--Serre tree: the vertices are the two kinds of factor classes and the edges are $C$-classes. This follows from freeness and the group normal forms, with left and right coset conventions interchanged by inversion if necessary.
+
+Choose a measurable representative of each finite $C$-class (equivalently a Borel transversal on a conull invariant Borel set), and put a star tree within each such class using its representative as center. The restrictions of the orbit relations of $A$ and $B$ to the transversal are hyperfinite probability measure preserving relations: the original restrictions are hyperfinite by the amenable-action theorem \cite{CFW}, and restricting a hyperfinite relation to a measurable subset preserves hyperfiniteness. Each restricted relation admits a measurable treeing. Use its edges between the chosen representatives together with the stars. On a full $\Gamma$-class the resulting graph is a tree: after contracting the finite stars, the vertices are the edges of the incidence tree, and within the edges incident to any factor vertex we inserted a tree. The union of these trees is connected; it has no cycles, since distinct factor pieces meet in at most one vertex according to an incidence tree. More explicitly any finite putative cycle would lie in the pieces of a finite subtree of the incidence tree; pruning a leaf piece, which meets the other pieces at a single vertex, rules out such a cycle. Expanding the finite stars preserves connectedness and absence of cycles. Thus we have a measurable treeing of a free action of $\Gamma$, proving treeability.
+
+For these infinite amenable factors $A,B$, the standard cost additivity formula for amalgamation over the finite subgroup $C$ gives
+\[
+       \operatorname{cost}(\Gamma)
+       =1+1-(1-1/|C|)=1+1/|C|
+\]
+(see \cite[Th\'eor\`eme IV.15]{Gab00}). Equivalently the common $C$-class stars contribute cost $1-1/|C|$, and each of the two treeings on the transversal contributes $1/|C|$, since the normalized transversal measure is the restriction of the probability measure rescaled by $|C|$. For treeable infinite groups the first $\ell^2$-Betti number equals cost minus one \cite[Corollaires 3.16 and 3.23]{Gab02}. Therefore $\beta_1^{(2)}(\Gamma)=1/|C|$. The Cayley-graph identity between mean free-forest degree and $2+2\beta_1^{(2)}(\Gamma)$, as recalled in \cite[Introduction]{PT}, implies $\FUSF\ne\WUSF$ on every Cayley graph of the group with a finite generating set.
+
+The group is finitely generated and meets all the hypotheses of Problem 6.1 of \cite{PT}. Theorem~\ref{thm:main}, however, says the free forest is disconnected for \emph{every} such Cayley graph, so the requested connected example cannot exist. Setting $C=\{1\}$ and $A=B=\Z^5$ proves the particular counterexample proposed by Hutchcroft in that paper. This proves Corollary~\ref{cor:pt}.
+
+\begin{remark}
+Bursics, Greb\'ik and Vidny\'anszky \cite[Theorem 2]{BGV} recently proved that each nonabelian finite-rank free group admits both connected and disconnected free-forest examples. We make no claim about the distinct Problems 6.4--6.5 or 6.11--6.13 in \cite{PT}, which concern parameters for direct products of trees with finite graphs.
+\end{remark}
+
+\section*{Acknowledgment and AI disclosure}
+Artificial intelligence systems contributed substantially to the proof strategy, derivations, literature search, mathematical checking and writing. Earlier forest theory, Hutchcroft's suggested example and group-theoretic inputs are credited. This research proof candidate remains subject to scrutiny.
+
+\begin{thebibliography}{99}
+\bibitem{BLPS}
+I.~Benjamini, R.~Lyons, Y.~Peres and O.~Schramm,
+\emph{Uniform spanning forests}, Ann. Probab. \textbf{29} (2001), 1--65.
+\bibitem{BGV}
+B.~Bursics, J.~Greb\'ik and Z.~Vidny\'anszky,
+\emph{A counterexample to the subgraphings approximate the cost problem},
+preprint (2026), \href{https://arxiv.org/abs/2611.20262v1}{arXiv:2611.20262v1}.
+\bibitem{CFW}
+A.~Connes, J.~Feldman and B.~Weiss,
+\emph{An amenable equivalence relation is generated by a single transformation},
+Ergodic Theory Dynam. Systems \textbf{1} (1981), 431--450.
+\bibitem{Gab00}
+D.~Gaboriau, \emph{Co\^ut des relations d'\'equivalence et des groupes},
+Invent. Math. \textbf{139} (2000), 41--98.
+\bibitem{Gab02}
+D.~Gaboriau, \emph{Invariants $\ell^2$ de relations d'\'equivalence et de groupes},
+Publ. Math. Inst. Hautes \'Etudes Sci. \textbf{95} (2002), 93--150.
+\bibitem{LP}
+R.~Lyons and Y.~Peres, \emph{Probability on Trees and Networks},
+Cambridge University Press, 2016.
+\bibitem{PT}
+G.~Pete and \'A.~Tim\'ar,
+\emph{The free uniform spanning forest is disconnected in some virtually free groups, depending on the generator set},
+Ann. Probab. \textbf{50} (2022), 2218--2243, \href{https://arxiv.org/abs/2006.06387v2}{arXiv:2006.06387v2} (2021).
+\bibitem{Serre}
+J.-P.~Serre, \emph{Trees}, Springer, 1980.
+\end{thebibliography}
+\end{document}

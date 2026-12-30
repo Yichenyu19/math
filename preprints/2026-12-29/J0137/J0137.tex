@@ -1,0 +1,855 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.10in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Mult}{\operatorname{Mult}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\one}{\mathbf 1}
+\setlength{\emergencystretch}{2em}
+\title[The Pinsky threshold and continuum polymer limit]{The $2/5$ threshold for increasing subsequences of random permutations and a continuum polymer limit}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{60C05, 60F05, 60G55, 60H15, 62G10}
+\keywords{Random permutations, increasing subsequences, planted detection, Poisson chaos, directed polymers, stochastic heat equation}
+\hypersetup{pdftitle={The 2/5 threshold for increasing subsequences of random permutations and a continuum polymer limit},pdfauthor={Zhen Wang}}
+\begin{document}
+\begin{abstract}
+The weak law of large numbers for the number of increasing subsequences of length $k$ in a uniform permutation of $n$ elements was established by Pinsky for $k=o(n^{2/5})$; a subsequent result proved failure above the $n^{4/9}$ scale, leaving the exact threshold open. We prove that the law holds precisely for $k=o(n^{2/5})$ and that the total variation distance from the law with a planted increasing subsequence tends to one when $k/n^{2/5}\to\infty$. The converse uses an elementary diagonal-band statistic. At the critical scale $k/n^{2/5}\to c\in(0,\infty)$, the normalized count converges, with second moments, to the normalized delta-initial stochastic heat equation solution with noise strength $c^{5/4}$. The proof uses exact Poisson chaoses, a multinomial collision kernel with a Brownian-bridge limit, and a fixed-sample overlap identity. We give the limiting total variation distance, show it is continuous and strictly increasing from zero to one across the critical window, and prove an exact Gaussian fluctuation law and total variation asymptotic below that window.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For a permutation $\pi$ of $[n]=\{1,\ldots,n\}$, write
+\[
+ Z_{n,k}=\#\{i_1<\cdots<i_k:\pi(i_1)<\cdots<\pi(i_k)\}.
+\]
+Let $U_n$ be the uniform law. Then $\E_{U_n}Z_{n,k}=\binom nk/k!$.
+Let $P_{n,k}$ be the law obtained by choosing independent uniform
+$k$-subsets of positions and values, matching them in increasing
+order, and filling the remaining positions with an independent
+uniform bijection of the remaining values. Equivalently, in a
+uniform permutation, choose $k$ cards uniformly and sort them in
+their vacant positions. This is the adulterated permutation model
+of Pinsky \cite{P1,P2}. Write
+\[
+ L_{n,k}=\frac{Z_{n,k}}{\E_{U_n}Z_{n,k}},\qquad
+ \TV(P,U)=\frac12\int |\dd P-\dd U|.
+\]
+In particular the alternative is a mixture over all planted matches,
+not a uniform permutation conditioned on containing at least one
+increasing subsequence.
+
+Pinsky \cite[Theorem~1, Proposition~1]{P1} proved the weak law for
+$k=o(n^{2/5})$ by the second moment method, and identified its
+equivalence to vanishing total variation for this planted model.
+He asked for the critical exponent (arXiv version~2, p.~5).
+In \cite[Theorem~1]{P2} he proved failure of the law if
+$\limsup k/n^{4/9}=\infty$, leaving the exponent between $2/5$ and
+$4/9$. The later account \cite[Example~2]{P3} also describes strong
+detection in the regime above the exponent $4/9$.
+Hossein and Starr \cite{HS} returned to the second moment formula
+and computed its generating function, retaining this gap as part
+of the motivation. We prove the exact threshold without assuming
+in advance the existence of a critical exponent.
+
+\begin{theorem}[Exact law and detection threshold]\label{thm:threshold}
+Let $1\le k=k_n\le n$. Then
+\[
+ L_{n,k}\xrightarrow[U_n]{\Pp}1
+ \quad\Longleftrightarrow\quad
+ \TV(P_{n,k},U_n)\longrightarrow0
+ \quad\Longleftrightarrow\quad k=o(n^{2/5}).
+\]
+Moreover, if $k/n^{2/5}\to\infty$, then $\TV(P_{n,k},U_n)\to1$
+and $L_{n,k}\to0$ in $U_n$-probability. If
+$0<a\le k/n^{2/5}\le b<\infty$ eventually, then the total variation
+distance is bounded away from both zero and one. For every sequence
+$k\to\infty$ there is an absolute constant $c_0>0$ such that, for all
+sufficiently large $n$,
+\[
+ \TV(P_{n,k},U_n)\ge c_0\min\{1,k^{5/2}/n\}.
+\]
+\end{theorem}
+
+The sufficient weak-law regime, the likelihood identity, and the
+previously established part of the detectable regime are credited
+to \cite{P1,P2,P3}. The new converse applies to every sequence,
+including a fixed positive multiple of $n^{2/5}$, and the
+supercritical result supplies a simple consistent test throughout
+the whole range $k/n^{2/5}\to\infty$.
+
+To describe the finer limit, let $W$ be space-time white noise
+on $(0,1)\times\R$. Let $B$ be a Brownian bridge with variance
+parameter $2$, so its covariance is
+$2(\min(t,u)-tu)$. For $0<t_1<\cdots<t_r<1$ let
+$g_r(\mathbf t,\mathbf z)$ be the joint density of
+$(B_{t_1},\ldots,B_{t_r})$ at $\mathbf z$. Set $g_0=1$ and define
+\begin{equation}\label{eq:Q}
+ \mathcal Q_b=1+\sum_{r\ge1}b^r
+   \int_{0<t_1<\cdots<t_r<1}
+   g_r(\mathbf t,\mathbf z)\prod_{j=1}^r W(\dd t_j,\dd z_j).
+\end{equation}
+Integrals in this paper with ordered times use the ordered
+multiple-It\^o convention, whose isometry has no factor $r!$.
+We prove the convergence of the series in $L^2$ for every finite
+$b\ge0$. Equivalently $\mathcal Q_b$ is the value at $(1,0)$ of
+the delta-initial multiplicative It\^o stochastic heat equation
+$\partial_t U=\partial_{zz}U+bU\dot W$ divided by
+$p_1(0)=(4\pi)^{-1/2}$. This continuum object and its intermediate
+disorder role in other polymer models are classical
+\cite{AKQ1,AKQ2}; the limit below concerns the particular growing
+length increasing-subsequence count.
+
+\begin{theorem}[Critical likelihood and subcritical fluctuations]\label{thm:critical}
+Suppose $k\to\infty$ and let $b_n=k^{5/4}/\sqrt n$.
+\begin{enumerate}
+\item If $k/n^{2/5}\to c\in(0,\infty)$, then, under $U_n$,
+\[
+ L_{n,k}\ \Longrightarrow\ \mathcal Q_{c^{5/4}},
+\]
+with convergence of second moments. In particular,
+\[
+ \TV(P_{n,k},U_n)\longrightarrow D(c^{5/4}),\qquad
+ D(b)=\tfrac12\E|\mathcal Q_b-1|.
+\]
+Under $P_{n,k}$ the same likelihood has the size-biased limit
+of $\mathcal Q_{c^{5/4}}$.
+\item If $k=o(n^{2/5})$, then under $U_n$
+\[
+ \frac{L_{n,k}-1}{b_n}\Longrightarrow
+ \mathcal N(0,\sqrt{\pi/8})
+\]
+with convergence of second moments, where the second argument
+is the variance. Consequently,
+\[
+ \TV(P_{n,k},U_n)\sim
+  2^{-5/4}\pi^{-1/4}\frac{k^{5/4}}{\sqrt n}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[The critical transition function]\label{thm:transition}
+The random variable $\mathcal Q_b$ is nonnegative with mean one.
+With $x=b^2/\sqrt8$, its second moment is
+\[
+ \E\mathcal Q_b^2=1+\sqrt\pi\,x e^{x^2}(1+\operatorname{erf}(x)).
+\]
+The function $D$ is continuous and strictly increasing on
+$[0,\infty)$, with $D(0)=0$, $\lim_{b\to\infty}D(b)=1$, and
+$D(b)\sim 2^{-5/4}\pi^{-1/4}b$ as $b\downarrow0$.
+\end{theorem}
+
+Theorems~\ref{thm:threshold}--\ref{thm:transition} concern one
+research problem and its critical refinement. They do not assert
+the distribution of the longest increasing subsequence, a closed
+form for $D(b)$ at positive finite $b$, or a full description of
+$Z_{n,k}$ at all length scales. In particular the Gaussian
+fluctuation theorem assumes $k\to\infty$; it does not cover
+fixed $k$. The proofs of strong detection and the critical
+polymer limit are separate: we do not extrapolate a bounded-noise
+limit to diverging noise.
+
+\section{An elementary diagonal-band test}\label{sec:band}
+Each increasing matching of size $k$ in a fixed permutation
+specifies one possible pair of planted subsets. The alternative
+probability of that permutation is therefore
+$Z_{n,k}/[\binom nk^2(n-k)!]$. Dividing by $1/n!$ proves the
+likelihood identity, due already to Pinsky:
+\begin{equation}\label{eq:lik}
+ \frac{\dd P_{n,k}}{\dd U_n}=L_{n,k}.
+\end{equation}
+In general, a nonnegative likelihood $L$ of mean one satisfies
+\begin{equation}\label{eq:TV}
+ \TV(P,U)=\tfrac12\E_U|L-1|
+ =\E_U(1-L)_+=1-\E_U\min(L,1).
+\end{equation}
+In particular $L\to1$ in probability implies $\TV\to0$ by
+boundedness of $(1-L)_+$; the reverse implication follows
+from the $L^1$ identity.
+
+For integer $1\le w\le n$ define
+\[
+ A_w=\{(i,j)\in[n]^2:|i-j|\le w\},\qquad
+ S_w(\pi)=\sum_{i=1}^n\one_{\{|i-\pi(i)|\le w\}},\qquad
+ \mu=\frac{|A_w|}{n}.
+\]
+We have $\E_{U_n}S_w=\mu\le2w+1$.
+
+\begin{lemma}\label{lem:var}
+For any $m\times m$ zero-one matrix $M$ and a uniform permutation
+$\tau$ of $[m]$, put $R=\sum_i M_{i,\tau(i)}$ and $\nu=\E R$.
+Then $\Var R\le3\nu$. The empty permutation has $R=\nu=0$.
+\end{lemma}
+\begin{proof}
+For $m\ge2$, writing $a=\sum_{ij}M_{ij}=m\nu$, the distinct-row,
+distinct-column pairs in the second factorial moment give
+$\E[R(R-1)]\le a^2/[m(m-1)]$. Hence
+$\Var R\le\nu+\nu^2/(m-1)\le3\nu$, since $\nu\le m$.
+For $m\le1$ the variance is zero.
+\end{proof}
+
+Under $P_{n,k}$, let the chosen positions and values be
+$I_1<\cdots<I_k$ and $J_1<\cdots<J_k$. Let $H$ count the
+planted pairs satisfying $|I_j-J_j|\le w$. Then $S_w=H+R$,
+where $R$ comes from the independent uniform matching of
+the remaining rows and columns. Conditional on the subsets,
+write $\nu_R=\E[R\mid I,J]$. Every row of the remaining matrix
+has at most $2w+1$ entries, so
+\begin{equation}\label{eq:conditional}
+ 0\le\nu_R\le2w+1,qquad
+ \Var(R\mid I,J)\le3(2w+1).
+\end{equation}
+There is also a deterministic shift bound
+\begin{equation}\label{eq:shift}
+ |\nu_R-\mu|\le C\frac{k(2w+1)}{n}.
+\end{equation}
+For $k\le n/2$, deleting $k$ rows and $k$ columns destroys at most
+$2k(2w+1)$ entries of $A_w$; changing the normalizing denominator
+from $n$ to $n-k$ contributes at most
+$k(2w+1)/(n-k)$. For $k>n/2$ both means lie in $[0,2w+1]$,
+including $k=n$ when the remainder is empty. This proves the bound
+in every case.
+
+\begin{lemma}\label{lem:order}
+For two independent uniform sorted $k$-subsets, uniformly in
+$1\le j\le k$,
+\[
+ \E(I_j-J_j)^2\le C n^2/k.
+\]
+Consequently, $\E(k-H)\le C n^2/w^2$.
+\end{lemma}
+\begin{proof}
+The gap vector $(I_1-1,I_2-I_1-1,\ldots,n-I_k)$ is uniform
+on weak compositions of $n-k$ into $k+1$ parts. It is equivalently
+a multinomial sample of size $n-k$ with random probabilities drawn
+from the Dirichlet distribution with all $k+1$ concentrations equal
+to one. Indeed the Dirichlet integral makes every composition
+probability $(n-k)!k!/n!$. The sum of the first $j$ gaps
+is therefore beta-binomial with parameters $n-k,j,k+1-j$.
+Using conditional variance, or the first two beta moments, its
+variance is
+\[
+ \frac{(n-k)j(k+1-j)(n+1)}{(k+1)^2(k+2)}
+ \le C n^2/k.
+\]
+The sum plus $j$ equals $I_j$. The independent $J_j$ has the same
+mean and variance. This proves the squared-deviation bound, and
+Chebyshev's inequality followed by summation gives the second claim.
+\end{proof}
+
+Take first $k\to\infty$ and $w=\lceil A n/\sqrt{k}\rceil$ for a
+sufficiently large fixed absolute $A$ (capped at $n$ if necessary).
+For large $k$, the cap is inactive. Lemma~\ref{lem:order} gives
+$\E H\ge3k/4$. Equation~\eqref{eq:shift} bounds the absolute
+shift by $O_A(\sqrt k)=o(k)$, so
+\[
+ \E_P S_w-\E_U S_w\ge k/2.
+\]
+Lemma~\ref{lem:var}, \eqref{eq:conditional}, \eqref{eq:shift},
+and $0\le H\le k$ imply
+\[
+ \E_U(S_w-\mu)^2\le C(w+1),\qquad
+ \E_P(S_w-\mu)^2\le C_A(w+k^2).
+\]
+For a real statistic $X$, Cauchy--Schwarz for the measure
+$|P-U|$ and $|P-U|\le P+U$ give
+\[
+ |\E_P X-\E_U X|^2
+ \le 2\TV(P,U)(\E_P X^2+\E_U X^2).
+\]
+Use $X=S_w-\mu$ to obtain
+\[
+ \TV(P_{n,k},U_n)
+ \ge c\frac{k^2}{n/\sqrt k+k^2}
+ \ge c'\min\{1,k^{5/2}/n\}.
+\]
+If $k$ is not $o(n^{2/5})$, some subsequence is bounded below
+by a fixed positive multiple of $n^{2/5}$, so this distance
+cannot converge to zero. The small-$k$ implication is
+Pinsky's second moment bound \cite[Theorem~1(i)]{P1}:
+$\E_U(L-1)^2=O(k^{5/2}/n)$ when $k=o(n^{2/5})$.
+At a positive bounded multiple of the threshold
+\cite[Theorem~1(ii)]{P1} gives $\E_U L^2\le C_b$.
+Paley--Zygmund implies $U_n(L\ge1/2)\ge1/(4C_b)$, whence
+$1-\TV\ge1/(8C_b)$ by \eqref{eq:TV}. All constants here are
+independent of $n,k$ except as indicated.
+
+Finally, if $k/n^{2/5}\to\infty$, let $A=A_n\to\infty$
+slowly enough that
+$A_n/\sqrt k\to0$ and $A_n n/k^{5/2}\to0$; these requirements
+are compatible. Put $w=\lceil A_n n/\sqrt k\rceil$.
+Then $w/n\to0$ and $w/k^2\to0$.
+By Lemma~\ref{lem:var}, $(S_w-\mu)/k\to0$ in
+$U_n$-probability. Under the planted measure,
+$H/k\to1$ by the gap bound, $(\nu_R-\mu)/k\to0$ uniformly by
+\eqref{eq:shift}, and $(R-\nu_R)/k\to0$ by
+\eqref{eq:conditional}. Thus $(S_w-\mu)/k\to1$ under $P_{n,k}$.
+The threshold $\mu+k/2$ yields both testing errors tending to zero,
+so $\TV\to1$. Equation~\eqref{eq:TV} gives
+$\E_U\min(L,1)\to0$ and hence $L\to0$ in probability.
+This completes Theorem~\ref{thm:threshold}.
+
+\section{Poissonization and exact chaos kernels}
+Take a Poisson process $N$ of intensity $\lambda>0$ on $[0,1]^2$.
+Its points almost surely have distinct coordinates. A $k$-chain
+is a set of $k$ points whose increasing $x$-order also has increasing
+$y$-order. Let $Z^\mathrm{P}$ count these chains; by the factorial
+moment measure of a Poisson process,
+$\E Z^\mathrm{P}=\lambda^k/(k!)^2$.
+Write $L^\mathrm P=(k!)^2 Z^\mathrm P/\lambda^k$ and
+$\widetilde N=N-\lambda\,\dd x\dd y$.
+
+Let $(x_i,y_i)_{i=1}^r$ be ordered marked points, with
+$0<x_1<\cdots<x_r<1$ and $0<y_1<\cdots<y_r<1$.
+Write $x_0=y_0=0$, $x_{r+1}=y_{r+1}=1$,
+$p_j=x_{j+1}-x_j$, $q_j=y_{j+1}-y_j$ for $0\le j\le r$,
+$K=k-r$, and $(k)_r=k!/(k-r)!$. Define the ordered
+marked-point factorial density of an independent uniform increasing
+$k$-chain by
+\begin{align}
+ \rho_{k,r}(\mathbf x,\mathbf y)&=(k)_r^2 C_K(\mathbf p,\mathbf q),\
+ C_K(\mathbf p,\mathbf q)&=
+ \sum_{m_0+\cdots+m_r=K}
+   \Mult(K,\mathbf p)(\mathbf m)\Mult(K,\mathbf q)(\mathbf m).
+ \label{eq:collision}
+\end{align}
+Thus $C_K$ is a multinomial collision probability. We set
+$\rho_{k,r}=0$ for marked points whose $y$-order disagrees with their
+$x$-order. To check the formula, the probability density of two
+independent uniform ordered $k$-tuples in the square is $(k!)^2$.
+For the unmarked counts $m_j$ in each of the $r+1$ gaps, integration
+over the ordered unmarked coordinates yields
+$\prod_j (p_jq_j)^{m_j}/(m_j!)^2$.
+Sum over all counts to get \eqref{eq:collision}.
+
+The Poisson expansion is
+\begin{equation}\label{eq:chaos}
+ L^\mathrm P=1+\sum_{r=1}^k \lambda^{-r}
+  \int_{x_1<\cdots<x_r}
+   \rho_{k,r}(\mathbf x,\mathbf y)
+   \prod_{j=1}^r\widetilde N(\dd x_j,\dd y_j).
+\end{equation}
+The integral uses the multiple compensated Poisson integral,
+off diagonals. Here and below integration over ordered $x$ alone
+includes unordered $y$ with zero kernel where appropriate.
+For exact normalization, the symmetric ordered-tuple factorial
+formula for $L^\mathrm P$ has prefactor
+$(k!)^2/(k!\lambda^k)$ times the indicator that the tuple is a chain.
+Its expected $r$th add-one difference at distinct marked points
+is $(k!)^2\lambda^{-r}/(k-r)!$ times the integral of that
+indicator over the other $k-r$ coordinates.
+Sorting those coordinates cancels $(k-r)!$ and summing vacant
+gaps gives precisely $\lambda^{-r}\rho_{k,r}$, extended
+symmetrically by sorting marked points. The conventional
+symmetric-chaos coefficient for this expected difference is
+$1/r!$ (see \cite{RS}), and restricting to ordered marks
+cancels that factor. This proves \eqref{eq:chaos} including the
+normalization.
+
+By orthogonality and the Poisson multiple-integral isometry,
+\begin{equation}\label{eq:var}
+ \Var L^\mathrm P=\sum_{r=1}^k\lambda^{-r}J_{k,r},\qquad
+ J_{k,r}=\int_{\mathbf x,\mathbf y\text{ ordered}}
+ \rho_{k,r}(\mathbf x,\mathbf y)^2\,\dd\mathbf x\dd\mathbf y.
+\end{equation}
+We put $J_{k,0}=1$.
+
+\section{A uniform summable chaos bound}
+The Dirichlet integral gives, for each $\mathbf p$,
+\begin{equation}\label{eq:dir-int}
+ \int_{\mathbf y\text{ ordered}}C_K(\mathbf p,\mathbf q)\,
+ \dd\mathbf y=\frac{1}{(k)_r}.
+\end{equation}
+Indeed the integral of each mass $\Mult(K,\mathbf q)(\mathbf m)$
+is $K!/(K+r)!$, independent of $\mathbf m$.
+Also $C_K(\mathbf p,\mathbf q)\le\max_{\mathbf m}
+ \Mult(K,\mathbf p)(\mathbf m)$.
+For $K\ge1$ and all $p_j>0$ we claim
+\begin{equation}\label{eq:mode}
+ \max_{\mathbf m}\Mult(K,\mathbf p)(\mathbf m)
+ \le C^{r+1}K^{-r/2}\prod_{j=0}^r p_j^{-1/2},
+\end{equation}
+with an absolute $C$. At a maximizing vector, moving one unit from
+any nonempty coordinate $i$ to $j$ cannot increase the mass. Hence
+$m_i/p_i\le(m_j+1)/p_j$ for such $i,j$, which also holds
+for $i=j$. The maximum ratio is at least $K$, by its weighted
+mean. Thus $m_j+1\ge Kp_j$ for every $j$.
+Uniform elementary factorial (Stirling) bounds give the mass at
+that vector at most
+\[
+ C^{r+1}\sqrt{K+1}\prod_{j=0}^r(m_j+1)^{-1/2}
+ \exp\{-K D(\mathbf m/K\,\|\,\mathbf p)\},
+\]
+where $D(\cdot\|\cdot)$ is relative entropy and is nonnegative.
+Substitute the inequalities on $m_j+1$ and use $K+1\le2K$.
+This proves \eqref{eq:mode}.
+
+If $r\le k/2$, then \eqref{eq:dir-int} and \eqref{eq:mode}
+give
+\begin{align}
+ J_{k,r}
+ &\le (k)_r^3\int_{\mathbf x\text{ ordered}}
+       \max_{\mathbf m}\Mult(K,\mathbf p)(\mathbf m)\dd\mathbf x
+ \notag\\
+ &\le \frac{C^{r+1}k^{5r/2}}{\Gamma((r+1)/2)}.
+ \label{eq:tail1}
+\end{align}
+The integral of $\prod p_j^{-1/2}$ on the simplex is
+$\Gamma(1/2)^{r+1}/\Gamma((r+1)/2)$, and $K\ge k/2$.
+For $r>k/2$, use only $C_K\le1$ and
+\eqref{eq:dir-int} to get $J_{k,r}\le (k)_r^3/r!$.
+With $b=k^{5/4}/\sqrt\lambda$, this gives
+\begin{equation}\label{eq:tail2}
+ \lambda^{-r}J_{k,r}\le
+ (2e b^2/\sqrt k)^r\qquad (r>k/2),
+\end{equation}
+since $r!\ge(r/e)^r$.
+For bounded $b$, \eqref{eq:tail1} provides a summable bound
+uniformly in $k$, and \eqref{eq:tail2} has a vanishing sum for
+large $k$. Thus the chaos tails after any $R$ are uniformly
+small as first $k\to\infty$ and then $R\to\infty$.
+If $b\to0$ and $k\to\infty$, the total variance of terms
+$r\ge2$, divided by $b^2$, tends to zero. This follows by
+factoring out $b^2$ from both estimates for $b\le1$ and using
+the extra factor $b^2$ on the terms of degree at least two.
+
+\section{Local limit of the collision density}
+In the rescaled coordinates $t_j=x_j$ and
+$z_j=\sqrt k(y_j-x_j)$, put
+\[
+ H_{k,r}(\mathbf t,\mathbf z)
+ =k^{-3r/2}\rho_{k,r}(\mathbf t,\mathbf t+\mathbf z/\sqrt k),
+\]
+extended by zero when any $y_j$ is outside $(0,1)$ or out of order.
+
+\begin{lemma}[Kernel limit]\label{lem:kernel}
+For each fixed $r$, $H_{k,r}\to g_r$ in $L^2$ on
+$\{0<t_1<\cdots<t_r<1\}\times\R^r$ as $k\to\infty$.
+\end{lemma}
+\begin{proof}
+Fix interior ordered times and $\mathbf z$. The collision probability
+$C_K$ in \eqref{eq:collision} is the probability that $K$
+independent differences of pairs of categorical vectors have sum
+zero. Use the $r$ cumulative counts up to the first $j$ categories,
+$1\le j\le r$, omitting the last (determined) count.
+A categorical cumulative vector takes $r+1$ values with successive
+differences the coordinate basis vectors. All probabilities $p_j$
+are positive. At $\mathbf q=\mathbf p$ the characteristic
+function of the difference is the squared modulus of the one for
+this categorical vector. It has modulus strictly less than one away
+from the lattice dual $2\pi\Z^r$. This remains uniformly bounded
+away from one outside any neighborhood of zero in a centered
+fundamental Fourier cube when $\mathbf q$ is close to $\mathbf p$.
+
+The per-trial mean of the cumulative-count difference is
+$-\mathbf z/\sqrt k$, and the covariance tends to $2\Sigma$,
+where $\Sigma_{ij}=\min(t_i,t_j)-t_it_j$.
+This matrix is positive definite for strictly ordered interior times.
+Fourier inversion on $\Z^r$, changing angles to
+$\boldsymbol\xi/\sqrt K$, shows that $k^{r/2}C_K$ tends to the
+Gaussian density at $\mathbf z$ with covariance $2\Sigma$.
+Here the small-angle Taylor expansion of the logarithm of the
+characteristic function gives
+$\exp(-i\boldsymbol\xi\cdot\mathbf z
+        -\boldsymbol\xi^\top\Sigma\boldsymbol\xi)$
+as limit integrand, since $K/k\to1$. A uniform bound
+$\exp(-c|\boldsymbol\xi|^2)$ on the rescaled small-angle region
+follows from the positive definite limiting covariance and
+bounded categorical increments; the complementary integral is
+exponentially small in $K$ by the strict modulus bound.
+This supplies the local central limit argument, including the full
+lattice normalization $(2\pi)^{-r}$. Since
+$(k)_r/k^r\to1$, the pointwise limit of $H_{k,r}$ is precisely $g_r$.
+
+For global $L^2$ convergence, the Jacobian is
+$\dd\mathbf z=k^{r/2}\dd\mathbf y$.
+By the proof of \eqref{eq:tail1}, the integral of $H_{k,r}^2$
+over any set in time variables is bounded, for fixed $r$ and large $k$,
+by $C_r$ times the integral of $\prod_{j=0}^r p_j^{-1/2}$
+over that set. This integrable simplex density gives uniform
+tightness away from vanishing time gaps.
+
+For spatial tightness, the normalized density
+$(k)_rC_K(\mathbf p,\mathbf q)$ in $\mathbf y$ has the following
+exact law. Draw $\mathbf M\sim\Mult(K,\mathbf p)$, and then
+draw the gap vector $\mathbf q$ with Dirichlet parameters
+$(M_0+1,\ldots,M_r+1)$. The asserted density follows directly
+from the Dirichlet normalizing constant and \eqref{eq:dir-int}.
+Conditional on $\mathbf M$, the cumulative $y_j$ has mean
+$(\sum_{i<j}M_i+j)/(k+1)$ and variance at most $1/[4(k+2)]$.
+The conditional mean has variance at most $C/k$ under the
+multinomial, and its unconditional mean differs from $t_j$ by
+$O_r(1/k)$ uniformly in the times. Thus
+$\E|y_j-t_j|^2\le C_r/k$ under this law. Markov's inequality
+bounds the integral of $C_K$ over $|\mathbf z|>R$ by
+$C_r/[R^2(k)_r]$, uniformly in the times. Multiplying by the mode
+bound \eqref{eq:mode} as in \eqref{eq:tail1} yields
+\[
+ \int_{|\mathbf z|>R}H_{k,r}^2\,\dd\mathbf t\dd\mathbf z
+ \le C_r/R^2.
+\]
+Fatou's lemma gives the corresponding bounds for $g_r$.
+On a compact region with time gaps bounded below and
+$|\mathbf z|\le R$, \eqref{eq:mode} bounds $H_{k,r}$ uniformly
+and dominated convergence applies. Removing the time and space
+cutoffs completes the $L^2$ convergence.
+\end{proof}
+
+\section{The continuum Gaussian chaos limit}
+Under the change of coordinates just used, the Poisson intensity
+is $\ell=\lambda/\sqrt k$ on
+\[
+ D_k=\{(t,z):0<t<1,\ -\sqrt k t<z<\sqrt k(1-t)\}.
+\]
+Let $W_k$ be the transformed compensated process divided by
+$\sqrt\ell$, and extended by zero off $D_k$.
+In the regimes $k\to\infty$, $k=O(\lambda^{2/5})$,
+$\lambda\to\infty$, we have $\ell\to\infty$.
+Every fixed compact rectangle in $(0,1)\times\R$ is contained
+in $D_k$ for large $k$; the Poisson characteristic function shows
+that any finite collection of disjoint rectangle increments of
+$W_k$ converges jointly to independent centered normal variables
+with their respective rectangle areas as variances.
+
+The $r$th term in \eqref{eq:chaos} is exactly
+\begin{equation}\label{eq:scaledchaos}
+ b^r\int_{\mathbf t\text{ ordered}}
+ H_{k,r}(\mathbf t,\mathbf z)\prod_{j=1}^r
+ W_k(\dd t_j,\dd z_j),\qquad b=k^{5/4}/\sqrt\lambda.
+\end{equation}
+In fact the multiplier is
+$\lambda^{-r}\ell^{r/2} k^{3r/2}=b^r$.
+For a fixed $r$, approximate $g_r$ in ordered $L^2$ by simple
+kernels supported in a compact spatial box, with strictly separated
+time rectangles for the $r$ variables. Such kernels are dense:
+first discard a small neighborhood of coincident times and the
+boundaries, then approximate on a finite grid, also truncating
+large spatial values. Lemma~\ref{lem:kernel} and the Poisson
+multiple-integral isometry control the replacement of $H_{k,r}$
+by these kernels in $L^2$, uniformly in large $k$.
+For separated rectangles each ordered integral is a product
+of independent increments, or a finite linear combination of such
+products, so their joint convergence to the corresponding Gaussian
+integrals follows from the finite-dimensional increment limits.
+The Gaussian ordered-integral isometry controls the same
+approximation on the limiting side. This proves joint convergence
+for any fixed number of chaos orders, with convergence of each
+second moment.
+
+If $b\to b_0>0$, the summable bounds
+\eqref{eq:tail1}--\eqref{eq:tail2} give uniformly small
+$L^2$ tails. The limiting series \eqref{eq:Q} is itself
+$L^2$ convergent for all finite $b_0$ by the same bound
+and Lemma~\ref{lem:kernel}. It follows that
+$L^\mathrm P\Longrightarrow\mathcal Q_{b_0}$, with convergence
+of second moments. The explicit bridge density is
+\begin{equation}\label{eq:g}
+ g_r(\mathbf t,\mathbf z)
+ =\frac{1}{p_1(0)}\prod_{j=0}^r
+    p_{t_{j+1}-t_j}(z_{j+1}-z_j),
+ \qquad p_t(z)=(4\pi t)^{-1/2}e^{-z^2/(4t)},
+\end{equation}
+where $t_0=0,t_{r+1}=1,z_0=z_{r+1}=0$.
+This is the iterated heat kernel in the mild Picard expansion of
+the delta-initial stochastic heat equation, normalized by the
+zero-noise kernel. Thus \eqref{eq:Q} agrees with the standard
+continuum polymer partition function in that convention
+\cite{AKQ1,AKQ2}. Nonnegativity follows as well from the
+nonnegative Poisson approximation and weak convergence; the
+first moment is one by the chaos expansion.
+
+If $b\to0$, the estimates at the end of Section~4 bound the
+higher-order chaos variance after division by $b^2$ by $o(1)$.
+The first-order convergence then gives
+\[
+ (L^\mathrm P-1)/b\Longrightarrow
+  \int_0^1\int_\R g_1(t,z)W(\dd t,\dd z)
+\]
+with convergence of second moments. The integral is centered
+normal with variance
+\[
+ \int_0^1\int_\R g_1(t,z)^2\dd z\dd t
+ =\frac1{2\sqrt{2\pi}}\int_0^1\frac{\dd t}{\sqrt{t(1-t)}}
+ =\sqrt{\pi/8}.
+\]
+This completes the Poissonized fluctuation law.
+
+\section{Fixed-sample transfer}
+For $n$ independent uniform square points, sorting them by $x$
+and reading the $y$-ranks yields a uniform permutation. Their
+chain count is therefore distributed as $Z_{n,k}$,
+with mean $(n)_k/(k!)^2$. We use this representation to remove
+Poissonization; both distribution and second moments need to be
+transferred.
+
+Assume $k\to\infty$ and $k=O(n^{2/5})$. Couple an infinite sequence
+of iid uniform square points with independent Poisson counts
+$N_\pm$ of means $\lambda_\pm=n\pm a_n\sqrt n$.
+Choose $a_n\to\infty$ slowly enough that
+$a_n=o(k^{1/4})$ and $a_n k/\sqrt n\to0$.
+Then $N_-\le n\le N_+$ with probability tending to one.
+Chain counts of initial prefixes are monotone in the number of
+points, so on that event the fixed-count chain number is squeezed
+between the counts from the two Poisson models.
+The ratio of their means to the fixed-sample mean satisfies,
+uniformly for the two signs,
+\[
+ q_\pm=\frac{\lambda_\pm^k}{(n)_k}
+ =1+O(a_n k/\sqrt n+k^2/n)=1+o(1).
+\]
+This follows by taking logarithms and expanding
+$\log(1-j/n)$ for $0\le j<k$. If $b_n=k^{5/4}/\sqrt n\to0$,
+then additionally $q_\pm-1=o(b_n)$, since
+$a_n/k^{1/4}\to0$ and $k^{3/4}/\sqrt n\to0$.
+Also $k^{5/4}/\sqrt{\lambda_\pm}\sim b_n$.
+Consequently the normalized two bounding variables have the
+same asymptotic law from the Poissonized limit (in the subcritical
+case center by one and divide by $b_n$). Squeezing distribution
+functions at continuity points, with the exceptional event
+of probability $o(1)$, gives the corresponding fixed-sample
+convergence in distribution.
+
+For second moments we use the exact identity
+\begin{equation}\label{eq:fixedsecond}
+ \E_U L_{n,k}^2=
+ \sum_{r=0}^k\frac{(n)_{2k-r}}{(n)_k^2}J_{k,r}.
+\end{equation}
+Here a falling factorial is zero when its length exceeds $n$.
+For a direct explanation, write the square of the chain count
+as a product of two factorial sums, and group the terms by the
+number $r$ of points shared by the two chains. On the space of
+$2k-r$ distinct points the Poisson factorial measure contributes
+$\lambda^{2k-r}$ and the iid sample factorial measure
+$(n)_{2k-r}$ against exactly the same geometric integral and
+ordering constants. The pair of chains has a unique sorted
+order of the common points; integrating their unmarked parts
+separately gives the product of marked-point densities
+$\rho_{k,r}^2$, hence the same $J_{k,r}$ as in
+\eqref{eq:var}, with $J_{k,0}=1$.
+Equivalently the chaos isometry groups the Poisson squared count
+by precisely this number of shared coordinates. Dividing by the
+respective squared means gives \eqref{eq:fixedsecond}.
+This is another geometric organization of Pinsky's earlier
+overlap formula \cite[Proposition~2]{P1}. Indeed integrating
+\eqref{eq:collision} squared over the two simplexes also gives
+\[
+ J_{k,r}=\frac{(k!)^4}{((2k-r)!)^2}
+  \sum_{\substack{m_0+\cdots+m_r=k-r\\
+                  m'_0+\cdots+m'_r=k-r}}
+      \prod_{j=0}^r\binom{m_j+m'_j}{m_j}^2,
+\]
+with precisely the composition sum in that formula.
+
+For $\lambda=n$ the ratio between the coefficient of $J_{k,r}$
+in \eqref{eq:fixedsecond} and $n^{-r}$ is $1+O(k^2/n)$
+uniformly in $0\le r\le k$ for all sufficiently large $n$;
+this again follows by taking logarithms of the falling factorials,
+using $2k=O(n^{2/5})$. Since every $J_{k,r}\ge0$ and the
+Poisson second moments are bounded uniformly by the chaos
+estimates,
+\begin{equation}\label{eq:momenterr}
+ \E_U L_{n,k}^2=\E(L^\mathrm P)^2+O(k^2/n)
+ \qquad(\lambda=n).
+\end{equation}
+At critical scale this error tends to zero. Below critical,
+$k^2/n=b_n^2/\sqrt k=o(b_n^2)$; since both likelihoods have
+mean one, \eqref{eq:momenterr} transfers the centered and
+scaled second moments as well. Thus we have the distributional
+limits of Theorem~\ref{thm:critical} with second moments.
+
+The total variation conclusions follow from \eqref{eq:TV}.
+At critical scale uniform $L^2$ and weak convergence allow
+passage of the absolute first moment. Below critical use the
+centered and scaled second moments for uniform integrability,
+then the Gaussian absolute mean gives the coefficient
+$\sqrt{\sqrt{\pi/8}}/\sqrt{2\pi}
+=2^{-5/4}\pi^{-1/4}$. Under the planted law, for bounded
+continuous $f$ we have
+$\E_P f(L_{n,k})=\E_U[L_{n,k}f(L_{n,k})]$.
+Uniform $L^2$ proves convergence to
+$\E[\mathcal Q_{c^{5/4}}f(\mathcal Q_{c^{5/4}})]$.
+This establishes the size-biased limit and completes
+Theorem~\ref{thm:critical}.
+
+\section{Second moments and the critical transition}
+\subsection{An explicit second moment}
+For the bridge kernel \eqref{eq:g}, write
+$\Delta_j=t_{j+1}-t_j$. The identity
+$p_t(z)^2=(8\pi t)^{-1/2}p_{t/2}(z)$
+and convolution of the spatial heat kernels give
+\[
+ \int_{\R^r}g_r(\mathbf t,\mathbf z)^2\dd\mathbf z
+ =(8\pi)^{-r/2}\prod_{j=0}^r\Delta_j^{-1/2}.
+\]
+The time-simplex integral is
+$\Gamma(1/2)^{r+1}/\Gamma((r+1)/2)$.
+Consequently
+\begin{equation}\label{eq:grnorm}
+ \|g_r\|_2^2=\frac{\sqrt\pi\,8^{-r/2}}{\Gamma((r+1)/2)}
+ \qquad(r\ge0).
+\end{equation}
+This also verifies directly the convergence of the continuum
+chaos series for all finite $b$. If $R$ is a unit Rayleigh
+variable, of density $u e^{-u^2/2}$ on $u>0$,
+the gamma duplication formula gives
+$\|g_r\|_2^2=\E(R/2)^r/r!$.
+Orthogonality and the nonnegative series now give
+\[
+ \E\mathcal Q_b^2=\E e^{b^2R/2}
+ =1+\sqrt\pi\,x e^{x^2}(1+\operatorname{erf}(x)),
+ \qquad x=b^2/\sqrt8.
+\]
+The last equality follows by integration by parts and completing
+the square in the Rayleigh density integral.
+The continuum second moment itself belongs to the usual
+two-replica Brownian-bridge local-time description. Our application
+combines it with the exact critical permutation limit to determine
+that limit's relative variance.
+
+\subsection{Continuity and strict increase}
+Equation~\eqref{eq:grnorm} and the orthogonal series give continuity
+of $b\mapsto\mathcal Q_b$ in $L^2$ on every bounded interval,
+and therefore continuity of $D$.
+As $b\downarrow0$, the higher orders are $o(b)$ in $L^2$;
+the first order has the centered normal law computed above.
+Thus $D(b)\sim2^{-5/4}\pi^{-1/4}b$. For each $b>0$,
+nonnegativity, mean one, and nonzero first-chaos variance
+imply $0<D(b)<1$.
+
+For $0<b_1<b_2$, use the Gaussian Ornstein--Uhlenbeck operator
+with correlation $\rho=b_1/b_2$. Its action on the $r$th Wiener
+chaos is multiplication by $\rho^r$, so
+$\mathcal Q_{b_1}(X)
+=\E[\mathcal Q_{b_2}(\rho X+\sqrt{1-\rho^2}Y)\mid X]$,
+where $X,Y$ represent independent standard normal coordinate
+sequences in an orthonormal basis of white noise.
+We verify the strictness of conditional Jensen, since it is
+not enough to quote convex order for an absolute-value test.
+
+For any measurable event $C$ of positive Gaussian probability,
+the conditional probability
+\[
+ P_\rho\one_C(X)=\Pp(\rho X+\sqrt{1-\rho^2}Y\in C\mid X)
+\]
+is strictly positive almost surely. Indeed the zero set is invariant
+under each rational finite-coordinate shift of $X$: the shifted
+laws of $Y$ differ by equivalent finite-dimensional Gaussian
+translations. Fubini and the equivalence of finite-dimensional
+Gaussian and Lebesgue null sets show that such a zero set agrees
+modulo null sets with a tail event. In detail, for each finite
+number of coordinates the sections are invariant under the
+countable dense group of rational shifts and so are constant almost
+everywhere; this follows by local convolution with smooth
+approximate identities. Hence the indicator is measurable modulo
+null sets with respect to the remaining coordinates, for each
+finite number removed. Independence and the zero-one law
+imply that the zero set has probability zero or one.
+Its probability cannot be one since
+$\E P_\rho\one_C=\Pp(C)>0$.
+This proves the assertion.
+
+Since $\mathcal Q_{b_2}$ has mean one and nonzero variance,
+the events $\mathcal Q_{b_2}>1$ and $\mathcal Q_{b_2}<1$
+both have positive probabilities. The preceding positivity
+assertion shows that, conditional on $X$, both signs of
+$\mathcal Q_{b_2}(\rho X+\sqrt{1-\rho^2}Y)-1$ have positive
+probability almost surely. Both positive and negative
+parts then have strictly positive finite conditional expectations
+almost surely, and conditional Jensen for absolute value is
+strict. Taking expectations proves $D(b_1)<D(b_2)$.
+
+\subsection{Large noise}
+We can prove $D(b)\to1$ without a free-energy asymptotic of the
+stochastic heat equation. Take the bounded test
+$f(t,z)=\one_{\{|z|\le1\}}$ on $0<t<1$ and let
+$A=\int_0^1 f(t,B_t)\dd t$. This bridge occupation time
+is strictly positive almost surely by continuity at the zero
+endpoint. Under the base white-noise measure, $W(f)$ has
+the centered Gaussian law of variance $\|f\|_2^2$.
+Under its probability tilt by the density $\mathcal Q_b$,
+\begin{equation}\label{eq:char}
+ \E[\mathcal Q_b e^{iu W(f)}]
+   = e^{-u^2\|f\|_2^2/2}\,\E_B e^{iub A}.
+\end{equation}
+To verify this identity, expand the Wick exponential
+$e^{iu W(f)+u^2\|f\|_2^2/2}$ in ordered Gaussian
+chaoses. Its $r$th ordered kernel is $(iu)^r\prod_j f(t_j,z_j)$.
+Pairing it with the $r$th term of \eqref{eq:Q} gives
+$(iub)^r\E_B A^r/r!$ by integrating the bridge density on
+ordered times. The chaos pairing and summation are justified
+by $L^2$ Cauchy--Schwarz, or directly by the boundedness of $A$
+for the resulting series. This proves \eqref{eq:char}.
+
+Thus under the tilted law, $W(f)$ has the distribution of
+$G+bA$, where $G$ is a centered Gaussian of variance $\|f\|_2^2$
+independent of $A$. Under the base law it has the distribution of
+$G$. The event $W(f)>\sqrt b$ has probability tending to one
+under the tilt, since $A>0$ almost surely, and probability tending
+to zero under the base law. The total variation distance of
+these two laws on white noise is exactly
+$\frac12\E|\mathcal Q_b-1|=D(b)$, so $D(b)\to1$.
+This concludes Theorem~\ref{thm:transition}.
+
+\section*{Scope and research disclosure}
+The first historical assertion addressed here is the weak-law
+critical exponent asked by Pinsky, not the threshold for the
+length of the longest increasing subsequence or the unrestricted
+generalized Ulam distribution problem. We credit his original
+small-variance regime, likelihood representation, overlap formula,
+and earlier large-planting results. The simple band statistic
+gives the sharp converse and full detectable regime. The
+multinomial collision kernel, uniform chaos bound and fixed-sample
+transfer identify the critical and subcritical refinement; the
+continuum white-noise polymer and Poisson chaos framework
+themselves are established prior theory.
+AI tools contributed substantially to the mathematical ideas,
+proof development, checking, literature research, and manuscript
+preparation. This manuscript is presented for independent
+mathematical examination under the author's responsibility.
+It has not been externally peer-reviewed and does not claim a
+Lean formalization.
+
+\begin{thebibliography}{99}
+\bibitem{AKQ1} T. Alberts, K. Khanin and J. Quastel,
+The intermediate disorder regime for directed polymers in dimension
+$1+1$, Ann. Probab. \textbf{42} (2014), 1212--1256.
+\url{https://arxiv.org/abs/1202.4398}.
+\bibitem{AKQ2} T. Alberts, K. Khanin and J. Quastel,
+The continuum directed random polymer, J. Stat. Phys. \textbf{154}
+(2014), 305--326. \url{https://arxiv.org/abs/1202.4403}.
+\bibitem{HS} S. Hossein and S. Starr,
+Generating function for Pinsky's combinatorial second moment
+formula for the generalized Ulam problem,
+\url{https://arxiv.org/abs/2301.00125}, v3, 2023.
+\bibitem{P1} R. G. Pinsky, Law of large numbers for increasing
+subsequences of random permutations and an approximation result
+for the uniform measure, Random Structures Algorithms \textbf{29}
+(2006), 277--295. \url{https://arxiv.org/abs/math/0407353}.
+\bibitem{P2} R. G. Pinsky, When the law of large numbers fails for
+increasing subsequences of random permutations,
+Ann. Probab. \textbf{35} (2007), 758--772.
+\url{https://arxiv.org/abs/math/0604067}.
+\bibitem{P3} R. G. Pinsky, Detecting tampering in a random hypercube,
+Electron. J. Probab. \textbf{18} (2013), no.~28.
+\url{https://doi.org/10.1214/EJP.v18-2290}.
+\bibitem{RS} M. Reitzner and M. Schulte,
+Central limit theorems for $U$-statistics of Poisson point processes,
+Ann. Probab. \textbf{41} (2013), 3879--3909.
+\url{https://arxiv.org/abs/1104.1039}.
+\end{thebibliography}
+\end{document}

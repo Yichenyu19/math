@@ -4,7 +4,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 
 本目录收录已在 Zenodo 公开、并同步至本仓库的数学预印本。每行链接到对应版本、论文及材料。它们尚未经过期刊同行评审；准确结论、证明依赖及 AI 使用说明请参阅各论文。论文数不等于已解决猜想数。
 
-**200 independent publication records / 200 条独立发表记录** (2026-12-30).
+**208 independent publication records / 208 条独立发表记录** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -78,7 +78,15 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0120 | The spectral alternative for nonnegative perturbations of polyharmonic and fractional operators | [10.5281/zenodo.25777141](https://doi.org/10.5281/zenodo.25777141) | [Paper and sources](2026-12-29/J0120/README.md) |
 | J0122 | Finiteness of radii in three-dimensional compact sphere packings and uniform radius-ratio bounds in all dimensions d≥3 | [10.5281/zenodo.25777168](https://doi.org/10.5281/zenodo.25777168) | [Paper and sources](2026-12-29/J0122/README.md) |
 | J0123 | Unbounded valuation combinations and the bounded cohomology of finite adelic groups | [10.5281/zenodo.25743594](https://doi.org/10.5281/zenodo.25743594) | [Paper and sources](2026-12-29/J0123/README.md) |
+| J0124 | Poisson boundaries over recurrent bases and a negative answer to Monod's Problem I | [10.5281/zenodo.25777269](https://doi.org/10.5281/zenodo.25777269) | [Paper and sources](2026-12-29/J0124/README.md) |
+| J0126 | Finite-index irreducible representations of real hyperbolic isometry groups | [10.5281/zenodo.25777273](https://doi.org/10.5281/zenodo.25777273) | [Paper and sources](2026-12-29/J0126/README.md) |
 | J0127 | A lower-regularity proof of Zawalski's affine-revolution theorem for convex bodies | [10.5281/zenodo.25743012](https://doi.org/10.5281/zenodo.25743012) | [Paper and sources](2026-12-29/J0127/README.md) |
+| J0131 | A nonnormal quotient obstruction to Pakovich's iterated intersection conjecture | [10.5281/zenodo.25777279](https://doi.org/10.5281/zenodo.25777279) | [Paper and sources](2026-12-29/J0131/README.md) |
+| J0132 | Right reversibility and the maximal entropy measure of rational semigroups | [10.5281/zenodo.25777283](https://doi.org/10.5281/zenodo.25777283) | [Paper and sources](2026-12-29/J0132/README.md) |
+| J0135 | Number rigidity and single-deletion singularity for independent random points: the Peres–Sly conjecture | [10.5281/zenodo.25777286](https://doi.org/10.5281/zenodo.25777286) | [Paper and sources](2026-12-29/J0135/README.md) |
+| J0136 | Disconnected free uniform spanning forests for every generating set of high-dimensional amalgams | [10.5281/zenodo.25777292](https://doi.org/10.5281/zenodo.25777292) | [Paper and sources](2026-12-29/J0136/README.md) |
+| J0137 | The 2/5 threshold for increasing subsequences of random permutations and a continuum polymer limit | [10.5281/zenodo.25777304](https://doi.org/10.5281/zenodo.25777304) | [Paper and sources](2026-12-29/J0137/README.md) |
+| J0140 | An isometrically self-dual Banach space of quasi-reflexive order one | [10.5281/zenodo.25777308](https://doi.org/10.5281/zenodo.25777308) | [Paper and sources](2026-12-29/J0140/README.md) |
 | J0144 | Isometric embeddings of commutative radical Banach algebras into metric-amenable radical algebras | [10.5281/zenodo.25744956](https://doi.org/10.5281/zenodo.25744956) | [Paper and sources](2026-12-29/J0144/README.md) |
 | J0147 | A uniform exponential lower bound for the contact process on general finite connected graphs | [10.5281/zenodo.25741641](https://doi.org/10.5281/zenodo.25741641) | [Paper and sources](2026-12-29/J0147/README.md) |
 | J0149 | Entire realization of radial slit stars and a negative answer to Scottish Book Problem 189 | [10.5281/zenodo.25741464](https://doi.org/10.5281/zenodo.25741464) | [Paper and sources](2026-12-29/J0149/README.md) |
