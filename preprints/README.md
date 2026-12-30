@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**437 preprints / 437 篇预印本** · **437 Zenodo DOI links / 437 条 Zenodo DOI 链接** (2026-12-30).
+**438 preprints / 438 篇预印本** · **438 Zenodo DOI links / 438 条 Zenodo DOI 链接** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -294,6 +294,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0427 | Sharp logarithmic mixing-time gain by reversible lifting | [10.5281/zenodo.25795132](https://doi.org/10.5281/zenodo.25795132) | [Paper and sources](2026-12-30/J0427/README.md) |
 | J0430 | A fixed-flux area comparison fails in thin hyperbolic slabs | [10.5281/zenodo.25741313](https://doi.org/10.5281/zenodo.25741313) | [Paper and sources](2026-12-29/J0430/README.md) |
 | J0435 | A nonzero kernel element for Cohn's Lie algebra in every prime characteristic | [10.5281/zenodo.25795461](https://doi.org/10.5281/zenodo.25795461) | [Original PDF](https://github.com/Yichenyu19/math/blob/0a87274564e38348ef891e2ba07ce5528e1f380d/Cohn/paper/Cohn.pdf) |
+| J0438 | Critical nonpercolation for finite-moment Boolean models and finite-range random connections | [10.5281/zenodo.25795741](https://doi.org/10.5281/zenodo.25795741) | [Paper and sources](2026-12-30/J0438/README.md) |
 | J0440 | Unique maximally symmetric hyperbolic surfaces with vanishing first eigenvalue: a counterexample to Cook's conjecture | [10.5281/zenodo.25744569](https://doi.org/10.5281/zenodo.25744569) | [Paper and sources](2026-12-29/J0440/README.md) |
 | J0443 | Covariogram inversion near the ball: sharp stability at ellipsoids and non-Hölder instability at smooth bodies | [10.5281/zenodo.25742689](https://doi.org/10.5281/zenodo.25742689) | [Paper and sources](2026-12-29/J0443/README.md) |
 | J0446 | Dimension reduction of the first solenoidal Maxwell eigenvalue under general planar convex collapse | [10.5281/zenodo.25743096](https://doi.org/10.5281/zenodo.25743096) | [Paper and sources](2026-12-29/J0446/README.md) |

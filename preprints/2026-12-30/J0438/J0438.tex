@@ -1,0 +1,521 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1.13in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\conn}{\leftrightarrow}
+\newcommand{\nconn}{\not\leftrightarrow}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\B}{\mathbb B}
+\title[Critical nonpercolation in Poisson models]{Critical nonpercolation for finite-moment Boolean models and finite-range random connections}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 30, 2026}
+\subjclass[2020]{60K35, 60D05, 82B43}
+\keywords{Continuum percolation, random connection model, Boolean model, finite moment, critical intensity, Poisson processes}
+\begin{document}
+\begin{abstract}
+We give an argument, using the recent finite independent-hyperedge connection comparison as an external input, for nonpercolation at the critical intensity in several continuum models in every dimension $d\ge2$. For Poisson Boolean balls, the assumption is precisely a finite $d$th moment of the radius. For the unmarked random connection model, we allow every even measurable connection function of bounded range and positive integral, without directional symmetry or monotonicity. A bounded-grain version allows arbitrary compact connected grains with positive probability of nonempty interior. Signed-coordinate invariance also permits certain unbounded kernels and unbounded anchored grains. The proof combines a Poisson version of the connection comparison with local two-step seeds stable under rare entrance conditioning. For unbounded radii the seed cost is independent of the eventual connection cutoff. For anisotropic finite-range models, two approximate planar moves and a winding argument permit exploration through oriented corridors. The lattice comparison and corridor architecture are credited to their prior sources; the general unbounded anisotropic and vacant-set problems are not addressed.
+\end{abstract}
+\maketitle
+
+\section{Statements and relation to prior work}
+
+For $x\in\R^d$, let $\B(x,s)$ denote the Euclidean closed ball and $Q_s(x)=x+[-s,s]^d$. Write $\B_s=\B(0,s)$ and $Q_s=Q_s(0)$. We work with a Poisson process on $\R^d\times M$ of intensity $t\,dx\,\nu(dm)$, where $M$ is a standard Borel mark space and $\nu$ a probability measure (or its restriction, which is a subprobability). A Poisson vertex is denoted by $(x,m)$; $x$ is its centre. Given the vertices, distinct pairs receive conditionally independent edges according to a symmetric measurable connection function. The event of percolation means existence of an infinite graph component. Its critical intensity is the infimum of the intensities at which this event has positive probability.
+
+In an unmarked random connection model (RCM), $M$ is a singleton and the pair probability is $g(y-x)$ for a measurable even $g:\R^d\to[0,1]$. For a marked grain model, a vertex $(x,K)$ represents $x+K$, where $K$ is a nonempty compact connected set, and edges are deterministic intersections of grains. The mark space of compact sets is equipped with the Hausdorff Borel structure. We say that grains are anchored if $0\in K$ almost surely, and put $r(K)=\sup_{x\in K}|x|$.
+
+\begin{theorem}[Finite moment and symmetric long range]\label{t:long}
+Let $d\ge2$. Each of the following models has $0<\lambda_c<\infty$ and almost surely does not percolate at $\lambda_c$.
+\begin{enumerate}
+\item Poisson Boolean balls with radius law $\nu$ on $[0,\infty)$, $\nu\ne\delta_0$ and $\int r^d\nu(dr)<\infty$.
+\item Anchored compact connected grains whose law is invariant under signed coordinate permutations, with $\EE r(K)^d<\infty$ and $\PP(\B_a\subseteq K)>0$ for some $a>0$.
+\item Unmarked RCM with $0<\int g<\infty$, $g:\R^d\to[0,1]$ invariant under signed coordinate permutations, and
+\begin{equation}\label{eq:tail}
+\liminf_{s\to\infty}s^d\int_{|z|_\infty>s}g(z)\,dz=0.
+\end{equation}
+\end{enumerate}
+In each case, if the model percolates at $\lambda$, it percolates at some $q<\lambda$ already after a finite cutoff in grain radius or connection range, keeping the original intensity convention for the restricted mark law or kernel.
+\end{theorem}
+
+\begin{theorem}[Finite range without directional symmetry]\label{t:bounded}
+Let $d\ge2$.
+\begin{enumerate}
+\item For every measurable even $g:\R^d\to[0,1]$ of bounded support and positive integral, the unmarked RCM has $0<\lambda_c<\infty$ and does not percolate at $\lambda_c$.
+\item The same is true of the intersection graph and occupied set of i.i.d. nonempty compact connected grains of uniformly bounded diameter, with positive probability of nonempty interior. No distributional symmetry or common orientation is required.
+\end{enumerate}
+More precisely, percolation at $\lambda$ implies percolation at some $q<\lambda$; in case (1) one may at the same time replace $g$ by $sg$ for some $s<1$.
+\end{theorem}
+
+At a bounded range the threshold existence and local finiteness pose no new critical issue. For unbounded Boolean radii the sharp moment threshold for subcritical existence is Gou\'er\'e's theorem \cite{Gouere}. Ahlberg, Tassion and Teixeira \cite[Theorem~1.1]{ATT} proved the planar occupied endpoint statement at the second-moment threshold. Dembin and Tassion \cite[Theorem~1.4 and Corollaries~1.5--1.6]{DT} proved supercritical slab approximation and convergence of the truncated-radius critical intensities at the $d$th-moment threshold. That convergence alone does not exclude percolation of the untruncated model at its own threshold.
+
+The recent preprint of Pei \cite[Theorems~1.1 and 1.3]{PeiBoolean} treats fixed and bounded random Boolean radii in every dimension (the December 20, 2026 Hexagon v1 preserves that scope). Its Section~10.4 singles out unbounded radii, soft bounded-range connections, and a bounded-grain extension. Our claims overlap its bounded-ball theorem; we do not count that theorem as a new result. The finite-moment Boolean contribution concerns the endpoint in dimensions $d\ge3$. The general critical-nonpercolation expectation in a Euclidean stationary RCM is stated in \cite[Remark~12.2]{CL}; the result here does not settle that entire expectation. Penrose \cite{Penrose} establishes slab percolation strictly above criticality under a radial monotone finite-range assumption. For the planar-coordinate part of our argument we use the geometric mechanism of \cite[Sections~8--9]{OAIquasi} and the bounded-projection-ray alternative of \cite[Proposition~8.2]{PeiSite}. The renormalization strategy originates in Kozma and Nitzan \cite{KN}. The deep joint finite connection comparison is used as stated in \cite[Proposition~2.1]{OAIcubic}; see also \cite[Theorem~2.2]{PeiBoolean} and the human-readable proof of the cluster-functional version in \cite[Theorem~1 and Section~1.3]{BR}, which explicitly extends its argument to hyperedges. The fast-tail lattice precedent is Pei \cite{PeiLong}. For a further human exposition of the joint comparison, see Gou\'er\'e \cite[Theorem~1 and discussion of hypergraphs]{GouereKN}. These 2026 inputs are preprints. The comparison is a credited external theorem, not an original contribution of this paper; we do not claim a new formal verification of it or of the continuum theorems.
+
+The two models of grains in Theorems~\ref{t:long} and \ref{t:bounded} are related as follows. For bounded diameter and positive probability of interior, select a fixed $a>0$ such that an inscribed ball of radius $a$ exists with positive probability. On such marks choose a centre of an inscribed ball measurably, for instance by taking the first rational centre in an enumeration after decreasing $a$; on other marks select a point of the compact set by successive lexicographic coordinate minima. Displace each Poisson centre by that mark-dependent offset and translate its grain back. The mapping theorem and translation invariance of $dx$ yield a marked homogeneous Poisson process with the new anchored marks. All actual grains remain unchanged; the enclosing radii are bounded by the diameter bound and the good mark class contains $\B_a$. Thus we may use anchored grains throughout Theorem~\ref{t:bounded}.
+
+Whenever $\EE r(K)^d<\infty$, the number of grains meeting $Q_L$ is almost surely finite, because its mean is at most a dimensional constant times $\lambda\EE (L+r(K))^d$. The same holds simultaneously for every compact set. Each intersection-graph component has a connected union (finite paths consist of intersecting connected grains). Its union and the union of all other components are relatively closed in the occupied set, by local finiteness of the family of closed grains. Thus the occupied components are precisely the graph-component unions. An infinite graph component has unbounded centres, and its union is unbounded since it contains those centres. These observations establish the asserted equivalence.
+
+\section{Poisson comparison and conditioning}\label{sec:compare}
+
+We record details that are needed because arbitrary measurable soft kernels and nontrivial marks cannot be reduced to a lattice by pointwise continuity.
+
+\begin{lemma}[Poisson failure comparison]\label{l:glue}
+Consider a locally finite set $F$ of fixed vertices (with fixed marks), fresh Poisson vertices on a Borel centre domain, and independent pair bits conditional on all endpoints, with arbitrary measurable pair probabilities. Edges between fixed vertices may be prescribed, and deterministic restrictions on allowed pairs are permitted. A fixed vertex $o$ may also be a synthetic source connected to all vertices in a prescribed bounded Borel region, or to a fixed finite list of vertices. Let $A\subset F$ be countable, and let $T$ be the target, a Borel region of the mark--position space together with any specified fixed target vertices. If $\PP(a\conn T)\ge1-b$ for all $a\in A$, then
+\begin{equation}\label{eq:glue}
+\PP(o\conn A,\ o\nconn T)\le b.
+\end{equation}
+\end{lemma}
+\begin{proof}
+We use the finite independent-hyperedge comparison \cite[Proposition~2.1]{OAIcubic}. For independent labelled hyperedges with individually specified probabilities in $[0,1]$, its exact assertion is
+\[
+ \PP(o\conn A,\ o\conn T)\ge
+ \PP(o\conn A)\min_{a\in A}\PP(a\conn T)
+\]
+when $A\ne\varnothing$. Subtracting from $\PP(o\conn A)$ proves \eqref{eq:glue} in a finite product graph; the case $A=\varnothing$ is immediate. Alternatively the cluster-functional inequality of \cite[Theorem~1 and Section~1.3]{BR}, applied to the increasing indicator of hitting $T$, gives the same joint comparison by positive association of this relay-hit indicator with the source-hit event. Gou\'er\'e \cite[Theorem~1]{GouereKN} gives another exposition of the point-target version and notes the hypergraph scope. We use the direct set-target comparison above, with target vertices represented by their cores in the following construction. To include independent site and edge bits simultaneously, introduce for each possible site a central node and one private port for each incident edge. The site bit connects the central node and all its ports as one hyperedge. Each edge bit connects the two corresponding ports. In particular, for a deterministic wire to a possible Poisson site, attach the wire to its dedicated port (not directly to its core). Targets are represented only by core nodes. A closed site's core is isolated, and its distinct ports cannot transmit a path through the site. Since the source and all relays are fixed open sites, the always-available zero-edge connection of a hypergraph node to itself creates no false site connection to a target. All specified fixed sites are open with probability one. This is exactly the finite comparison's required product structure.
+
+First suppose that all fixed vertices lie in a bounded region and that the fresh intensity measure $\mu$ is finite. Partition the latter mark--position space into finite partitions generating its Borel sigma field, refining by target and wire membership and successively finer position grids. Let the cells have masses $m_i$, so that $\max_i m_i\to0$. On each cell pair replace the connection function by its conditional mean with respect to $\mu\otimes\mu$; similarly replace its incidence functions to fixed vertices by their means on cells. These step functions converge in $L^1$ by the conditional-expectation convergence theorem. The approximate model has independent occupied cells with probabilities $1-e^{-m_i}$ and independent pair bits with those deterministic cell-mean probabilities; fixed vertices are always present.
+
+For a coupling, the actual Poisson counts determine the occupancies. If a cell contains exactly one vertex its position and mark have the normalized restriction of $\mu$ to that cell. Choose independent latent points of the same law also in unoccupied cells (and arbitrarily in cells with more than one point). Use independent common uniforms for each cell-pair edge, and analogously for fixed incidences. The probability of any multiply occupied cell is at most $\tfrac12\sum_i m_i^2$. On the event of at most one vertex per cell, the probability of any edge disagreement is at most the sum of the $L^1(\mu^2)$ pair-kernel error and the finitely many $L^1(\mu)$ incidence errors: the probability a cell is singly occupied is at most $m_i$. These bounds tend to zero. Target membership is preserved by construction. Unprescribed fixed--fixed pair bits can be coupled identically. Hence the finite connection events converge jointly, and the finite comparison, with tolerance $b+o(1)$, proves \eqref{eq:glue} in the bounded situation.
+
+For a general locally finite environment, restrict to bounded domains increasing to the whole space and first take a finite subset $A'\subset A$. Every connection is witnessed by a finite path; for each $a\in A'$ its target probability in the restriction tends to its unrestricted value. With $b+\epsilon$ in the finite inequality, the event that $o$ reaches $A'$ in the restriction but misses $T$ in the full graph has probability at most $b+\epsilon$ for sufficiently large restrictions. Increase the domains, let $\epsilon\downarrow0$, and then increase $A'$ to $A$. Wired source connections are handled by the same finite model; the prescribed bounded wire region is included in the exhaustion. This proves the result.
+\end{proof}
+
+\begin{lemma}[Positive association and revelation]\label{l:basic}
+For increasing events of a Poisson graph (insertion of marked vertices and addition of edges), the Harris inequality holds. It still holds in the presence of independent auxiliary point flags with arbitrary deterministic success probabilities depending on their marks and positions. If one reveals the vertices and internal edges of a deterministic or adaptively selected finite list of domains, without revealing any pair outside their contributed induced graphs, the unrevealed point regions remain Poisson and unexposed pair bits have their original conditional independent laws.
+\end{lemma}
+\begin{proof}
+Conditional on all vertices, Harris's inequality for independent pair bits and flags applies. Conditional expectations of increasing events are increasing in the marked point configuration, since existing pair bits and flag laws can be preserved under adding points. Apply Poisson positive association to those expectations. The statement on increasing events for infinite domains follows by bounded exhaustion for finite path witnesses and by monotone classes for the general positive association statement.
+
+For the revelation assertion, separate the deterministic domains into disjoint spatial pieces and enumerate points of each piece using bounded boxes. Use independent Poisson restrictions and independent uniforms for distinct pairs of point labels. Conditioning on internal edges of the revealed domains exposes exactly those pair bits. Every finite adaptive decision order has only finitely many possible sequences of chosen domains in the explorations below. On each sequence, the decision event is measurable in the revealed restrictions and state variables, and the fixed-order conditional kernel remains valid on this event. Calculating a conditional probability as an integral over unobserved data reveals none of it. The argument remains valid for unbounded domains, using countable enumerations and cylinder functions followed by a monotone class argument.
+\end{proof}
+
+For later use, probabilities of events on bounded centre domains are continuous in intensity and in a scalar edge-retention parameter. Condition on the finite Poisson count, whose distribution depends continuously on intensity, and then on its marks and positions. The conditional event probability is a finite multilinear polynomial in the pair probabilities. Truncate the Poisson count to make the error uniform near the given parameter. By exhausting physical space, an event witnessed by a finite path in an unbounded domain can be approximated from below at a fixed intensity before lowering the parameters.
+
+\section{Connected local seeds in rounded regions}\label{sec:seed}
+
+The next lemma will be used uniformly as a connection cutoff increases. In the soft model fix once and for all a bounded, even positive-integral portion of $g$, which all subsequent kernels dominate (one may allow a fixed factor $1/2$). In the grain model retain a fixed good class of anchored marks, of positive total mass, containing $\B_a$ and of bounded enclosing radius. These assumptions are fulfilled by the truncations in Theorem~\ref{t:long}. Fix an intensity interval $[\lambda/2,\lambda]$, a physical seed radius $m>0$, and an error $\epsilon>0$.
+
+\begin{lemma}[Rare-entry seed]\label{l:seed}
+There are positive constants $h,H,R_0,c_0$ and an integer $k_0$, independent of the ultimate connection range, with the following property. For any nonempty closed convex set $B\subset\R^d$ and $R\ge R_0$, let $C=B+\B_R$. For every grid cell $S$ of side $h$ meeting $C$ in positive volume, there are a bounded trial region $U_S\subset C$, a centre $u_S$ with $\B(u_S,m)\subset U_S$, and an increasing occupation event $O_S$ depending only on $U_S$, such that:
+\begin{enumerate}
+\item $S\cap C\subset U_S$, $U_S$ lies within distance $H$ of the cell centre, and the cells can be coloured with $k_0$ colours so that trial regions of the same colour are disjoint up to null boundaries.
+\item $\PP_q(O_S)\ge c_0$ uniformly for $q\in[\lambda/2,\lambda]$.
+\item On $O_S$ choose a vertex $a_S$ within $U_S$. Write $D_S$ for failure of all vertices of $(S\cap C)\cup\B(u_S,m)$ to be in its component in $U_S$. Give the points of $S\cap C$ independent auxiliary flags with any measurable position- and mark-dependent probabilities, independent of the internal graph. If $J_S$ counts flagged points, then
+\[
+\PP_q(D_S\mid O_S,J_S\ge1)\le\epsilon
+\]
+whenever the conditioning event has positive probability. The same bound holds conditional on $O_S$ alone.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+We first treat the unmarked soft kernel. Take $a>0$ and a bounded even set $A\subset\{g\ge a\}$ of positive volume from the fixed retained portion. There are linearly independent Lebesgue density points $v_1,\dots,v_d$ of $A$. Include their negatives. Compactness of the unit sphere gives $\kappa>0$ such that for every unit $n$ at least one of these $2d$ vectors $v$ obeys $n\cdot v\le-\kappa$. Choose small balls $P_v$ about them with
+\[
+|A\cap P_v|>0.9|P_v|,\qquad
+\sup_{z\in P_v}|z-v|<\kappa/20,
+\]
+also disjoint from a fixed neighbourhood of zero. Translation continuity in $L^1$ of $\ind_A$ allows $h>0$ so small that
+\begin{equation}\label{eq:patch}
+|(x_0+P_v)\cap(x+A)\cap(x'+A)|\ge |P_v|/2
+\end{equation}
+whenever $|x-x_0|,|x'-x_0|\le20\sqrt d\,h$. Reduce $h$ so the full grid cells in any translated $P_v$ cover at least $3|P_v|/4$ of it, uniformly in the translation; the uncovered part is within distance $2\sqrt d h$ of its spherical boundary.
+
+These patches work even at the edge of $C$. For $x_0\in C$ let $y$ be its nearest point of $B$, and $t=|x_0-y|\le R$. Fix $M$ exceeding the lengths of all patch vectors by two. If $t\le R-M$ each patch is contained in $C$ with margin one. Otherwise, for $R$ large and $n=(x_0-y)/t$, use $v$ with $n\cdot v\le-\kappa$. For every $z\in P_v$,
+\[
+|x_0+z-y|^2\le t^2-\kappa t+M^2\le(t-\kappa/4)^2.
+\]
+Consequently this translated patch has a positive interior margin, independent of $B,R,x_0$. The intersection in \eqref{eq:patch}, after discarding cells not wholly in the patch, has volume at least $|P_v|/4$. At least one of these full cells has average product $g(z-x)g(z-x')\ge c_*>0$ for the two nearby points. The cell is disjoint from their original cells and lies at uniformly bounded distance from them. For scalar thinning by a factor at least $1/2$, lower $c_*$ by a factor four.
+
+For a cell $S$ choose a deterministic $x_0\in \overline S\cap C$. Move it along the segment toward its nearest point of $B$ just far enough to have distance to $B$ at most $R-D$, where $D=m+100\sqrt d h+3$. This gives $u_S$ at distance at most $D+\sqrt d h$ from the cell centre and $\B(u_S,D)\subset C$. Take $U_S$ to be the parts in $C$ of grid cells within a fixed sufficiently large distance $H$ of the centre of $S$; in particular it contains $\B(u_S,m)$. The total number of these cells is at most a constant $K$, independent of the collar. Let $O_S$ require at least $N$ points in each cell whose closure is wholly contained in $C$ within this trial region. It has probability bounded below uniformly in the specified intensity interval. The cell of $u_S$ is full; let $a_S$ be a deterministically selected point there on $O_S$.
+
+To see that the relevant points can be joined, first move a point $x\in S\cap C$ toward $B$ by at most $12\sqrt d h$, if necessary, until it has margin $12\sqrt d h$ from the complement. This identifies a full anchor cell nearby. A point of $\B(u_S,m)$ already has this margin. The segment from the anchor-cell centre to the centre of the cell of $u_S$ stays in a convex inner rounded region with margin at least $10\sqrt d h$. Approximate this segment by adjacent grid cells (corner adjacency is allowed), whose centres stay within $2\sqrt d h$ of the segment. All are full. Pairs in consecutive cells and the first pair connecting $x$ to its anchor cell have distance to a common representative at most $20\sqrt d h$. By increasing $H$ by a fixed amount, all necessary patches lie in $U_S$; the chains used have bounded length and extent depending on $m,D,h$, not the collar. If every relevant pair of points in nearby cells in this inner portion of $U_S$ has a two-hop connector via one full patch cell, then every point required in (3) reaches $a_S$.
+
+Let $n_i$ be the count in cell $i$ and $n=\sum n_i$. Conditional on the counts, label the cell points in an independent uniformly randomized order, so their positions are independent samples of the normalized cell law. On $O_S$, for a prescribed pair of distinct labels, conditional on their positions and all counts, there are $N$ independent uniform trial points in a chosen full patch cell. Each supplies both edges with probability at least $c_*$. The failure bound is at most $e^{-c_*(N-1)}$ even after fixing the position of one additional arbitrary label: discard that label if necessary. Union over at most $n^2$ pairs. Thus
+\begin{equation}\label{eq:condfailure}
+\PP(D_S\mid (n_i),\text{one fixed label position})
+\le n^2 e^{-c_*(N-1)}.
+\end{equation}
+Under $O_S$ the full-cell counts are independent Poisson variables of means $qh^d$ conditioned to be at least $N$; the other cells are ordinary Poisson variables with means at most $\lambda h^d$. The ratios of consecutive Poisson masses above $N$ are uniformly at most $1/2$ for large $N$. The excess over $N$ therefore has uniformly bounded moments of any fixed order. In particular, for $p=1,2$ and every cell with nonzero mean,
+\begin{equation}\label{eq:sb}
+\frac{\EE[n_i(1+n)^p\mid O_S]}{\EE[n_i\mid O_S]}\le C N^p .
+\end{equation}
+For optional cells of arbitrarily small positive mass this uses the Poisson size-bias identity (a size-biased Poisson variable is one plus an ordinary Poisson variable). For full cells it follows from the geometric excess bound. The constant depends only on the bounded number of trial cells and their intensity bounds.
+
+For independently supplied flags let $v=\EE[J_S\mid (n_i)]=\sum_i n_i p_i$, with $p_i$ the averaged flag probability (zero outside the entrant cell). Given counts the flags are independent after integrating point positions, so
+\[
+\PP(J_S\ge1\mid(n_i))\ge 1-e^{-v}\ge v/(1+n).
+\]
+Writing $\bar v=\EE[v\mid O_S]$, Cauchy--Schwarz and \eqref{eq:sb} yield $\PP(J_S\ge1\mid O_S)\ge\bar v/(CN)$. For each flagged label use \eqref{eq:condfailure} conditional on its position. Summing gives
+\[
+\EE[J_S\ind_{D_S}\mid O_S]\le CN^2 e^{-c_*(N-1)}\bar v .
+\]
+Their ratio bounds the conditional failure by $CN^3 e^{-c_*(N-1)}$. Choose $N$ large enough to make this below $\epsilon$. The bound without entrance conditioning follows directly from \eqref{eq:condfailure}.
+
+For anchored grains choose $h$ sufficiently small in comparison with $a$ and require one good mark in every full cell. The same anchor chains work, because points of nearby cells are within the inscribed-ball radius of a good point; any grain contains its own centre. All required attachments are deterministic intersections, so the failure probability is zero. Finally colour the grid by residues modulo an integer larger than $2H/h+3$ in each coordinate. This gives the disjointness property in both cases. All constants use only the fixed positive-integral portion or the fixed good mark class, not the eventual maximum range.
+\end{proof}
+
+\section{A fresh-collar transfer estimate}\label{sec:transfer}
+
+Here and below, a prospective graph is a union of previously revealed induced-domain graphs and specified new induced-domain graphs, with no extra pair edges merely because both centres are known. Outside a fresh domain, fixed graph states or independent unexposed pair bits are allowed. All non-wire edges have Euclidean length at most $w>0$.
+
+\begin{proposition}[Uniform transfer]\label{p:transfer}
+Fix $0<\beta<1$ and $\lambda>0$. There exists $\eta>0$ such that the following holds. Given a seed radius $m$, there are constants $R_0,J$, independent of the range $w$, with $R=R_0+Jw$. Let $q\in[\lambda/2,\lambda]$, let $B$ be a nonempty closed convex input region, and let $T$ be a target. Suppose the prospective graph has a fully fresh domain $D$ containing $B+\B_R$. Its law on $D$ is the original (possibly truncated) model, and every $y\in B+\B_R$ satisfies
+\begin{equation}\label{eq:move}
+\PP_q(\B(y,m)\conn T\text{ in }D)\ge1-\eta.
+\end{equation}
+All vertices wired to the source $o$ lie outside that collar. Then
+\begin{equation}\label{eq:transfer}
+\PP_q(o\conn B,\ o\nconn T)\le\beta .
+\end{equation}
+The estimate allows unbounded physical fibres in $B,D,T$.
+\end{proposition}
+\begin{proof}
+Pick $\tau<\beta/4$ and then $\eta,\epsilon>0$ with $\epsilon\le\eta$ and
+\[
+2((\eta+\epsilon)/\tau+\epsilon)<\beta/4 .
+\]
+Use Lemma~\ref{l:seed} with this $\epsilon$ and $m$. Choose a number $L>0$ so large that $4/\mu_0<\beta/4$, where
+\[
+\mu_0=\frac{c_0(1-e^{-\lambda h^d/2})L}{2k_0h^d}.
+\]
+Choose $J$ with $e^{\lambda L}/J<\beta/4$. These choices fix $R_0,J$ before $w$ or any macroscopic length is chosen.
+
+For $j=0,\ldots,J-1$ put $C_j=B+\B_{R_0+jw}$. Reveal the exterior of $C_j$ and its allowed internal graph, and let $K_j$ be the exterior component of $o$. For an interior test point $y$ (including its mark), the conditional probability $p_j(y)$ of an allowed edge to $K_j$ is one minus the product of the complementary pair probabilities. Only finitely many exterior points within range $w$ can participate. Given the exterior, such entry flags are independent across new points and independent of interior edges. With $\nu$ the retained mark measure, define
+\[
+W_j=\int_{C_j\times M}p_j(y)\,dy\,\nu(dm).
+\]
+Zero flags has conditional probability $e^{-qW_j}$, also for $W_j=\infty$. Reaching $B$ entails an entrance into every $C_j$, so $W_j>0$ almost surely on that event. Events that $0<W_j<L$ and there is no entrance are mutually disjoint: no entrance into $C_j$ makes the entire source component stay outside $C_j$; every smaller layer $C_i$ is separated from those vertices by more than $w$, hence $W_i=0$. The wires do not cross any of the layers. It follows from the exponential formula that $\sum_j \PP(0<W_j<L)\le e^{\lambda L}$. For a deterministic $j$,
+\[
+\PP(o\conn B,W_j<L)<\beta/4.
+\]
+Fix this deterministic $C=C_j$, selected using the preceding probability bound before the interior is sampled, and denote by $\xi$ the whole interior point and internal edge data there.
+
+For each trial from Lemma~\ref{l:seed} define, on $O_S$, the conditional quality
+\[
+h_S(\xi)=\PP(a_S\conn T\mid\xi),\qquad
+A_\xi=\{a_S:O_S,\ h_S(\xi)>1-\tau\}.
+\]
+Here the exterior used for the quality integral is resampled according to its original conditional law given $\xi$ (previously fixed data remain fixed). Because $C\subset D$ and $D$ is entirely fresh relative to the history, after fixing the actual exterior and drawing the resampled exterior the unrestricted $D$-graph has its original law. The actual exterior determines the deterministic entrance-probability function used for independent auxiliary flags only. Thus $A_\xi$ is determined by $\xi$, not by the actual contact events.
+
+Condition on the actual exterior, with $W=W_j\ge L$. Some colour class of disjoint trials has total entrance mass from its entrant cells at least $L/k_0$. Choose finitely many such cells with total at least $L/(2k_0)$, using a deterministic enumeration. Let $w_S=\int_{(S\cap C)\times M}p_j\le h^d$ and $G_S=O_S\cap\{J_S\ge1\}$, where $J_S$ counts actual entrance flags in that cell. The events $G_S$ are independent conditional on the exterior. Positive association and thinning give their probabilities $p_S$ the bound
+\[
+p_S\ge c_0(1-e^{-q w_S})
+\ge c_0(1-e^{-\lambda h^d/2})w_S/h^d.
+\]
+Thus $\mu=\sum p_S\ge\mu_0$, and Chebyshev bounds the probability of fewer than $\mu/2$ successes by $4/\mu_0$.
+
+To assess quality, retain the same $\xi$ but use an independent sample of the fresh exterior of $C$; treat actual entrance flags as auxiliary marks. The event in \eqref{eq:move} for $y=u_S$ has unconditional failure probability at most $\eta$ in this resampled graph, since $D$ is fresh. It and $G_S$ are increasing events of the combined flagged graph. Lemma~\ref{l:basic} gives $\PP(G_S,\text{move fails}\mid\text{actual exterior})\le\eta p_S$. Lemma~\ref{l:seed} bounds $\PP(G_S,D_S\mid\text{actual exterior})\le\epsilon p_S$. On a success with no local failure and a successful resampled move, $a_S\conn T$. Conditional expectation over the resampled exterior therefore gives
+\[
+\PP(G_S,h_S(\xi)\le1-\tau\mid\text{actual exterior})
+\le(\eta+\epsilon)p_S/\tau .
+\]
+In the real graph a successful trial without local failure joins the source component to $a_S$. The expected number of successful trials that do not yield a reached vertex of $A_\xi$ is at most $((\eta+\epsilon)/\tau+\epsilon)\mu$. Markov's inequality and the preceding concentration estimate, followed by the layer error, give $\PP(o\conn B,o\nconn A_\xi)<3\beta/4$. No independence of the quality events or positive association of the local connectivity event was needed.
+
+Finally condition on $\xi$ alone. Its vertices and all relays are fixed, while the remaining Poisson points and unexposed edges have their prescribed conditional law. Apply Lemma~\ref{l:glue} to this countable set of possible relays with $b=\tau$. Integrating bounds the additional event of reaching $A_\xi$ but missing $T$ by $\tau$. Adding the errors proves \eqref{eq:transfer}.
+\end{proof}
+
+\section{Symmetric models with a growing cutoff}\label{sec:sym}
+
+A signed coordinate permutation leaves the model laws in Theorem~\ref{t:long} invariant. For a connection range $w$, a seed $\B(u,m)$, and $\ell>m$, define the outer orthant slabs as follows. Choose a coordinate index $i$ and signs $\sigma_j\in\{-1,1\}$ for every coordinate:
+\[
+ \ell<\sigma_i(x_i-u_i)\le\ell+w,\qquad
+ 0\le\sigma_j(x_j-u_j)\le\ell+w\quad(j\ne i).
+\]
+There are $b_d=d2^d$ such slabs; together they cover $Q_{\ell+w}(u)\setminus Q_\ell(u)$. Let $E_{\ell,o}(u)$ be existence of a path from a vertex with centre in the seed to slab $o$, staying in $Q_\ell(u)$ until its last vertex. The path lies in $Q_{\ell+w}(u)$. If the seed reaches outside $Q_\ell(u)$, it reaches one of the slabs by its first exit. Translation invariance and signed coordinate symmetry make their probabilities identical, and positive association of their complements implies
+\begin{equation}\label{eq:square}
+\PP_q(E_{\ell,o}(u)^c)^{b_d}\le
+\PP_q\Big(\bigcap_{o'}E_{\ell,o'}(u)^c\Big).
+\end{equation}
+
+\begin{proposition}[A finite-size criterion uniform in range]\label{p:sym}
+For each $\lambda>0$ fix a small $f>0$ with
+\[
+\sum_{n\ge4}2n3^n(2f)^{n/7}<1,
+\]
+then choose $\delta,\beta$ with $0<\delta<f$ and
+$\delta+4(d+10)\beta/\delta<f$.
+Choose $\eta$ as in Proposition~\ref{p:transfer}, also so that $4\eta<\delta$. Given $m$, choose $R_0,J$ from that proposition. Set $R=R_0+Jw$ and $H_0=R+w$. If $r>100(d+10)H_0$ and at $q\in[\lambda/2,\lambda]$ the slab events at $\ell=2r,10r-w$ have probabilities greater than $1-\eta$, uniformly in translations and slabs, then the range-$w$ model percolates at $q$.
+\end{proposition}
+\begin{proof}
+The argument adapts the geometry and exploration of \cite[Sections~4--6 and Appendix~A]{PeiBoolean}. The coarse cubes, indexed by $v\in\Z^2$, are
+\[
+c_v=20r(v_1,v_2,0,\dots,0),\quad D_v=Q_{10r}(c_v),\quad
+I_v=Q_{4r}(c_v).
+\]
+Interiors of coarse cubes are disjoint. Their boundaries contain no Poisson centres almost surely. For neighbouring coarse sites $v,x$, we first check that a fresh pair $D=D_v\cup D_x$ permits the transfer from $I_v$ to $I_x$ with loss at most $(d+10)\beta$. By signed permutations and translation, $c_v=0$ and $c_x=20r e_1$. Define $P_t$, for $0\le t\le d$, to have half-width $2r+tH_0$ in coordinates $h\le t$ and $4r+tH_0$ otherwise. Then $P_0=I_v$. For every $u\in P_{t-1}+\B_R$, use the outer orthant slab at $\ell=2r$ with normal coordinate $t$ and all signs directed toward zero. In coordinate $t$ the absolute value of the target coordinate is at most $\max(2r+w,|u_t|-2r)$, hence at most $2r+tH_0$. The other coordinates have magnitude at most $\max(|u_h|,2r+w)$, within their target half-widths. Moreover $Q_{2r+w}(u)\subset D$. For $0\le i\le10$ continue by $P_{d+i}=Q_{2r+(d+i)H_0}(2ri e_1)$. This time choose normal direction $+e_1$ and transverse signs toward zero. Each successive slab fits in the next box, since displacement error in the normal coordinate is at most the previous half-width plus $R+w$, and all transverse errors obey the same bound. The whole $Q_{2r+w}(u)$ lies in $D=[-10r,30r]\times[-10r,10r]^{d-1}$: the largest box half-width plus $R+2r+w$ is less than $5r$. The final box is contained in $I_x$. Each input collar lies in $D$ and its move probability is at least $1-\eta$. Thus Proposition~\ref{p:transfer} and a union bound give
+\begin{equation}\label{eq:cubepair}
+\PP(o\conn I_v,\ o\nconn I_x)\le(d+10)\beta
+\end{equation}
+whenever $D_v,D_x$ are fresh in the prospective graph and the source wires lie outside $D$.
+
+For initialization place a synthetic source $o$ with a deterministic wire to every vertex of $D_0$. Its almost surely finite set of wires will be removed at the end. For each neighbour $x$, put $e=c_x/(20r)$ and $u=c_x-we$. The event $E_{10r-w,o'}(u)$ with normal direction $-e$ connects a vertex of $I_x$ with a vertex of $D_0$, by a path in $D_0\cup D_x$. This follows from the normal coordinate limits $10r-w\le x\cdot e\le10r$, transverse limits $10r$, and from $w+m<4r$ (increase $R_0$ to exceed $m$). The unconditional failure probability to reach $I_x$ is less than $\eta$. Reveal $D_0$; Markov and a union bound show that with probability at least $1-4\eta/\delta>0$ all four conditional probabilities of reaching $I_x$ exceed $1-\delta$. Condition on this event and declare the root good.
+
+Use a queue of pending neighbours of good sites, each enqueued only once with an assigned good parent and its parent chain. For a pending site $v$ compute its hit event in the previously assigned chain of cubes with $D_v$ appended; it has conditional failure probability below $\delta$ just before $v$ is processed. Indeed the promise was stored when the parent was accepted, and intervening reveals have exposed no vertices or edges of the still-unrevealed cube. For an unvisited neighbour $x$ of $v$ (not yet processed or pending), the graph before $v$ is revealed has the two fresh cubes $D_v,D_x$. The actual wires are in $D_0$, outside them. Apply \eqref{eq:cubepair} to the parent-chain prospective graph followed by these two cubes. Hence the conditional probability of hitting $I_v$ but not $I_x$ is at most $(d+10)\beta$. Reveal $D_v$ (including the pairs to earlier revealed vertices needed in union graphs); write $H_v$ for the hit event, now known, and $p_x$ for its conditional probability of reaching $I_x$ in the extended chain. The tower property gives
+\[
+\EE[\ind_{H_v}(1-p_x)\mid\text{previous history}]\le(d+10)\beta .
+\]
+Accept $v$ if it was hit and its predictions to all unvisited neighbours exceed $1-\delta$. On acceptance enqueue those neighbours. Otherwise mark $v$ bad. The conditional probability of failure when processing a site is at most $\delta+4(d+10)\beta/\delta<f$. The freshness is justified by Lemma~\ref{l:basic}: only pairs with both endpoints already revealed are exposed, and the predictions themselves are conditional integrals.
+
+For any specified set of $k$ coarse sites, the probability that all are processed and bad is at most $f^k$. To see this even with adaptive queue order, use successive stopping times at which a member of the specified set is about to be processed; membership and which site is next are decided before its state is seen. Conditional iteration bounds the probability of failures at the first $k$ such stopping times. If some stopping time never occurs, the specified event is absent.
+
+If the accepted set is finite, a dual edge cycle surrounding the root occurs on its boundary. As in \cite[Lemma~2.3]{PeiBoolean}, for length $n$ the number of possible such cycles is at most $2n3^n$: one can anchor a crossing of a positive horizontal ray within the first $n$ steps and then choose a direction and a nonbacktracking walk. Along any such cycle all crossed primal edges have a good endpoint and a processed bad endpoint. Greedily select at least $n/7$ pairwise endpoint-disjoint crossed edges (each selection removes at most seven edges in the degree-four lattice). Each selected edge requires one of its two endpoints to be bad; the union bound gives probability at most $(2f)^{n/7}$. The sum over cycles is strictly smaller than one by the choice of $f$. With positive probability infinitely many good cubes are hit. Their disjoint inner boxes give infinitely many vertices joined to the finite wired seed. Deleting the synthetic source leaves an infinite component, proving the criterion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{t:long} apart from threshold existence]
+Assume first that an anchored grain model from (1) or (2) percolates at $\lambda$. The point and edge process is stationary and mixing: events determined by bounded disjoint centre domains and their internal graphs are independent. Bounded restrictions generate the graph. Thus percolation occurs almost surely. Local finiteness implies that the probability that $\B_m$ meets a vertex of some infinite component tends to one. Choose $m$ so that this probability exceeds $1-(\eta/2)^{b_d}/2$, where the parameters $f,\delta,\beta,\eta$ from Proposition~\ref{p:sym} were chosen first. Choose a class of good marks with inscribed radius at least $a_0>0$ and enclosing radius at most $a_1<\infty$, of positive mass. Such a class exists by the mark hypothesis. It is kept by every sufficiently large truncation. Lemma~\ref{l:seed} and Proposition~\ref{p:transfer} give $R_0,J$ depending on these data but independent of the cutoff.
+
+Take a fixed number $A>200(d+10)(J+1)$, let $r\to\infty$, and put $w=r/A$, with cutoff $r(K)\le w/2$. The range is at most $w$ and for large $r$ the condition $r>100(d+10)(R_0+(J+1)w)$ holds. Poisson counting bounds the probability that some excluded grain intersects $Q_{12r}$ by
+\begin{equation}\label{eq:large-grain}
+C_d\lambda\int_{r(K)>w/2}(12r+r(K))^d\nu(dK)
+\le C_{d,\lambda,A}\EE[r(K)^d;\ r(K)>w/2],
+\end{equation}
+which tends to zero. On the complementary event a first-exit path from the seed through $Q_\ell$ for $\ell=2r$ or $10r-w$ has every pre-exit grain retained: its centre is inside that box. The last grain intersects its retained predecessor, which is wholly within $Q_{\ell+w/2}\subset Q_{12r}$; it is therefore also retained. The path remains a path in the cutoff graph and ends in the required thickness-$w$ outer shell. Since the infinite component hitting the seed has unbounded centres, the union of the cutoff slab events has failure probability at most the fixed seed failure plus \eqref{eq:large-grain}. For sufficiently large $r$ this is less than $(\eta/2)^{b_d}$ at both radii. The cutoff by enclosing radius preserves signed-coordinate invariance. Equation~\eqref{eq:square} yields each slab event with probability greater than $1-\eta/2$ at intensity $\lambda$. Fix this finite cutoff and these two scales, then lower intensity to some $q\in[\lambda/2,\lambda)$ by finite-domain continuity. The probabilities remain greater than $1-\eta$. Proposition~\ref{p:sym} proves that the truncated model percolates at $q$. Its intensity is $q,dx\,\nu|_{r(K)\le w/2}$, without normalization of the restricted law.
+
+In case (3), Mecke's formula, using $\int g<\infty$, gives finite degree at each Poisson vertex almost surely. An infinite component has unbounded centres. Fix the same seed probability bound and the rounded-seed constants using a bounded positive-integral portion of $g$. Choose a sequence $s\to\infty$ witnessing \eqref{eq:tail}; set $w=\sqrt d\,s$, $r=Aw$ and truncate by $|z|_\infty\le s$. The expected number of deleted open edges with at least one endpoint in $Q_{12r}$ is bounded by
+\begin{equation}\label{eq:large-edge}
+\lambda^2|Q_{12r}|\int_{|z|_\infty>s}g(z)\,dz
+\le C_{d,A,\lambda}s^d\int_{|z|_\infty>s}g(z)\,dz\longrightarrow0.
+\end{equation}
+Every first-exit path uses only edges with at least one centre in that box, so in the absence of the deleted edges the same two first-exit estimates hold. Symmetry, lowering intensity after fixing one cutoff, and the criterion apply verbatim. The strict-lowering conclusion in all three cases excludes percolation at the critical intensity once its nontriviality is established.
+\end{proof}
+
+\section{Two approximate planar moves without signed symmetry}\label{sec:moves}
+
+For the rest of the finite-range argument use a fixed Euclidean connection range bound $w$, and suppose the model percolates at $\lambda>0$. For the unmarked model, \cite[Proposition~5.5 and Theorem~12.1]{CL} gives uniqueness of its infinite cluster. For anchored grains the stationary marked model is irreducible: two prescribed vertices can be connected with positive probability via finitely many good marks, with centres in a chain of small neighbourhoods along a connecting segment. An arbitrary mark attaches to a nearby good mark since it contains its own centre. Together with bounded range, this verifies the hypotheses of \cite[Proposition~5.1 and Theorem~12.1]{CL}. In both models henceforth there is a unique infinite cluster almost surely. For each fixed nonzero linear functional, this cluster is unbounded above: some bounded box intersects it with positive probability, so translates of that box arbitrarily far in the positive direction give a positive lower bound on the probability of meeting every sufficiently high half-space. The event of unboundedness is translation invariant, and ergodicity makes its probability one.
+
+Write $\pi:\R^d\to\R^2$ for projection onto the first two coordinates. We adapt the geometric arguments of \cite[Proposition~8.1]{OAIquasi} and \cite[Proposition~8.2]{PeiSite}, proving the continuum versions needed here.
+
+\begin{proposition}[Two moves]\label{p:moves}
+For $0<e,\eta<1/10$ there exists a physical radius $m$ such that for every $b>0$ there is an invertible linear map $\Phi:\R^2\to\R^2$, $\|\Phi\|<b$, and an intensity $q\in[\lambda/2,\lambda)$ for which the following events have probability greater than $1-\eta$, for all centres $y\in\R^d$ and each $\sigma\in\{1,-1\}$:
+there is a path starting in $\B(y,m)$, staying within projected transformed sup-distance $100$ of $\Phi\pi(y)$, and ending within sup-distance $e/4$ of $\Phi\pi(y)+(1,\sigma)$.
+For soft connections the conclusion remains valid with some simultaneous factor $s\in(1/2,1)$ multiplying the connection function.
+\end{proposition}
+\begin{proof}
+All initial constructions are at intensity $\lambda$. We treat three cases.
+
+\emph{A bounded-projection infinite ray exists with positive probability.}
+By a countable union there is a fixed disk of radius $N$ about zero whose preimage contains an infinite component with positive probability. For $d=2$ this is impossible. For $d\ge3$ the graph in the cylinder $\pi^{-1}(\B^{(2)}_N)$ is a stationary marked RCM on $\R^{d-2}$ with an additional projected-position mark uniformly distributed in the disk and intensity proportional to its area. Increase $N$ if necessary. This restricted model is irreducible: the common-neighbour patches in the proof of Lemma~\ref{l:seed} apply to the rounded cylinder $\ker\pi+\B_N$. Sufficiently close prescribed points admit a positive-measure set of common neighbours within it. For arbitrary prescribed endpoints in the interior chain small neighbourhoods along their connecting segment, joining nearby points by one such two-hop patch. Integration over these finitely many neighbourhoods and intermediate patch positions gives a strictly positive finite path probability (coincidences of positions have measure zero). Good-ball mark attachments give the same conclusion for grains. Hence Proposition~5.1 of \cite{CL} verifies irreducibility, while the expected degree integral is finite by the range bound. Theorem~12.1 of that paper supplies uniqueness within the cylinder. Ergodicity under translations along the fibre gives percolation almost surely.
+
+Choose $m$ so $\B_m$ meets that infinite component with probability greater than $1-\eta/10$. Let $U$ grow, and consider translates of the disk by $Ue_1,Ue_2$. Each corresponding cylinder percolates almost surely. The cylinder of radius $U+N+1$ contains all three, is irreducible by the same argument, and has one infinite component. Thus on the seed-hit event there are paths within it to each of the two distant cylinders. Divide the projected coordinates by $U$ and apply the fixed linear map sending $e_1,e_2$ to $(1,1),(1,-1)$. Its displacement bound throughout the paths is strictly below $100$ for large $U$; their endpoint errors are $O(N/U)$. The transformed map has arbitrarily small norm while $m$ is unchanged.
+
+Now assume there is almost surely no infinite ray with bounded projection.
+
+\emph{There is a fixed direction supporting a finite-width projected strip ray with positive probability.}
+The event of existence of such a ray for that direction, allowing a strip of any finite centred width and any starting point, is invariant under spatial translations. It therefore has probability one. Let $(l,z)$ be coordinates parallel and perpendicular to the direction. Choose $W$ and $m$ so that with probability above $1-(\eta/30)^2$ a ray in $|z|\le W$ starts in $\B_m$. Its longitudinal coordinate is unbounded in absolute value. Given a large level $V$, the uniqueness and unboundedness of the full infinite cluster imply on this event a path from the seed to first crossing of $|z|=V$ (in the sense of crossing by a step, whose length is at most $w$). For fixed $V$, enlarge a finite longitudinal bound $M(V)$ so such a path, within $|l|\le M(V)$, exists with probability above $1-2(\eta/30)^2$. Choose $U\gg M(V),W,w$. The strip ray gives a path to first crossing of $|l|=U$ within $|z|\le W$. For each crossing, split the two possible endpoint signs. The path events are increasing, so Harris on the two complements gives at least one sign with failure probability less than $\eta/10$. Divide $l,z$ by $U,V$ and send the resulting chosen signed coordinate vectors to $(1,1)$ and $(1,-1)$ by a fixed invertible linear map. Taking $V$ large, then choosing $M(V)$ and taking $U$ still larger, makes the endpoint errors arbitrarily small, bounds both paths in transformed coordinates by $100$, and makes the map norm arbitrarily small. The radius $m$ was chosen before $U,V$.
+
+\emph{No fixed direction supports such a strip ray with positive probability.}
+Choose $\zeta=e/1000$ and cover the signed unit circle by $k$ angular arcs of radius smaller than $\zeta$. Pick $m$ so the seed meets the infinite cluster with probability greater than $1-(\eta/20)^k$. Let $W$ be large compared to $w,m$ and the prescribed inverse norm bound. For $U\ge W$, consider the disk of matrices
+\[
+A(u,\varphi)=R_\varphi
+  \operatorname{diag}(W+(U-W)u,W)R_\varphi^{-1},
+\quad 0\le u\le1,\quad \varphi\in\R/\pi\Z .
+\]
+Here $R_\varphi$ is planar rotation, and all angles are identified at $u=0$. In each ellipse $|A^{-1}\pi(x)|<1$, on the seed-hit event there is a path to first exit, because any infinite ray has unbounded projection. Its normalized endpoint has norm in $[1,1+w/W]$, and preceding points lie in the ellipse. The finitely many signed-arc exit events are increasing. Harris on their complements shows that for each matrix at least one arc is favoured, meaning its exit has probability greater than $1-\eta/20$.
+
+We claim that for sufficiently large $U$, uniformly on the outer boundary $u=1$, every favoured arc's unoriented central line lies within angle $\pi/16$ of the minor axis. Otherwise choose $U_j\to\infty$ and a sequence of major axes converging to a fixed direction. An exit in the selected nonminor arc has major-axis displacement at least $cU_j$ for a constant $c>0$, and the entire path has transverse displacement at most $W+w$. Choose a simple path by loop erasure. Its first $n$ steps stay in the physical ball $\B_{m+nw}$, and for large $j$ such a path has at least $n$ steps; the convergence of major directions implies that its first $n$ steps lie in a strip of width $2(W+w)$ about the limiting direction. Thus for every $n$ the probability of an $n$-step simple strip path from the seed is at least $1-\eta/20$. These events are decreasing in $n$. The seed has finitely many vertices, and the bounded-range graph has finite degree at each vertex. K\H{o}nig's infinity lemma yields an infinite strip ray with positive probability, contrary to the case assumption. This proves the claim.
+
+Fix this $U$. Triangulate the matrix disk so adjacent matrices $A_i,A_j$ satisfy $\|A_i^{-1}A_j-I\|<\zeta$ and consecutive boundary angles differ by less than $\pi/32$. At each vertex choose one favoured signed arc centre $d_i$. If every pair of adjacent central lines had projective separation less than $\pi/8$, the doubled-angle principal increments (of magnitude less than $\pi/4$) around each triangle would sum to zero, since their sum is zero modulo $2\pi$. Adding over triangular faces would give zero sum on the boundary. But the boundary line is within $\pi/16$ of the minor axis, which traverses the projective circle once. The doubled-angle increments on the boundary are precisely the increments of $2\varphi+\pi$ up to differences of errors of magnitude at most $\pi/8$; they remain principal by the chosen mesh. Their total is $2\pi$. This contradiction yields adjacent centres $d_i,d_j$ with determinant magnitude at least $\sin(\pi/8)$.
+
+Let $\Psi$ send $d_i,d_j$ to $(1,1),(1,-1)$. The determinant bound gives $\|\Psi\|<10$ (Euclidean operator norm). Take $\Phi=\Psi A_i^{-1}$. For the second favoured path, translation of its own normalized coordinates into the $A_i$ coordinates causes error at most $\zeta$ times their norm. Arc width, this interpolation error, and radial overshoot together give endpoint sup-error below $e/4$ when $W/w$ is sufficiently large. Both entire paths stay within transformed distance $100$ of zero since their normalized norms do not exceed $1+w/W$ and the change of normalization has norm close to one. Also $\|\Phi\|\le10/W$. This establishes the two moves with probability greater than $1-\eta/20$ in the last case as well.
+
+In each case the chosen seed radius precedes the scale restriction on $\Phi$. The two events, including in unbounded cylinders, are unions of finite-region path events. Choose a large bounded physical restriction retaining probability strictly greater than $1-\eta$ for each. Lower to a common $q<\lambda$, and in the soft case optionally choose a scalar $s<1$ near one, by finite-domain continuity. The translated estimates follow from stationarity. This is the required conclusion.
+\end{proof}
+
+\section{Oriented corridors and the anisotropic conclusion}\label{sec:corridor}
+
+We use the planar layout of \cite[Section~9]{OAIquasi} in continuum coordinates; only actual Poisson vertices and original graph edges are used. Set $C_*=100$, $\mu=1/4$, $B_*=2C_*+10$, $H_*=3B_*$. Choose integers $J_*>10(H_*/\mu+C_*)$, $L_*>10(J_*+B_*)$, and $T_*=L_*+1/2$. For $v=(a,b)\in\N_0^2$ write
+\[
+c_v=((a+b)T_*,(a-b)\mu T_*).
+\]
+Its two children have increments $(T_*,\sigma\mu T_*)$, $\sigma=\pm1$. In the plane with coordinates $(t,z)=\Phi\pi(x)$ put
+\[
+Q_v=\{|t-c_v^t|\le J_*,\ |z-c_v^z|\le \mu J_*+H_*\}.
+\]
+Interpret these and all following planar sets as preimages in physical space. For the edge $v\to x$ of sign $\sigma$, let $D_{vx}$ be the union of $Q_v,Q_x$ and the closed tube
+\[
+0\le t-c_v^t\le T_*,\qquad
+|z-c_v^z-\sigma\mu(t-c_v^t)|\le H_*.
+\]
+Distinct endpoint rectangles are disjoint, and each corridor intersects another only in the rectangle of a shared endpoint. Indeed layers differ in time by $T_*>2J_*$, and the endpoint heights on a layer are spaced by $2\mu T_*>2\mu J_*+2H_*$. In one layer interval, parallel axes are separated by $2\mu T_*$; oppositely directed axes can be within $2H_*$ only within time $H_*/\mu$ of a common endpoint. There the overlap is in its endpoint rectangle. Adjacent layer intervals can meet only at their common layer plane, and tubes meeting there must have the same endpoint height. Every corridor also misses each nonendpoint rectangle, by these same time and height bounds. This is the deterministic separation lemma of \cite[Lemma~9.1]{OAIquasi}, and applies to preimages because intersection commutes with preimage. In particular it separates the vertex domains and the associated allowed edge sets.
+
+\begin{proof}[Proof of Theorem~\ref{t:bounded} apart from threshold existence]
+Choose $f>0$ such that $\sum_{n\ge1}4^n f^{n/4}<1$. Let
+\[
+\delta=f/4,\qquad \beta=\frac{f\delta}{8(L_*+1)}.
+\]
+Choose $e$ small with $(L_*+3)e<1/100$ and choose $\eta\le\beta$ as required by Proposition~\ref{p:transfer}. Proposition~\ref{p:moves} now specifies $m$, before the coordinate scale. Apply the seed and transfer construction, fixing $R=R_0+Jw$. Take $\Phi$ with
+\[
+(R+m+w+1)\|\Phi\|<e/10,
+\]
+and the common intensity $q<\lambda$ and optional scalar factor given by Proposition~\ref{p:moves}. Fix $\rho\ge w\|\Phi\|$ with $\rho<e/10$. All edge increments in the transformed coordinates are at most $\rho$ in sup norm.
+
+The mark at $v$ is
+\[
+M_v=\{0\le t-c_v^t\le\rho,\ |z-c_v^z|\le B_*\}.
+\]
+For each corridor $v\to x$, take $P_0=M_v$, $P_{L_*+1}=M_x$, and
+\[
+P_i=\{|t-c_v^t-i|\le(i+1)e, |z-c_v^z-\sigma\mu i|\le b_i\},\quad
+ b_i=\max(2,B_*-i/2),\quad 1\le i\le L_* .
+\]
+These input regions are convex physical preimages. We check the transfer hypotheses for each step. The collar $P_i+\B_R$ changes any transformed coordinate by at most $R\|\Phi\|$. If $i<L_*$ and $y$ is in the collar, choose one of the two moves of Proposition~\ref{p:moves} with sign opposite to $r_y=z(y)-c_v^z-\sigma\mu i$. Its target vertical deviation from the next axis point is bounded by
+\[
+\max(1+\mu,b_i+R\|\Phi\|-1+\mu)+e/4\le b_{i+1}
+\]
+where $b_0=B_*$. The time error increases by less than $e$ (at $i=0$ the starting mark width $\rho$ fits in the first $2e$ allowance). Since $b_{L_*}=2$, a move from the last input's collar starts before time $c_v^t+T_*$ and ends after it. The seed start may differ by $m\|\Phi\|$, already paid in the scale choice. The first path vertex at or above the child time is within $\rho$ of it. Its height differs from the child centre by at most $2+R\|\Phi\|+C_*+\mu/2<B_*$. Stop the path there to hit $M_x$.
+
+While any such path has time in the tube interval, its deviation from the tube axis is bounded above by
+\[
+B_*+R\|\Phi\|+C_*+
+\mu((L_*+1)e+\rho+R\|\Phi\|+C_*)<H_* .
+\]
+Outside that interval its time is within $C_*+1$ of an endpoint and its height lies in the endpoint rectangle. The same bounds without the $C_*$ path term show collar containment. Hence from every point in the physical $R$-collar the selected move makes a connection inside $D_{vx}$ to the next region with probability at least $1-\eta$. This is the coordinate arithmetic of \cite[Section~9.2]{OAIquasi}, now paid for by physical distances $R\|\Phi\|$ and $m\|\Phi\|$.
+
+Wire the synthetic source $o$ to every Poisson vertex of $\B_m$, contained in $Q_0$. From this seed the first step to $P_1$ of either outgoing corridor succeeds with probability at least $1-\eta$, directly by Proposition~\ref{p:moves}. The later input collars of that corridor are outside the wired seed by the time separation and the chosen norm. Use Proposition~\ref{p:transfer} for its remaining $L_*$ steps prior to revealing any vertices of $Q_0$. Thus the unconditional chance of missing the child mark is at most $\eta+L_*\beta$. Revealing $Q_0$ and using Markov yields a positive-probability event on which both child predictions exceed $1-\delta$, since $2(\eta+L_*\beta)/\delta\le f/4<1$. Condition on it, declare root good, and retain both predictions.
+
+Process sites by increasing $a+b$ and a fixed order within each layer. If a site $v\ne0$ has a good parent $u$, choose one deterministically and test $v$; otherwise skip it. Write $\mathcal I$ for the current revealed graphs (initial $Q_0$ and previously revealed incoming corridors). The incoming corridor $D_{uv}$ meets the history only in the already revealed $Q_u$, and each outgoing corridor $D_{vx}$ is completely fresh. This follows from the separation lemma and the layered order: no prior tested site has endpoint $v$ or one of its children, except the shared parent endpoint where stipulated. No extraneous edges between domains are allowed. The stored promise at $u$ implies
+\[
+\PP(A_v\mid\mathcal I)\ge1-\delta,
+\qquad A_v=\{o\conn M_v\text{ in }\mathcal I\cup D_{uv}\}.
+\]
+Additional revealed paths in the history can only help, and none of the previously unknown incoming point and edge variables has been exposed.
+
+Before revealing this incoming corridor, take the prospective graph $\mathcal I\cup D_{uv}\cup D_{vx}$ for each child $x$. Conditionally on $\mathcal I$, the entire outgoing corridor is fresh, including its shared endpoint $Q_v$; source wires are outside the collars. Apply Proposition~\ref{p:transfer} to each of the $L_*+1$ relays. If $A_v$ holds but the final child mark is missed, some consecutive pair consists of a hit followed by a miss. Hence
+\[
+\PP(A_v,\ o\nconn M_x\mid\mathcal I)\le(L_*+1)\beta.
+\]
+Now reveal $D_{uv}$ to obtain the enlarged history $\mathcal F$. The event $A_v$ is known; the still-unrevealed part of $D_{vx}$ has its fresh conditional law. Compute the conditional prediction $p_x(\mathcal F)$ of reaching $M_x$ in $\mathcal F\cup D_{vx}$. The preceding bound and the tower property give
+\[
+\EE[\ind_{A_v}(1-p_x(\mathcal F))\mid\mathcal I]\le(L_*+1)\beta .
+\]
+Declare $v$ good exactly when $A_v$ occurs and both predictions exceed $1-\delta$; otherwise a tested site fails. Store both predictions on acceptance. Its conditional failure probability is at most
+\[
+\delta+2(L_*+1)\beta/\delta\le f .
+\]
+The countably infinite physical fibres in these domains do not compromise the conditional law: the full revealed Poisson restrictions and their internal edges are the history, and the proof of Lemma~\ref{l:basic} applies. In particular we never expose an edge to an unseen vertex or identify deterministic coordinates with deterministic vertices.
+
+For a deterministic finite set of $k$ sites the chance all are tested and fail is at most $f^k$ by conditional iteration in layer order. If the good set is finite, take counterclockwise square boundaries of its sites in $\N_0^2$, cancel shared edges, and select a closed edge-distinct directed trail containing the root's west boundary edge (the remaining directed edges form a finite balanced graph). A trail of length $n$ has exactly $n/2$ up or left steps. Each such step crosses from a good site to its east or north child, which has been tested and failed. Since a child has at most two parents, this specifies at least $n/4$ distinct failed sites. There are at most $4^n$ candidate trails. Their total failure probability is less than one by the choice of $f$, conditional on initialization. With positive probability infinitely many good marks, at unbounded times, are reached from the finite wired seed. Removing the source leaves an infinite original component. Thus the model percolates at a strictly smaller intensity (and with optional edge thinning), as asserted.
+\end{proof}
+
+\section{Nontriviality, continuity, and scope}\label{sec:finish}
+
+For $0<\int g<\infty$ the expected number of $n$-step self-avoiding paths from an extra Palm vertex is at most $(\lambda\int g)^n$ by Mecke's formula and independence of the pair bits along the path. When $\lambda\int g<1$, finite degree and K\H{o}nig's lemma rule out an infinite component of the Palm vertex. Campbell's formula, then a countable exhaustion by bounded boxes, rules out all infinite clusters almost surely.
+
+For the upper threshold bound, retain only a fixed bounded even positive-integral part of the kernel. Take a fixed large Euclidean ball. The inward patches and anchor chains of Lemma~\ref{l:seed} apply to it (use the singleton convex base) and link all vertices to a central cell provided the full cells are dense and every required pair has a two-hop link. Here the entire ball may serve as the trial region. Require at least $N=\lfloor\lambda h^d/2\rfloor$ points in every full cell. By Poisson concentration this occupation event has probability tending to one as $\lambda\to\infty$. The union bound \eqref{eq:condfailure} bounds the probability of a local-link failure on that event by $\EE[n^2]e^{-c_*(N-1)}\to0$. The good ball is therefore internally connected and has a point in each of its full grid cells with probability tending to one. Place translates of it on a grid-aligned planar lattice, with spacing a positive multiple of $h$ small enough that overlaps of neighbouring balls contain a common full cell. Adjacent good balls share a Poisson vertex. A fixed finite colouring makes balls of each colour disjoint. Consequently any $k$ prescribed bad balls have joint failure probability at most $\epsilon_\lambda^{k/C}$, where $C$ is the number of colours and $\epsilon_\lambda\to0$. The elementary planar boundary count used in Proposition~\ref{p:sym} then gives an infinite connected family of good balls with positive probability for large intensity. Thus $\lambda_c<\infty$. For grains, dominate by open balls of radius $r(K)+1$, which has finite $d$th moment. Gou\'er\'e \cite[Theorem~2.1]{Gouere} rules out an unbounded origin component of this dominating model at sufficiently small intensity. Stationarity and a countable union over rational points rule out every unbounded component, since the dominating occupied set is open. Hence the original threshold is positive. The fixed positive-mass good-ball submodel gives finiteness. This covers bounded as well as unbounded grains and completes both theorems.
+
+For the grain models at any finite $d$th moment, let $L$ be a fixed compact set. The event of an occupied component meeting $L$ and outside $Q_n$ decreases to the event of an unbounded component meeting $L$. Indeed only finitely many grains intersect $L$, so some one of their components must realize arbitrarily large reach if all these finite-scale events hold. Each such event depends on the grains meeting $Q_n$ for all sufficiently large $n$: a finite intersection path can be stopped when its first grain reaches outside $Q_n$, and this grain intersects the preceding grain within $Q_n$. The relevant restriction of the marked Poisson intensity is finite by the $d$th moment, so the event probability is continuous in intensity. The probability that $L$ meets an unbounded occupied component is consequently right-continuous: it is an increasing function of intensity and is upper semicontinuous as the infimum of the finite-region continuous probabilities. By the theorems it vanishes at and below criticality, hence is continuous at the critical intensity. This reasoning does not establish strict-supercritical differentiability.
+
+\begin{remark}[Limitations]
+The long-range argument requires signed-coordinate symmetry and the stated moment or tail hypothesis. Its gain is to decouple the small physical seed from a potentially much larger connection cutoff, not to pass a lattice critical parameter to a continuum limit. For example, \eqref{eq:large-edge} only vanishes along a suitable sequence under \eqref{eq:tail}; integrability of $g$ alone does not suffice. The winding argument removes directional symmetry for bounded range only. The results do not assert unbounded anisotropic criticality, all integrable RCM kernels, vacant-set critical nonpercolation, all empty-interior grain laws, dependent Voronoi models, or a quantitative universal critical one-arm rate. No claim is made about novelty of previously proved bounded-radius criticality or threshold convergence. The finite hyperedge inequality is a load-bearing external input; this draft has not been peer reviewed or formally checked.
+\end{remark}
+
+\section*{Disclosure of AI assistance}
+Generative AI was materially involved in developing the proof arguments, assembling and checking the literature, reorganizing the proof, and preparing this English \LaTeX{} draft. In particular, Sections~\ref{sec:compare}--\ref{sec:transfer} and the scale and geometric arguments in Sections~\ref{sec:sym}--\ref{sec:corridor} were developed or refined with AI assistance. The external 2026 AI-generated lattice preprints are identified at their points of use. This draft has undergone AI-assisted internal mathematical and source checks, including rederivation of the actual Poisson transfer and geometric exploration and a separate check of the external finite comparison proof; the author has not asserted independent human verification, journal acceptance, or an end-to-end Lean proof. This preprint is made available for public scrutiny.
+
+\begin{thebibliography}{99}
+
+\bibitem{ATT}
+D. Ahlberg, V. Tassion, and A. Teixeira,
+Sharpness of the phase transition for continuum percolation in $\R^2$,
+\emph{Probab. Theory Related Fields} \textbf{172} (2018), 525--581.
+\href{https://doi.org/10.1007/s00440-017-0815-8}{doi:10.1007/s00440-017-0815-8}.
+
+\bibitem{BR}
+A. Blanc-Renaudie,
+Notes on Kozma and Nitzan's proof of $\theta(p_c)=0$,
+preprint, October 7, 2026.
+\href{https://arxiv.org/abs/2610.10502v1}{arXiv:2610.10502v1}.
+
+\bibitem{CL}
+M. Chebunin and G. Last,
+On the uniqueness of the infinite cluster and the cluster density in the Poisson driven random connection model,
+preprint, arXiv:2403.17762v4 (October 22, 2025).
+\href{https://arxiv.org/abs/2403.17762v4}{arXiv:2403.17762v4}.
+
+\bibitem{DT}
+B. Dembin and V. Tassion,
+Almost sharp sharpness for Poisson Boolean percolation,
+\emph{Ann. Probab.} \textbf{54} (2026), 1772--1802.
+\href{https://doi.org/10.1214/25-AOP1771}{doi:10.1214/25-AOP1771};
+\href{https://arxiv.org/abs/2209.00999v1}{preprint arXiv:2209.00999v1}.
+
+\bibitem{Gouere}
+J.-B. Gou\'er\'e,
+Subcritical regimes in the Poisson Boolean model of continuum percolation,
+\emph{Ann. Probab.} \textbf{36} (2008), 1209--1220.
+\href{https://doi.org/10.1214/07-AOP352}{doi:10.1214/07-AOP352}.
+
+\bibitem{GouereKN}
+J.-B. Gou\'er\'e,
+On the proof of the Kozma--Nitzan conjecture,
+preprint, October 21, 2026.
+\href{https://arxiv.org/abs/2610.30063v1}{arXiv:2610.30063v1}.
+
+\bibitem{KN}
+G. Kozma and S. Nitzan,
+A reduction of the $\theta(p_c)=0$ problem to a conjectured inequality,
+preprint, 2024.
+\href{https://arxiv.org/abs/2401.12397v1}{arXiv:2401.12397v1}.
+
+\bibitem{OAIcubic}
+OpenAI,
+Critical bond and site percolation on the cubic lattice,
+preprint, September 24, 2026.
+\href{https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/Critical-bond-and-site-percolation-on-the-cubic-lattice-September-24-2026}{Repository manuscript};
+\href{https://wcook04.github.io/plectis-atlas/papers/Critical-bond-and-site-percolation-on-the-cubic-lattice-September-24-2026.html}{TeX-derived reading copy}.
+Proposition~2.1 (joint connection comparison for independent hyperedges).
+
+\bibitem{OAIquasi}
+OpenAI,
+No percolation at criticality on quasi-transitive graphs,
+preprint, September 24, 2026.
+\href{https://github.com/openai/math/blob/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/preprints/No-percolation-at-criticality-on-quasi-transitive-graphs-September-24-2026/paper.pdf}{Repository manuscript};
+\href{https://wcook04.github.io/plectis-atlas/papers/No-percolation-at-criticality-on-quasi-transitive-graphs-September-24-2026.html}{TeX-derived reading copy}.
+Proposition~8.1 and Sections~9.1--9.4.
+
+\bibitem{PeiBoolean}
+Y. R. Pei,
+No percolation at criticality for the Poisson Boolean model in every dimension,
+preprint, November 15, 2026.
+\href{https://doi.org/10.5281/zenodo.24263990}{doi:10.5281/zenodo.24263990};
+\href{https://peabrane.github.io/files/papers/24263990.pdf}{author manuscript};
+\href{https://hexagonmath.org/2612.04750v1}{Hexagon 2612.04750v1} (December 20, 2026).
+Theorem~2.2, Section~10.4.
+
+\bibitem{PeiLong}
+Y. R. Pei,
+No infinite cluster at criticality for long-range percolation with fast-decaying interactions,
+preprint, November 1, 2026.
+\href{https://arxiv.org/abs/2611.01490v1}{arXiv:2611.01490v1}.
+
+\bibitem{PeiSite}
+Y. R. Pei,
+Critical site percolation dies on (almost) every quasi-transitive graph,
+preprint, December 3, 2026.
+\href{https://doi.org/10.5281/zenodo.24791513}{doi:10.5281/zenodo.24791513};
+\href{https://hexagonmath.org/pdf/2612.05152v1}{Hexagon 2612.05152v1}.
+Proposition~8.2 and Appendix~C.
+
+\bibitem{Penrose}
+M. D. Penrose,
+Supercritical phase of the random connection model,
+preprint, arXiv:2508.11562v3 (September 5, 2026).
+\href{https://arxiv.org/abs/2508.11562v3}{arXiv:2508.11562v3}.
+
+\end{thebibliography}
+\end{document}
