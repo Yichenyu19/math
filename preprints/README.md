@@ -4,7 +4,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 
 本目录收录已在 Zenodo 公开、并同步至本仓库的数学预印本。每行链接到对应版本、论文及材料。它们尚未经过期刊同行评审；准确结论、证明依赖及 AI 使用说明请参阅各论文。论文数不等于已解决猜想数。
 
-**264 independent publication records / 264 条独立发表记录** (2026-12-30).
+**266 independent publication records / 266 条独立发表记录** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -161,6 +161,8 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0251 | Fixed-point renormings of separable M-embedded Banach spaces | [10.5281/zenodo.25779036](https://doi.org/10.5281/zenodo.25779036) | [Paper and sources](2026-12-29/J0251/README.md) |
 | J0254 | Nil Jacobson radicals of finitely presented algebras: a transcendence-degree dichotomy | [10.5281/zenodo.25779057](https://doi.org/10.5281/zenodo.25779057) | [Paper and sources](2026-12-29/J0254/README.md) |
 | J0256 | Zeros of the Pick cubic and constant-Pick rigidity for algebraic ovaloids | [10.5281/zenodo.25779072](https://doi.org/10.5281/zenodo.25779072) | [Paper and sources](2026-12-29/J0256/README.md) |
+| J0257 | Nonmodularity of the lattice of regularly generated ideals in reduced indecomposable rings | [10.5281/zenodo.25779328](https://doi.org/10.5281/zenodo.25779328) | [Paper and sources](2026-12-29/J0257/README.md) |
+| J0258 | Large sets with pairwise unit differences in integral domains | [10.5281/zenodo.25779369](https://doi.org/10.5281/zenodo.25779369) | [Paper and sources](2026-12-29/J0258/README.md) |
 | J0265 | The false-center theorem over the complex and quaternionic numbers | [10.5281/zenodo.25740693](https://doi.org/10.5281/zenodo.25740693) | [Paper and sources](2026-12-29/J0265/README.md) |
 | J0267 | A sharp fixed-volume inequality for the c-affine surface area of ball-bodies | [10.5281/zenodo.25740497](https://doi.org/10.5281/zenodo.25740497) | [Paper and sources](2026-12-29/J0267/README.md) |
 | J0269 | A counterexample to the whole-sphere fixed-first-eigenvalue Payne-Polya-Weinberger conjecture | [10.5281/zenodo.25740555](https://doi.org/10.5281/zenodo.25740555) | [Paper and sources](2026-12-29/J0269/README.md) |
