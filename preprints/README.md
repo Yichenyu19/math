@@ -4,7 +4,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 
 本目录收录已在 Zenodo 公开、并同步至本仓库的数学预印本。每行链接到对应版本、论文及材料。它们尚未经过期刊同行评审；准确结论、证明依赖及 AI 使用说明请参阅各论文。论文数不等于已解决猜想数。
 
-**266 independent publication records / 266 条独立发表记录** (2026-12-30).
+**272 independent publication records / 272 条独立发表记录** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -159,12 +159,18 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0248 | The common limit of online random-weight spanning tree costs | [10.5281/zenodo.25778802](https://doi.org/10.5281/zenodo.25778802) | [Paper and sources](2026-12-29/J0248/README.md) |
 | J0249 | Strong asymptotics for balanced Sobolev polynomials in the Szegő class | [10.5281/zenodo.25778812](https://doi.org/10.5281/zenodo.25778812) | [Paper and sources](2026-12-29/J0249/README.md) |
 | J0251 | Fixed-point renormings of separable M-embedded Banach spaces | [10.5281/zenodo.25779036](https://doi.org/10.5281/zenodo.25779036) | [Paper and sources](2026-12-29/J0251/README.md) |
+| J0253 | Exponential growth in Euclidean regularizing ideals and failure of smooth spectral calculus | [10.5281/zenodo.25779400](https://doi.org/10.5281/zenodo.25779400) | [Paper and sources](2026-12-29/J0253/README.md) |
 | J0254 | Nil Jacobson radicals of finitely presented algebras: a transcendence-degree dichotomy | [10.5281/zenodo.25779057](https://doi.org/10.5281/zenodo.25779057) | [Paper and sources](2026-12-29/J0254/README.md) |
 | J0256 | Zeros of the Pick cubic and constant-Pick rigidity for algebraic ovaloids | [10.5281/zenodo.25779072](https://doi.org/10.5281/zenodo.25779072) | [Paper and sources](2026-12-29/J0256/README.md) |
 | J0257 | Nonmodularity of the lattice of regularly generated ideals in reduced indecomposable rings | [10.5281/zenodo.25779328](https://doi.org/10.5281/zenodo.25779328) | [Paper and sources](2026-12-29/J0257/README.md) |
 | J0258 | Large sets with pairwise unit differences in integral domains | [10.5281/zenodo.25779369](https://doi.org/10.5281/zenodo.25779369) | [Paper and sources](2026-12-29/J0258/README.md) |
+| J0259 | Regular greatest common divisors without least common multiples in a reduced arithmetical ring | [10.5281/zenodo.25779428](https://doi.org/10.5281/zenodo.25779428) | [Paper and sources](2026-12-29/J0259/README.md) |
+| J0261 | Independent stationary matchings with a spanning double ray | [10.5281/zenodo.25779437](https://doi.org/10.5281/zenodo.25779437) | [Paper and sources](2026-12-29/J0261/README.md) |
+| J0262 | Counterexamples to two conjectured upper bounds for the fundamental gap | [10.5281/zenodo.25779446](https://doi.org/10.5281/zenodo.25779446) | [Paper and sources](2026-12-29/J0262/README.md) |
+| J0264 | Nonlocality of B-regularity for the Dirichlet problem, with connected local domains | [10.5281/zenodo.25779472](https://doi.org/10.5281/zenodo.25779472) | [Paper and sources](2026-12-29/J0264/README.md) |
 | J0265 | The false-center theorem over the complex and quaternionic numbers | [10.5281/zenodo.25740693](https://doi.org/10.5281/zenodo.25740693) | [Paper and sources](2026-12-29/J0265/README.md) |
 | J0267 | A sharp fixed-volume inequality for the c-affine surface area of ball-bodies | [10.5281/zenodo.25740497](https://doi.org/10.5281/zenodo.25740497) | [Paper and sources](2026-12-29/J0267/README.md) |
+| J0268 | Graph cones as continuous two-dimensional thrackles and a counterexample to the facet–ridge conjecture | [10.5281/zenodo.25779479](https://doi.org/10.5281/zenodo.25779479) | [Paper and sources](2026-12-29/J0268/README.md) |
 | J0269 | A counterexample to the whole-sphere fixed-first-eigenvalue Payne-Polya-Weinberger conjecture | [10.5281/zenodo.25740555](https://doi.org/10.5281/zenodo.25740555) | [Paper and sources](2026-12-29/J0269/README.md) |
 | J0274 | The determinant bound for translated segments: a sharp cardinality threshold | [10.5281/zenodo.25740890](https://doi.org/10.5281/zenodo.25740890) | [Paper and sources](2026-12-29/J0274/README.md) |
 | J0295 | A nonclosed geodesic triangle in a finite orthant space and in rooted BHV tree space | [10.5281/zenodo.25742681](https://doi.org/10.5281/zenodo.25742681) | [Paper and sources](2026-12-29/J0295/README.md) |

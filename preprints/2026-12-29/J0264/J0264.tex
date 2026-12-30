@@ -1,0 +1,280 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdftitle={Nonlocality of B-regularity for the Dirichlet problem},pdfauthor={Zhen Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N_{>0}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Om}{\Omega}
+\newcommand{\I}{\mathcal I}
+\title[Nonlocality of B-regularity]{Nonlocality of B-regularity for the Dirichlet problem, with connected local domains}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{31B05,31B20,31A20}
+\keywords{Perron--Wiener--Brelot solution, B-regularity, locality, harmonic measure, Kelvin transform}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Armitage and Sadi asked whether B-regularity of a point for the Perron--Wiener--Brelot Dirichlet problem implies its local B-regularity. We answer negatively in every Euclidean dimension $n\ge2$. For each $n$ we construct a bounded connected open set in which the origin is even L-regular, while it fails B-regularity in every sufficiently small spherical truncation. Moreover all those truncated open sets can themselves be connected: a Kelvin-inverted ladder supplies one nonnegative harmonic-measure-integrable boundary datum for each truncation whose solution is unbounded near the origin. For comparison a simpler Kelvin-inverted comb gives the same original counterexample with disconnected truncations. Both constructions use explicit rectangular Dirichlet kernels and elementary harmonic-measure comparisons.
+\end{abstract}
+\maketitle
+\enlargethispage{\baselineskip}
+
+\section{Introduction}
+
+For a bounded nonempty open set $D\subset\R^n$, let $H_{f,D}$ denote the Perron--Wiener--Brelot (PWB) solution for a resolutive boundary function $f$ on $\partial D$. A boundary point $y$ is B-regular if, whenever $f$ is resolutive and bounded in a relative boundary neighborhood of $y$, the solution $H_{f,D}$ is bounded in some relative interior neighborhood of $y$. It is locally B-regular, or $lB$-regular, if it is B-regular for each of $D\cap B(y,r_k)$ for some positive sequence $r_k\to0$. These are the definitions of Sadi \cite[Definitions 2.1 and 6.1]{sadi} and Armitage--Sadi's Problem 3.33 in \cite{hl}. The smaller neighborhood for B-regularity may depend on the datum; local B-regularity asks for a null sequence independent of the data, on whose truncated domains the point is B-regular. The individual open sets in that definition need not be connected. The definition deals with local boundedness for all resolutive data bounded near the point; it is not ordinary Dirichlet regularity or the unrelated notion of B-regularity in pluripotential theory.
+
+Local B-regularity implies B-regularity by the PWB restriction principle; see \cite[Section 6, (6.2)]{sadi}. The 2018 author-draft concordance of \cite{hl} (Tables 1--2) traces the problem to the 1989 list \cite{bh}. Sadi explicitly asks the converse immediately after (6.2), and it is recorded as open in \cite[Problem 3.33]{hl}. Our result is a counterexample in all dimensions, including under a further connectivity requirement.
+\begin{theorem}\label{thm:main}
+For every $n\ge2$ there is a bounded domain $\Om\subset\R^n$ with $0\in\partial\Om$ such that:
+\begin{itemize}
+\item $0$ is B-regular for $\Om$, and in fact L-regular in the sense of \cite[Definition 1.3]{sadi};
+\item for every sufficiently small $r>0$, $\Om\cap B(0,r)$ is connected, but $0$ is not B-regular for it.
+\end{itemize}
+In particular $0$ is not $lB$-regular.
+\end{theorem}
+The L-regularity here means that the solution for each nonnegative lower semicontinuous resolutive datum vanishing in a boundary neighborhood of the point tends to zero there. In our examples the decay holds without the lower semicontinuity assumption. Also $0$ is classically Dirichlet regular, since the complement contains a halfspace with boundary through $0$.
+
+For clarity we first give a simpler example where the small-ball truncations are disconnected. Brelot's old disconnected-rectangle example \cite{brelot}, reproduced by Sadi \cite[Example 1.8 and Section 2]{sadi}, already gives points of ordinary regularity which are not B-regular; the full open set in that example itself fails B-regularity at the indicated point. Prescribing increasingly large data on the separate components of our truncated comb uses this existing idea, whereas the new point is to have full-domain B-regularity simultaneously with failure in every sufficiently small truncation. The stronger connected construction will require a single datum integrable against harmonic measure on the entire truncated domain, rather than separate solutions without a common normalization.
+
+\section{Preliminaries}
+
+All results below concern the real Laplacian. We use standard classical potential theory, in particular the following harmonic-measure formulation of resolutivity (see \cite[Theorem 6.4.6]{ag}). On a bounded domain a boundary function is resolutive if and only if it is integrable for harmonic measure, with its completed measurability convention, at an interior point. Such integrability then holds at all interior points by Harnack's inequality, and its solution is the harmonic integral. For nonnegative data, increasing truncations converge to the harmonic integral whenever it is finite. In particular bounded Borel functions are resolutive. At an ordinary regular boundary point bounded data that vanish in a neighborhood have zero boundary limit. One can see the last fact by dominating their absolute value by a bounded continuous function which also vanishes near the point. For disconnected bounded open sets we will directly verify resolutivity by the upper and lower Perron classes when needed.
+
+We shall show the following estimate in each example: for each neighborhood $V$ of $0$, constants $C_V$ and a smaller neighborhood $V'$ satisfy
+\begin{equation}\label{eq:crit}
+ H_{f,\Om}(x)\le C_V H_{f,\Om}(x_*)\qquad (x\in V'\cap\Om)
+\end{equation}
+for every nonnegative resolutive datum $f$ vanishing on $V\cap\partial\Om$, with fixed $x_*\in\Om$; in fact the ratio factor on the right will tend uniformly to zero as $x\to0$. This is Sadi's relative harmonic-measure domination criterion \cite[Theorem 3.1]{sadi}. For the sufficiency, simply split a resolutive datum bounded by $M$ in absolute value near $0$ into a part bounded globally by $M$ and the remaining remotely supported part. The latter's absolute value is harmonic-measure-integrable and vanishes near $0$. Its harmonic integral is bounded by \eqref{eq:crit}, and the bounded part has solution bounded by $M$. The decay for nonnegative remote data also gives L-regularity.
+
+Write $X=(s,z)\in\R\times\R^m$, with $m=n-1$, and use inversion
+\[
+ \I(X)=X/|X|^2 .
+\]
+If $u$ is harmonic on $\I(G)$ where $0\notin G$, then its Kelvin transform $h(X)=|X|^{2-n}u(\I(X))$ is harmonic on $G$; for $n=2$ the multiplicative factor is one. We shall take $G$ contained in $s>2$ with bounded transverse coordinates. Thus $\Om=\I(G)$ is bounded and $G$ approaching infinity corresponds to $\Om$ approaching $0$.
+
+For comparisons in unbounded subsets of $G$ we only use bounded harmonic functions. Brownian motion exits the containing transverse strip in finite time almost surely (already its first transverse coordinate exits its bounded interval almost surely), hence exits any such subset in finite time. The usual bounded harmonic-measure representation is therefore available there; equivalently one can exhaust the strip by finite cylinders with exponentially small far-end exit probability. At a finite boundary point where the asserted boundary value is continuous, it has the usual trace if that point is regular. This suffices for our applications of the maximum principle and the strong Markov property.
+
+\subsection*{Rectangular transfer estimates}
+Here is the common elementary estimate used in both constructions. Let $Q=\prod_{i=1}^m(0,w)$, translated as necessary, let
+\[
+ \varphi(z)=\prod_{i=1}^m\sin(\pi z_i/w),\qquad
+ \lambda=\pi\sqrt m/w,\qquad z_c=(w/2,\ldots,w/2).
+\]
+Consider a finite cylinder $(a,b)\times Q$ with zero data on the sides, and nonnegative data $g$ on the right end, zero on the left end. The right-end kernel evaluated at $(s,z)$ is
+\begin{equation}\label{eq:kernel}
+ K^+_{a,b}(s,z,z')=
+ (2/w)^m\sum_{k\in\N^m}
+ \frac{\sinh(\pi|k|(s-a)/w)}{\sinh(\pi|k|(b-a)/w)}
+ \prod_i \sin(k_i\pi z_i/w)\sin(k_i\pi z_i'/w).
+\end{equation}
+This follows from separation of variables, with squared norm $(w/2)^m$ of each transverse sine function. For example one may first solve for smooth compactly supported $g$ on the face and then approximate bounded nonnegative data; away from the entrance the series converges absolutely and uniformly in transverse coordinates. The solution given is the bounded harmonic-measure solution. There is a reflected expression for the left-end kernel $K^-_{a,b}$. On a half-infinite cylinder the kernel of its entrance face has the same transverse series with longitudinal factors $\exp(-\pi|k|(s-a)/w)$. These are the finite-cylinder limits, or follow from separation and bounded uniqueness as above.
+
+\begin{lemma}\label{lem:kernel}
+There are constants $c,C,d_0>0$ depending only on $m$ such that:
+\begin{itemize}
+\item If $b-s\ge d_0 w$, then for all $z,z'\in Q$,
+\begin{equation}\label{eq:upper}
+ 0\le K^+_{a,b}(s,z,z')\le Cw^{-m}e^{-\lambda(b-s)}\varphi(z').
+\end{equation}
+The corresponding left-end and half-infinite entrance bounds hold with distance from that end.
+\item If additionally $s-a\ge w$, then
+\begin{equation}\label{eq:lower}
+ K^+_{a,b}(s,z_c,z')\ge c w^{-m}e^{-\lambda(b-s)}\varphi(z') .
+\end{equation}
+In particular a cylinder solution with datum one at its left end and zero elsewhere is at least $c' e^{-\lambda(s-a)}$ at its transverse center when $s-a\ge d_0w$ and $b-s\ge w$.
+\end{itemize}
+For a fixed rectangular cross-section (not necessarily cubical), the analogous estimates hold with its first eigenvalue root and eigenfunction, constants depending on the cross-section; for the upper bounds at any fixed positive distance from an end, one can choose a constant depending on that distance.
+\end{lemma}
+\begin{proof}
+Writing $\lambda_k=\pi|k|/w$ and $d=b-s$, the hyperbolic ratio in \eqref{eq:kernel} is
+\[
+ e^{-\lambda_k d}
+ \frac{1-e^{-2\lambda_k(s-a)}}{1-e^{-2\lambda_k(b-a)}}\le e^{-\lambda_k d}.
+\]
+For the first index $k_0=(1,\dots,1)$ the ratio is at least $(1-e^{-2\pi\sqrt m})e^{-\lambda d}$ if $s-a\ge w$. Use $|\sin(kt)|\le k\sin t$ for integers $k\ge1$, $0\le t\le\pi$, in each entrance coordinate and $|\sin|\le1$ in each observation coordinate. The sum divided by $w^{-m}e^{-\lambda d}\varphi(z')$ is bounded absolutely by a constant times
+\[
+ \sum_{k\in\N^m}\left(\prod_i k_i\right)
+                e^{-\pi(|k|-\sqrt m)d/w}.
+\]
+This is finite uniformly for $d/w\ge1$ and gives \eqref{eq:upper}. At the center the first sine observation factor is one; the sum over $k\ne k_0$ is as small as desired relative to its positive first term when $d/w$ is large enough, by the positive spectral gap and convergence of the displayed series. Choose $d_0$ to get \eqref{eq:lower}. Integrating its reflected form in $z'$ gives the constant-datum lower bound since $w^{-m}\int_Q\varphi=(2/\pi)^m$. For the half-infinite cylinder each longitudinal factor is already the indicated exponential. For fixed side lengths $w_i$ replace $\pi|k|/w$ by $\pi(\sum_i k_i^2/w_i^2)^{1/2}$ and $(2/w)^m$ by $2^m/|Q|$, giving the same argument with constants for the fixed rectangle. Exponential convergence gives the stated fixed-distance upper bound.
+\end{proof}
+
+In particular if a nonnegative bounded harmonic function on a larger set is known on the right face of an embedded rectangular cylinder, comparison with zero elsewhere on that cylinder gives a lower bound even if some of the zeroed faces are artificial interior surfaces of the larger set. For an upper bound on a cylinder with actual zero walls, the two end contributions are bounded separately by Lemma~\ref{lem:kernel}. We shall specify the locations of artificial faces in each use.
+
+\section{A Kelvin comb with disconnected local domains}\label{sec:comb}
+
+For $j\ge1$, let
+\[
+ c_j=(2^{-j},0,\ldots,0),\quad w_j=2^{-j-4},\quad
+ Q_j=c_j+(-w_j/2,w_j/2)^m.
+\]
+These open cubes have disjoint closures, each positively separated from all others and the transverse limit point $0$. Put $L_j=10+j$, take chamber $C=(2,4)\times(-2,2)^m$ and define
+\[
+ G^0=C\cup\bigcup_{j\ge1}((3,L_j)\times Q_j),\qquad
+ \Om^0=\I(G^0).
+\]
+Each finger overlaps the chamber, so $G^0$ and $\Om^0$ are connected. The latter is bounded and $0\in\partial\Om^0$, since $L_j\to\infty$. A finite wall or end of an isolated finger with $s>5$ is regular by the exterior-cone criterion, including its edges; regularity also holds after inversion.
+
+\subsection*{Full-domain regularity}
+Fix a boundary neighborhood of $0$ and nonnegative resolutive data $f$ vanishing there. First truncate the datum at $M>0$, with bounded solution $u_M=H_{f\wedge M,\Om^0}$. Let $h_M(X)=|X|^{2-n}u_M(\I X)$; it is bounded and nonnegative on $G^0$, harmonic and zero in the continuous boundary-limit sense on finger walls and end caps sufficiently far along the fingers. Choose a fixed $S>10$ sufficiently large that this vanishing holds on and beyond $s=S$ and the large-distance bounds in Lemma~\ref{lem:kernel} apply uniformly for $w_j\le1$. The fixed base point is $X_*=(3,0,\ldots,0)$ in the chamber. Harnack in a compact subchamber gives $h_M(3,c_j)\le C_m h_M(X_*)$ uniformly in $j$ and $M$.
+
+Write $\varphi_j,\lambda_j=\pi\sqrt m/w_j$ for the translated first mode and eigenvalue root. For fingers with $L_j>S+2$, compare $h_M$ from below in the embedded cylinder $(5/2,S)\times Q_j$ with its data on the right face, zero on the other faces. Lemma~\ref{lem:kernel} evaluated at $(3,c_j)$ gives
+\begin{equation}\label{eq:entrance}
+ w_j^{-m}\int_{Q_j} h_M(S,z')\varphi_j(z')\,dz'
+      \le C_m e^{\lambda_j(S-3)}h_M(X_*).
+\end{equation}
+Here the transverse cylinder walls within the chamber may be artificial; the lower comparison merely uses $h_M\ge0$. In the actual finger $(S,L_j)\times Q_j$, all walls and the terminal cap have zero data. Using the upper estimate from the left end at distance $s-S\ge d_0w_j$, and \eqref{eq:entrance}, gives
+\[
+ h_M(s,z)\le C_m' e^{-\lambda_j(s-2S+3)}h_M(X_*) .
+\]
+All points with sufficiently large $s$ lie in these long fingers. Since $|z|$ is uniformly bounded and $\lambda_j\ge\pi\sqrt m$, multiplying by $|X|^{n-2}$ shows that $u_M(x)$ at $x=\I(X)$ is bounded and tends to zero relative to $h_M(X_*)$ as $x\to0$. Also $h_M(X_*)\le|X_*|^{2-n}H_{f,\Om^0}(\I X_*)$ independently of $M$. Monotone truncation therefore proves \eqref{eq:crit} and the asserted remote-data decay for $\Om^0$.
+
+\subsection*{Failure in every sufficiently small ball}
+Choose $R$ larger than the maximum radius of the chamber plus $2$. The set $\Om^0\cap B(0,1/R)$ consists of inverted pieces of distinct fingers outside the sphere $|X|=R$. Each nonempty piece has finite length with compact closure isolated from the other pieces and $0$, since its transverse cube is separated and bounded away from their transverse limit point. All sufficiently long fingers are cut strictly before their end, and their outer pieces are connected regular domains: one can move along increasing $s$ to a full transverse slice, and the complement contains an exterior cone at each boundary point (on the artificial sphere use its interior ball). Short pieces possibly clipped at their tips will carry only zero data. On all sufficiently long pieces choose a nonzero nonnegative continuous boundary bump supported in the interior of the artificial spherical face. Its harmonic extension is positive at $\I(L_j-1,c_j)$, so multiply each bump by a finite constant to make the corresponding solution there equal to $j$. Give all other boundary points value zero.
+
+The resulting nonnegative datum $g$ on the actual truncated boundary is zero in $B(0,1/(2R))$. Let $H$ be the function equal to the separate bounded harmonic extension on each selected piece and zero on the others. This function is finite at every interior point and harmonic componentwise. It is an upper Perron class function: it is bounded below by zero, attains the assigned trace on each isolated component boundary, and has lower limit at least zero at all remaining boundary points, where the datum is zero. Its restriction to any finite collection of selected components, extended by zero elsewhere, is a lower-class function: it is bounded above, has the required upper boundary limits on these component closures, and is zero near all other accumulation boundary points because the finite chosen collection is isolated. The supremum of these lower-class functions is $H$ pointwise, so the datum is resolutive and $H$ is its PWB solution. But $H(\I(L_j-1,c_j))=j$ with these points tending to zero. Thus every sufficiently small radius fails B-regularity in the comb.
+
+\section{A Kelvin ladder with connected truncations}\label{sec:ladder}
+
+We now modify the geometry so that no sufficiently small truncation disconnects. Keep the chamber and cubes above but set
+\[
+ L_j=20+4j,\qquad Q_*=(1.4,1.7)\times(-1,1)^{m-1}.
+\]
+For $m=1$ omit factors of dimension zero. Define an infinite spine $(3,\infty)\times Q_*$ and crossbars
+\[
+ B_j=(L_j-1/4,L_j+1/4)
+     \times(2^{-j}-w_j/2,1.6)\times(-w_j/2,w_j/2)^{m-1}.
+\]
+Set
+\[
+ G=C\ \cup\ ((3,\infty)\times Q_*)\
+    \cup\ \bigcup_{j\ge1}\big(((3,L_j)\times Q_j)\cup B_j\big),
+ \qquad \Om=\I(G).
+\]
+Each $B_j$ overlaps precisely its own finger and the spine. Indeed longer fingers have smaller first transverse coordinate, separated positively from the crossbar's left end; shorter ones terminate below the crossbar's $s$-interval. Different bars have disjoint $s$-intervals. All transverse coordinates remain in $(-2,2)^m$. This is a connected open set, and $\Om$ is bounded with $0\in\partial\Om$.
+
+For $R$ larger than the chamber's maximal radius plus $2$, write $G_R=G\cap\{|X|>R\}$, so $\Om\cap B(0,1/R)=\I(G_R)$. The set $G_R$ is connected for every such $R$: a retained finger point can move with the same $z$ along increasing $s$ until it lies in its crossbar; if already in the crossbar overlap no such move is needed. A retained crossbar point can move at fixed $s,z_2,\ldots,z_m$ along increasing $z_1$ until it enters the spine, with $z_1>0$ so the radius never decreases. A retained spine point can move along increasing $s$ to a full spine slice beyond the sphere. There all such paths can be joined to one another. These paths work also when the sphere cuts through a junction.
+
+For later boundary comparisons, every finite wall point for $s>5$ is ordinarily regular. Away from $z_1=0$ it locally meets at most two of these orthogonal boxes at a junction, and the two boxes have nonempty interior overlap. At a boundary point of their union that is on both boundaries, active coordinate faces cannot impose opposing signs in the same coordinate, because of that overlap. Consequently one can choose an open orthant direction exterior to both boxes (reverse one active coordinate sign for each box), giving a local exterior cone. A single box also has this property. On the accumulation plane $z_1=0$ use the exterior halfspace, since all fingers, crossbars and the spine have $z_1>0$ above the chamber. Regularity is preserved by inversion away from $0$ (a smooth local diffeomorphism maps a cone to a set containing a smaller cone locally). Artificial spherical cut points of $G_R$ have an exterior cone in the excluded ball; at $0$ after inversion, the complement contains a halfspace since $G$ lies in $s>2$. These observations in particular give regularity at all boundary points of the bounded $\I(G_R)$ for $R$ as above.
+
+\subsection*{B-regularity for the full ladder}
+Fix a neighborhood of $0$ and nonnegative resolutive data $f$ vanishing there. Write
+\[
+ h_M(X)=|X|^{2-n}H_{f\wedge M,\Om}(\I X).
+\]
+This is bounded and nonnegative on $G$, harmonic, and has continuous zero limits on walls for sufficiently large $s$. Choose $S$ large enough for these limits on $s\ge S-2$ and congruent to $2$ modulo $4$ (take an integer $S$). All $L_j$ are multiples of $4$, so the slice $s=S$ contains just the spine and active fingers $L_j>S$; the entire slab $S-1<s<S+1$ is free of crossbars. Choose $S$ also sufficiently large for Lemma~\ref{lem:kernel}'s estimates. As before $X_*=(3,0,\ldots,0)$ is the base point.
+
+In the tail $G^+=G\cap\{s>S\}$, decompose $h_M$ using harmonic measure of its entrance faces on $s=S$. Let $u_*$ be the bounded harmonic contribution of data $h_M(S,\cdot)$ on the spine face, and $u_j$ the contribution of that same data on the $j$th active finger face, with zero elsewhere. Bounded harmonic-measure representation and monotone convergence give
+\begin{equation}\label{eq:split}
+ h_M=u_*+\sum_{L_j>S}u_j \quad\text{on }G^+.
+\end{equation}
+The entrance faces are disjoint, and at all other finite boundary points on the exterior walls the actual data are zero. Exit from this tail occurs almost surely in finite time by the transverse strip bound. Each summand is nonnegative and bounded, with $u_j\le h_M$ and hence zero wall limits where $h_M$ has them.
+
+For each active finger, the earlier lower comparison in $(5/2,S)\times Q_j$ is still valid. It gives \eqref{eq:entrance} with the present $h_M$ and same uniform Harnack bound. For the spine, the fixed-rectangle version of the lower estimate in $(5/2,S-1)\times Q_*$ and $(5/2,S+1)\times Q_*$, at $(3,z_*)$ with $z_*$ the center of $Q_*$, bounds the first-eigenfunction-weighted integrals of $h_M(S\pm1,\cdot)$ by constants depending on $S$ times $h_M(X_*)$. Although these comparison cylinders may have side junctions with bars, their auxiliary datum is zero there and $h_M\ge0$. The clean segment $(S-1,S+1)\times Q_*$ has zero walls; applying the fixed-distance upper estimates from both faces at $S$ yields
+\[
+ \sup_{z\in Q_*}h_M(S,z)\le C_S h_M(X_*).
+\]
+Since these are the only data for $u_*$, the same bound holds throughout $G^+$.
+
+We next bound each $u_j$ after its initial entrance segment. Put $b_j=L_j-1/2$, $T=2S+5$, and $t_j=\min\{T,(S+b_j)/2\}$. The interval $(S,b_j)$ of the $j$th finger is insulated, before its connection to the crossbar, and $b_j-S\ge3/2$ for active $j$. Set $D_j=\sup_{z\in Q_j}u_j(t_j,z)$, which is finite since $u_j$ is bounded. For any point in the rest of $G^+$ outside that finger's initial segment $S<s<t_j$, a path which exits the tail through the $j$th entrance must first hit the section $\{t_j\}\times Q_j$. Thus the strong Markov property and the fact that $u_j$ is precisely the contribution of that entrance imply
+\begin{equation}\label{eq:separator}
+ u_j(X)\le D_j
+\end{equation}
+there. In particular this holds on the $b_j$-face. This comparison does not require a bound on the original $h_M$ at $b_j$.
+
+On the rectangular finger portion $(S,b_j)\times Q_j$, $u_j$ has zero lateral wall limits, entrance data bounded by $h_M(S,\cdot)$, and exit data at $b_j$ bounded by $D_j$. The distances from $t_j$ to both end faces are at least $3/4$. By increasing $S$ within its congruence class all active $j$ are large and $w_j$ are sufficiently small for Lemma~\ref{lem:kernel}'s upper bounds and the following contraction. Using \eqref{eq:entrance} on the left face and $D_j$ on the right, with $\int_{Q_j}\varphi_j\le w_j^m$, gives
+\begin{equation}\label{eq:contract}
+ D_j\le C_m e^{-\lambda_j(t_j-2S+3)}h_M(X_*)
+                  + C_m e^{-\lambda_j(b_j-t_j)}D_j .
+\end{equation}
+Since $b_j-t_j\ge3/4$ and $\lambda_j\to\infty$ over active indices, take $S$ sufficiently large to make the second coefficient at most $1/2$ uniformly. Therefore
+\[
+ D_j\le 2C_m e^{-\lambda_j(t_j-2S+3)}h_M(X_*).
+\]
+There are only finitely many active fingers with $t_j<T$. For the others $t_j-2S+3=8$, and $\sum_j e^{-8\lambda_j}<\infty$. Summing the estimates and using \eqref{eq:separator} for every point with $s\ge T$, together with the spine bound and \eqref{eq:split}, yields
+\begin{equation}\label{eq:bounded-tail}
+ \sup_{G\cap\{s\ge T\}}h_M\le C'_S h_M(X_*).
+\end{equation}
+The finitely many exceptional terms in the sum are allowed to contribute large constants depending on $S$; none depends on $f$ or $M$.
+
+Beyond $s=T$, $h_M$ is bounded as in \eqref{eq:bounded-tail} and vanishes on the actual exterior walls. Hence from $X$ with $s>T$ its value is at most $C'_S h_M(X_*)$ times the probability of hitting the plane $s=T$ before exiting the tail. The latter is bounded by the probability of hitting the entrance of the containing half-infinite rectangular cylinder $(T,\infty)\times(-2,2)^m$ before exiting that cylinder. The half-infinite kernel estimate in Lemma~\ref{lem:kernel} bounds it by $C e^{-\lambda_*(s-T)}$ for large $s$, with a fixed $\lambda_*>0$. Therefore
+\begin{equation}\label{eq:decay}
+ h_M(s,z)\le C_S''e^{-\lambda_*(s-T)}h_M(X_*) .
+\end{equation}
+After Kelvin inversion the factor $|X|^{n-2}$ is harmless since $|z|$ is bounded and $s\to\infty$. As $M\uparrow\infty$ use $h_M(X_*)\le |X_*|^{2-n}H_{f,\Om}(\I X_*)$ and monotone convergence of harmonic integrals. This gives \eqref{eq:crit} and uniform remote-data decay; $0$ is both B- and L-regular for the full ladder.
+
+\subsection*{Failure in each connected local domain}\label{sec:local}
+
+Fix any $R$ larger than the chamber bound above and sufficiently large, and work in the connected open set $G_R$. For each sufficiently large $j$, the spherical cut through $Q_j$ is wholly within the insulated part of the finger, far before the crossbar. Denote this relatively open patch of $\partial G_R$ by
+\[
+ \Gamma_j=\{(\sqrt{R^2-|z|^2},z):z\in Q_j\},
+\]
+where $R>\sup_{z\in(-2,2)^m}|z|$. Take $v_j$ to be the probability for Brownian motion in $G_R$ to exit at $\Gamma_j$. This bounded harmonic function has boundary data one on the patch and zero elsewhere in the harmonic-measure sense. We will use its Kelvin relation to the bounded-domain harmonic-measure solution $H_j$ for $R^{n-2}\mathbf1_{\I(\Gamma_j)}$ on $\partial(\I G_R)$:
+\begin{equation}\label{eq:kelvin}
+ H_j(\I X)=|X|^{n-2}v_j(X).
+\end{equation}
+For precision, approximate $\mathbf1_{\I(\Gamma_j)}$ from below increasingly by continuous functions in $[0,1]$ on the compact boundary, supported in the relatively open patch (for instance truncated multiples of distance to its complement). Their bounded-domain PWB solutions attain their continuous data at every boundary point by the regularity just verified. The Kelvin transforms of the solutions for these bumps times $R^{n-2}$ are bounded harmonic functions on $G_R$ since $|X|>R$ and $n\ge2$, and attain the transformed values at every finite boundary point; the boundary multiplier cancels precisely on the sphere. By the finite exit-time property, bounded uniqueness and harmonic-measure representation in $G_R$ give the corresponding harmonic integrals of the transformed data. Taking increasing limits in both representations yields \eqref{eq:kelvin}. This avoids imposing a pointwise boundary condition at discontinuous patch edges, or a separate unproved uniqueness at infinity.
+
+Let $X_0=(R+3,1.5,0,\ldots,0)$ lie in the spine of $G_R$. Put $I_j=\sqrt{L_j}$, $a_j=L_j/2$ and $Y_j=(I_j,c_j)$. Restrict to large enough $j$ that $I_j>2R+10$, $a_j>I_j+1$, and $b_j=L_j-1/2>a_j+1$. Only the $a_j$-face in the $j$th finger separates its initial spherical entrance from the rest of $G_R$: the finger below that face has no crossbar and the complement of its walls is outside the domain. Thus every path from the exterior region (including the spine) that exits at $\Gamma_j$ must cross that face. As in \eqref{eq:separator}, with $D'_j=\sup_{z\in Q_j}v_j(a_j,z)$ we have $v_j(X_0)\le D'_j$ and $v_j(b_j,z)\le D'_j$ there. The rectangle $(R+1,b_j)\times Q_j$ lies in $G_R$, has zero wall data and left-end data bounded by one. Apply the upper estimates from both ends at $s=a_j$:
+\[
+ D'_j\le C_m e^{-\lambda_j(a_j-R-1)}
+               +C_m e^{-\lambda_j(b_j-a_j)}D'_j.
+\]
+Absorbing the second term for large $j$ gives
+\begin{equation}\label{eq:localupper}
+ v_j(X_0)\le 2C_m e^{-\lambda_j(a_j-R-1)} .
+\end{equation}
+
+For the lower estimate at $Y_j$ fix a constant $C_n>0$, say $C_n=m+3$, and take $R$ large enough that $R-C_n>4$ and every point of the true spherical cut through a finger has $s>R-C_n$. This follows from bounded $|z|$ (indeed $|z|\le\sqrt m$ in fingers). In the flat cylinder $(R-C_n,b_j)\times Q_j$ solve the bounded harmonic problem with value one on the left face and zero on the other faces. Restrict this solution to the true cut portion, above $s=\sqrt{R^2-|z|^2}$ and below $b_j$ in the same finger. Its values on the curved face are at most one, and its values on the other faces are zero. Therefore it is a lower barrier for $v_j$ on that portion. This comparison can be justified by stopping Brownian motion at exit from the true cut portion: a hit on the relatively open curved face is an exit from $G_R$ at $\Gamma_j$, and on the other faces the lower barrier has limit zero. At side intersections the barrier also has limit zero because the spherical cut is strictly beyond the artificial flat entrance. Lemma~\ref{lem:kernel}'s constant-face lower bound in the flat rectangle, at the transverse center $Y_j$, now gives
+\begin{equation}\label{eq:locallower}
+ v_j(Y_j)\ge c_m e^{-\lambda_j(I_j-R+C_n)}>0 .
+\end{equation}
+Combining \eqref{eq:localupper}--\eqref{eq:locallower} gives
+\[
+ \frac{v_j(X_0)}{v_j(Y_j)}
+ \le C_m'\exp[-\lambda_j(a_j-I_j-C_n-1)] .
+\]
+The exponent grows rapidly: $a_j=L_j/2$, $I_j=\sqrt{L_j}$, and $\lambda_j=\pi\sqrt m/w_j$ grows geometrically. By \eqref{eq:kelvin},
+\begin{equation}\label{eq:summable}
+ \sum_{j\text{ large}} j\,\frac{H_j(\I X_0)}{H_j(\I Y_j)}<\infty.
+\end{equation}
+Indeed the extra ratio $(|X_0|/|Y_j|)^{n-2}$ is bounded for each fixed $R$, and equals one in the plane.
+
+On the bounded local domain $D_R=\I(G_R)=\Om\cap B(0,1/R)$ construct the single nonnegative datum
+\[
+ f_R=\sum_{j\text{ large}}
+        \frac{j}{H_j(\I Y_j)}\,R^{n-2}\mathbf1_{\I(\Gamma_j)}
+                  \quad\text{on }\partial D_R .
+\]
+Its summands have disjoint supports on the artificial sphere of radius $1/R$, so it is a finite-valued Borel function and vanishes in a whole neighborhood of $0$, for example in $B(0,1/(2R))$. By \eqref{eq:summable} its harmonic-measure integral at $\I X_0$ is finite. Because $D_R$ is connected, this suffices for resolutivity on the entire domain; its PWB solution is the monotone sum of the summands' harmonic integrals. At $\I Y_j$ the summand indexed by $j$ alone gives value $j$. As $\I Y_j\to0$, that solution is unbounded in every relative neighborhood of zero. Thus $0$ is not B-regular for $D_R$.
+
+All estimates in this last argument apply for each fixed sufficiently large $R$, with the chosen indices allowed to depend on $R$. The connectivity conclusion holds for every such $R$, including cutoffs through junctions, and the failure conclusion requires no special sequence of radii. This completes the proof of Theorem~\ref{thm:main}.
+
+\section*{AI use declaration}
+Generative AI contributed substantially to the mathematical investigation, including development of the inverted comb and ladder geometries, rectangular harmonic-kernel estimates, cutoff and harmonic-measure arguments, and critical review of logical and literature dependencies. AI also assisted with English exposition and \LaTeX{} preparation. Its contribution was not limited to proofreading. The arguments are supplied in full for independent mathematical review; this manuscript has not been externally refereed or formally verified.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ag}
+D. H. Armitage and S. J. Gardiner, \emph{Classical Potential Theory}, Springer Monographs in Mathematics, Springer, London, 2001.
+\href{https://doi.org/10.1007/978-1-4471-0233-5}{doi:10.1007/978-1-4471-0233-5}.
+\bibitem{bh}
+D. A. Brannan and W. K. Hayman, \emph{Research problems in complex analysis}, Bull. London Math. Soc. \textbf{21} (1989), 1--35.
+\href{https://doi.org/10.1112/blms/21.1.1}{doi:10.1112/blms/21.1.1}.
+\bibitem{brelot}
+M. Brelot, \emph{Sur la mesure harmonique et le probl\`eme de Dirichlet}, Bull. Sci. Math. (2) \textbf{69} (1945), 153--156.
+\bibitem{hl}
+W. K. Hayman and E. F. Lingham, \emph{Research Problems in Function Theory}, Problem Books in Mathematics, Springer, 2019, Chapter 3, Problem 3.33, p.~77; author draft \href{https://arxiv.org/abs/1809.07200}{arXiv:1809.07200v2}.
+\bibitem{sadi}
+A. Sadi, \emph{Some types of regularity for the Dirichlet problem}, Nagoya Math. J. \textbf{126} (1992), 103--124.
+\href{https://doi.org/10.1017/S0027763000004013}{doi:10.1017/S0027763000004013}.
+\end{thebibliography}
+\end{document}
