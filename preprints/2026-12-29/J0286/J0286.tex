@@ -1,0 +1,278 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[expansion=false]{microtype}
+\usepackage[margin=1.13in,letterpaper]{geometry}
+\usepackage[hidelinks,pdftitle={A simplex bound for the mean-to-inradius ratio},pdfauthor={Zhen Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\eps}{\varepsilon}
+\title[Simplex bounds for the mean-to-inradius ratio]{A simplex bound and near-equality obstructions for the mean-to-inradius ratio}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{49Q10,52A40,52C22}
+\keywords{Distance function, inradius, infinity torsion, regular simplex, Delaunay decomposition}
+\begin{document}
+\begin{abstract}
+For a finite-volume nonempty open set in \(\R^d\), consider the ratio of its mean distance to the complement to its inradius, which is the mean-to-max efficiency in the \(p=\infty\) torsion limit. The sharp planar supremum was established by Briani and Bucur (2023). We give an affine-symmetry argument for a regular-simplex moment inequality in every dimension, including a centroid-dependent refinement, and a Delaunay approximation that controls complement volume without regularity or aspect-ratio assumptions. These yield an alternative proof of the known planar supremum and a universal bound by the regular-simplex constant in all dimensions. A compactness analysis of near-equality forces local face-to-face tilings by unit-circumradius regular simplices. In the plane this implies nonattainment and divergence of normalized area along every maximizing sequence. In dimensions \(d\ge3\) the regular-simplex dihedral angle prevents such tilings, giving a strict dimension-dependent improvement of the simplex upper bound. Neither the exact higher-dimensional supremum nor its maximizing geometry is identified.
+\end{abstract}
+\maketitle
+
+\section{Introduction and statements}
+Let \(\Omega\subset\R^d\) be a nonempty open set with finite Lebesgue measure \(V=|\Omega|\). Define on all of \(\R^d\)
+\[
+ D_\Omega(x)=\dist(x,\Omega^c),\qquad
+ r(\Omega)=\sup_{x\in\Omega}D_\Omega(x).
+\]
+This is a nonnegative \(1\)-Lipschitz function, zero on the complement. On \(\Omega\) it equals the distance to the boundary. Its supremum is its essential supremum by openness and continuity, and \(0<r(\Omega)<\infty\) since \(V\) is finite. We study the scale-invariant functional
+\begin{equation}\label{eq:F}
+ \Phi(\Omega)=\frac1{r(\Omega)|\Omega|}
+       \int_\Omega D_\Omega(x)\dd x .
+\end{equation}
+It is denoted \(F_{\infty,1}\) by Briani--Buttazzo--Prinari \cite[Section~6]{BBP} and \(\Phi_\infty\) by Briani--Bucur \cite{BB}. It is the \(p=\infty\) geometrical limit of the mean-to-max torsion function ratio. We make no claim about ordinary \(p=2\) torsional rigidity or about arbitrary finite \(p\).
+
+For convex sets the known upper bound is \(1/2\), and a higher value arises without convexity. In \cite[Section~7, Problem~4]{BBP}, the authors asked whether the planar supremum of \(F_{\infty,1}\) over all bounded open sets equals
+\[
+ c_{\mathrm{hex}}=\frac13+\frac{\log 3}{4},
+\]
+the value exhibited by their point-removal construction. This planar question was answered affirmatively by Briani and Bucur in \cite[Theorem~1.2]{BB}, even over all open sets of finite positive measure. Their \cite[Proposition~4.2]{BB} proves that the equilateral triangle maximizes the normalized mean distance to its three vertices among triangles of a fixed circumradius. They use this together with a planar Delaunay discretization. Their Theorem~1.1 also proves a strict bound below one in all dimensions. We take these results as established prior work.
+
+Here we prove a dimension-independent affine version of the simplex inequality, with an improved factor detecting displacement of the centroid from the circumcenter. This gives a common argument in all dimensions and supplies a useful near-equality criterion. For a regular \(d\)-simplex \(E_d\) of circumradius one with vertex set \(W_d\), define
+\[
+ c_d=\frac1{|E_d|}\int_{E_d}\dist(x,W_d)\dd x .
+\]
+It satisfies \(0<c_d<1\): the distance is positive except at the vertices, and for any \(x=\sum_i t_i v_i\) in a simplex with its vertices on the unit sphere about zero, \(\min_i|x-v_i|^2\le\sum_i t_i|x-v_i|^2=1-|x|^2\).
+
+\begin{theorem}[Simplex moment bound]\label{th:Simplex}
+Let \(T\subset\R^d\) be a nondegenerate \(d\)-simplex with vertex set \(W\), circumcenter \(O\), circumradius \(R\), and centroid \(\bar w\). Then
+\begin{equation}\label{eq:refined}
+ \frac1{|T|}\int_T \dist(x,W)\dd x
+ \le c_d\sqrt{R^2-|\bar w-O|^2}\le c_d R .
+\end{equation}
+Equality in the second, overall bound holds if and only if \(T\) is regular. In dimension two \(c_2=c_{\mathrm{hex}}\).
+\end{theorem}
+\begin{theorem}[Universal upper bound]\label{th:bound}
+In every dimension \(d\ge2\) and for every nonempty open set of finite positive measure,
+\begin{equation}\label{eq:bound}
+ \Phi(\Omega)\le c_d .
+\end{equation}
+In particular this provides an alternative proof of the sharp planar upper bound of \cite[Theorem~1.2]{BB}.
+\end{theorem}
+
+The proof of Theorem~\ref{th:bound} controls the fraction of the complement in each sufficiently large simplex of a periodic Delaunay decomposition associated with a fine complement net. Its estimate is uniform even for thin simplices and for complements of positive volume. In particular it does not require boundary regularity, connectedness, finite perimeter or point-shaped holes.
+
+The geometry of near equality gives further restrictions:
+\begin{theorem}[Strictness in higher dimensions]\label{th:strict}
+If \(d\ge3\), there exists \(\eta_d>0\) such that every nonempty open \(\Omega\subset\R^d\) with finite measure satisfies
+\[
+ \Phi(\Omega)\le c_d-\eta_d.
+\]
+\end{theorem}
+\begin{theorem}[Planar nonattainment and volume divergence]\label{th:div}
+If a sequence of nonempty finite-volume open sets \(\Omega_j\subset\R^2\) satisfies \(\Phi(\Omega_j)\to c_2\), then
+\[
+ \frac{|\Omega_j|}{r(\Omega_j)^2}\longrightarrow\infty.
+\]
+In particular the planar supremum established in \cite{BB} is not attained by any nonempty open set of finite measure.
+\end{theorem}
+The same volume-divergence implication holds in every \(d\ge2\) for a hypothetical sequence tending to \(c_d\), with \(r^d\) in the denominator; for \(d\ge3\) Theorem~\ref{th:strict} excludes any such sequence without a volume restriction. These assertions do not determine the identity or value of any true maximizing configurations in higher dimensions.
+
+\section{An affine proof of the simplex moment bound}
+Translate the circumcenter of \(T\) to zero. Choose the reference vertices \(v_0,\ldots,v_d\) of \(E_d\) so that
+\[
+ \sum_i v_i=0,\qquad |v_i|=1,\qquad
+ \sum_i v_iv_i^{\mathsf T}=\frac{d+1}{d}I.
+\]
+These identities follow by realizing the regular simplex as the normalized projections of the coordinate vectors of \(\R^{d+1}\) onto its sum-zero subspace. Write \(w_i=A v_i+b\), the unique affine map carrying the reference vertices to those of \(T\). Then \(b=\bar w\), and normalized volume on \(E_d\) is pushed forward to normalized volume on \(T\).
+
+For a point \(x\in E_d\) choose a nearest reference vertex \(v_{i(x)}\) (ties are on finitely many hyperplanes and harmless). With \(z=x-v_{i(x)}\) we have
+\[
+ \min_i|Ax+b-w_i|\le|Az|.
+\]
+Let \(\mathcal G\) be the full orthogonal symmetry group of \(E_d\). The distribution of \(z\) under normalized volume is invariant under \(\mathcal G\), since the nearest-vertex assignment is equivariant almost everywhere. Every symmetric matrix commuting with this permutation action on the sum-zero subspace is scalar: invariance under all coordinate permutations in the full coordinate space makes all diagonal entries equal and all off-diagonal entries equal, and restriction to sum zero makes the action scalar. In particular
+\[
+ \frac1{|\mathcal G|}\sum_{g\in\mathcal G}gzz^{\mathsf T}g^{\mathsf T}
+ =\frac{|z|^2}{d}I .
+\]
+Cauchy--Schwarz yields
+\[
+ \frac1{|\mathcal G|}\sum_{g\in\mathcal G}|Agz|
+ \le\left(\frac{\tr(A^{\mathsf T}A)}{d}\right)^{1/2}|z|.
+\]
+Average in \(x\) and use the distributional invariance. The trace factor is given exactly by
+\[
+ \frac{\tr(A^{\mathsf T}A)}d
+ =\frac1{d+1}\sum_i|w_i-\bar w|^2=R^2-|\bar w|^2 .
+\]
+This proves \eqref{eq:refined}.
+
+If equality holds in the overall bound \(c_dR\), the centroid equals the circumcenter. Equality in the Cauchy--Schwarz average for almost every \(z\) makes \(z^{\mathsf T}g^{\mathsf T}A^{\mathsf T}Agz\) independent of \(g\). The distribution of \(z\) contains an open set (take any sufficiently small open neighborhood inside the simplex near one vertex so that that vertex is uniquely nearest). Therefore the polynomial identities between these quadratic forms hold identically. The symmetry commutant implies \(A^{\mathsf T}A\) is scalar. For a nondegenerate simplex \(T\), \(A\) is a similarity and \(T\) is regular; the converse is immediate.
+
+We will use this reasoning also for possibly degenerate ordered configurations of \(d+1\) vertices on one sphere. There need not be a positive volume in this case: define the associated mean moment by
+\begin{equation}\label{eq:continuous}
+ m(w_0,\ldots,w_d)=\frac1{|E_d|}
+     \int_{E_d}\min_i|Ax+b-w_i|\dd x ,
+\end{equation}
+where \(A,b\) are specified by the vertices, whether or not \(A\) is invertible. This is continuous in all vertex coordinates, agrees with the normalized-volume mean in the nondegenerate case, and obeys the same inequality. In the compact space of configurations on concentric spheres of radii at most one, attaining \(c_d\) requires \(R=1,b=0,A^{\mathsf T}A=I\); in particular equality cannot occur at a degenerate configuration. This observation will provide shape control by compactness.
+
+For the planar value, the equilateral reference triangle of circumradius one is divided by nearest-vertex bisectors and median directions into six congruent right triangles. Measuring polar coordinates about the closest vertex, each right triangle is \(0\le\theta\le\pi/6\), \(0\le s\le a\sec\theta\) with \(a=\sqrt3/2\). The mean distance is
+\begin{align*}
+ c_2&=\frac{(a^3/3)\int_0^{\pi/6}\sec^3\theta\dd\theta}
+              {(a^2/2)\tan(\pi/6)}\\
+    &=\int_0^{\pi/6}\sec^3\theta\dd\theta
+      =\frac13+\frac{\log3}{4}.
+\end{align*}
+The same radial integral is the mean distance from the center of the regular hexagon of circumradius one, which explains the common value. This proves Theorem~\ref{th:Simplex}. The affine argument avoids a signed decomposition involving the circumcenter of an obtuse simplex; the circumcenter need not belong to the simplex.
+
+\section{Complement nets and Delaunay decomposition}
+We normalize the inradius to one and first suppose \(\Omega\) is bounded. Place it well inside a fundamental cube of a flat torus of a large period \(L\), with distance to each cube face greater than ten and \(L>20\). Write \(C\) for the compact complement of \(\Omega\) in the torus; the torus distance to \(C\) equals \(D_\Omega\) on the chosen copy of \(\Omega\). Indeed, the ordinary distance is at most one; the copy is separated from the cube faces, so a distance-minimizing segment of that length cannot cross a face. Off \(\Omega\) the torus distance is zero.
+
+Choose a finite \(\delta\)-net of \(C\), \(S\subset C\), with \(0<\delta<1\), and periodically lift it to the set \(\widetilde S\subset\R^d\). Its covering radius is at most \(K=1+\delta\), by the triangle inequality after first reaching \(C\). The periodic set is discrete and has a Delaunay tessellation of convex polytopes circumscribed by empty spheres of radii at most \(K\). These admit a compatible periodic triangulation without adding vertices. We include some details of this standard construction to deal with cospherical degeneracies.
+
+For a discrete periodic site set of covering radius \(K\), for each \(y\) let \(P(y)\) be the convex hull of all sites nearest to \(y\). They are on the sphere centered at \(y\) of radius \(\dist(y,\widetilde S)\le K\). To see that these cells cover space, for each \(x\) maximize over \(y\) the function
+\[
+ \min_{s\in\widetilde S} \big(|s|^2+2y\cdot(x-s)\big)
+ =|x|^2+\dist(y,\widetilde S)^2-|x-y|^2 .
+\]
+It is continuous and the maximum is attained in \(|y-x|\le K\). At a maximizer \(y\), \(x\) lies in \(P(y)\): otherwise a separating direction from the convex hull of active sites towards \(x\) strictly increases all the active affine functions on the left, and hence their minimum for a sufficiently small step. This argument is legitimate because only finitely many sites can be active or near-active on a neighborhood of \(y\). The cells are locally finite as any of their centers is at distance at most \(K\) from any point of its cell, and the vertices are within \(K\) of the center. The full-dimensional cells thus cover space (lower-dimensional cells are locally a finite union of sets of empty interior). Cells with different centers have their interiors disjoint and meet face to face: the difference of the two squared distance functions to their centers, after subtracting the respective squared radii, is affine and has opposite weak signs on the two cells by the empty-sphere condition. Equality gives a common face with precisely the shared sites on both spheres. This proves the required Delaunay structure; two full-dimensional cells with the same center are identical.
+
+For a periodic triangulation choose a total order of the finitely many site orbits. Since every Delaunay cell has diameter at most \(2K<L\), distinct vertices of one cell belong to distinct orbits. Triangulate by pulling: pick the least vertex, triangulate facets not containing it by the recursively induced order, and cone the resulting simplices from that vertex. This construction restricts to the same pulling triangulation on each face, by induction on dimension, so is compatible across adjacent cells and commutes with translations by periods. The resulting genuine \(d\)-dimensional simplices tile space up to their null boundaries. Each is contained in a Delaunay cell and has its vertices on the cell's empty sphere, with its own circumradius thus at most \(1+\delta\). Projecting to the torus gives a finite decomposition up to boundaries, with each simplex projecting injectively since its diameter is less than the period.
+
+We now estimate the fraction of complement in any simplex whose diameter is not too small. In a Euclidean lift of such a simplex \(T\), denote its vertices by \(w_i\), its circumsphere by \(\partial B(O,R)\) with \(R\le1+\delta\), and its barycentric coordinates by \(t_i(x)\). If \(x\in T\cap C\) (using \(C\) and its periodic lift interchangeably), a complement-net site lies within distance \(\delta\) of \(x\); all sites lie outside the open circumsphere. Hence \(|x-O|\ge R-\delta\), and in all cases
+\[
+ R^2-|x-O|^2\le2R\delta .
+\]
+Here the inequality is immediate also if \(R<\delta\). The exact variance identity for barycentric convex combinations is
+\begin{equation}\label{eq:bary}
+ R^2-|x-O|^2=\sum_{i<j}t_i(x)t_j(x)|w_i-w_j|^2 .
+\end{equation}
+
+Fix \(\eps>0\) and call a simplex large when \(\diam T\ge\eps\), small otherwise. For a large simplex there is a pair of vertices separated by at least \(\eps\). Thus on \(T\cap C\) its corresponding barycentric coordinates have product at most \(2(1+\delta)\delta/\eps^2\), so at least one is at most
+\[
+ q=q(\delta,\eps)=\frac{\sqrt{2(1+\delta)\delta}}{\eps}.
+\]
+For uniform volume probability on any nondegenerate simplex, the probability that a particular barycentric coordinate is at most \(q\in[0,1]\) is \(1-(1-q)^d\le dq\) by homothety of the parallel slices. The union bound gives
+\begin{equation}\label{eq:comp}
+ |T\cap C|\le \kappa |T|,\qquad \kappa=2dq,
+\end{equation}
+for every large simplex, independent of its shape. In particular if \(\delta\) is sufficiently small with \(\eps\) fixed, \(\kappa<1\), and the sum of the volumes of large simplices (one representative per period) is at most \(V/(1-\kappa)\).
+
+At each point of \(T\), \(D_\Omega(x)\le\min_i|x-w_i|\), since all sites lie in the complement. We only need this inequality, not equality of the nearest site among all sites with one of the simplex's vertices. On small simplices the function is bounded by \(\eps\). On large simplices the nonnegative integrand can be integrated over the full simplex and Theorem~\ref{th:Simplex} applied. Summing yields
+\begin{align}
+ \int_\Omega D_\Omega(x)\dd x
+ &\le\eps V+c_d(1+\delta)\sum_{T\ \mathrm{large}}|T|\notag\\
+ &\le\left(\eps+\frac{c_d(1+\delta)}{1-\kappa}\right)V .
+ \label{eq:boundnet}
+\end{align}
+First send \(\delta\to0\) at fixed \(\eps\), then \(\eps\to0\). Dividing by \(V\) proves the assertion for normalized bounded open sets.
+
+For a possibly unbounded finite-volume open set, take \(\Omega_R=\Omega\cap B(0,R)\). Their distances to the complement, extended by zero, increase pointwise to \(D_\Omega\). Their inradii increase to \(r(\Omega)\) (for each \(x\), eventually any fixed inscribed ball about \(x\) lies inside the truncating ball). Monotone convergence of volumes and distance integrals yields \(\Phi(\Omega_R)\to\Phi(\Omega)\) for large \(R\). This proves Theorem~\ref{th:bound} in full generality.
+
+In dimension two, the matching lower bound is classical from the point-removal examples of \cite{BBP,BB}. For concreteness, take a triangular lattice \(\Lambda\) of covering radius one (nearest-site cells are regular hexagons of circumradius one) and \(\Omega_R=B(0,R)\setminus\Lambda\). Its inradius is at most one, and equals one for all sufficiently large \(R\) since an interior Voronoi vertex sufficiently far from the outer boundary is present. On every full Voronoi cell at distance greater than one from the exterior of the ball, the distance to \(\Omega_R^c\) equals the distance to its lattice center. The union of these cells accounts for \(1-O(R^{-1})\) of the ball area, and elsewhere the distance is between zero and one. Thus \(\Phi(\Omega_R)\) tends to the hexagonal mean \(c_2\). We use the lattice of hexagon \emph{centers}, so the nearest-site cells really are the specified regular hexagons.
+
+\section{Local structure of near equality}
+We prove Theorems~\ref{th:strict} and \ref{th:div} by contradiction with compactness. Suppose that \(\Phi(\Omega_j)\to c_d\). By scaling normalize \(r(\Omega_j)=1\), and write \(V_j=|\Omega_j|\). Thus \(V_j\ge\omega_d\) (the volume of the unit ball, by approximating the supremal inscribed radius). If necessary replace each unbounded set by a sufficiently large truncation chosen so that the relative changes in measure, inradius and distance integral are \(o(1)\), and rescale again. The convergence of truncations just proved ensures such a choice. This preserves the convergence of the ratios and preserves the property of having bounded normalized volume if imposed. We can thus assume all sets are bounded.
+
+Perform the periodic complement-net construction of Section~3 for each \(\Omega_j\), with periods tending to infinity (they may be chosen arbitrarily large after fixing the individual bounded set). Choose \(\eps_j\downarrow0\) and \(\delta_j\downarrow0\) with \(\sqrt{\delta_j}/\eps_j\to0\); then the complement fraction bounds \(\kappa_j\) of \eqref{eq:comp} tend to zero. All distances and volumes below are those on one representative period, equivalent to the original distance and volume on \(\Omega_j\).
+
+\subsection{Selection of good simplices}
+Let \(T\) range over the large simplices, write \(W_T\) for its vertices and put
+\begin{align*}
+ M_T&=\int_T\dist(x,W_T)\dd x,\qquad e_T=c_d(1+\delta_j)|T|-M_T,\\
+ a_T&=\int_{T\cap\Omega_j}\big(\dist(x,W_T)-D_{\Omega_j}(x)\big)\dd x .
+\end{align*}
+The quantities \(e_T,a_T\) are nonnegative by the simplex bound and complement-site estimate. Let \(V_{s,j}\) be the volume of the part of \(\Omega_j\) in small simplices. Retaining the deficits in \eqref{eq:boundnet} gives
+\begin{align*}
+ (c_d-o(1))V_j
+ &\le \eps_j V_{s,j}
+     +c_d\frac{1+\delta_j}{1-\kappa_j}(V_j-V_{s,j})
+       -\sum_{T\ \mathrm{large}}(e_T+a_T).
+\end{align*}
+In fact on a large simplex the contribution is bounded by \(M_T-a_T\); use \eqref{eq:comp} in the sum of volumes. As \(c_d>0\), this shows
+\begin{equation}\label{eq:deficits}
+ V_{s,j}=o(V_j),\qquad
+ \sum_{T\ \mathrm{large}}(e_T+a_T)=o(V_j).
+\end{equation}
+
+By Theorem~\ref{th:Simplex} and its continuous extension \eqref{eq:continuous}, a large simplex whose normalized deficit \(e_T/|T|\) tends to zero must approach a congruent regular simplex of circumradius one. Indeed, translate to its circumcenter and divide coordinates by \(1+\delta_j\) to obtain configurations in the compact space of \(d+1\) points with equal norm at most one; the extension of the moment function is continuous on this space, and its only configurations of moment \(c_d\) are the regular unit-circumradius ones. By compactness, small normalized deficit forces uniform closeness to the compact set of such regular configurations, including all orthogonal orientations.
+
+By Markov's inequality using \eqref{eq:deficits}, choose a positive normalized-deficit threshold tending to zero such that all but \(o(V_j)\) volume of the large simplices lie below that threshold. Call the selected simplices good, and let \(G_j\) be their closed union in the torus. They are uniformly close to regular unit-circumradius simplices after subtracting their circumcenters, with the closeness tending to zero. With \(v_d=|E_d|>0\), their volumes converge uniformly to \(v_d\), their diameters are bounded by three, and for large \(j\) each contains a ball of fixed positive radius about its circumcenter. Their interiors are disjoint, so their circumcenters have a uniform positive separation in the torus.
+
+By the estimates above,
+\begin{equation}\label{eq:volume}
+ |\Omega_j\triangle G_j|=o(V_j),\qquad
+ N_j=(1+o(1))V_j/v_d,
+\end{equation}
+where \(N_j\) is the number of good simplices. Indeed all but \(o(V_j)\) of \(\Omega_j\) lies in large good simplices, and \eqref{eq:comp} bounds the complement fraction in each good simplex by \(\kappa_j\to0\). On \(G_j\), let \(m_j(x)\) denote the distance to the closest vertex of the good simplex containing \(x\) (outside null faces it is unambiguous). Then
+\begin{equation}\label{eq:slack}
+ \int_{\Omega_j\cap G_j}(m_j(x)-D_{\Omega_j}(x))\dd x=o(V_j)
+\end{equation}
+by the deficits \(a_T\) in \eqref{eq:deficits}.
+
+\subsection{A finite local limit}
+For any fixed large \(M>20\), consider the nonnegative error density
+\[
+ E_j=\mathbf 1_{\Omega_j\triangle G_j}
+      +\mathbf 1_{\Omega_j\cap G_j}(m_j-D_{\Omega_j}).
+\]
+In this formula we understand the distance as its torus version, extended by zero on the complement. By \eqref{eq:volume}--\eqref{eq:slack}, its integral is \(o(V_j)\). Each point of the torus belongs to at most \(C(d,M)\) balls of radius \(M\) about good circumcenters, by their uniform separation and the periods tending to infinity. Hence summing \(\int E_j\) over these balls gives \(o(V_j)\). There are \(N_j\) good circumcenters, so choose one whose radius-\(M\) ball has error integral \(o(1)\). Translate this center to zero, lift to Euclidean coordinates, and retain the entire ball of radius \(M\); for large \(j\) the lift is isometric onto its image.
+
+The diameter bounds and center separation imply that only boundedly many good simplices can intersect \(B(0,M-4)\) (their centers then lie in \(B(0,M)\)). Select a subsequence with a converging finite list of the configurations whose centers lie in \(B(0,M)\), including the centered one. More explicitly, order the selected finitely many cells, put all their ordered vertex coordinates in a bounded product space, and take a subsequence with fixed number and coordinatewise convergence. Each limit is a genuine regular unit-circumradius simplex; their interiors remain disjoint (an interior overlap would persist under convergence). Let \(G\) be their finite closed union, and \(T_0\) the limit simplex centered at zero. On \(B(0,M-4)\) the indicators of \(G_j\) converge almost everywhere to that of \(G\): points off all the limiting boundaries have stable inclusion, and any good simplex meeting this inner ball was included in the list. Pass further to a subsequence such that the \(1\)-Lipschitz functions \(D_{\Omega_j}\) converge uniformly on compact subsets of \(B(0,M)\) to a \(1\)-Lipschitz \(d\) with \(0\le d\le1\), using Arzel\`a--Ascoli.
+
+The vanishing local error integral now gives two exact properties on the interior ball \(B(0,M-4)\):
+\begin{enumerate}
+\item \(d(x)=0\) outside \(G\). If \(d(x)>0\) at a point of the open complement of \(G\), there is a closed ball about \(x\) in that complement where \(d\) is bounded below by a positive number. Uniform convergence would put that whole ball inside \(\Omega_j\) for large \(j\), whereas indicator convergence and vanishing \(|\Omega_j\triangle G_j|\) locally exclude this.
+\item For every limit simplex, \(d\) equals distance to that simplex's nearest vertex on the portion of the simplex in this inner ball. To prove this at an interior point of such a portion, use local convergence of the vertices and of the distance functions, and \(\int E_j\to0\). On compact interior subsets the corresponding good simplex contains the subset for large \(j\); its complement portion has measure tending to zero by \eqref{eq:comp} (or the local error). The nonnegative slack in \eqref{eq:slack} therefore forces the limit equality almost everywhere there. Both functions are continuous, giving equality everywhere in the interior and then on the relative portion of its boundary as well.
+\end{enumerate}
+In particular for every simplex entirely within \(B(0,M-4)\) the limit distance is one at its circumcenter and vanishes at each vertex. Around any nonvertex point of such a simplex, \(d>0\) and a whole neighborhood is covered by \(G\).
+
+\section{Face-to-face rigidity and the dihedral obstruction}
+We prove a local rigidity fact for the limit just constructed. The following arguments concern simplices with centers at distance at most \(M-10\) from zero, so the simplices, their neighboring cells in a fixed surrounding collar, and the vertices under consideration lie in \(B(0,M-4)\). The margin will ensure that both exact properties of \(d\) apply throughout.
+
+\begin{lemma}[No extra vertices on a local circum-sphere]\label{lem:noextra}
+For any such limit simplex \(T\) with center \(O\), the sphere \(\partial B(O,1)\) contains no vertex of any limit simplex other than the vertices of \(T\).
+\end{lemma}
+\begin{proof}
+Every vertex of any relevant nearby simplex is a zero of \(d\); since \(d(O)=1\) and \(d\) is \(1\)-Lipschitz, each lies outside the open ball \(B(O,1)\). Suppose \(w\) is an additional vertex on its sphere. It is outside \(T\) by strict convexity of the unit ball, since the only points of \(T\) on that sphere are its own vertices. Put \(P=\conv(T\cup\{w\})\). There is a nonempty open part of the interior of \(P\) outside \(T\), and all of the interior of \(P\) lies in \(B(O,1)\). In this ball \(d(x)\ge1-|x-O|>0\), so that open part is covered by the limit simplices. Away from their finitely many faces, it therefore meets the interior of another simplex \(S\) in an open set. Its center \(O'\) lies within two of \(O\), and its vertices within three, since it has circumradius one. All necessary points, including the vertices of \(P\), lie in the region where the local identities hold.
+
+Consider the affine function \(\mathcal L(x)=|x-O'|^2-|x-O|^2\). At each vertex of \(P\) we have \(\mathcal L\ge0\) since the vertex lies on \(\partial B(O,1)\) and is a zero of \(d\) outside the open unit ball of \(O'\). At every vertex of \(S\) we analogously have \(\mathcal L\le0\). Thus \(\mathcal L\ge0\) throughout \(P\) and \(\mathcal L\le0\) throughout \(S\). Their open overlap forces \(\mathcal L\equiv0\), so \(O=O'\). But two distinct regular simplices with the same center contain it in their respective interiors, contrary to the disjointness of interiors. This proves the lemma.
+\end{proof}
+
+Consequently any two distinct limit simplices in the indicated central region meet face to face. Their centers \(O,O'\) differ; the same affine function \(\mathcal L\) is nonnegative on the first simplex and nonpositive on the second. Their intersection lies in \(\{\mathcal L=0\}\), and each simplex's exposed face on this hyperplane is the convex hull of its vertices lying on both circum-spheres. By Lemma~\ref{lem:noextra} those vertices are common to both simplices. Therefore the two exposed faces are identical if the intersection is nonempty, so the intersection is precisely a common face. This proves genuine local face-to-face structure rather than assuming it from a limiting triangulation with possible degeneracies.
+
+\begin{proof}[Proof of Theorem~\ref{th:strict}]
+Suppose \(d\ge3\) and there were a sequence tending to \(c_d\). Take a fixed large \(M\), for example \(M=30\), in the preceding construction. Pick a point \(p\) in the relative interior of a \((d-2)\)-face of the central simplex \(T_0\). Since \(d-2\ge1\), this is not a vertex, and its distance to the nearest vertex is positive. Thus a neighborhood of \(p\) is covered by the finitely many local regular simplices with disjoint interiors. For each incident simplex its center is within two of zero, and the face-to-face conclusion applies: its intersection with \(T_0\) is a face containing \(p\), and therefore contains the chosen \((d-2)\)-face. No nonincident simplex meets a sufficiently small neighborhood of \(p\) by finiteness.
+
+Intersect a small neighborhood with an affine two-plane perpendicular to this ridge, through \(p\). The simplices partition the planar neighborhood into sectors whose common angle is the interior dihedral angle of a regular \(d\)-simplex, \(\vartheta_d=\arccos(1/d)\) (the two outward unit normals to its adjacent facets have dot product \(-1/d\)). There must therefore be an integer \(N\ge1\) with \(N\vartheta_d=2\pi\). But if \(\vartheta_d=2\pi/N\), then \(2/d=2\cos(2\pi/N)\) is a sum of roots of unity and hence an algebraic integer. A rational algebraic integer is an integer, impossible for \(0<2/d<1\). This rules out any sequence tending to \(c_d\). Since Theorem~\ref{th:bound} gives \(c_d\) as an upper bound, the supremum must be strictly smaller than \(c_d\), establishing the existence of \(\eta_d>0\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:div}]
+Suppose a sequence tending to \(c_2\) had a bounded subsequence of normalized areas. More generally the argument applies in any \(d\ge2\) to a sequence tending to \(c_d\) with bounded normalized volumes. After normalizing, use \eqref{eq:volume} to see that the number of good simplices is bounded by an integer \(N_*\) independently of \(j\). Choose the fixed radius \(M>3N_*+30\) before making the local construction. The finite limit list has at most \(N_*\) simplices. In its intersection graph, the contact-connected component containing the central simplex \(T_0\) is a finite union of regular simplices of diameter at most \(3N_*\) in total (follow chains of intersections and use the diameter bound along them). Thus the whole component and a surrounding collar lie strictly inside the region with exact distance identities and face-to-face structure.
+
+This finite nonempty component has an exposed facet point which is not a vertex. For instance start at an interior point of one simplex and take a generic ray, avoiding the finitely many faces of codimension at least two; since the component is bounded, its last exit is in the relative interior of an exposed facet. Along the ray just outside the exit, there is a sufficiently small open subset disjoint from this union, and also from all other simplices of the local list: any other simplex touching the exit would by definition lie in the same contact component, while the finitely many disjoint ones have positive distance from the exit. At the exit point itself \(d>0\) by the nearest-vertex identity. By continuity a full neighborhood must be covered by \(G\), contradicting the just established uncovered subset. Hence no bounded subsequence of normalized volumes is possible. In the plane, \(c_2\) is the supremum, and a constant sequence at a finite-volume maximizer would contradict this implication.
+\end{proof}
+
+\section*{Scope and comparison with earlier work}
+The sharp planar value, including arbitrary open sets of finite measure, is the 2023 theorem of Briani and Bucur \cite{BB}; we do not claim a new solution of the original planar Problem~4 in \cite{BBP}. The contributions of the present argument are the dimension-independent affine moment inequality and its strictness, the complement-volume estimate uniformly over all Delaunay simplex shapes, and the local rigidity and nonattainment consequences. The strict bound below the regular-simplex constant in \(d\ge3\) is not a sharp bound in those dimensions and does not specify a maximizing geometry. Classical location or covering problems generally constrain density or number of sites rather than the normalized mean-to-maximum distance appearing here.
+
+\section*{AI-use declaration}
+Generative AI substantially contributed to mathematical exploration and development of the affine-simplex argument, the rough complement approximation, and the near-equality and dihedral arguments. It also contributed to proof checking, literature comparison and exposition. The exact planar supremum is prior work and has been explicitly credited. The internal checks are AI-assisted ordinary mathematical checks; neither independent human referee review nor formal proof-assistant verification of this manuscript is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{BB}
+L.~Briani and D.~Bucur, Mean-to-max ratio of the torsion function and honeycomb structures, \emph{Calc. Var. Partial Differential Equations} \textbf{62} (2023), article~198. \href{https://doi.org/10.1007/s00526-023-02530-6}{doi:10.1007/s00526-023-02530-6}.
+\bibitem{BBP}
+L.~Briani, G.~Buttazzo, and F.~Prinari, Inequalities between torsional rigidity and principal eigenvalue of the \(p\)-Laplacian, \emph{Calc. Var. Partial Differential Equations} \textbf{61} (2022), article~78. \href{https://doi.org/10.1007/s00526-021-02129-9}{doi:10.1007/s00526-021-02129-9}; \href{https://arxiv.org/abs/2105.09353}{arXiv:2105.09353}.
+\end{thebibliography}
+\end{document}

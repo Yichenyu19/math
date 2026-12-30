@@ -1,0 +1,265 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\1}{\boldsymbol{1}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\bits}{\log_2}
+\title[Logarithmic range entropy on a transient graph]{A transient simple graph with logarithmic random walk range entropy}
+\author{Zhen Wang}
+\address{School of Mathematics,\hfill\break China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60G50, 60J10, 94A17, 05C81}
+\keywords{Random walk, range entropy, transient graph, holding times, prefix codes}
+\begin{document}
+\begin{abstract}
+We construct a connected, locally finite, simple unweighted graph on which simple random walk is transient and the Shannon entropy of its range after $n$ steps is $O(\log(n+2))$ for every deterministic time $n$. The graph is a regular tree with a complete graph attached at each vertex, with size growing geometrically in the depth. Rapid coverage of the attached complete graphs allows the range within each completed holding interval to be encoded at bounded expected cost. To control the possibly incomplete range of the current holding interval, we average against the preceding holding time, using a uniform bound on its point masses away from immediate departure. This answers affirmatively the remaining existential question in Section 3.3 of Benjamini, Kozma, Yadin and Yehudayoff's 2010 paper, improving the $O(\log^2 n)$ examples described there. The degrees of the graph are unbounded.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+Let $G$ be an infinite, connected, locally finite simple graph, $o$ a distinguished vertex, and $(X_t)_{t\geq0}$ discrete-time simple random walk starting at $o$. Write
+\[
+       R_n=\{X_0,\ldots,X_n\},\qquad
+       H(R_n)=\sum_A \Pp(R_n=A)\bits\frac{1}{\Pp(R_n=A)}.
+\]
+We count entropy in bits and use the convention $0\bits(1/0)=0$. Here the observable is the \emph{set} of visited vertices, not its cardinality or the walk's position. For every fixed $n$ the ball of radius $n$ about $o$ is finite, so the distribution of $R_n$ has finite support.
+
+Benjamini, Kozma, Yadin and Yehudayoff \cite{BKYY} studied range entropy on the integer lattices. In Section 3.3 they noted the existence of transient spherically symmetric trees with range entropy $O(\log^2 n)$ and asked whether a smaller order can occur on transient graphs. There is no uniform bound on degrees in that question. The first of the two questions in the 2009 preprint concerned vertex-transitive transient graphs. It was answered by Windisch \cite[Theorem 1.3]{Windisch}; the 2010 version of record removed it, citing his work in a note added in proof. In particular, \cite[Theorem 1.1]{Windisch} establishes a linear lower bound in the expected range cardinality under uniform transience and bounded degrees. Remark 3.5 of that paper provides a bounded-degree transient example in which the ratio of range entropy to expected range cardinality tends to zero. This ratio estimate does not give an absolute $o(\log^2 n)$ bound. We consider the remaining question about absolute entropy.
+
+\begin{theorem}\label{thm:main}
+There exists an infinite, connected, locally finite simple unweighted graph $G$ and vertex $o$ such that simple random walk started at $o$ is transient and
+\[
+                      H(R_n)\leq C\bits(n+2)\quad(n\geq0)
+\]
+for an absolute constant $C<\infty$. In particular $H(R_n)=o(\log^2 n)$.
+\end{theorem}
+
+The construction uses complete graphs glued at single vertices of a regular tree. A visit to a large complete graph either ends almost immediately (at sufficiently small probability) or typically covers nearly all of that graph before exit. Encoding the exceptional missing vertices yields a uniformly integrable description length of the part of the range acquired during a completed visit. At a deterministic observation time, however, the last visit is incomplete. Its range could be expensive to encode if its age is comparable to the size of the clique. We control this cost by averaging over the preceding visit's holding time, whose distribution has small point masses. This uses the original unweighted simple random walk without replacing its holding intervals by an approximate continuous clock.
+
+\section{The graph and the embedded tree walk}
+
+Let $\mathcal T$ be the infinite $3$-regular tree rooted at $o$. For each $x\in\mathcal T$ of tree depth $j=d_{\mathcal T}(o,x)$, let
+\[
+                          M_j=2^{j+1}.
+\]
+Attach a complete graph $K_{M_j}$ to $x$ by identifying one of its vertices with $x$. Its other $M_j-1$ vertices are private to $x$. All these private vertex sets are disjoint. The edges of $G$ are exactly those of the tree and of the attached cliques. A tree vertex at depth $j$ has degree $M_j+2$; a private vertex of its clique has degree $M_j-1$. Thus the resulting graph is simple, connected, infinite and locally finite, with unbounded vertex degrees.
+
+Define $T_0=0$, and, recursively, let $T_{i+1}$ be the time of the first traversal of any tree edge strictly after time $T_i$. Let
+\[
+    W_i=X_{T_i},\qquad L_i=T_{i+1}-T_i,\qquad
+    K(n)=\max\{i:T_i\leq n\}.
+\]
+During the interval between $T_i$ and $T_{i+1}$ the walk stays in the clique attached to $W_i$ until it exits to a tree neighbor of $W_i$. This interval, including the final departing step, is called a holding interval. It is finite almost surely: from any state in the finite clique the walk can reach the shared vertex and then leave along a tree edge with positive probability within two steps. Since each interval is finite and $L_i\geq1$, this defines the embedded tree walk for every $i$.
+
+For a fixed clique size $M$ write $L$ for the corresponding holding time, starting at the shared vertex. At each occasion on which the walk is at that vertex, the three tree neighbors have equal probabilities. Conditional on departure, the chosen neighbor is uniform and independent of the entire preceding holding trajectory (including its length). More explicitly, the probability of each admissible finite internal trajectory followed by a particular tree neighbor is independent of which of the three departing edges is selected. It follows by the strong Markov property that $(W_i)_{i\geq0}$ is simple random walk on $\mathcal T$, and, conditional on its entire path, the successive holding trajectories are independent with their original size-dependent laws. This conditional statement follows first for finite path cylinders by the factorization into tree direction probabilities and holding-trajectory probabilities, and then for the whole path by consistency. It also applies when the same clique is visited several times.
+
+The tree walk is transient. Since each holding interval is finite almost surely and a visit to a private vertex of a particular clique must occur during a holding interval at its shared vertex, every vertex of $G$ is visited only finitely often, almost surely. This proves transience of the decorated graph.
+
+\begin{lemma}\label{lem:dwell}
+For a holding interval at a clique of size $M\geq2$,
+\[
+      \Pp(L=1)=\frac{3}{M+2}\leq\frac3M,\qquad
+      \Pp(L=t)\leq\frac{6}{M^2}\quad(t\geq2).
+\]
+\end{lemma}
+\begin{proof}
+The first assertion is the probability of one of the three tree edges being chosen immediately. If $L=t\geq2$, at time $t-1$ the walk is at the shared vertex and its predecessor at time $t-2$ must be a private vertex: there are no loops, and there has been no tree departure yet. From any private vertex the probability to move to the shared vertex is $1/(M-1)$; the next step leaves the clique with probability $3/(M+2)$. Summing over possible paths up to time $t-2$ bounds the point mass by
+\[
+            \frac{1}{M-1}\frac{3}{M+2}\leq\frac6{M^2}.
+\]
+If $t=2$ this event is impossible, which is consistent with the bound.
+\end{proof}
+
+\begin{lemma}\label{lem:clock}
+There is a universal constant $C$ such that, for every $n\geq0$,
+\[
+                           \E K(n)\leq C\bits(n+2).
+\]
+\end{lemma}
+\begin{proof}
+The depth $d_{\mathcal T}(o,W_i)$ is a nearest-neighbor process which increases with probability $2/3$ at each nonroot state, and increases with probability one at the root. It stochastically dominates the sum of $i$ independent signs having probability $2/3$ of $+1$, by using the same sign for the depth increment away from the root and replacing it by $+1$ at the root. An elementary exponential-moment bound for these independent signs gives constants $c,C_0>0$ such that
+\[
+              \Pp\big(d_{\mathcal T}(o,W_i)<i/6\big)
+                 \leq C_0 e^{-ci}.
+\]
+For $i\geq2$, the event $T_i\leq n$ implies $L_{i-1}\leq n$. On the event $d_{\mathcal T}(o,W_{i-1})\geq(i-1)/6$, the size of the corresponding clique satisfies
+\[
+                  M_{d_{\mathcal T}(o,W_{i-1})}
+                  \geq 2^{(i-1)/6+1}.
+\]
+Condition on the tree path and apply Lemma~\ref{lem:dwell}. By separating off the probability of the complementary depth event, we obtain
+\begin{equation}\label{eq:clock}
+ \Pp(T_i\leq n)
+ \leq C_1\big(e^{-c(i-1)}+2^{-(i-1)/6}
+                         +n\,2^{-(i-1)/3}\big).
+\end{equation}
+Since $\E K(n)=\sum_{i\geq1}\Pp(T_i\leq n)$, bound the probabilities by one until $i=\lceil12\bits(n+2)\rceil$ and use \eqref{eq:clock} thereafter. Each of the three tails is a bounded geometric sum uniformly in $n$, including the factor $n$. This proves the asserted logarithmic bound.
+\end{proof}
+
+\section{Encoding the range inside one clique}
+
+Fix a clique of size $M\geq2$ with shared vertex $x$ and a fixed ordering of the $m=M-1$ private vertices. For a subset $S$ of private vertices, define $r=m-|S|$, the number missing. Use one flag bit, $0$ when $r=0$ and $1$ otherwise. If $r>0$, follow that flag by the integer $r$, encoded in $\lceil\bits(m+1)\rceil$ bits, and then the rank of the missing subset among all subsets of size $r$, in $\lceil\bits\binom mr\rceil$ bits. A zero-bit rank suffix is permitted if there is only one such subset. This is a prefix code when $M$ and the vertex order are known: the flag specifies whether there are more bits, the fixed-size count identifies the length of the rank code, and the rank determines the subset. Its length is $1+e_M(S)$, where $e_M(S)=0$ for $r=0$, and
+\begin{equation}\label{eq:excess}
+   0\leq e_M(S)
+     \leq \1_{\{r>0\}}(2+\bits M)+\bits\binom mr .
+\end{equation}
+In particular $e_M(S)\leq C M$ for every $S$.
+
+Let $V_t$ be the private-vertex range of an ordinary simple random walk on $K_M$ from $x$, through time $t$ (including time zero). The walk here has no outside edges. Let $r_t=m-|V_t|$. For any private vertex $y$, conditional on its not having been seen, the current vertex differs from $y$ and the probability to visit $y$ at the next step is $1/(M-1)$. This gives
+\[
+   \E r_t=m\left(1-\frac1{M-1}\right)^t\leq m e^{-t/M},
+   \qquad \Pp(r_t>0)\leq\min(1,M e^{-t/M}),
+\]
+where at $M=2,t=0$ the expression is understood directly as $m=1$.
+
+Define the binary entropy function
+\[
+            h_2(u)=-u\bits u-(1-u)\bits(1-u)\quad(0\leq u\leq1)
+\]
+with the conventional endpoint values. The binomial estimate $\bits\binom mr\leq m h_2(r/m)$ follows by bounding the probability of the $r$th term in the binomial distribution by one. Concavity and the bound $\E r_t/m\leq e^{-t/M}$ imply
+\[
+ \E\bits\binom{m}{r_t}
+    \leq m h_2(\E r_t/m)
+    \leq M h_2\big(\min(1/2,e^{-t/M})\big).
+\]
+For the second inequality use $h_2\leq1$ when the exponential bound exceeds $1/2$ and monotonicity on $[0,1/2]$ otherwise.
+
+\begin{lemma}\label{lem:f}
+There exists a deterministic nonnegative function $f_M:\N\cup\{0\}\to\mathbb R$ such that
+\[
+        \E e_M(V_t)\leq f_M(t),\qquad
+        \sup_{t\geq0}f_M(t)\leq C M,\qquad
+        \sum_{t\geq0}f_M(t)\leq C M^2
+\]
+with an absolute constant $C$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:excess} and the preceding estimates we may take
+\begin{align*}
+ f_M(t)={}&(2+\bits M)\min(1,M e^{-t/M})\\
+          &+M h_2\big(\min(1/2,e^{-t/M})\big).
+\end{align*}
+The supremum bound is immediate. For the first term split the sum at $t=\lceil M\log M\rceil$, where here and below $\log$ in an exponential estimate denotes the natural logarithm. The resulting bound is at most $C M(1+\log M)^2\leq C' M^2$ for all $M\geq2$. For the second term, split at $\lceil M\log 2\rceil$. For $0<u\leq1/2$, $h_2(u)\leq C u(1+\log(1/u))$. The initial terms contribute $O(M^2)$, and the tail is bounded by a constant times
+\[
+                 M\sum_{t\geq0} e^{-t/M}(1+t/M)=O(M^2).
+\]
+These bounds prove the claim.
+\end{proof}
+
+We now return to the actual holding interval on the decorated graph. Let $S_L$ be the private range before departure at time $L$, and on $\{L>t\}$ let $S_t$ denote the private range acquired through internal age $t$. These objects depend on the holding trajectory, not merely on its length.
+
+\begin{lemma}\label{lem:completed}
+For all sizes $M\geq2$, the expected prefix code length of the completed holding interval satisfies
+\[
+                         \E[1+e_M(S_L)]\leq C.
+\]
+Moreover, at every deterministic nonnegative age $t$,
+\begin{equation}\label{eq:ongoing}
+                    \E[e_M(S_t);\,L>t]\leq f_M(t).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Every path internal to the clique has probability in the decorated walk no greater than its probability in the ordinary clique walk. Indeed, at a private vertex the two walks have the same transition probabilities; at the shared vertex the probability of choosing each particular private neighbor decreases from $1/(M-1)$ to $1/(M+2)$. Since survival through age $t$ is precisely the event of an internal path through time $t$, summing over these paths gives \eqref{eq:ongoing}.
+
+For a completed interval, the immediate exit event has probability at most $3/M$ and contributes at most $(3/M)\sup_S e_M(S)\leq C$ to the expected excess. Suppose the exit is at some $t\geq2$. For each admissible internal path through time $t-2$, the final two steps go from a private vertex to the shared vertex and then to a tree neighbor. Their conditional probability is at most $6/M^2$ by Lemma~\ref{lem:dwell}'s calculation, and they add no new private vertex. If the position at time $t-2$ is the shared vertex, this departure pattern is impossible. Domination by the ordinary clique path measure therefore gives
+\[
+ \E[e_M(S_L);L=t]\leq\frac6{M^2}\E e_M(V_{t-2})
+                           \leq\frac6{M^2} f_M(t-2).
+\]
+Summing in $t\geq2$ and using Lemma~\ref{lem:f} bounds the contribution by an absolute constant. This proves the completed-interval assertion without requiring independence of exit time and coverage.
+\end{proof}
+
+\section{The unfinished holding interval and the full range code}
+
+At observation time $n$ there are $K=K(n)$ completed holding intervals and one unfinished interval indexed by $K$. For each $i$, write $M_i=M_{d_{\mathcal T}(o,W_i)}$, and use $S_{L_i}^{(i)}$ and $S_t^{(i)}$ for the corresponding completed and still-internal private ranges, respectively. The notation $S_t^{(i)}$ need only be defined on $\{L_i>t\}$. We control the last interval before constructing the entire code.
+
+\begin{lemma}\label{lem:smoothing}
+For every $n\geq0$,
+\[
+                 \E e_{M_K}\big(S^{(K)}_{n-T_K}\big)
+                         \leq C\,\E(K(n)+1).
+\]
+\end{lemma}
+\begin{proof}
+On $\{K=0\}$ the term is bounded by $C M_0=2C$. For $i\geq1$, condition on the entire tree path and on the holding trajectories strictly before interval $i-1$. Then $T_{i-1}=s$ and the neighboring sizes $M'=M_{i-1}$, $M=M_i$ are fixed. If $s>n$, the contribution from $\{K=i\}$ is zero. Otherwise set $a=n-s\geq0$. Under this conditioning the two holding trajectories at indices $i-1$ and $i$ are independent and have the original respective size laws. The event $\{K=i\}$ is precisely
+\[
+                  1\leq L_{i-1}\leq a,\qquad
+                  L_i>a-L_{i-1}.
+\]
+The age of the last interval is $a-L_{i-1}$. Applying \eqref{eq:ongoing} and then averaging over the preceding length, the conditional expected excess contributed on this event is at most
+\begin{align*}
+ \sum_{\ell=1}^a \Pp(L_{i-1}=\ell) f_M(a-\ell)
+ &\leq \frac{3}{M'}\sup_{t\geq0}f_M(t)
+          +\frac{6}{(M')^2}\sum_{t\geq0}f_M(t)\\
+ &\leq C\left(\frac M{M'}+\frac{M^2}{(M')^2}\right)\leq C'.
+\end{align*}
+The first inequality separates the possible immediate-exit atom $\ell=1$ from all other atoms, using Lemma~\ref{lem:dwell}. The second follows from Lemma~\ref{lem:f}; the last holds because adjacent tree vertices have depths differing by one, so $M/M'\in\{1/2,2\}$. The bound also holds when the sum is empty ($a=0$).
+
+Multiplying by the indicator of $s\leq n$, removing the conditioning and summing over $i\geq1$ bounds the expected excess by a constant times
+\[
+                \sum_{i\geq1}\Pp(T_{i-1}\leq n)
+                     =1+\E K(n).
+\]
+Together with the $i=0$ contribution, this proves the lemma. The conditioning is on earlier trajectories and the tree path only, never on the final stopping index $K$; it is valid even for repeated visits to the same clique.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+The graph has already been shown transient. Fix a deterministic observation time $n$. The following binary description determines $R_n$.
+
+First encode $K=K(n)$ in unary notation, as $K$ ones followed by a zero. Next record the $K$ successive tree directions, each using two bits under a fixed enumeration of the three neighbors of each tree vertex. This determines the path $W_0,\ldots,W_K$ and all associated clique sizes. Then concatenate the prefix codes of each of the completed private ranges $S_{L_i}^{(i)}$, $0\leq i<K$, followed by the prefix code of the unfinished range $S^{(K)}_{n-T_K}$. The decoder knows the number of subset descriptions and their sizes from the first part. The entire description is prefix-free and recovers the range by taking the union of the listed private sets together with the visited tree vertices. If the same clique is revisited the subsets are simply united. In particular the description can be decoded to $R_n$ even though different descriptions may give the same range.
+
+The initial unary and direction codes cost $3K+1$ bits. For a completed visit, the event $T_{i+1}\leq n$ implies $T_i\leq n$. Conditional on the entire tree path and the holding trajectories strictly before interval $i$, the latter event is known and the current holding trajectory has its original law for size $M_i$. Lemma~\ref{lem:completed} therefore yields
+\[
+ \E[\1_{\{T_{i+1}\leq n\}}(1+e_{M_i}(S_{L_i}^{(i)}))]
+                        \leq C\,\Pp(T_i\leq n).
+\]
+Summation bounds the total expected completed-interval cost by $C(1+\E K(n))$. Lemma~\ref{lem:smoothing}, including the additional one flag bit for the unfinished interval, bounds its expected cost by the same order. Consequently the expected length of the full description is at most
+\[
+                               C(1+\E K(n)).
+\]
+
+For the random description, the entropy is at most its expected length by the Kraft inequality and nonnegativity of relative entropy (see, e.g., \cite{CoverThomas}). The entropy cannot increase under the deterministic decoding to $R_n$. Thus Lemma~\ref{lem:clock} gives
+\[
+                  H(R_n)\leq C(1+\E K(n))
+                          \leq C'\bits(n+2).
+\]
+The argument includes $n=0$ and proves the assertion at every deterministic time, not only at tree crossing times.
+\end{proof}
+
+\begin{remark}
+We have answered the strict-improvement part of the question in \cite[Section 3.3]{BKYY}: the logarithmic square can be reduced to a logarithm on a simple locally finite transient graph. We do not assert optimality of this order, a corresponding example with uniformly bounded degree, or a universal lower bound on range entropy for transient graphs. In particular the small entropy concerns the distribution of the visited set; it is not a logarithmic upper bound for the expected number of visited vertices.
+\end{remark}
+
+\section*{AI use declaration}
+Generative AI contributed substantially to the mathematical exploration, proof development, literature searches, and drafting and revision of this manuscript. In particular, AI participated in the construction of the attached cliques, the completed-interval subset encoding, and the averaging argument for the unfinished holding interval. These contributions are substantive rather than limited to stylistic editing. No external peer review or formal proof-assistant verification is claimed. The author is responsible for checking the proofs, attributions, and final manuscript before submission.
+
+\begin{thebibliography}{9}
+\raggedright
+\bibitem{BKYY}
+I. Benjamini, G. Kozma, A. Yadin and A. Yehudayoff,
+\emph{Entropy of random walk range},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{46} (2010), 1080--1092.
+\href{https://doi.org/10.1214/09-AIHP345}{doi:10.1214/09-AIHP345};
+\href{https://arxiv.org/abs/0903.3179}{arXiv:0903.3179} (2009).
+
+\bibitem{CoverThomas}
+T. M. Cover and J. A. Thomas, \emph{Elements of Information Theory},
+2nd ed., Wiley-Interscience, Hoboken, NJ, 2006.
+
+\bibitem{Windisch}
+D. Windisch,
+\emph{Entropy of random walk range on uniformly transient and on uniformly recurrent graphs},
+Electron. J. Probab. \textbf{15} (2010), no.~36, 1143--1160.
+\href{https://doi.org/10.1214/EJP.v15-787}{doi:10.1214/EJP.v15-787};
+\href{https://arxiv.org/abs/1001.0355}{arXiv:1001.0355}.
+\end{thebibliography}
+\end{document}
+

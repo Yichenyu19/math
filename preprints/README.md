@@ -4,7 +4,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 
 本目录收录已在 Zenodo 公开、并同步至本仓库的数学预印本。每行链接到对应版本、论文及材料。它们尚未经过期刊同行评审；准确结论、证明依赖及 AI 使用说明请参阅各论文。论文数不等于已解决猜想数。
 
-**281 independent publication records / 281 条独立发表记录** (2026-12-30).
+**289 independent publication records / 289 条独立发表记录** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -182,8 +182,16 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0277 | An obstruction to global second-order smooth convex approximation on Hilbert space | [10.5281/zenodo.25779713](https://doi.org/10.5281/zenodo.25779713) | [Paper and sources](2026-12-29/J0277/README.md) |
 | J0278 | Critical continuous-time excursions on Galton–Watson trees: moment thresholds, subtree rewards, and root local time | [10.5281/zenodo.25779740](https://doi.org/10.5281/zenodo.25779740) | [Paper and sources](2026-12-29/J0278/README.md) |
 | J0282 | Rotational symmetry of the critical spectrum of a strongly continuous semigroup | [10.5281/zenodo.25779744](https://doi.org/10.5281/zenodo.25779744) | [Paper and sources](2026-12-29/J0282/README.md) |
+| J0283 | Point holes and the inradius-normalized q-spectrum: failure of hexagonal optimality at large exponents and the critical covering constant | [10.5281/zenodo.25780040](https://doi.org/10.5281/zenodo.25780040) | [Paper and sources](2026-12-29/J0283/README.md) |
+| J0284 | A nonlinear reverse Kohler–Jobin inequality by torsion-profile transplantation | [10.5281/zenodo.25780055](https://doi.org/10.5281/zenodo.25780055) | [Paper and sources](2026-12-29/J0284/README.md) |
+| J0285 | A uniform Jensen defect for Sobolev functions above the dimension | [10.5281/zenodo.25780073](https://doi.org/10.5281/zenodo.25780073) | [Paper and sources](2026-12-29/J0285/README.md) |
+| J0286 | A simplex bound and near-equality obstructions for the mean-to-inradius ratio | [10.5281/zenodo.25780089](https://doi.org/10.5281/zenodo.25780089) | [Paper and sources](2026-12-29/J0286/README.md) |
+| J0289 | Algebraic recurrence of countable abelian, nilpotent and virtually abelian groups | [10.5281/zenodo.25780107](https://doi.org/10.5281/zenodo.25780107) | [Paper and sources](2026-12-29/J0289/README.md) |
+| J0293 | Persistence of Landau levels under curve interactions: circle rigidity and exceptional couplings | [10.5281/zenodo.25780129](https://doi.org/10.5281/zenodo.25780129) | [Paper and sources](2026-12-29/J0293/README.md) |
 | J0295 | A nonclosed geodesic triangle in a finite orthant space and in rooted BHV tree space | [10.5281/zenodo.25742681](https://doi.org/10.5281/zenodo.25742681) | [Paper and sources](2026-12-29/J0295/README.md) |
+| J0297 | Neumann heat diagonals along conformal radii: a counterexample for every axis normalization of an isosceles right triangle | [10.5281/zenodo.25780177](https://doi.org/10.5281/zenodo.25780177) | [Paper and sources](2026-12-29/J0297/README.md) |
 | J0298 | Radial monotonicity of ground-state normalized heat kernels on balls | [10.5281/zenodo.25741747](https://doi.org/10.5281/zenodo.25741747) | [Paper and sources](2026-12-29/J0298/README.md) |
+| J0299 | A transient simple graph with logarithmic random walk range entropy | [10.5281/zenodo.25780184](https://doi.org/10.5281/zenodo.25780184) | [Paper and sources](2026-12-29/J0299/README.md) |
 | J0304 | Sharp dimensional thresholds for positive equilibria at a zero generalized principal eigenvalue | [10.5281/zenodo.25743075](https://doi.org/10.5281/zenodo.25743075) | [Paper and sources](2026-12-29/J0304/README.md) |
 | J0329 | Local times and range in genealogical balls of the four-dimensional infinite snake | [10.5281/zenodo.25742152](https://doi.org/10.5281/zenodo.25742152) | [Paper and sources](2026-12-29/J0329/README.md) |
 | J0335 | A smooth three-torus with systolic ratio greater than that of every flat three-torus | [10.5281/zenodo.25741018](https://doi.org/10.5281/zenodo.25741018) | [Paper and sources](2026-12-29/J0335/README.md) |
