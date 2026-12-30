@@ -4,10 +4,11 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 
 本目录收录已在 Zenodo 公开、并同步至本仓库的数学预印本。每行链接到对应版本、论文及材料。它们尚未经过期刊同行评审；准确结论、证明依赖及 AI 使用说明请参阅各论文。论文数不等于已解决猜想数。
 
-**236 independent publication records / 236 条独立发表记录** (2026-12-30).
+**242 independent publication records / 242 条独立发表记录** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
+| AMCRA-P2 | An l1 dichotomy for projective Banach lattices | [10.5281/zenodo.25778116](https://doi.org/10.5281/zenodo.25778116) | [Paper and sources](2026-12-29/AMCRA-P2/README.md) |
 | FP-Q5.5 | Failure of affine log-concavity for the first nonzero Neumann eigenvalue | [10.5281/zenodo.25739729](https://doi.org/10.5281/zenodo.25739729) | [Paper and sources](2026-12-29/FP-Q5.5/README.md) |
 | J0001 | Invariant pure states of amenable Bernoulli quantum shifts: sparse sentinels, local purification, and a prime-algebra criterion | [10.5281/zenodo.25742313](https://doi.org/10.5281/zenodo.25742313) | [Paper and sources](2026-12-29/J0001/README.md) |
 | J0002 | Nonergodic consistent flows with stationary Galton–Watson law | [10.5281/zenodo.25744711](https://doi.org/10.5281/zenodo.25744711) | [Paper and sources](2026-12-29/J0002/README.md) |
@@ -126,12 +127,17 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0198 | Nonpolygonal clusters of diagonal Padé poles near multiple poles | [10.5281/zenodo.25777812](https://doi.org/10.5281/zenodo.25777812) | [Paper and sources](2026-12-29/J0198/README.md) |
 | J0199A | The ordered edge marginals of perfect matchings in sparse random regular graphs | [10.5281/zenodo.25777820](https://doi.org/10.5281/zenodo.25777820) | [Paper and sources](2026-12-29/J0199A/README.md) |
 | J0199B | Extreme and nearly uniform perfect-matching edge marginals in sparse bipartite expanders | [10.5281/zenodo.25777827](https://doi.org/10.5281/zenodo.25777827) | [Paper and sources](2026-12-29/J0199B/README.md) |
+| J0204 | Sharp commute-time bounds under unnormalized edge isoperimetry in regular graphs | [10.5281/zenodo.25778105](https://doi.org/10.5281/zenodo.25778105) | [Paper and sources](2026-12-29/J0204/README.md) |
 | J0206 | Attainment and nonattainment of the integral plank covering number | [10.5281/zenodo.25777832](https://doi.org/10.5281/zenodo.25777832) | [Paper and sources](2026-12-29/J0206/README.md) |
 | J0207 | Vertex splitting and fractional planks: counterexamples in every dimension at least three | [10.5281/zenodo.25740685](https://doi.org/10.5281/zenodo.25740685) | [Paper and sources](2026-12-29/J0207/README.md) |
+| J0213 | A complemented l1 obstruction to projectivity of free Banach lattices and the separable Schur question | [10.5281/zenodo.25778045](https://doi.org/10.5281/zenodo.25778045) | [Paper and sources](2026-12-29/J0213/README.md) |
 | J0217 | Projective Finsler rigidity on compact higher-rank symmetric spaces | [10.5281/zenodo.25777848](https://doi.org/10.5281/zenodo.25777848) | [Paper and sources](2026-12-29/J0217/README.md) |
 | J0219 | Discrimination of abelian groups: an endomorphism criterion and the failure of Ulm–Szmielew invariants | [10.5281/zenodo.25777866](https://doi.org/10.5281/zenodo.25777866) | [Paper and sources](2026-12-29/J0219/README.md) |
 | J0221 | Spanning-tree local limits do not transfer between locally equivalent regular expanders | [10.5281/zenodo.25777873](https://doi.org/10.5281/zenodo.25777873) | [Paper and sources](2026-12-29/J0221/README.md) |
+| J0222 | Approximate versus exact measurable colouring of expanding graphings | [10.5281/zenodo.25777947](https://doi.org/10.5281/zenodo.25777947) | [Paper and sources](2026-12-29/J0222/README.md) |
+| J0225 | Nonquadratic locally polynomially integrable hypersurfaces | [10.5281/zenodo.25777960](https://doi.org/10.5281/zenodo.25777960) | [Paper and sources](2026-12-29/J0225/README.md) |
 | J0227 | Failure of the exact neighborhood waist for scalar maps and compact radial measures | [10.5281/zenodo.25740902](https://doi.org/10.5281/zenodo.25740902) | [Paper and sources](2026-12-29/J0227/README.md) |
+| J0228 | The least one-dimensional waist of an isotropic convex body | [10.5281/zenodo.25777989](https://doi.org/10.5281/zenodo.25777989) | [Paper and sources](2026-12-29/J0228/README.md) |
 | J0230 | Nonendogeny of max-type recursive tree processes under a positive shift | [10.5281/zenodo.25740829](https://doi.org/10.5281/zenodo.25740829) | [Paper and sources](2026-12-29/J0230/README.md) |
 | J0265 | The false-center theorem over the complex and quaternionic numbers | [10.5281/zenodo.25740693](https://doi.org/10.5281/zenodo.25740693) | [Paper and sources](2026-12-29/J0265/README.md) |
 | J0267 | A sharp fixed-volume inequality for the c-affine surface area of ball-bodies | [10.5281/zenodo.25740497](https://doi.org/10.5281/zenodo.25740497) | [Paper and sources](2026-12-29/J0267/README.md) |

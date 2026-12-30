@@ -1,0 +1,432 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp commute-time bounds under unnormalized edge isoperimetry in regular graphs},pdfauthor={Zhen Wang},pdfsubject={Random walks and effective resistance},pdfkeywords={Commute time, edge isoperimetry, regular graphs}}
+\setlength{\textwidth}{5.9in}
+\setlength{\textheight}{8.65in}
+\setlength{\oddsidemargin}{.3in}
+\setlength{\evensidemargin}{.3in}
+\setlength{\topmargin}{.0in}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\bd}{\partial_E}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{R_{\mathrm{eff}}}
+\title[Commute times under edge isoperimetry]{Sharp commute-time bounds under unnormalized edge isoperimetry in regular graphs}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J10, 05C81, 05C40}
+\keywords{Random walk, commute time, effective resistance, edge isoperimetry}
+\begin{document}
+\begin{abstract}
+Let a finite simple $d$-regular graph on $n$ vertices satisfy
+$|\partial_E A|\geq \delta |A|^\gamma$ for every vertex set $A$
+of size at most $n/2$, where $\delta>0$ and $0<\gamma\leq 1$.
+There is no restriction on $d$. We show that the largest expected
+commute time of discrete-time simple random walk is
+$O_{\delta,\gamma}(n^{2-\gamma})$ if $\gamma<1$, and
+$O_\delta(n\log n)$ if $\gamma=1$. Both orders are attained
+along infinite sequences of simple regular graphs. The upper
+bound comes from a local voltage-band estimate for a unit current.
+These orders quantify the failure, without a bounded-degree
+hypothesis, of the linear bound discussed in Aldous and Fill's
+Open Problem 6.20. The bounded-degree result and the failure
+in the unrestricted-degree setting were already recognized
+by Benjamini and Kozma.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $G=(V,E)$ be a finite simple undirected graph with $n=|V|\geq 2$.
+For $A\subset V$ let $\bd A$ be the set of edges with exactly
+one endpoint in $A$. For discrete-time simple random walk,
+write $T_y$ for the hitting time of $y$ and put
+\[
+ C_G(x,y)=\E_x T_y+\E_y T_x,\qquad
+ \tau^*(G)=\max_{x,y\in V} C_G(x,y).
+\]
+Aldous and Fill's Open Problem 6.20 \cite[Section 6.5]{AF}
+asks for a bound linear in $n$ on $\tau^*(G)$ for $d$-regular
+graphs satisfying a power edge-isoperimetric lower bound with
+exponent $1/2<\gamma<1$. As printed, the question contains
+no upper bound on $d$. Benjamini and Kozma \cite[Section 3.1]{BK}
+proved the bounded-degree version and explicitly pointed out
+the failure without bounded degree (using a multicycle and
+noting that a simple-graph example is possible).
+Sauerwald and Zanetti \cite[Section 4]{SZ} formulate the problem
+with bounded degree and extend that result to dynamic graphs.
+They also obtain static commute-time estimates using ordered
+edge cuts and minimum degree \cite[Section 6]{SZ}.
+We address the quantitative worst-case order for the
+unnormalized edge boundary when the degree is unrestricted.
+
+\begin{theorem}\label{thm:main}
+Fix $\delta>0$ and $0<\gamma\leq 1$. Suppose a finite simple
+$d$-regular graph $G$ satisfies
+\begin{equation}\label{eq:iso}
+ |\bd A|\geq \delta |A|^\gamma
+ \qquad (A\subseteq V,\ 1\leq |A|\leq n/2).
+\end{equation}
+Then, uniformly in the degree $d$,
+\[
+ \tau^*(G)\leq
+ \begin{cases}
+ K_{\delta,\gamma}\, n^{2-\gamma},&0<\gamma<1,\\
+ K_{\delta}\, n\log n,&\gamma=1.
+ \end{cases}
+\]
+For each fixed $(\delta,\gamma)$ there exist such graphs
+with orders tending to infinity for which the corresponding
+reverse inequality holds with a positive constant
+depending only on $(\delta,\gamma)$.
+\end{theorem}
+
+All graphs in the theorem are simple; in particular the estimate
+does not extend to multigraphs with arbitrary multiplicities:
+replacing each edge of a cycle by sufficiently many parallel
+edges enforces \eqref{eq:iso} while leaving the discrete-time
+walk on the cycle unchanged, with commute time of order $n^2$.
+The sharpness claim is along sequences of graph orders, rather than
+at every prescribed integer $n$.
+We use one time unit per step, equivalently mean-one holding
+times in the continuous-time chain with the same jump
+probabilities. The convention with independent rate-one
+edge clocks differs on a $d$-regular graph by a factor of
+$d$: its expected commute time is $\tau^*/d$.
+Keeping this distinction is important when the degree grows.
+In particular, the multicycle obstruction in \cite{BK},
+stated for edge clocks, also obstructs ordinary discrete-time
+commute bounds. Here we study the convention of the
+commute identity with $nd$ as the multiplier.
+The endpoint $\gamma=1$ in Theorem~\ref{thm:main} concerns
+\emph{unnormalized} linear edge expansion, not a positive
+degree-normalized conductance.
+
+\section{A unit-current estimate}
+Assumption \eqref{eq:iso} implies that $G$ is connected:
+if not, a smallest component is a nonempty set of size
+at most $n/2$ with no boundary. In particular $d\geq 1$.
+Fix distinct vertices $x,y$ and regard every edge as a
+unit resistor. Let $v:V\to\mathbb R$ be the unit-current
+potential with one unit injected at $x$ and withdrawn
+at $y$, normalized by $v(y)=0$. Kirchhoff's law and
+the maximum principle yield
+\[
+ R:=v(x)=\R(x,y)>0,\qquad 0\leq v(z)\leq R
+ \quad(z\in V),\qquad C_G(x,y)=ndR.
+\]
+The last equality is the classical commute-resistance
+identity, see \cite[Section 3.7]{AF}.
+At a level $h$ strictly between $0$ and $R$ and
+different from every vertex voltage, write
+\[
+ A_h=\{z:v(z)<h\},\qquad b(h)=|\bd A_h|.
+\]
+Summing Kirchhoff's law over $A_h$ shows that the
+sum of the positive voltage drops on its boundary is one:
+\begin{equation}\label{eq:flux}
+ \sum_{\{u,w\}\in\bd A_h}|v(u)-v(w)|=1.
+\end{equation}
+At any level different from the vertex voltages, including
+levels outside $(0,R)$, the left-hand side is at most one.
+
+\begin{lemma}[Voltage band]\label{lem:band}
+At every such level $h\in(0,R)$ one has
+\[
+ \left|\{z:|v(z)-h|\leq 6/b(h)\}\right|\geq d/2.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $b=b(h)$. By \eqref{eq:flux}, at least $b/2$ of the
+crossing edges have voltage drop at most $2/b$; all their
+endpoints are in the band $|v-h|\leq 2/b$. Write $U$
+for the set of these endpoints. Since the crossing edges
+form a simple bipartite graph, there are at most $|U|^2/4$
+of them, so $|U|\geq\sqrt{2b}$.
+
+If $b\geq d^2/8$, this proves the result. Otherwise,
+let $W=\{z:|v(z)-h|\leq 6/b\}$ and suppose $|W|<d/2$.
+Each vertex of $U\subseteq W$ has at least $d/2$ neighbors
+outside $W$. Every edge from $U$ to $V\setminus W$
+has drop greater than $4/b$ and crosses one of the two
+levels $h-6/b$ and $h+6/b$. These levels can be perturbed
+slightly if they coincide with a vertex voltage, retaining
+all the indicated crossings because there are finitely many
+edges and the outside endpoint lies strictly outside $W$.
+The sum of the drops over those edges is at most two
+by \eqref{eq:flux}. Since the edges from $U$ to outside
+$W$ are counted only once, we obtain
+\[
+ \frac{4}{b}\,\frac{d}{2}|U|\leq 2,
+ \qquad\text{hence}\qquad |U|\leq b/d.
+\]
+This contradicts $|U|\geq\sqrt{2b}$ when $b<d^2/8$.
+\end{proof}
+
+Order the vertex voltages nondecreasingly as
+$0=v_1\leq v_2\leq\cdots\leq v_n=R$, including
+multiplicities. We next bound a voltage difference in
+terms of its ranks and a cut lower bound.
+
+\begin{lemma}[Rank interval]\label{lem:rank}
+Let $1\leq i<j\leq n$ and $B>0$. If $b(h)\geq B$ for
+every $h\in(v_i,v_j)$ different from the vertex voltages,
+then
+\[
+ v_j-v_i\leq \frac{12}{B}+\frac{24(j-i)}{dB}.
+\]
+\end{lemma}
+
+\begin{proof}
+If $v_j-v_i\leq 12/B$, the claim is immediate.
+Otherwise consider
+$I=(v_i+6/B,v_j-6/B)$. By Lemma~\ref{lem:band},
+for almost every $h\in I$ there are at least $d/2$
+vertices with voltages in $[h-6/B,h+6/B]$.
+These voltages are strictly in $(v_i,v_j)$, so the
+vertices belong to a set of size at most $j-i-1$.
+Each such vertex contributes to the count on a set of
+levels of length at most $12/B$. Integration over $I$
+therefore gives
+\[
+ \frac{d}{2}\left(v_j-v_i-\frac{12}{B}\right)
+ \leq \frac{12}{B}(j-i-1),
+\]
+and proves the asserted bound.
+\end{proof}
+
+\begin{proof}[Proof of the upper bound in Theorem~\ref{thm:main}]
+Let $q=\lfloor n/2\rfloor+1$. We first estimate $v_q-v_1$.
+For each power of two $s<q$, apply Lemma~\ref{lem:rank}
+to $i=s$, $j=\min(2s,q)$. For a level strictly between
+these voltages, the number $a=|A_h|$ satisfies
+$s\leq a<j\leq q$. In particular $a\leq n/2$.
+If $s\leq d/4$, then $a<2s\leq d/2$, and simplicity
+and regularity imply
+\[
+ b(h)\geq a(d-a+1)\geq sd/2.
+\]
+Using $j-i\leq s$ in Lemma~\ref{lem:rank}, the gap
+is at most $C/(sd)$ for an absolute constant $C$.
+Summed over the powers of two with $s\leq d/4$,
+this contributes $O(1/d)$.
+
+For the remaining powers of two, $s>d/4$.
+By \eqref{eq:iso}, $b(h)\geq \delta s^\gamma$.
+As $1+s/d\leq 5s/d$, Lemma~\ref{lem:rank} bounds
+the corresponding gap by $C s^{1-\gamma}/(\delta d)$.
+The rank intervals telescope even if some vertex voltages
+are equal. Summing the bounds gives
+\[
+ v_q-v_1 \leq
+ \begin{cases}
+ O_{\delta,\gamma}(n^{1-\gamma}/d),&0<\gamma<1,\\
+ O_\delta((\log n)/d),&\gamma=1.
+ \end{cases}
+\]
+Indeed, the first sum is geometric in this range of
+$\gamma$, and at the endpoint there are $O(\log n)$
+summands. Repeating the same proof for the reversed
+potential $R-v$ bounds $v_n-v_{n+1-q}$ by the same
+quantity. Since $n+1-q\leq q$, the two voltage
+differences sum to at least $R=v_n-v_1$.
+Now multiply the bound on $R$ by $nd$ and maximize
+over $x,y$ to conclude the proof.
+\end{proof}
+
+\section{\texorpdfstring{Sharpness for $0<\gamma<1$}{Sharpness for 0 < gamma < 1}}
+Fix $\delta>0$ and $\gamma\in(0,1)$. For integers
+$\ell\geq 3$ let
+\[
+ m=\left\lceil L\ell^{\gamma/(1-\gamma)}\right\rceil,\qquad
+ G=K_m\square C_\ell,
+\]
+where $L>0$ is sufficiently large in terms of $\delta,\gamma$.
+This simple graph is $d$-regular with $d=m+1$, and $n=m\ell$.
+Its clique fibers are indexed by the cycle. For every
+nonempty $A$ with $|A|\leq n/2$, if some fiber contains
+both a vertex in $A$ and a vertex outside $A$, the clique
+edges contribute at least $m-1$ to $|\bd A|$.
+Otherwise $A$ is a union of entire fibers, and its
+boundary contains at least $2m$ edges. Thus
+\[
+ |\bd A|\geq m-1\geq \delta(n/2)^\gamma
+          \geq\delta |A|^\gamma
+\]
+for all sufficiently large $\ell$ by the choice of $L$.
+For instance $L$ can be chosen so that
+$L^{1-\gamma}>2\delta$; the required inequality then
+holds eventually because $(m-1)/m\to 1$.
+
+Project a simple random walk on $G$ onto the cycle
+coordinate. At each step it moves one step left or
+right with probability $1/(m+1)$ each, and stays put
+otherwise. The expected hitting time of fiber $0$
+starting in fiber $j$ is
+\[
+ H_j=\frac{m+1}{2}j(\ell-j),\qquad 0\leq j\leq \ell.
+\]
+This follows by solving the second-difference equation
+$2H_j-H_{j-1}-H_{j+1}=m+1$ with $H_0=H_\ell=0$.
+The time to hit a specific vertex of fiber $0$ is
+at least the time to hit that fiber. Taking
+$j=\lfloor\ell/2\rfloor$ shows
+\[
+ \tau^*(G)\geq H_j\geq c\,m\ell^2
+         \asymp_{\delta,\gamma} n^{2-\gamma},
+\]
+since $m\asymp_{\delta,\gamma}\ell^{\gamma/(1-\gamma)}$.
+In particular the original exponent range $1/2<\gamma<1$
+already gives superlinear maximum commute times on simple
+vertex-transitive regular graphs.
+
+\section{\texorpdfstring{Sharpness for $\gamma=1$}{Sharpness for gamma = 1}}
+Fix $\delta>0$. For each sufficiently large integer $m$
+choose
+\[
+ \ell=\left\lfloor\frac{m}{100\max(1,\delta)}\right\rfloor,
+ \quad
+ t_i=2\lceil\delta\min(i,\ell-i)\rceil
+ \quad(1\leq i<\ell),\qquad
+ t_0=t_\ell=0 .
+\]
+Construct a graph on $\ell$ fibers of $m$ vertices
+arranged in a path. Start with a clique in every fiber.
+For each $1\leq i<\ell$, join fibers $i$ and $i+1$
+by a simple $t_i$-regular bipartite graph.
+Such a graph is obtained by indexing each side by
+$\mathbb Z/m\mathbb Z$ and taking edges from index $u$
+on the left to $u+j$ on the right, $0\leq j<t_i$.
+In fiber $i$ remove from its clique the circulant
+graph of degree $t_{i-1}+t_i$, obtained using
+the nonzero steps
+$\pm1,\ldots,\pm(t_{i-1}+t_i)/2$ modulo $m$.
+For sufficiently large $m$ we have $\ell\geq 2$,
+$t_i\leq m/16$ and $t_{i-1}+t_i\leq m/8$;
+all these circulants are simple, of the indicated degrees.
+Every vertex then has degree $d=m-1$ in the resulting
+simple graph, whose order is $n=m\ell$.
+
+We verify its edge expansion. Let $B$ be a set of
+indices in the path $\{1,\ldots,\ell\}$. The weights
+$w_i=\min(i,\ell-i)$ on path edges satisfy
+\begin{equation}\label{eq:path}
+ \sum_{i:\,|\{i,i+1\}\cap B|=1}w_i
+ \geq\min(|B|,\ell-|B|).
+\end{equation}
+By replacing $B$ by its complement, assume $|B|\leq
+\ell/2$. Each interval $[a,b]$ of consecutive indices
+in $B$ has length $k=b-a+1\leq\ell/2$.
+Its two boundary weights, with $w_0=w_\ell=0$,
+sum to
+\[
+ w_{a-1}+w_b
+ =\min(a-1,\ell-a+1)+\min(b,\ell-b)\geq k.
+\]
+To see the last inequality, if both endpoints
+$a-1,b$ are at most $\ell/2$ then the sum is
+$a-1+b\geq k$; if both are at least $\ell/2$,
+the sum is $2\ell-a+1-b\geq k$; and if they
+straddle the midpoint it is $\ell-k\geq k$.
+Boundary edges of the separate intervals are disjoint.
+Summing gives \eqref{eq:path}.
+
+Now let $A$ be a set of graph vertices with $|A|\leq n/2$.
+Round $A$ to a union $A'$ of complete fibers by taking
+in each fiber the closer of the empty set and the full set
+(ties can be settled arbitrarily). Set
+$e_i=|A\triangle A'|$ within fiber $i$ and
+$e=\sum_i e_i=|A\triangle A'|$.
+The complete clique in fiber $i$ would contribute
+$e_i(m-e_i)\geq me_i/2$ internal boundary edges.
+At most $(t_{i-1}+t_i)e_i$ of them have been removed,
+since each such edge has exactly one endpoint on the
+smaller side of the fiber cut. Thus the total internal
+boundary of $A$ is at least $3me/8$.
+
+Each mismatched vertex changes the boundary status of
+at most $m/8$ edges between fibers, so the inter-fiber
+boundary of $A$ is at least that of $A'$ minus $me/8$.
+If $A'$ corresponds to a set of indices $B$, then
+\eqref{eq:path} and $t_i\geq 2\delta w_i$ imply that
+its boundary is at least
+\[
+ 2\delta m\min(|B|,\ell-|B|)
+ =2\delta\min(|A'|,n-|A'|)
+ \geq 2\delta(|A|-e).
+\]
+Here $\min(|A'|,n-|A'|)\geq |A|-e$ follows from
+$|A|\leq n/2$ and $||A'|-|A||\leq e$.
+Combining the internal and inter-fiber contributions,
+\[
+ |\bd A|\geq 2\delta |A|+(m/4-2\delta)e
+ \geq \delta |A|
+\]
+for sufficiently large $m$. This is \eqref{eq:iso} at
+$\gamma=1$ and also proves connectedness.
+
+To bound the commute time from below, choose vertices
+$x,y$ in the first and last fibers, respectively.
+The cutsets between successive fibers are edge-disjoint,
+each separating $x$ and $y$, and their sizes are $mt_i$.
+Across each cutset any unit flow has net flux one, so
+Cauchy--Schwarz bounds its energy on that cutset below
+by $1/(mt_i)$. By disjointness and Thomson's principle,
+\[
+ \R(x,y)\geq \sum_{i=1}^{\ell-1}\frac{1}{mt_i}
+ \geq \frac{1}{2(\delta+1)m}
+          \sum_{i=1}^{\lfloor\ell/2\rfloor}\frac{1}{i}.
+\]
+The second inequality uses
+$t_i\leq 2(\delta+1)i$ when $i\leq\ell/2$.
+Since $d=m-1$, $n=m\ell$ and
+$\log\ell\asymp_\delta\log n$, the commute identity
+now gives $\tau^*(G)\geq c_\delta n\log n$.
+This completes the sharpness proof of
+Theorem~\ref{thm:main}.
+
+\section*{AI use declaration}
+Generative AI tools were used substantially in this work,
+including exploration and reconstruction of the proof route,
+verification of individual arguments, searches of the
+literature, and preparation and revision of the manuscript.
+The proofs are presented as ordinary mathematical arguments
+and have not been formally machine-verified. The author is
+responsible for checking their correctness, the accuracy and
+completeness of citations, and the scope of the claims.
+
+\begin{thebibliography}{9}
+\bibitem{AF}
+D.~Aldous and J.~A.~Fill, \emph{Reversible Markov Chains
+and Random Walks on Graphs}, unfinished monograph, 2002,
+recompiled 2014. Chapter 6 dated 31 October 1994,
+Section 6.5, Open Problem 6.20.
+\href{https://www.stat.berkeley.edu/users/aldous/RWG/Book_Ralph/Ch6.S5.html}{Online chapter}.
+
+\bibitem{BK}
+I.~Benjamini and G.~Kozma, A resistance bound via an
+isoperimetric inequality,
+\emph{Combinatorica} \textbf{25} (2005), no.~6, 645--650.
+\href{https://doi.org/10.1007/s00493-005-0040-4}{doi:10.1007/s00493-005-0040-4}.
+See also \href{https://arxiv.org/abs/math/0212322v2}{arXiv:math/0212322v2},
+9 June 2012.
+
+\bibitem{SZ}
+T.~Sauerwald and L.~Zanetti, Random walks on dynamic graphs:
+mixing times, hitting times, and return probabilities,
+\emph{46th International Colloquium on Automata, Languages,
+and Programming (ICALP 2019)}, LIPIcs \textbf{132},
+93:1--93:15.
+\href{https://doi.org/10.4230/LIPIcs.ICALP.2019.93}{doi:10.4230/LIPIcs.ICALP.2019.93};
+\href{https://arxiv.org/abs/1903.01342}{arXiv:1903.01342}.
+\end{thebibliography}
+\end{document}
+
