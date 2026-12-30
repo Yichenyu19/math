@@ -23,7 +23,7 @@ FILES = set(subprocess.check_output(["git", "ls-files", "-z"], cwd=ROOT)
 DIRS = {p[:i] for p in FILES for i, char in enumerate(p) if char == "/"} | {"."}
 JUNK = re.compile(r"(?i)(^|/)(\.lake|__pycache__|node_modules|\.venv|\.cache|\.env)(/|$)"
                   r"|\.(?:olean|ilean|aux|out|tmp|exe|dll|pyc|zip|7z|rar|trace)(\.|$)")
-PRIVATE = re.compile(r"(?i)(?:[a-z]:[\\/](?:users|temp|windows)|/(?:home|tmp|users)/"
+PRIVATE = re.compile(r"(?i)(?:[a-z]:[\\/](?:users|temp|windows)|/(?:home|tmp)/|(?<!https://www[.]stat[.]berkeley[.]edu)/(?:users)/"
                      r"|(?:downloads|appdata)[\\/]|math[-_ ]fusion|FX0(?:1[6-9]|2[0-3])"
                      r"|gh[pousr]_[a-z0-9]{25,}|github_pat_[a-z0-9_]{20,}|sk-[a-z0-9_-]{28,}"
                      r"|-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY"
