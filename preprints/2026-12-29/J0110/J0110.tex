@@ -1,0 +1,284 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.12in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Ptree}{P_o^T}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\rv}{\operatorname{RV}}
+\title[Quenched height laws on Kesten trees]{Collapse and escape of quenched one-time height laws on Kesten trees}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{60J80, 60K37, 60G50, 05C81}
+\keywords{Kesten tree, quenched law, random walk, stable branching, electrical networks}
+\hypersetup{pdftitle={Collapse and escape of quenched one-time height laws on Kesten trees},pdfauthor={Zhen Wang}}
+\begin{document}
+\begin{abstract}
+We show that simple random walk on a critical Galton--Watson tree conditioned to survive has no tight family of quenched one-time height laws at its natural annealed scale. For almost every fixed tree, along one sequence of deterministic times the rescaled height converges in quenched probability to zero, and along another it escapes to infinity. This answers negatively the one-time fixed-environment question left open in Kesten's 1986 Remark~1.18 in the full finite-variance case. We prove the corresponding result for every offspring distribution in a stable domain of attraction of index \(1<\alpha\le2\), using the survival-probability normalization, including the slowly varying correction. The proof uses independent spinal blocks, elementary Laplace estimates on truncated branching forests, and a geometrically killed electrical network whose root voltage controls both inner-ball mass and downstream probability. It does not rely on quenched heat kernel estimates or replace one-time height by maximal height.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main result}
+Let \(\xi\) be a nondegenerate nonnegative integer-valued random variable with \(\E\xi=1\), and let \(f(z)=\E z^\xi\). Write
+\[
+ F(s)=f(1-s)-1+s,\qquad 0<s<1.
+\]
+We assume that \(F\) is regularly varying at zero of index \(\alpha\in(1,2]\): equivalently, in notation for the slowly varying factor,
+\begin{equation}\label{eq:ass}
+ F(s)=s^\alpha L(s),\qquad \lim_{s\downarrow0}\frac{L(cs)}{L(s)}=1\quad(c>0).
+\end{equation}
+This is the usual stable-domain assumption for a critical offspring distribution; see \cite[(2)]{CK}. In particular finite positive variance gives \(\alpha=2\) and \(L(s)\to\operatorname{Var}(\xi)/2\). The case \(\alpha=2\) of \eqref{eq:ass} also permits infinite variance.
+
+Let \((Z_r)_{r\ge0}\) be the ordinary Galton--Watson process with \(Z_0=1\), \(q_r=\Pp(Z_r>0)\), and define for integer \(r\ge1\)
+\[
+ b_r=\frac r{q_r},\qquad t_r=rb_r,\qquad
+ a(t)=\max\{r\in\N:t_r\le t\}\quad(t\ge t_1).
+\]
+We can set \(a(t)=1\) for smaller \(t\). The normalization \(b_r\) and the inverse time scale are the volume and displacement scales in Croydon--Kumagai \cite[Theorem~1.1 and (7)]{CK}, up to the choice of interpolation/integer inverse.
+
+Let \(T\) have the Kesten law of the critical Galton--Watson tree conditioned to survive. Let \(X_n\) be the discrete-time nonlazy simple random walk on its unweighted graph, started at its root \(o\), and write \(h(x)=d_T(o,x)\). We use \(\Ptree\) for its law conditional on the fixed tree \(T\), and \(\Pp\) for the tree law (or the ordinary branching law when so specified).
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:ass}, for almost every tree \(T\), there are increasing integer sequences \(n_j,m_j\to\infty\), deterministic once \(T\) is fixed, such that
+\[
+ \frac{h(X_{n_j})}{a(n_j)}\longrightarrow0,\qquad
+ \frac{h(X_{m_j})}{a(m_j)}\longrightarrow+\infty
+ \quad\text{in }\Ptree\text{-probability}.
+\]
+In particular the one-time quenched laws at this normalization are not tight on \([0,\infty)\), and have no weak limit there, even one depending on \(T\).
+
+More precisely, if \(G_r\) is geometric on \(\{0,1,2,\ldots\}\), independent of the walk, with mean \(t_r\), then almost surely in the tree, simultaneously for every \(c>0\),
+\begin{equation}\label{eq:osc}
+ \liminf_{r\to\infty}\Ptree(h(X_{G_r})\le cr)=0,\qquad
+ \limsup_{r\to\infty}\Ptree(h(X_{G_r})\le cr)=1,
+\end{equation}
+where \(r\) tends to infinity through the positive integers.
+\end{theorem}
+
+\begin{corollary}\label{cor:finite}
+For every nondegenerate critical Galton--Watson offspring distribution of finite variance, the conclusion of Theorem~\ref{thm:main} holds with \(a(n)\) replaced by \(n^{1/3}\). If instead \(\Pp(\xi\ge k)\sim C k^{-\alpha}\) with \(1<\alpha<2\) and \(C>0\), the same conclusion holds with \(a(n)\) replaced by \(n^{(\alpha-1)/(2\alpha-1)}\).
+\end{corollary}
+
+Kesten \cite[Theorem~1.16 and Remark~1.18, p.~431]{Kesten} stated the annealed height limit under finite positive variance, and left the distribution for a fixed realization of the tree unaddressed. Grimmett \cite[Theorem~6.3 and the text following it]{Grimmett} explicitly notes the open quenched version of the one-time limit. The first conclusion of Corollary~\ref{cor:finite} answers that question in the negative, with two opposite subsequential behaviors. Kesten's Theorem~1.20 (p.~432) concerns annealed order of the first hitting time of a given height in a power-tail infinite-variance setting, not an annealed one-time limit theorem in that setting. His parameter there equals \(\alpha-1\) in our notation. The second conclusion of Corollary~\ref{cor:finite} uses that natural time scale for a distinct, quenched one-time assertion.
+
+Barlow--Kumagai \cite[Theorem~1.5]{BK} established non-tightness of quenched rescaled continuous-time \emph{processes} for the binomial-offspring IIC on a regular tree, by detecting large maxima before a fixed time. Non-tightness of maxima does not imply non-tightness of the endpoint marginal, and we do not claim that prior process result. Croydon--Kumagai \cite[Theorems~1.1--1.4 and Section~5]{CK} treat the entire stable range, establishing annealed one-time order, quenched power exponents (with logarithmic bounds) and substantial volume and transition-density fluctuations. These results do not themselves give the two extreme deterministic-time marginal subsequences above. Our proof exploits a resolvent voltage and produces the subsequences without controlling the maximum or proving any annealed limit. No regularly varying assumption outside \eqref{eq:ass} is made.
+
+\section{Branching estimates on the spine}
+
+We first establish three estimates used below. Let \(v_0=o,v_1,\ldots\) be the spine of the Kesten tree. At each \(v_i\), independently, the offspring number has the size-biased law \(\Pp(\widehat\xi=k)=k\Pp(\xi=k)\). One uniformly chosen child continues the spine and the other \(B_i=\widehat\xi-1\) children carry independent ordinary Galton--Watson trees. This construction gives exactly the Kesten law: on the first \(r\) generations with a distinguished spine vertex at depth \(r\), the size-bias factors cancel the reciprocal factors from choosing that path, so forgetting the distinction gives the ordinary tree law weighted by \(Z_r\); compare \cite[Lemma~1.14]{Kesten}. The ordinary tree is finite almost surely by criticality and nondegeneracy. Consequently all off-spine trees are finite and the spine is unique almost surely.
+
+Write \(W_i\) for the total off-spine volume attached to \(v_i\), \(M_i\) for its maximum distance from \(v_i\) (zero if there is no side child), and \(W_i^{(r)}\) for the off-spine volume through distance \(r\) from \(v_i\). The marked forests are independent and identically distributed over \(i\); importantly, we do not assume \(\E B_i<\infty\).
+
+\begin{lemma}\label{lem:scales}
+There is convergence
+\begin{equation}\label{eq:slack}
+ \frac{rF(q_r)}{q_r}\longrightarrow\frac1{\alpha-1},
+ \qquad q_r\in\rv_{-1/(\alpha-1)}\quad(r\to\infty).
+\end{equation}
+In particular, for \(\nu=\alpha/(\alpha-1)\) and each fixed \(d>0\),
+\[
+ \frac{b_{\lfloor dr\rfloor}}{b_r}\longrightarrow d^\nu .
+\]
+The times \(t_r\) are strictly increasing, regularly varying of index \(\nu+1\), and there is a constant \(C_*>1\) such that \(r\le a(n)\le C_*r\) for every sufficiently large \(r\) and every integer \(n\in[t_r,2t_r]\).
+\end{lemma}
+
+\begin{proof}
+The survival recursion gives \(q_{r+1}=q_r-F(q_r)\). Here \(q_r\downarrow0\), \(F(q_r)/q_r\to0\) (since \(f'(1)=1\)), and \(F>0\) away from zero by strict convexity. Hence \(q_{r+1}/q_r\to1\). Fix a small \(s_0>0\) and set \(J(s)=\int_s^{s_0}F(u)^{-1}\dd u\). Monotonicity and regular variation imply \(F(q_{r+1})/F(q_r)\to1\); it follows by bounding the integral on one recursion interval above and below that \(J(q_{r+1})-J(q_r)\to1\). Thus \(J(q_r)\sim r\). Karamata's integral theorem gives \(J(s)\sim s/((\alpha-1)F(s))\) as \(s\downarrow0\). Inverting this monotone regularly varying function gives \eqref{eq:slack}, the usual survival asymptotic of Slack \cite[Lemma~2]{Slack}. Multiplication by powers of \(r\) yields the scale claims. Choose \(C_*>1\) with \(C_*^{\nu+1}>2\) (increasing it for rounding if necessary); for all large \(r\), \(t_{\lfloor C_*r\rfloor}>2t_r\), proving the inverse bound. We use the elementary Karamata integral and inverse rules for monotone regularly varying functions \cite[Chapter~1]{BGT}.
+\end{proof}
+
+\begin{lemma}\label{lem:forest}
+Put \(\gamma=(\alpha-1)/\alpha\in(0,1)\). There are constants \(C,c_0,c_1>0\) for which:
+\begin{enumerate}
+\item for every fixed \(d>0\) and all sufficiently large integers \(r\) (the threshold may depend on \(d\)),
+\begin{equation}\label{eq:tails}
+ \Pp(W_i>d b_r)\le C d^{-\gamma}/r,\qquad
+ \E\min(W_i,d b_r)\le C d^{1-\gamma} b_r/r;
+\end{equation}
+\item for every integer \(r\ge1\), \(\Pp(M_i>r)\le C/r\);
+\item for every sufficiently large integer \(r\),
+\begin{equation}\label{eq:lower}
+ \Pp(W_i^{(r)}\ge c_0 b_r)\ge c_1/r .
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Let \(H(z)=\E z^{|T_0|}\) for the total progeny \(|T_0|\) of an ordinary Galton--Watson tree. The branching equation \(H(z)=zf(H(z))\) and a.s. finiteness of the ordinary tree imply, for \(s(u)=1-H(e^{-u})\to0\),
+\begin{equation}\label{eq:H}
+ F(s(u))=(e^u-1)(1-s(u))\sim u\quad(u\downarrow0).
+\end{equation}
+The function \(F\) is differentiable and convex on \((0,1)\), with \(F'(s)=1-f'(1-s)\). Its derivative is nonnegative and monotone; convex difference quotients, regular variation of \(F\), and then letting the endpoint ratios tend to one give
+\[
+ F'(s)\sim\alpha F(s)/s.
+\]
+By \eqref{eq:H} and monotone inversion, \(s(u)\) is regularly varying at zero of index \(1/\alpha\). The probability generating function of \(B_i\) is \(f'(z)\). Thus the off-spine volume has Laplace transform
+\begin{equation}\label{eq:lap}
+ \Phi(u):=\E[1-e^{-uW_i}]=1-f'(H(e^{-u}))=F'(s(u)) .
+\end{equation}
+In particular \(\Phi\) is regularly varying at zero of index \(\gamma\). Since \(u_r:=b_r^{-1}=q_r/r\) and \eqref{eq:slack} gives \(F(q_r)\sim u_r/(\alpha-1)\), we obtain
+\[
+ \frac{s(u_r)}{q_r}\longrightarrow(\alpha-1)^{1/\alpha},
+ \qquad
+ r\Phi(u_r)\longrightarrow\frac{\alpha}{\alpha-1}(\alpha-1)^{\gamma}>0 .
+\]
+For every fixed \(d>0\), consequently \(\Phi(1/(d b_r))=O(d^{-\gamma}/r)\) with a common implied constant for \(r\) sufficiently large depending on \(d\). The inequality
+\[
+ (1-e^{-1})\min(1,x)\le1-e^{-x}\quad(x\ge0)
+\]
+now gives both assertions of \eqref{eq:tails}, including the crucial truncated first moment, without requiring the mean of \(W_i\) to exist.
+
+For a child at distance one from \(v_i\), the side tree reaches distance \(r+1\) from \(v_i\) precisely when its ordinary generation \(r\) survives. Hence \(\Pp(M_i>r)=1-f'(1-q_r)=F'(q_r)\). By \eqref{eq:slack} this is asymptotic to \(\alpha/((\alpha-1)r)\), giving the second assertion.
+
+For the lower bound, let \(A_m=\sum_{j=0}^m Z_j\) under the ordinary branching law and put \(x_m(u)=1-\E e^{-u A_m}\). Starting from \(x_0=1-e^{-u}\), the exact recursion is
+\[
+ x_{m+1}-x_m=(1-e^{-u})(1-x_m)-e^{-u}F(x_m).
+\]
+For \(u=u_r=1/b_r\), choose a constant \(0<\eta<1/4\) so small that \(F(\eta q_r)\le u_r/8\) for all large \(r\), possible by \eqref{eq:slack} and regular variation. Whenever \(x_m\le\eta q_r\), the increments are at least \(u_r/3\) for all large \(r\). The \(x_m\) are nondecreasing in \(m\) because the volumes \(A_m\) are nondecreasing. If \(x_{r-1}<\eta q_r\), all preceding increments have this lower bound, contradicting \((r-1)u_r/3>\eta q_r\) for large \(r\). Thus \(x_{r-1}\ge\eta q_r\). Applying the side-count transform at this truncated volume gives
+\[
+ \E(1-e^{-W_i^{(r)}/b_r})=F'(x_{r-1}(u_r))\ge F'(\eta q_r)\ge c/r
+\]
+for some constant \(c>0\); the last step follows from \eqref{eq:slack}. If we split the expectation according to \(W_i^{(r)}<d b_r\) or \(W_i^{(r)}\ge d b_r\), the first part is at most \(\E\min(W_i,d b_r)/b_r\), since \(W_i^{(r)}\le W_i\). The second is at most its event probability. Use \eqref{eq:tails} with a fixed sufficiently small \(d>0\) to make the first part at most \(c/(2r)\). This proves \eqref{eq:lower}. Notice that neither a second nor a third offspring moment enters this lower bound.
+\end{proof}
+
+For later use, fix \(c>0\) and let
+\[
+ r_j=2^{2^j},\qquad L_j=\lceil(c+4)r_j\rceil.
+\]
+The fresh blocks of indices \([L_{j-1},L_j)\) are disjoint (start at \(j=2\)). For almost every tree,
+\begin{equation}\label{eq:old}
+ \sum_{i<L_{j-1}}W_i=o(b_{r_j}),\quad
+ \max_{i<L_{j-1}}M_i=o(r_j),\quad L_{j-1}=o(r_j).
+\end{equation}
+Indeed for any fixed \(d>0\) the chance that a prefix of \(l\) sites has volume exceeding \(d b_r\) is at most
+\[
+ (1-e^{-1})^{-1}\E\left(1-e^{-\sum_{i<l}W_i/(d b_r)}\right)
+ \le (1-e^{-1})^{-1} l\Phi(1/(d b_r))\le C_d l/r
+\]
+for all large \(r\), by \eqref{eq:lap}; the height probability has the same bound by a union bound. The ratios \(L_{j-1}/r_j\) are summable, and the first Borel--Cantelli lemma and a countable sequence of positive \(d\) tending to zero yield \eqref{eq:old}. Any events formed only from the fresh marked forests at scale \(j\), with probabilities bounded below by a positive constant for all large \(j\), occur infinitely often almost surely by independence and the second Borel--Cantelli lemma. We will use this for fixed choices of finitely or countably many auxiliary parameters.
+
+\section{Electrical calculation at a geometric time}
+Fix a locally finite rooted infinite tree with a unique spine as above and finite side trees. Write \(d_x\) for the graph degree. For \(0<p<1\), let \(G\) be independent geometric with \(\Pp(G=n)=p(1-p)^n\) for \(n\ge0\). Define the voltage
+\begin{equation}\label{eq:voltage}
+ U(x)=\frac1{d_x}\sum_{n\ge0}(1-p)^n\Ptree(X_n=x)
+      =\frac1{d_o}\sum_{n\ge0}(1-p)^n P_x^T(X_n=o).
+\end{equation}
+The equality is reversibility. A first hitting decomposition in the second formula shows \(0\le U(x)\le U(o)\); all values are finite. Summing the forward resolvent equations gives
+\begin{equation}\label{eq:res}
+ P_o^T(X_G=x)=p d_x U(x),\qquad
+ d_x U(x)-(1-p)\sum_{y\sim x}U(y)=\ind_{\{o\}}(x).
+\end{equation}
+Interpret the latter as injection of unit current at the root, with conductance \(1-p\) on every original edge and a conductance \(p d_x\) from \(x\) to a grounded cemetery vertex.
+
+\begin{lemma}\label{lem:voltage}
+For any finite nonempty set \(A\) within distance \(R\) of \(o\),
+\begin{equation}\label{eq:flow}
+ U(o)\le \frac R{1-p}+\frac1{p\sum_{x\in A}d_x}.
+\end{equation}
+If \(D_k\) is the downstream component of the spine edge from \(v_{k-1}\) to \(v_k\), for any \(k\ge1\),
+\begin{equation}\label{eq:down}
+ P_o^T(X_G\in D_k)=(1-p)(U(v_{k-1})-U(v_k))
+ \le\frac{(1-p)U(o)}k .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Send a trial unit flow from \(o\) to the ground along the unique paths to \(x\in A\), and then via the ground edge at \(x\), allocating path fraction \(d_x/\sum_{y\in A}d_y\). The original-edge flows point outward and lie in \([0,1]\); thus the sum of their squares is at most their sum, which equals the weighted mean path length and is at most \(R\). The ground-edge energy is exactly \(1/(p\sum d_x)\). For rigor on the infinite tree, additionally kill upon exiting a finite ball containing \(A\). On this finite network the root voltage equals the minimum unit-flow energy by the finite Thomson principle (or Cauchy--Schwarz using Kirchhoff's equation for its actual voltage). The displayed trial flow is admissible, with unchanged costs. The finite killed Green series increases to \eqref{eq:voltage} as balls exhaust the tree, by monotone convergence. This proves \eqref{eq:flow} without a boundary condition at infinity.
+
+For \eqref{eq:down}, each finite walk path from \(o\) has net crossings of the edge toward \(v_k\) equal to the indicator that its endpoint lies in \(D_k\). The expected number of traversals of an ordered edge \(x\to y\) up to \(G\) is
+\[
+ \sum_{n\ge0}\Pp(G>n)\frac{\Ptree(X_n=x)}{d_x}=(1-p)U(x).
+\]
+Both expected directed counts are finite. Taking their difference proves the equality in \eqref{eq:down}. The domains \(D_k\) are nested, so these probabilities decrease in \(k\). Telescoping gives \(kP_o^T(X_G\in D_k)\le(1-p)(U(o)-U(v_k))\), proving the bound.
+\end{proof}
+
+Hereafter set \(p=p_r=1/(1+t_r)\). Thus \(\E G_r=t_r=rb_r\). Write \(B(cr)=\{x:h(x)\le cr\}\).
+
+\section{Independent fast blocks}
+Fix \(c>0\) and \(\epsilon>0\), and work at a fresh block at scale \(r=r_j\) as in \eqref{eq:old}. We construct within the block an event of probability at least a positive constant depending on \(c,\epsilon\), uniformly for all sufficiently large \(j\).
+
+In the fresh inner indices \(L_{j-1}\le i\le\lfloor cr\rfloor\), require \(\sum W_i\le\epsilon b_r\). There are at most \(C_c r\) such indices. By \eqref{eq:tails} for a fixed \(d>0\), the product event \(W_i\le d b_r\) at all these sites has probability bounded below by a positive constant: at each site the probability is at least \(1-C d^{-\gamma}/r\), and the sites are independent. Under this product event the variables at the sites remain independent, and for all large \(r\) their conditional expectations are at most \(2Cd^{1-\gamma}b_r/r\), by \eqref{eq:tails} and the per-site conditioning probability. Choose \(d\) sufficiently small that the total conditional expectation is at most \(\epsilon b_r/2\); Markov's inequality then gives conditional success probability at least \(1/2\).
+
+Independently require that at least one site between \(\lceil(c+1)r\rceil\) and \(\lfloor(c+2)r\rfloor\) have \(W_i^{(r)}\ge c_0 b_r\). This event has a uniformly positive probability by \eqref{eq:lower}, since there are at least \(r/2\) independent sites. All the vertices used in the successful truncated forest lie at distance at most \((c+3)r+1\) from the root, with total degree at least their count \(c_0 b_r\). Equation \eqref{eq:flow} gives \(U(o)\le C_c r\), independently of \(\epsilon\).
+
+The two events depend on disjoint fresh sites contained in the block, so their conjunction has uniformly positive probability. It occurs infinitely often almost surely. For all sufficiently late successes the old prefix \eqref{eq:old} contributes at most \(\epsilon b_r\) additional vertices. The entire ball \(B(cr)\) is contained in the prefix tree of spine indices through \(\lfloor cr\rfloor\) and their full finite bushes. This prefix tree has just one outgoing edge to the infinite tree, so its full degree sum is twice its number of vertices minus one, irrespective of high vertex degrees. The spine itself contributes only \(O_c(r)=o(b_r)\) vertices. Therefore along the successful scales,
+\[
+ \sum_{x\in B(cr)}d_x\le C\epsilon b_r,\qquad U(o)\le C_c r.
+\]
+Using \eqref{eq:res} and \(U(x)\le U(o)\) yields
+\[
+ P_o^T(X_{G_r}\in B(cr))\le p_r U(o)\sum_{x\in B(cr)}d_x\le C'_c\epsilon .
+\]
+Let \(\epsilon\downarrow0\) through a countable sequence to obtain the liminf in \eqref{eq:osc}.
+
+\section{Independent slow blocks}
+Fix \(c>0\) and now a small \(\delta>0\), with \(\delta<c/4\). Again take a fresh scale \(r=r_j\), and put \(k=\lfloor cr/2\rfloor\), \(l=\lfloor\delta r\rfloor\). Impose \(M_i\le k\) at every fresh site \(i<k\). This product event has probability bounded below by a positive constant for all sufficiently large \(r\), since the per-site failure probability is at most \(C/k\) by Lemma~\ref{lem:forest}. When this no-tall condition holds also at the old-prefix sites, each vertex outside the downstream component \(D_k\) has height at most \((k-1)+k\le cr\).
+
+At a fresh site of index \(i\le l\), call the site good if \(M_i\le k\) and \(W_i^{(l)}\ge c_0 b_l\). By \eqref{eq:lower} and the no-tall failure estimate, its probability is at least
+\[
+ c_1/l-C/k\ge c_2/(\delta r)
+\]
+for all large \(r\) and some \(c_2>0\), provided \(\delta\) is chosen sufficiently small depending on \(c\) and the offspring law. This subtraction is crucial: it makes no independence assumption about size and height at the same spinal site.
+
+By Lemma~\ref{lem:scales} we have \(b_l\ge\tfrac12\delta^\nu b_r\) for all sufficiently large \(r\) at fixed \(\delta\). Choose the fixed integer \(J=\lceil2/(c_0\delta^{\nu+1})\rceil\). Divide the initial fresh interval \([L_{j-1},l]\) into \(J\) groups of lengths as equal as possible, each of size at least \(\delta r/(2J)\) for all large \(j\). Conditional on the product no-tall constraint at all fresh sites \(i<k\), the marked forests remain independent over sites. At each of the initial sites the conditional good probability is at least its unconditional lower bound (the good event implies that site's no-tall event). Therefore each group has conditional chance at least \(1-\exp(-c_2/(2J))\) of a good site. The groups are conditionally independent. Requiring all groups to succeed together with the product no-tall constraint has positive probability bounded below uniformly at large scales, depending on \(c,\delta\). It concerns only fresh sites and occurs infinitely often almost surely.
+
+By \eqref{eq:old}, at all sufficiently late successful scales the old-prefix sites also obey the no-tall condition. Choose one successful forest from each group, truncated at distance \(l\) from its spine vertex. These forests are genealogically disjoint; their union \(A\) has at least \(Jc_0 b_l\ge b_r/\delta\) vertices, all at distance at most \(2l\le2\delta r\) from \(o\). Their degree sum is at least their number. Consequently \eqref{eq:flow} gives
+\[
+ U(o)\le\frac{2\delta r}{1-p_r}+\frac{\delta}{p_r b_r}\le C\delta r
+\]
+for all sufficiently large \(r\). All vertices outside \(B(cr)\) are downstream of \(v_k\), so by \eqref{eq:down},
+\[
+ P_o^T(X_{G_r}\notin B(cr))\le P_o^T(X_{G_r}\in D_k)
+ \le \frac{(1-p_r)U(o)}{k}\le C'\delta/c.
+\]
+Let \(\delta\downarrow0\) through a countable sequence of allowed values. This proves the limsup in \eqref{eq:osc}. The two block constructions give a common full-probability tree event for every rational \(c>0\); monotonicity of the ball probabilities extends the liminf and limsup to all real \(c>0\).
+
+\section{Deterministic-time subsequences and natural scales}
+Fix a tree in the event just established. Let \(I_r=[\lceil t_r\rceil,\lfloor2t_r\rfloor]\cap\N\). The geometric law gives
+\[
+ \Pp(G_r\in I_r)\longrightarrow e^{-1}-e^{-2}>0.
+\]
+In particular these masses are bounded below by a constant \(c_*>0\) for all sufficiently large \(r\). By Lemma~\ref{lem:scales}, for \(n\in I_r\) and large \(r\), \(r\le a(n)\le C_*r\).
+
+For each fixed \(M>0\) and \(\epsilon>0\), take arbitrarily large \(r\) from \eqref{eq:osc} with
+\(P_o^T(h(X_{G_r})\le C_* M r)<c_*\epsilon\).
+The mixture over integer times in \(I_r\) then contains at least one \(n\) with \(P_o^T(h(X_n)\le C_*M r)<\epsilon\). This follows simply because otherwise the mixture mass of these times alone is at least \(c_*\epsilon\). Using \(a(n)\le C_* r\) shows \(P_o^T(h(X_n)/a(n)\le M)<\epsilon\). Select increasing such times with \(M=j\), \(\epsilon=1/j\).
+
+For the other sequence, take arbitrarily large \(r\) with \(P_o^T(h(X_{G_r})>r/j)<c_*/j\). Some \(n\in I_r\) has \(P_o^T(h(X_n)>r/j)<1/j\). As \(a(n)\ge r\), it follows that \(P_o^T(h(X_n)/a(n)>1/j)<1/j\). Again take increasing times. These time selections depend on the fixed tree, but not on the subsequent walk or its extra randomness. This verifies Theorem~\ref{thm:main} in ordinary discrete time; the geometric time was an auxiliary variable only.
+
+For Corollary~\ref{cor:finite}, finite positive variance gives \(F(s)\sim\sigma^2s^2/2\). Equations \eqref{eq:slack} and the inverse definition imply \(t_r\sim(\sigma^2/2)r^3\) and \(a(n)\sim(2/\sigma^2)^{1/3}n^{1/3}\). Under the other tail assumption write
+\[
+ F(s)=s\sum_{m\ge0}\Pp(\xi>m)(1-(1-s)^m).
+\]
+This follows by summing the tail representation for \(1-f(1-s)\) and using \(\E\xi=1\). For \(\Pp(\xi>m)\sim C m^{-\alpha}\), the scaled sum gives \(F(s)\sim C_\alpha s^\alpha\) for some \(C_\alpha>0\): the integrable limiting kernel in the corresponding Riemann sum is \(x^{-\alpha}(1-e^{-x})\), bounded near zero by \(x^{1-\alpha}\) and at infinity by \(x^{-\alpha}\). Splitting the sum into \(sm\) small, bounded away from zero and infinity, and large proves convergence to its integral times \(C\). Now \eqref{eq:slack} gives \(t_r\) asymptotic to a positive constant times \(r^{(2\alpha-1)/(\alpha-1)}\). The two constant-factor equivalent height normalizations in the corollary preserve both extremes. In general stable domains the slowly varying factor in \(a(n)\) should not be discarded.
+
+\begin{remark}
+A fixed laziness parameter in \([0,1)\) would multiply the ordinary-edge conductance and traversal intensity by the probability of moving, without changing the kill conductance \(p d_x\). The same proof gives the identical two extremes at the same scales with changed constants. We have proved the nonlazy walk of the original question. We make no claim about a different tree sampled at each time, universal deterministic subsequences common to all fixed trees, a tree-dependent alternative normalizing scale, or the Euclidean-lattice percolation IIC.
+\end{remark}
+
+\section*{Research disclosure}
+AI tools contributed substantially to the research, development of the proof (including the stable-domain extension), verification of arguments and references, and preparation of this manuscript. The mathematical argument is presented for independent examination under the author's responsibility. It has not been submitted or externally peer-reviewed, and is not a formalized Lean proof.
+
+\begin{thebibliography}{99}
+\bibitem{BK} M. T. Barlow and T. Kumagai, Random walk on the incipient infinite cluster on trees, Illinois J. Math. \textbf{50} (2006), 33--65. \href{https://arxiv.org/abs/math/0503118}{arXiv:math/0503118}.
+
+\bibitem{BGT} N. H. Bingham, C. M. Goldie and J. L. Teugels, \emph{Regular Variation}, Encyclopedia of Mathematics and its Applications \textbf{27}, Cambridge University Press, 1987.
+
+\bibitem{CK} D. A. Croydon and T. Kumagai, Random walks on Galton--Watson trees with infinite variance offspring distribution conditioned to survive, Electron. J. Probab. \textbf{13} (2008), 1419--1441. \href{https://arxiv.org/abs/1210.6193}{arXiv:1210.6193}.
+
+\bibitem{Grimmett} G. R. Grimmett, Harry Kesten's work in probability theory, Probab. Theory Related Fields (2021 online). \href{https://doi.org/10.1007/s00440-021-01046-4}{doi:10.1007/s00440-021-01046-4}.
+
+\bibitem{Kesten} H. Kesten, Subdiffusive behavior of random walk on a random cluster, Ann. Inst. H. Poincar\'e Probab. Statist. \textbf{22} (1986), 425--487. \url{https://www.numdam.org/item/AIHPB_1986__22_4_425_0/}.
+
+\bibitem{Slack} R. S. Slack, A branching process with mean one and possibly infinite variance, Z. Wahrscheinlichkeitstheorie verw. Gebiete \textbf{9} (1968), 139--145.
+\end{thebibliography}
+\end{document}

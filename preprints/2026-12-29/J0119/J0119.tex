@@ -1,0 +1,298 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.10in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Fcal}{\mathcal F}
+\newcommand{\Ecal}{\mathcal E}
+\title[Arithmetic bounds for Bernoulli equivalence classes]{Arithmetic bounds and effective tests for equivalence classes of Bernoulli product measures}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 29, 2026}
+\subjclass[2020]{28A12, 37B05, 11D72, 13F20}
+\keywords{Cantor space, Bernoulli measures, unit equations, partition polynomials, homeomorphism, effective equivalence}
+\hypersetup{pdftitle={Arithmetic bounds and effective tests for equivalence classes of Bernoulli product measures},pdfauthor={Zhen Wang}}
+\begin{document}
+\begin{abstract}
+We obtain quantitative finiteness of equivalence classes of Bernoulli product measures on arbitrary fixed finite alphabets, including transcendental weights, and more generally bounds on possible coordinate vectors of nonstationary products homeomorphic to a fixed measure with a unit-valued clopen basis. The proof makes each target coordinate weight a unit in a fixed finitely generated real ring and applies the nondegenerate unit-equation theorem. In contrast, mutual continuous-image classes can be infinite already on three symbols. For binary Bernoulli measures we give a rank bound for the size of the larger mutual-image class and an exact effective enumeration algorithm for algebraic parameters, using endpoint principal ideals and first-order congruences. We provide an explicit proof of the corresponding equivalence tests by integer Bernstein approximation and a Chinese remainder back-and-forth. We credit Yingst's prior solution of binary homeomorphism classification and the 2026 public unit-equation resolution of the binary finiteness questions; neither bare result is a novelty claim here.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}
+For a positive probability vector \(p=(p_1,\ldots,p_m)\), \(m\ge2\), write \(\mu_p\) for the iid Bernoulli measure on \(\{1,\ldots,m\}^{\N}\) with letter weights \(p_i\). Two measures are homeomorphic if a homeomorphism of their underlying Cantor spaces carries one to the other. They are mutually reducible if each is the image of the other by some continuous map, with no invertibility required. No shift-equivariance or metric control is imposed. Write \(\mu_r\) for the binary measure on \(\{0,1\}^{\N}\) giving letter 1 probability \(r\in[0,1]\), and
+\[
+ \begin{split}
+ E(r)&=\{s\in[0,1]:\mu_s\text{ is homeomorphic to }\mu_r\},\\
+ F(r)&=\{s\in[0,1]:\mu_s,\mu_r\text{ are mutually reducible}\}.
+ \end{split}
+\]
+Thus \(E(r)\subset F(r)\). Mauldin's 1990 Problem~1.8 \cite[p.~621, global problem 1067]{Mauldin} asked for finiteness of \(E(r)\) for every \(r\). Rational and transcendental cases were old, as recorded there. The general binary homeomorphism classification was subsequently solved by Yingst \cite{Yingst}; the issue of finiteness was still recorded as Question~5 of Mauldin--Yingst \cite{MY}. Austin \cite{Austin} showed that mutual reducibility is strictly weaker than homeomorphism. In December 2026, Wiman and MacIver's \emph{Topology by Example} project publicly reduced binary finiteness of both \(F(r)\) and \(E(r)\) to the two-term unit equation and subsequently supplied unconditional formal proof endpoints \cite{TBE1,TBE2}. We take account of those public results, including their December 10 reduction and December 26 completion. We do not claim to be the first to prove binary finiteness, nor to give the first general binary homeomorphism criterion.
+
+The first result concerns any positive real weights, without algebraicity or refinability.
+\begin{theorem}\label{thm:many}
+Let \(p=(p_1,\ldots,p_m)\) be a positive probability vector, and set
+\[
+ R=\Z[p_1,\ldots,p_m],\qquad A=R[(p_1\cdots p_m)^{-1}],\qquad
+ \rho=\rank A^\times .
+\]
+For every fixed \(n\ge2\), the number of ordered positive probability vectors \(q=(q_1,\ldots,q_n)\) such that \(\mu_q\) is homeomorphic to \(\mu_p\) is at most
+\begin{equation}\label{eq:boundmany}
+ \exp\big((6n)^{3n}(n\rho+1)\big).
+\end{equation}
+Here \(\rho\) is finite. In fact such a \(q\) satisfies
+\[
+ R=\Z[q_1,\ldots,q_n],\qquad A=R[(q_1\cdots q_n)^{-1}] .
+\]
+The same bound holds for the number of possible ordered \(n\)-letter coordinate vectors in \emph{nonstationary} product measures homeomorphic to \(\mu_p\).
+\end{theorem}
+
+This extends the binary homeomorphism-finiteness scope to arbitrary finite alphabets, possibly different sizes, and fully arbitrary real parameters. The last statement is a restriction on each coordinate vector, not finiteness of all sequences of such vectors. We will in fact prove the result for any Cantor probability measure whose clopen values lie in a finitely generated real domain with a clopen basis of unit masses. The fixed-size qualification is essential: grouping consecutive blocks of length \(k\) gives a homeomorphic Bernoulli measure on the alphabet of words of length \(k\), for every \(k\).
+
+For binary equivalence, let \(R_r=\Z[r]\) as an actual subring of \(\R\). If \(r\) is algebraic and \(K=\Q(r)\), denote by
+\[
+ I_r=\{\sigma:K\hookrightarrow\R:0<\sigma(r)<1\}
+\]
+its set of interior real embeddings. We prove the following quantitative and effective version.
+\begin{theorem}\label{thm:binary}
+Let \(r\in(0,1)\) be real algebraic and \(d=[\Q(r):\Q]\). Write \(\kappa=\rank R_r^\times\). Then \(F(r)\), and hence \(E(r)\), has at most
+\begin{equation}\label{eq:binarybound}
+ 2^{16\kappa+17}
+\end{equation}
+elements. More explicitly, \(\kappa\le r_1+r_2-1+|S_-|\), where \(r_1,r_2\) count the real places and pairs of complex places of \(\Q(r)\), and \(S_-\) is the set of finite primes at which \(r\) has negative valuation. In particular, if \(r\) is an algebraic integer, \(|F(r)|\le2^{16d+1}\). No numerator-prime or height dependence is necessary in that bound.
+
+For each algebraic input \(r\in[0,1]\), both \(F(r)\) and \(E(r)\) are effectively computable finite lists with exact algebraic arithmetic.
+\end{theorem}
+
+The algorithm is based on a concrete pair criterion. We include a self-contained derivation rather than rely on the earlier binary classification as a black box. The bare homeomorphism classification has priority in \cite{Yingst}; the exact presentation below is used to supply explicit effectiveness and the principal-ideal bound. We make no claim that every condition in this presentation is historically new.
+
+\begin{theorem}\label{thm:criterion}
+For algebraic \(r,s\in(0,1)\), membership \(s\in F(r)\) holds if and only if \(R_r=R_s=R\), \(K=\Q(r)=\Q(s)\) has \(I_r=I_s\), and, after possibly replacing \(s\) by \(1-s\),
+\begin{equation}\label{eq:ideals}
+ rR=sR,\qquad (1-r)R=(1-s)R .
+\end{equation}
+For \(s\in E(r)\), the necessary and sufficient conditions are the same with an orientation of \(s\) also satisfying
+\begin{equation}\label{eq:jets}
+ s-r\in r^2R\cap(1-r)^2R .
+\end{equation}
+At a unit endpoint (for example if \(r\in R^\times\)) its congruence in \eqref{eq:jets} is vacuous. At endpoints \(r=0,1\) both classes are \(\{0,1\}\); if \(r\) is transcendental they are \(\{r,1-r\}\).
+\end{theorem}
+
+The criteria apply to actual subrings and actual field embeddings, not abstract isomorphisms. We also give a one-way criterion on exact algebraic inputs. Our final result distinguishes the binary mutual-reduction phenomenon from the many-letter setting.
+\begin{proposition}\label{prop:contrast}
+For each fixed \(n\ge3\) there is an infinite collection of pairwise distinct positive \(n\)-letter probability vectors, all of whose Bernoulli measures are mutually reducible. Thus the binary mutual-image finiteness theorem does not extend to even three letters.
+\end{proposition}
+
+\section{Unit-valued clopen bases and arbitrary alphabets}
+We first prove Theorem~\ref{thm:many} in a more flexible form. Suppose \((X,\mu)\) is a Cantor probability space, \(A\subset\R\) is a finitely generated subring, all clopen masses of \(\mu\) lie in \(A\), and there is a basis of nonempty clopen sets whose masses lie in \(A^\times\). Let \(h\) be a measure-preserving homeomorphism from \((X,\mu)\) to a product of positive finite-alphabet probability spaces, not necessarily identically distributed. Each coordinate weight is a clopen mass in the target and hence lies in \(A\).
+
+Fix a coordinate and its specified-letter cylinder \(B\), of mass \(q>0\). Its preimage contains a member \(C\) of the unit-mass basis. Since \(h(C)\) is clopen inside \(B\), it is a finite disjoint union of cylinders on a common finite coordinate set that includes the specified coordinate. By independence, its measure equals \(q b\) for some \(b\in A\): \(b\) is a finite sum of products of the other coordinate weights. But \(q b=\mu(C)\in A^\times\). It follows that \(q\) is a unit, since \(b/\mu(C)\in A\) is its inverse. This argument uses the whole basis condition and is not a claim that every clopen of \(X\) itself has unit mass.
+
+A characteristic-zero domain finitely generated over \(\Z\) has finitely generated unit group, by Roquette's theorem (see \cite[Theorem~5.1.1]{EGbook}). Let \(\rho=\rank A^\times\). An \(n\)-letter coordinate vector \(q\) therefore belongs to \((A^\times)^n\), a subgroup of \((\operatorname{Frac}(A)^*)^n\) of rank \(n\rho\), and solves
+\[
+ q_1+\cdots+q_n=1.
+\]
+All coordinates are positive, so no nonempty proper subsum vanishes. The theorem of Evertse--Schlickewei--Schmidt \cite[Theorem~1.1]{ESS}, valid in characteristic zero (we may embed into an algebraic closure), bounds the number of these nondegenerate solutions by \eqref{eq:boundmany}. This proves the asserted coordinate restriction even for nonstationary products.
+
+For the Bernoulli measure \(\mu_p\), all cylinder masses are products of the \(p_i\) and each clopen has measure in \(R\). The additive group generated by the clopen masses is exactly \(R\): the cylinders provide every monomial, and each clopen is a finite sum of cylinder masses. The resulting ring invariant was already observed in \cite[Introduction and Section~4]{ADMY}. Passing to \(A=R[(\prod_i p_i)^{-1}]\) makes every source cylinder mass a unit, so the previous argument applies.
+
+A homeomorphism to another Bernoulli measure preserves the clopen values and hence their additive group \(R\). The unit argument shows that each \(q_j\in A^\times\), giving \(R[(\prod_j q_j)^{-1}]\subset A\); apply the same argument to the inverse homeomorphism to prove equality. This completes Theorem~\ref{thm:many}. No effective general many-term unit-equation enumeration is asserted.
+
+To prove Proposition~\ref{prop:contrast}, fix a binary probability \(0<r<1\). For any integer \(k\ge1\), use independent consecutive blocks of \(k+1\) bits from this binary Bernoulli measure to produce an output letter: choose letter 1 if the first bit is 1; choose letter 2 if the first is 0 and the other \(k\) bits are all 1; choose letter 3 otherwise. The output measure has vector
+\[
+ (r,(1-r)r^k,(1-r)(1-r^k)).
+\]
+The finite block code is continuous, and the coordinatewise map that gives output bit 1 only on letter 1 maps this three-letter product back to the original binary product. All three weights are positive and the vectors are pairwise distinct with \(k\). Composing through the binary product gives mutual reductions for all the vectors in this infinite list. For \(n>3\), split the third outcome into \(n-2\) fixed nonempty subevents using additional independent bits in the input block, preserving the first two output weights and the reverse map. This proves the proposition on every fixed \(n\ge3\).
+
+\section{Polynomial tools in the binary setting}
+For a binary clopen set \(C\), write \(P_C(t)\) for its measure polynomial, meaning that \(\mu_t(C)=P_C(t)\) for all \(0\le t\le1\). Indeed, expressing \(C\) as a union of cylinders of a common length \(n\) gives
+\begin{equation}\label{eq:bern}
+ P_C(t)=\sum_{j=0}^n a_j t^j(1-t)^{n-j},\quad
+ a_j\in\Z,\quad 0\le a_j\le\binom nj .
+\end{equation}
+Refining the cylinders multiplies the representation by \((t+(1-t))^k\). Conversely every coefficient list satisfying these bounds gives a clopen. Such polynomials are the partition polynomials of Austin and Dougherty--Mauldin--Yingst \cite{Austin,DMY}.
+
+A continuous map sending \(\mu_r\) to \(\mu_s\) yields \(s=P_C(r)\) for the preimage of the first-bit 1 cylinder. Conversely realize a partition polynomial as the acceptance event on a finite input block, and apply the same bit-output code on each of infinitely many disjoint blocks. Its output has iid Bernoulli law \(\mu_s\). This is the old binomial-reducibility criterion. For relative transfers we use the following form of the Bernstein argument, included for completeness.
+
+\begin{lemma}\label{lem:positive}
+An integer polynomial \(P\) strictly positive on \((0,1)\) has nonnegative integer coefficients in the unnormalized degree-\(N\) Bernstein basis \(t^j(1-t)^{N-j}\) for every sufficiently large \(N\). In particular, if \(P_C\) is a nonempty clopen polynomial and \(Q\in\Z[t]\) satisfies \(0<Q<P_C\) on \((0,1)\), then there exists a clopen \(D\subset C\) with \(P_D=Q\).
+\end{lemma}
+\begin{proof}
+Factor \(P=t^a(1-t)^b H\), where \(a,b\) are its vanishing orders at 0 and 1. Division by these monic-up-to-sign factors preserves integer coefficients. The remaining real polynomial \(H\) is strictly positive on the closed interval. If \(H(t)=\sum h_i t^i\), its normalized Bernstein coefficient at index \(j\) of degree \(N\) is \(\sum_i h_i(j)_i/(N)_i\), taking \((j)_i=0\) for \(j<i\). For each fixed \(i\), this differs uniformly in \(j\) from \((j/N)^i\) by \(O_i(N^{-1})\), by multiplying the fixed finite number of factors (or by considering \(j<i\) separately). Hence these coefficients converge uniformly to \(H(j/N)\) and are positive for all sufficiently large \(N\). The unnormalized coefficients are integers because the basis-change matrix between \(t^j(1-t)^{N-j}\) and monomials is triangular with diagonal entries one. Multiplication by \(t^a(1-t)^b\) shifts the indices; further degree elevation preserves nonnegativity. This proves the first assertion.
+
+Apply it to both \(Q\) and \(P_C-Q\), and choose a common depth at which both representations are nonnegative and \(C\) is a union of cylinders. Their coefficients sum, by uniqueness of degree-\(N\) coefficients, to the list for \(C\). Select within \(C\) the prescribed number of length-\(N\) cylinders of each type for \(Q\); the remaining cylinders give \(P_C-Q\). The partition-polynomial characterization (the case \(P_C=1\)) and relative realization are prior tools; cf. \cite[Theorem~5]{DMY} and \cite{MY}.
+\end{proof}
+
+\begin{lemma}\label{lem:approx}
+If \(g:[0,1]\to\R\) is continuous with integer endpoint values, for every \(\epsilon>0\) there is \(W\in\Z[t]\) with \(\|W-g\|_\infty<\epsilon\) and with \(W(0)=g(0)\), \(W(1)=g(1)\).
+\end{lemma}
+\begin{proof}
+The normalized Bernstein approximants converge uniformly to \(g\), by uniform continuity and the variance bound for the binomial distribution. Round each unnormalized coefficient \(\binom Nj g(j/N)\) to a nearest integer, keeping the endpoint coefficients exact. The additional error is at most
+\[
+ \frac12\sum_{j=1}^{N-1}t^j(1-t)^{N-j},
+\]
+which tends to zero uniformly. For \(t\le1/3\) the sum is at most \(2t(1-t)^{N-1}=O(1/N)\); for \(1/3\le t\le1/2\) it is bounded by \(N(2/3)^N\); use symmetry for the other half. The resulting polynomials have integer coefficients.
+\end{proof}
+
+\section{One-way reduction and endpoint ideals}
+Let \(r\in(0,1)\) be algebraic with primitive irreducible minimal polynomial \(m(t)\in\Z[t]\). In particular \(m(0)m(1)\ne0\). We prove the following finite test for an interior target.
+\begin{proposition}\label{prop:oneway}
+For \(0<s<1\), \(\mu_s\) is a continuous image of \(\mu_r\) if and only if:
+\begin{enumerate}
+\item \(s\in R_r\);
+\item for every real field embedding \(\sigma:\Q(r)\hookrightarrow\R\) with \(0<\sigma(r)<1\), we have \(0<\sigma(s)<1\);
+\item an integer representative \(p_0(r)=s\) satisfies
+\[
+ p_0(0)\equiv a\pmod{m(0)},\qquad
+ p_0(1)\equiv b\pmod{m(1)}
+\]
+for some \(a,b\in\{0,1\}\).
+\end{enumerate}
+The endpoints \(s=0,1\) are always continuous images.
+\end{proposition}
+\begin{proof}
+Necessity follows from a nonconstant partition polynomial: it has both strict interior bounds, and endpoint values 0 or 1. By Gauss's lemma all integer representatives differ by a multiple of the primitive \(m\) in \(\Z[t]\), so the congruences do not depend on the representative.
+
+For sufficiency, add \(m\) times an integer linear polynomial to \(p_0\), using its independently prescribed values at 0 and 1 to make the new endpoint values exactly \(a,b\). Adding \(m(t)t(1-t)L(t)\), where \(L\) is another integer linear polynomial, changes the endpoint derivatives independently by \(m(0)L(0)\) and \(-m(1)L(1)\). Choose these integers to point strictly into the interval \((0,1)\) at each endpoint. The resulting integer polynomial \(p_2\) is strictly between zero and one in small punctured endpoint neighborhoods. At each real root \(u\in(0,1)\) of \(m\) its value lies strictly in \((0,1)\) by the embedding condition. Choose a continuous function \(q\) equal to \(p_2\) in small neighborhoods of all these points (and of the endpoints), strictly between 0 and 1 on \((0,1)\). This can be done by convex interpolation with the constant \(1/2\) in regions already having the strict bounds. Then
+\[
+ g(t)=\frac{q(t)-p_2(t)}{m(t)t^2(1-t)^2}
+\]
+extends continuously by zero through the zeros of the denominator, with endpoint values zero. Lemma~\ref{lem:approx} gives integer polynomial approximants \(W\). For sufficiently good approximation, \(p=p_2+m t^2(1-t)^2 W\) retains both strict interior bounds: on a compact interior interval they have a positive uniform margin for \(q\); near the endpoints the margin is bounded below by a positive constant times distance to the endpoint owing to the strict derivative, while the error is at most \(\epsilon\|m\|_\infty t^2(1-t)^2\). This integer polynomial has \(p(r)=s\) and is a partition polynomial by Lemma~\ref{lem:positive}. The binomial reduction criterion completes the proof.
+\end{proof}
+
+Now assume \(r,s\in(0,1)\) are algebraic and mutually reducible, so integer partition polynomials \(p,q\) obey \(s=p(r)\), \(r=q(s)\). Then the actual rings agree and the interior embedding sets agree by the strict interior bounds of the two polynomials. In the common ring \(R\), if \(r\) is a nonunit and \(p(0)=0\), then \(s\in rR\). Necessarily \(q(0)=0\), since \(q(0)=1\) would imply \(1-r\in sR\subset rR\), contradicting \(rR\ne R\). Hence \(rR=sR\). If instead \(p(0)=1\), then \(1-s\in rR\), and \(q(1)\) must be zero by the same argument, giving \(rR=(1-s)R\). Apply this argument to the endpoint \(1-r\) when it is a nonunit, interchanging the letters and endpoint evaluations. Distinct nonunit endpoint ideals cannot be matched to the same ideal, because \(rR+(1-r)R=R\). The reverse argument ensures that every nonunit endpoint of \(s\) is similarly matched to a nonunit endpoint of \(r\). Match any unit endpoints, completing a two-element bijection of endpoint ideals. Thus \eqref{eq:ideals} holds after at most one reflection.
+
+Conversely assume the oriented ideal equalities, equal rings and equal interior embedding sets. Since \(s\in rR\), choose an integer polynomial \(e\) with \(s=r e(r)\). Subtracting \(t e(t)\) from any representative \(p_0(t)\) for \(s\) gives a multiple of \(m(t)\), proving \(p_0(0)\equiv0\pmod{m(0)}\). Similarly \(1-s\in(1-r)R\) gives \(p_0(1)\equiv1\pmod{m(1)}\). Proposition~\ref{prop:oneway} applies; reverse the roles for the converse reduction. Reflection of all bits is itself a measure-preserving homeomorphism between complementary parameters. We have proved the first part of Theorem~\ref{thm:criterion}.
+
+At a transcendental \(r\), mutual reduction gives \(q(p(r))=r\), so composition yields the polynomial identity \(q\circ p=t\). Both polynomials are linear and their endpoint values 0 or 1 force them to be \(t\) or \(1-t\). At endpoints the measure is a point mass; its continuous images among binary measures are exactly those at endpoints, and reflection interchanges them. These are the classical exceptional cases.
+
+\section{First-order congruences and a back-and-forth}
+We prove the second part of Theorem~\ref{thm:criterion}. Assume mutual reducibility and orient the parameters so that \eqref{eq:ideals} holds. Suppose first that there is a measure-preserving homeomorphism \(h\). If \(r\) is a nonunit, the following invariant associated with the ideal \(r^kR\) makes sense for each integer \(k\ge0\): a point \(x\) has a clopen neighborhood all of whose clopen subsets have measure in \(r^kR\). This is equivalent to \(x\) having at least \(k\) ones. The forward construction is the cylinder specifying \(k\) ones. Conversely, if a point has exactly \(j<k\) ones, every neighborhood contains a prefix cylinder specifying all \(j\) ones, with measure \(r^j(1-r)^b\). The latter is not in \(r^kR\), because cancellation of the nonzero \(r^j\) would give \((1-r)^b\in rR\), whereas its residue in the proper quotient \(R/rR\) is one. By \eqref{eq:ideals}, the invariant identifies the corresponding strata in both Cantor spaces, since powers of the two ideals coincide.
+
+Take a prefix cylinder specifying a single one and all other prefix bits zero. It contains exactly one point with one 1, and no point with zero ones. Its image is a finite union of common-length cylinders, with precisely one such cylinder specifying one 1 and none specifying zero ones. The corresponding measure is therefore \(s\) modulo \(s^2R\). The source cylinder has measure \(r\) modulo \(r^2R\), so \(s-r\in r^2R\). If \(r\) is a unit this condition is automatic. Interchange the roles of zeros and ones to obtain the other condition in \eqref{eq:jets}. This proves necessity.
+
+For sufficiency, the following splitting lemma preserves extra endpoint data, which allows iteration. For any nonzero clopen polynomial \(P\) write
+\[
+ \begin{aligned}
+ a(P)&=\ord_0P,& A(P)&=\lim_{t\downarrow0}P(t)/t^{a(P)},\\
+ b(P)&=\ord_1P,& B(P)&=\lim_{t\uparrow1}P(t)/(1-t)^{b(P)} .
+ \end{aligned}
+\]
+Its orders are nonnegative and leading coefficients are positive integers. This is evident from a representation \eqref{eq:bern} of a nonempty clopen, as the minimum-ones and minimum-zeros cylinder counts.
+
+\begin{lemma}\label{lem:split}
+Assume \eqref{eq:ideals}, \eqref{eq:jets}, equality of rings and of interior embedding sets. Suppose nonempty clopens on the two sides have the same measure and equal four endpoint data, with respective polynomials \(P_r,P_s\). For any splitting of the first clopen into two nonempty clopens with polynomials \(D,E\) (so \(D+E=P_r\)), there is a splitting of the second into nonempty clopens with matching measures and matching four endpoint data.
+\end{lemma}
+\begin{proof}
+Write \(d=D(r)\), \(e=E(r)\), so \(c=d+e=P_s(s)\). At endpoint zero let \(a_D=a(D)\), \(a_E=a(E)\), \(A_D=A(D)\), \(A_E=A(E)\), and set \(k=1+\max(a_D,a_E)\). The target polynomial \(Q\) for the piece of mass \(d\) is required to satisfy the exact polynomial residue
+\[
+ Q\equiv J_0\pmod{t^k},\quad
+ J_0=\begin{cases}
+ A_D t^{a_D}, &a_D>a_E,\\
+ P_s-A_E t^{a_E}, &a_D<a_E,\\
+ A_D t^{a_D}, &a_D=a_E .
+ \end{cases}
+\]
+These residues force both the order and leading coefficient of \(Q\) and of \(P_s-Q\) at zero: if the orders differ the smaller-order term is inherited from \(P_s\); if they agree their leading coefficients add to that of \(P_s\). Define the analogous residue \(J_1\) modulo \((1-t)^\ell\), where \(\ell=1+\max(b(D),b(E))\), using \(1-t\) and the leading coefficients \(B(D),B(E)\).
+
+By \eqref{eq:jets} and \eqref{eq:ideals}, for each integer \(j\ge1\)
+\[
+ r^j-s^j=(r-s)\sum_{i=0}^{j-1}r^i s^{j-1-i}\in s^{j+1}R.
+\]
+For \(j=0\) the difference is zero. It follows, by applying this to the leading term of \(D\) or \(E\) and reducing its higher terms, that \(d\equiv J_0(s)\pmod{s^k R}\), using \(d=c-e\) in the second case of \(J_0\). Similarly \(d\equiv J_1(s)\pmod{(1-s)^\ell R}\).
+
+The ideals \((t^k)\) and \(((1-t)^\ell)\) are comaximal in \(\Z[t]\): expand \((t+(1-t))^{k+\ell-1}=1\), where every summand is in one or the other ideal. Chinese remaindering gives an integer polynomial \(J\) matching both residues. By the same comaximality after evaluation at \(s\), the difference \(d-J(s)\) belongs to \(s^k(1-s)^\ell R\). Since \(R=\Z[s]\), choose an integer polynomial \(U\) for the quotient and set
+\[
+ Q_0=J+t^k(1-t)^\ell U .
+\]
+It has the desired mass at \(s\) and both exact residues.
+
+The two polynomials \(Q_0,P_s-Q_0\) have prescribed positive leading coefficients and thus are strictly positive near each endpoint on the interior. At every real root \(u\in(0,1)\) of the primitive minimal polynomial \(m_s\) of \(s\), the corresponding real embedding \(\sigma\) has \(0<\sigma(r)<1\) by the hypothesis. Consequently
+\[
+ Q_0(u)=\sigma(d)=D(\sigma(r))>0,\qquad
+ P_s(u)-Q_0(u)=\sigma(e)=E(\sigma(r))>0 .
+\]
+As before, choose a continuous interpolant \(Q_*\) equal to \(Q_0\) locally near the endpoints and all such roots, with \(0<Q_*<P_s\) on the interior, by interpolating with \(P_s/2\) where the strict bounds already hold. The function
+\[
+ G(t)=\frac{Q_*(t)-Q_0(t)}{m_s(t)t^k(1-t)^\ell}
+\]
+extends continuously with zero endpoint values. Approximate it uniformly by an integer polynomial \(W\) using Lemma~\ref{lem:approx}. For sufficiently accurate approximation the polynomial
+\[
+ Q=Q_0+m_st^k(1-t)^\ell W
+\]
+satisfies \(0<Q<P_s\): the positive function \(\min(Q_*,P_s-Q_*)/[t^k(1-t)^\ell]\) tends to infinity at the endpoints because both prescribed orders there are strictly less than \(k\), respectively \(\ell\), and it is positive continuous inside. Thus its infimum is positive, whereas the perturbation divided by this same denominator is bounded by \(\epsilon\|m_s\|_\infty\).
+
+This integer polynomial \(Q\) satisfies \(Q(s)=d\) and the exact two endpoint residues. Lemma~\ref{lem:positive} realizes it as a genuine clopen subset of the second cell, with the complement having polynomial \(P_s-Q\). Both pieces are nonempty and match all the required data.
+\end{proof}
+
+A finite splitting follows by repeated binary splitting. Its hypotheses are symmetric: for example \(r^2R=s^2R\) under \eqref{eq:ideals}, so the congruence is symmetric. Start with the two whole spaces as matched cells, both having polynomial 1. Maintain a pair of finite matched clopen partitions with equal measure and all four endpoint data for each paired cell. At odd steps refine the first partition by intersections with prefix cylinders of increasing lengths, and transfer those refinements to matched cells of the second partition by Lemma~\ref{lem:split}. At even steps do the reverse. Both meshes tend to zero. The matched nested cells define a homeomorphism by unique intersections; the inverse follows symmetrically. Equality of the measures on the matched partitions gives equality on every prefix-cylinder event, and thus on all Borel sets. This proves sufficiency of \eqref{eq:jets}.
+
+As a check, in Austin's earlier example \cite[Theorem~3.2]{Austin}, \(s=2r(1-r)\), \(r=3s(1-s)\) and \(12r^3-24r^2+18r-5=0\). In the common ring \(6(1-r)(1-s)=1\), so both complements are units. The displayed cubic is primitive irreducible (reverse it and apply Eisenstein at 3). Hence \(R/rR\cong\Z/5\Z\), and \(r\) is a nonunit. The only possible orientation is the one shown, for which \(s/r=2(1-r)\equiv2\pmod{rR}\) rather than 1. Thus \eqref{eq:jets} fails, as it must. This interprets, and does not claim novelty for, Austin's counterexample.
+
+\section{Quantitative bounds and effective computation}
+For oriented candidates in \(F(r)\) with algebraic \(r\in(0,1)\), Theorem~\ref{thm:criterion} gives
+\[
+ s/r\in R_r^\times,\qquad (1-s)/(1-r)\in R_r^\times.
+\]
+In the multiplicative group \((K^*)^2\) let \(\Gamma\) be generated by \(R_r^\times\times R_r^\times\) and \((r,1-r)\). It has rank at most \(2\kappa+1\), where \(\kappa=\rank R_r^\times\). Each oriented candidate gives a distinct solution of \(x+y=1\) in \(\Gamma\). The quantitative theorem of Beukers--Schlickewei \cite[Theorem~1.1]{BS} gives at most \(2^{8(2\kappa+2)}\) such solutions (their theorem even applies to the divisible hull of \(\Gamma\)). Undoing orientation contributes at most a factor of two, proving \eqref{eq:binarybound}.
+
+The ring \(R_r\) is contained in the ring of \(S_-\)-integers of \(K\), where the only finite primes allowed in denominators are the negative-valuation primes of \(r\). Its units are a subgroup of that ring's units, so Dirichlet's unit theorem in its \(S\)-integer form gives \(\kappa\le r_1+r_2-1+|S_-|\). For integral \(r\), \(S_-\) is empty and \(r_1+r_2-1\le d-1\). Inserting this in \eqref{eq:binarybound} proves the claimed degree-only bound.
+
+To enumerate the classes, take \(S\) consisting of all archimedean places of \(K\) and the finite primes at which \(r\) or \(1-r\) has nonzero valuation. The oriented ideal identities imply
+\[
+ s(1-s)R_r=r(1-r)R_r .
+\]
+This product identity is independent of orientation. Equality of nonzero principal ideals in an integral domain means the quotient of the generators is a unit. Since \(s,1-s\in R_r\subset\mathcal O_{K,S}\), and their product is a unit of \(\mathcal O_{K,S}\), both are \(S\)-units. This last reduction underlies the prior 2026 binary finiteness result \cite{TBE1,TBE2}; here we use it together with the explicit tests to produce an algorithm.
+
+The effective two-term \(S\)-unit theorem of number fields lists all solutions of \(x+y=1\) in \(\mathcal O_{K,S}^\times\); see, for example, \cite{AKMRVW} for a constructive treatment. Compute this finite list, discard entries outside \((0,1)\) under the given real embedding, and apply the exact tests of Theorem~\ref{thm:criterion}. For completeness we explain why every ring test is effective even for nonintegral \(r\).
+
+If \(w\in K\), express it as \(A(r)/D\), with \(A\in\Z[t]\), \(D\) a positive integer, using the rational field basis \(1,r,\ldots,r^{d-1}\). With the primitive minimal polynomial \(m_r\), Gauss's lemma shows
+\[
+ w\in\Z[r]\quad\Longleftrightarrow\quad
+ A\in (D,m_r)\subset\Z[t].
+\]
+No assumption that \(m_r\) is monic is needed. To decide the last condition reduce coefficients modulo \(D\), and decide whether \(A\) is a polynomial multiple of \(m_r\) in \((\Z/D)[t]\). Here is one elementary finite-state algorithm allowing zero divisors and degree drops. Scan the coefficients of an unknown quotient from constant term upward, retaining the last \(\deg m_r\) quotient coefficients modulo \(D\). At each step choose the next quotient coefficient and keep precisely those transitions satisfying the corresponding convolution identity for the required coefficient of \(A\). For indices exceeding \(\deg A\) the output coefficient must be zero, so the transitions are then homogeneous on a fixed finite state graph. A polynomial quotient exists exactly when a path matching the finite initial output can reach the all-zero memory state at a time after those outputs; zero quotient coefficients forever then extend the solution. Conversely a finite quotient matching the polynomial identity yields such a path after sufficiently many zero coefficients have been appended. This is finite graph reachability (the case \(D=1\) is immediate). Any witness quotient can be lifted coefficientwise to \(\Z[t]\) to recover a witness in the ideal \((D,m_r)\) and hence an integer representative of \(w\).
+
+Equality of rings is equivalent to the two mutual memberships of the generators in the respective rings, computed in the common number field, and every endpoint principal-ideal equality is equivalent to the two memberships of the ratios of its nonzero generators. Congruence \eqref{eq:jets} similarly reduces to membership of explicit ratios. Equality of the interior embedding sets is decided by exact algebraic real root isolation and sign comparisons. If the input to a one-way test is algebraic but not in \(K\), the first condition of Proposition~\ref{prop:oneway} fails; field membership and all remaining tests are effective by exact algebraic arithmetic. Endpoints are handled separately. Thus the enumeration terminates with exactly the desired binary classes. We make no complexity or running-time assertion, and do not claim a comparable general many-term effective enumeration for arbitrary real finite-alphabet vectors.
+
+\section*{Research disclosure}
+AI tools contributed substantially to the research, mathematical proofs, verification, and manuscript preparation. The proofs are presented for independent examination under the author's responsibility. Neither the old binary homeomorphism characterization nor the prior public binary finiteness resolution is claimed as a new result here. This manuscript has not been submitted or externally peer-reviewed and is not a Lean formalization.
+
+\begin{thebibliography}{99}
+\bibitem{ADMY} E. Akin, R. Dougherty, R. D. Mauldin and A. Yingst, Which Bernoulli measures are good measures?, Colloq. Math. \textbf{110} (2008), 243--291. \url{https://sites.math.unt.edu/~mauldin/papers/no142.pdf}.
+
+\bibitem{AKMRVW} A. Alvarado, A. Koutsianas, B. Malmskog, C. Rasmussen, C. Vincent and M. West, A robust implementation for solving the S-unit equation and several applications, \href{https://arxiv.org/abs/1903.00977}{arXiv:1903.00977}, version 5, 2020.
+
+\bibitem{Austin} T. Austin, A pair of non-homeomorphic product measures on the Cantor set, Math. Proc. Cambridge Philos. Soc. \textbf{142} (2007), \href{https://doi.org/10.1017/S0305004106009741}{doi:10.1017/S0305004106009741}. \href{https://arxiv.org/abs/math/0608553}{arXiv:math/0608553}.
+
+\bibitem{BS} F. Beukers and H. P. Schlickewei, The equation \(x+y=1\) in finitely generated groups, Acta Arith. \textbf{78} (1996), 189--199. \href{https://doi.org/10.4064/aa-78-2-189-199}{doi:10.4064/aa-78-2-189-199}.
+
+\bibitem{DMY} R. Dougherty, R. D. Mauldin and A. Yingst, On homeomorphic Bernoulli measures on the Cantor space, Trans. Amer. Math. Soc. \textbf{359} (2007). \href{https://doi.org/10.1090/S0002-9947-07-04352-8}{doi:10.1090/S0002-9947-07-04352-8}.
+
+\bibitem{EGbook} J.-H. Evertse and K. Gy\H{o}ry, \emph{Discriminant Equations in Diophantine Number Theory}, Cambridge University Press, 2016. Theorem~5.1.1 (Roquette's unit theorem).
+
+\bibitem{ESS} J.-H. Evertse, H. P. Schlickewei and W. M. Schmidt, Linear equations in variables which lie in a multiplicative group, Ann. of Math. \textbf{155} (2002), 807--836. \href{https://arxiv.org/abs/math/0409604}{arXiv:math/0409604}.
+
+\bibitem{Mauldin} R. D. Mauldin, Problems in topology arising from analysis, in J. van Mill and G. M. Reed (eds.), \emph{Open Problems in Topology}, North-Holland, 1990, Chapter~32, Problem~1.8, p.~621. \url{https://sites.math.unt.edu/~mauldin/papers/no78.pdf}.
+
+\bibitem{MY} R. D. Mauldin and A. Yingst, Homeomorphic Bernoulli trial measures and ergodic theory, in \emph{Ergodic Theory}, Contemp. Math., 2009, pp. 131 ff.; author manuscript dated September~4, 2007, Question~5.
+
+\bibitem{TBE1} L. Wiman and contributors, Research notes on Bernoulli mutual images (TBE-OP-1314/0569) via the unit equation, \emph{Topology by Example}, December~10, 2026. \href{https://github.com/DRMacIver/topology-by-example/commit/480ddc1f69cb0fb198713a031b93b67dfcd80c91}{Public commit 480ddc1}. AI-assisted.
+
+\bibitem{TBE2} D. R. MacIver, L. Wiman and contributors, Finite Bernoulli classes from the unit equation, \emph{Topology by Example}, December~26, 2026. \href{https://github.com/DRMacIver/topology-by-example/commit/439e37e09658b86d19607b5c5363d0ad5289e7c4}{Public commit 439e37e}, \href{https://topologybyexample.com/lean/OpenProblems/Resolved/BernoulliClasses.html}{formal proof module}. AI-assisted.
+
+\bibitem{Yingst} A. Q. Yingst, A characterization of homeomorphic Bernoulli trial measures, Trans. Amer. Math. Soc. \textbf{360} (2008), 1103--1131. \href{https://doi.org/10.1090/S0002-9947-07-04431-5}{doi:10.1090/S0002-9947-07-04431-5}; earlier dissertation, University of North Texas, 2006, \href{https://doi.org/10.12794/metadc5331}{doi:10.12794/metadc5331}.
+\end{thebibliography}
+
+\end{document}

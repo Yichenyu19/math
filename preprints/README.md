@@ -4,7 +4,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 
 本目录收录已在 Zenodo 公开、并同步至本仓库的数学预印本。每行链接到对应版本、论文及材料。它们尚未经过期刊同行评审；准确结论、证明依赖及 AI 使用说明请参阅各论文。论文数不等于已解决猜想数。
 
-**191 independent publication records / 191 条独立发表记录** (2026-12-30).
+**200 independent publication records / 200 条独立发表记录** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -45,6 +45,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0054 | Classification of convex Type II ancient plane curves under superlinear curvature flow | [10.5281/zenodo.25740474](https://doi.org/10.5281/zenodo.25740474) | [Paper and sources](2026-12-29/J0054/README.md) |
 | J0055 | A separation of Cohn's classes of simple rings by Laurent series | [10.5281/zenodo.25745501](https://doi.org/10.5281/zenodo.25745501) | [Paper and sources](2026-12-29/J0055/README.md) |
 | J0057 | Counterexamples to the conjectured planar cover-time constants in degrees three, four and six | [10.5281/zenodo.25740308](https://doi.org/10.5281/zenodo.25740308) | [Paper and sources](2026-12-29/J0057/README.md) |
+| J0061 | Strict dual logarithmic Brunn–Minkowski inequality and uniqueness from non-strict volume comparison | [10.5281/zenodo.25777179](https://doi.org/10.5281/zenodo.25777179) | [Paper and sources](2026-12-29/J0061/README.md) |
 | J0063 | Joint quenched rough invariance for balanced dynamic walks on nilpotent groups under a weighted spatial drift condition | [10.5281/zenodo.25746364](https://doi.org/10.5281/zenodo.25746364) | [Paper and sources](2026-12-29/J0063/README.md) |
 | J0065 | Finite global distance multiplicities in countable Euclidean partitions | [10.5281/zenodo.25739703](https://doi.org/10.5281/zenodo.25739703) | [Paper and sources](2026-12-29/J0065/README.md) |
 | J0066 | An integral test for the late covering of planar disks | [10.5281/zenodo.25745963](https://doi.org/10.5281/zenodo.25745963) | [Paper and sources](2026-12-29/J0066/README.md) |
@@ -66,8 +67,16 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0098 | A counterexample to the three-ball conjecture for the third Dirichlet eigenvalue | [10.5281/zenodo.25738159](https://doi.org/10.5281/zenodo.25738159) | [Paper and sources](2026-12-29/J0098/README.md) |
 | J0099 | Cyclic reversal and positivity of words in positive definite matrices | [10.5281/zenodo.25741627](https://doi.org/10.5281/zenodo.25741627) | [Paper and sources](2026-12-29/J0099/README.md) |
 | J0101 | Distal actions, uniform derivative growth, and invariant metrics for Kazhdan groups | [10.5281/zenodo.25745301](https://doi.org/10.5281/zenodo.25745301) | [Paper and sources](2026-12-29/J0101/README.md) |
+| J0105 | Eventual stability of nonisotrivial Lattès maps over global function fields | [10.5281/zenodo.25746683](https://doi.org/10.5281/zenodo.25746683) | [Paper and sources](2026-12-29/J0105/README.md) |
+| J0106 | Operator ideals with prescribed finite algebraic trace dimension | [10.5281/zenodo.25777099](https://doi.org/10.5281/zenodo.25777099) | [Paper and sources](2026-12-29/J0106/README.md) |
 | J0107 | Balanced shifting for almost embeddings and a crossing bound for the facet–ridge rank | [10.5281/zenodo.25745065](https://doi.org/10.5281/zenodo.25745065) | [Paper and sources](2026-12-29/J0107/README.md) |
+| J0110 | Collapse and escape of quenched one-time height laws on Kesten trees | [10.5281/zenodo.25777108](https://doi.org/10.5281/zenodo.25777108) | [Paper and sources](2026-12-29/J0110/README.md) |
 | J0115 | A counterexample to the Nazarov–Sodin maximization conjecture on the unit disk | [10.5281/zenodo.25744948](https://doi.org/10.5281/zenodo.25744948) | [Paper and sources](2026-12-29/J0115/README.md) |
+| J0116 | Fractional infinity eigenfunctions: weighted ridge classification, failure of maximal selection, and the least sign-changing eigenvalue | [10.5281/zenodo.25777112](https://doi.org/10.5281/zenodo.25777112) | [Paper and sources](2026-12-29/J0116/README.md) |
+| J0117 | Unbounded heights of principally polarized abelian threefolds over a fixed function field | [10.5281/zenodo.25777135](https://doi.org/10.5281/zenodo.25777135) | [Paper and sources](2026-12-29/J0117/README.md) |
+| J0119 | Arithmetic bounds and effective tests for equivalence classes of Bernoulli product measures | [10.5281/zenodo.25777174](https://doi.org/10.5281/zenodo.25777174) | [Paper and sources](2026-12-29/J0119/README.md) |
+| J0120 | The spectral alternative for nonnegative perturbations of polyharmonic and fractional operators | [10.5281/zenodo.25777141](https://doi.org/10.5281/zenodo.25777141) | [Paper and sources](2026-12-29/J0120/README.md) |
+| J0122 | Finiteness of radii in three-dimensional compact sphere packings and uniform radius-ratio bounds in all dimensions d≥3 | [10.5281/zenodo.25777168](https://doi.org/10.5281/zenodo.25777168) | [Paper and sources](2026-12-29/J0122/README.md) |
 | J0123 | Unbounded valuation combinations and the bounded cohomology of finite adelic groups | [10.5281/zenodo.25743594](https://doi.org/10.5281/zenodo.25743594) | [Paper and sources](2026-12-29/J0123/README.md) |
 | J0127 | A lower-regularity proof of Zawalski's affine-revolution theorem for convex bodies | [10.5281/zenodo.25743012](https://doi.org/10.5281/zenodo.25743012) | [Paper and sources](2026-12-29/J0127/README.md) |
 | J0144 | Isometric embeddings of commutative radical Banach algebras into metric-amenable radical algebras | [10.5281/zenodo.25744956](https://doi.org/10.5281/zenodo.25744956) | [Paper and sources](2026-12-29/J0144/README.md) |
