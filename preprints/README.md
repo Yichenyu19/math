@@ -4,7 +4,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 
 本目录收录已在 Zenodo 公开、并同步至本仓库的数学预印本。每行链接到对应版本、论文及材料。它们尚未经过期刊同行评审；准确结论、证明依赖及 AI 使用说明请参阅各论文。论文数不等于已解决猜想数。
 
-**218 independent publication records / 218 条独立发表记录** (2026-12-30).
+**224 independent publication records / 224 条独立发表记录** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -103,7 +103,13 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0157B | Isometries of the positive unit sphere of arbitrary C*-algebras | [10.5281/zenodo.25777447](https://doi.org/10.5281/zenodo.25777447) | [Paper and sources](2026-12-29/J0157B/README.md) |
 | J0158 | Two-sided universal hypercyclicity with singleton spectrum on reflexive Lebesgue spaces | [10.5281/zenodo.25741695](https://doi.org/10.5281/zenodo.25741695) | [Paper and sources](2026-12-29/J0158/README.md) |
 | J0161 | The Ruelle operator theorem for Bowen potentials via semicontinuous envelopes | [10.5281/zenodo.25777456](https://doi.org/10.5281/zenodo.25777456) | [Paper and sources](2026-12-29/J0161/README.md) |
+| J0162 | Phase transition and giant-component emergence in degree-restricted random hypergraphs without bounded caps | [10.5281/zenodo.25777558](https://doi.org/10.5281/zenodo.25777558) | [Paper and sources](2026-12-29/J0162/README.md) |
+| J0163 | The supercritical second component of the degree-constrained uniform hypergraph process | [10.5281/zenodo.25777565](https://doi.org/10.5281/zenodo.25777565) | [Paper and sources](2026-12-29/J0163/README.md) |
+| J0164 | A Gaussian fluctuation theorem for the degree-restricted hypergraph process | [10.5281/zenodo.25777574](https://doi.org/10.5281/zenodo.25777574) | [Paper and sources](2026-12-29/J0164/README.md) |
 | J0165 | Asymptotic independence of Hamilton compatibility for random perfect matchings | [10.5281/zenodo.25777460](https://doi.org/10.5281/zenodo.25777460) | [Paper and sources](2026-12-29/J0165/README.md) |
+| J0167 | A smooth polynomial with contractible zero fiber and pairwise nonisomorphic nonzero fibers | [10.5281/zenodo.25777589](https://doi.org/10.5281/zenodo.25777589) | [Paper and sources](2026-12-29/J0167/README.md) |
+| J0168 | The Fibonacci associative hull and central localizations of its Lie envelopes in characteristic two | [10.5281/zenodo.25777596](https://doi.org/10.5281/zenodo.25777596) | [Paper and sources](2026-12-29/J0168/README.md) |
+| J0169 | Smooth affine-complete affine maximal nonparaboloids in every dimension at least ten | [10.5281/zenodo.25777600](https://doi.org/10.5281/zenodo.25777600) | [Paper and sources](2026-12-29/J0169/README.md) |
 | J0170 | Global convex intersection-body dynamics and fixed-frame polar limits | [10.5281/zenodo.25741552](https://doi.org/10.5281/zenodo.25741552) | [Paper and sources](2026-12-29/J0170/README.md) |
 | J0172 | Counterexamples to the stable Payne-Polya-Weinberger conjecture | [10.5281/zenodo.25741474](https://doi.org/10.5281/zenodo.25741474) | [Paper and sources](2026-12-29/J0172/README.md) |
 | J0180 | High-frequency conformal counterexamples to Osserman's entropy upper bound | [10.5281/zenodo.25740484](https://doi.org/10.5281/zenodo.25740484) | [Paper and sources](2026-12-29/J0180/README.md) |

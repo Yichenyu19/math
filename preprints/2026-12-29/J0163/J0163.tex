@@ -1,0 +1,215 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[margin=1.14in,letterpaper]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\numberwithin{equation}{section}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Ee}{\mathbb E}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\dd}{\,d}
+\DeclareMathOperator{\Poi}{Poi}
+\title[The second component of a degree-constrained process]{The supercritical second component of the degree-constrained uniform hypergraph process}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{05C80, 05C65, 60J80}
+\keywords{degree-constrained process, random hypergraph, phase transition, giant component, exponential tail}
+\date{December 30, 2026. Private manuscript.}
+\begin{document}
+\begin{abstract}
+In the random greedy $r$-uniform hypergraph process with prescribed bounded vertex degree caps, we prove that at every fixed strictly supercritical, preterminal edge density the second largest component has at most $C\log n$ vertices with high probability. The caps may differ and may be zero or one. This addresses the second-component question of Warnke and Wormald under their hypotheses. The proof compares finite components to loose trees, paying for each repeated endpoint by its enumeration cost and a factor $n^{-1}$. A generating-function estimate for the branching process of accepted edges supplies exponential decay of finite tree sizes. A short sprinkling interval merges macroscopic components; the enumeration controls intermediate sizes throughout the interval, so the conclusion also holds at the prescribed discrete step.
+\end{abstract}
+\maketitle
+\section{Statement and plan}
+Fix integers $r\geq2$, $\Delta\geq1$. At vertex $v\in[n]$ prescribe a deterministic cap $d_v\in\{0,\ldots,\Delta\}$. Assume $p_d^{(n)}=n^{-1}\#\{v:d_v=d\}\to p_d$ for every $d$, and $\sum_{d\ge1}p_d>0$. In each step, one uniformly chosen unused $r$-set is added from among those all of whose vertices have degree strictly below their caps. This is the simple process, without repeated edges or vertices. Put $T=\sum_d d p_d/r$. We use vertex cardinalities for hypergraph components, and write $L_i$ for the $i$th largest size, taking zero if necessary.
+\begin{theorem}\label{main}
+Let $t_c$ be the critical point in Warnke and Wormald's Theorem~1.6 \cite{WW}. For each fixed $t\in(t_c,T)$ there is $C=C(t,r,\Delta,p)<\infty$ such that
+\[
+\Pp\big(L_2(H_{\lfloor tn\rfloor})\leq C\log n\big)\longrightarrow1 .
+\]
+\end{theorem}
+Warnke and Wormald \cite[Section 6, third item]{WW} ask for this one-sided logarithmic bound. Their Theorem~1.6 gives subcritical exponential tails and a lower bound of order $n$ for the supercritical largest component. We use the latter to ensure survival of a local tree; we do not use a giant-size law of large numbers or presume uniqueness. R\'ath, Sz\H oke and Warnke \cite{RSW} study the graph local limit and give its Poisson tree and branching descriptions. We spell out the incoming-time description for fixed-uniformity hyperedges and mixed caps. Neither a configuration-model independence assumption nor a claim about the critical window, unbounded caps, or giant fluctuations is involved.
+
+The finite-component bound has three parts. Conditioning on the evolution outside a candidate vertex set produces a product of probabilities of avoiding crossing edges. Splitting a repeated vertex incidence into a new leaf compares this product to the corresponding tree integral. Finally, the tree generating operator at extinction has a strict margin, uniform in the incoming time. None of these steps alone excludes two components of order $n$; the final sprinkling argument is needed for that purpose.
+
+\section{Clocks, densities and the local tree}\label{times}
+Give every $r$-set an independent Poisson offer process of rate $1/C_n$, where $C_n=\binom{n-1}{r-1}$. Accept an offer if its endpoints are active and the edge has not been added. Only the first offer of an edge can be accepted: inactivity is irreversible. By the exponential race the accepted jump chain is the discrete process. Use $L$ for physical time. For a cap law $p$ let
+\begin{align}
+ u_p(x)&=\sum_{d\ge1}p_d\,\Pp(\Poi(x)<d),&
+ x_p(0)&=0,\quad x_p'(L)=u_p(x_p(L))^{r-1}, \label{clock}\\
+ m_p(L)&=\tfrac1r\sum_d p_d\,\Ee[\min\{d,\Poi(x_p(L))\}]. \label{mass}
+\end{align}
+Thus $m_p'(L)=u_p(x_p(L))^r/r>0$ at finite $L$, and $m_p(L)\uparrow T$ since $x_p(L)\uparrow\infty$. There is a unique $L_0$ with $m_p(L_0)=t$. Write $u_n,x_n$ for the functions for $p^{(n)}$. On compact time intervals the clocks and associated active fractions converge uniformly to their limiting counterparts by the ODE.
+
+\begin{lemma}\label{fluid}
+Fix $B<\infty$ and $\xi>0$. For every $S\subset[n]$, run the process on its complement using the same clocks restricted to edges entirely outside $S$; let $A_{-S}(L)$ be its active count. There are $\eta_0,c>0$ such that, except on an event of probability at most $\exp(-cn)$, simultaneously for all $|S|\leq\eta_0 n$ and $0\leq L\leq B$,
+\[
+\left|A_{-S}(L)/n-u_n(x_n(L))\right|\leq\xi .
+\]
+At $S=\varnothing$ the number of accepted edges at each fixed $L$, divided by $n$, converges in probability to $m_p(L)$.
+\end{lemma}
+\begin{proof}
+Track the counts of outside vertices of each cap $d$ and degree $j\leq d$, divided by $n$. A given active vertex has eligible edge rate
+\[
+\big(\tbinom{A_{-S}-1}{r-1}-O(\Delta)\big)/C_n
+=(A_{-S}/n)^{r-1}+O(1/n).
+\]
+The subtracted edges were previously accepted. Apart from $O(1/n)$, the drift transports mass through degree states $j\to j+1$ at rate $a^{r-1}$ until absorption at $j=d$, with $a$ the sum of active coordinates. This finite vector field is Lipschitz on the unit cube. With the full initial cap vector its solution is the distribution, by cap, of $\min\{d,\Poi(x_n(L))\}$, by \eqref{clock}. Removing $S$ changes the initial vector by $O(|S|/n)$.
+
+Each coordinate martingale has jumps bounded by $r/n$ and total jump rate at most $\binom nr/C_n=n/r$. Up to $B$ its predictable quadratic variation is at most $C_B/n$. The bounded-jump exponential martingale inequality bounds the probability of a fluctuation exceeding fixed $b>0$ up to $B$ by $2\exp[-c(b,B)n]$ (apply the exponential supermartingale to each sign). A union over the fixed number of coordinates and Gronwall's inequality transfer this to deviation from the full deterministic solution, taking $b$ and then $|S|/n$ small. There are at most $\exp(n\mathcal H(\eta_0)+o(n))$ eligible subsets, where $\mathcal H$ is binary entropy and $\eta_0<1/2$. Reducing $\eta_0$ pays for the union bound. At $S=\varnothing$ sum the normalized degrees and divide by $r$ to get the last assertion at arbitrary accuracy.
+\end{proof}
+
+\subsection*{Local exploration}
+At fixed horizon $B$, the offered hypergraph about a uniform vertex converges locally to a rooted factor tree. Each vertex has rate-one Poisson child-group offers in $[0,B]$, each giving $r-1$ fresh vertices at a common time. Subtrees are independent, with i.i.d.\ caps of law $p$. For a bounded exploration a fresh vertex's incident $r$-sets avoiding explored labels have total rate $1+O(1/n)$; collisions among boundedly many groups have probability $O(1/n)$. The distinct new labels have asymptotically independent caps. At each fixed radius truncate the exploration and then remove the truncation: its size is tight by domination by Poisson offspring groups. Two uniform roots give independent limits by the same argument.
+
+Acceptance decisions depend only on earlier incident offers, recursively. Their causal exploration almost surely terminates on the limiting tree. Any infinite chain of distinct offers of decreasing times on a locally finite factor tree escapes to infinity; along some infinite outward ray the first visits to the successive edges have decreasing times, since these edges separate their descendants from the starting point. The expected number of outward paths of length $j$ from a given vertex with decreasing times is $((r-1)B)^j/j!$, by Poisson factorial moments and time ordering. It tends to zero. This holds in every descendant tree (there are countably many); a path starting away from the root only adds a finite initial ascent. Local finiteness now shows that the finitely many decisions for a fixed marked neighborhood have a finite causal past. Truncate to a large ball and then let its radius grow to transfer local convergence from offers to accepted neighborhoods and activity marks. Empirical means of bounded local tests converge in probability by the two-root variance computation. Their limiting probabilities are continuous in the horizon: couple on a larger bounded interval, inspect the finite offered neighborhood and its causal past, and note there is no offer at a prescribed deterministic time.
+
+\section{The finite-size tail of the accepted tree}\label{tail}
+A child-group offer is \emph{viable} for its parent vertex if all its $r-1$ fresh endpoints are active just before the offer, with the parent edge deleted. Their descendant trees are independent. If $a(L)$ is the probability that such a vertex with no parent edge is active at $L$, independent thinning yields a Poisson stream of viable child groups with rate $a(L)^{r-1}$. A cap-$d$ vertex accepts the first $d$ viable groups. Consequently $a(L)=u_p(x_p(L))$ and the cumulative intensity is exactly $x_p(L)$, by uniqueness in \eqref{clock}. Conditional on viability and on the group time, its $r-1$ child subtrees are independent with the corresponding activity conditioning. This description uses independence of the proposed groups, not independence between the times of endpoints of one edge.
+
+For fixed horizon $B$ put $z=x_p(B)>0$ and normalize transformed time by $z$. The type of a reached vertex is its parent edge's normalized transformed time $y\in[0,1]$. To generate its descendants, draw $D$ with law $p$ and a Poisson process of intensity $z$ on $[0,1]$ independently; write its times as $b_1<\cdots<b_N$. Condition on
+\[
+D\geq 1,\qquad \#\{i:b_i<y\}<D .
+\]
+The probability of this event is $u_p(zy)$. Given it, keep the first $\min(N,D-1)$ groups, with $r-1$ children of type $b_i$ per group. Indeed, the incoming edge uses one slot; before its time at most $D-1$ slots were used, and only the earliest viable groups can fill the remaining slots. For an initial root the same prescription has no conditioning and uses the first $\min(N,D)$ groups. At distinct reached vertices the offspring laws are conditionally independent given their incoming types. In particular, siblings share the same type but their offspring are independent conditional on it.
+
+Let $G_{p,z}$ act on functions $f:[0,1]\to[0,\infty)$ by taking the expected product of $f$ over the children of a reached vertex:
+\begin{equation}\label{G}
+G_{p,z}(f)(y)=
+\frac{\displaystyle\sum_{d\geq1}p_d\,\Ee\!\left[
+ \ind_{\{\#\{i:b_i<y\}<d\}}\prod_{i\leq\min(N,d-1)} f(b_i)^{r-1}
+\right]}{u_p(zy)}.
+\end{equation}
+The product is one when there are no children. The number of children is bounded by $(r-1)(\Delta-1)$. For any fixed bounded measurable $f$, this operator is continuous in $(p,z)$ in the uniform norm over $y$, near parameters with $\sum_{d\geq1}p_d>0$. To see this, couple the two Poisson samples on $[0,1]$ by adding rate $|z-z'|$ and use a maximal coupling of the caps. All integrands are bounded and the conditioning probabilities are bounded below by $e^{-\max(z,z')}\sum_{d\geq1}p_d'$ for the primed parameters (and similarly for the original ones).
+
+\begin{proposition}\label{exp}
+There are $\lambda>1$, $K<\infty$ and a neighborhood of $(p,x_p(L_0))$ such that, for all $(p',z')$ in that neighborhood, the accepted tree rooted at an unconditioned vertex satisfies
+\[
+\Ee\big[\lambda^{|\mathcal C|};\ |\mathcal C|<\infty\big]\leq K .
+\]
+\end{proposition}
+\begin{proof}
+At $(p,z_0)$, $z_0=x_p(L_0)$, the root has positive survival probability. Choose $t_- \in(t_c,t)$. By Lemma~\ref{fluid}, the $\lfloor t_- n\rfloor$th step occurs before $L_0$ with high probability. The supercritical part of \cite[Theorem 1.6]{WW} gives a component of at least $c n$ vertices there. By monotonicity and local convergence, for every integer $m$ the limiting root has probability at least $c$ of belonging to a component of size at least $m$ (this is a local test of radius $m$). Let $m$ tend to infinity.
+
+Let $q(y)$ be the nonroot extinction probability at $(p,z_0)$; it is the increasing limit of iterates of $G=G_{p,z_0}$ starting at zero, and $G(q)=q$. Set $s=1-q$. Positive root survival implies $\int_0^1 s(y)\dd y>0$, since all root group times have absolutely continuous marginals and there are finitely many. A cap $d_*\geq2$ of positive probability must exist, since caps at most one give components of size at most $r$. In \eqref{G}, the event $D=d_*$ with exactly one point is compatible with every incoming time. This event, and the event of zero points with positive cap, give
+\[
+\inf_y s(y)\ge p_{d_*}z_0 e^{-z_0}\int_0^1s(b)\dd b>0,\qquad
+\inf_y q(y)\ge e^{-z_0}\sum_{d\ge1}p_d>0.
+\]
+Moreover, uniformly in $y$ there is probability at least $c_1>0$ of at least two children. For $r\ge3$ use the same one-point event. For $r=2$, if all caps are at most two the nonroot has at most one child, with a uniformly positive probability of none; survival is then impossible. Thus some $d\ge3$ has positive mass, and the event $D=d$ and exactly two points works for every $y$.
+
+For each offspring list, expand the polynomial $\prod_j(q(y_j)+v\,s(y_j))$ in $v$. All coefficients are nonnegative, the constant term averages to $q(y)$, and the value at $v=1$ is one. The coefficient of degree two is uniformly bounded below after averaging: on the event of at least two children take their two $s$ factors and the other $q$ factors, using the two positive infima and bounded offspring. Fix $0<\theta<1$, say $\theta=1/2$. Since $v^d\le v^2$ for $d\ge2$ at $v=\theta$, there is a uniform gap
+\[
+f(y)-G(f)(y)\ge c_2\theta(1-\theta)>0,\qquad f=q+\theta s .
+\]
+By continuity in the parameters this remains at least half as large for $G_{p',z'}$. Since $0<f\leq1$, choose fixed $\lambda>1$ sufficiently close to one that $\lambda G_{p',z'}(f)\leq f$. Iteration of $\lambda G_{p',z'}$ from zero counts total progeny with the weight $\lambda$ per vertex, restricted to extinction before the specified generation. Monotone convergence yields the asserted defective exponential moment for nonroot types, bounded by $f$. The unconditioned root contributes its own factor $\lambda$ and has at most $r\Delta$ children, so the same conclusion holds for it. The argument does not require advance knowledge that the perturbed extinction probabilities converge.
+\end{proof}
+
+\section{Labeled tree enumeration and component counting}
+A rooted loose tree here is a connected $r$-uniform hypergraph whose incidence bipartite graph is a tree. Each edge has one parent vertex and $r-1$ fresh children when oriented away from the root. For $k=1+(r-1)e$, let $\mathcal T_k$ be the collection on $[k]$ rooted at $1$. Given edge times $\boldsymbol b$ in physical time $[0,B]^e$ and caps, call a tree feasible if its degrees respect the caps. For a feasible vertex $v$, let $\tau_v$ be the last incident edge time if it saturates its cap, and $+\infty$ if it does not; use $\tau_v=0$ for an isolated vertex of cap zero. Define
+\[
+J_B(W)=\int_{[0,B]^e}\ind_{\{\mathrm{feasible}\}}\,
+ \prod_{v\in[k]}\exp[-x_{p'}(\tau_v\wedge B)]\dd\boldsymbol b,
+\]
+with the integrand interpreted as zero when infeasible.
+
+\begin{lemma}\label{treeid}
+For the infinite offered tree with cap law $p'$, the probability that the (unconditioned) root's accepted component has $k$ vertices at $B$ equals
+\begin{equation}\label{treeidentity}
+ \frac{((r-1)!)^e}{(k-1)!}\sum_{W\in\mathcal T_k}\Ee_{p'}J_B(W),
+\end{equation}
+where the expectation assigns independent caps to all $k$ positions.
+\end{lemma}
+\begin{proof}
+Enumerate embeddings of a prescribed labeled $W$ from the root outward. The Poisson factorial moment formula for distinct specified child groups replaces their point processes by independent inserted groups with Lebesgue intensity in physical time; the remaining Poisson groups have their original law. This identity also follows by conditioning a Poisson count on $[0,B]$ and canceling its falling factorial against its factorial denominator. There are $(r-1)!$ assignments of the child positions to the named endpoints per inserted edge. Given caps and times on the embedded tree, its prescribed edges form the entire component precisely when it is feasible and at each vertex all other viable child offers up to its saturation time or $B$ are absent. In the forest hanging off the prescribed tree, viability is tested with this vertex deleted; its viable offers form independent Poisson streams at the different vertices, with cumulative rates $x_{p'}$. If these absences hold, chronological induction accepts every inserted edge: before each such edge each endpoint has used fewer than its cap, and all nonprescribed viable offers before saturation are excluded. Conversely an earlier extra viable offer to an unsaturated vertex would attach a new edge. The conditional absence probability is the product in $J_B$. On an actual component of size $k$, summing embeddings over labeled rooted $W$ counts all $(k-1)!$ bijections fixing the root. This proves \eqref{treeidentity}.
+\end{proof}
+
+For times $0<a\le b$ let $Z_s[a,b]$ count distinct connected labeled edge sets on $s$ vertices which occur as whole components at some time in $[a,b]$. Singletons may be counted by their labels. This counts a candidate at most once, even if it occurs at many times.
+
+\begin{proposition}\label{mid}
+There exist $\varepsilon_0,\eta,c,C>0$ and events $\mathcal G_n$ with $\Pp(\mathcal G_n^c)\le e^{-cn}$ such that for every interval $[a,b]\subset[L_0-\varepsilon_0,L_0+\varepsilon_0]$ and all $1\le s\le\eta n$,
+\begin{equation}\label{tailcount}
+\Ee[\ind_{\mathcal G_n} Z_s[a,b]]\le C n s^{-1} e^{-cs}.
+\end{equation}
+For candidates of positive excess the right side can be replaced by $C s e^{-cs}$.
+\end{proposition}
+\begin{proof}
+We may take $s\ge2$. Choose candidate vertex set $S$, connected simple edge set $F$ on $S$, and physical first-offer times in $[0,b]$ for its $e$ edges. For $F$ to occur at any time of the interval its degrees must respect the caps and there can have been no accepted crossing before that time. Up to that time the outside process therefore agrees with the process restricted to the complement. For each $v\in S$, all offers with exactly this one inside endpoint and $r-1$ outside endpoints still active must be absent while $v$ is active, at least until $\tau_v^F\wedge a$ (computed from $F$). Conditional on the candidate times and complement clocks these crossing clocks are independent. Their necessary joint absence has probability
+\begin{equation}\label{cross}
+\exp\left[-\sum_{v\in S}\int_0^{\tau_v^F\wedge a}
+ \binom{A_{-S}(h)}{r-1}\frac{\dd h}{C_n}\right].
+\end{equation}
+Indeed, the outside active sets are decreasing; each crossing clock is forbidden on exactly its own relevant initial time interval. We ignore other crossing edges and all unused internal constraints, giving an upper bound. For the edge-time densities use the upper bound $C_n^{-e}\dd\boldsymbol b$, as the chosen edges' first-offer times are independent exponentials.
+
+On the good event of Lemma~\ref{fluid}, with horizon $B>L_0+\varepsilon_0$ and tolerance $\xi$, \eqref{cross} is bounded by
+\begin{equation}\label{loss}
+\exp\{C(\xi+1/n+b-a)s\}\prod_{v\in S}\exp[-x_n(\tau_v^F\wedge b)] .
+\end{equation}
+This uses \eqref{clock} and $x_n'\le1$. In applying this bound to the probability of intersection with the global event, first enlarge that event to the required fixed-$S$ complement-fluid event. It depends only on outside clocks; we never condition the inside or crossing clocks on the simultaneous event.
+
+Let $j=(r-1)e-s+1\geq0$ be the excess and $k=s+j=1+(r-1)e$. The bounded caps give $e\leq\Delta s/r$ and hence $k\leq C_\Delta s$ \emph{deterministically}. Root $F$ at one of its vertices, then inspect its edges in connected exploration order. Attach the current edge to one already discovered vertex. Each other endpoint is added as a fresh vertex of a rooted loose tree $W$: a first-discovered endpoint keeps its original copy, and an already discovered one creates a new leaf carrying that original label. Subsequent attachments use original copies only. Thus $W$ has $j$ added leaves, called copies, and projects onto $F$, mapping each edge bijectively onto a distinct original edge. Original tree degrees never increase. Assign each added leaf cap $d_*\geq1$ with $p_{d_*}>0$. For all large $n$, $p_{d_*}^{(n)}\ge p_*>0$. At most $j$ original vertices have changed incident lists. The product for $F$ in \eqref{loss} is therefore at most $e^{2j x_n(b)}$ times the tree product, since at most $j$ original and $j$ inserted factors can be lost, each costing at most $e^{x_n(b)}$. Feasibility passes from $F$ to $W$.
+
+Here is the labeling factor. On $[k]$ fix root $1$, select the $j$ added labels, inject the other $s$ labels into $[n]$, and for each added label choose one of the $s$ original positions as its image. A chosen unfolding of a fixed rooted $F$ supplies at least $(k-1)!$ distinct such labeled representations, counting $W$ and the map together: any automorphism preserving the map fixes each edge because the image edges are distinct, and then fixes each vertex of that edge since its images are distinct within the edge. Thus the only such automorphism is the identity. The representation reconstructs the rooted $F$. Summing first over rooted $F$ and dividing by $s$, we can therefore upper bound using all representations with divisor $s(k-1)!$. When estimating a valid representation its tree-edge times coincide with the original times, up to a permutation. Only after the upper bound by the positive tree integrand do we allow all assignments, including inadmissible maps.
+
+There are at most $\binom{k}{j}k^j\leq k^{2j}/j!$ choices of added positions and their target positions. Dropping injectivity when assigning the original positions to $[n]$ gives $n^s$ times expectation under independent empirical caps. The fixed caps of the added positions cost at most $p_*^{-j}$ against the all-i.i.d.\ tree expectation, by conditioning them to equal $d_*$. Uniformly in $e=O(s)$,
+\[
+ n^s C_n^{-e}\le ((r-1)!)^e n^{1-j}\exp(C_r e/n).
+\]
+Combining these factors and applying \eqref{treeidentity} bounds the contribution of excess $j$ by
+\[
+ \frac{Cn}{s} e^{C(\xi+b-a)s}
+ \frac{(C k^2/n)^j}{j!}
+ \Pp_{p^{(n)},b}(|\mathcal C|=k).
+\]
+All constants are uniform on a bounded neighborhood of $L_0$; the probability is for the empirical-law infinite offered tree, not the finite graph. Proposition~\ref{exp} bounds it by $K\lambda^{-k}$ uniformly when $\varepsilon_0$ is small. Since $k\leq C_\Delta s$, summing the factorial series gives an additional factor at most $\exp(C's^2/n)$. Choose $\xi,\varepsilon_0$ and then $\eta\leq\eta_0(\xi,B)$ sufficiently small to absorb these errors into $\lambda^{-s}$. Omitting $j=0$ from the series costs at most $(C's^2/n)\exp(C's^2/n)$, giving the second assertion. At $s=1$ there are at most $n$ singletons and none of positive excess.
+\end{proof}
+
+\section{Macroscopic components and de-Poissonization}
+By Proposition~\ref{mid} and Markov's inequality, for a large fixed $A$ the following holds with probability tending to one: throughout
+$I=[L_0-\varepsilon_0,L_0+\varepsilon_0]$ there is no component of size in $[A\log n,\eta n]$. We call those of size $>\eta n$ large. Since one edge can merge at most $r$ components, it cannot create a large component from components smaller than $A\log n$. In particular every large component at a later time in $I$ contains a large component from any earlier time in $I$. This observation requires the interval version of the estimate: $L_2$ itself need not be monotone.
+
+\begin{lemma}\label{pool}
+There is $\beta>0$ such that at any fixed $a$ sufficiently close to $L_0$, with high probability \emph{each} component of size $>\eta n$ has at least $\beta n$ vertices active at time $a$.
+\end{lemma}
+\begin{proof}
+First work on the limiting tree at $L_0$. Explore accepted vertices by breadth first search, deferring each reached vertex's own cap and viable group list until it is processed. Conditional on the revealed history, including its incoming time, a reached vertex has probability at least $b_0=p_{d_*}e^{-z_0}>0$ of having a fixed cap $d_*\ge2$ and no viable other group by the horizon. This follows from the conditional law in \eqref{G}; it is then active even after the incoming edge. Conditional on a group time, its different children's own lists are independent. The probability that at least $m$ nonroot vertices are processed without finding an active vertex in the first $m$ is at most $(1-b_0)^m$, by successive conditioning. Thus on an infinite component there is almost surely an active vertex at finite distance from the root.
+
+Take a radius $R$ so large that the probability of an infinite component with no active vertex within $R$ is less than $\eta/16$. Then take a fixed $m$ so large that the probability of size at least $m$ and no active vertex within $R$ is less than $\eta/8$. Both facts follow from continuity of probability for decreasing events. The latter test is local in the marked accepted graph; its probability remains less than $\eta/4$ for $a$ near $L_0$ by the continuity in Section~\ref{times}. At fixed such $a$ the empirical number of vertices failing this test in the sense of having size at least $m$ but no nearby active vertex is at most $\eta n/2$ with high probability. For any component of size $>\eta n$ at least $\eta n/2$ of its vertices then lie within $R$ of some active vertex in that component. A radius-$R$ ball in the graph obtained by replacing each hyperedge by a clique has at most $D_R=\sum_{j=0}^R((r-1)\Delta)^j$ vertices. Thus one may take $\beta=\eta/(2D_R)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Choose $\delta>0$ small, set $a=L_0-2\delta$ and $a'=L_0-\delta$, and ensure that $[a,L_0+\delta]\subset I$ and Lemma~\ref{pool} applies at $a$. Conditional on the history through $a$, group the vertices by their components at $a$. With high probability the pool conclusion holds. There are at most $1/\eta$ large groups. In $[a,a']$ the total number of new offers is $\Poi(n\delta/r)$ independently of that history. By reducing $\delta$, the probability that more than $\beta n/(2r)$ offers arrive is exponentially small. Below this stop, no more than $\beta n/2$ vertices in the entire system can lose active status.
+
+Fix a pair of the initial large groups. As long as they are still disconnected and the stop has not occurred, each contains at least $\beta n/2$ active vertices. The $r$-sets using $r-1$ of these in the first group and one in the second are unused; every offer on them would join the groups. Their predictable total rate is at least
+\[
+\binom{\lfloor\beta n/2\rfloor}{r-1}\lfloor\beta n/2\rfloor/C_n\ \geq c_\beta n .
+\]
+Hence the probability the groups remain disconnected and the stop has not occurred by $a'$ is at most $\exp(-c_\beta n\delta)$. For example, kill the process on either merger or stop and integrate the differential inequality for its remaining probability. Union-bound over the bounded number of pairs and add the stop probability. Thus by $a'$ all the initially large components have coalesced, if any existed. By the interval gap, no new large component can form independently of these in $[a,L_0+\delta]$. This argument conditions only on the history at $a$, not on the future interval-gap event: the high-probability conclusions are intersected afterwards.
+
+Since $m_p(a')<t<m_p(L_0+\delta)$, Lemma~\ref{fluid} and monotonicity of the edge count place the $\lfloor tn\rfloor$th accepted step inside $[a',L_0+\delta]$ with high probability. There is then at most one large component and none of intermediate size, proving the claim.
+\end{proof}
+
+\subsection*{A consequence for truncated finite-component moments}
+For fixed $q>0$ and cutoff $K_n=D\log n$, at any deterministic horizon $B$ in the interval of Proposition~\ref{mid}, its counting estimate yields, uniformly in $0\le R\le K_n$,
+\[
+ \frac1n\Ee\sum_{v\in[n]} |\mathcal C_B(v)|^q
+ \ind_{\{R<|\mathcal C_B(v)|\le K_n\}}
+ \ \le C_q e^{-c_q R}.
+\]
+Indeed, sum $s^{q+1}$ times \eqref{tailcount} and divide by $n$; on the exceptional event the normalized sum is at most $K_n^q$ and its contribution is exponentially small in $n$. The sum of the expected numbers of positive-excess components up to $K_n$ is bounded as well: on the exceptional event the number of components present at a prescribed time is at most $n$. For a random horizon known to stay in the interval, \eqref{tailcount} bounds the contributions restricted to that event as well. No central limit theorem follows from these estimates alone.
+
+\subsection*{AI use declaration}
+Generative AI contributed substantially to the underlying arguments and the drafting of this manuscript. This includes developing the excess-unfolding and tree-count comparisons, formulating and checking the incoming-time generating operator and its extinction bound, working out the chronological bracketing and macroscopic merging arguments, comparing the scope with the literature, and preparing the English text and \LaTeX. These are internal checks, not formal verification or independent human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{RSW} B. R\'ath, M. Sz\H oke and L. Warnke, Local limit of the random degree constrained process, \emph{Electron. J. Probab.} \textbf{31} (2026), paper 10.
+\href{https://arxiv.org/abs/2409.11747}{arXiv:2409.11747}.
+\bibitem{WW} L. Warnke and N. Wormald, Phase transition in evolving random graphs with bounded degrees, author manuscript, June 1, 2022, Theorem 1.6 and Section 6.
+\href{https://mathweb.ucsd.edu/~lwarnke/dprocess_PT.pdf}{Author's manuscript}.
+\end{thebibliography}
+\end{document}
+
