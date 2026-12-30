@@ -1,0 +1,321 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pb}{\mathbb P}
+\newcommand{\R}{\mathcal R}
+\title[Vertex connectivity of the degree-restricted process]{Vertex connectivity and its local obstructions in the random degree-restricted process}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{}
+\subjclass[2020]{Primary 05C80; Secondary 05C40, 60C05, 60K99}
+\keywords{Degree-restricted process, vertex connectivity, separator, random graph, bicycle}
+\hypersetup{pdftitle={Vertex connectivity and its local obstructions in the random degree-restricted process},pdfauthor={Zhen Wang}}
+\begin{document}
+\begin{abstract}
+The random $d$-process on $n$ labeled vertices inserts one uniformly chosen eligible edge at a time, subject to maximum degree $d$ and simplicity. For each fixed $d\ge3$, along $dn$ even, we prove that its terminal graph conditioned on being regular is asymptotically almost surely $d$-vertex-connected, as conjectured by Wormald. More quantitatively its conditional probability of failing $d$-connectivity is of order $(\log n)^{-3(d-1)}$. With relative probability tending to one, failure is caused by exactly one copy of $K_{2,d-1}$ with its two degree-$d-1$ vertices joined. The proof combines a uniform estimate on small excess subgraphs, a reduced-cap process for intermediate separator sides, and persistence of large active components after a bounded set of vertices has been deleted. The lower bound is obtained by inserting finitely many specified cross-edges at harmonically distributed residual times.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Fix $d\ge3$. From the empty simple graph on $[n]$, insert a uniform missing edge whose endpoints both have degree less than $d$, stopping when no such pair exists. We call a vertex active when its degree is less than $d$. Assume $dn$ is even, let $G$ denote the terminal graph, and let $\R$ be the event that $G$ is $d$-regular. By Ruci\'nski and Wormald \cite{RW92}, $\Pb(\R)\to1$. Write $\kappa(G)$ for vertex connectivity, with disconnected graphs having connectivity zero. Put
+\[
+ J_d=K_{2,d-1}+\text{the edge joining the two vertices on the 2-side}.
+\]
+Thus $J_d$ has $d+1$ vertices and $2d-1$ edges. Copies are subgraphs, not necessarily induced.
+
+\begin{theorem}\label{main}
+In the ordinary random $d$-process, for each fixed $d\ge3$ as $n\to\infty$ along $dn$ even,
+\[
+ \Pb(\kappa(G)<d\mid\R)=\Theta_d((\log n)^{-3(d-1)}).
+\]
+Moreover
+\[
+ \Pb(\R,\ \kappa(G)<d)\sim\Pb(\R,\ J_d\subset G),
+\]
+and conditional on $\R$ and $\kappa(G)<d$, with probability tending to one there is exactly one copy of $J_d$.
+\end{theorem}
+
+In particular the theorem proves \cite[Conjecture 6.2]{W}: the regular-conditioned law of the \emph{ordinary}, single-edge degree-restricted process is asymptotically almost surely $d$-connected. The qualitative connectedness result of \cite{RW02} is an important precursor, and its notions of active size and components in danger underlie our macroscopic argument. The star process, studied in \cite{GRW}, is different: its steps fill a chosen vertex of minimum degree. The theorem here applies neither to the star law nor to $d$ growing with $n$. It does not use a contiguity assertion with the uniform regular graph model; indeed see Harangi and M\'arton \cite{HM} on the ordinary-process contiguity problem (Conjecture 6.3 in \cite{W}). The cubic disconnection probability in Conjecture 6.1 of \cite{W} is also a separate question. Vertex-connectivity failure includes graphs that are connected but have a small separator.
+
+Constants may depend on $d$. Exponentially small failure below means a bound of the form $C\exp(-c n)$ when the time range has a fixed positive residual fraction. All probability estimates on regular outputs are first made under the unconditioned process, intersecting with $\R$ as necessary; we divide by $\Pb(\R)$ only at the end.
+
+\section{Exposure estimates}\label{exposure}
+Before an edge step write $r=dn/2-i$ for the number of edges remaining to a regular output, $A=A(r)$ for the number of active vertices, and $M$ for the number of eligible edges. Then
+\begin{equation}\label{elementary}
+ 2r/d\le A\le2r,\qquad
+ A(A-1-d)/2\le M\le A(A-1)/2.
+\end{equation}
+Indeed the total deficit is $2r$, and each active vertex has at most $d$ forbidden neighbors. The process cannot stop while $r$ exceeds a sufficiently large constant. A specified active vertex is hit at the next step with probability $2/A+O_d(A^{-2})$ when $A$ is large. A specified eligible pair has probability at most $C_d/r^2$, enlarging the constant for bounded positive $r$.
+
+We use the same facts on $N$ vertices if the caps of at most $d-1$ vertices are reduced from $d$ by fixed amounts. The process starts empty with the reduced caps, whose sum is assumed even. Then $r$ is the remaining number of edges to fill those caps and \eqref{elementary} still holds. A zero cap is permitted. The exposure clock at a reached residual $m$ is
+\[
+ H(m)=\sum_{r=m+1}^{B}2/A(r),
+\]
+where $B$ is the initial target edge count. At every reached residual, $H(m)\ge\log N-\log(m+1)-C_d$, by $A(r)\le2r$.
+
+\begin{lemma}\label{clock}
+Put $\delta=1/(100d)$. For either the ordinary process or the reduced-cap process, let $L_0\le L\le\log N$ and $m_0=\lfloor N e^{-\delta L}\rfloor$. There is a single event of probability at least $1-C_dN\exp(-c_d N e^{-(4d+2)\delta L})$ on which for all reached $m\le m_0$,
+\begin{equation}\label{late}
+ H(m)\ge \log N-\log(m+1)+(d-1)\log L-C_d .
+\end{equation}
+Here $L_0$ is sufficiently large and fixed.
+\end{lemma}
+\begin{proof}
+Until $m_0$, let $x_j$ be the fraction of the $N$ vertices that have cap $d$ and degree $j$, $0\le j<d$. Thus $x_0(0)=1-O_d(N^{-1})$ and the other initial coordinates are zero. With $\Delta t=2/A$ and $x_{-1}=0$,
+\[
+ \E(\Delta x_j\mid G_i)=\Delta t(x_{j-1}-x_j)+O_d(A^{-2}).
+\]
+There are $O_d(N)$ steps, martingale increments bounded by $C_d/N$, and cumulative predictable error $O_d(m_0^{-1})$ by \eqref{elementary}. In adapted time $t=H(m)$ compare with $z_j(t)=e^{-t}t^j/j!$. Euler discretization of the latter costs $O_d(\sum(\Delta t)^2)=O_d(m_0^{-1})$. The vector field has sup-norm Lipschitz constant at most two. Summing noise and errors and applying discrete Gronwall gives
+\begin{equation}\label{fluid}
+ \max_j |x_j-z_j(t)|\le
+ C_d(\sup_{i,j}|S_j(i)|+N^{-1}+m_0^{-1})e^{2t},
+\end{equation}
+where $S_j(i)$ are the accumulated centered increments. Here $t\le d\log(B/m_0)+C_d\le d\delta L+C_d$. Azuma's inequality, uniformly over steps and coordinates, bounds the probability that the maximum noise exceeds $c e^{-(2d+1)\delta L}$ by the claimed exception probability. Choose $c>0$ sufficiently small; the deterministic terms in \eqref{fluid} are $o(e^{-\delta L})$ uniformly since $L\le\log N$.
+
+The normalized deficit at $m_0$ is $2m_0/N$; reduced-cap vertices contribute at most $O_d(N^{-1})$. Hence with the stated probability
+\[
+ e^{-t}\sum_{j<d}(d-j)t^j/j!\asymp_d e^{-\delta L}.
+\]
+The deterministic lower bound gives $t\ge\delta L-C_d$, and the polynomial is comparable to $(1+t)^{d-1}$. Taking logarithms gives $t\ge\delta L+(d-1)\log L-C_d$. Add the deterministic harmonic sum after $m_0$ to prove \eqref{late}.
+\end{proof}
+In the ordinary process take $L=\log n$, so $m_0=\lfloor n^{1-\delta}\rfloor$ and the exceptional probability is $\exp(-n^{c_d})$ for some $c_d>0$. We also have, on an event with this same type of probability,
+\begin{equation}\label{earlycounts}
+ t= \delta\log n+(d-1)\log\log n+O_d(1),\qquad
+ x_j=O_d((m_0/n)(\log n)^{j-d+1}).
+\end{equation}
+For this statement use noise threshold $n^{-1/3}$; the Gronwall bound is $O(n^{-1/3+2d\delta}+m_0^{-1}n^{2d\delta})=o(n^{-\delta}(\log n)^{-d})$. The deficit equation is relative asymptotic and also gives the matching upper clock estimate. At bounded $t$ the same comparison gives exponential failure for any fixed positive error tolerance. In particular, on the interval from $\gamma n$ edges to a cutoff with $r\ge c n$, for fixed $\gamma,c>0$ with a nonempty interval, there are simultaneously at least $c' n$ nonisolated active vertices with exponentially small failure. Indeed $t\ge 2\gamma$, $t$ is bounded above, and $e^{-t}\sum_{j=1}^{d-1}t^j/j!$ has a positive minimum on that interval.
+
+\section{Counting small excess subgraphs}\label{cores}
+An excess core has minimum degree at least two and each connected component has strictly more edges than vertices. A bicyclic core is a connected graph of minimum degree two with $e=v+1$.
+
+\begin{lemma}\label{countcore}
+For any fixed excess core $H$ of maximum degree at most $d$, with $v$ vertices and $e$ edges, the expected number of labeled embeddings in $G$, multiplied by $\mathbf1_\R$, is
+\[
+ O_H((\log n)^{v-2e})+O_H(n^{-c_d}).
+\]
+For connected bicyclic cores with $D\le v\le C(\log\log n)^2$, where $D,C>0$ are fixed, the probability on $\R$ of any such core is $O_{C,d,D}((\log n)^{-D/2})$.
+\end{lemma}
+\begin{proof}
+Fix a labeled graph and an ordered list of its prescribed edges. Use residual \emph{after} an edge step as its time coordinate. Let $m_1>\cdots>m_e\ge0$ be the chosen residuals, and $m_x$ the residual of the last prescribed edge incident to vertex $x$. Track each marked vertex until its last prescribed edge, including that step. Along feasible histories each tracked vertex is active and can receive at most $d-\deg_H(x)$ additional hits while tracked. Enumerate these extra-hit positions, allowing two tracked vertices to be hit at once. Fixing a full list prescribes at each step either a designated edge, one or two designated tracked hits, or no tracked hit. Infeasible assignments can be discarded.
+
+Normalize each such list by the auxiliary process choosing uniformly among eligible edges satisfying the designated category, killing if none exist. The original path probability equals its auxiliary path probability times the product of original conditional category probabilities. We integrate this product over histories satisfying the single clock guard from Lemma~\ref{clock}; the clock bound is not asserted after conditioning on a prescribed rare event.
+
+When $b$ tracked vertices are active, the conditional no-hit probability is at most
+\[
+ \exp(-2b/A+C_d v^2/A^2),
+\]
+using the lower bound $b(A-1-d)-\binom b2$ for eligible pairs incident with them and the upper bound on $M$. Use this estimate for $r\ge C_0 v$; the sum of its errors is $O_d(v)$. For smaller residuals omit the estimate at cost $O_d(v)$ in exposure since $2b/A\le2$. Prescribed and extra-hit steps omit at most two each and there are $O_d(v)$ such steps. Hence no-hit factors together contribute at most
+\[
+ \exp(C_d v)\exp(-\sum_x H(m_x)).
+\]
+The clock sum includes all steps tracked, including the final designated step. Omitted steps have been charged. A designated edge has probability at most $C_d/r^2$ and a single extra hit at a specified vertex at most $C_d/r$. A two-vertex hit has the product of two such bounds. Sum independently over hit times by vertex, overcounting common times but with the correct product bound on each valid assignment. This costs at most $(C_d\log n)^{dv-2e}$ overall.
+
+Let $b_j$ be the number of vertices with $m_x=m_j$, and put $B_k=\sum_{j\le k}b_j$. On the clock guard with $L=\log n$, if $m_1\le m_0$ the upper bound for the summed probability is
+\begin{equation}\label{listed}
+ C_d^v n^{-v}(\log n)^{v-2e}\prod_{j=1}^e(m_j+1)^{b_j-2}.
+\end{equation}
+Here $e\le dv/2$. When $m_1>m_0$ omit the improved clock bound, replacing the log exponent by $dv-2e$.
+
+For any nonempty prefix of edges, $k-B_k\ge1$. Indeed a completed vertex has at least two incidences, so $B_k\le k$. Equality would require every prefix incidence to belong to a completed degree-two vertex. Such a prefix would consist of entire components with zero surplus, forbidden by hypothesis. Pass to dyadic bins $m_j+1\in[2^{u_j},2^{u_j+1})$ with $u_1\ge\cdots\ge u_e\ge0$. Summing times within those bins costs at most
+\[
+ \prod_j2^{(b_j-1)u_j}
+ =2^{-\sum_k(k-B_k)(u_k-u_{k+1})},\quad u_{e+1}=0,
+\]
+since $b_j\le2$. The sum over gaps is at most $2^e$. If $m_1>m_0$, split the exponent in half: one half contributes $O(m_0^{-1/2})$, the other has summed cost $C^e$. Repeated times were allowed only to enlarge the bound.
+
+For fixed $H$ sum over $e!$ orders and at most $n^v$ embeddings. The global bad clock event contributes at most $n^v\exp(-n^{c_d})$ to this expectation. This proves the first assertion since $m_0^{-1/2}$ times fixed log powers is polynomially small. For growing bicyclic cores the number of graph patterns and orders, after the factor $n^v$, is at most $\exp(C_d v\log(v+1))$. For the indicated $v$ this is at most $(\log n)^{v/2}$ for large $n$. The early-list cost is $n^{-c_d}\exp(O_{C,d}((\log\log n)^3))$; the bad event is counted just once. In the late-list term $v-2e=-v-2$. Sum the geometric bound over $v\ge D$.
+\end{proof}
+
+\section{Geometry of a separator}\label{geometry}
+Suppose $\R$ holds and $\kappa(G)<d$. There is a set $T$ of size $t\le d-1$ with a component $S$ of $G-T$ of size $s\le(n-t)/2$. Shrink $T$ to the external neighborhood of $S$ if necessary. Let $q=e(S,T)$, so $t\le q\le dt$; necessarily $s\ge2$.
+
+The graph $F$ of edges internal to $S$ and crossing from $S$ to $T$ is connected on $S\cup T$ and has $(ds+q)/2$ edges. For $2\le s\le d$, $q\ge s(d-s+1)$, whence $(d-2)s+q\ge s(2d-s-1)>2(d-1)$ by evaluating the concave quadratic at $2$ and $d$. For $s\ge d+1$, $(d-2)s+q\ge(d-2)(d+1)+t>2t$. Thus $F$ has positive surplus; a spanning tree plus two further edges, pruned of leaves, gives a bicyclic core.
+
+\begin{lemma}\label{smallgeom}
+For such a separator:
+\begin{enumerate}
+\item If $s$ is bounded, pruning leaves from $F$ yields a connected excess core $H$ with $2e(H)-v(H)\ge3(d-1)$. Equality implies that $H$ is isomorphic to $J_d$.
+\item For fixed $D$, when $s$ is above a sufficiently large constant depending on $D,d$, $G[S]$ contains a bicyclic core with at least $D$ and at most $C_{D,d}\log s\log\log s$ vertices.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1) let $t_1$ count vertices of $T$ having exactly one neighbor in $S$ and remove these leaves. A new $S$ leaf requires $d-1$ removed neighbors, consuming all of $T$. There can be at most one such leaf; removing it leaves its neighbor of degree $d-1\ge2$ and the others of degree $d$. In this exceptional case $s\ge d+2$, since all other $S$ vertices except the unique neighbor had internal degree $d$. No $S$ vertex can have degree zero after removing the $T$ leaves. Thus if $p$ leaf vertices and their edges are removed in all, $p=t_1$ or $p=t_1+1\le d$. The core stays connected with the same positive surplus, and
+\begin{equation}\label{obsexponent}
+ 2e(H)-v(H)=(d-1)s+q-t-p .
+\end{equation}
+For $s\ge5$ this is strictly larger than $3(d-1)$ since $q\ge t$. For $s=4$, $p\le d-1$, and equality requires $q=t=p=d-1$, all $T$ vertices being leaves. For $d\ge4$ this contradicts $q\ge4(d-3)>d-1$; for $d=3$ the remaining $S$ has five edges, the diamond $J_3$. For $s=3$, $p=t_1$ and $q\ge3(d-2)$. When $d\ge4$ this is at least $2(d-1)\ge t+t_1$, with equality impossible (for $d=4$ equality would require three leaves and six crossing edges). When $d=3$ we have $q\ge3$, $t\le2$, and $t+t_1\le3$ unless both $T$ vertices are leaves, contradicting $q\ge3$. Equality forces $q=3,t=2,t_1=1$, leaving a triangle and one vertex adjacent to two of its vertices, namely $J_3$. Finally $s=2$ forces $q=2t=2(d-1)$, yielding $J_d$.
+
+For (2), $G[S]$ has total degree deficit $q\le d(d-1)$. Choose a root at distance at least a sufficiently large fixed $R_0$ from all deficient vertices, possible for large $s$ since their fixed-radius neighborhoods have bounded size. In a breadth-first tree up to radius $R$, while the ball has at most one nontree edge, every missing child slot comes from a degree deficit at depth at least $R_0$ or at most two nontree incidences at depths at least one. Compared with the ideal $d$-regular tree, a missing child at depth $j<R$ removes at most $(d-1)^{R-j-1}$ vertices from the depth-$R$ layer. Hence the layer has size at least
+\[
+ d(d-1)^{R-1}-2(d-1)^{R-2}
+ -d(d-1)(d-1)^{R-R_0-1}\ge c_d(d-1)^R
+\]
+for $R>R_0$ when $R_0$ is large. Taking $R=O_d(\log s)$ forces a nontree edge and a cycle $C_1$ of length $O_d(\log s)$.
+
+Delete all vertices at distance less than $D$ from $C_1$. This removes $O_{D,d}(\log s)$ vertices, and the remaining graph has degree deficit $O_{D,d}(\log s)$ relative to $d$. Its average degree is greater than two for large $s$, so some component is cyclic. Choose $w$ in that component adjacent to the deleted set; its distance from $C_1$ in $G[S]$ is at most $D$. In its component the total degree deficit is $Q=O_{D,d}(\log s)$. While the induced breadth-first ball about $w$ is a tree, successive noninitial layer sizes satisfy $L_{j+1}=(d-1)L_j-q_j$ with $q_j\ge0$, $\sum q_j\le Q$. The layers cannot terminate before a nontree edge is found, since the component is cyclic. At most $Q$ levels have $q_j>0$. Thus among $O((Q+1)\log(Q+2))$ levels there is a block of $\lceil\log_{d-1}(2Q+2)\rceil+1$ consecutive zero-deficit levels unless an extra edge appears first. The block creates a layer of size at least $2Q+2$, after which tree layers grow by a factor at least $3/2$ because $(d-1)L_j-Q\ge3L_j/2$. After $O(\log s)$ further levels this would exceed $s$. Hence a cycle $C_2$ is found within radius $O_{D,d}(\log s\log\log s)$ of $w$. It is separated from $C_1$ by distance at least $D$ in $G[S]$. A shortest connecting path, whose interior avoids both cycles, has length at most $D$ plus that radius. Its union with the two cycles is the desired bicyclic core.
+\end{proof}
+
+\section{Intermediate separator sides}\label{medium}
+\begin{proposition}\label{midprop}
+For any prescribed $B_0>0$ there are constants $a_0>0,K>0$ such that the probability on $\R$ of a separator with
+\[
+ K\log n/\log\log n\le s\le a_0 n
+\]
+is $o((\log n)^{-B_0})$.
+\end{proposition}
+\begin{proof}
+Fix disjoint $S,T$ with the indicated sizes, $t\le d-1$, and suppose that no edge from $S$ goes outside $S\cup T$. Specify the full cross-degree $k_y$ at each $y\in T$, one of finitely many vectors depending only on $d$. Put $N=n-s$, $K'=\sum_y k_y$, and use on the complement a base process with fixed caps $d-k_y$ for $y\in T$, otherwise $d$. If $dN-K'$ is odd the regular event is impossible. Otherwise its target is $B'=(dN-K')/2$. On every realizing full path, the subsequence of edges internal to the complement is legal for this base process. Every vertex active under the reduced cap is active in the full process, since its cross-degree is at most $k_y$.
+
+Let $m$ denote remaining base edges, $A'$ the number of reduced-active vertices and $M'$ the base eligible count. Put $L=\log(N/s)$, $m_0=\lfloor N e^{-\delta L}\rfloor$, and $m_*=\lceil C_0 s\rceil$. Choose $C_0$ large and $a_0$ small, so that $L\ge L_0$ and $m_*<m_0<B'$. Consider only the full prefix up to the moment when the base reaches residual $m_*$. Each realizing full regular path attains this prefix. Write $b$ for the number of active vertices of $S$ during a base step. The full eligible count $M$ is at least $M'+b A'-dt$, because at most $dt$ already formed cross-edges are forbidden. Hence on a base step,
+\begin{equation}\label{ratio}
+ \log(M/M')\ge2b/A'-C_d(s^2+1)/(A')^2.
+\end{equation}
+For $b=0$ use $M\ge M'$. For $b\ge1$, $A'\ge2m_*/d$ and sufficiently large $C_0$ ensure nonnegative $bA'-dt$; use the upper bound on $M'$ and $\log(1+x)\ge x-x^2/2$ for $x\ge0$. The cumulative error is $O_d(s)$ because $\sum_{m\ge m_*}(A')^{-2}=O_d(1/m_*)$.
+
+Normalize a full history by the probability of its base prefix in the reduced-cap process. A base edge then contributes probability ratio $M'/M$. Each allowed insertion not belonging to the base is either an edge inside $S$ or an edge joining $S$ to the specified $T$. Each specified insertion costs at most $C_d/m^2$, since $M\ge M'\ge c_d m^2$ for $m>m_*$. There are at most $C_d s^2$ choices. On the good base event of Lemma~\ref{clock}, with the present $L$, the accumulated cost from \eqref{ratio} is bounded by charging $H(m)$ to each marked vertex that saturates at residual $m$ before cutoff and $H(m_*)$ to each still active at cutoff. Define the nondecreasing function
+\[
+ a(m)=\frac{m+1}{m_*+1}
+       \begin{cases}1,&m\le m_0,\\ L^{d-1},&m>m_0.\end{cases}
+\]
+If $m_j$ is the base residual at insertion $j$, ordered $m_1\ge\cdots\ge m_k>m_*$, and $b_j$ vertices saturate at that insertion, the base likelihood is at most
+\begin{equation}\label{baselikel}
+ C_d^s\left(\frac{m_*+1}{N L^{d-1}}\right)^s
+        \prod_{j=1}^k a(m_j)^{b_j}.
+\end{equation}
+Indeed this is the direct accounting of \eqref{late} for late saturations and the deterministic clock for earlier saturations. At every prefix $\sum_{j\le i}b_j\le2i/d$, since each insertion gives at most two degree increments to $S$. Since $\log a(m_j)$ is decreasing in $j$ and nonnegative, summation by parts bounds the product in \eqref{baselikel} by $\prod_j a(m_j)^{2/d}$.
+
+Now sum insertion choices and ordered residual lists with weights
+\[
+ w_m=C_d s^2 m^{-2}a(m)^{2/d}.
+\]
+For $m_*\le m\le m_0$, $\sum_m w_m=O_d(s^2/m_*)=O_d(s)$ since $2/d<1$, and $\max w_m=O_d(s^2/m_*^2)\le1/4$ by taking $C_0$ large. The same sum for $m>m_0$ is bounded by
+\[
+ C_d\frac{s^2}{m_*}
+ \left(\frac{m_*}{m_0}\right)^{1-2/d} L^{2(d-1)/d}
+ =O_d(s),
+\]
+since $m_*/m_0\le C_d e^{-(1-\delta)L}$ for large $L$. For this early range the maximum is also at most $1/4$: the weight decreases on each interval, and the weight at its beginning is at most $C_d(s^2/m_*^2)(m_*/m_0)^{2-2/d}L^{2(d-1)/d}$. Choose $a_0$ still smaller if necessary. Summing all lists, including repetitions of a residual, costs at most $\prod_{m>m_*}(1-w_m)^{-1}\le e^{C_d s}$. The normalized good prefix probability for fixed $S,T,(k_y)$ is thus at most $(C_d s/(N L^{d-1}))^s$.
+
+The bad base prefixes do not cost an additional insertion count. For any predetermined legal base prefix the sum of normalized full-prefix probabilities over all inserted histories is at most one. To see this, run the following killed category chain: with probability $M'/M$ choose the base category and execute the next predetermined edge, and with their actual full probabilities select any individually allowed insertion; kill on every other choice or if an edge would violate the assigned cross totals or the prescribed base continuation. The indicated ratios and insertion probabilities are exactly the transition weights of this chain. The normalized sum is therefore at most the probability of reaching the cutoff in this chain, itself at most one. Integrating against the reduced base path law now bounds the bad contribution by Lemma~\ref{clock}'s exception probability
+\[
+ C_dN\exp(-c_d N(s/N)^{a}),\qquad a=(4d+2)\delta<1.
+\]
+No conditional concentration assertion on a realizing full path is used.
+
+Sum the good bound over at most $\binom ns$ possibilities for $S$, using $N=n-s$; after this sum the bound is $(C_d/L^{d-1})^s$. There are $O_d(n^{d-1})$ choices of $T$ and finitely many cross-degree vectors. For $K\log n/\log\log n\le s\le\sqrt n$, $L\ge\frac12\log n-O(1)$, so the summed good bound over sizes is $n^{-K(d-1)+o(1)}$. Choose $K$ sufficiently large to beat the polynomial overhead. For $\sqrt n<s\le a_0 n$ choose $a_0$ to make $C_d/L^{d-1}\le1/2$, giving an exponential bound in $\sqrt n$. Finally $N(s/N)^a$ dominates $s\log(en/s)$ by an arbitrarily large factor for $s/N$ sufficiently small, and is at least of order $n^{1-a}$ for $s\ge1$. Thus even after summing over all sets $S,T$ and vectors the bad contributions are exponentially small in a positive power of $n$. This proves the proposition.
+\end{proof}
+
+\section{Macroscopic separator sides}\label{macro}
+\begin{proposition}\label{macprop}
+For each fixed $a_0>0$ the probability on $\R$ of a set $T$ of size at most $d-1$ for which $G-T$ has two components each of size at least $a_0n$ is exponentially small.
+\end{proposition}
+\begin{proof}
+Fix $T$ and consider the graph with $T$ deleted throughout the evolution, defining active vertices outside $T$ by their actual degrees in the full process. Write $A'$ for their number. Edges incident to $T$ can remove activity but do not join components of the deleted graph. In a regular outcome a final component $S$ of the deleted graph with $|S|\ge a_0 n$ has at least $(d|S|-dt)/2$ internal edges. Since exactly $|S|-1$ of them merge components in its historical evolution, the number of internal nonmerger edges is at least $(d/2-1)|S|-dt/2+1$. Put $\eta=(d/2-1)a_0$, $c=\eta/8$, and cut off at residual $\lceil cn\rceil$. Before this time $A\ge2cn/d$. For any fixed $\delta_1>0$ the number of potential pairs in deleted components of active size at most $\delta_1 n$ is at most $\delta_1 n A'/2$. Thus their nonmerger-edge probability per step is at most $C_{d,c}\delta_1$. By choosing $\delta_1$ sufficiently small and applying exponential concentration (or domination by a binomial variable with that success bound), with exponentially small failure there are at most $cn$ such steps before cutoff. After cutoff there are at most $\lceil cn\rceil$ more edges. Any macroscopic final component must therefore contain a historical deleted component with more than $\delta_1 n$ active vertices before cutoff.
+
+We show persistence of these active components. The notions in the following argument adapt \cite[Sections 4--5]{RW02}. An active component of the deleted graph is called in danger if its active size is one or two but its vertex graph is neither an isolated vertex nor an isolated edge. Write $D'$ for their count. Apart from $O_d(1)$ exceptions discussed below, $D'$ can rise only when a nonmerger edge is inserted within a component having at most four active vertices. Indeed a merger with a component already in danger cannot increase the number in danger unless it is a merger of two other components; ordinary isolated vertices or isolated edges have degrees zero or one and cannot saturate in one step for $d\ge3$. Two ordinary isolates form an isolated edge, an ordinary isolate with an ordinary isolated edge gives three active vertices, and a larger safe component with at least three actives cannot be reduced to two by an ordinary isolate or isolated edge merger. Two components each having at least three actives leave at least four.
+
+The exceptions are edges to $T$ (at most $dt$ steps), and mergers involving an isolated vertex or isolated edge of the deleted graph containing a vertex with a neighbor in $T$. The latter can be exceptional because their actual degrees are higher than those of ordinary isolates and isolated edges. At most $dt$ vertices outside $T$ ever have such a neighbor; each can participate in at most two mergers while its deleted component has size at most two, since size strictly increases. These exceptions contribute at most $3dt$ increments of at most one. The probability per step before cutoff of an internal edge in any component with at most four active vertices is at most $6n/M=O_{d,c}(1/n)$. It follows that for any constant $\xi>0$, $D'\le \xi n$ simultaneously until cutoff with exponentially small failure. At any instant the exceptional isolated vertices/edges contain at most $2dt$ active vertices.
+
+Let $I'$ count active isolated vertices of the deleted graph, and $I$ the isolated vertices of the full graph. Since deleting $T$ creates at most $dt$ additional isolates and removes at most $t$ vertices, $A'-I'\ge A-I-dt-t$. A component with more than $\delta_1 n$ actives cannot arise before $\delta_1 n-1$ edges. By the bounded-clock comparison of Section~\ref{exposure}, simultaneously from $\lfloor\delta_1 n/2\rfloor$ edges through cutoff we have $A'-I'\ge c_0 n/2$ for some fixed $c_0>0$ with exponentially small failure. Impose also $D'\le c_0n/64$.
+
+Follow the descendant of any component that attains more than $\delta_1n$ actives before cutoff. Let $U$ be its active size at the current step; the increment $\Delta U$ is at least $-2$. Count the conditional drift of its capped increment $\min(\Delta U,1)$, using the following classifications. A merger with an ordinary isolated vertex gives nonnegative change; one with an ordinary isolated edge gives at least one; one with any component having at least three actives also gives at least one. A merger with a dangerous or exceptional low-size component loses at most one. There are at most $2D'+2dt$ active vertices of the latter types. Every pair of actives across distinct deleted components is eligible in the full process. An internal edge loses at most two actives; a full edge to $T$ costs at most one with at most $Ut$ candidate pairs. Thus the conditional capped drift is at least
+\begin{equation}\label{macdrift}
+ \frac{U(A'-I'-4D'-2U-C_d)}{M}.
+\end{equation}
+For instance, subtract $U$ from the count of safe nonisolated actives outside the component, subtract the dangerous and exceptional counts both from the gain and for possible loss, and subtract $2\binom U2$ for internal edges. This gives \eqref{macdrift} after including the edges to $T$.
+
+Fix $\ell=\min(\delta_1/2,c_0/32)$. On the guards, for $\ell n/2\le U\le\ell n$ the drift in \eqref{macdrift} is at least a positive constant, since $M\le n^2/2$. The capped increments belong to $[-2,1]$. For sufficiently small constant $\theta>0$ Taylor's inequality implies that $\exp(-\theta U)$ is a nonnegative supermartingale during this band, stopped also on guard failure or at cutoff: $\Delta U\ge\min(\Delta U,1)$ and the latter has positive conditional mean. An entrance into the band from above has $U\ge\ell n-2$, so optional stopping bounds the probability of reaching $U<\ell n/2$ before exiting above, cutoff, or guard failure by $\exp(-\theta(\ell n/2-2))$. Union over the at most polynomially many vertex lineages (each can be indexed by a vertex it contains) and entrance times shows that all historical components attaining active size more than $\delta_1n$ retain at least $\ell n/2$ active vertices until cutoff, with exponentially small failure. Guard failures are counted separately.
+
+Suppose two macroscopic components remain distinct at regular completion. They have historical large-active ancestors as proved above. At the later of their two threshold times, on the persistence event their distinct descendants each have at least $\ell n/2$ actives. Up to the next $\lfloor\epsilon n\rfloor$ steps, with $\epsilon=\min(\ell/16,c/2)$, the residual stays at least $cn/2$ and hence the process cannot stop. While they have not merged, each has at least $\ell n/4$ actives by the deterministic decrement bound. At each step at least $(\ell n/4)^2$ pairs connect them, all eligible, and $M\le n^2/2$. Their merger thus fails throughout the window with probability $\exp(-c'n)$, uniformly conditional on the state at the threshold. Union over possible vertex lineages and threshold times, and over $O_d(n^{d-1})$ sets $T$, preserves exponential failure. A merger cannot be undone, proving the proposition.
+\end{proof}
+
+\section{Upper bound and the exceptional graph}\label{upper}
+Take $B_0>3(d-1)$ in Proposition~\ref{midprop}. The range $s\ge a_0n$ is handled by Proposition~\ref{macprop}: since $s$ can be chosen as the smallest component of $G-T$, there are at least two macroscopic components. Shrinking $T$ to the neighborhood leaves $S$ a component and does not impair the upper bound $s\le(n-t)/2$ or the fact that the complement of $S\cup T$ has at least $s$ vertices; equivalently the original smallest-component choice with the original $T$ suffices in the macroscopic proposition.
+
+For $s\le K\log n/\log\log n$ choose $D>6(d-1)+4$. Beyond a sufficiently large fixed $s$, Lemma~\ref{smallgeom}(2) gives a bicyclic core on between $D$ and $C_{D,d,K}(\log\log n)^2$ vertices, so Lemma~\ref{countcore} makes its probability $o((\log n)^{-3(d-1)})$. In the remaining bounded range $s$, Lemma~\ref{smallgeom}(1) gives finitely many excess-core types $H$ with $2e(H)-v(H)\ge3(d-1)$, equality only for $J_d$. The fixed-core expectation bound shows
+\begin{equation}\label{badupper}
+ \Pb(\R,\kappa(G)<d)=O_d((\log n)^{-3(d-1)}),
+\end{equation}
+and the subevent in which no $J_d$ occurs has probability $o((\log n)^{-3(d-1)})$. Any copy of $J_d$ in a regular graph isolates its two central vertices from the rest after deleting its $d-1$ outer vertices, since the centers already have degree $d$ within the copy. For large $n$ it therefore witnesses failure of $d$-connectivity.
+
+\section{A matching lower bound}\label{lower}
+We exhibit $J_d$ on a specified labeled set of $v=d+1$ vertices, together with regular completion. Put $e=2d-1$, $N=n-v$, and $K=(d-1)(d-2)=dv-2e$. The integer $K$ is even; every outer marked vertex will receive precisely $d-2$ exterior edges and the two central vertices none. The desired number of internal base edges on the $N$ unmarked vertices is $B'=(dN-K)/2$. Fix $0<\alpha<\beta<1/2$. Choose $K$ distinct residual base counts in $[N^\alpha,N^\beta]$, and in decreasing order prescribe the outer marked recipient of each of the $K$ exterior hits (each outer vertex repeated $d-2$ times). Until the base fills, forbid all other insertions involving marked vertices. After the base fills, insert the edges of $J_d$ in any one designated order.
+
+The auxiliary base model performs uniform eligible internal base edges, with the scheduled $K$ external increments interspersed at the designated residual base counts. An external increment selects a uniform active base partner not already joined to its designated marked recipient. This increases that partner's actual degree, and is instantaneous in the clock used below. All scheduled times have large residual and partners are available. If $m$ is remaining internal base edges, its actual total deficit is $2m$ plus the number of scheduled increments still pending. Hence
+\begin{equation}\label{baseplus}
+  2m/d\le A\le2m+K,\qquad
+  A(A-1-d)/2\le M\le A(A-1)/2 ,
+\end{equation}
+where $M$ counts eligible internal edges on the base. After the last scheduled increment the base may in principle get stuck with unfilled caps. We prove completion with probability $1-o(1)$, uniformly in the schedule.
+
+\begin{lemma}\label{forcedregular}
+The auxiliary base process completes all caps with probability $1-o(1)$, and for some constant $C_d$ there is a fixed positive probability, uniformly over the schedules, of completion with
+\[
+ \sum_{\text{internal base steps}}2/A
+   \le \log N+(d-1)\log\log N+C_d .
+\]
+\end{lemma}
+\begin{proof}
+At internal residual $m_0=\lfloor N^{1-\delta}\rfloor$ the forced increments have not begun. The ordinary residual then differs by $K/2=O_d(1)$. By \eqref{earlycounts}, with probability $1-o(1)$ the number of base vertices of degree $j\le d-2$ is at most
+\[
+ C_d m_0/(\log N)^{d-1-j}.
+\]
+Given this early state, for an active vertex the conditional hit probability at an internal base step at residual $r$ is between $r^{-1}-C_d r^{-2}$ and $C_d/r$, by \eqref{baseplus}. A vertex that has degree at most $d-2$ at a later residual had to remain active; scheduled external hits only raise its degree. For a vertex of degree $j$ at $m_0$, enumerate its possible internal hit positions, at most $d-2-j$ of them. At all other internal steps the no-hit factor is at most $1-1/r+C_d/r^2$. Multiplying those factors gives $C_d(r_0+1)/m_0$ at residual $r_0$ (for each omitted hit step the inverse of its no-hit upper factor costs at most a fixed constant when $r_0$ is large). Sum the at most $d-2-j$ hits with factors $C_d/r$. Dropping restrictions on external choices only enlarges the probability. This proves the bound
+\[
+ C_d\frac{r_0+1}{m_0}
+   (1+\log(m_0/(r_0+1)))^{d-2-j}
+\]
+for remaining of degree at most $d-2$ at $r_0$. The use of conditional one-step bounds is legitimate for each hit-time list, by restricting to histories still active and summing over subsequent forced choices. Take $r_0=\lfloor\sqrt{\log N}\rfloor$, which is necessarily reached since the residual up to there is large and implies availability of base edges. All forced hits are then done. Summing the displayed bound with the early degree counts shows that the expected number of low-degree active vertices at $r_0$ on the early guard is $O_d((r_0+1)/\log N)=o(1)$.
+
+Thus with high probability all remaining active vertices have degree $d-1$ at $r_0$, and thereafter each eligible edge removes its two endpoints from the active set. At $r_0$ there are at most $d r_0$ forbidden active pairs (already adjacent vertices). If a given such pair is still active at residual $r>R$, the probability at the next step of hitting at least one endpoint is at least $2/r-C_d/r^2$ by $A=2r$, or by counting its eligible incident pairs directly. For a fixed sufficiently large $R$, which is necessarily reached from this state, the pair survival probability is at most $C_d((R+1)/r_0)^2$ by multiplication. Hence with probability $1-o(1)$ no forbidden pair remains at $R$. Each subsequent edge saturates both endpoints, so none is created among remaining actives and the base completes.
+
+It remains to establish a bounded upper tail for the total raw clock. Give each internal step, while $A\ge2d+2$, an independent conditional exponential holding time of mean $2(1-d/(A-1))/A$. The scheduled increments require no time. At every time during which a specified vertex is active and the guard $A\ge2d+2$ holds, its conditional internal-edge hit intensity is at least one: its eligible incident-pair count is at least $A-1-d$, and $M\le A(A-1)/2$. Thinning those hits to intensity one, and continuing by an artificial independent unit-rate clock when the vertex saturates or the guard ends, gives a rate-one Poisson counting process for that vertex. To justify the comparator, use independent marks on each actual jump with acceptance probability the reciprocal of the current vertex hit intensity. While thinning is used the conditional accepted intensity is exactly one; when the artificial clock is used it is also one. The unit-jump process with deterministic conditional intensity one is Poisson, as follows for example by applying the compensator identity to its probability generating function after any deterministic starting time (yielding the rate-one Poisson generating function for the increment conditional on the starting filtration). No independence between the comparators for different vertices is required.
+
+If the guard has not ended by time $u$, at least one vertex remains active, hence its comparator has fewer than $d$ marks by $u$. Forced increments can only accelerate saturation. A union bound gives probability at most
+$N e^{-u}\sum_{j=0}^{d-1}u^j/j!$ for the guard duration exceeding $u$. Take $u=\log N+(d-1)\log\log N+C$ with a large fixed $C$, making this probability at most $0.1$.
+
+Conditional on the embedded auxiliary history including forced choices, the holding-time variances sum to $O_d(1)$ by $\sum A^{-2}\le C_d\sum_{m\ge1}m^{-2}$. Also the difference of the sum of their means from the raw clock before the guard ends is $O_d(1)$ by the same bound. Chebyshev's inequality with a sufficiently large constant shows that with probability at least $0.9$ their actual sum differs from the sum of their means by at most that constant, uniformly over histories. Once the guard ends only $O_d(1)$ steps are left, by the total deficit bound, with all forced increments already done. Intersect the two preceding events and the uniform high-probability regularity event. This yields the positive-probability clock bound and proves the lemma.
+\end{proof}
+
+While following a successful auxiliary base history every marked vertex is active, so on each internal base step the full denominator is exactly
+$M+vA-p+\binom v2$, where $p\le K$ counts already formed marked-base pairs whose base endpoint is active. The normalization factor for that step is therefore at least $\exp(-2v/A-C_d/A^2)$ when $A$ is large, using \eqref{baseplus}. Steps with bounded $A$ cost only a fixed positive factor along a completed base history, since there are $O_d(1)$ such steps and at least one eligible base edge. At a scheduled increment to a specified recipient there are at least $A-d$ available base partners and the denominator is at most $M+vA+\binom v2$. The full category probability is at least $c_d/A\ge c'_d/m$ at that large residual. Conditional on this category, the uniform choice of partner is precisely the auxiliary transition. After the base has filled its caps (including its external increments), all unmarked vertices are saturated. The scheduled internal edges of $J_d$ are feasible, because each outer marked vertex has degree $d-2$ and the central vertices degree zero. Their prescribed finite ordering has probability at least $\binom v2^{-e}$.
+
+Integrate the product of these likelihood factors over the positive-probability histories in Lemma~\ref{forcedregular}; the sum of inverse-square errors is bounded. For the fixed list of scheduled residuals $m_1,\ldots,m_K$ the resulting probability is at least
+\[
+ c_d N^{-v}(\log N)^{-v(d-1)}
+       \prod_{j=1}^K m_j^{-1}.
+\]
+Different prescribed lists have disjoint histories: all $K$ external hits are specified, before base completion, and their residuals can be read back from the full trajectory. Partition the exponent interval $[\alpha,\beta]$ into $K$ disjoint intervals of positive length. Choose one residual from each in order; each sum of reciprocals is comparable to $\log N$. Summing the disjoint list probabilities proves for this labeled copy
+\begin{equation}\label{copyprob}
+ \Pb(\R,\ \text{this copy occurs})\ge
+     c_d N^{-v}(\log N)^{-v(d-1)+K}
+   = c_d N^{-v}(\log N)^{v-2e}.
+\end{equation}
+
+Let $Z$ count copies of $J_d$ on regular outputs and be zero otherwise. There are $(n)_v/|\operatorname{Aut}(J_d)|$ labeled candidate copies, so \eqref{copyprob} and Lemma~\ref{countcore} yield
+\[
+ \E Z=\Theta_d((\log n)^{-3(d-1)}).
+\]
+For disjoint copies the fixed excess-core estimate as applied to $J_d\sqcup J_d$ bounds the expected number of pairs by $O_d((\log n)^{-6(d-1)})$. For distinct overlapping copies their union is again a connected graph of minimum degree at least two and positive surplus. If adjoining the second copy introduces $l$ new vertices and $k$ new edges, then $k\ge l$, because each new vertex has at least two incident edges in that second copy, all of which are new. Also $k\ge1$ because the copies are distinct as subgraphs and have the same number of edges. The union's value $2e-v$ exceeds that of a single copy by $2k-l\ge1$. There are only finitely many overlap types and Lemma~\ref{countcore} bounds the overlapping-pair expectation by $O_d((\log n)^{-3(d-1)-1})$. Thus $\E Z(Z-1)=o(\E Z)$, giving
+\[
+ \Pb(Z>0)\sim\E Z,\qquad \Pb(Z\ge2)=o(\E Z).
+\]
+In Section~\ref{upper} we bounded the probability of any regular failure without a copy by $o((\log n)^{-3(d-1)})$. Each copy is itself a separator witness. This proves both the joint-probability and uniqueness statements of Theorem~\ref{main}, and dividing the sharp order bounds by $\Pb(\R)\to1$ proves its conditional assertion.
+
+\section*{AI use and verification}
+Generative AI contributed substantially to the underlying mathematical work, including the excess-core exposure estimate, reduced-cap likelihood and deletion-stable lineage argument, and the finite scheduled-insertion construction. AI was also used to review the proofs and their scope against the cited primary sources and to draft and check this English manuscript. The ordinary proof is not a formal Lean verification and the manuscript has not been externally peer reviewed. No exact leading constant for the failure probability is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{GRW} C. Greenhill, A. Ruci\'nski and N.~C. Wormald, Connectedness of the degree bounded star process, \emph{Combin. Probab. Comput.} \textbf{12} (2003), 269--283. \href{https://doi.org/10.1017/S0963548302005357}{doi:10.1017/S0963548302005357}.
+\bibitem{HM} V. Harangi and K. M\'arton, An excess of cycles in the random $d$-process, preprint (2026), \href{https://arxiv.org/abs/2612.10804}{arXiv:2612.10804}.
+\bibitem{RW92} A. Ruci\'nski and N.~C. Wormald, Random graph processes with degree restrictions, \emph{Combin. Probab. Comput.} \textbf{1} (1992), 169--180. \href{https://doi.org/10.1017/S0963548300000183}{doi:10.1017/S0963548300000183}.
+\bibitem{RW02} A. Ruci\'nski and N.~C. Wormald, Connectedness of graphs generated by a random $d$-process, \emph{J. Aust. Math. Soc.} \textbf{72} (2002), 67--85. \href{https://doi.org/10.1017/S1446788700003591}{doi:10.1017/S1446788700003591}.
+\bibitem{W} N.~C. Wormald, Models of random regular graphs, in \emph{Surveys in Combinatorics, 1999}, London Math. Soc. Lecture Note Ser. \textbf{267}, Cambridge University Press, 1999, pp. 239--298. \href{https://doi.org/10.1017/CBO9780511721335.010}{doi:10.1017/CBO9780511721335.010}.
+\end{thebibliography}
+\end{document}
+

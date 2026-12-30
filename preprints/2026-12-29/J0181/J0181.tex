@@ -1,0 +1,253 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black,pdftitle={Failure of domination for absolutely two-summing operators on Lp and sequence spaces},pdfauthor={Zhen Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\K}{\mathbb K}
+\newcommand{\tr}{\operatorname{tr}}\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dd}{\,\mathrm d}\newcommand{\HS}{\mathrm{HS}}
+\title[Failure of two-summing domination]{Failure of domination for absolutely two-summing operators from $\ell^p$ and $L^p$ into Hilbert lattices}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 2026. Private draft.}
+\subjclass[2020]{Primary 47B10; Secondary 47B65, 46B42, 46B28}
+\keywords{Absolutely summing operators, positive domination, Banach lattices, tensor products, cotype}
+\begin{document}
+\begin{abstract}
+For each $2<p<\infty$ we construct positive compact operators $0\le R\le T:\ell^p\to\ell^2$ such that $T$ is absolutely $2$-summing and $R$ is not. The same holds from $L^p(0,1)$ into $L^2(0,1)$, over both real and complex scalars. This answers negatively the higher-domain-cotype, cotype-two-range domination question of Flores, Hern\'andez and Tradacete (2011, Problem 7) and Palazuelos, S\'anchez P\'erez and Tradacete (2012, Question 3.9). The construction starts with a strict reversal of the $2$-summing norm for two ordered nonnegative matrices on $\ell^p_3$, obtained from exposed faces of a Gram-matrix optimization. Exact tensor multiplication and a block-diagonal sum yield the infinite-dimensional obstruction. The dominating operator can even be chosen absolutely $s$-summing for some $s<2$ depending on $p$.
+\end{abstract}
+\maketitle
+\section{Problem and result}
+For Banach spaces over $\K=\R$ or $\C$, denote by $\pi_s(U)$ the absolutely $s$-summing norm of a linear operator $U:E\to F$, that is, the least constant in
+\[
+ \Big(\sum_j\|Ux_j\|^s\Big)^{1/s}
+ \le\pi_s(U)\sup_{\phi\in B_{E^*}}
+              \Big(\sum_j|\phi(x_j)|^s\Big)^{1/s}
+\]
+for every finite family $(x_j)$ in $E$; the value is infinite if no finite constant exists. This is the ordinary absolutely summing ideal, with no positivity restriction on the test family.
+
+The domination problem studied here is the order relation $0\le R\le T$ for bounded positive linear operators between Banach lattices, meaning that both $R$ and $T-R$ take nonnegative elements to nonnegative elements. On coordinate lattices the condition is precisely entrywise nonnegativity and entrywise comparison of the matrices. The operator norm is monotone for positive operators, but absolute summability need not be.
+
+Flores, Hern\'andez and Tradacete \cite[p.~614, Problem 7]{FHT} asked whether $\pi_2(R)$ is bounded by a constant times $\pi_2(T)$ when the \emph{domain} has cotype greater than two and the \emph{range} has cotype two. Palazuelos, S\'anchez P\'erez and Tradacete \cite[p.~219, Question 3.9]{PST} asked the corresponding domination question for a domain without cotype two and a cotype-two range. Their earlier theorem (Theorem 3.3 in \cite{PST}) establishes domination, with a constant depending on the cotype parameters, when both lattices have cotype two. Their Example 4.2 gives finite matrices from $\ell^1_3$ into $\ell^2_2$ for which the $2$-summing norm is not monotonically increasing; this is compatible with the cotype-two domination theorem. The failure already known in the opposite regime, where the range has cotype greater than two (Example 6.4 of \cite{FHT} and Proposition 3.6 of \cite{PST}), does not answer the question with cotype-two target. We use a Hilbert lattice target throughout.
+
+\begin{theorem}\label{th:main}
+For every fixed $p$ with $2<p<\infty$, and for either scalar field, there is a number $s_0\in(1,2)$ and a pair of positive compact operators
+\[
+ 0\le R\le T:\ell^p\longrightarrow\ell^2
+\]
+such that $\pi_{s_0}(T)<\infty$ and $\pi_2(R)=\infty$. Consequently this pair disproves domination simultaneously for $\pi_s$ at every $s\in[s_0,2]$. The same conclusion holds for $L^p(0,1)\to L^2(0,1)$.
+\end{theorem}
+The result already at $p=4$ gives a negative answer to both original questions even qualitatively: $\ell^4$ has cotype four but not cotype two, while $\ell^2$ has cotype two. The finite-dimensional precursor is of independent use in the construction.
+\begin{proposition}\label{pr:finite}
+For each $2<p<\infty$ there are nonnegative real matrices $B\le C$, viewed as maps from $\ell^p_3$ into some finite $\ell^2_m$, with $\pi_2(B)>\pi_2(C)$. The same strict inequality holds on their complexifications.
+\end{proposition}
+In finite dimensions all operators are summing; a strict inequality by itself is not the desired infinite-dimensional counterexample. Sections~\ref{sec:tensor}--\ref{sec:direct} explain the amplification. No failure at $s=1$ is asserted; domination for absolutely $1$-summing positive operators with Hilbert lattice target is already known \cite[Proposition 6.2]{FHT}.
+
+\section{The Gram optimization and three projective directions}
+Work first with real spaces and a fixed $2<p<\infty$. Write $p'=p/(p-1)$. Let
+\[
+ \mathcal G_p=\{G\in\R^{3\times3}: G=G^\top\ge0,\
+       f^\top Gf\le1\ \text{for every }\|f\|_{p'}\le1\},
+\]
+where $G\ge0$ in this display means positive semidefinite. This set is compact: testing standard unit vectors gives $0\le G_{ii}\le1$, and positive semidefiniteness bounds the other entries. For any real matrix $U:\ell^p_3\to\ell^2_m$,
+\begin{equation}\label{eq:gram}
+ \pi_2(U)^2=\max_{G\in\mathcal G_p}\tr(U^\top U G).
+\end{equation}
+Indeed a finite test family, assembled as columns of a matrix $A:\ell^2_d\to\ell^p_3$, has weak $2$-norm $\|A\|$. For $\|A\|\le1$, its Gram $G=AA^\top$ lies in $\mathcal G_p$, and the square of the output norm is $\|UA\|_{\HS}^2=\tr(U^\top UG)$. Conversely every $G$ in the compact set factors in this way (use its positive square root); the inequality defining $\mathcal G_p$ guarantees the required adjoint norm of $A$. We use this standard reformulation to force a negative off-diagonal entry at a maximizing Gram, while the exposing matrix is a Gram of a nonnegative operator.
+
+Let $S:\ell^2_2\to\ell^p_3$ have rows
+\[
+ r(\cos\theta_i,\sin\theta_i),\quad i=1,2,3,
+\]
+where the unoriented directions have angles $-\pi/3,0,\pi/3$; the positive $r$ is chosen so that $\|S\|=1$. Row reordering and sign changes are permitted in the construction (the eventual $B,C$ will themselves be nonnegative). Put $G_0=SS^\top\in\mathcal G_p$.
+
+\begin{lemma}\label{lem:directions}
+For $2<p<4$ the maximizing directions of $\|Sh\|_p$ over real unit vectors $h$ include the angles $\pi/6,\pi/2$. For $4<p<\infty$ they include the angles $0,\pm\pi/3$. At $p=4$ every direction is maximizing. These assertions are independent of row signs and ordering.
+\end{lemma}
+\begin{proof}
+Write $h=(\cos\varphi,\sin\varphi)$ and $z_i=\cos^2(\varphi-\theta_i)$. The first two symmetric sums needed below are constants:
+\[
+ \sum_i z_i=3/2,\qquad \sum_i z_i^2=9/8.
+\]
+These identities follow from the cosine double- and quadruple-angle formulas. The multiset is periodic modulo $\pi/3$ and invariant under reflection, so study $\varphi\in[0,\pi/6]$. In the interior the three $z_i$ are positive and pairwise distinct, and the derivative vector is nonzero. Since it is tangent to the intersection $\sum z_i=3/2$, $\sum z_i^2=9/8$, its span is the one-dimensional tangent space there: the gradients of the two constraints are linearly independent. If $\sum_i z_i^a$ with $a=p/2$ has an interior stationary point, it follows that
+\[
+ a z_i^{a-1}=\lambda+\gamma z_i\quad(i=1,2,3)
+\]
+for real scalars $\lambda,\gamma$. For $1<a<2$ the power $z^{a-1}$ is strictly concave, and for $a>2$ it is strictly convex, so three distinct positive arguments cannot satisfy this identity. For $a=2$ the sum is identically $9/8$. Otherwise the extrema occur at the endpoints, whose multisets are $(1,1/4,1/4)$ and $(3/4,3/4,0)$, respectively. The latter minus the former power sum, times $4^a$, equals
+\[
+ H(a)=2\cdot3^a-4^a-2.
+\]
+Its derivative $2\cdot3^a\log3-4^a\log4$ changes sign once, from positive to negative, and $H(1)=H(2)=0$. Hence $H>0$ on $(1,2)$ and $H<0$ for $a>2$. This proves the maximizing directions by periodicity.
+\end{proof}
+For any maximizing unit $h$ set $x(h)=Sh$ and
+\[
+ f(h)_i=\operatorname{sgn}(x(h)_i)|x(h)_i|^{p-1}.
+\]
+Then $\|x(h)\|_p=\|f(h)\|_{p'}=1$ and $S^\top f(h)=h$. The latter follows from maximizing on the unit circle: differentiating $\|Sh\|_p^p/p$ yields $S^\top f(h)$, which is parallel to $h$; its inner product with $h$ is one. Thus $f(h)^\top G_0 f(h)=1$. We need one more exact contact identity. If $G\in\mathcal G_p$ and $f$ is on the real $\ell^{p'}$ unit sphere with $f^\top Gf=1$, then the differentiable nonnegative function $u\mapsto\|u\|_{p'}^2-u^\top Gu$ has minimum zero at $f$, so
+\begin{equation}\label{eq:tangent}
+ G f=\big(\operatorname{sgn}(f_i)|f_i|^{p'-1}\big)_i .
+\end{equation}
+The formula is valid also when some coordinates vanish, since $p'>1$. At our contacts $f(h)$ it yields $Gf(h)=x(h)$ for every maximizing $G$ that saturates that contact.
+
+\section{Nonnegative matrix seeds}
+\subsection{Exponents strictly between two and four}
+Order the row directions as $2\pi/3,0,\pi/3$ (one row has reversed sign). For the maximizing angles $\pi/6,\pi/2$ take the corresponding $h_1,h_2$. Set $x=2^{-1/p}$ and $a=x^{p-1}$. Directly from the cosines and normalization,
+\[
+ x(h_1)=(0,x,x),\quad x(h_2)=(x,0,x),\qquad
+ f_1=(0,a,a),\quad f_2=(a,0,a).
+\]
+The positive semidefinite matrix $D=f_1 f_1^\top+f_2 f_2^\top$ exposes the face $\tr(DG)=2$, since each contact contributes at most one and $G_0$ realizes both. Every maximizer $G$ saturates each contact and therefore, by \eqref{eq:tangent}, satisfies $G f_i=x(h_i)$. From the first coordinates,
+\[
+ G_{12}+G_{13}=0,\qquad
+ G_{11}+G_{13}=x/a=2^{(p-2)/p}.
+\]
+Since $G_{11}\le1$, it follows that
+\[
+ G_{12}\le1-2^{(p-2)/p}<0
+\]
+on the entire maximizing face.
+
+Let $\alpha>0$ be small and add $\alpha^2 e_1e_1^\top$ to $D$. The maximizers of the perturbed objective approach the maximizing face of $D$ as $\alpha\downarrow0$: otherwise a subsequence, by compactness and convergence of the continuous linear objectives, would have a limit outside that face. Hence for some sufficiently small fixed $\alpha>0$ there is $\delta>0$ such that $G_{12}\le-\delta$ at every maximizer for $D_\alpha=D+\alpha^2e_1e_1^\top$. This matrix is $B^\top B$ for the nonnegative matrix $B$ whose rows are $f_1^\top,f_2^\top,\alpha e_1^\top$. Increase its last row to $\alpha e_1^\top+\epsilon e_2^\top$ to obtain $C_\epsilon\ge B$. Then
+\[
+ C_\epsilon^\top C_\epsilon
+ =D_\alpha+\alpha\epsilon(e_1e_2^\top+e_2e_1^\top)
+           +\epsilon^2e_2e_2^\top.
+\]
+Every maximizing $G_\epsilon$ for the new objective has $G_{\epsilon,12}\le-\delta/2$ once $\epsilon>0$ is sufficiently small, by the same compactness argument. By \eqref{eq:gram},
+\[
+ \pi_2(C_\epsilon)^2-\pi_2(B)^2
+ \le2\alpha\epsilon G_{\epsilon,12}+\epsilon^2G_{\epsilon,22}
+ \le-\alpha\delta\epsilon+\epsilon^2<0
+\]
+for small enough positive $\epsilon$. This supplies Proposition~\ref{pr:finite} in this range with three rows.
+
+\subsection{Exponents four and above}
+Use the ordered angles $\pi/3,0,-\pi/3$ with original signs. At the three aligned maximizing angles $0,\pi/3,-\pi/3$, the functionals $f(h)$ are respectively, up to the common positive factor $r^{p-1}$,
+\[
+ (b,1,b),\qquad (1,b,-b),\qquad (-b,b,1),
+ \quad b=2^{1-p}.
+\]
+They span $\R^3$: the last two have a nonzero difference proportional to $(1,0,-1)$, and their sum and the first vector are independent in the plane with equal first and third coordinates, since $1-b-2b^2>0$. The first functional is strictly positive entrywise. Let $D$ be a convex combination with all three weights positive of the outer products $f(h)f(h)^\top$. Taking the weight of the first one sufficiently close to one ensures $D$ is entrywise strictly positive. It is positive definite by the span property.
+
+Let $k=(1,-1,1)^\top$. The pivot-angle relation gives $S^\top k=0$ and $\ker(G_0)=\R k$. For small $\eta>0$ the symmetric matrix $W=D-\eta kk^\top$ is still positive definite and entrywise strictly positive. For $G\in\mathcal G_p$,
+\[
+ \tr(WG)\le \sum_h \lambda_h f(h)^\top G f(h)\le1,
+\]
+and $G_0$ attains equality. Equality for any other $G$ implies $k^\top Gk=0$ and each of the three contacts is saturated. Positive semidefiniteness gives $Gk=0$, so $G=S H S^\top$ for a symmetric real $2\times2$ matrix $H$. Using $S^\top f(h)=h$, the contact equations become $h^\top Hh=1$ at $0,\pm\pi/3$. The three equations give $H_{11}=1$, $H_{12}=0$ and $H_{22}=1$. Thus $G_0$ is the unique maximizer. Its entry $G_{0,13}=r^2\cos(2\pi/3)=-r^2/2$ is negative.
+
+\begin{lemma}\label{lem:cp}
+Every real symmetric positive definite $3\times3$ matrix with strictly positive entries is a sum of finitely many outer products of nonnegative real vectors.
+\end{lemma}
+\begin{proof}
+Write its entries as $q_{ij}$. For some pivot $i$ with the other distinct indices $j,k$ we have $q_{jk}\ge q_{ji}q_{ik}/q_{ii}$. Indeed if the inequality failed for pivots $i$ and $j$, multiplying their strict reverse inequalities would give $1<q_{ij}^2/(q_{ii}q_{jj})$, contradicting positive definiteness. Subtract the outer product of the nonnegative vector $q_{\bullet i}/\sqrt{q_{ii}}$. Its residual has zero $i$-th row and column; the other $2\times2$ block is the positive semidefinite Schur complement with nonnegative entries. A nonnegative positive semidefinite $2\times2$ matrix is a sum of nonnegative outer products by scalar Cholesky: when its leading diagonal entry is positive, extract its first column divided by the square root of that entry, leaving only a nonnegative last diagonal entry; when the leading diagonal vanishes, so does the corresponding off-diagonal. Embed the small vectors into the three coordinates.
+\end{proof}
+For sufficiently small $\alpha>0$, $W-\alpha^2e_1e_1^\top$ is positive definite and entrywise positive. Apply Lemma~\ref{lem:cp} and append the row $\alpha e_1^\top$ to a nonnegative matrix factor, producing $B$ with $B^\top B=W$. Increase this appended row by $\epsilon e_3^\top$, obtaining $C_\epsilon\ge B$ and Gram
+\[
+ W+\alpha\epsilon(e_1e_3^\top+e_3e_1^\top)+\epsilon^2e_3e_3^\top .
+\]
+As $\epsilon\downarrow0$, any maximizing Gram $G_\epsilon$ converges to $G_0$ by compactness and uniqueness. Consequently \eqref{eq:gram} gives
+\[
+ \pi_2(C_\epsilon)^2-\pi_2(B)^2
+ \le 2\alpha\epsilon G_{\epsilon,13}+\epsilon^2G_{\epsilon,33}<0
+\]
+for sufficiently small $\epsilon>0$. This includes $p=4$, without requiring the continuum of contacts available at that exponent.
+
+\subsection{Complex scalars}
+For a real matrix $U:\ell^p_n\to\ell^2_m$ with $p\ge2$, its real and complex $2$-summing norms coincide. In fact a complex weak-$2$ test has a positive semidefinite Hermitian Gram $G$ satisfying the complex dual-ball inequalities. Its real part is positive semidefinite on real vectors and satisfies the real dual inequalities. The trace against the real symmetric $U^\top U$ is unchanged (the imaginary antisymmetric part contributes zero). This proves the complex norm is at most the real norm. Conversely a contraction $A:\ell^2_d(\R)\to\ell^p_n(\R)$ extends to a complex contraction: for real $u,v$,
+\[
+ \|A(u+iv)\|_p
+ \le(\|Au\|_p^2+\|Av\|_p^2)^{1/2}
+ \le\|u+iv\|_2
+\]
+by the triangle inequality in $\ell^{p/2}$. The Hilbert--Schmidt norms of the real and complex versions of $UA$ are identical. Thus every real test gives the same lower bound in the complex case. Proposition~\ref{pr:finite} follows over both fields.
+
+\section{Tensor multiplication of the summing norm}
+\label{sec:tensor}
+For matrices $U_i:\ell^{p}_{n_i}\to\ell^2_{m_i}$, $i=1,2$, use their Kronecker product as an operator from $\ell^p_{n_1n_2}$ to $\ell^2_{m_1m_2}$, with the usual product-index coordinates.
+\begin{proposition}\label{pr:tensor}
+For $2\le p<\infty$ and either field,
+\[
+ \pi_2(U_1\otimes U_2)=\pi_2(U_1)\pi_2(U_2).
+\]
+For $1\le s\le2$, the upper inequality
+\begin{equation}\label{eq:subtensor}
+ \pi_s(U_1\otimes U_2)\le\pi_s(U_1)\pi_s(U_2)
+\end{equation}
+holds also (indeed for any $1\le p\le\infty$).
+\end{proposition}
+\begin{proof}
+Use Pietsch domination \cite{DJT}: obtain probability measures $\mu_i$ on the dual unit balls, evaluation maps $j_i$ into $L^s(\mu_i)$, and bounded maps $A_i$ on the finite-dimensional evaluation subspaces $V_i=j_i(\ell^p_{n_i})$ into the Hilbert targets, such that $U_i=A_i j_i$, $\|A_i\|\le\pi_s(U_i)$. Arbitrarily small extra constants may be used and then removed if desired.
+
+For a vector in product coordinates, its evaluation under product functionals is $g\in V_1\otimes V_2\subset L^s(\mu_1\times\mu_2)$. Apply $A_1$ on slices in the first coordinate. The resulting Hilbert-valued function $y$ on the second coordinate has scalar Hilbert coordinates $y_j\in V_2$, and
+\[
+ \|y\|_{L^s(\mu_2;\ell^2_{m_1})}
+ \le\|A_1\|\|g\|_{L^s(\mu_1\times\mu_2)}
+\]
+by pointwise boundedness and integration. Then apply $A_2$ to each $y_j$. The Hilbert output norm has bound
+\begin{align*}
+ \|(A_1\otimes A_2)g\|_2
+ &\le\|A_2\|\Big(\sum_j\|y_j\|_{L^s(\mu_2)}^2\Big)^{1/2}\\
+ &\le\|A_2\|\left\|\Big(\sum_j|y_j|^2\Big)^{1/2}\right\|_{L^s(\mu_2)}
+\end{align*}
+by Minkowski's integral inequality with exponent $2/s\ge1$. This uses the actual evaluation subspaces; it does not extend $A_i$ to the full $L^s$ spaces. Each product functional has $\ell^{p'}$ norm at most one (the product of the norms). The resulting evaluation estimate with the product probability is a Pietsch inequality, proving \eqref{eq:subtensor} including at $s=2$.
+
+For the reverse at $s=2$, let $A_i':\ell^2_{d_i}\to\ell^p_{n_i}$ be contractions with $\|U_iA_i'\|_{\HS}$ arbitrarily close to $\pi_2(U_i)$. They exist by the weak-$2$ sequence characterization used in \eqref{eq:gram}, valid in both scalar fields and for any source dimension. Their Kronecker product is a contraction $\ell^2_{d_1d_2}\to\ell^p_{n_1n_2}$. Indeed reshape the input as a matrix $(x_{ij})$, apply $A_2'$ on each row $i$ to obtain $(y_{ik})$, then $A_1'$ on each column $k$. Bound the final norm by
+\begin{align*}
+ \left(\sum_k\left(\sum_i |y_{ik}|^2\right)^{p/2}\right)^{1/p}
+ &\le\left(\sum_i\left(\sum_k|y_{ik}|^p\right)^{2/p}\right)^{1/2}\\
+ &\le \left(\sum_{i,j}|x_{ij}|^2\right)^{1/2},
+\end{align*}
+using Minkowski in $\ell^{p/2}$ and the row contractions. The Hilbert--Schmidt output norm for this test is the product of the two Hilbert--Schmidt norms. Letting both approach their suprema proves the reverse bound at $2$.
+\end{proof}
+
+\section{Infinite-dimensional counterexamples and the exponent below two}
+\label{sec:direct}
+Fix a finite pair $B\le C$ of Proposition~\ref{pr:finite}, interpreted over the chosen field. We first note that
+\begin{equation}\label{eq:limit}
+ \lim_{s\uparrow2}\pi_s(C)=\pi_2(C).
+\end{equation}
+A Pietsch probability for $\pi_2(C)$ may be chosen finitely supported: in finite dimensions its second moment matrix is an element of the convex hull of the compact set of rank-one moment matrices of unit dual vectors, so Carath\'eodory's theorem gives an exact finite representation (Hermitian matrices over the complex field, as a real vector space). Preserving this matrix preserves the quadratic Pietsch inequality for every input. After removing any zero weights let $w_*>0$ be the smallest weight. On the resulting finite probability space, the elementary comparison $\|g\|_2\le w_*^{1/2-1/s}\|g\|_s$ for $s<2$ gives
+\[
+ \pi_2(C)\le\pi_s(C)\le\pi_2(C)w_*^{1/2-1/s}.
+\]
+The lower bound is the standard inclusion theorem for summing ideals \cite{DJT}; the upper bound follows directly from the finite Pietsch inequality. This proves \eqref{eq:limit}. Alternatively one may choose a Pietsch constant slightly larger than optimal first, leaving the strict gap intact. Choose $1<s_0<2$ so that
+\[
+ q=\frac{\pi_2(B)}{\pi_{s_0}(C)}>1.
+\]
+If desired a common $s_0$ for the two fields is obtained by taking the larger of the two sufficiently close choices.
+
+Choose increasing positive integers $n_j$ with $q^{n_j}\ge 2^{2j}$, $j\ge1$, and scale their tensor powers by $c_j=2^{-j}\pi_{s_0}(C)^{-n_j}$. Put 
+\[
+ R_j=c_jB^{\otimes n_j},\qquad T_j=c_jC^{\otimes n_j}.
+\]
+These finite matrices satisfy $0\le R_j\le T_j$, and Proposition~\ref{pr:tensor} gives
+\[
+ \pi_{s_0}(T_j)\le 2^{-j},\qquad
+ \pi_2(R_j)=2^{-j}q^{n_j}\ge2^j.
+\]
+Identify the $\ell^p$-sum of their source blocks $\ell^p_{3^{n_j}}$ with $\ell^p$ by enumerating all coordinates; likewise the $\ell^2$-sum of their range blocks is $\ell^2$. The coordinate projections and inclusions have norm one. Define the block-diagonal operators $R,T$ by these blocks. The summing ideal property and summability of $2^{-j}$ show that the sum for $T$ converges in the complete ideal of absolutely $s_0$-summing operators (hence in operator norm), with $\pi_{s_0}(T)\le\sum_j2^{-j}<\infty$. The analogous sum for $R$ converges in operator norm, because positive order on coordinate lattices gives
+\[
+ \|R_j u\|_2\le \|T_j|u|\|_2\le \|T_j\|\|u\|_p
+ \quad\text{and}\quad\|T_j\|\le2^{-j}.
+\]
+Both $R,T$ are compact as norm limits of finite-rank truncations and $0\le R\le T$. If $R$ were $2$-summing, its block compressions would have uniformly bounded $2$-summing norm by the ideal property, contrary to $\pi_2(R_j)\ge2^j$. Inclusion of summing ideals gives the simultaneous failure for every $s\in[s_0,2]$. This proves the sequence-space assertion of Theorem~\ref{th:main}, including its stronger summability threshold. In particular, the traditional finite-dimensional constant cannot exist even if allowed to depend on the fixed infinite-dimensional pair of spaces.
+
+To transfer to $L^p(0,1)$, choose pairwise disjoint measurable intervals $I_j$ of positive length. Define a positive isometry $J_p:\ell^p\to L^p(0,1)$ by normalized indicators $e_j\mapsto |I_j|^{-1/p}1_{I_j}$ and the positive contraction $P_p:L^p(0,1)\to\ell^p$ by coordinates $|I_j|^{-1/p'}\int_{I_j}f$. Hölder's inequality and disjointness prove contraction, and $P_p J_p=I$. Use the same construction with $p=2$ for the target. Then $\widetilde R=J_2RP_p$ and $\widetilde T=J_2TP_p$ remain positive, ordered and compact, with $\widetilde T$ absolutely $s_0$-summing by the ideal property. If $\widetilde R$ were $2$-summing then $P_2\widetilde R J_p=R$ would be as well. The nonatomic assertion follows.
+
+\section{The boundary exponents and scope}
+Among classical spaces these results give the exact exponent range where domination of absolutely $2$-summing operators into the usual Hilbert lattice fails: every finite $p>2$. For $1\le p\le2$ both domain and range have cotype two, so the earlier Theorem 3.3 of \cite{PST} applies. At $p=\infty$, $\ell^\infty$ is a $C(K)$-space and $L^\infty(0,1)$ admits the usual commutative $C(K)$ identity representation. The positive result for $C(K)$ sources is already covered by \cite[Proposition 6.1]{FHT}, alternatively every bounded operator from these spaces into a Hilbert space is $2$-summing by the little Grothendieck theorem \cite{DJT}. Neither our counterexamples nor these positive cases amount to a characterization of arbitrary Banach lattices lacking cotype two. Both historical references pose the same core domination problem, and the simultaneous exponent interval and nonatomic examples strengthen its negative solution.
+
+\subsection*{AI use declaration}
+This private research manuscript was prepared with substantial generative AI assistance in the design of the finite-dimensional Gram argument, the tensor and summing-ideal estimates, proof and literature checks, and the writing. It has not undergone external peer review or formal proof verification.
+
+\begin{thebibliography}{9}
+\bibitem{DJT} J.~Diestel, H.~Jarchow and A.~Tonge, \emph{Absolutely Summing Operators}, Cambridge Studies in Advanced Mathematics \textbf{43}, Cambridge University Press, 1995.
+\bibitem{FHT} J.~Flores, F.~L.~Hern\'andez and P.~Tradacete, \emph{Domination problems for strictly singular operators and other related classes}, Positivity \textbf{15} (2011), 595--616; online 2010, \href{https://doi.org/10.1007/s11117-010-0100-x}{doi:10.1007/s11117-010-0100-x}.
+\bibitem{PST} C.~Palazuelos, E.~A.~S\'anchez P\'erez and P.~Tradacete, \emph{Maurey--Rosenthal factorization for $p$-summing operators and Dodds--Fremlin domination}, J. Operator Theory \textbf{68} (2012), 205--222, \href{https://jot.theta.ro/jot/archive/2012-068-001/2012-068-001-011.pdf}{journal PDF}.
+\end{thebibliography}
+\end{document}

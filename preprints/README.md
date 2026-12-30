@@ -4,7 +4,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 
 本目录收录已在 Zenodo 公开、并同步至本仓库的数学预印本。每行链接到对应版本、论文及材料。它们尚未经过期刊同行评审；准确结论、证明依赖及 AI 使用说明请参阅各论文。论文数不等于已解决猜想数。
 
-**224 independent publication records / 224 条独立发表记录** (2026-12-30).
+**229 independent publication records / 229 条独立发表记录** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -107,16 +107,21 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0163 | The supercritical second component of the degree-constrained uniform hypergraph process | [10.5281/zenodo.25777565](https://doi.org/10.5281/zenodo.25777565) | [Paper and sources](2026-12-29/J0163/README.md) |
 | J0164 | A Gaussian fluctuation theorem for the degree-restricted hypergraph process | [10.5281/zenodo.25777574](https://doi.org/10.5281/zenodo.25777574) | [Paper and sources](2026-12-29/J0164/README.md) |
 | J0165 | Asymptotic independence of Hamilton compatibility for random perfect matchings | [10.5281/zenodo.25777460](https://doi.org/10.5281/zenodo.25777460) | [Paper and sources](2026-12-29/J0165/README.md) |
+| J0166 | Vertex connectivity and its local obstructions in the random degree-restricted process | [10.5281/zenodo.25777654](https://doi.org/10.5281/zenodo.25777654) | [Paper and sources](2026-12-29/J0166/README.md) |
 | J0167 | A smooth polynomial with contractible zero fiber and pairwise nonisomorphic nonzero fibers | [10.5281/zenodo.25777589](https://doi.org/10.5281/zenodo.25777589) | [Paper and sources](2026-12-29/J0167/README.md) |
 | J0168 | The Fibonacci associative hull and central localizations of its Lie envelopes in characteristic two | [10.5281/zenodo.25777596](https://doi.org/10.5281/zenodo.25777596) | [Paper and sources](2026-12-29/J0168/README.md) |
 | J0169 | Smooth affine-complete affine maximal nonparaboloids in every dimension at least ten | [10.5281/zenodo.25777600](https://doi.org/10.5281/zenodo.25777600) | [Paper and sources](2026-12-29/J0169/README.md) |
 | J0170 | Global convex intersection-body dynamics and fixed-frame polar limits | [10.5281/zenodo.25741552](https://doi.org/10.5281/zenodo.25741552) | [Paper and sources](2026-12-29/J0170/README.md) |
+| J0171 | Real coefficients in finite time-frequency dependences | [10.5281/zenodo.25777677](https://doi.org/10.5281/zenodo.25777677) | [Paper and sources](2026-12-29/J0171/README.md) |
 | J0172 | Counterexamples to the stable Payne-Polya-Weinberger conjecture | [10.5281/zenodo.25741474](https://doi.org/10.5281/zenodo.25741474) | [Paper and sources](2026-12-29/J0172/README.md) |
 | J0180 | High-frequency conformal counterexamples to Osserman's entropy upper bound | [10.5281/zenodo.25740484](https://doi.org/10.5281/zenodo.25740484) | [Paper and sources](2026-12-29/J0180/README.md) |
+| J0181 | Failure of domination for absolutely two-summing operators from lp and Lp into Hilbert lattices | [10.5281/zenodo.25777690](https://doi.org/10.5281/zenodo.25777690) | [Paper and sources](2026-12-29/J0181/README.md) |
 | J0182 | Nonconvex Chebyshev sets in the given norms of strictly convex reflexive Banach spaces | [10.5281/zenodo.25741152](https://doi.org/10.5281/zenodo.25741152) | [Paper and sources](2026-12-29/J0182/README.md) |
+| J0183 | Further growth of nonsymmetric product sets in arbitrary groups | [10.5281/zenodo.25777694](https://doi.org/10.5281/zenodo.25777694) | [Paper and sources](2026-12-29/J0183/README.md) |
 | J0184 | Nonalgebraic harmonic quadrature domains in every dimension greater than two | [10.5281/zenodo.25741534](https://doi.org/10.5281/zenodo.25741534) | [Paper and sources](2026-12-29/J0184/README.md) |
 | J0185 | An antipodal trace for nonlinear eigenvalues of elliptic polynomial pencils | [10.5281/zenodo.25741163](https://doi.org/10.5281/zenodo.25741163) | [Paper and sources](2026-12-29/J0185/README.md) |
 | J0186 | The sharp order of the critical density of planar activated random walk at small sleep rate | [10.5281/zenodo.25742023](https://doi.org/10.5281/zenodo.25742023) | [Paper and sources](2026-12-29/J0186/README.md) |
+| J0187 | Stationary reversibility and absence of periodic orbits for degenerate finite-range dynamics in dimensions one and two | [10.5281/zenodo.25777700](https://doi.org/10.5281/zenodo.25777700) | [Paper and sources](2026-12-29/J0187/README.md) |
 | J0188 | The optimal order of Koldobsky's discrete slicing constant | [10.5281/zenodo.25737694](https://doi.org/10.5281/zenodo.25737694) | [Paper and sources](2026-12-29/J0188/README.md) |
 | J0207 | Vertex splitting and fractional planks: counterexamples in every dimension at least three | [10.5281/zenodo.25740685](https://doi.org/10.5281/zenodo.25740685) | [Paper and sources](2026-12-29/J0207/README.md) |
 | J0227 | Failure of the exact neighborhood waist for scalar maps and compact radial measures | [10.5281/zenodo.25740902](https://doi.org/10.5281/zenodo.25740902) | [Paper and sources](2026-12-29/J0227/README.md) |
