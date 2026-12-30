@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**453 preprints / 453 篇预印本** · **453 Zenodo DOI links / 453 条 Zenodo DOI 链接** (2026-12-30).
+**454 preprints / 454 篇预印本** · **454 Zenodo DOI links / 454 条 Zenodo DOI 链接** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -227,6 +227,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0308 | Monotone metric images of ultra-arcs and the solenoid obstruction | [10.5281/zenodo.25780375](https://doi.org/10.5281/zenodo.25780375) | [Paper and sources](2026-12-29/J0308/README.md) |
 | J0309 | Weak endpoint bounds for the Riesz–Titchmarsh and Kak transforms | [10.5281/zenodo.25780804](https://doi.org/10.5281/zenodo.25780804) | [Paper and sources](2026-12-29/J0309/README.md) |
 | J0310 | Attainment of the Makai–Hayman spectral infimum in simply connected planar domains | [10.5281/zenodo.25781024](https://doi.org/10.5281/zenodo.25781024) | [Paper and sources](2026-12-29/J0310/README.md) |
+| J0311 | Sharp directional Bernstein inequalities on real convex bodies | [10.5281/zenodo.25796130](https://doi.org/10.5281/zenodo.25796130) | [Paper and sources](2026-12-30/J0311/README.md) |
 | J0312A | Nonuniqueness of supporting section volumes for a variable inner body | [10.5281/zenodo.25781397](https://doi.org/10.5281/zenodo.25781397) | [Paper and sources](2026-12-29/J0312A/README.md) |
 | J0312B | Global and quantitative local ellipsoid rigidity from centrally symmetric supporting sections | [10.5281/zenodo.25781408](https://doi.org/10.5281/zenodo.25781408) | [Paper and sources](2026-12-29/J0312B/README.md) |
 | J0313 | Finite modification invariance of collisions on recurrent graphs | [10.5281/zenodo.25781063](https://doi.org/10.5281/zenodo.25781063) | [Paper and sources](2026-12-29/J0313/README.md) |
