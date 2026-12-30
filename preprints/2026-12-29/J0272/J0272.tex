@@ -1,0 +1,386 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\capk}{\mathcal C_k}
+\DeclareMathOperator{\Esc}{Esc}
+\title[Recurrence of stable branching random walks]{An exact recurrence criterion at the critical dimension for stable branching random walks}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\protect\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J80, 60G50, 60J45}
+\keywords{Branching random walk, invariant tree, critical dimension, slow variation, green function, killing}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+We classify recurrence of the invariant branching random walk at the critical dimension for stable offspring distributions. Suppose the generating-function defect of the critical offspring law is regularly varying at zero with index $\alpha\in(1,2]$, with slowly varying factor $L$. At the integer dimension $d=2\alpha/(\alpha-1)$, recurrence is equivalent to divergence of $\sum_{n\ge1}L(n^{d-2})/n$. This answers the question about the necessity of the transience condition in Remark~1.9 of Aurillard's preprint (2026). The proof uses only a finite nonsingular covariance for the centered spatial walk, and applies also to the infinite invariant tree for the finite-mean Cauchy offspring regime. A shell-averaged Green identity replaces pointwise asymptotics of the ordinary branching hitting probability. We also give an elementary soft-killing Wiener criterion with an exactly transpose-invariant finite capacity, which extends the result to the usual Kesten tree for nonsymmetric jumps under a two-sided Newtonian Green estimate.
+\end{abstract}
+\maketitle
+
+\section{Statements and models}
+
+Let $\mu$ be a nondegenerate probability distribution on $\N\cup\{0\}$ of mean one. Write
+\[
+ f(t)=\sum_{m\ge0}\mu(m)t^m,\qquad
+ \rho(s)=f(1-s)-(1-s)\quad(0\le s\le1).
+\]
+We assume that either
+\begin{equation}\label{stable}
+ \rho(s)\sim s^\alpha L(1/s),\qquad
+ 1<\alpha\le2,\quad s\downarrow0,
+\end{equation}
+where $L$ is positive and slowly varying at infinity, or
+\begin{equation}\label{cauchy}
+ \mu(m)\sim m^{-2}\ell(m),\qquad m\to\infty,
+\end{equation}
+where $\ell$ is positive and slowly varying and $\mu$ still has mean one.
+The second case is the finite-mean Cauchy regime of \cite[Assumption~3]{Aur}.
+Throughout, $\theta$ is a jump distribution on $\Z^d$ with mean zero, finite positive-definite covariance $\Gamma$, and support generating $\Z^d$ as a group. All edge increments are independent with law $\theta$ when oriented from parent to child. There is no symmetry, periodicity or finite-range assumption. If the support generates a proper subgroup instead, that subgroup has full rank by nonsingularity and can be identified with $\Z^d$ via a lattice basis. All conclusions then apply on the accessible subgroup, and the size of the range is unchanged; recurrence at points outside the subgroup is of course not asserted.
+
+The ordinary branching random walk is indexed by the finite critical Galton--Watson tree. We distinguish two infinite trees. The invariant tree has a cursor $c_0$ at the end of a semi-infinite ancestral spine $c_{-i}$, $i\ge0$, directed towards $c_0$. At every strict ancestor, the total offspring count has law $m\mu(m)$ and the next spine child is selected uniformly. All other reproduction, including that at the cursor, has law $\mu$. The trees of off-spine descendants are finite almost surely. Each side of each strict ancestor has the adjoint root offspring law
+\[
+ \widetilde\mu(j)=\sum_{m\ge j+1}\mu(m),\qquad
+ \widetilde f(t)=\frac{1-f(t)}{1-t}.
+\]
+The marginal side counts at different ancestors are independent; the two counts at one ancestor need not be independent. The past includes the strict ancestors and left branches, and the future consists of the cursor's strict descendants and right branches. These are precisely the two halves in \cite[Section~2.2]{Aur}. From the cursor towards its ancestors, spine increments have law $\theta^- (z)=\theta(-z)$, while every off-spine edge keeps its ordinary genealogical orientation.
+
+The Kesten tree instead has an infinite \emph{descendant} spine from its root, with size-biased reproduction and a uniformly chosen spine child at each vertex. The number of off-spine children has generating function $f'$. The spine increments have law $\theta$. For either infinite tree, recurrence means almost surely infinitely many vertices at every fixed point of $\Z^d$ (and simultaneously at all points); transience means only finitely many at each point.
+
+Put
+\begin{equation}\label{series}
+ I_L=\int_1^\infty L(v)\,\frac{dv}{v},
+\end{equation}
+where only the tail of the integral matters. At $d=2\alpha/(\alpha-1)$, its divergence is equivalent to divergence of $\sum_{n\ge n_0}L(n^{d-2})/n$. We shall use this integral independently of the normalization of $L$ on any bounded interval.
+
+\begin{theorem}[Invariant branching random walk]\label{main}
+Under the spatial assumptions above and \eqref{stable}, put $d_c=2\alpha/(\alpha-1)$. Both halves of the invariant walk, and hence the full invariant walk, are recurrent for $d<d_c$ and transient for $d>d_c$. At the critical integer dimension $d=d_c$, both are recurrent if $I_L=\infty$ and both are transient if $I_L<\infty$.
+
+Under \eqref{cauchy}, both halves are recurrent in every integer dimension.
+\end{theorem}
+
+\begin{theorem}[Kesten branching random walk]\label{kesten}
+The transience assertions of Theorem~\ref{main} hold for the usual Kesten tree under the same spatial assumptions. Its recurrence assertions also hold whenever $\theta$ is symmetric, or, in dimension $d\ge3$, its Green kernel satisfies
+\begin{equation}\label{newton}
+ c(1+|x-y|)^{2-d}\le G(x,y)
+       \le C(1+|x-y|)^{2-d}\quad(x,y\in\Z^d).
+\end{equation}
+In dimensions one and two, recurrence holds under the original finite-covariance assumptions. For $d\ge3$, a finite absolute spatial moment of order $d-1$ suffices for \eqref{newton}; see \cite{Uch,Aur}. Periodicity can alternatively be removed by lazifying $P$, which doubles its Green kernel.
+\end{theorem}
+
+For $\alpha=2$, $\rho(s)/s^2$ is bounded below by a positive constant for small $s$ (take any nonzero probability of at least two offspring in the defining sum for $\rho$). Thus the critical series always diverges. It is the range $1<\alpha<2$ at integer $d=d_c$ that contains the previously unclassified alternatives. In \cite[Proposition~1.8 and Remark~1.9]{Aur}, the stated transience condition is convergence of the same series, whereas recurrence is proved there when $L$ tends to infinity. The context unambiguously concerns $\alpha<2$; the opposite inequality printed in Proposition~1.8 is a typographical inconsistency. Theorem~\ref{main} supplies the missing converse, including positive constant limits and oscillating slowly varying factors. It also proves the expectation stated immediately after \cite[Corollary~1.5]{Aur} for the actual infinite tree. For instance, a factor asymptotic to a positive constant yields recurrence, and a factor comparable to $(\log v)^{-\gamma}$ yields transience precisely when $\gamma>1$. The strictly noncritical dimension dichotomy and Gaussian cases in the earlier moment scope are due to Le Gall--Lin and Aurillard \cite{LL,Aur} and are included for completeness and the weaker spatial hypotheses.
+
+For the finite-size range, let $T_n$ have $n+1$ vertices, conditioned along admissible sizes, and let $R_\theta(T_n)$ count its distinct labels. For $1<\alpha<2$ at the critical dimension, Le Gall--Lin's range theorem \cite[Theorem~7]{LL}, expressed for the invariant future in \cite[Eq.~(2)]{Aur}, gives the following precise consequence:
+\begin{corollary}\label{range}
+In the critical dimension and under \eqref{stable} with $1<\alpha<2$, $R_\theta(T_n)/n$ converges in probability to zero if $I_L=\infty$, and to the strictly positive invariant future escape probability if $I_L<\infty$. In every recurrent branch of Theorem~\ref{main}, including \eqref{cauchy}, $R_\theta(T_n)/n$ converges to zero in probability.
+\end{corollary}
+For the latter recurrence-to-zero implication we will give a direct one-sided local-limit argument. We do not assert a general finite-to-infinite range identity for $\alpha=1$.
+
+\section{Ordinary-walk ingredients}
+
+For $P(x,y)=\theta(y-x)$ let $P^r(x,y)=P(y,x)$ denote its reflection. These kernels are irreducible. Indeed, the origin lies in the interior of the convex hull of the support: otherwise a separating functional is nonnegative on the support and, by the zero mean, zero almost surely, contrary to positive-definite covariance. A finite subset of the support has positive cone $\R^d$. For any support vector $z$, express $-z$ as a nonnegative rational combination of that subset (a feasible linear system with integer coefficients has a rational feasible solution). Multiplication by a denominator and addition of copies of $z$ show that $-z$ lies in the support semigroup. Group generation then implies semigroup generation. Reflection is treated identically.
+
+The ordinary walks are recurrent in $d\le2$ by the classical centered finite-variance recurrence theorem \cite{LLim}. Assume now $d>2$ and write $G=\sum_{n\ge0}P^n$ and $G^r=G^{\mathsf T}$. We will not need \eqref{newton} for the invariant tree.
+
+\begin{lemma}[Shell mass and decreasing rearrangement]\label{shell}
+For both $P$ and $P^r$ the following statements hold. For $A_r=\{x\in\Z^d:r\le|x|<2r\}$ and a fixed $y$,
+\begin{align}
+ \sup_{x,z}P^n(x,z)&\le C(n+1)^{-d/2}, \label{heat}\\
+ r^{-2}\sum_{x\in A_r}G(y,x)&\longrightarrow c_\Gamma>0,\label{shelllim}\\
+ \sup_{y,r\ge1}r^{-2}\sum_{x\in A_r}G(y,x)&<\infty.\label{shellbd}
+\end{align}
+The same limits and bounds hold for columns. In particular $G(x,0)\to0$ as $|x|\to\infty$. With $p=d/(d-2)$, the decreasing rearrangement of every Green row or column satisfies
+\begin{equation}\label{weak}
+ G(y,\cdot)^*(j)\le Cj^{-1/p},\qquad j\ge1,
+\end{equation}
+uniformly in its fixed coordinate.
+\end{lemma}
+\begin{proof}
+Let $\widehat\theta$ be the characteristic function on the Fourier torus. Its modulus equals one precisely on the annihilator of the integer subgroup generated by differences of support points. This subgroup has full rank: otherwise some nonzero real functional is constant on the support, contradicting the covariance assumption. Thus the annihilator is finite. Near each point of it the modulus equals the modulus near zero, whose expansion is
+$1-\tfrac12 t^{\mathsf T}\Gamma t+o(|t|^2)$.
+Away from those finitely many neighborhoods the modulus is uniformly less than one. Fourier inversion bounds the $n$-step probabilities by the integral of $|\widehat\theta|^n$, giving \eqref{heat} even for periodic walks. Summation proves transience. Each fixed-time probability tends to zero as the displacement tends to infinity, and the summable bound \eqref{heat} gives the claimed spatial decay.
+
+For \eqref{shelllim}, split the time sum into $n<\varepsilon r^2$, $\varepsilon r^2\le n\le Mr^2$, and $n>Mr^2$. The first contribution divided by $r^2$ is at most $\varepsilon+r^{-2}$. The third is at most $C M^{1-d/2}$ by \eqref{heat} and $|A_r|\le Cr^d$. On the middle interval the central limit theorem gives convergence of the annulus probabilities along any sequence $n/r^2\to t\in[\varepsilon,M]$; the Gaussian annulus boundaries have zero probability and $y/r\to0$. Compactness and continuity give uniform convergence on that interval, hence a Riemann sum. Letting $\varepsilon\downarrow0$ and $M\uparrow\infty$ yields
+\[
+ c_\Gamma=\int_0^\infty
+     \PP(1\le|\Gamma^{1/2}B_t|<2)\,dt,
+\]
+where $B$ is standard $d$-dimensional Brownian motion. This is positive and finite. Splitting instead at $r^2$ bounds the normalized sum uniformly in $y$ and $r\ge1$. Reflection has the same covariance and its kernel transposes $G$, proving the column assertions.
+
+Finally, for small $t>0$, split $G(y,\cdot)$ at $N=\lceil(C_1/t)^{2/(d-2)}\rceil$, where $C_1$ is large enough that the later part is uniformly at most $t/2$ by \eqref{heat}. The earlier part has $\ell^1$ norm $N$. Therefore
+\[
+ |\{z:G(y,z)>t\}|\le 2N/t\le C t^{-p}.
+\]
+This gives \eqref{weak}, increasing $C$ to cover the bounded initial indices. Column estimates follow by reflection.
+\end{proof}
+
+\section{The nonlinear defect and its finite mass}
+
+Let $u(x)$ be the probability that an ordinary branching random walk rooted at $x$ hits zero, including its root. The ordinary tree is finite almost surely since $\mu$ is critical and nondegenerate. Its expected population in each generation is one, giving for $d>2$
+\begin{equation}\label{greenupper}
+ 0<u(x)\le G(x,0),\qquad u(0)=1,\qquad
+ u(x)\longrightarrow0\quad(|x|\to\infty).
+\end{equation}
+The strict positivity follows because the ordinary spatial walk can follow a finite path to zero and the critical tree has positive probability of a lineage of any fixed finite length. The offspring law has $\mu(0)>0$, so $u(x)\le1-\mu(0)<1$ for $x\ne0$.
+
+The branching property yields the exact recursion
+\begin{equation}\label{rec}
+ u(x)=1-f(1-Pu(x))=Pu(x)-\rho(Pu(x))\quad(x\ne0).
+\end{equation}
+The defect $\rho$ is positive for $s>0$, increasing and convex, since $\rho'(s)=1-f'(1-s)$ is nonnegative and increasing. Positivity also follows from strict convexity of $f$ on $(0,1)$ and its tangent at 1. Put
+\[
+ a(x)=\ind_{\{x\ne0\}}\rho(Pu(x)),\qquad b=1-Pu(0)>0.
+\]
+Here $Pu(0)<1$ since at least one supported increment is nonzero. Thus $(I-P)u=b\delta_0-a$.
+
+\begin{lemma}[Finite total defect]\label{mass}
+For $d>2$, independently of the regular-variation assumption on $\mu$,
+\begin{equation}\label{massbd}
+ G a=bG(\cdot,0)-u,\qquad
+ \sum_x a(x)\le b.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Iterate $(I-P)u=b\delta_0-a$ for $N$ steps. Because
+$0\le P^Nu(x)\le \sum_{n\ge N}P^n(x,0)\to0$, the resulting identity gives the first assertion by monotone convergence. For a finite set $F$, positivity implies
+\[
+ \sum_{y\in F}a(y)\,r^{-2}\sum_{x\in A_r}G(x,y)
+ \le b\,r^{-2}\sum_{x\in A_r}G(x,0).
+\]
+Let $r\to\infty$. By the column estimates of Lemma~\ref{shell}, both normalized Green sums have the same positive limit. Thus $\sum_{y\in F}a(y)\le b$. Exhaust $\Z^d$ by finite sets.
+\end{proof}
+
+In the adjoint-spine potential-theoretic approach of Zhu and Aurillard \cite{Zhu,Aur}, the off-spine descendants of an adjoint bush, excluding its root, hit zero with probability
+\begin{equation}\label{kill}
+ k(x)=1-\widetilde f(1-Pu(x))=\frac{\rho(Pu(x))}{Pu(x)}.
+\end{equation}
+Here $0<Pu(x)<1$ everywhere: the supported endpoints cannot all be zero, and the other endpoints have $u<1$. Hence $0<k(x)<1$. Also $Pu(x)\to0$ as $|x|\to\infty$ by bounded convergence, and $\rho(t)/t\to0$ by criticality. Consequently $s(x)=1-k(x)$ is bounded below by a strictly positive constant throughout $\Z^d$.
+
+Define the substochastic kernels $Q=sP$ and $Q^r=sP^r$, where the product means multiplication on the starting coordinate. Killing occurs at a site before departure, and the arrival at that site is still counted in its Green kernel. By \eqref{rec},
+\[
+ (I-Q)u=c_0\delta_0,\qquad
+ c_0=1-Qu(0)=f(1-Pu(0))>0.
+\]
+Since $Q^Nu\le P^Nu\to0$, and since the two kernels are paired by the measure $\pi(x)=1/s(x)$, we obtain
+\begin{equation}\label{dual}
+ u(x)=c_0G_Q(x,0)
+     =c_0\frac{s(x)}{s(0)}G_{Q^r}(0,x).
+\end{equation}
+Indeed $\pi(x)Q(x,y)=\pi(y)Q^r(y,x)$, and iteration gives the identity for Green kernels. Neither $P$ nor $Q$ is assumed reversible.
+
+\section{The surviving mass on annuli}
+
+\begin{lemma}[Killed-shell limit]\label{killedshell}
+Let $k:\Z^d\to[0,1]$ be arbitrary, $d>2$, and $H=(1-k)P^r$. Let $q$ be the probability of survival forever from zero. Then
+\begin{equation}\label{killedlim}
+ \lim_{r\to\infty} r^{-2}\sum_{x\in A_r}G_H(0,x)=q\,c_\Gamma.
+\end{equation}
+\end{lemma}
+\begin{proof}
+At each arrival of the original $P^r$ walk toss a fresh independent killing coin of probability $k$ evaluated at the current site. Its first-killing location has defective distribution
+\[
+ \kappa(y)=G_H(0,y)k(y),\qquad \sum_y\kappa(y)=1-q.
+\]
+Since the occupation at the killing site itself counts in $G_H$, first-killing decomposition gives
+\begin{equation}\label{loss}
+ G^r(0,x)=G_H(0,x)+\sum_y\kappa(y)(P^rG^r)(y,x).
+\end{equation}
+The last summand uses the ordinary walk after one further step, not its Green kernel starting at the killing instant. This follows by the strong Markov property with independent coins (or by the resolvent loss identity). Now sum \eqref{loss} on $A_r$ and divide by $r^2$. For each fixed $y$, the normalized $(P^rG^r)(y,\cdot)$ shell sum has the same limit $c_\Gamma$ as $G^r(y,\cdot)$, since their difference is $\delta_y$. Lemma~\ref{shell} bounds these sums uniformly in $y$; dominated convergence against the finite measure $\kappa$ proves \eqref{killedlim}.
+\end{proof}
+
+If $Q^r$ with the particular $k$ in \eqref{kill} survives with positive probability from any state, irreducibility and $s>0$ show that it survives from zero with positive probability. Lemma~\ref{killedshell} and \eqref{dual} then imply that for all sufficiently large $r$,
+\begin{equation}\label{largeu}
+ \sum_{x\in A_r}u(x)\ge c r^2.
+\end{equation}
+The entire argument uses shell averages, not a pointwise killed Green estimate.
+
+\begin{lemma}[Obstruction to survival]\label{obstruction}
+Assume $\rho(s)\sim s^\beta L(1/s)$ for some $\beta\ge1$ and positive slowly varying $L$. If the adjoint-killed reflected walk survives with positive probability, then
+\begin{equation}\label{lowermass}
+ \sum_{x\in A_r}a(x)\ge
+       c\,r^{d-\beta(d-2)}L(r^{d-2})
+\end{equation}
+for all sufficiently large $r$.
+\end{lemma}
+\begin{proof}
+Outside the target, $Pu\ge u$ by \eqref{rec}. By the monotonicity and convexity of $\rho$,
+\[
+ \sum_{x\in A_r} a(x)\ge
+ |A_r|\,\rho\left(\frac{\sum_{x\in A_r}u(x)}{|A_r|}\right).
+\]
+The argument of $\rho$ is at least a positive constant times $r^{2-d}$ by \eqref{largeu}, and $|A_r|$ is comparable to $r^d$. Applying regular variation to this lower bound proves \eqref{lowermass}.
+\end{proof}
+
+In \eqref{stable} take $\beta=\alpha$. If $2<d<2\alpha/(\alpha-1)$, the right side of \eqref{lowermass} tends to infinity by Potter's bound, contradicting \eqref{massbd}. At $d=d_c$ its power of $r$ is zero. The disjoint dyadic shells $r=2^j$ would then have infinite total defect whenever $\sum_j L(2^{j(d-2)})$ diverges. Uniform slow variation on each interval $[2^{j(d-2)},2^{(j+1)(d-2)}]$ shows that this series diverges exactly when $I_L=\infty$. The same argument on integer blocks $2^j\le n<2^{j+1}$ proves the equivalence with \(\sum_n L(n^{d-2})/n\). No eventual monotonicity of $L$ is required; the regular-variation facts used here are collected in \cite{BGT}. Hence in both recurrence cases $Q^r$ dies almost surely from every start.
+
+For the Cauchy assumption \eqref{cauchy}, the same argument applies with $\beta=1$. Here are the details ensuring the regular-variation premise.
+\begin{lemma}\label{cdef}
+Under \eqref{cauchy}, put $\overline\ell(t)=\sum_{m>t} m\mu(m)$. Then $\overline\ell$ is positive and slowly varying, $\ell(t)=o(\overline\ell(t))$, and
+\[
+ \rho(s)\sim s\overline\ell(1/s).
+\]
+\end{lemma}
+\begin{proof}
+For each fixed $B>1$, $\sum_{t<m\le Bt}m\mu(m)\sim\ell(t)\log B$ by uniform slow variation. Comparing to the whole tail, then letting $B$ increase, gives $\ell(t)=o(\overline\ell(t))$. The same block comparison shows $\overline\ell(Bt)/\overline\ell(t)\to1$, so the tail is slowly varying.
+
+The exact identity
+\[
+ \frac{\rho(s)}s=\sum_m\mu(m)
+ \left(m-\frac{1-(1-s)^m}{s}\right)
+\]
+follows from criticality. The part $m\le1/s$ is nonnegative and, by Karamata's theorem, at most
+\[
+ \tfrac12s\sum_{m\le1/s}m(m-1)\mu(m)=O(\ell(1/s)).
+\]
+For $m>1/s$, the first term sums to $\overline\ell(1/s)$. The second term is at most
+\[
+ s^{-1}\sum_{m>1/s}\mu(m)=O(\ell(1/s)),
+\]
+again by Karamata. These errors are negligible.
+\end{proof}
+The exponent in \eqref{lowermass} is now $2$ whatever $d>2$. Potter's bound gives a contradiction to Lemma~\ref{mass}, proving almost-sure trapping.
+
+\section{From trapping to the trees; the converse}
+
+Given the ancestral spine, off-spine hit events in either fixed side at successive strict ancestors are independent, with probabilities $k(S_i^r)$ for reflected spatial spine $S^r$. Their product of failure probabilities is exactly the survival product of $Q^r$, up to omitting the cursor coin. As $k<1$ everywhere, almost-sure trapping from every start implies
+\[
+ \sum_{i\ge1}k(S_i^r)=\infty\quad\text{almost surely}.
+\]
+For clarity, the conditional survival product is zero almost surely since its expectation is zero; a finite sum with every factor positive would give a positive product. Independent conditional Borel--Cantelli now gives infinitely many distinct hit bushes on each side. Translating the target and intersecting countably many probability-one events gives recurrence in both halves. When $d\le2$, the reflected spine visits the target infinitely often. Each such ancestor has the same positive probability of an off-spine hit of that target, because $\mu$ is nondegenerate and $Pu(0)>0$ (positivity of the ordinary hitting probability holds in these dimensions as well). Conditional Borel--Cantelli thus gives the result even in the half which excludes the spine. This also handles the low dimensions for the Kesten tree by spine recurrence alone.
+
+For transience we require only finite spatial covariance; no soft-killing transfer is needed. At a spine vertex with all off-spine children included, the hit probability is
+\begin{equation}\label{full}
+ k_{\mathrm f}(x)=1-f'(1-Pu(x))=\rho'(Pu(x))\ge k(x).
+\end{equation}
+The inequality follows from convexity of $\rho$ with $\rho(0)=0$. Under \eqref{stable}, monotonicity of $\rho'$ and the regular-variation secant bounds give
+\begin{equation}\label{deriv}
+ \rho'(t)\sim\alpha t^{\alpha-1}L(1/t)\quad(t\downarrow0).
+\end{equation}
+Indeed squeeze $\rho'(t)$ between the backward and forward difference quotients at $(1-\varepsilon)t$ and $(1+\varepsilon)t$, apply regular variation, then let $\varepsilon\downarrow0$. At points other than zero, \eqref{greenupper} and $PG(\cdot,0)=G(\cdot,0)-\delta_0$ give
+\[
+ k_{\mathrm f}(x)\le \rho'\big(\min\{1,G(x,0)\}\big).
+\]
+The single exceptional site contributes at most one to the rearranged initial terms. Using the weak Green bound \eqref{weak}, monotonicity, \eqref{deriv} and slow variation shows for all sufficiently large $j$ that
+\begin{equation}\label{weakfull}
+ k_{\mathrm f}^*(j)\le C j^{-(\alpha-1)/p} L(j^{1/p}),
+ \qquad p=d/(d-2).
+\end{equation}
+For either direction of the ordinary spatial spine, starting at $x_0$, the expectation of the sum of full-bush hit probabilities satisfies
+\begin{align}
+ \sum_y G_{\mathrm{sp}}(x_0,y)k_{\mathrm f}(y)
+ &\le\sum_{j\ge1}G_{\mathrm{sp}}(x_0,\cdot)^*(j) k_{\mathrm f}^*(j)\notag\\
+ &\le C_0+C\sum_{j\text{ large}}j^{-\alpha/p} L(j^{1/p}).\label{rearr}
+\end{align}
+The rearrangement inequality follows by writing the product sum as the double integral of the cardinalities of intersections of upper level sets, each bounded by the smaller cardinality. If $d>d_c$, the exponent $\alpha/p>1$, so the series converges by Potter's bound. If $d=d_c$, then $\alpha=p$, and the series converges exactly when $I_L<\infty$ by the same dyadic-block argument as before. Finite expectation gives almost surely only finitely many hit bushes. Each bush is finite almost surely, and the spine itself is transient. This proves all stated transience assertions.
+
+Moreover, in those transient branches the expected sum in \eqref{rearr} is finite for the adjoint side as well; hence the conditional probability of no hit by the right bushes is almost surely positive (all $k<1$). The independent cursor tree can have no offspring with probability $\mu(0)>0$. Thus the invariant future escape probability $\PP(\Esc^+)$ is strictly positive. In the recurrent branches it is zero.
+
+This proves Theorem~\ref{main}. For symmetric $\theta$, the Kesten recurrence follows immediately from the same trapping argument and \eqref{full}. For nonsymmetric $\theta$ under \eqref{newton}, it follows from the next section.
+
+\section{A soft-killing Wiener test}
+
+Here the hypothesis \eqref{newton} is imposed, but there is no regularity assumption on the killing field $k:\Z^d\to[0,1)$; in fact a uniform upper bound below one is unnecessary. Put $A_j=\{x:2^j\le |x|<2^{j+1}\}$, $j\ge0$.
+
+\begin{theorem}[Soft capacity and reversal]\label{soft}
+For a finite $A\subset\Z^d$ let $k_A=k\ind_A$, let $v_A(x)$ be the probability of at least one success in independent visitwise Bernoulli trials of probability $k_A$ along the ordinary $P$ walk, and define
+\begin{equation}\label{softcap}
+ m_A(x)=k_A(x)(1-Pv_A(x)),\qquad
+ \capk(A)=\sum_xm_A(x).
+\end{equation}
+The finite nonnegative capacity $\capk(A)$ is unchanged if $P$ is replaced by $P^r$. Under \eqref{newton}, the following assertions are equivalent:
+\begin{enumerate}
+\item The $P$ walk killed with probability $k$ before each departure is killed almost surely from every start.
+\item The same assertion holds for $P^r$ with the same $k$.
+\item $\sum_{j\ge0}2^{-j(d-2)}\capk(A_j)=\infty$.
+\end{enumerate}
+In the divergent case $\sum_n k(X_n)=\infty$ almost surely in each direction from every start. In the convergent case that sum is finite almost surely and both killed walks have positive survival probabilities from every start.
+\end{theorem}
+
+\begin{proof}
+First-step decomposition gives
+$v_A=k_A+(1-k_A)Pv_A$, so $(I-P)v_A=m_A\ge0$. We have $v_A(x)\le\sum_{y\in A}G(x,y)k(y)$ by the union bound over visits. Thus $P^nv_A(x)\to0$, and telescoping gives $v_A=Gm_A$. On the finite set $D=\{x\in A:k(x)>0\}$, substitution shows
+\[
+ M m_A=\mathbf1,\qquad
+ M=G|_{D\times D}+
+             \operatorname{diag}(k(x)^{-1}-1)_{x\in D}.
+\]
+For the reverse walk $M^{\mathsf T}m_A^r=\mathbf1$. If $D$ is empty both capacities vanish; otherwise multiplication on the left by $(m_A^r)^{\mathsf T}$ yields
+\begin{equation}\label{trans}
+ \sum_x m_A^r(x)=(m_A^r)^{\mathsf T}M m_A=\sum_xm_A(x).
+\end{equation}
+This proof of exact capacity equality does not require matrix invertibility.
+
+Consider the underlying infinite walk with independent visitwise coins of success probabilities $k(X_n)$, without stopping it on successes. Write $E_j$ for the event of a success in shell $A_j$ at some time. Then $\PP_x(E_j)=v_{A_j}(x)$. By $v_{A_j}=Gm_{A_j}$ and \eqref{newton}, for sufficiently far shells relative to any start $x$,
+\begin{equation}\label{hitcomp}
+ c\,2^{-j(d-2)}\capk(A_j)\le\PP_x(E_j)
+ \le C\,2^{-j(d-2)}\capk(A_j),
+\end{equation}
+with constants independent of $x$ once $2^j\ge2|x|+2$. In the convergent case Borel--Cantelli and spatial transience give only finitely many successes, since a finite union of finite shells is visited finitely often. Conditional Borel--Cantelli then implies that $\sum_n k(X_n)<\infty$ almost surely. The infinite failure product is strictly positive: eventually $k(X_n)\le1/2$, and the finitely many initial factors are positive. Its expectation is the survival probability.
+
+In the divergent case take one parity of shell indices for which the subseries diverges. For $i<j$ on this parity the separation of $A_i$ and $A_j$ is at least $2^{j-1}$. Thus \eqref{newton} and \eqref{hitcomp}, for far indices, give
+\[
+ \sup_{u\in A_i}v_{A_j}(u)\le C'\PP_x(E_j),\qquad
+ \sup_{w\in A_j}v_{A_i}(w)\le C'\PP_x(E_i).
+\]
+For the second inequality use $2^{-j(d-2)}\le2^{-i(d-2)}$. Split the joint event by which of its two first successes happens first; they cannot occur simultaneously. The strong Markov property for the walk and fresh coins bounds the two contributions respectively by
+$\PP_x(E_i)\sup_{A_i}v_{A_j}$ and $\PP_x(E_j)\sup_{A_j}v_{A_i}$. Hence
+\begin{equation}\label{pair}
+ \PP_x(E_i\cap E_j)\le C''\PP_x(E_i)\PP_x(E_j).
+\end{equation}
+Take a finite tail of the selected indices and let $Z$ count the corresponding successful shells. The sum of probabilities diverges as the upper cutoff increases, whereas \eqref{pair} gives $\EE Z^2\le\EE Z+C''(\EE Z)^2$. Cauchy--Schwarz gives positive probability, bounded below independently of the initial shell and spatial start, of at least one success on every such tail. Taking limits in the cutoff bounds $\PP_x(E_j\ \text{infinitely often})\ge c_*>0$ uniformly in $x$. Conditional Borel--Cantelli then gives $p(x)=\PP_x(\sum_n k(X_n)=\infty)\ge c_*$. The sum-divergence event is unchanged by deleting finitely many times. Its conditional probability given the first $n$ spatial steps is $p(X_n)$; martingale convergence forces its indicator to be one almost surely. Thus $p(x)=1$ for every start. The same proof applies to the reflected kernel, and \eqref{trans} makes its series identical.
+\end{proof}
+
+The basis for this argument is classical: the hard-set Wiener test of Lamperti and the Green/Martin-capacity comparison of Benjamini--Pemantle--Peres \cite[Corollaries~3.1--3.2]{BPP}. A separate direct consequence of their comparison is the forward/reverse equivalence: augment the chain by the current binary mark, with transition $(x,b)\to(y,c)$ of probability $P(x,y)\pi_c(y)$, where $\pi_1=k$ and $\pi_0=1-k$, retaining only positive-mark-probability states. Its Green entry is
+\[
+ \ind_{\{(x,b)=(y,c)\}}+
+          (G(x,y)-\ind_{\{x=y\}})\pi_c(y).
+\]
+The corresponding Green entries of the reflected marked chain are comparable by \eqref{newton}, since diagonal return Green functions agree exactly. The comparison transfers positive-probability infinite marked-site visits; the all-start argument above gives probability one. Older random-trap results include \cite{HMV,PV}; in particular \cite[Theorems~1.1--1.2]{PV} treat visitwise and persistent traps and give a criterion using a transient exceptional set. Theorem~\ref{soft} is stated as a self-contained supporting soft-capacity formulation of this classical potential-theoretic mechanism, not as an independent new open-problem resolution.
+
+Apply Theorem~\ref{soft} to \eqref{kill}. We proved trapping of the reflected spine in the recurrent regimes of Theorem~\ref{main}. Under \eqref{newton} the forward spine has the same trapping conclusion. Since the full-bush hit probability \eqref{full} dominates $k$, its sum along the forward spine diverges almost surely. Conditional independence and Borel--Cantelli give infinitely many Kesten bush hits. This completes Theorem~\ref{kesten}. In particular one cannot merely reflect the same nonsymmetric spatial path and silently keep the killing field fixed; the comparison above supplies that implication.
+
+\section{Range and scope}
+
+In $1<\alpha<2$ at $d=d_c$, the range identity of Le Gall--Lin \cite[Theorem~7]{LL}, in the form \cite[Eq.~(2)]{Aur}, and the established escape-probability assertions prove the first part of Corollary~\ref{range}. The same identity covers finite-variance offspring in \cite{LL}. The condition is the exact series of \cite[Assumption~4]{Aur}; both its convergent half and the previously known recurrence subcases are credited there.
+
+Here we also justify the one-sided range implication in any recurrent branch, without using a general range identity. For a fixed finite labeled tree, count each distinct label at its last occurrence in depth-first order. If $U_n$ is a uniform vertex of $T_n$, then averaging over the labels and tree gives
+\[
+ \EE\frac{R_\theta(T_n)}{n+1}
+  =\PP(U_n\text{ has no later vertex of the same label}).
+\]
+For each fixed integer $R$ this probability is bounded above by the probability of no such later vertex within graph distance $R$ of $U_n$. The pointed local weak limit of a conditioned nondegenerate critical Galton--Watson tree at a uniform vertex is the ancestral invariant tree, with plane order retained \cite[Theorem~5.1]{Stuf}; critical offspring is precisely the type I case. Along admissible sizes this requires neither finite offspring variance nor any stable index restriction. On a finite pointed neighborhood of a locally finite limit tree, independent edge increments can be coupled identically when the neighborhoods agree; subtracting the cursor label leaves the same relative labeling distribution. The comparison in depth-first order is determined by the common ancestor and the ordered children on the path joining the cursor and the other vertex, all in that neighborhood. The later-vertex test is thereby a bounded local test, and its probability converges to the corresponding test on the invariant tree. Thus
+\[
+ \limsup_{n\to\infty}\EE\frac{R_\theta(T_n)}{n+1}
+ \le \PP(\text{no future zero within distance }R\text{ of }c_0).
+\]
+Sending $R\to\infty$ gives zero by Theorem~\ref{main}, and Markov's inequality proves Corollary~\ref{range}. This argument only proves the recurrence-to-sublinear implication, not a general equality of escape and range densities outside the established range theorem. It recovers, in particular, the finite-size Cauchy recurrence of \cite[Corollary~1.5]{Aur} with the weaker spatial moment premise.
+
+The contribution at criticality is the finite total nonlinear defect and the positive surviving \emph{average} shell mass in Lemmas~\ref{mass}--\ref{obstruction}, together with the weak Green estimate for the converse. The proof needs no asymptotic of the unconditioned branching visitation probability at the recurrent critical dimension, nor a positive branching capacity there. The Cauchy result concerns finite-mean offspring with \eqref{cauchy}, rather than arbitrary index-one attraction. For the ordinary Kesten tree, nonsymmetric recurrence in dimensions $d>2$ with merely finite covariance and no \eqref{newton} is not asserted. The invariant-tree theorem needs no such restriction.
+
+\section*{AI use declaration}
+Generative AI was used substantially in developing and examining the research strategy, deriving and auditing mathematical arguments, locating and comparing literature, and drafting and revising this manuscript. Its involvement extended beyond language editing. No AI is listed as an author. This is a private research draft, not an externally refereed or formally verified proof; the human author is responsible for checking all mathematical assertions, references and attribution before dissemination.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Aur} A. Aurillard, \emph{Recurrence and capacity of stable branching random walks}, arXiv:2608.30668v1, 31 August 2026.
+\bibitem{BPP} I. Benjamini, R. Pemantle and Y. Peres, \emph{Martin capacity for Markov chains}, Ann. Probab. \textbf{23} (1995), 1332--1346; arXiv:math/0404054.
+\bibitem{BGT} N. H. Bingham, C. M. Goldie and J. L. Teugels, \emph{Regular Variation}, Encyclopedia Math. Appl., vol. 27, Cambridge University Press, 1987.
+\bibitem{HMV} F. den Hollander, M. V. Menshikov and S. E. Volkov, \emph{Two problems about random walks in a random field of traps}, Markov Process. Related Fields \textbf{1} (1995), 185--202.
+\bibitem{LLim} G. F. Lawler and V. Limic, \emph{Random Walk: A Modern Introduction}, Cambridge Stud. Adv. Math., vol. 123, Cambridge University Press, 2010.
+\bibitem{LL} J.-F. Le Gall and S. Lin, \emph{The range of tree-indexed random walk}, J. Inst. Math. Jussieu \textbf{15} (2016), 271--317; arXiv:1307.5221.
+\bibitem{PV} R. Pemantle and S. Volkov, \emph{Markov chains in a field of traps}, J. Theoret. Probab. \textbf{11} (1998), 561--569; arXiv:math/9701223.
+\bibitem{Stuf} B. Stufler, \emph{Local limits of large Galton--Watson trees rerooted at a random vertex}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{55} (2019), 155--183; arXiv:1611.01048.
+\bibitem{Uch} K. Uchiyama, \emph{Green's functions for random walks on $\Z^N$}, Proc. Lond. Math. Soc. \textbf{77} (1998), 215--240.
+\bibitem{Zhu} Q. Zhu, \emph{On the critical branching random walk I: branching capacity and visiting probability}, arXiv:1611.10324, 2016.
+\end{thebibliography}
+\end{document}

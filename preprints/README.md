@@ -4,7 +4,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 
 本目录收录已在 Zenodo 公开、并同步至本仓库的数学预印本。每行链接到对应版本、论文及材料。它们尚未经过期刊同行评审；准确结论、证明依赖及 AI 使用说明请参阅各论文。论文数不等于已解决猜想数。
 
-**297 independent publication records / 297 条独立发表记录** (2026-12-30).
+**302 independent publication records / 302 条独立发表记录** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -176,6 +176,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0269 | A counterexample to the whole-sphere fixed-first-eigenvalue Payne-Polya-Weinberger conjecture | [10.5281/zenodo.25740555](https://doi.org/10.5281/zenodo.25740555) | [Paper and sources](2026-12-29/J0269/README.md) |
 | J0270 | The full reciprocal Neumann inequality in the localized Cayley plane | [10.5281/zenodo.25779639](https://doi.org/10.5281/zenodo.25779639) | [Paper and sources](2026-12-29/J0270/README.md) |
 | J0271 | The fundamental gap for centered single-well and convex potentials with arbitrary Robin parameter | [10.5281/zenodo.25779663](https://doi.org/10.5281/zenodo.25779663) | [Paper and sources](2026-12-29/J0271/README.md) |
+| J0272 | An exact recurrence criterion at the critical dimension for stable branching random walks | [10.5281/zenodo.25780673](https://doi.org/10.5281/zenodo.25780673) | [Paper and sources](2026-12-29/J0272/README.md) |
 | J0274 | The determinant bound for translated segments: a sharp cardinality threshold | [10.5281/zenodo.25740890](https://doi.org/10.5281/zenodo.25740890) | [Paper and sources](2026-12-29/J0274/README.md) |
 | J0275 | Closedness, finite realization and obstructions for pure mixed-volume configuration spaces | [10.5281/zenodo.25779675](https://doi.org/10.5281/zenodo.25779675) | [Paper and sources](2026-12-29/J0275/README.md) |
 | J0276 | Two counterexamples for Kwapień's property (K) | [10.5281/zenodo.25779702](https://doi.org/10.5281/zenodo.25779702) | [Paper and sources](2026-12-29/J0276/README.md) |
@@ -198,9 +199,13 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0300 | A counterexample to asymptotic entropy monotonicity for invariant percolation | [10.5281/zenodo.25780291](https://doi.org/10.5281/zenodo.25780291) | [Paper and sources](2026-12-29/J0300/README.md) |
 | J0301 | Remarks on three exit-time moment problems of Bañuelos, Mariano and Wang | [10.5281/zenodo.25780304](https://doi.org/10.5281/zenodo.25780304) | [Paper and sources](2026-12-29/J0301/README.md) |
 | J0302 | Distribution and differentiability of the Brownian continuum random tree distance profile | [10.5281/zenodo.25780341](https://doi.org/10.5281/zenodo.25780341) | [Paper and sources](2026-12-29/J0302/README.md) |
+| J0303 | Singleton condensation in zero-radius simply generated forests and sharp modified-root tail criteria | [10.5281/zenodo.25780688](https://doi.org/10.5281/zenodo.25780688) | [Paper and sources](2026-12-29/J0303/README.md) |
 | J0304 | Sharp dimensional thresholds for positive equilibria at a zero generalized principal eigenvalue | [10.5281/zenodo.25743075](https://doi.org/10.5281/zenodo.25743075) | [Paper and sources](2026-12-29/J0304/README.md) |
 | J0305 | Collapse of fundamental gaps under anisotropic quadratic confinement for both Dirichlet fractional Laplacians | [10.5281/zenodo.25780349](https://doi.org/10.5281/zenodo.25780349) | [Paper and sources](2026-12-29/J0305/README.md) |
+| J0306 | A full shift and a convergence criterion for the real polynomial tower algorithm | [10.5281/zenodo.25780706](https://doi.org/10.5281/zenodo.25780706) | [Paper and sources](2026-12-29/J0306/README.md) |
+| J0307 | Topological obstructions to high-exponent Ball–Evans approximation | [10.5281/zenodo.25780742](https://doi.org/10.5281/zenodo.25780742) | [Paper and sources](2026-12-29/J0307/README.md) |
 | J0308 | Monotone metric images of ultra-arcs and the solenoid obstruction | [10.5281/zenodo.25780375](https://doi.org/10.5281/zenodo.25780375) | [Paper and sources](2026-12-29/J0308/README.md) |
+| J0309 | Weak endpoint bounds for the Riesz–Titchmarsh and Kak transforms | [10.5281/zenodo.25780804](https://doi.org/10.5281/zenodo.25780804) | [Paper and sources](2026-12-29/J0309/README.md) |
 | J0329 | Local times and range in genealogical balls of the four-dimensional infinite snake | [10.5281/zenodo.25742152](https://doi.org/10.5281/zenodo.25742152) | [Paper and sources](2026-12-29/J0329/README.md) |
 | J0335 | A smooth three-torus with systolic ratio greater than that of every flat three-torus | [10.5281/zenodo.25741018](https://doi.org/10.5281/zenodo.25741018) | [Paper and sources](2026-12-29/J0335/README.md) |
 | J0339 | Steiner symmetrization can decrease the relative isoperimetric profile | [10.5281/zenodo.25739711](https://doi.org/10.5281/zenodo.25739711) | [Paper and sources](2026-12-29/J0339/README.md) |
