@@ -1,0 +1,870 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cH}{\mathcal H}
+\title[Relaxation of polymer aggregation and fragmentation]{Exact relaxation scales for a linear-polymer aggregation--fragmentation chain}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J27, 60J28, 82C23, 05A18}
+\keywords{Coagulation--fragmentation, spectral gap, birth--death process, harmonic decomposition, relaxation time}
+\hypersetup{pdftitle={Exact relaxation scales for a linear-polymer aggregation-fragmentation chain},pdfauthor={Zhen Wang}}
+\begin{document}
+\begin{abstract}
+We consider the aggregation--fragmentation process in an
+unpublished section of Aldous and Fill, in which each pair of
+clusters merges at rate $2/n$ and each bond of a linear cluster
+breaks at rate $\beta$. We give a direct proof that the gap of
+the partition chain equals that of the cluster-count
+birth--death process, an equality previously stated for
+solvable models by Granovsky and Erlihson. The proof uses
+stationary Dirichlet-form compression of a circular cut chain,
+cyclic symmetry and a ground-state comparison of harmonic
+modes. For $n^2\beta_n\to\infty$, the gap is asymptotic to
+$\sqrt{\beta_n^2+4\beta_n}$. In particular, for
+$\beta_n\sim b/n$ the relaxation time is
+$\sqrt n/(2\sqrt b)$ asymptotically, giving the sharp constant
+in the scale left open in the Aldous--Fill notes. We also
+identify the crossover regime $n^2\beta_n=O(1)$, its limiting
+birth--death gap, and the endpoint asymptotics of that gap.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main results}
+
+The open-problem page of Aldous~\cite{Aldous} links to an
+unpublished section of Aldous and Fill~\cite{AFnotes} on a
+simple reversible model of linear polymers. The page was posted in August 2012;
+the precise date of writing of the notes is not specified.
+For fixed fragmentation rate $\beta>0$ their Proposition~1
+sandwiches the relaxation time between
+$(1-o(1))(\beta^2+4\beta)^{-1/2}$ and $\beta^{-1}$.
+The closing remarks on p.~4 identify a particular unresolved
+scale: when $\beta_n\sim b/n$ with $b>0$, the two available
+bounds have orders $\sqrt n$ and $n$, respectively. They
+expect the former to be the correct order. We establish the
+exact leading constant for this regime and a more general
+asymptotic description.
+
+An important antecedent is Granovsky and Erlihson~\cite{GE},
+who characterize solvable mean-field coagulation--fragmentation
+models and state an equality of their spectral gaps with those
+of the corresponding count processes in their author preprint.
+Their class includes the present model: for each fixed $n$,
+choose $a=0$, $b=2/n$ and $\phi(1,1)=\beta$ in their
+formulas (2.18), (2.40)--(2.41) for births, deaths and
+fragmentation.
+We credit their gap equality statement. Their identity (2.43)
+describes evolution from suitable conditionally Gibbs initial
+laws, rather than bounding arbitrary transverse eigenmodes.
+Our direct proof addresses precisely those modes, without
+assuming that this conditional evolution alone determines
+the full spectral gap. We also acknowledge the older
+birth--death gap methods of Zeifman and Granovsky~\cite{GZ,GE};
+the contribution here is the explicit comparison and
+uniform asymptotic analysis for this polymer model.
+No general mixing-time statement for arbitrary kernels is
+made.
+
+For $n\geq2$ the state space of the polymer chain $M$ is
+\[
+ \Omega_n=\left\{m=(m_1,\ldots,m_n)\in\Z_{\geq0}^n:
+                  \sum_{j=1}^n j m_j=n\right\}.
+\]
+Every unordered pair of distinct clusters merges at rate
+$2/n$, and every bond in a linear cluster breaks at rate
+$\beta>0$. Thus a size-$j$ cluster splits into sizes
+$i,j-i$ at rate $2\beta m_j$ for $i<j-i$ and at rate
+$\beta m_j$ for $i=j-i$. For the reverse transitions the
+rates are $2m_i m_{j-i}/n$ and $m_i(m_i-1)/n$, respectively.
+The chain is irreducible (one can merge all clusters and
+then split into any partition), and is reversible with
+measure
+\begin{equation}\label{eq:piM}
+   \pi_M(m)\ \propto\ \frac{(\beta n)^{c(m)}}{\prod_j m_j!},
+      \qquad c(m)=\sum_j m_j.
+\end{equation}
+Detailed balance follows directly from the displayed rates.
+For a finite irreducible reversible generator $L$ we use
+the convention $\gap(L)$ for the smallest positive eigenvalue
+of $-L$, and $1/\gap(L)$ for its relaxation time.
+
+The number of clusters is itself a birth--death chain $Q$
+on $\{1,\ldots,n\}$ with rates
+\begin{equation}\label{eq:Q}
+    a_s=\beta(n-s),\qquad b_s=s(s-1)/n.
+\end{equation}
+Indeed, the total split and merge rates depend only on
+the count, since a state with $s$ clusters has $n-s$
+bonds and $\binom{s}{2}$ pairs of clusters.
+
+\begin{theorem}\label{thm:exact}
+For every $n\geq2$ and $\beta>0$,
+\[
+                        \gap(M)=\gap(Q).
+\]
+\end{theorem}
+
+The following theorem summarizes the relaxation scales. For
+$c>0$, let $Q_c$ be the birth--death generator on the positive
+integers with births $c$ and deaths $s(s-1)$ at state $s$.
+Write $\Lambda(c)$ for its $L^2$ spectral gap under the
+reversible distribution
+\[
+     \pi_c(s)\ \propto\ \frac{c^s}{s!(s-1)!},\qquad s\geq1.
+\]
+
+\begin{theorem}\label{thm:scales}
+Write $\lambda_n=\gap(M)$ at parameter $\beta=\beta_n>0$.
+As $n\to\infty$:
+\begin{enumerate}
+\item If $n^2\beta_n\to\infty$, then
+$\lambda_n\sim\sqrt{\beta_n^2+4\beta_n}$.
+\item If $n^2\beta_n\to0$, then $n\lambda_n\to2$.
+\item If $n^2\beta_n\to c\in(0,\infty)$, then
+$n\lambda_n\to\Lambda(c)$, with
+\[
+             2<\Lambda(c)<2+c/2.
+\]
+Its endpoint asymptotics are
+\[
+ \Lambda(c)=2+c/2+O(c^2)\quad(c\downarrow0),
+      \qquad \Lambda(c)\sim2\sqrt c\quad(c\to\infty).
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:native}
+For $\beta_n\sim b/n$ with $b>0$, the relaxation time of
+the Aldous--Fill polymer chain satisfies
+\[
+                       \tau_{\mathrm{rel}}\sim
+                                      \frac{\sqrt n}{2\sqrt b}.
+\]
+\end{corollary}
+
+This follows at once from Theorem~\ref{thm:scales}(1).
+For any fixed $\beta>0$, the asymptotic relaxation time
+is $(\beta^2+4\beta)^{-1/2}$. The crossover
+$\Lambda(c)$ is characterized variationally; no elementary
+closed formula for all $c$ is asserted.
+
+\section{A stationary compression by circular cuts}\label{sec:cuts}
+
+Consider nonempty subsets $B\subseteq[n]$ of $n$ labelled
+cut positions on a circle (for $n=2$, use the two circular
+positions as distinct). Write $s=|B|$ and let the cut
+chain add a missing cut at rate $\beta$ and remove a
+present cut at rate
+\[
+                              d_s=(s-1)/n .
+\]
+In particular the last cut cannot disappear.
+The chain is irreducible and reversible with distribution
+\begin{equation}\label{eq:piB}
+                   \pi_B(B)\propto\frac{(\beta n)^s}{(s-1)!}.
+\end{equation}
+For addition of one cut the ratio of these weights is
+$\beta n/s$, equal to the ratio of the two opposite rates.
+
+Let $f(B)\in\Omega_n$ be the multiplicities of lengths
+of successive circular intervals between the cuts.
+For a specified $m$ with $s=c(m)$, the number of circular
+cut configurations is
+\begin{equation}\label{eq:fibre}
+                    \# f^{-1}(m)=\frac{n(s-1)!}{\prod_j m_j!}.
+\end{equation}
+To see this, distinguish a starting cut and its position
+in $n$ ways, and order the lengths in $s!/\prod_j m_j!$
+ways. The starting cut and ordered cyclic list determine the
+configuration with its distinguished cut, and every
+configuration has exactly $s$ choices of distinguished cut.
+This counts periodic-length lists without any orbit convention.
+Equations \eqref{eq:piB} and \eqref{eq:fibre} show that
+$f$ pushes $\pi_B$ forward to $\pi_M$ in \eqref{eq:piM}.
+
+\begin{lemma}\label{lem:compression}
+For every real function $u$ on $\Omega_n$,
+\[
+ \Var_{\pi_B}(u\circ f)=\Var_{\pi_M}(u),\qquad
+     \cE_B(u\circ f,u\circ f)=\cE_M(u,u),
+\]
+where the Dirichlet forms of the two chains use their
+stationary distributions.
+\end{lemma}
+\begin{proof}
+The variance identity follows from the pushforward.
+For the energy identity, condition a stationary cut
+configuration on $f(B)=m$. Adding a missing cut splits a
+cluster at one of its internal bond positions at rate $\beta$,
+giving exactly the native fragmentation rates.
+
+To compute removals, distinguish a uniformly sampled present
+cut. By \eqref{eq:fibre} and \eqref{eq:piB}, the circular
+length list relative to that cut is a uniform ordering of
+the prescribed multiset. Its two adjacent lengths therefore
+have the without-replacement ordered-pair distribution.
+For unequal lengths $i,j$ the probability is
+$2m_i m_j/[s(s-1)]$, and for equal lengths it is
+$m_i(m_i-1)/[s(s-1)]$. This includes $s=2$:
+the two cuts are genuinely different positions.
+There are $s$ available removals, each at rate $(s-1)/n$;
+multiplication gives exactly the native merge rates.
+If $s=1$ the removal rate is zero. The average total
+rates between fibres thus agree with the native partition
+rates. In the stationary directed-edge formula for
+the Dirichlet form, the squared increment of $u\circ f$
+is constant given the two fibres. This gives the stated
+energy equality.
+\end{proof}
+
+Aldous and Fill already use the circular cuts and their
+exchangeability~\cite{AFnotes}. For our comparison, only
+the stationary identities in Lemma~\ref{lem:compression}
+are needed. The map $f$ is not strongly lumpable from
+arbitrary initial configurations: circular length orders
+$(1,2,3,4)$ and $(1,3,2,4)$ have the same multiset but
+different instantaneous rates of merging the clusters
+of lengths one and two. Thus the compression does not
+require a Markov property for the entire image process.
+Another crucial observation is that every lifted function
+$u\circ f$ is invariant under cyclic rotation of the
+cut positions.
+
+\section{Harmonic decomposition and the allowed modes}
+\label{sec:harmonic}
+
+For $k$-subsets of $[n]$, let $V_k$ be the real function
+space with the counting inner product. Define the incidence
+maps $U_k:V_k\to V_{k+1}$ and their adjoints $D_{k+1}$ by
+\[
+ (U_k h)(S)=\sum_{\substack{T\subset S\\|T|=k}}h(T),
+         \qquad
+ (D_{k+1}v)(T)=\sum_{\substack{S\supset T\\|S|=k+1}}v(S).
+\]
+Counting equal subsets and pairs that differ by one element
+gives the identity
+\begin{equation}\label{eq:commutator}
+        D_{k+1}U_k-U_{k-1}D_k=(n-2k) I.
+\end{equation}
+Terms involving nonexistent layers are zero.
+For $0\leq k\leq\lfloor n/2\rfloor$, define
+$\cH_k=\ker D_k$. By \eqref{eq:commutator},
+$U_{k-1}$ is injective for $1\leq k\leq n/2$:
+its squared norm on a vector $v$ is
+$\|D_{k-1}v\|^2+(n-2k+2)\|v\|^2$.
+Hence
+\[
+               \dim\cH_k=\binom nk-\binom n{k-1},
+\]
+using $\binom n{-1}=0$.
+
+For $h\in\cH_k$ define its lift on an $s$-subset $S$
+by
+\[
+                 h_s(S)=\sum_{\substack{T\subseteq S\\|T|=k}}h(T)
+                       \qquad(s\geq k),
+\]
+and take it zero for $s<k$. The following relations are
+direct consequences of counting and the harmonic condition:
+\begin{align}
+ \sum_{i\in S}h_{s-1}(S\setminus\{i\})
+                           &=(s-k)h_s(S),\label{eq:down}\\
+ \sum_{i\notin S} h_{s+1}(S\cup\{i\})
+                           &=(n-s-k)h_s(S).\label{eq:up}
+\end{align}
+In \eqref{eq:down}, each $k$-subset is counted $s-k$
+times. In \eqref{eq:up}, first take the $(n-s)h_s(S)$
+terms from $k$-subsets of $S$. Each remaining term includes
+the new element; for each $(k-1)$-subset of $S$, the
+harmonic condition replaces the sum of its extensions
+outside $S$ by the negative sum of internal extensions.
+These latter extensions count each $k$-subset $k$ times.
+The case $k=0$ is immediate.
+
+For $k\leq s<n$, the incidence relations
+$U_s h_s=(s+1-k)h_{s+1}$ and
+$D_{s+1}h_{s+1}=(n-s-k)h_s$ imply
+\begin{equation}\label{eq:norm}
+                  \|h_{s+1}\|^2=
+             \frac{n-s-k}{s+1-k}\|h_s\|^2.
+\end{equation}
+Thus the lift is injective through layer $n-k$ and
+vanishes above it. Distinct harmonic degrees have orthogonal
+lifts within a layer: for $k<l$, use the $D$ relations
+and adjointness to reduce an inner product to that of
+a multiple of $U^{l-k}h$ with an element of $\ker D_l$,
+which is zero. Within one degree,
+\eqref{eq:norm} and polarization preserve orthogonality.
+The dimensions of the lifted spaces for
+$k\leq\min(s,n-s)$ telescope to $\binom ns$.
+Consequently these spaces exhaust each layer.
+
+Because the stationary cut weight is constant within layers,
+the cut generator has an orthogonal decomposition into
+modes of the form $B\mapsto v_s h_s(B)$, where $h$ ranges
+over an orthogonal basis of $\cH_k$.
+For $k=0$ the allowed range is $1\leq s\leq n$;
+for $k\geq1$ it is $k\leq s\leq n-k$. By
+\eqref{eq:down}--\eqref{eq:up} each of these spaces is
+invariant, and the operator on its scalar coefficients is
+\begin{equation}\label{eq:Lk}
+ L_k v_s=\beta(n-s-k)v_{s+1}+d_s(s-k)v_{s-1}
+                  -[\beta(n-s)+d_s s]v_s .
+\end{equation}
+The off-diagonal coefficient of a nonexistent layer is zero.
+The mode $k=0$ is exactly $Q$ in \eqref{eq:Q}.
+For $k\geq1$ this is the birth--death operator with
+up and down coefficients as displayed, minus the killing
+potential $k(\beta+d_s)$. Real eigenvalues exist because
+the cut generator is self-adjoint in the stationary inner
+product.
+
+\begin{lemma}\label{lem:k1}
+Every cyclically invariant cut function has zero degree-one
+harmonic component.
+\end{lemma}
+\begin{proof}
+All incidence maps commute with coordinate permutations,
+and in particular cyclic rotations. Thus the orthogonal
+projection onto each lifted degree within each layer is
+rotation equivariant. A rotation-invariant degree-one
+harmonic vector on singletons must have constant
+coordinates, but their sum is zero, so the vector vanishes.
+By injectivity of the lift through layers $1,\ldots,n-1$
+and its vanishing on layer $n$, this proves the lemma.
+\end{proof}
+
+\section{Exact gap comparison}\label{sec:exact}
+
+We shall use an elementary positive-vector bound.
+If $L$ is a finite real matrix with nonnegative
+off-diagonal entries, $g>0$ and $Lv=-\gamma v$ with
+$v$ a nonzero real eigenvector, choose an index maximizing
+$|v_s|/g_s$, reversing sign if necessary so $v_s>0$.
+Then $v_j\leq (v_s/g_s)g_j$ for every $j$, whence
+$-\gamma v_s=(Lv)_s\leq (v_s/g_s)(Lg)_s$.
+It follows that
+\begin{equation}\label{eq:comparison}
+              \gamma\geq\min_s\frac{-(Lg)_s}{g_s}.
+\end{equation}
+For an irreducible matrix with nonnegative off-diagonal
+entries, the largest real eigenvalue has positive left
+and right eigenvectors; multiplying $-Lg$ by the left one
+also gives the corresponding upper bound by the maximum
+quotient. This finite-dimensional principle underlies the
+birth--death gap method in \cite{GZ,GE}.
+
+For the count generator $Q$, let $\Delta v_s=v_{s+1}-v_s$
+on $1\leq s<n$. Direct subtraction of $Qv(s+1)-Qv(s)$
+gives $\Delta Qv=G\Delta v$, with
+\begin{equation}\label{eq:G}
+ Gz_s=a_{s+1}(z_{s+1}-z_s)+b_s(z_{s-1}-z_s)
+                         -(\beta+2s/n)z_s.
+\end{equation}
+The boundary coefficients are $a_n=b_1=0$.
+The difference map is an isomorphism from functions modulo
+constants to the gradient space, so the eigenvalues of $G$
+are exactly the nonzero eigenvalues of $Q$. It is
+irreducible on $\{1,\ldots,n-1\}$ if $n>2$.
+Let $\lambda_Q=\gap(Q)$ and let $g>0$ be the positive
+eigenvector with $Gg=-\lambda_Q g$; existence follows from
+Perron--Frobenius after adding a sufficiently large scalar
+to the diagonal. For $n=2$ this assertion is scalar.
+
+\begin{lemma}\label{lem:ratio}
+For $1\leq s<n-1$, the gradient ground state satisfies
+\[
+         \frac{g_{s+1}}{g_s}\ \geq\ \frac{s+1}{s+3}
+                         \ \geq\ \frac12 .
+\]
+It is also nonincreasing in $s$.
+\end{lemma}
+
+\begin{proof}
+Set $h_s=((s+1)(s+2))^{-1}$. Substitution in
+\eqref{eq:G}, with the zero boundary coefficients, gives
+\begin{equation}\label{eq:V}
+ -\frac{Gh_s}{h_s}=\frac2n+
+                         \beta\frac{2n-s+1}{s+3}=:V_s .
+\end{equation}
+This is decreasing in $s$. The conjugated operator
+$\widetilde Gv=h^{-1}G(hv)$ is a nearest-neighbour
+birth--death generator plus negative killing $-V_s$:
+its rate coefficients are the coefficients of $G$ multiplied
+by the corresponding positive adjacent $h$-ratios.
+
+A finite nearest-neighbour birth--death chain preserves
+stochastic order: couple copies from ordered starting
+states by running them independently up to their first
+meeting and together afterwards. By nearest-neighbour jumps,
+and the almost-sure absence of simultaneous independent jumps,
+the order cannot reverse before meeting.
+The finite-state Feynman--Kac formula implies
+\[
+ (e^{t\widetilde G}\one)(s)
+        =\E_s\exp\!\left(-\int_0^t V_{X_r}\,dr\right).
+\]
+This function is nondecreasing in $s$ by the ordered coupling
+and monotonicity of $V$. By the Perron limit, its product
+by $e^{\lambda_Q t}$ tends to a positive multiple
+of $g_s/h_s$. Indeed, the eigenvalues are those of $G$,
+which is similar to the nonconstant spectrum of the
+self-adjoint $Q$; the principal eigenvalue is simple
+and the positive left eigenvector has positive pairing
+with $\one$. It follows that $g_s/h_s$ is
+nondecreasing, giving the ratio bound.
+
+For the other monotonicity statement, apply the same
+reasoning directly to $G$ before conjugation by $h$.
+The killing potential in \eqref{eq:G} is increasing,
+so the semigroup of $G$ applied to $\one$ is
+nonincreasing in $s$. Its Perron limit is a positive
+multiple of $g$, proving that $g$ is nonincreasing.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:exact}]
+For $n=2,3$, the only harmonic degrees in the cut
+decomposition are zero and one, and Lemma~\ref{lem:k1}
+already gives the desired lower bound for the lifted
+functions. Suppose $n\geq4$. On the degree-two domain
+$2\leq r\leq n-2$, set $v_r=g_{r-1}$. Write $s=r-1$.
+In \eqref{eq:Lk} for $k=2$, the upward coefficient is
+$a_{s+1}-2\beta$, the downward coefficient is $b_s$,
+and the diagonal is that of $G$ at $s$ plus $\beta$.
+Consequently
+\begin{align}
+ -(L_2v)_r
+ &=-(Gg)_s+\beta(2g_{s+1}-g_s) \notag\\
+ &=\lambda_Q g_s+\beta(2g_{s+1}-g_s)
+     \ \geq\ \lambda_Q v_r.                    \label{eq:dominance}
+\end{align}
+This holds even at the top boundary $r=n-2$, since its
+upward coefficient is zero and the subtraction of
+$2\beta$ in the displayed relation is exact. At the bottom
+boundary $r=2$ both downward coefficients are zero.
+
+For every higher $k$, restrict the same positive vector
+$v$ to the smaller mode range $k\leq r\leq n-k$.
+The diagonal of $L_k$ in \eqref{eq:Lk} is independent of
+$k$ and its upward and downward coefficients only decrease
+with $k$. Therefore $-(L_kv)_r\geq-(L_2v)_r$ throughout
+that range (the missing off-diagonal entries are simply
+zero), and \eqref{eq:dominance} holds for every $k\geq2$.
+Equation \eqref{eq:comparison} shows that every
+transverse mode of degree at least two has all its
+decay eigenvalues at least $\lambda_Q$.
+
+By Lemma~\ref{lem:k1}, every lifted polymer function
+$u\circ f$ has only degree zero and degrees $k\geq2$.
+In degree zero, after removing the constant component,
+the gap is $\lambda_Q$. Orthogonality and invariance
+of the modes therefore imply
+\[
+   \cE_B(u\circ f,u\circ f)
+                  \geq\lambda_Q\Var_{\pi_B}(u\circ f).
+\]
+The same conclusion in the cases $n=2,3$ follows as
+noted at the start. Lemma~\ref{lem:compression} gives
+$\gap(M)\geq\lambda_Q$. Functions of the cluster count
+alone in the partition chain have the Dirichlet quotient
+of $Q$, by \eqref{eq:Q}, so $\gap(M)\leq\lambda_Q$.
+This proves equality.
+\end{proof}
+
+\section{Asymptotics above the crossover window}
+
+We first suppose $\beta\leq B$ for a fixed finite $B$.
+Let $\mu\in(0,1)$ be the positive solution of
+$\mu^2=\beta(1-\mu)$ (so $\beta+2\mu
+=\sqrt{\beta^2+4\beta}$).
+Write $S=n\mu$ and
+\[
+                           V=\frac{S(1-\mu)}{2-\mu}.
+\]
+The constants below may depend on $B$, but not on $n$
+or on the particular $\beta>0$.
+
+\begin{lemma}\label{lem:lower}
+Whenever $\beta\leq B$ and $n\mu\geq2$, there is
+a constant $C_B$ such that
+\[
+                   \lambda_Q\geq\beta+2\mu-C_B/n.
+\]
+\end{lemma}
+
+\begin{proof}
+Use the positive test vector $p_s=z_s^{-2}$ for $G$,
+where $z_s=s+n(\mu+\beta)$. For $1\leq s<n$,
+write $x=s/n$. Because $\mu$ is bounded away from one for
+$\beta\leq B$, we have $\beta\leq C_B\mu^2$.
+Since $z_s\geq2$ the uniform ratio expansions are
+\[
+ 1-p_{s+1}/p_s=2/z_s+O(z_s^{-2}),\qquad
+ 1-p_{s-1}/p_s=-2/z_s+O(z_s^{-2}).
+\]
+The second formula is used only when its downward coefficient
+is positive, and the same definition extends $p$ wherever
+needed at a zero coefficient. The total error from the
+$O(z_s^{-2})$ terms is at most
+\[
+ C_B(\beta n+s^2/n)/z_s^2
+       \leq C_B/n,
+\]
+because $(\beta+x^2)/(x+\mu+\beta)^2\leq C_B$.
+Likewise the lower-order shifts in the rate coefficients
+contribute $O_B(n^{-1})$ since
+$\beta/z_s\leq n^{-1}$ and $x/z_s\leq n^{-1}$.
+Using \eqref{eq:G} yields, uniformly throughout the
+gradient domain,
+\begin{align*}
+ -Gp_s/p_s
+ &=\beta+2x+\frac{2}{z_s}
+           [\beta(n-s-1)-s(s-1)/n]+O_B(n^{-1})\\
+ &=\beta+2x+
+             \frac{2[\beta(1-x)-x^2]}{x+\mu+\beta}
+                       +O_B(n^{-1})\\
+ &=\beta+2\mu+O_B(n^{-1}).
+\end{align*}
+The last equality uses
+$\beta(1-x)-x^2=-(x-\mu)(x+\mu+\beta)$.
+Apply \eqref{eq:comparison} to the real eigenvalue
+$-\lambda_Q$ of $G$.
+\end{proof}
+
+\begin{lemma}\label{lem:CLT}
+Along any sequence $\beta\leq B$ with $S=n\mu\to\infty$,
+the count $Q$ in stationarity satisfies
+\[
+          \frac{Q-S}{\sqrt V}\Longrightarrow N(0,1),\qquad
+          \E Q=S+o(\sqrt V),\qquad\Var Q\sim V .
+\]
+\end{lemma}
+
+\begin{proof}
+Writing $W_s=\binom ns(\beta n)^s/(s-1)!$, the stationary
+weights of $Q$ are proportional to $W_s$, with ratio
+\begin{equation}\label{eq:r}
+ r_s=\frac{W_{s+1}}{W_s}=\frac{\beta n(n-s)}{s(s+1)}.
+\end{equation}
+The logarithm of this ratio makes sense for real $s\in(0,n)$.
+Because $\beta n(n-S)=S^2$, we have $r_S=S/(S+1)$,
+and
+\[
+ (\log r)'(s)=-\frac1{n-s}-\frac1s-\frac1{s+1},
+ \qquad
+ (\log r)'(S)=-V^{-1}+O(S^{-2}).
+\]
+Here $V\asymp_B S$ and $n-S\geq c_B n$.
+Choose a small relative neighbourhood
+$[(1-\rho)S,(1+\rho)S]$ with $\rho>0$ depending only on
+$B$, such that the upper endpoint stays below $n$ by
+a fixed fraction of $n$. The second derivative of
+$\log r$ is $O_B(S^{-2})$ on this neighbourhood.
+For each fixed $K$, Taylor's formula gives
+\[
+        \log r_s=-(s-S)/V+O_{B,K}(S^{-1})
+               \quad (|s-S|\leq K\sqrt V).
+\]
+Summing the ratios forward or backward from $s_0=\lfloor S\rfloor$
+(with $s_0\geq1$ eventually) proves
+\[
+ \log(W_{\lfloor S+y\sqrt V\rfloor}/W_{s_0})
+                     =-y^2/2+o(1)
+\]
+uniformly on compact sets of $y$. Integer endpoint shifts
+and accumulated remainder terms are $o(1)$ there.
+
+For completeness, a uniform integrability bound is needed
+because $\beta$ may decrease. On the chosen relative
+neighbourhood, $-(\log r)'(s)\geq c_B/S$,
+and $\log r_S=O(S^{-1})$. Upon summing ratios,
+this bounds $W_s/W_{s_0}$ by
+$C_B e^{-c_B(s-S)^2/S}$, adjusting constants to cover
+rounding errors. Outside the neighbourhood, monotonicity
+of $r_s$ gives an upper-tail ratio bounded strictly below
+one, and a lower-tail reversed ratio bounded strictly below
+one, by constants depending only on $B$.
+At the endpoints the relative weights are exponentially small
+in $S$. Thus even if $n$ is much larger than $S$, the
+remaining tails are bounded by geometric series times
+this exponentially small factor. The same argument works
+after multiplication by any fixed power of
+$|s-S|/\sqrt V$, since geometric series have all polynomial
+moments. It follows that the Gaussian local approximation,
+after normalization by the Riemann sum on mesh $V^{-1/2}$,
+gives the stated weak limit and convergence of the first two
+rescaled moments.
+\end{proof}
+
+If $\beta\leq B$ and $n^2\beta\to\infty$,
+then $S=n\mu\to\infty$, since $\mu\asymp_B\sqrt\beta$.
+The count function $s$ has stationary Dirichlet energy
+$\E a_Q$ (births and deaths balance). By
+Lemma~\ref{lem:CLT},
+\[
+    \E a_Q=\beta(n-\E Q)=(1+o(1))\beta n(1-\mu).
+\]
+Its variance is asymptotic to $V$. The Rayleigh quotient
+therefore gives
+\begin{align*}
+ \lambda_Q
+ &\leq (1+o(1))\frac{n\mu^2}{n\mu(1-\mu)/(2-\mu)}\\
+ &=(1+o(1))\frac{\mu(2-\mu)}{1-\mu}
+   =(1+o(1))(\beta+2\mu).
+\end{align*}
+Since $\beta+2\mu\geq2\mu$ and $n\mu\to\infty$,
+Lemma~\ref{lem:lower} gives the matching lower bound.
+
+If instead $\beta\to\infty$, apply the minimum and
+maximum quotient bounds to $G$ at the constant vector.
+Its killing potential $\beta+2s/n$ lies between $\beta$
+and $\beta+2$, hence
+\[
+                          \beta\leq\lambda_Q\leq\beta+2
+\]
+and the same asymptotic holds. An arbitrary sequence
+with $n^2\beta\to\infty$ has the desired asymptotic:
+any subsequence has a further subsequence with bounded
+$\beta$, or with $\beta\to\infty$, and the preceding
+arguments cover both. Theorem~\ref{thm:exact} transfers
+these statements from $Q$ to $M$.
+This proves Theorem~\ref{thm:scales}(1).
+
+\section{The dilute crossover regime}
+
+Set $c_n=n^2\beta_n$. Multiply the count rates by $n$,
+writing the new births and deaths as
+\[
+ A^{(n)}_s=c_n(1-s/n),\qquad B_s=s(s-1),
+\]
+so the rescaled gap is $n\lambda_Q=n\lambda_n$.
+The gradient killing potential in \eqref{eq:G} becomes
+$n\beta_n+2s$; the constant-vector lower bound gives
+$n\lambda_n\geq2+c_n/n$.
+The rescaled gradient matrix is real symmetrizable
+tridiagonal (indeed, it is similar to the count generator
+on functions modulo constants, and its strictly positive
+adjacent coefficients also give a diagonal symmetrization).
+Its smallest decay eigenvalue is thus at most the diagonal
+Rayleigh quotient at the first state of the symmetrized
+negative gradient, namely $A^{(n)}_1+B_2$.
+Therefore
+\begin{equation}\label{eq:tiny}
+                2+c_n/n\leq n\lambda_n
+                                \leq2+c_n(1-1/n).
+\end{equation}
+The case $c_n\to0$ follows.
+
+Suppose now $c_n\to c\in(0,\infty)$. The limiting
+birth--death chain $Q_c$ is nonexplosive: the birth rate is
+bounded by $c$, and infinitely many consecutive deaths
+are impossible without infinitely many births. Detailed
+balance gives the probability distribution $\pi_c(s)$
+in Theorem~\ref{thm:scales} by the summable factorial
+weights. It is an irreducible positive recurrent chain.
+Write $\pi_n$ for the stationary distribution of the
+finite rescaled chain and extend it by zero to all positive
+integers. Its weights relative to state one obey
+\[
+ \frac{\pi_n(s+1)}{\pi_n(s)}
+      =\frac{c_n(1-s/n)}{s(s+1)},
+                    \qquad 1\leq s<n.
+\]
+They are dominated by
+$C^{s-1}/[s!(s-1)!]$ for bounded $c_n\leq C$,
+and converge pointwise to the analogous ratios for
+$\pi_c$. Dominated summation yields
+$\pi_n\to\pi_c$ in total variation.
+
+Conjugate the Dirichlet forms by
+$\varphi_s=\sqrt{\pi_n(s)}\,u(s)$ and similarly in the
+limit. The norm becomes the counting $\ell^2$ norm.
+The stationary square-root vector $\sqrt{\pi_n}$ becomes
+the constant direction to be removed; the rescaled energy is
+\begin{equation}\label{eq:conjugate}
+ \cE_n(\varphi)=\sum_{s=1}^{n-1}
+       \big(\sqrt{A^{(n)}_s}\,\varphi_s-
+                  \sqrt{B_{s+1}}\,\varphi_{s+1}\big)^2.
+\end{equation}
+The corresponding infinite form $\cE_c$ is the same
+sum over all $s\geq1$ with $A_s=c$. In both cases
+(with zero extension in the finite one), there is a
+uniform tail estimate
+\begin{equation}\label{eq:tail}
+             \sum_{s\geq2}B_s\varphi_s^2
+                    \leq2\cE_n(\varphi)+2C\|\varphi\|_2^2
+\end{equation}
+or the same estimate for $\cE_c$. This follows by applying
+$(x-y)^2$ and $x^2$ to bound $y^2\leq2(x-y)^2+2x^2$
+in each summand of \eqref{eq:conjugate}.
+In particular, in the infinite form, finite support vectors
+are dense in the form norm: truncate a $\varphi$ of finite
+energy and norm, using \eqref{eq:tail} to control the
+weighted tail. The two sequences of edge coordinates in
+\eqref{eq:conjugate} both converge in $\ell^2$. This
+also identifies the closed variational form of the
+nonexplosive reversible limiting birth--death chain.
+
+Take norm-one minimizing finite vectors
+$\varphi^{(n)}\perp\sqrt{\pi_n}$. Their energies are
+bounded by \eqref{eq:tiny}. By \eqref{eq:tail} and
+$B_s\to\infty$, they are relatively compact in $\ell^2$:
+the norms of all tails tend uniformly to zero and bounded
+finite-dimensional vectors admit subsequences.
+Along a subsequence attaining the limit inferior, let
+$\varphi^{(n)}\to\varphi$ strongly. Total variation
+convergence gives $\sqrt{\pi_n}\to\sqrt{\pi_c}$ in $\ell^2$,
+so $\|\varphi\|=1$ and $\varphi\perp\sqrt{\pi_c}$.
+Each finite partial energy sum converges, hence
+\[
+             \Lambda(c)\leq\cE_c(\varphi)
+                            \leq\liminf_n n\lambda_n.
+\]
+
+For the reverse inequality, take a fixed finitely supported
+vector $\psi$ in counting $\ell^2$ and center it by
+subtracting its projection onto the unit stationary vector
+$\sqrt{\pi_n}$. This does not change energy because the
+stationary vector has zero edge coordinates in
+\eqref{eq:conjugate}. Normalize the centered vector when
+nonzero. Its energy quotient converges to the analogous
+quotient of $\psi$ centered by $\sqrt{\pi_c}$; the
+finite-support energy converges term by term and the
+centered norms converge. By the form density proved
+above, these centered tests approximate every nonconstant
+finite-energy vector for the limit quotient. The variational
+infimum then shows
+$\limsup_n n\lambda_n\leq\Lambda(c)$.
+In particular \eqref{eq:tiny} gives $\Lambda(c)\geq2>0$.
+We have proved the critical convergence in
+Theorem~\ref{thm:scales}(3). The compactness argument
+also proves attainment of the limiting gap.
+
+\subsection*{Strict bounds and small-$c$ expansion}
+
+To refine \eqref{eq:tiny}, take $\beta_n=c/n^2$.
+Normalize the positive finite gradient eigenvector by
+$g^{(n)}_1=1$. Lemma~\ref{lem:ratio} gives
+\[
+        \tfrac12\leq g^{(n)}_2\leq1,\qquad
+        \tfrac35g^{(n)}_2\leq g^{(n)}_3\leq g^{(n)}_2
+\]
+for all sufficiently large $n$. Pass to a subsequence
+where these two entries converge to $g_2,g_3$.
+The first two eigen-equations for $nG$ converge, by the
+critical gap limit just proved, to
+\begin{align}
+          \Lambda(c)&=c+2-cg_2,\label{eq:c1}\\
+          (c+6-\Lambda(c))g_2&=c g_3+2.\label{eq:c2}
+\end{align}
+Thus $2\leq\Lambda(c)\leq2+c/2$.
+If $\Lambda(c)=2$, equation \eqref{eq:c1} gives $g_2=1$,
+and \eqref{eq:c2} gives $c+4=cg_3+2\leq c+2$, a
+contradiction. If $\Lambda(c)=2+c/2$, then $g_2=1/2$
+and $g_3=1/4$ from the two equations, contradicting
+$g_3\geq3g_2/5=3/10$. Both bounds are strict for $c>0$.
+
+As $c\downarrow0$, \eqref{eq:c2} and
+$2\leq\Lambda(c)\leq2+c/2$, $0\leq g_3\leq1$,
+give $g_2=1/2+O(c)$. Equation \eqref{eq:c1} now yields
+$\Lambda(c)=2+c/2+O(c^2)$.
+
+\subsection*{Large-$c$ limit}
+
+From Lemma~\ref{lem:lower} with $B=1$, applied to
+$\beta_n=c/n^2$, we obtain a uniform constant $C$ such
+that for fixed $c$ sufficiently large and all sufficiently
+large $n$ (so $n\mu\geq2$),
+\[
+ n\lambda_n\geq n\sqrt{(c/n^2)^2+4c/n^2}-C .
+\]
+Letting $n\to\infty$ gives $\Lambda(c)\geq2\sqrt c-C$.
+
+For the converse, use the count as a variational test
+on the infinite chain. Its energy under $\pi_c$ is $c$.
+Let $S=\sqrt c$ and $V=S/2$. The stationary ratio
+is $r_s=c/[s(s+1)]$, with $r_S=S/(S+1)$,
+$(\log r)'(S)=-1/V+O(S^{-2})$, and
+$(\log r)''(s)=O(S^{-2})$ on $[S/2,2S]$.
+These are precisely the local estimates used in
+Lemma~\ref{lem:CLT}, with $-(\log r)'(s)\geq c_0/S$
+in that interval and monotone geometric tails outside it.
+The same sum-of-log-ratios proof and the geometric tail
+bound therefore give $\Var_{\pi_c}(s)\sim S/2$ as
+$c\to\infty$. The count is a finite-energy test by factorial
+decay of the weights. Hence
+\[
+                       \Lambda(c)\leq
+                       \frac{c}{\Var_{\pi_c}(s)}
+                       \sim2\sqrt c.
+\]
+This proves the large-$c$ limit and completes
+Theorem~\ref{thm:scales}.
+
+\section*{Discussion}
+
+The exact comparison in Theorem~\ref{thm:exact} is for
+the partition chain and its genuine count projection.
+We have not asserted equality for the full circular cut
+chain, which need not have its degree-one modes removed,
+nor for all solvable or arbitrary coagulation--fragmentation
+kernels. The bounds here are for the spectral gap and
+relaxation time, not a total-variation mixing-time
+classification. The model with $\beta_n\sim b/n$ singled
+out in \cite{AFnotes} lies in the first regime of
+Theorem~\ref{thm:scales}; the crossover occurs at the
+smaller scale $n^{-2}$. The exact limiting characterization
+does not require an elementary closed expression for
+$\Lambda(c)$.
+
+\section*{AI use declaration}
+Generative AI substantially contributed to the mathematical
+development, including the cyclic Dirichlet-form comparison,
+harmonic decomposition, supersolution and ground-state
+estimates, crossover analysis, literature review, and
+manuscript drafting and revision. The proof is written for
+ordinary mathematical assessment. No formal proof-assistant
+verification or external peer review has been obtained.
+
+\begin{thebibliography}{9}
+\bibitem{Aldous}
+D.~Aldous, Mixing times for coagulation-fragmentation
+processes, \href{https://www.stat.berkeley.edu/~aldous/Research/OP/coag_frag.html}
+{author's open-problem page}, posted August 2012.
+
+\bibitem{AFnotes}
+D.~Aldous and J.~A.~Fill, A special aggregation-fragmentation
+process, unpublished section of \emph{Reversible Markov
+Chains and Random Walks on Graphs}, pp.~1--4.
+\href{https://www.stat.berkeley.edu/~aldous/Research/OP/coag_frag_mix.pdf}
+{Author's notes}.
+
+\bibitem{GE}
+B.~L.~Granovsky and M.~M.~Erlihson, On time dynamics of
+coagulation-fragmentation processes,
+\emph{J.~Stat.~Phys.} \textbf{134} (2009), 567--588.
+\href{https://doi.org/10.1007/s10955-008-9671-3}
+{doi:10.1007/s10955-008-9671-3}.
+The equation numbers cited refer to
+\href{https://arxiv.org/abs/0711.0503v3}{arXiv:0711.0503v3}.
+
+\bibitem{GZ}
+B.~L.~Granovsky and A.~I.~Zeifman, The $N$-limit of
+spectral gap of a class of birth--death Markov chains,
+\emph{Appl.~Stoch.~Models Bus.~Ind.} \textbf{16} (2000),
+235--248.
+\end{thebibliography}
+\end{document}
