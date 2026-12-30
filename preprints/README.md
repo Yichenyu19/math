@@ -4,7 +4,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 
 本目录收录已在 Zenodo 公开、并同步至本仓库的数学预印本。每行链接到对应版本、论文及材料。它们尚未经过期刊同行评审；准确结论、证明依赖及 AI 使用说明请参阅各论文。论文数不等于已解决猜想数。
 
-**189 independent publication records / 189 条独立发表记录** (2026-12-29).
+**191 independent publication records / 191 条独立发表记录** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -61,6 +61,8 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0087 | Strong mean-curvature extremality of Euclidean cylinders | [10.5281/zenodo.25744910](https://doi.org/10.5281/zenodo.25744910) | [Paper and sources](2026-12-29/J0087/README.md) |
 | J0088 | Dimension-free Lipschitz extension in bounded curvature | [10.5281/zenodo.25746078](https://doi.org/10.5281/zenodo.25746078) | [Paper and sources](2026-12-29/J0088/README.md) |
 | J0089 | Uniform fractional Carleson estimates across integer exponents and sharp growth near zero | [10.5281/zenodo.25746109](https://doi.org/10.5281/zenodo.25746109) | [Paper and sources](2026-12-29/J0089/README.md) |
+| J0091 | Counting nonlinear eigenvalues of elliptic polynomial pencils by real-axis tests | [10.5281/zenodo.25746607](https://doi.org/10.5281/zenodo.25746607) | [Paper and sources](2026-12-29/J0091/README.md) |
+| J0097 | Sharp width inequalities for first nonlinear Dirichlet eigenvalues and Sobolev quotients | [10.5281/zenodo.25746659](https://doi.org/10.5281/zenodo.25746659) | [Paper and sources](2026-12-29/J0097/README.md) |
 | J0098 | A counterexample to the three-ball conjecture for the third Dirichlet eigenvalue | [10.5281/zenodo.25738159](https://doi.org/10.5281/zenodo.25738159) | [Paper and sources](2026-12-29/J0098/README.md) |
 | J0099 | Cyclic reversal and positivity of words in positive definite matrices | [10.5281/zenodo.25741627](https://doi.org/10.5281/zenodo.25741627) | [Paper and sources](2026-12-29/J0099/README.md) |
 | J0101 | Distal actions, uniform derivative growth, and invariant metrics for Kazhdan groups | [10.5281/zenodo.25745301](https://doi.org/10.5281/zenodo.25745301) | [Paper and sources](2026-12-29/J0101/README.md) |
