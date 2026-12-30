@@ -1,0 +1,170 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\raggedbottom
+\emergencystretch=3em
+\addtolength{\textheight}{.4in}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title[Deterministic success-bit ALOHA]{A universal deterministic probability update for random access with success--nonsuccess feedback}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\hypersetup{pdftitle={A universal deterministic probability update for random access},pdfauthor={Zhen Wang}}
+\subjclass[2020]{60K25,60J10,94A20}
+\keywords{Random multiple access, binary feedback, deterministic control, positive recurrence, Lyapunov function}
+\begin{document}
+\begin{abstract}
+In the slotted symmetric ALOHA model with Poisson arrivals, the controller observes only whether a slot has exactly one transmission. The strict subcritical capacity $1/e$ and rate-independent stabilizing algorithms using additional shared randomization are known. We construct a single deterministic Borel update $p_{t+1}=F(p_t,J_t)$ of the common attempt probability, with no external randomizer, that is positive Harris recurrent and converges in total variation in ordinary slot time for every arrival rate $0<\lambda<1/e$. Alternating probes and feedback are encoded in the attempt probability itself. A smooth homogeneous Lyapunov function controls the variable-gain update, including its two extreme backlog-to-estimate regimes.
+\end{abstract}
+\maketitle
+
+\section{Model and prior results}
+Consider a slotted single channel with an unobservable backlog $N_t$ at the start of slot $t$. Each present packet attempts independently with common probability $p_t\in(0,1)$. Exactly one attempt causes a departure; let $J_t\in\{0,1\}$ indicate that event. Independent new arrival counts $\xi_{t+1}$ are Poisson with parameter $\lambda>0$, so
+\begin{equation}\label{eq:model}
+ N_{t+1}=N_t-J_t+\xi_{t+1}.
+\end{equation}
+Only the success bit $J_t$ is available to update $p_t$; an idle slot is indistinguishable from a collision. Foss \cite[Section 6]{F09} asks for a stable protocol with update using only $p_t$ and $J_t$, for some positive input rate. Foss, Hajek and Turlikov \cite[Theorem 1]{FHT} prove stability for every $\lambda<1/e$ using a further sequence of independent shared Bernoulli variables to choose between two attempt rates. Their result works uniformly on each positive compact subinterval of $(0,1/e)$. Chebunin \cite[Theorem 1 and Remark 1]{Cheb} subsequently proves, under sub-square-root gain and corresponding vanishing-probe-separation conditions, existence of a single arrival-rate-independent protocol in the doubly randomized class for the entire strict subcritical interval. Rate independence by itself is therefore not new. Further randomization for a more general feedback model appears in \cite{CF}.
+
+We establish a deterministic update in the literal scalar-state model, without the extra shared Bernoulli sequence. Neither a slot counter nor any other controller state is required; the probability values encode the probe stages and one past bit.
+
+\begin{theorem}\label{thm:main}
+There exists a deterministic Borel function $F:(0,1)\times\{0,1\}\to(0,1)$, independent of $\lambda$, such that for each $0<\lambda<1/e$ the chain $(N_t,p_t)$ governed by \eqref{eq:model} and $p_{t+1}=F(p_t,J_t)$ has a unique stationary law and converges to it in total variation from every finite initial backlog and every initial $p_0\in(0,1)$. Its countable recurrent class is positive recurrent and aperiodic.
+\end{theorem}
+The known bound above $1/e$ for symmetric attempts, even with more feedback, is recalled in \cite[Remark 2]{FHT}. We make no claim at the critical rate. The new distinction is absence of controller randomization; the packet attempts and arrivals are stochastic as in the original model.
+
+\section{Exact deterministic coding}
+Fix the integer $C=1$ (the argument also works for any positive integer). For integer $s\geq1$ set
+\[
+ K(s)=3C+\lfloor s^{1/4}\rfloor,\quad
+ \epsilon_s=\frac{\sqrt2}{10\lceil s^{1/16}\rceil},\quad
+ p^{(0)}(s)=\frac{1-\epsilon_s}{s}.
+\]
+At the first probe use $p^{(0)}(s)$, observe $J_0$, and next use
+\[
+ p^{(1)}(s,J_0)=\frac1s-\frac{J_0+1}{4s(s+1)}.
+\]
+The second probe is rational and lies strictly in $(1/(s+1),1/s)$. Disjoint intervals and distinct values for the two bits recover both $s$ and $J_0$. All first-probe values are irrational and distinct: equality would force equality of the rational parts $1/s$ and $1/s'$ in the unique representation as rational plus a rational multiple of $\sqrt2$. Thus estimate, probe type and needed feedback history are recoverable from the scalar probability.
+
+After observing the second success bit $J_1$, compute
+\begin{equation}\label{eq:update}
+ s'=\max\{1,s+C(2-J_0-J_1)+K(s)(J_0-J_1)\}.
+\end{equation}
+Start the next pair at $p^{(0)}(s')$, except when $J_0=0,J_1=1,s'=1$. In that case insert one reset slot using the distinct probability $1/2$, ignore its bit and then use $p^{(0)}(1)$. The reset value is not a second-probe code (it is an interval endpoint), nor an irrational first-probe code. This defines $F(p,J)$ on the countable code set and we put $F(p,J)=p^{(0)}(1)$ elsewhere. It is Borel, with all actual probabilities strictly between zero and one.
+
+Consider the embedded chain $(n,s)$ at first probes. Each step consists of two slots, or three if a reset occurs. Future arrivals and attempts are fresh at these stopping epochs, so this is a Markov chain on $\{0,1,\ldots\}\times\{1,2,\ldots\}$. Write $\Delta N,\Delta s$ for step increments, $A(n,s)=\E_{n,s}\Delta N$, $B(n,s)=\E_{n,s}\Delta s$, and $R=n+s$. Conditional second moments satisfy
+\begin{equation}\label{eq:moment}
+ \E_{n,s}[(\Delta N)^2+(\Delta s)^2]\leq C_0(1+K(s)^2),
+\end{equation}
+where $C_0$ may depend on the fixed rate $\lambda$. Indeed there are at most three successes and arrivals bounded in sum by arrivals over three slots, while $|\Delta s|\leq2C+K(s)$. The right hand side divided by $R$ tends to zero as $R\to\infty$.
+
+\section{Pair drift estimates}
+For $p\in(0,1)$ put $g_p(0)=0$ and $g_p(n)=np(1-p)^{n-1}$ for $n\geq1$. Let $z=n/s$ and $f(z)=ze^{-z}$ with $f(0)=f(\infty)=0$. The choices ensure
+\begin{equation}\label{eq:scales}
+ K(s)\to\infty,\quad \epsilon_s\to0,\quad
+ K(s)\epsilon_s\to\infty,\quad \frac{K(s)^2}{s}\to0.
+\end{equation}
+They in fact satisfy the stronger condition $K(s)\epsilon_s^2\to\infty$ used in the randomized precedent \cite{Cheb}.
+
+Clipping in \eqref{eq:update} and the optional reset affect the drift by only $o(1)$ as $R\to\infty$. They can occur only for bounded $s$, since $s-K(s)\to\infty$, and require a second-probe success with first-probe failure. When $s$ is bounded and $n\to\infty$ the second-probe success probability tends uniformly to zero. The arrival on the reset slot is fresh with finite mean and its departure is at most one. Consequently
+\begin{align}
+ A(n,s)&=2\lambda-\E J_0-\E J_1+o(1),\label{eq:A}\\
+ B(n,s)&=C(2-\E J_0-\E J_1)
+       +K(s)(\E J_0-\E J_1)+o(1).\label{eq:B}
+\end{align}
+Expectations here and below are conditional on the starting state; errors are uniform in the stated ranges.
+
+For the second probe, which depends on the first bit and follows an actual backlog change, we need a uniform approximation. For $p\leq1/2$, the discrete variation of $g_p(n)$ in $n$ is at most $2p$ in absolute value by
+\[
+ g_p(n+1)-g_p(n)
+ =p(1-p)^{n-1}(1-p(n+1)),\quad n\geq1;
+\]
+the case $n=0$ is immediate. For $p\in[1/(2s),1/s]$ and $s\geq2$, its $p$ derivative has magnitude at most a constant times $s$, uniformly over $n$:
+\[
+ \partial_p g_p(n)=n(1-p)^{n-2}(1-np).
+\]
+For $n\geq2$ this follows by bounding a polynomial in $n/s$ times a decaying exponential; $n=0,1$ are direct. The second probe differs from $1/s$ by $O(s^{-2})$ uniformly in the first bit, and the actual backlog change has mean absolute value at most $1+\lambda$. Conditional on the first bit and then the new arrivals, these bounds yield
+\begin{equation}\label{eq:twoprobe}
+ \E J_1=g_{1/s}(n)+O(s^{-1}),\qquad
+ \E J_0=g_{(1-\epsilon_s)/s}(n),
+\end{equation}
+uniformly over $n$ for large $s$. Thus deterministic alternation produces the requisite approximate drift even though the two bits need not be independent.
+
+On each compact subinterval of $0<z<\infty$, the expansion $g_{u/s}(n)=f(uz)+O(s^{-1})$ holds uniformly for $u\in[1/2,1]$. Taylor expansion gives
+\begin{equation}\label{eq:diff}
+ \E J_0-\E J_1=\epsilon_s z(z-1)e^{-z}
+                   +O(\epsilon_s^2+s^{-1}).
+\end{equation}
+Consequently $A(n,s)\to2(\lambda-f(z))$ uniformly on compact ratio intervals. Moreover $B$ tends uniformly to $-\infty$ on compact subintervals of $(0,1)$ and to $+\infty$ on compact subintervals of $(1,\infty)$, by \eqref{eq:B} and \eqref{eq:scales}.
+
+We need bounds near both zero and infinity of the ratio, not an extrapolation of this compact estimate. Fix small $\delta<\min(\lambda/4,1)$. On $z\leq\delta$, large $R$ implies large $s$, and $g_p(n)$ is increasing on the intended probe interval, since $np\leq\delta<1$. Equation \eqref{eq:twoprobe} gives $\E J_0-\E J_1\leq O(s^{-1})$, while $\E J_0+\E J_1\leq2\delta+o(1)$. Thus uniformly for large $R$ in this region,
+\begin{equation}\label{eq:low}
+ A\geq\lambda,\qquad B\leq2C+o(1).
+\end{equation}
+Fix instead $M\geq3$. On $z\geq M$ and large $s$ monotonicity reverses since $np>1$ on the intended interval, giving $\E J_0-\E J_1\geq-O(s^{-1})$. Also $\sup_n g_p(n)\leq e^{p-1}$ by $g_p(n)\leq np\exp[-p(n-1)]$. Equation \eqref{eq:twoprobe} and $2(1-e^{-1})>1$ give $B\geq C-o(1)$ as $s\to\infty$. With $s$ bounded and $R\to\infty$, both success expectations tend to zero and $B\to2C$. Combining the cases by subsequences gives, uniformly on $z\geq M$,
+\begin{equation}\label{eq:high}
+ B\geq C-o(1),\qquad A\leq2\lambda+o(1),
+\end{equation}
+with the latter bound true everywhere. Thus the extremes have useful finite drift signs even where the update gain diverges.
+
+\section{A homogeneous Lyapunov function}
+Fix $0<\lambda<1/e$ for the analysis without changing the controller. Choose $z_l<1<z_r$ with $f(z)>\lambda$ on a neighborhood of $[z_l,z_r]$. Angular Lyapunov methods for divergent gains have precedent in \cite[Section 3]{Cheb}; we provide a smoothing for the exact two-slot drift and a Taylor bound.
+
+Choose $\delta_0>0$ so small that $2\delta_0<\min(z_l,\lambda/4)$ and $2C\delta_0<\lambda/2$. Choose $B_0>0$ large and let $A_0=1+B_0\delta_0$ so that $B_0\lambda>2CA_0+2$. Define
+\begin{align*}
+ \ell_0(n,s)&=A_0s-B_0 n, &\ell_1(n,s)&=s,\\
+ \ell_2(n,s)&=n/z_l,&
+ \ell_3(n,s)&=a_3n-s,\qquad a_3=1/z_l+1/z_r .
+\end{align*}
+Choose $M>\max(3,z_r+1,4\lambda/C)$ and $B_4>1$ large enough that for $a_4=a_3+(B_4-1)/M$ we have $B_4C>2\lambda a_4+2$. Set $\ell_4(n,s)=a_4n-B_4s$. Dividing by $s$ gives strictly increasing slopes in $z$, with adjacent intersections at $\delta_0,z_l,z_r,M$, in that order. The maximum activates the five rows precisely in order; it dominates $s$ and $n/z_l$ and is comparable to $R$.
+
+Write $\ell_i=a_i n+b_i s$ and smooth the maximum by
+\[
+ L(n,s)=\frac{1}{(2\eta)^5}
+    \int_{[-\eta,\eta]^5}
+        \max_{0\leq i\leq4}[(a_i+u_i)n+b_i s]\,du .
+\]
+Here $\eta>0$ is fixed sufficiently small. This integral defines a deterministic analysis function; no variates are sampled in the controller. It leaves the $s$ slopes exactly unchanged, important for potentially unbounded $B$. By compactness of the normalized quadrant and the strict nonadjacent gaps, only one row, or two adjacent rows in small disjoint neighborhoods of the intersections, can be active under the perturbation. The function remains nonnegative, homogeneous and comparable to $R$. Where $n>0$, each tie has measure zero in the integral; near the axes the extreme row is unique for all sufficiently small perturbations. By dominated convergence $L$ is differentiable off the origin with gradient the mean of active coefficients $(a_i+u_i,b_i)$.
+
+For every potentially active row we bound its dot product with $(A,B)$ uniformly for large $R$. In the low region row 0 has negative $n$ slope and positive $s$ slope, so \eqref{eq:low} and $B_0\lambda>2CA_0+2$ give strict negativity for small $\eta$. Where row 1 is active, including near $\delta_0$ and $z_l$, its $s$ slope is 1 and $B\to-\infty$ on the relevant compact ratio interval below 1. Row 2, in the central region and near both $z_l,z_r$, has zero $s$ slope and positive $n$ slope, and there $A$ is bounded above by a negative constant. Where row 3 is active, including near $z_r,M$, the $s$ slope is $-1$ and $B\to+\infty$. Row 4 is negative near $M$ for the same reason, and beyond that neighborhood by \eqref{eq:high} and $B_4C>2\lambda a_4+2$. Choose all neighborhoods small enough to preserve these signs. Perturbing the $n$ slopes sufficiently little preserves them since $A$ is uniformly bounded. Averaging yields a fixed $c_0>0$ such that
+\begin{equation}\label{eq:grad}
+ \nabla L(n,s)\cdot(A(n,s),B(n,s))\leq-c_0
+ \qquad(R\text{ sufficiently large}).
+\end{equation}
+
+We verify the Taylor remainder needed for a discrete drift. Let $x=(n,s)$ have $R=n+s>0$, and $x'$ be at distance $d\leq cR$ with sufficiently small $c>0$, both in the quadrant. All perturbed coefficient vectors have a common bound $H$. If an active row changes for fixed coefficients, some pair's values at $x$ differ by at most $2Hd$. Such switches can occur only in fixed interior angular neighborhoods of the intersections, slightly enlarged to include nearby directions, where $n\geq c'R$ for some $c'>0$. Conditional on all but one perturbed coefficient of the pair, their difference has density at most $1/(2\eta n)$. By a finite union bound the normalized measure of perturbations causing a switch is $O(d/R)$, and so is the difference of the averaged gradients. Outside these neighborhoods no row changes, and the averaged gradient is constant. Integrating along a segment gives a Taylor error $O(\|v\|^2/R)$ for $v=x'-x$ with $\|v\|\leq cR$. For larger increments, global Lipschitz continuity and a bounded gradient give $O(\|v\|)\leq O(\|v\|^2/R)$. Thus uniformly for increments within the quadrant,
+\[
+ |L(x+v)-L(x)-\nabla L(x)\cdot v|
+   \leq C_1\|v\|^2/R .
+\]
+Equation \eqref{eq:moment} bounds the conditional expected remainder by $C_2(1+K(s)^2)/(n+s)=o(1)$. Combining with \eqref{eq:grad} gives $\E_{n,s}\Delta L\leq-c_0/2$ outside a finite set. This is a genuine one-step Foster inequality for the embedded stochastic chain, not a fluid limit with divergent drift.
+
+\section{Recurrence and ordinary-slot convergence}
+The nonnegative function $L$ is comparable to radius and has finite expected one-step increments. Stopping its negative-drift supermartingale before the finite exceptional set $D$ gives finite expected entrance time from every embedded state, bounded by a constant times $L(n,s)$ outside $D$. Applying the same bound after one step from $D$ gives uniformly finite expected return.
+
+We show accessibility of one common state rather than assume irreducibility. All coded probabilities are strictly between zero and one. If $n\geq1$ both success and nonsuccess have positive probability; for $n=0$ nonsuccess is certain. Since $\lambda>0$, each finite prescribed sequence of nonnegative integer arrival counts has positive probability. From any pair-start state bring the backlog to one at a pair start. Drain excess packets by prescribed successes and zero arrivals, complete the current pair and any reset with no further departures, and insert one arrival if needed. Then repeat a pair with first failure and zero arrivals, second success and exactly one arrival. The backlog stays one and the estimate decreases by $K(s)-C>0$ until it clips at one. Prescribe no departures or arrivals at intervening resets to keep backlog one. On a pair that clips the estimate to one (or one more such pair if already one), instead use zero arrivals after the second success. The reset with no arrivals reaches
+\[
+ q_*=(N=0,p=p^{(0)}(1)).
+\]
+Every step in these paths has positive probability, with the obvious certain nonsuccess at empty states. Thus $q_*$ is accessible from every embedded state and, after the next first probe, every coded ordinary state.
+
+For finite mean hitting time, try the above paths from the finite embedded set $D$. They have a common finite length bound and a common positive lower bound on success probability. On failure after the bounded attempt, the expected radius weighted by the failure event is uniformly bounded: the backlog is bounded by initial backlog plus arrivals over boundedly many slots, and the estimate has a deterministic bound by iterating $s\mapsto s+2C+K(s)$. The expected time to return to $D$ is controlled by that radius. The expected duration of each trial plus recovery is uniformly bounded conditional on entering it, and the probability of needing the $j$th trial decays geometrically. Summation yields finite expected hitting time of $q_*$ from $D$, hence from every finite embedded state; the same argument after a first step from $q_*$ gives finite mean return. Each embedded step consumes at most three ordinary slots.
+
+There are ordinary-time returns to $q_*$ of length three and five with positive probability. For three slots, use a first-probe failure with one arrival, second-probe success with zero arrivals and a reset with zero arrivals. For five slots first take a pair of failures and zero arrivals, reaching $(N,s)=(0,1+2C)$; then use the three-slot sequence. Clipping holds since $K(1+2C)\geq3C$. These return lengths imply period one. In particular the reset prevents a merely periodic pair-stage chain from masquerading as ordinary-slot convergence.
+
+The coded chain is countable. Accessibility and finite mean return imply a unique positive recurrent communicating class, reached almost surely from every coded state. The standard countable-state convergence theorem on that aperiodic irreducible class gives total-variation convergence. For states outside it, condition on the almost surely finite hitting time of $q_*$ and use dominated convergence. From any uncoded initial probability the deterministic fallback enters the code set after one slot, with almost surely finite backlog; conditioning there gives the same conclusion. This is also positive Harris recurrence, with irreducibility measure on the recurrent class. The proof holds for each fixed strict subcritical $\lambda$ with the same deterministic probability update; only its analysis constants depend on $\lambda$. This proves Theorem \ref{thm:main}.
+
+\section*{Scope}
+The construction removes the extra shared Bernoulli randomizer from the known solution in \cite{FHT,Cheb}. The scalar-state code uses exact real probabilities and does not claim robustness to finite-precision broadcasting. Neither independent packet randomness nor the feedback bit is removed. We do not claim new randomized capacity, the general conjecture on all variable-gain randomized protocols, a convergence rate, or the endpoint $\lambda=1/e$.
+
+\section*{AI use declaration}
+Generative AI contributed substantively to this research and manuscript, including the alternating-probe code, variable-gain drift and Lyapunov arguments, ordinary-slot recurrence analysis, proof drafting, source comparison and internal adversarial review and revision. No formal proof verification or external human peer review has been performed. The named author is responsible for checking and accepting all mathematical and bibliographic claims before dissemination.
+
+\begin{thebibliography}{99}
+\bibitem{Cheb} M. G. Chebunin, \emph{On ergodic algorithms in systems of multiple access with partial feedback}, Siberian Electronic Mathematical Reports \textbf{13} (2016), 762--781, \href{https://doi.org/10.17377/semi.2016.13.062}{doi:10.17377/semi.2016.13.062}.
+\bibitem{CF} M. G. Chebunin and S. G. Foss, \emph{On stability of multiple access systems with minimal feedback}, Siberian Electronic Mathematical Reports \textbf{16} (2019), 1805--1821, \href{https://doi.org/10.33048/semi.2019.16.128}{doi:10.33048/semi.2019.16.128}.
+\bibitem{F09} S. Foss, \emph{Some open problems related to stability}, 2009, Section 6, \href{https://arxiv.org/abs/0909.0462}{arXiv:0909.0462v1}.
+\bibitem{FHT} S. G. Foss, B. Hajek and A. M. Turlikov, \emph{Doubly randomized protocols for a random multiple access channel with success--nonsuccess feedback}, Problems Inform. Transmission \textbf{52} (2016), 151--160 (English translation), \href{https://doi.org/10.1134/S0032946016020058}{doi:10.1134/S0032946016020058}; \href{https://hajek.ece.illinois.edu/Papers/FossTurlikovHajek15.pdf}{author copy}.
+\end{thebibliography}
+\end{document}
+

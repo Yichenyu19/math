@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**438 preprints / 438 篇预印本** · **438 Zenodo DOI links / 438 条 Zenodo DOI 链接** (2026-12-30).
+**443 preprints / 443 篇预印本** · **443 Zenodo DOI links / 443 条 Zenodo DOI 链接** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -153,6 +153,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0219 | Discrimination of abelian groups: an endomorphism criterion and the failure of Ulm–Szmielew invariants | [10.5281/zenodo.25777866](https://doi.org/10.5281/zenodo.25777866) | [Paper and sources](2026-12-29/J0219/README.md) |
 | J0221 | Spanning-tree local limits do not transfer between locally equivalent regular expanders | [10.5281/zenodo.25777873](https://doi.org/10.5281/zenodo.25777873) | [Paper and sources](2026-12-29/J0221/README.md) |
 | J0222 | Approximate versus exact measurable colouring of expanding graphings | [10.5281/zenodo.25777947](https://doi.org/10.5281/zenodo.25777947) | [Paper and sources](2026-12-29/J0222/README.md) |
+| J0224 | Equality in affine plank covers with regular support contacts | [10.5281/zenodo.25795854](https://doi.org/10.5281/zenodo.25795854) | [Paper and sources](2026-12-30/J0224/README.md) |
 | J0225 | Nonquadratic locally polynomially integrable hypersurfaces | [10.5281/zenodo.25777960](https://doi.org/10.5281/zenodo.25777960) | [Paper and sources](2026-12-29/J0225/README.md) |
 | J0226 | Stabilization of the covering-to-intersection ratio of matroid tuples | [10.5281/zenodo.25778523](https://doi.org/10.5281/zenodo.25778523) | [Paper and sources](2026-12-29/J0226/README.md) |
 | J0227 | Failure of the exact neighborhood waist for scalar maps and compact radial measures | [10.5281/zenodo.25740902](https://doi.org/10.5281/zenodo.25740902) | [Paper and sources](2026-12-29/J0227/README.md) |
@@ -284,6 +285,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0398 | Sharp overlap bounds for positive Schatten operators: a Mellin transfer and exact envelopes | [10.5281/zenodo.25743002](https://doi.org/10.5281/zenodo.25743002) | [Paper and sources](2026-12-29/J0398/README.md) |
 | J0404 | Crossing numbers of disjoint graph unions on the torus | [10.5281/zenodo.25738460](https://doi.org/10.5281/zenodo.25738460) | [Paper and sources](2026-12-29/J0404/README.md) |
 | J0405 | The primal affine Minkowski measure: variational representation, local inversion and range restrictions | [10.5281/zenodo.25741556](https://doi.org/10.5281/zenodo.25741556) | [Paper and sources](2026-12-29/J0405/README.md) |
+| J0409 | A local branch of volume-constrained Willmore tori below the Clifford threshold and a conditional global transfer | [10.5281/zenodo.25795856](https://doi.org/10.5281/zenodo.25795856) | [Paper and sources](2026-12-30/J0409/README.md) |
 | J0410 | Four-dimensional attainment and the near-ellipsoid plateau for capacity and torsional rigidity | [10.5281/zenodo.25741784](https://doi.org/10.5281/zenodo.25741784) | [Paper and sources](2026-12-29/J0410/README.md) |
 | J0412 | Contractibility and Hilbert-space topology of rank-completed special linear groups | [10.5281/zenodo.25795116](https://doi.org/10.5281/zenodo.25795116) | [Paper and sources](2026-12-30/J0412/README.md) |
 | J0413 | The sharp odd area of concyclic unit disks and its equality cases | [10.5281/zenodo.25741221](https://doi.org/10.5281/zenodo.25741221) | [Paper and sources](2026-12-29/J0413/README.md) |
@@ -323,6 +325,8 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0506 | The asymptotic centre property of the trace class | [10.5281/zenodo.25795233](https://doi.org/10.5281/zenodo.25795233) | [Paper and sources](2026-12-30/J0506/README.md) |
 | J0507 | Norm-compactness and division-algebra actions of bounded groups on real hereditarily indecomposable Banach spaces | [10.5281/zenodo.25795235](https://doi.org/10.5281/zenodo.25795235) | [Paper and sources](2026-12-30/J0507/README.md) |
 | J0508 | Axially symmetric stable cones in the fractional one-phase problem in dimension six | [10.5281/zenodo.25742377](https://doi.org/10.5281/zenodo.25742377) | [Paper and sources](2026-12-29/J0508/README.md) |
+| J0519A | A universal deterministic probability update for random access with success–nonsuccess feedback | [10.5281/zenodo.25795869](https://doi.org/10.5281/zenodo.25795869) | [Paper and sources](2026-12-30/J0519A/README.md) |
+| J0519B | A sharp load boundary for total-variation convergence in stationary-ergodic multiserver queues | [10.5281/zenodo.25795880](https://doi.org/10.5281/zenodo.25795880) | [Paper and sources](2026-12-30/J0519B/README.md) |
 | J0520 | Exact recovery of convex bodies from a few sparse Fourier lattices | [10.5281/zenodo.25795239](https://doi.org/10.5281/zenodo.25795239) | [Paper and sources](2026-12-30/J0520/README.md) |
 | J0523 | A sharp comparison of an even s-concave function with its double s-polar | [10.5281/zenodo.25740513](https://doi.org/10.5281/zenodo.25740513) | [Paper and sources](2026-12-29/J0523/README.md) |
 | J0524 | Polychromatic infinite configurations in finite-dimensional analytic normed spaces | [10.5281/zenodo.25738671](https://doi.org/10.5281/zenodo.25738671) | [Paper and sources](2026-12-29/J0524/README.md) |
@@ -333,6 +337,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0538 | Unitary orthonormal bases and optimal left bounds in faithful-state GNS spaces | [10.5281/zenodo.25795255](https://doi.org/10.5281/zenodo.25795255) | [Paper and sources](2026-12-30/J0538/README.md) |
 | J0539 | Finite coding-volume moments and Schmidt rigidity for Bernoulli shifts on ℤᵈ | [10.5281/zenodo.25795262](https://doi.org/10.5281/zenodo.25795262) | [Paper and sources](2026-12-30/J0539/README.md) |
 | J0543 | The leading exponential order of the dimension of sparse random graph orders | [10.5281/zenodo.25795270](https://doi.org/10.5281/zenodo.25795270) | [Paper and sources](2026-12-30/J0543/README.md) |
+| J0544 | Exceptional percolation times for square-bond exclusion and homogeneous exclusion kernels | [10.5281/zenodo.25795866](https://doi.org/10.5281/zenodo.25795866) | [Paper and sources](2026-12-30/J0544/README.md) |
 | J0546 | Injective affine-equivariant extensions of the intersection-body, projection-body and centroid-body operators | [10.5281/zenodo.25795274](https://doi.org/10.5281/zenodo.25795274) | [Paper and sources](2026-12-30/J0546/README.md) |
 | J0548 | Generic determination by one central section function and nonuniqueness for origin-symmetric convex bodies | [10.5281/zenodo.25795280](https://doi.org/10.5281/zenodo.25795280) | [Paper and sources](2026-12-30/J0548/README.md) |
 | J0550 | Central section boundary areas: uniqueness for rough convex bodies of revolution and local Sobolev stability | [10.5281/zenodo.25743614](https://doi.org/10.5281/zenodo.25743614) | [Paper and sources](2026-12-29/J0550/README.md) |

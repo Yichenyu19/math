@@ -1,0 +1,445 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\hypersetup{hidelinks}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\inter}{\operatorname{int}}
+\title[Equality in affine plank covers]{Equality in affine plank covers with regular support contacts}
+\author{Zhen Wang}
+\address{School of Mathematics,\newline China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{52A40, 52C17}
+\keywords{Affine plank theorem, equality case, convex body, supporting hyperplane, regular boundary point}
+\begin{document}
+\begin{abstract}
+We determine the equality cases in the affine plank inequality for
+finite closed plank covers whenever every signed normal direction used
+by a positive-width plank exposes a face containing a regular boundary
+point. Equality forces the positive-width planks to be parallel and
+their projected intervals to partition the full corresponding range
+of the body. In particular the result applies to every convex body with
+\(C^1\) boundary, including bodies with flat faces. The proof uses the
+general affine plank inequality as an input, and combines separation
+of the finitely many complement cells with a terminal-cap truncation.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A convex body \(K\subset\R^d\) is a compact convex set with nonempty
+interior. We write
+\[
+ h_K(u)=\max_{x\in K}\langle u,x\rangle,\qquad
+ w_K(u)=h_K(u)+h_K(-u).
+\]
+For \(u_i\ne0\), a closed plank \(P_i\) is specified by
+\[
+ P_i=\{x\in\R^d:a_i\leq \langle u_i,x\rangle\leq b_i\},
+ \qquad a_i\leq b_i.
+\]
+Its relative width with respect to \(K\) is
+\(p_i=(b_i-a_i)/w_K(u_i)\). Such a ratio is invariant under
+simultaneous invertible affine changes of the body and plank.
+
+Bang \cite{Bang} proved the ordinary plank theorem in 1951 and
+posed its affine version: for a finite closed plank cover of any
+convex body,
+\begin{equation}\label{eq:AP}
+ \sum_i p_i\geq1.
+\end{equation}
+The centrally symmetric case was proved by Ball \cite{Ball},
+and the scope of earlier partial results is reviewed in \cite{V}.
+The general inequality is proved in the recent integration
+manuscript contributed by Balitskiy and Krachun
+\cite[Theorem 1]{BK}. That manuscript explicitly discloses
+AI-generated proof and exposition, and the contributors report
+reading and understanding the argument. An accompanying Lean
+formalization \cite{BKLean}, with source theorem
+\texttt{Bang.affinePlank}, has a publicly reported local
+verification and a machine-checked registry entry. We use exactly
+the general inequality \eqref{eq:AP} as established in that work.
+The publicly available proof has been checked internally for the present
+use; we have not rerun its external Lean development or obtained
+an external referee report. The result below concerns equality,
+not a new proof of \eqref{eq:AP}.
+
+Equality for special covers has long been studied. Hunter \cite{Hunter}
+treated two planks covering planar bodies and three planks covering
+a triangle. Brown \cite[Appendix A, Lemma A.1 and Theorem A.2]{Brown}
+classifies tight two- and three-plank covers in the plane,
+including nonsmooth examples. Our result applies to arbitrary finite
+plank families in arbitrary dimension, under a directional
+regularity hypothesis on the body. It concerns equality
+for a full cover, not equality in a partial-cover volume bound.
+
+For a nonzero \(u\), let
+\[
+ F_K(u)=\{x\in K:\langle u,x\rangle=h_K(u)\}
+\]
+be the exposed support face in direction \(u\).
+A point \(x\in\partial K\) is \emph{regular} if its normal cone
+\[
+ N_K(x)=\{v\in\R^d:\langle v,z-x\rangle\leq0
+                      \text{ for all }z\in K\}
+\]
+is exactly a ray \(\{tv:t\geq0\}\) for some nonzero \(v\).
+Equivalently, the supporting hyperplane at \(x\) is unique.
+
+\begin{theorem}\label{thm:main}
+Let \(K\subset\R^d\), \(d\geq1\), be a convex body covered by a finite
+family of closed planks \(P_i\). Suppose that for each positive-width
+plank \(P_i\), both support faces \(F_K(u_i)\) and \(F_K(-u_i)\)
+contain a regular point. Then the following are equivalent:
+\begin{enumerate}
+ \item \(\sum_i p_i=1\).
+ \item All positive-width planks are parallel, and, when expressed
+ in a common linear coordinate, their intervals partition its full
+ range on \(K\), with disjoint interiors.
+\end{enumerate}
+Zero-width planks are unrestricted.
+\end{theorem}
+
+The assumption holds for every convex body with \(C^1\) boundary.
+It does not require strict convexity. More generally, some boundary
+points of \(K\) may be singular, provided that each signed direction
+of a positive-width plank has a regular support representative.
+For example, it holds for a polytope when both signed directions
+of every such plank support facets.
+
+\section{Complement cells and width improvement}
+We prepare the geometric argument by working under
+\(\sum_i p_i=1\). Initially remove all zero-width planks. This does
+not change the covering property: if a point of \(K\) were missed
+by the finite closed union of the positive-width planks, a relatively
+open neighbourhood in \(K\) would also be missed. It would contain
+interior points of \(K\), and could not be covered by finitely many
+hyperplanes.
+
+Each remaining plank interval must be contained in the full
+projection range of \(K\) in its direction. Indeed trimming to this
+range, or removing an empty interval, preserves coverage.
+Any actual shortening of positive width would contradict the
+affine plank inequality \eqref{eq:AP}. We may therefore assume
+\[
+ -h_K(-u_i)\leq a_i<b_i\leq h_K(u_i).
+\]
+If some \(p_i=1\), it is the only remaining plank and the result
+is immediate. Otherwise \(0<p_i<1\) for all remaining planks.
+Normalize the normals to unit length, scaling the corresponding
+endpoints by the same positive factor.
+
+For every distinct signed unit direction \(v\) used by the remaining
+planks, choose a regular point \(x_v\in F_K(v)\). We use a single
+representative for all occurrences of the same signed direction.
+We also choose a fixed closed ball \(B\) of positive radius
+contained in \(\inter K\).
+All complement cells of the plank arrangement are described by
+choosing exactly one strict outside inequality for each plank:
+\[
+ D=\bigcap_i H_i,\qquad
+ H_i=\{z:\langle u_i,z\rangle<a_i\}
+          \quad\text{or}\quad
+     \{z:\langle u_i,z\rangle>b_i\}.
+\]
+We keep just the nonempty cells. Each is open and convex, and
+disjoint from \(K\) by coverage. There are finitely many, and their
+union is the complement of the closed plank union in \(\R^d\).
+
+For every such \(D\), separation of \(K\) and \(D\) produces a
+nonzero \(q_D\) satisfying
+\[
+ h_K(q_D)\leq\inf_{z\in\overline D}\langle q_D,z\rangle.
+\]
+The halfspace \(S_D=\{z:\langle q_D,z\rangle\leq h_K(q_D)\}\)
+contains \(K\) and excludes the open cell \(D\).
+The latter follows because a nonconstant linear form cannot attain
+its minimum on an open set. Their intersection therefore contains
+\(K\) and is contained in the union of the planks.
+
+We shall change the halfspaces as needed, taking care that each
+one still excludes its own cell, and still contains the finite
+set of regular support representatives and the ball \(B\).
+The following fact explains the purpose of these changes.
+
+\begin{lemma}[No width improvement]\label{lem:improve}
+Suppose that for each nonempty complement cell \(D\) one has a
+closed halfspace \(S'_D\) disjoint from \(D\), and that the
+intersection of these halfspaces contains the chosen representatives
+and the ball \(B\). There cannot be a point in this intersection
+whose inclusion together with the representatives strictly increases
+the width in any used direction beyond the corresponding width of
+\(K\).
+\end{lemma}
+
+\begin{proof}
+If \(z\) were such a point, form \(K^*\) as the convex hull of
+\(B\), all the representatives, and \(z\). This is a compact
+convex body, because it contains \(B\).
+It lies in the intersection of the halfspaces, and hence in the
+union of the original planks. Every used direction has both
+extreme representatives in \(K^*\), so
+\(w_{K^*}(u_i)\geq w_K(u_i)\) for every \(i\).
+A strict increase in even one of those widths gives
+\[
+ \sum_i\frac{b_i-a_i}{w_{K^*}(u_i)}
+   <\sum_i\frac{b_i-a_i}{w_K(u_i)}=1,
+\]
+since every remaining plank has positive width.
+This contradicts \eqref{eq:AP} for \(K^*\).
+\end{proof}
+
+\section{A terminal plank in every used direction}
+The next argument finds one plank that cuts off a whole terminal
+cap. In fact it does so in any prescribed signed direction.
+
+\begin{lemma}\label{lem:terminal}
+Assume the equality hypothesis and that there are at least two
+positive-width planks. For every signed unit direction \(u\) used by
+these planks, one of the planks is parallel to \(u^\perp\) and has
+its outer boundary at the supporting hyperplane
+\(\langle u,z\rangle=h_K(u)\).
+In the coordinate \(\langle u,z\rangle\) its interval is
+\[
+ [h_K(u)-p w_K(u),h_K(u)]
+\]
+for some \(p\in(0,1)\).
+\end{lemma}
+
+\begin{proof}
+Fix such \(u\) and put \(x=x_u\).
+For every other signed direction \(v\ne u\), its chosen point
+\(y=x_v\) satisfies
+\begin{equation}\label{eq:strict}
+ \langle u,y-x\rangle<0.
+\end{equation}
+Otherwise it would also lie in \(F_K(u)\), contrary to regularity:
+both \(u\) and \(v\) would be distinct unit vectors in the normal
+cone at \(y\).
+
+We first make the separating halfspaces strict at \(x\) for all
+cells whose closure does not contain \(x\). Suppose that
+\(x\notin\overline D\), but the initially chosen halfspace \(S_D\)
+has equality at \(x\). As \(x\) is regular, its normal \(q_D\)
+is a positive multiple of \(u\), and after rescaling the
+inequality is \(\langle u,z\rangle\leq\langle u,x\rangle\).
+Because \(x\notin\overline D\), strong separation of this point
+from the closed convex set \(\overline D\) supplies \(q'\ne0\)
+and \(c'\in\R\) with
+\(\langle q',x\rangle<c'\leq\inf_{\overline D}\langle q',z\rangle\).
+Replace the halfspace by
+\begin{equation}\label{eq:mix}
+ \langle(1-\varepsilon)u+\varepsilon q',z\rangle
+       \leq(1-\varepsilon)\langle u,x\rangle+\varepsilon c'
+\end{equation}
+for sufficiently small \(\varepsilon>0\).
+The new halfspace excludes \(D\), since its defining right side
+is at most the infimum of the left linear form on \(\overline D\);
+its normal is nonzero. The inequality is strict at \(x\).
+All the other representatives stay inside by the strict gaps
+\eqref{eq:strict}, and \(B\) stays inside because it was contained
+strictly in the original halfspace. Cells already giving a strict
+inequality at \(x\) are unchanged. There are finitely many
+modifications, so all these properties hold simultaneously.
+
+If no complement cell had \(x\) in its closure, every modified
+halfspace would now be strict at \(x\). Moving \(x\) a sufficiently
+small distance in direction \(u\) would give a point in their
+intersection with strictly larger \(u\)-coordinate. This would
+contradict Lemma \ref{lem:improve}. Thus some complement cell
+closure contains \(x\).
+
+There can be at most one such cell: for each positive-width plank
+the closed lower outside halfspace
+\(\{\langle u_i,z\rangle\leq a_i\}\)
+and the closed upper outside halfspace
+\(\{\langle u_i,z\rangle\geq b_i\}\)
+are disjoint. Membership of \(x\) in the closure therefore
+determines each sign uniquely. Let \(D_0\) be this unique cell.
+Its original separating halfspace must have equality at \(x\):
+the separator contains \(K\), and \(x\in K\cap\overline{D_0}\).
+Regularity of \(x\) shows that the halfspace is
+\[
+ \langle u,z-x\rangle\leq0,
+ \qquad \langle u,z-x\rangle\geq0\quad(z\in\overline{D_0}).
+\]
+
+Write each active outside inequality of \(D_0\) at \(x\) as
+\(\langle r,z-x\rangle\geq0\) on \(\overline{D_0}\),
+where \(r\ne0\) is the appropriate signed plank normal.
+At least one inequality is active: otherwise \(x\) itself would
+be in \(D_0\), contradicting coverage.
+Such an active \(r\) cannot be a negative multiple of \(u\),
+for then the two inequalities would confine the nonempty open
+cell \(D_0\) to the hyperplane \(\langle u,z-x\rangle=0\).
+
+Suppose now that some active \(r\) is not parallel to \(u\).
+For small \(\varepsilon>0\) put \(q_\varepsilon=u+\varepsilon r\).
+This is nonparallel to \(u\), and
+\(\langle q_\varepsilon,z-x\rangle\geq0\) on \(\overline{D_0}\).
+Replace the separating halfspace for \(D_0\) by
+\(\langle q_\varepsilon,z-x\rangle\leq0\).
+It still excludes \(D_0\), still contains \(x\), and contains
+every other representative and \(B\) for sufficiently small
+\(\varepsilon\), by \eqref{eq:strict} and the strict inclusion
+of the ball.
+
+Since the normals \(u\) and \(q_\varepsilon\) are nonparallel,
+choose a vector \(v\) with
+\[
+ \langle u,v\rangle>0,\qquad
+ \langle q_\varepsilon,v\rangle<0.
+\]
+For small \(\delta>0\), the point \(x+\delta v\) lies inside the
+tilted halfspace for \(D_0\) and every other modified halfspace,
+all of which were strict at \(x\). Its \(u\)-coordinate is
+strictly greater than \(h_K(u)\), contradicting
+Lemma \ref{lem:improve}.
+
+Every active outward normal of \(D_0\) is consequently a positive
+multiple of \(u\). Taking any active inequality, the corresponding
+plank has the outer boundary
+\(\langle u,z\rangle=\langle u,x\rangle=h_K(u)\), with its
+interval on the inner side. Since the interval is wholly within
+the projection range and has \(0<p<1\), this is exactly the
+asserted terminal plank.
+\end{proof}
+
+\section{Truncation and equality}
+We complete the necessity part of Theorem \ref{thm:main}.
+Choose a terminal plank given by Lemma \ref{lem:terminal}, writing
+\[
+ \begin{gathered}
+ M=h_K(u),\qquad m=-h_K(-u),\qquad p=p_i,\\
+ P_i=\{z:M-p(M-m)\leq\langle u,z\rangle\leq M\}.
+ \end{gathered}
+\]
+Define the truncated body
+\[
+ K'=K\cap\{z:\langle u,z\rangle\leq M-p(M-m)\}.
+\]
+The remaining planks cover \(K'\): coverage is immediate for
+points strictly below the truncation plane, which do not belong
+to \(P_i\). Every point on that plane is a limit of such points
+inside \(K'\), by taking segments to any minimizing point of
+\(\langle u,\cdot\rangle\) in \(K\). The remaining finite union
+is closed.
+
+Let \(a=x_{-u}\in F_K(-u)\) be our chosen regular representative
+of the opposite face. We have the inclusion
+\begin{equation}\label{eq:hom}
+ (1-p)K+pa\ \subset\ K'.
+\end{equation}
+Indeed the left side lies in \(K\) by convexity; its maximum
+\(u\)-coordinate is \((1-p)M+pm=M-p(M-m)\).
+In particular \(K'\) has nonempty interior and
+\[
+ w_{K'}(v)\geq(1-p)w_K(v)\qquad(v\ne0).
+\]
+
+There is a strict gain for any used direction \(v\) nonparallel to
+\(u\). Take the chosen regular representative \(y=x_v\in F_K(v)\).
+It lies neither in \(F_K(-u)\) nor in \(F_K(u)\), since
+otherwise its normal cone would contain two distinct rays.
+The point \(z=(1-p)y+pa\) is in \(\inter K\).
+If it lay on the boundary of \(K\), a supporting hyperplane there
+would, by positivity of the two coefficients, also contain \(a\)
+and \(y\). Its unit normal would be \(-u\) by regularity of \(a\),
+forcing \(y\in F_K(-u)\), a contradiction. Also
+\[
+ \langle u,z\rangle
+  =(1-p)\langle u,y\rangle+pm
+  <(1-p)M+pm.
+\]
+Hence \(z\in\inter K'\).
+It attains the support value in direction \(v\) for the homothetic
+body \((1-p)K+pa\). Moving \(z\) a small distance in direction
+\(v\) within \(K'\) strictly increases that support value.
+Together with the other support bound from \eqref{eq:hom}, this
+gives
+\begin{equation}\label{eq:gain}
+ w_{K'}(v)>(1-p)w_K(v)\qquad
+          \text{for every used }v\not\parallel u.
+\end{equation}
+
+Because the remaining planks cover \(K'\), the affine plank
+inequality \eqref{eq:AP} and \eqref{eq:hom} imply
+\[
+ 1\leq \sum_{j\ne i}\frac{b_j-a_j}{w_{K'}(u_j)}
+       \leq\sum_{j\ne i}\frac{p_j}{1-p}=1.
+\]
+If any remaining positive-width plank were nonparallel to \(u\),
+then \eqref{eq:gain} would make the second inequality strict.
+Therefore all positive-width planks are parallel.
+
+Express them in a common coordinate, reversing and rescaling
+their individual normals if necessary. Their closed intervals
+lie in the full projection range, cover that range, and have
+lengths adding up to its length. The interiors must be pairwise
+disjoint, and the intervals thus partition the range, with common
+endpoints allowed. Conversely such a parallel partition plainly
+covers \(K\) and has total relative width one. The ignored
+zero-width planks contribute nothing. This concludes the proof of
+Theorem \ref{thm:main}.
+
+\begin{remark}
+The regular-contact assumption cannot simply be dropped.
+For the planar diamond \(K=\{(x,y):|x|+|y|\leq1\}\), the
+two planks \(\{|x|\leq1/2\}\) and \(\{|y|\leq1/2\}\) cover
+\(K\) and each has relative width \(1/2\); they are not parallel.
+The signed coordinate support faces are singular vertices.
+In particular the theorem is not a classification for all
+nonsmooth bodies. It also makes no assertion about strictly
+convex but nonsmooth bodies whose used directions lack regular
+support contacts.
+\end{remark}
+
+\section*{AI use declaration}
+Generative AI systems contributed substantively to the mathematical
+work and manuscript preparation, including developing the
+complement-cell separation and perturbation argument, the
+terminal-cap truncation and strict width comparison, literature
+research, proof checking and drafting. Further AI-assisted internal
+review checked the ordinary mathematical argument and its reliance on
+the general affine plank inequality. This manuscript itself is
+not formally verified or externally peer reviewed.
+The separately cited external proof and Lean verification record
+are not claimed as this manuscript's contributions.
+
+\begin{thebibliography}{99}
+\bibitem{BK}
+A. Balitskiy and D. Krachun (contributors),
+\emph{Bang's conjecture is true}, AI-assisted preprint,
+\href{https://hexagonmath.org/2612.01526v2}{Hexagon 2612.01526v2},
+December 2026.
+
+\bibitem{BKLean}
+A. Balitskiy and D. Krachun (contributors),
+\emph{Bang's affine plank conjecture by integration},
+\href{https://github.com/a-balitskiy/Bang-s-conjecture-Lean-verification}{Lean verification repository},
+\href{https://delphi.science/r/palomar/PALOMAR-2026-12-15-000028}{Palomar 2026-12-15-000028}, December 2026.
+
+\bibitem{Ball}
+K. Ball, \emph{The plank problem for symmetric bodies},
+Invent. Math. \textbf{104} (1991), 535--543.
+
+\bibitem{Bang}
+T. Bang, \emph{A solution of the plank problem},
+Proc. Amer. Math. Soc. \textbf{2} (1951), 990--993.
+
+\bibitem{Brown}
+Z. Brown, \emph{A quantitative affine plank theorem for three
+planks in the plane}, extended manuscript, 2026,
+\href{https://zazbrown.com/r/quantitative-3planks-2d-expanded.pdf}{Appendix A}.
+
+\bibitem{Hunter}
+H. F. Hunter, \emph{Some special cases of Bang's inequality},
+Proc. Amer. Math. Soc. \textbf{117} (1993), 819--821.
+
+\bibitem{V}
+W. Verreault, \emph{Plank theorems and their applications: a survey},
+Bull. Lond. Math. Soc. \textbf{58} (2026), e70230.
+\end{thebibliography}
+\end{document}
