@@ -1,0 +1,470 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\GW}{\mathrm{GW}}
+\newcommand{\Lone}{L^1(\PP)}
+\newcommand{\Ltwo}{L^2(\PP)}
+\title[Critical excursions on Galton--Watson trees]{Critical continuous-time excursions on Galton--Watson trees: moment thresholds, subtree rewards, and root local time}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60K37,60J80,60J27,60F17}
+\keywords{Biased random walks, Galton--Watson trees, return times, convex order, subtree rewards, subordinators}
+\begin{document}
+\begin{abstract}
+We study the critical continuous-time biased walk on an ordinary leafless supercritical Galton--Watson tree with offspring mean $m>1$. The Laplace defect for the time to hit an extra absorbing parent, normalized by its environment mean, is dominated in convex order by the Galton--Watson martingale limit under the $L\log L$ condition. We establish a normalization dichotomy at $L\log L$ (with $L^1$ convergence on the finite-log-moment side) and a sharp nonzero square-root mean asymptotic precisely at finite second offspring moment. In the latter regime, every nonnegative integrable function of the descendant subtree has an exact additive-excursion Laplace and tail asymptotic, almost surely on the actual tree and in $L^2$ over trees. This gives proportional joint stable limits for sums of complete excursions and the quenched inverse-stable limit of physical root occupation time for the reflected walk. The method uses the exact killing recursion and a finite-generation approximation. It concerns critical excursions, not a spatial invariance principle or the Einstein relation for noncritical speed.
+\end{abstract}
+\maketitle
+
+\section{Setting and statements}
+Let $\mathcal T$ have the law $\PP$ of an ordinary Galton--Watson tree with root $o$ and offspring random variable $N$, satisfying
+\begin{equation}\label{assum}
+ \PP(N\geq1)=1,\qquad m=\EE N\in(1,\infty).
+\end{equation}
+In particular every realized tree is infinite and locally finite almost surely; $N$ is finite almost surely, but its essential supremum need not be finite. For $v\in\mathcal T$ let $\mathcal T_v$ be the ordinary descendant subtree rooted at $v$, and write $Z_n$ for generation size. The nonnegative mean-one martingale $W_n=Z_n/m^n$ has an almost sure finite limit $W$. Under the $L\log L$ condition $\EE[N\log N]<\infty$, one has $W_n\to W$ in $\Lone$ and $W>0$ almost surely; if $\EE[N\log N]=\infty$, then $W=0$ almost surely. These are the classical Kesten--Stigum statements, see \cite[Theorem~A]{lpp}. In the finite-second-moment case set
+\begin{equation}\label{bW}
+ b_W=\EE W^2=\frac{\EE[N(N-1)]}{m(m-1)}.
+\end{equation}
+We always use the ordinary tree law, not the size-biased tree or the stationary environment on a tree with an imposed infinite ancestral ray.
+
+On each tree, adjoin an absorbing parent $o^-$ of $o$. The continuous-time walk starts at $o$, jumps at rate $1$ to each child of its current vertex, and at rate $m$ to its parent. Let $\tau$ be its hitting time of $o^-$. We denote the quenched law and expectation for the walk by $P_{\mathcal T}$ and $E_{\mathcal T}$. The symbols $\PP,\EE$ refer only to tree randomness; averaging a quenched probability against $\PP$ gives the annealed probability. For $s>0$ let
+\[
+ B_s(\mathcal T)=1-E_{\mathcal T}e^{-s\tau},
+ \qquad b_s=\EE B_s.
+\]
+Finiteness of $\tau$ will be justified below.
+
+This variable-rate critical clock is the one used by Ben Arous, Hu, Olla and Zeitouni \cite{bahoz}. Their Einstein relation is a statement about noncritical speed and critical diffusivity, proved with an exponential offspring moment. Their Remark~1.3 (also in arXiv:1106.4387v2) suggests extending the relation to weaker moment assumptions and other models. We address a complementary critical-excursion problem under finite mean alone or finite second moment, rather than claiming the Einstein relation itself.
+
+Exact discrete-time results are important predecessors. Hu \cite[Theorem~1.1(iii), Proposition~2.2 and Corollary~1.2]{hu} derives quenched return-time and local-time asymptotics for a marked Galton--Watson tree, including the deterministic critical edge-bias case under a finite second offspring moment. Kagan \cite[Theorems~1.1--1.2]{kagan} proves corresponding quenched functional local-time and return-time limits for a randomly biased discrete-time setting under non-lattice and finite-$\kappa$ assumptions. The present results concern physical continuous time, convergence in $L^2$ over ordinary trees, moment-normalization dichotomies, and general integrable subtree rewards. We give a direct proof for this clock.
+
+\begin{theorem}[Moment dichotomies]\label{norm}
+Under \eqref{assum}, $b_s>0$ and:
+\begin{enumerate}
+\item If $\EE[N\log N]<\infty$, then for every $s>0$,
+\begin{equation}\label{cx}
+ B_s/b_s\ \leq_{\mathrm{cx}}\ W,
+\end{equation}
+where $\leq_{\mathrm{cx}}$ denotes convex order. As $s\downarrow0$, $B_s/b_s\to W$ in $\Lone$, and in $L^p(\PP)$ for every finite $p\geq1$ for which $\EE W^p<\infty$. If $\EE[N\log N]=\infty$, then $B_s/b_s\to0$ in $\PP$-probability.
+\item If $\EE N^2<\infty$, then
+\begin{equation}\label{bconst}
+ \frac{b_s}{\sqrt{s}}\longrightarrow\frac1{\sqrt{m b_W}},
+ \qquad
+ \frac{B_s}{\sqrt{s}}\longrightarrow\frac{W}{\sqrt{m b_W}}
+ \quad\text{in }\Ltwo.
+\end{equation}
+If $\EE N^2=\infty$, then $b_s/\sqrt{s}\to0$.
+\end{enumerate}
+\end{theorem}
+
+For a measurable function $f\geq0$ on ordinary descendant trees with $\EE f<\infty$, consider the reward earned throughout the completed excursion,
+\[
+ H_f=\int_0^\tau f(\mathcal T_{X_u})\,du,\qquad
+ B_s^f=1-E_{\mathcal T}e^{-sH_f}.
+\]
+The walk used here is the killed walk. The function may depend on the entire descendant subtree, not just the number of children, and need not be bounded.
+
+\begin{theorem}[Completed-excursion rewards]\label{rewards}
+Suppose $\EE N^2<\infty$. For every fixed such $f$ one has
+\begin{align}
+ \frac{B_s^f}{\sqrt{s}}&\longrightarrow
+       W\sqrt{\frac{\EE f}{m b_W}}
+       &&\text{as }s\downarrow0,\label{rewlap}\\
+ \sqrt{t}\,P_{\mathcal T}(H_f>t)&\longrightarrow
+       W\sqrt{\frac{\EE f}{\pi m b_W}}
+       &&\text{as }t\to\infty.\label{rewtail}
+\end{align}
+Both convergences hold $\PP$-almost surely along all scales, and in $\Ltwo$. They hold simultaneously almost surely for any specified countable family of integrable nonnegative $f$.
+\end{theorem}
+
+In particular, for the constant function $f=1$, $H_f=\tau$. Thus the exact quenched and annealed return-time asymptotics under the finite second offspring moment are
+\begin{equation}\label{taureturn}
+ \sqrt{t}\,P_{\mathcal T}(\tau>t)\longrightarrow
+       \frac{W}{\sqrt{\pi m b_W}},
+ \qquad
+ \sqrt t\,\EE P_{\mathcal T}(\tau>t)\longrightarrow
+       \frac1{\sqrt{\pi m b_W}}.
+\end{equation}
+When the second moment is infinite, Theorem~\ref{norm} instead yields
+\[
+ \sqrt t\,\EE P_{\mathcal T}(\tau>t)\longrightarrow0
+\]
+by $1-e^{-\tau/t}\geq(1-e^{-1})\1_{\{\tau>t\}}$. This assertion does not prescribe another asymptotic scale or a corresponding almost sure rate. The moment thresholds in Theorem~\ref{norm} are thus thresholds for the two particular normalizations in that theorem, not a classification of all possible infinite-variance tail regimes.
+
+To state the local-time result, remove the absorbing parent and reflect the critical continuous-time walk at $o$, by letting it jump only to its children there. Start the walk at $o$, denote the quenched reflected law by $P^{\mathrm{ref}}_{\mathcal T}$, and set
+\[
+ L_t=\int_0^t\1_{\{X_u=o\}}\,du,\qquad
+ T(\ell)=\inf\{t:L_t>\ell\}.
+\]
+Write $U$ for a standard $1/2$-stable subordinator, normalized by
+\[
+ \mathbb E e^{-aU(\ell)}=e^{-\ell\sqrt a}.
+\]
+Its inverse is $V(t)=\inf\{\ell:U(\ell)>t\}$.
+
+\begin{theorem}[Physical local time]\label{localtime}
+Suppose $\EE N^2<\infty$. For almost every tree, put
+$c_{\mathcal T}=W\sqrt{m/b_W}>0$. Under $P^{\mathrm{ref}}_{\mathcal T}$,
+\begin{align}
+ \left(\frac{T(\sqrt n\,\ell)}{n}\right)_{\ell\geq0}
+ &\ \Longrightarrow\bigl(U(c_{\mathcal T}\ell)\bigr)_{\ell\geq0},
+ \label{tinverse}\\
+ \left(\frac{L_{nt}}{\sqrt n}\right)_{t\geq0}
+ &\ \Longrightarrow\bigl(c_{\mathcal T}^{-1}V(t)\bigr)_{t\geq0}.
+ \label{loc}
+\end{align}
+The convergence in \eqref{tinverse} is in the Skorokhod $J_1$ topology, and that in \eqref{loc} is in the topology of uniform convergence on compact time intervals. Multiplying the left side of \eqref{loc} by $mW$ gives the environment-independent quenched limiting law $\bigl(\sqrt{m b_W}\,V(t)\bigr)_{t\geq0}$. All statements also hold jointly with bounded measurable environment tests under the annealed law, with $U$ taken independently of the tree.
+\end{theorem}
+
+The last assertion means that the convergence is along the full deterministic sequence of scales for almost every tree, rather than merely convergence of random quenched laws in probability. The constant in the limit of \eqref{loc} is still tree dependent.
+
+\section{Recurrence and killing on a fixed tree}
+Give an edge from a vertex at depth $r$ to its child conductance $m^{-r}$. The total conductance across the cutset between depths $r$ and $r+1$ is $m^{-r}Z_{r+1}=mW_{r+1}$. Since $W_n$ converges to a finite value, it is bounded on almost every realized tree. The Nash--Williams criterion \cite[Chapter~2]{lp} gives infinite effective resistance to infinity from the root, since
+\[
+ \sum_{r\geq0}\frac1{mW_{r+1}}=\infty .
+\]
+The jump chain of the reflected walk is hence recurrent. The same is true when the extra parent is attached and jumps from it deterministically return to the root, because adjoining one finite edge does not create a finite-resistance route to infinity. The absorbing-parent walk then hits the parent in finitely many jumps almost surely. The continuous-time processes in question are nonexplosive: before the first parent hit the number of jumps is finite, and for the reflected walk recurrence gives infinitely many visits to the root in the jump chain. The independent exponential holding times at those visits, having the fixed finite positive rate $N_o$ on a realization, have divergent sum almost surely. The same reasoning ensures nonexplosion for the additionally attached, nonabsorbing parent process if needed.
+
+For any $f$ in the statement of Theorem~\ref{rewards}, the function $f(\mathcal T_v)$ is finite for every visited vertex on a full-$\PP$ set of trees. This follows by countably many branching-property null-set exclusions over possible vertices. The hit of the absorbing parent entails only finitely many holding intervals, and hence $H_f<\infty$ almost surely under the quenched law. Thus $0\leq B_s^f<1$ for $s>0$, and if $f=1$ then $B_s>0$.
+
+Let $\mathcal T_1,\ldots,\mathcal T_N$ be the root's child subtrees. Conditioning on the first holding time and the first jump at the root, and using the strong Markov property after the first child excursion returns to the root, yields
+\begin{equation}\label{recf}
+ B_s^f(\mathcal T)=
+ \frac{s f(\mathcal T)+\sum_{i=1}^N B_s^f(\mathcal T_i)}
+      {m+s f(\mathcal T)+\sum_{i=1}^N B_s^f(\mathcal T_i)}.
+\end{equation}
+Indeed, for $A=1-B_s^f(\mathcal T)$ the first-step equation is
+\[
+ (m+N+s f(\mathcal T))A
+     =m+\sum_{i=1}^N (1-B_s^f(\mathcal T_i))A.
+\]
+The random variables $B_s^f(\mathcal T_i)$ are independent copies of $B_s^f$ conditional on $N$; $f(\mathcal T)$ itself can depend on these subtrees. From \eqref{recf}, taking expectation and using the branching property gives the exact identity
+\begin{equation}\label{identity}
+ m\,\EE\frac{(B_s^f)^2}{1-B_s^f}=s\,\EE f .
+\end{equation}
+In fact the rearranged equality is $m B_s^f/(1-B_s^f)=s f+\sum_i B_s^f(\mathcal T_i)$; its two sides have finite mean and subtracting $m\EE B_s^f$ proves \eqref{identity}. No independence of the local killing rate from child subtrees is needed. In particular
+\begin{equation}\label{bound}
+ \EE (B_s^f)^2\leq s\EE f/m.
+\end{equation}
+
+We also need the fact that the annealed mean duration of a killed excursion is infinite, even if $\EE N^2$ is infinite. For clarity, the reversible vertex measure for the continuous-time process, restricted to the original tree, is $\pi(v)=m^{-|v|}$ with $\pi(o)=1$. Detailed balance for an edge follows immediately from the downward rate $1$ and upward rate $m$. The killed transition semigroup is symmetric with respect to this measure, as can be seen first for finite truncated networks with killing at their boundary and then by exhaustion. If $G(u,v)$ is the expected occupation time of $v$ before the parent hit when starting at $u$, the same symmetry gives $\pi(u) G(u,v)=\pi(v) G(v,u)$.
+
+Starting at the root, each departure has probability $m/(m+N_o)$ of hitting the parent. Otherwise the excursion returns to the root almost surely. The expected number of root holding intervals is $(m+N_o)/m$, each of mean $1/(m+N_o)$, so $G(o,o)=1/m$. A walk from any vertex $v$ hits $o$ almost surely before the absorbing parent, by recurrence, and therefore $G(v,o)=G(o,o)$. It follows that $G(o,v)=m^{-|v|}/m$. Sum over vertices using Tonelli, and then take the tree mean:
+\[
+ \EE E_{\mathcal T}\tau
+ =\frac1m\sum_{n\geq0}\EE(Z_n/m^n)=\infty .
+\]
+Consequently $b_s/s=\EE E_{\mathcal T}(1-e^{-s\tau})/s\to\infty$ by monotone convergence as $s\downarrow0$. Together with \eqref{bound} for $f=1$, this proves
+\begin{equation}\label{sbs}
+ b_s\leq \sqrt{s/m},\qquad s/b_s\longrightarrow0.
+\end{equation}
+
+\section{Convex order and the moment thresholds}
+We first prove Theorem~\ref{norm}. We use the notation $Y\leq_{\mathrm{cx}} Z$ for real integrable random variables of equal mean such that $\EE (Y-h)_+\leq\EE (Z-h)_+$ for every $h\in\mathbb R$. Equivalently, convex-test expectations are ordered whenever finite.
+
+Set $X_s=B_s/b_s$, and $S_s=\sum_{i=1}^N X_s(\mathcal T_i)$. Equation \eqref{recf} for $f=1$ says
+\begin{equation}\label{recX}
+ X_s=\frac{s/b_s+S_s}{m+s+b_sS_s},
+ \qquad \EE X_s=\EE(S_s/m)=1 .
+\end{equation}
+For a nonnegative real argument $u$, the two functions
+\[
+ g(u)=\frac{s/b_s+u}{m+s+b_su},\qquad h(u)=u/m
+\]
+are increasing and their difference has the sign of
+$m s/b_s-s u-b_su^2$. This polynomial strictly decreases from a positive value onto negative values, and hence there is exactly one nonnegative crossing $u_*$, with $g\geq h$ below it and $g\leq h$ above it. For a threshold at or above $g(u_*)=h(u_*)$, the tests $(g-k)_+$ are pointwise at most $(h-k)_+$, by monotonicity of both functions and the crossing. For a threshold below the common crossing value, $(k-g)_+\leq(k-h)_+$ instead, and the equal expectations of $g(S_s)$ and $h(S_s)$ turn this into the desired upper-hinge inequality. Thus
+\begin{equation}\label{onecx}
+ X_s\leq_{\mathrm{cx}} S_s/m .
+\end{equation}
+
+The independent branching-sum operation preserves convex order: for each fixed count, sum independent variables and apply the convex inequality one argument at a time, then average over the count. All the means are the same because the offspring mean is $m$. Iterating \eqref{onecx} gives
+\begin{equation}\label{depthcx}
+ X_s\leq_{\mathrm{cx}}\ m^{-n}\sum_{|v|=n} X_s(\mathcal T_v)
+ \qquad (n\geq1).
+\end{equation}
+For fixed $s$, the terminal variables on the right are independent copies of $X_s$ conditional on the tree up to depth $n$ (offspring data at depths strictly less than $n$).
+
+Here is a branching-sum approximation that we will also use later.
+\begin{lemma}\label{lawlarge}
+Let $\mathcal Y$ be a uniformly integrable collection of nonnegative integrable functions $Y$ of an ordinary tree, with means $c_Y=\EE Y$. Then
+\[
+ \sup_{Y\in\mathcal Y}\EE\left|
+ m^{-n}\sum_{|v|=n}Y(\mathcal T_v)-c_Y W_n\right|
+ \ \longrightarrow\ 0\qquad (n\to\infty).
+\]
+If $\sup_{Y\in\mathcal Y}\EE Y^2\leq K$, the squared $L^2$ norm of the difference inside the absolute value is at most $K m^{-n}$.
+\end{lemma}
+\begin{proof}
+For $Y^{(M)}=Y\wedge M$, conditional independence of the descendant subtrees given the generation-$n$ reproduction data gives
+\[
+ \EE\left|m^{-n}\sum_{|v|=n}
+       \bigl(Y^{(M)}(\mathcal T_v)-\EE Y^{(M)}\bigr)\right|
+ \leq M m^{-n/2}.
+\]
+Here the conditional variance bound is $Z_n M^2/m^{2n}$ and $\EE Z_n=m^n$. The $L^1$ difference upon replacing $Y^{(M)}$ by $Y$, both inside the sum and in the centering, is at most $2\EE(Y-Y^{(M)})$, uniformly small as $M\to\infty$. This proves the first assertion. When second moments are uniformly bounded, use the same conditional variance argument directly without truncation.
+\end{proof}
+
+Assume $\EE[N\log N]<\infty$. For each fixed $s$, Lemma~\ref{lawlarge} and $W_n\to W$ in $\Lone$ show that the terminal sum in \eqref{depthcx} converges in $\Lone$ to $W$. Passing the Lipschitz hinge tests to the limit proves \eqref{cx}. In particular the family $X_s$ is uniformly integrable, because
+\[
+ \EE(X_s-h)_+\leq\EE(W-h)_+\longrightarrow0
+ \quad(h\to\infty).
+\]
+
+The positive part of the difference of the two sides of \eqref{onecx} on the actual tree is at most $s/(m b_s)$. Indeed the coefficient of $S_s$ in the first expression of \eqref{recX} is at most $1/m$ and its remaining term is at most $s/(m b_s)$. Since their means are equal, we have
+\begin{equation}\label{errorX}
+ \EE\left|X_s-\frac1m S_s\right|
+       \leq \frac{2s}{m b_s}.
+\end{equation}
+Telescoping this discrepancy over the first $n$ generations gives
+\begin{equation}\label{telX}
+ \EE\left|X_s-m^{-n}\sum_{|v|=n}X_s(\mathcal T_v)\right|
+       \leq \frac{2ns}{m b_s}.
+\end{equation}
+For each depth in the telescope, conditional expectation of the absolute errors is bounded by the expected number of vertices at that depth times the mean one-step error, with its corresponding factor $m^{-r}$; this establishes the bound without assuming errors at different generations independent. Now use the uniform integrability from \eqref{cx} and Lemma~\ref{lawlarge} to compare the terminal sum to $W_n$, uniformly in $s$. Take $n$ large first, then $s$ small in \eqref{telX} using \eqref{sbs}; finally $W_n\to W$ in $\Lone$. This proves $X_s\to W$ in $\Lone$ on the actual environment space. If $\EE W^p<\infty$, $1<p<\infty$, the convex tests $(u^p-M)_+$ on $u\geq0$ in \eqref{cx} show that $X_s^p$ is uniformly integrable. Convergence in probability and uniform integrability now give convergence in $L^p(\PP)$.
+
+If the logarithmic moment is infinite, $W_n\to0$ almost surely by Kesten--Stigum. The mean-one nonnegative variables $X_s$ are still tight. Along any sequence $s\downarrow0$, a subsequential weak limit $X_*$ has finite mean at most $1$, by truncation and Fatou's lemma. The limit satisfies
+\begin{equation}\label{smoothing}
+ X_*\ \stackrel{d}{=}\ m^{-1}\sum_{i=1}^N X_{*,i},
+\end{equation}
+with independent copies $X_{*,i}$ independent of $N$. To justify this passage in \eqref{recX}, condition on each finite count $N=k$, use weak convergence of the corresponding finite iid vector and \eqref{sbs}, then average the conditional distributions over $N$ by bounded convergence. Iterating \eqref{smoothing}, $X_*$ has the same law as an independently decorated generation sum $m^{-n}\sum_{|v|=n}X_{*,v}$. If $\mu=\EE X_*\leq1$, then for every $\varepsilon>0$ the probability this sum exceeds $\varepsilon$ is at most
+\[
+ \EE\min\{1,\mu W_n/\varepsilon\}\ \longrightarrow\ 0 .
+\]
+Indeed condition on the first $n$ generations and apply the nonnegative Markov bound, then dominated convergence. Thus $X_*=0$ almost surely. Every subsequential distributional limit is the point mass at zero; since this limit is deterministic, $X_s\to0$ in probability on the actual tree space.
+
+Next assume $\EE N^2<\infty$. In this case the martingale differences of $W_n$ are orthogonal in $L^2$, with
+\begin{equation}\label{Wvar}
+ \EE(W_{n+1}-W_n)^2=\operatorname{Var}(N)\,m^{-n-2}.
+\end{equation}
+This follows by conditional variance, since the next generation is the sum of $Z_n$ independent offspring variables. Summing \eqref{Wvar} gives \eqref{bW} and, for some finite deterministic constant $C$,
+\begin{equation}\label{Wrate}
+ \|W_n-W\|_2\leq C m^{-n/2}.
+\end{equation}
+By the first part of Theorem~\ref{norm}, already proved, $X_s\to W$ in $\Ltwo$. The child sum then converges to $mW$ in $\Ltwo$ on the same tree: conditional on $N$, the child errors are independent mean-zero copies of $X_s-W$, and $W=m^{-1}\sum_i W(\mathcal T_i)$. Thus $S_s^2$ is uniformly integrable as $s\downarrow0$.
+
+The recursion gives another expression for the mean identity:
+\[
+ \frac{X_s^2}{1-B_s}
+    =\frac{(s/b_s+S_s)^2}{m(m+s+b_sS_s)}.
+\]
+The numerator converges in $L^1$ to $m^2W^2$ and is uniformly integrable, by \eqref{sbs} and the $L^2$ convergence of $S_s$. The denominator is bounded below by $m^2$ and converges to $m^2$ in probability. Consequently the expectation of this expression tends to $b_W$. Applying \eqref{identity} with $f=1$ proves $s/(m b_s^2)\to b_W$, giving \eqref{bconst}.
+
+When $\EE N^2=\infty$ but $\EE[N\log N]<\infty$, the random variable $W$ has mean $1$ and infinite second moment: conditioning its branching identity on $N$ and using Jensen gives $\EE W^2\geq\EE(N/m)^2=\infty$. The proven convergence of $X_s$ in probability to $W$ implies $\EE X_s^2\to\infty$ by Fatou's lemma along almost surely converging subsequences. If the logarithmic moment is infinite, the convergence $X_s\to0$ in probability together with $\EE X_s=1$ also forces $\EE X_s^2\to\infty$: otherwise a subsequence with bounded second moments would be uniformly integrable and converge in $L^1$ to zero. In both cases,
+\[
+ \frac{s}{m b_s^2}
+  =\EE\frac{X_s^2}{1-B_s}\geq \EE X_s^2\longrightarrow\infty.
+\]
+This proves the second-moment threshold and completes Theorem~\ref{norm}.
+\section{Integrable descendant-subtree rewards}
+Throughout the rest of the proof suppose $\EE N^2<\infty$ and let $f$ be as in Theorem~\ref{rewards}. The case $\EE f=0$ is immediate, since then $f$ vanishes at all vertices on a full-measure set of trees. Set
+\[
+ Y_s=B_s^f/\sqrt s,\qquad c_s=\EE Y_s,\qquad
+ A_s=\sum_{i=1}^N Y_s(\mathcal T_i).
+\]
+By \eqref{bound}, $c_s$ is bounded and $\EE Y_s^2\leq\EE f/m$. Equation \eqref{recf} gives
+\[
+ Y_s=\frac{\sqrt s\,f+A_s}{m+s f+\sqrt s\, A_s}.
+\]
+The same positive-part and equal-means comparison used in \eqref{errorX}, now without deterministic local killing, yields
+\begin{equation}\label{errY}
+ \EE\left|Y_s-\frac1m A_s\right|
+       \leq 2\sqrt{s}\,\EE f/m.
+\end{equation}
+In particular, telescoping over $n$ generations and using Lemma~\ref{lawlarge} and \eqref{Wrate} gives
+\begin{align}
+ \EE|Y_s-c_sW|
+ &\leq \EE\left|Y_s-m^{-n}\sum_{|v|=n}Y_s(\mathcal T_v)\right| \notag\\
+ &\quad+\EE\left|m^{-n}\sum_{|v|=n}Y_s(\mathcal T_v)-c_s W_n\right|
+      +c_s\EE|W_n-W| \notag\\
+ &\leq C_f(n\sqrt{s}+ m^{-n/2}),\label{quant}
+\end{align}
+where $C_f$ is finite and independent of $s,n$. In the last step we used the uniform second-moment bound \eqref{bound}. For sufficiently small $s$ take $n=\lceil\log(1/s)/\log m\rceil$, obtaining
+\begin{equation}\label{quant2}
+ \EE|Y_s-c_sW|=O_f(\sqrt{s}\log(1/s)).
+\end{equation}
+This estimate is valid for all integrable nonnegative $f$, without an essential bound on $f$, and remains useful before the limit of $c_s$ is identified.
+
+First suppose $f$ is bounded by $M<\infty$. By the pathwise bound $H_f\leq M\tau$, $B_s^f\leq B_{Ms}$, and $\{Y_s^2:s\downarrow0\}$ is uniformly integrable by \eqref{bconst} (the trivial case $M=0$ has already been excluded). Since $c_s$ is bounded and $W\in L^2(\PP)$, \eqref{quant2} therefore implies
+\begin{equation}\label{L2rw}
+ Y_s-c_sW\longrightarrow0 \quad\text{in }\Ltwo .
+\end{equation}
+Choose any subsequence on which $c_s\to c\geq0$. The child discrepancies $Y_s-c_sW$ have mean zero and their squared means tend to zero, so conditional independent summation, using only $\EE N=m$, shows $A_s-c_s mW\to0$ in $\Ltwo$. Hence $A_s\to cmW$ in $\Ltwo$ along that subsequence, and $A_s^2$ is uniformly integrable.
+
+From the rearranged recurrence in \eqref{identity},
+\begin{equation}\label{rewident}
+ \frac{(B_s^f)^2}{s(1-B_s^f)}
+   =\frac{(\sqrt{s}\,f+A_s)^2}
+          {m(m+s f+\sqrt{s}\,A_s)}.
+\end{equation}
+The numerator converges in $L^1$ to $c^2m^2W^2$ along the chosen subsequence by boundedness of $f$ and the just-proved $L^2$ convergence of $A_s$. The denominator is bounded below by $m^2$ and tends in probability to $m^2$. Therefore the expectation of \eqref{rewident} tends to $c^2b_W$. On the other hand \eqref{identity} fixes this expectation at $\EE f/m$. It follows that $c=\sqrt{\EE f/(mb_W)}$. Every converging subsequence of the bounded means has this limit, so it is the limit of $c_s$. Together with \eqref{L2rw}, this proves \eqref{rewlap} in $\Ltwo$ for bounded $f$.
+
+For general $f$, let $f_M=f\wedge M$ and $r_M=f-f_M$. On each killed path $H_f=H_{f_M}+H_{r_M}$ and the elementary inequality for the exponential defects gives
+\[
+ 0\leq B_s^f-B_s^{f_M}\leq B_s^{r_M}.
+\]
+By \eqref{bound},
+\[
+ \left\|\frac{B_s^f-B_s^{f_M}}{\sqrt s}\right\|_2
+       \leq\sqrt{\EE r_M/m}\longrightarrow0
+       \qquad(M\to\infty)
+\]
+uniformly in $s$. The limiting variables of the truncated versions converge in $\Ltwo$ to $W\sqrt{\EE f/(m b_W)}$. The triangle inequality, first letting $s\downarrow0$ at fixed $M$, then $M\to\infty$, proves the general result and identifies $c_s\to\sqrt{\EE f/(m b_W)}$.
+
+The almost sure assertion follows without further moments. Take a deterministic mesh $s_j=j^{-\gamma}$ with $\gamma>2$. The estimates \eqref{quant2} imply
+\[
+ \sum_{j\geq2}\EE|Y_{s_j}-c_{s_j}W|<\infty.
+\]
+Thus, by Markov's inequality and Borel--Cantelli, $Y_{s_j}-c_{s_j}W\to0$ almost surely. Since the means $c_s$ converge, this gives \eqref{rewlap} on the mesh. For $s_{j+1}\leq s\leq s_j$, monotonicity of $B_s^f$ in $s$ gives
+\[
+ Y_{s_{j+1}}\sqrt{s_{j+1}/s_j}
+   \leq Y_s
+   \leq Y_{s_j}\sqrt{s_j/s_{j+1}} .
+\]
+The two mesh ratios tend to one. This proves the same limit on every scale $s\downarrow0$ on a full-measure set of trees. Taking countable intersections of such sets proves the stated simultaneous assertion for Laplace defects.
+
+\section{Tail asymptotics and joint sums}
+We spell out the passage from Laplace defects to tails, taking care to retain convergence over the environment. Denote by $C_f(\mathcal T)=W\sqrt{\EE f/(m b_W)}$ the limiting variable in \eqref{rewlap}. For $t,x>0$, define
+\[
+ Q_t(x)=\sqrt t\,P_{\mathcal T}(H_f>tx).
+\]
+It is nonnegative and nonincreasing in $x$. Integration of the tail (Tonelli's theorem) shows that, for all $a>0$,
+\begin{equation}\label{lapQ}
+ \int_0^\infty e^{-ax}Q_t(x)\,dx
+       =\frac{\sqrt t}{a} B_{a/t}^f.
+\end{equation}
+These integrals converge almost surely and in $\Ltwo$ to $C_f a^{-1/2}$ by \eqref{rewlap}, which is the Laplace integral of the function $x\mapsto C_f/\sqrt{\pi x}$.
+
+On every tree in the event of full-scale convergence of \eqref{rewlap}, consider finite measures with densities $e^{-x}Q_t(x)$ on $[0,\infty)$. Formula \eqref{lapQ} gives convergence of their total mass and of the integrals against every $e^{-k x}$, $k\geq1$, to those of the corresponding measure with density $e^{-x} C_f/\sqrt{\pi x}$. To see weak convergence directly, use the map $x\mapsto e^{-x}$ to identify the compactified interval $[0,\infty]$ with $[0,1]$. Polynomials in $e^{-x}$ are uniformly dense among continuous functions on this compact space, and the total masses are bounded. Thus the finite measures converge weakly, including on bounded intervals whose endpoints have zero limiting mass. In particular one can remove the bounded continuous weight $e^{-x}$ on any compact interval away from zero, obtaining convergence of the integrals of $Q_t$ on such an interval. For $0<\delta<1$, monotonicity gives
+\[
+ \frac1\delta\int_1^{1+\delta} Q_t(x)\,dx
+ \leq Q_t(1)
+ \leq\frac1\delta\int_{1-\delta}^1 Q_t(x)\,dx .
+\]
+Pass to the limit in the bounding integrals and then let $\delta\downarrow0$. The limiting density is continuous at $x=1$, including when $C_f=0$, and the squeeze proves $Q_t(1)\to C_f/\sqrt\pi$ on the same full-measure set. This is the monotone-tail form of the Laplace Tauberian argument.
+
+Furthermore,
+\[
+ Q_t(1) \leq\frac{\sqrt t\, B_{1/t}^f}{1-e^{-1}}
+\]
+by \eqref{lapQ} over $0<x<1$. The squares on the right side are uniformly integrable as $t\to\infty$ by the $\Ltwo$ limit in \eqref{rewlap}. The same is therefore true of $Q_t(1)^2$. The almost sure convergence just proved now implies $\Ltwo$ convergence by uniform integrability. This completes Theorem~\ref{rewards}, including the countable-family statement.
+
+Here is a precise joint stable consequence of the reward result. Let $f_1,\ldots,f_d$ be finitely many integrable nonnegative functions of the descendant tree. Put $f_0=1$ and let
+\[
+ (\tau^{(j)},H^{(j)}_{f_1},\ldots,H^{(j)}_{f_d}),
+ \qquad j=1,2,\ldots,
+\]
+denote independent copies of the same killed excursion and its rewards, conditional on a fixed tree. These are complete excursions started anew at the root, not the portions of a single long excursion visible up to a given physical time. Write $\mu_i=\EE f_i$, $0\leq i\leq d$, with $\mu_0=1$.
+
+\begin{corollary}\label{joint}
+For almost every tree, the vector of summed complete-excursion rewards divided by $n^2$ converges in distribution under the quenched law:
+\[
+ \frac1{n^2}\sum_{j=1}^n
+  (\tau^{(j)},H^{(j)}_{f_1},\ldots,H^{(j)}_{f_d})
+ \ \Longrightarrow\ (\mu_0,\ldots,\mu_d)
+                U\left(\frac{W}{\sqrt{m b_W}}\right).
+\]
+In particular the limiting reward vector is proportional to the duration coordinate.
+\end{corollary}
+\begin{proof}
+For a vector of nonnegative rational coefficients $(a_0,\ldots,a_d)$, set $f=\sum_{i=0}^d a_i f_i$. The family of all these $f$ is countable, so by \eqref{rewlap}, on a common event of full tree measure, $nB_{1/n^2}^f\to W\sqrt{\sum_i a_i\mu_i/(m b_W)}$. Independence gives the joint Laplace transform of the sum as $(1-B_{1/n^2}^f)^n$, tending to
+\[
+ \exp\left(-\frac{W}{\sqrt{m b_W}}
+                \sqrt{\sum_i a_i\mu_i}\right).
+\]
+The same holds for arbitrary nonnegative real coefficients by squeezing between rational coefficient vectors and using monotonicity and continuity of the limiting transform. The Laplace continuity theorem for nonnegative vectors then proves the displayed convergence. The limiting transform is indeed that of the vector in the assertion by the specified normalization of $U$.
+\end{proof}
+
+For an example of an unbounded reward to which this applies, let $W_v$ denote the martingale limit of $\mathcal T_v$ and take
+\[
+ q(\mathcal T)=m W_o^2+\sum_{i=1}^N W_{o_i}^2,
+\]
+where $o_i$ are the root's children. By the branching property $\EE q=2m b_W<\infty$. This is the instantaneous squared-increment rate of the harmonic height coordinate at an interior vertex of the critical walk. Corollary~\ref{joint} applies to its time integral over the complete excursion, jointly with the duration. It alone gives no estimate of the discrepancy between a partial reward and the corresponding fraction of the duration \emph{within} a single long excursion.
+
+\section{The reflected walk and root occupation time}
+We prove Theorem~\ref{localtime}. Recall that $L_t$ is occupation time in the reflected walk, not the number of discrete root visits. Given the tree, in accumulated occupation time at the root, departures form a Poisson process with rate $N_o$ because each successive root holding time is independent exponential of rate $N_o$. On departure a uniformly chosen child starts a killed excursion in its descendant tree; its endpoint is the return to the root. Every such excursion is finite by recurrence. By the strong Markov property the excursions for successive departures are independent, conditional on the tree, and independent of the root holding times. Their laws are those of $\tau$ in the uniformly sampled child subtree.
+
+The inverse occupation process $T(\ell)$ is thus a subordinator, with drift $1$ for the time spent at the root and compound Poisson jumps for the excursion durations. Its quenched Laplace exponent is
+\begin{equation}\label{psi}
+ E^{\mathrm{ref}}_{\mathcal T}e^{-aT(\ell)}
+       =\exp(-\ell\Psi_{\mathcal T}(a)),\qquad
+ \Psi_{\mathcal T}(a)=a+\sum_{i=1}^{N_o}B_a(\mathcal T_i).
+\end{equation}
+The right-continuous inverse convention makes the excursion duration the upward jump at its departure's accumulated root occupation level. Formula \eqref{psi} is obtained by conditioning on the Poisson counts or independently thinning by the chosen child. Since all child subtrees satisfy Theorem~\ref{rewards} with $f=1$ on a full-measure set of ordinary trees, we have, on that event, as $a\downarrow0$,
+\[
+ \frac{\Psi_{\mathcal T}(a)}{\sqrt a}
+ \longrightarrow \frac{\sum_{i=1}^{N_o}W_{o_i}}{\sqrt{m b_W}}
+       =W\sqrt{m/b_W}=c_{\mathcal T}.
+\]
+Here the root offspring count is finite almost surely and the last equality is the branching identity for $W$.
+
+Fix a tree in this event, on which also $W>0$. For every $a>0$,
+\[
+ E^{\mathrm{ref}}_{\mathcal T}
+   \exp\left(-a\,\frac{T(\sqrt n\,\ell)}n\right)
+ \longrightarrow e^{-\ell c_{\mathcal T}\sqrt a}.
+\]
+Independence and stationarity of the increments in $\ell$ give convergence of the finite-dimensional distributions to the indicated stable subordinator. For clarity, the process convergence follows from the usual tightness criterion for right-continuous processes with independent increments. In this instance it is immediate from Aldous' stopping-time criterion \cite{aldous}: write $T_n(\ell)=T(\sqrt n\,\ell)/n$ and $\Psi_n(a)=\sqrt n\,\Psi_{\mathcal T}(a/n)$. At integer time horizons the values $T_n(K)$ are tight by their one-dimensional Laplace convergence, hence the increasing paths satisfy compact containment. For any bounded stopping time $\sigma_n$ of $T_n$ and deterministic $h_n\downarrow0$, the strong Markov property and nonnegativity of increments yield
+\[
+ P^{\mathrm{ref}}_{\mathcal T}
+       (T_n(\sigma_n+h_n)-T_n(\sigma_n)>\varepsilon)
+ \leq\frac{1-e^{-h_n\Psi_n(1)}}{1-e^{-\varepsilon}}
+ \longrightarrow0 .
+\]
+The exponents $\Psi_n(1)$ are bounded. Thus Aldous' criterion gives $J_1$ tightness on every compact interval. Finite-dimensional convergence to a stochastically continuous limiting process identifies the limit, proving \eqref{tinverse}. This argument uses only the fixed-tree exponent convergence and does not invoke a spatial limit theorem for the walk.
+
+For completeness, the inverse passage has the following deterministic explanation. The stable subordinator is strictly increasing almost surely, since an increment over any fixed positive interval has probability zero of being zero (take $a\to\infty$ in its Laplace transform); use countably many rational intervals. It is unbounded almost surely, since $e^{-U(k)}$ decreases to zero almost surely by its expectation at integer $k$. Its generalized inverse is consequently continuous. If increasing paths converge in $J_1$ to a strictly increasing unbounded path, take continuity levels of the latter just above and below the inverse level of any fixed time. The values of the approximating paths at those levels converge, and bound their inverse values at that time. The lower level can be taken above zero unless the inverse is zero, when the trivial lower bound suffices. This establishes pointwise inverse convergence, and monotonicity of all the inverse functions and continuity of the limiting inverse upgrade it to uniform convergence on each compact time interval by a finite continuity mesh. Apply this to \eqref{tinverse}; the generalized inverse of $T_n$ is $t\mapsto L_{nt}/\sqrt n$. The inverse of $\ell\mapsto U(c_{\mathcal T}\ell)$ is $c_{\mathcal T}^{-1} V(t)$. This proves \eqref{loc}.
+
+The deterministic normalization by $mW$ on the fixed tree gives $mW/c_{\mathcal T}=\sqrt{m b_W}$. It also has a natural harmonic-coordinate interpretation. Let
+\[
+ S(v)=\sum_{\substack{u\text{ on the path }o\to v\\u\ne o}}W_u .
+\]
+At a non-root vertex the generator applied to $S$ is zero, because the upward step reduces $S$ by $W_v$ at rate $m$ and the total downward increment rate is $\sum_i W_{v_i}=mW_v$. At the reflected root the increment rate is $\sum_i W_{o_i}=mW$. Accordingly, $S(X_t)-mW L_t$ is a local martingale, as is seen by localization on finite neighborhoods. The assertion of the theorem about local time thus gives the scaling of the regulator term, without asserting a full martingale or spatial invariance principle.
+
+Finally, for every bounded continuous path functional, the relevant quenched integrals converge for almost every tree. Multiplying these integrals by a bounded measurable function of the tree and integrating, dominated convergence proves the joint environment-test assertions. The limits are represented on the product of the tree law and an independent copy of $U$; in particular the normalized regulator has limiting law independent of the tree.
+
+\section{Discussion of scope}
+The assumptions \eqref{assum} retain the no-leaves condition of \cite{bahoz}, and the walk always has the physical variable-rate clock with critical parent rate $m$. The one-generation recurrence and Tauberian technique are related to those of Hu \cite{hu}. In the constant marked-bias specialization $A_i=1/m$ of that paper, the martingale limit is $W$, the moment hypothesis in the diffusive branch is $\EE N^2<\infty$, and the constant in its Proposition~2.2(iii) is $1/\sqrt{b_W}$. Its Theorem~1.1(iii) uses discrete root-first-return probabilities with the additional root transition factor, not our physical-time killed-parent duration. The functional limit results of Kagan \cite{kagan} likewise address discrete excursions and prove stable local-time laws under their non-lattice hypotheses and finite $\kappa$; the constant critical bias here has $\kappa=\infty$, so that result is a related predecessor rather than an application to the present model. These precedents exclude any claim that the bare critical return-tail or stable local-time phenomena are new.
+
+Here the convex-order argument yields the logarithmic-moment normalization threshold, the finite-second-moment nonzero square-root mean asymptotic, and the actual-tree $L^2$ Laplace and tail asymptotics for all integrable descendant rewards. The almost sure conclusions require no stronger offspring moment than the finite second moment in Theorems~\ref{rewards} and~\ref{localtime}. In the infinite second moment case only the normalization statements actually proved are claimed. In particular the completed-excursion joint limit cannot replace control of a partial excursion. The paper does not establish the Einstein relation for the speed, a full reflected spatial functional central limit theorem, or the marked and multitype extensions mentioned in Remark~1.3 of \cite{bahoz}.
+
+\section*{AI use declaration}
+Generative AI participated substantively in the mathematical research, including development of the recursion, convex-order and reward arguments, proof rederivation and checks, literature comparison, and drafting and revision. The results are supplied with conventional mathematical proofs; AI-assisted internal review is not external peer review or formal proof verification.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{aldous}
+D. Aldous, \emph{Stopping times and tightness},
+Ann. Probab. \textbf{6} (1978), 335--340.
+\bibitem{bahoz}
+G. Ben Arous, Y. Hu, S. Olla and O. Zeitouni,
+\emph{Einstein relation for biased random walk on Galton--Watson trees},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{49} (2013), 698--721.
+\href{https://doi.org/10.1214/12-AIHP486}{doi:10.1214/12-AIHP486}.
+\bibitem{hu}
+Y. Hu, \emph{Local times of subdiffusive biased walks on trees},
+J. Theoret. Probab. \textbf{30} (2017), 529--550.
+\href{https://doi.org/10.1007/s10959-015-0652-6}{doi:10.1007/s10959-015-0652-6};
+version \href{https://arxiv.org/abs/1412.4507v2}{arXiv:1412.4507v2}.
+\bibitem{kagan}
+A. Kagan, \emph{Scaling limit for local times and return times of a randomly biased walk on a Galton--Watson tree},
+preprint, version of 24 December 2023, \href{https://arxiv.org/abs/2310.07278v2}{arXiv:2310.07278v2}.
+\bibitem{lp}
+R. Lyons and Y. Peres, \emph{Probability on Trees and Networks}, Cambridge University Press, Cambridge, 2016.
+\bibitem{lpp}
+R. Lyons, R. Pemantle and Y. Peres,
+\emph{Conceptual proofs of $L\log L$ criteria for mean behavior of branching processes},
+Ann. Probab. \textbf{23} (1995), 1125--1138.
+\end{thebibliography}
+\end{document}
+

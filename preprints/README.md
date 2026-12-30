@@ -4,7 +4,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 
 本目录收录已在 Zenodo 公开、并同步至本仓库的数学预印本。每行链接到对应版本、论文及材料。它们尚未经过期刊同行评审；准确结论、证明依赖及 AI 使用说明请参阅各论文。论文数不等于已解决猜想数。
 
-**272 independent publication records / 272 条独立发表记录** (2026-12-30).
+**281 independent publication records / 281 条独立发表记录** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -167,12 +167,21 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0259 | Regular greatest common divisors without least common multiples in a reduced arithmetical ring | [10.5281/zenodo.25779428](https://doi.org/10.5281/zenodo.25779428) | [Paper and sources](2026-12-29/J0259/README.md) |
 | J0261 | Independent stationary matchings with a spanning double ray | [10.5281/zenodo.25779437](https://doi.org/10.5281/zenodo.25779437) | [Paper and sources](2026-12-29/J0261/README.md) |
 | J0262 | Counterexamples to two conjectured upper bounds for the fundamental gap | [10.5281/zenodo.25779446](https://doi.org/10.5281/zenodo.25779446) | [Paper and sources](2026-12-29/J0262/README.md) |
+| J0263 | Semiprimitive purely infinite domains without identity over arbitrary fields | [10.5281/zenodo.25779600](https://doi.org/10.5281/zenodo.25779600) | [Paper and sources](2026-12-29/J0263/README.md) |
 | J0264 | Nonlocality of B-regularity for the Dirichlet problem, with connected local domains | [10.5281/zenodo.25779472](https://doi.org/10.5281/zenodo.25779472) | [Paper and sources](2026-12-29/J0264/README.md) |
 | J0265 | The false-center theorem over the complex and quaternionic numbers | [10.5281/zenodo.25740693](https://doi.org/10.5281/zenodo.25740693) | [Paper and sources](2026-12-29/J0265/README.md) |
+| J0266 | Boundary spectral cyclicity for uniformly eventually positive semigroups without growth bounds | [10.5281/zenodo.25779635](https://doi.org/10.5281/zenodo.25779635) | [Paper and sources](2026-12-29/J0266/README.md) |
 | J0267 | A sharp fixed-volume inequality for the c-affine surface area of ball-bodies | [10.5281/zenodo.25740497](https://doi.org/10.5281/zenodo.25740497) | [Paper and sources](2026-12-29/J0267/README.md) |
 | J0268 | Graph cones as continuous two-dimensional thrackles and a counterexample to the facet–ridge conjecture | [10.5281/zenodo.25779479](https://doi.org/10.5281/zenodo.25779479) | [Paper and sources](2026-12-29/J0268/README.md) |
 | J0269 | A counterexample to the whole-sphere fixed-first-eigenvalue Payne-Polya-Weinberger conjecture | [10.5281/zenodo.25740555](https://doi.org/10.5281/zenodo.25740555) | [Paper and sources](2026-12-29/J0269/README.md) |
+| J0270 | The full reciprocal Neumann inequality in the localized Cayley plane | [10.5281/zenodo.25779639](https://doi.org/10.5281/zenodo.25779639) | [Paper and sources](2026-12-29/J0270/README.md) |
+| J0271 | The fundamental gap for centered single-well and convex potentials with arbitrary Robin parameter | [10.5281/zenodo.25779663](https://doi.org/10.5281/zenodo.25779663) | [Paper and sources](2026-12-29/J0271/README.md) |
 | J0274 | The determinant bound for translated segments: a sharp cardinality threshold | [10.5281/zenodo.25740890](https://doi.org/10.5281/zenodo.25740890) | [Paper and sources](2026-12-29/J0274/README.md) |
+| J0275 | Closedness, finite realization and obstructions for pure mixed-volume configuration spaces | [10.5281/zenodo.25779675](https://doi.org/10.5281/zenodo.25779675) | [Paper and sources](2026-12-29/J0275/README.md) |
+| J0276 | Two counterexamples for Kwapień's property (K) | [10.5281/zenodo.25779702](https://doi.org/10.5281/zenodo.25779702) | [Paper and sources](2026-12-29/J0276/README.md) |
+| J0277 | An obstruction to global second-order smooth convex approximation on Hilbert space | [10.5281/zenodo.25779713](https://doi.org/10.5281/zenodo.25779713) | [Paper and sources](2026-12-29/J0277/README.md) |
+| J0278 | Critical continuous-time excursions on Galton–Watson trees: moment thresholds, subtree rewards, and root local time | [10.5281/zenodo.25779740](https://doi.org/10.5281/zenodo.25779740) | [Paper and sources](2026-12-29/J0278/README.md) |
+| J0282 | Rotational symmetry of the critical spectrum of a strongly continuous semigroup | [10.5281/zenodo.25779744](https://doi.org/10.5281/zenodo.25779744) | [Paper and sources](2026-12-29/J0282/README.md) |
 | J0295 | A nonclosed geodesic triangle in a finite orthant space and in rooted BHV tree space | [10.5281/zenodo.25742681](https://doi.org/10.5281/zenodo.25742681) | [Paper and sources](2026-12-29/J0295/README.md) |
 | J0298 | Radial monotonicity of ground-state normalized heat kernels on balls | [10.5281/zenodo.25741747](https://doi.org/10.5281/zenodo.25741747) | [Paper and sources](2026-12-29/J0298/README.md) |
 | J0304 | Sharp dimensional thresholds for positive equilibria at a zero generalized principal eigenvalue | [10.5281/zenodo.25743075](https://doi.org/10.5281/zenodo.25743075) | [Paper and sources](2026-12-29/J0304/README.md) |
