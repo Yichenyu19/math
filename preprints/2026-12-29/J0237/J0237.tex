@@ -1,0 +1,341 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ind}{\mathbf 1}
+\title[Unique giant components and hitting times]{Unique giant components need not have concentrated hitting times: a counterexample and an averaged variance bound}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60K35, 05C80, 60E15}
+\keywords{Bond percolation, weighted graph, giant component, hitting time, concentration, variance}
+\begin{document}
+\begin{abstract}
+In independent exponential bond percolation on a sequence of finite weighted connected graphs, Aldous conjectured that uniqueness of the giant component, together with a natural time-scale assumption, forces weak concentration of the time to reach every fixed positive proportion of the vertices. We disprove this by constructing weighted trees with uniformly sublinear second-largest component, even deterministically over every edge configuration. The normalized largest-component process converges uniformly in probability to a deterministic continuous profile, but the hitting time of a prescribed plateau level has a nondegenerate limit. We also prove a finite-graph inequality bounding the integrated variance of the direct profile by the expected maximal proportion in the second-largest component. A weighted inverse identity yields an averaged fixed-level hitting-time variance bound. In particular, weak concentration holds at levels strictly crossed by every subsequential limiting mean profile.
+\end{abstract}
+\maketitle
+
+\section{Setting and statements}
+
+Consider a finite connected graph $G=(V,E)$ with $n=|V|$ and strictly positive edge rates $(w_e)_{e\in E}$. Independently for each edge $e$, sample an exponential random variable $\xi_e$ of rate $w_e$. At time $t\ge0$, the edge is open if $\xi_e\le t$. Let $C(t)$ and $C^{[2]}(t)$ be the sizes of the largest and second-largest open components, taking the second-largest size to be zero when there is only one component. Write
+\begin{gather*}
+ F(t)=C(t)/n,\qquad U=\sup_{t\ge0} C^{[2]}(t)/n,\\
+ T(s)=\inf\{t\ge0:F(t)\ge s\},\quad 0<s<1.
+\end{gather*}
+The graph is eventually connected almost surely. Every $T(s)$ has finite moments of all orders, since it is bounded above by the maximum of finitely many exponential variables. Subscripts $n$ are used for a sequence of graphs whose vertex counts tend to infinity, with the number of vertices denoted by $n$ for simplicity.
+
+Aldous \cite{Aldous} considered this model under the time-scale assumption
+\begin{equation}\label{eq:A}
+ \lim_{t\downarrow0}\limsup_{n\to\infty}\E F_n(t)=0,
+ \qquad
+ \lim_{t\to\infty}\liminf_{n\to\infty}\E F_n(t)=1.
+\end{equation}
+He formalized uniqueness of the giant component by
+\begin{equation}\label{eq:U}
+ U_n\xrightarrow{\PP}0
+\end{equation}
+and weak concentration of fixed-level hitting times by
+\begin{equation}\label{eq:W}
+ \Var T_n(s)\longrightarrow0
+ \quad\text{for each fixed }s\in(0,1).
+\end{equation}
+These are precisely equations (3.1), (3.5) and (3.3), respectively, of \cite[Sections 3.2--3.4]{Aldous}; the hitting time above agrees with equation (3.2). Conjecture 3.2 of that paper asks whether \eqref{eq:A} and \eqref{eq:U} imply \eqref{eq:W}, without any symmetry hypothesis. The example in Section 3.2 there produces a random macroscopic merger of two giants and violates uniqueness. The following result shows that a genuinely unique giant and even a deterministic continuous direct profile are insufficient for the claimed conclusion.
+
+For $a<b$, denote by $H_{[a,b]}$ the distribution function of the uniform probability distribution on $[a,b]$.
+
+\begin{theorem}[Counterexample]\label{thm:counter}
+Fix any target level $s_0\in(0,1)$. There is a sequence of connected positively weighted trees on $n$ vertices satisfying \eqref{eq:A} and \eqref{eq:U}. In fact $U_n=O(n^{-1/10})$ deterministically for every edge-opening configuration. Moreover,
+\begin{equation}\label{eq:profile}
+ \sup_{t\ge0}|F_n(t)-F_*(t)|\xrightarrow{\PP}0,\qquad
+ F_*(t)=s_0H_{[1,2]}(t)+(1-s_0)H_{[20,21]}(t).
+\end{equation}
+Despite this, if $E_0$ is exponential of rate $1/10$, the hitting time at the specified level satisfies
+\begin{equation}\label{eq:limitT}
+ T_n(s_0)\xrightarrow{\mathrm{d}}
+ T_*=\min\{\max\{12/5,E_0\},16\},
+ \qquad
+ \Var T_n(s_0)\longrightarrow \Var T_*>0 .
+\end{equation}
+In particular Conjecture 3.2 is false, already for weighted trees.
+\end{theorem}
+
+The flat interval $[2,20]$ in \eqref{eq:profile} is the key: the precise time at which a finite graph reaches $s_0 n$ depends on sublinear corrections, invisible in the macroscopic profile. We next give a replacement theorem for arbitrary finite positively weighted connected graphs.
+
+\begin{theorem}[Integrated variance inequalities]\label{thm:variance}
+For every finite connected graph in the model,
+\begin{equation}\label{eq:direct}
+ \int_0^\infty \Var(F(t))\,\frac{dt}{t}\le \E U.
+\end{equation}
+For every fixed $0<b<1$ one also has
+\begin{equation}\label{eq:inverse}
+ \int_0^b\Var(T(s))\,ds
+ \le \sqrt{(\E U)\,\E[T(b)^4]}.
+\end{equation}
+\end{theorem}
+
+The first inequality is independent of the overall time scale; the second has the units of squared time. Both hold before taking limits. We claim no optimality of the inequalities' constants or powers.
+
+\begin{corollary}[Direct concentration and averaged inverse concentration]\label{cor:concentration}
+Suppose a sequence satisfies \eqref{eq:A} and \eqref{eq:U}. Then:
+\begin{enumerate}
+\item From every subsequence, one can extract a further subsequence along which the deterministic means $m_n(t)=\E F_n(t)$ converge at the continuity points of a nondecreasing deterministic function $m$. Along that further subsequence,
+\[
+ F_n(t)\xrightarrow{\PP}m(t)
+\]
+at every continuity point $t>0$ of $m$. In particular, a subsequential limiting process with almost surely continuous paths must be deterministic (whenever the finite-dimensional distributions converge to it).
+
+\item For every $b<1$,
+\begin{equation}\label{eq:average}
+ \int_0^b \Var T_n(s)\,ds
+     =O_b\big(\sqrt{\E U_n}\big)\longrightarrow0.
+\end{equation}
+
+\item For a fixed $s\in(0,1)$ assume that every subsequential limit $m$ of the means as in part (1) strictly crosses $s$ at some time $\tau=\tau(m,s)$. By strict crossing we mean that for arbitrarily small $\delta>0$ there exist continuity points $u,v$, with $\tau-\delta<u<\tau<v<\tau+\delta$, such that $m(u)<s<m(v)$. Then $\Var T_n(s)\to0$. If there is a single limiting mean profile, this suffices for all fixed levels except possibly the at most countably many heights of nontrivial flat intervals.
+\end{enumerate}
+\end{corollary}
+
+Thus the heuristic accompanying Conjecture 3.2 in \cite[Section 3.4]{Aldous}, concerning the impossibility of a genuinely random continuous limit under uniqueness, does hold. The literal conclusion about every fixed-level inverse requires more: it can fail at a plateau even when the direct process is deterministic and continuous in its limit. The conclusions here do not concern the incipient-level result, Proposition 1.1 of \cite{Aldous}, nor its separate edge-transitive Conjecture 3.1.
+
+\section{Construction of the weighted trees}
+
+Fix $s_0$. For sufficiently large $n$, let
+\[
+ q=\lfloor n^{9/10}\rfloor,\quad L=\lfloor\sqrt n\rfloor,
+ \quad H=\lfloor s_0 n\rfloor.
+\]
+Attach disjoint paths to a single hub $o$ to make a tree. The paths only meet at $o$; the path sizes specified below count vertices other than $o$. An initial edge joins each path to the hub.
+\begin{enumerate}
+\item \emph{Core.} Partition $H-q-1$ vertices into paths of $L$ vertices and at most one remaining path of fewer than $L$ vertices. Let $K_1$ be the number of full paths. On the $i$th full path, put rate $(\log L)/a_i$ on every edge, including the initial edge, where
+\[
+ a_i=1+(i-1/2)/K_1,\qquad i=1,\ldots,K_1.
+\]
+For the remaining path, if nonempty, use parameter $1$.
+
+\item \emph{Outer group.} Similarly partition $n-H-q$ vertices into paths of $L$ vertices and at most one shorter path. If $K_2$ is the number of full paths, the parameter of the $i$th full path is
+\[
+ b_i=20+(i-1/2)/K_2,\qquad i=1,\ldots,K_2.
+\]
+All its edge rates are $(\log L)/b_i$, and for the remaining path use parameter $20$.
+
+\item \emph{Gate.} Attach one path of $2q$ vertices. Its initial edge has rate $1/10$, and each subsequent edge has rate $n^2$.
+\end{enumerate}
+For large $n$ all these counts are positive when needed and $K_1,K_2\to\infty$; the total count is exactly
+\[
+ 1+(H-q-1)+(n-H-q)+2q=n.
+\]
+For finitely many small $n$ choose arbitrary positively weighted connected trees.
+
+Write $C_o(t)$ for the size of the component containing the hub. Every component not containing $o$ lies entirely within one branch. Consequently for \emph{every} configuration of open edges,
+\begin{equation}\label{eq:detunique}
+ C^{[2]}(t)\le\max(L,2q)=2q,\qquad
+ 0\le C(t)-C_o(t)\le 2q
+\end{equation}
+for large $n$. Thus the exact uniqueness condition \eqref{eq:U} holds pathwise, uniformly in time.
+
+\subsection{The continuous deterministic profile}
+At time $t$, let $P_{L,a}(t)$ be the number of vertices in the initial hub-attached segment of a full $L$-vertex branch of parameter $a$. Each edge in the path is open independently with probability $1-L^{-t/a}$. Hence for $1\le k\le L$,
+\begin{equation}\label{eq:prefix}
+ \PP(P_{L,a}(t)\ge k)=(1-L^{-t/a})^k,
+\end{equation}
+and
+\begin{equation}\label{eq:prefixsimple}
+ \E P_{L,a}(t)\le L^{t/a},\qquad
+ \PP(P_{L,a}(t)<L)\le L^{1-t/a}.
+\end{equation}
+The second inequality is the union bound over the $L$ possible unopened edges. For fixed $t$ and $\varepsilon>0$, the first inequality implies that $\E[P_{L,a}(t)/L]$ tends to zero uniformly for $a\ge t+\varepsilon$ in the core or outer parameter interval. The second implies that $\E[1-P_{L,a}(t)/L]$ tends to zero uniformly for $a\le t-\varepsilon$ in those intervals. In either group the proportion of parameters in $[t-\varepsilon,t+\varepsilon]$ is at most $2\varepsilon+O(1/K_j)$ because the parameters are equally spaced midpoints of an interval of length one. On that window the normalized segment is bounded by one.
+
+It follows, by summing expected absolute errors against the deterministic indicators $\ind\{a<t\}$ and then letting $\varepsilon\downarrow0$, that the attached counts of the two full-path groups divided by $n$ converge in $L^1$ to $s_0H_{[1,2]}(t)$ and $(1-s_0)H_{[20,21]}(t)$ respectively. Here $K_1L/n\to s_0$ and $K_2L/n\to1-s_0$, and the deterministic empirical distribution functions of the parameters converge to the indicated uniform distribution functions. The two possible shorter paths, the gate path and the hub together have $o(n)$ vertices. By \eqref{eq:detunique}, for every fixed $t$,
+\[
+ F_n(t)\xrightarrow{L^1}F_*(t).
+\]
+Both $F_n$ and $F_*$ are nondecreasing. The latter is continuous, so a finite mesh on a compact time interval whose successive $F_*$-increments are small gives uniform convergence in probability on the interval: between adjacent mesh points the values of $F_n$ are bounded by its two endpoint values. Finally $F_*(t)=1$ for $t\ge21$. Monotonicity of $F_n$ bounds the supremum error for those times by $1-F_n(21)$. We have proved \eqref{eq:profile}, and both parts of \eqref{eq:A} follow from pointwise mean convergence and the endpoint values of $F_*$.
+
+\subsection{Sublinear counts on the plateau}
+Let $D_n(t)$ be the number of core vertices not in the hub component, and let $A_n(t)$ be the number of outer vertices in the hub component. A shorter path affects either count by at most $L=o(q)$. Define
+\[
+ d_0=12/5,\qquad d_1=16 .
+\]
+We prove the scale transitions at fixed times:
+\begin{align}
+ D_n(t)/q&\xrightarrow{\PP}0 &&(t>d_0),\label{eq:coreupper}\\
+ D_n(t)/q&\xrightarrow{\PP}+\infty &&(2<t<d_0),\label{eq:corelower}\\
+ A_n(t)/q&\xrightarrow{\PP}0 &&(0<t<d_1),\label{eq:outerupper}\\
+ A_n(t)/q&\xrightarrow{\PP}+\infty &&(d_1<t<20).\label{eq:outerlower}
+\end{align}
+Here convergence to $+\infty$ means exceeding each fixed bound with probability tending to one.
+
+For a full core path of parameter $a$ and fixed $t>2$, write $p=L^{-t/a}$. From \eqref{eq:prefix},
+\[
+ \E(L-P_{L,a}(t))=\sum_{k=1}^L\big(1-(1-p)^k\big).
+\]
+All $a\in[1,2]$ satisfy $Lp\to0$ uniformly for $t>2$. For sufficiently large $n$, using $1-(1-p)^k\le kp$ and $1-(1-p)^k\ge kp/2$ when $kp\le1$, this implies
+\begin{equation}\label{eq:defect}
+ cL^2L^{-t/a}\le \E(L-P_{L,a}(t))\le CL^2L^{-t/a}
+\end{equation}
+with absolute positive constants. For $t>d_0$, the total expected core loss is at most $CnL^{1-t/2}+L=o(q)$, since $q\sim n^{9/10}\sim nL^{-1/5}$. This proves \eqref{eq:coreupper} by Markov's inequality.
+
+For $2<t<d_0$, choose $\varepsilon>0$ sufficiently small that $t/(2-\varepsilon)<6/5$. A positive fraction of the core full paths have $a\ge2-\varepsilon$. By \eqref{eq:defect} their expected total loss divided by $q$ tends to infinity, since the loss is at least $c_{\varepsilon,s_0}nL^{1-t/(2-\varepsilon)}$. The losses on distinct full paths are independent, since their edge sets are disjoint. Each loss is between zero and $L$, so the variance of their sum $D$ is at most $L\E D$. As $L=o(q)$ and $\E D/q\to\infty$, Chebyshev's inequality gives $D/q\to\infty$ in probability. This proves \eqref{eq:corelower}.
+
+For $0<t<d_1$, the first inequality of \eqref{eq:prefixsimple} yields $\E A_n(t)\le CnL^{-1+t/20}+L=o(q)$. For $d_1<t<20$, choose $\varepsilon>0$ sufficiently small that $t/(20+\varepsilon)>4/5$. For any $b\in[20,21]$, the unopened-edge probability $p=L^{-t/b}$ tends to zero and $Lp\to\infty$ uniformly. In the sum $\E P_{L,b}(t)=\sum_{k=1}^L(1-p)^k$, the first $\lfloor1/(2p)\rfloor$ terms are at least $1/2$ by Bernoulli's inequality, so $\E P_{L,b}(t)\ge cL^{t/b}$. A positive fraction of the full outer paths have $b\le20+\varepsilon$; their expected total attached count divided by $q$ tends to infinity, since it is at least $c_{\varepsilon,s_0}nL^{-1+t/(20+\varepsilon)}$. Their attached counts are independent and bounded by $L$, so the same variance comparison proves \eqref{eq:outerlower}. This establishes all four assertions.
+\subsection{The limiting hitting time}
+For fixed $t>0$, with probability tending to one all $2q-1$ internal edges in the gate path have opened by time $t$, by the bound $(2q-1)e^{-n^2t}$. The initial edge is governed by an exponential time $E_0^{(n)}$ of rate $1/10$. Accordingly, apart from an event with vanishing probability, at every fixed $t>0$ the hub component has size
+\begin{equation}\label{eq:hub}
+ C_o(t)=H-q-D_n(t)+A_n(t)
+                 +2q\ind\{E_0^{(n)}\le t\}.
+\end{equation}
+For large $n$ all the components outside the hub have size at most $2q<\lceil s_0n\rceil$, so $T_n(s_0)\le t$ is equivalent to $C_o(t)\ge\lceil s_0n\rceil$. Notice that $\lceil s_0n\rceil-H\in\{0,1\}$.
+
+For a fixed $t$ with $2<t<d_0$, the defect $D_n(t)$ exceeds $3q$ with probability tending to one, while $A_n(t)=o_{\PP}(q)$. Regardless of the gate, \eqref{eq:hub} cannot meet the threshold on these events. Monotonicity extends this result to all $t<d_0$ including $t\le2$. For $d_0<t<d_1$, both the defect and the outer count are $o_{\PP}(q)$. Thus the threshold is met with probability tending to one conditional on the gate having opened, and is missed with probability tending to one conditional on the gate still being closed. More precisely, the probability that its indicator differs from $\ind\{E_0^{(n)}\le t\}$ tends to zero, using \eqref{eq:hub} and the preceding scale bounds. For $d_1<t<20$, the outer count exceeds $3q$ with probability tending to one while the defect is $o_{\PP}(q)$, so the threshold is met irrespective of the gate. Again monotonicity extends this to every $t>d_1$.
+
+We have proved that for all $t\notin\{d_0,d_1\}$ the distribution functions of $T_n(s_0)$ converge to
+\[
+ \PP(T_*\le t)=
+ \begin{cases}
+  0,&t<d_0,\\
+  1-e^{-t/10},&d_0<t<d_1,\\
+  1,&t>d_1.
+ \end{cases}
+\]
+This is the distribution function of $\min\{\max\{d_0,E_0\},d_1\}$ at its continuity points. Hence $T_n(s_0)\to T_*$ in distribution. Lemma \ref{lem:tails} below, applied using \eqref{eq:A}, gives a uniform exponential tail for $T_n(s_0)$ for all large $n$. Thus their first and second moments converge to those of $T_*$, proving the variance convergence in \eqref{eq:limitT}. Since $d_0<6<8<d_1$, and using the independent-copy variance identity,
+\[
+ \Var T_*\ge4\,\PP(T_*\le6)\PP(T_*>8)
+ =4(1-e^{-0.6})e^{-0.8}>0.
+\]
+This completes Theorem \ref{thm:counter}.
+
+\section{Proof of the integrated direct variance inequality}
+
+First consider any connected finite weighted graph and a fixed $t>0$. For each edge $e$ let $p_e(t)=1-e^{-w_et}$. The edge indicators are independent Bernoulli variables of these parameters. Given the statuses of all edges other than $e$, define $\Delta_e(t)$ to be the difference between the normalized largest-component size when $e$ is adjoined and when $e$ is absent. Monotonicity gives $\Delta_e(t)\ge0$.
+
+The product variance inequality gives
+\begin{equation}\label{eq:ES}
+ \Var(F(t))\le\sum_{e\in E}p_e(t)(1-p_e(t))
+                     \E[\Delta_e(t)^2].
+\end{equation}
+For completeness, this is the Efron--Stein inequality for independent coordinates, in the form bounding the variance by the sum of expected one-coordinate conditional variances. It follows, for example, by martingale decomposition when revealing the coordinates, and Jensen's inequality conditional on the already revealed coordinates. For one Bernoulli coordinate the conditional variance with all others fixed is exactly $p_e(1-p_e)\Delta_e^2$, establishing the displayed form.
+
+Let $J(t)$ be the sum of squared normalized jumps of $F$ up to time $t$,
+\[
+ J(t)=\sum_{u\le t:\ \text{an edge opens at }u}
+                   (F(u)-F(u-))^2.
+\]
+Almost surely no two opening times are equal. For each edge $e$ conditional on its opening time being $u$, all other edges' states are independent with their original Bernoulli parameters at time $u$. Thus the density $w_e e^{-w_eu}$ of that opening, and the conditional jump $\Delta_e$, give the exact identity
+\begin{equation}\label{eq:J}
+ \E J(t)=\int_0^t\sum_{e\in E}w_e e^{-w_eu}
+                  \E[\Delta_e(u)^2]\,du.
+\end{equation}
+Combining \eqref{eq:ES} with $1-e^{-w_et}\le w_et$ yields
+\begin{equation}\label{eq:integrand}
+ \frac{\Var(F(t))}{t}
+ \le\sum_{e\in E}w_e e^{-w_et}\E[\Delta_e(t)^2].
+\end{equation}
+
+If an opening merges components of sizes $x\ge y$, the normalized largest size increases by at most $y/n$, and before the opening the second-largest component has size at least $y$. If the edge joins two vertices already in the same component, the jump is zero. Hence every jump of $F$ is at most $U$; the left-limit second-largest size is bounded by its supremum because edge times are distinct and there are finitely many. Also $F(0)=1/n$ almost surely and $F(\infty)=1$, so the sum of all jumps is $(n-1)/n\le1$. Pathwise,
+\[
+ J(\infty)\le U\sum_{u\ge0}(F(u)-F(u-))\le U.
+\]
+Integrating \eqref{eq:integrand} and using \eqref{eq:J} up to a finite time, then letting that time grow, proves
+\[
+ \int_0^\infty \Var(F(t))\,\frac{dt}{t}
+ \le \E J(\infty)\le\E U.
+\]
+The integrals are nonnegative, so monotone convergence justifies the passage to the infinite horizon. This proves \eqref{eq:direct}.
+
+\section{The inverse variance inequality}
+
+\subsection{A uniform tail estimate}
+The following bound only uses the upper endpoint of the time-scale assumption.
+
+\begin{lemma}\label{lem:tails}
+If a sequence of graphs satisfies the second equality in \eqref{eq:A}, then for each $b<1$ there are $t_0<\infty$, $\eta>0$ and $n_0$ such that
+\begin{equation}\label{eq:geom}
+ \PP(T_n(b)>kt_0)\le(1-\eta)^k
+ \qquad(k\ge0,\ n\ge n_0).
+\end{equation}
+In particular all fixed positive moments of $T_n(b)$ are uniformly bounded and uniformly integrable for sufficiently large $n$.
+\end{lemma}
+\begin{proof}
+Choose $t_0$ so that $\E F_n(t_0)\ge(1+b)/2$ for all sufficiently large $n$; this is possible by the upper endpoint of \eqref{eq:A}, increasing $t_0$ if needed. Since $0\le F_n(t)\le1$,
+\[
+ \E F_n(t_0)\le b+(1-b)\PP(F_n(t_0)\ge b),
+\]
+so one can take $\eta=1/2$ for the probability of reaching $b$ within a fresh interval of length $t_0$.
+
+Realize the first opening time of each edge by the first arrival of an independent homogeneous Poisson process of its rate. In each interval $((j-1)t_0,jt_0]$, the set of edges receiving at least one arrival is an independent fresh percolation configuration with the same law as the open set at time $t_0$ started from the empty set. The actual open set by the end of that interval contains this fresh set. Thus if any of the first $k$ independent interval configurations reaches $b$, so does the actual process by $kt_0$. The probability they all fail is at most $(1-\eta)^k$, proving \eqref{eq:geom}. The moment assertions follow by integration of this uniform tail estimate.
+\end{proof}
+
+\subsection{Weighted inverse layer cake}
+Let $(F',T')$ denote an independent copy of the entire graph process $(F,T)$. For nonnegative numbers $x,y$,
+\[
+ |x-y|^2\le|x^2-y^2|
+        =\int_0^\infty 2t\,|\ind\{x>t\}-\ind\{y>t\}|\,dt .
+\]
+By right-continuity and monotonicity, the hitting time obeys $\ind\{T(s)>t\}=\ind\{F(t)<s\}$. Integrating in $s\in(0,b)$ and using this equivalence in the preceding identity gives
+\begin{align}
+ \int_0^b \Var(T(s))\,ds
+ &=\frac12\int_0^b \E |T(s)-T'(s)|^2\,ds\\
+ &\le \int_0^\infty t\,\E|\min(F(t),b)-\min(F'(t),b)|\,dt.
+ \label{eq:layercake}
+\end{align}
+Tonelli's theorem allows the nonnegative integrands to be interchanged. To check the last step, for fixed $t$ integrate the difference of the two indicators of the intervals $\{s>F(t)\}$, $\{s>F'(t)\}$ within $(0,b)$; their symmetric difference has length $|\min(F(t),b)-\min(F'(t),b)|$.
+
+This absolute difference is at most $|F(t)-F'(t)|$, and it is zero unless $F(t)<b$ or $F'(t)<b$. The latter event has probability at most $2\PP(T(b)>t)$. By Cauchy--Schwarz and independence,
+\begin{align*}
+ &\E|\min(F(t),b)-\min(F'(t),b)|\\
+ &\qquad\le \big(2\Var F(t)\big)^{1/2}
+                   \big(2\PP(T(b)>t)\big)^{1/2}.
+\end{align*}
+Another Cauchy--Schwarz inequality, now in $t$, bounds \eqref{eq:layercake} by
+\[
+ 2\left(\int_0^\infty \Var(F(t))\frac{dt}{t}\right)^{1/2}
+      \left(\int_0^\infty t^3\PP(T(b)>t)\,dt\right)^{1/2}.
+\]
+The second integral is $\E[T(b)^4]/4$. Inserting \eqref{eq:direct} proves \eqref{eq:inverse}, completing Theorem \ref{thm:variance}. Under \eqref{eq:U}, $0\le U_n\le1$ implies $\E U_n\to0$. By Lemma \ref{lem:tails}, \eqref{eq:average} follows at once.
+
+\section{Strict crossing and deterministic direct limits}
+
+We give the remaining assertions of Corollary \ref{cor:concentration}.
+From any subsequence choose a further subsequence of the nondecreasing bounded functions $m_n(t)=\E F_n(t)$ which converges at all continuity points of a nondecreasing function $m$, by the Helly selection principle (on the positive half-line, by diagonal extraction on compact intervals). We take $m$ to be right-continuous. The background assumption implies $\lim_{t\downarrow0}m(t)=0$ and $\lim_{t\to\infty}m(t)=1$, by restricting to continuity points and using monotonicity.
+
+By \eqref{eq:direct},
+\begin{equation}\label{eq:intervalvariance}
+ \int_a^c \Var(F_n(u))\,du
+ \le c\,\E U_n\longrightarrow0 \qquad(0<a<c<\infty).
+\end{equation}
+Fix any continuity point $t>0$ of $m$. Given $\varepsilon>0$, choose continuity points $0<t_-<t<t_+$ such that $m(t_+)-m(t_-)<\varepsilon$. By \eqref{eq:intervalvariance}, there are deterministic times $u_n\in[t_-,t)$ and $v_n\in(t,t_+]$ with $\Var(F_n(u_n))\to0$ and $\Var(F_n(v_n))\to0$. (For each interval one can pick a point with variance at most twice the interval average, or a point with variance zero if the integral vanishes.) Their means lie between $m_n(t_-)$ and $m_n(t_+)$. Chebyshev's inequality and monotonicity $F_n(u_n)\le F_n(t)\le F_n(v_n)$ now give
+\[
+ \PP\big(F_n(t)<m(t)-2\varepsilon
+       \ \text{or}\ F_n(t)>m(t)+2\varepsilon\big)\longrightarrow0
+\]
+along the selected subsequence, since the endpoint means converge. Letting $\varepsilon$ vary proves direct concentration at $t$.
+
+In particular, suppose a subsequence converges in finite-dimensional distributions to a process $\mathcal F$ with almost surely continuous paths. Each marginal takes values in $[0,1]$, so its expectation defines a continuous mean profile by bounded convergence and path continuity. Also $\E F_n(t)\to\E\mathcal F(t)$ for every fixed $t$ by convergence in distribution of bounded variables. The direct concentration just proved implies that every one-dimensional marginal of $\mathcal F$ is a point mass at its expectation. Taking a countable intersection over rational times and then using path continuity gives equality to the deterministic mean function simultaneously at every time. This proves part (1).
+
+For part (3), suppose a selected limiting mean profile $m$ strictly crosses a fixed level $s$ at $\tau$. At the continuity points $u<\tau<v$ specified in the strict-crossing condition, the normalized sizes converge in probability to $m(u)<s<m(v)$. It follows that along the selected subsequence,
+\[
+ \PP(u<T_n(s)\le v)\longrightarrow1.
+\]
+As the points can be chosen arbitrarily close to $\tau$, $T_n(s)\to\tau$ in probability along this subsequence. By Lemma \ref{lem:tails} with any $b\in(s,1)$ and the monotonic relation $T_n(s)\le T_n(b)$, the squares are uniformly integrable. Thus the first and second moments converge to $\tau$ and $\tau^2$, respectively, and the variance tends to zero. If every subsequential mean profile has a strict crossing of $s$, then any subsequence on which variances stay bounded away from zero has a further subsequence of the preceding kind, a contradiction. This proves variance concentration along the full sequence, without requiring convergence of the deterministic crossing times across different profiles.
+
+Finally, for any single nondecreasing right-continuous limiting mean profile with endpoints zero and one, failure of strict crossing at an interior level $s$ can occur only when $m$ is identically $s$ on a nontrivial open interval: choose the first time the profile meets or exceeds $s$, which is positive and finite by the endpoints. There are continuity points arbitrarily close below it with value strictly below $s$. If continuity points arbitrarily close above it cannot be found with value strictly larger, monotonicity forces a flat interval at height $s$. A jump that crosses the level instead permits the requisite continuity points on its two sides. Distinct flat-interval heights give disjoint nontrivial intervals, each containing a rational time, so the exceptional set is at most countable for a single profile. This completes the corollary.
+
+\section*{AI-use declaration}
+Generative AI was used extensively in exploring the mathematical approach, checking and strengthening the counterexample, deriving and auditing the variance inequalities, and preparing and revising the manuscript. The arguments are given for mathematical scrutiny; no formal proof-assistant certification or external referee verification is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{Aldous}
+D. Aldous, \emph{The incipient giant component in bond percolation on general finite weighted graphs}, Electron. Commun. Probab. \textbf{21} (2016), no.~68, 1--9.
+\href{https://doi.org/10.1214/16-ECP21}{DOI: 10.1214/16-ECP21}.
+\end{thebibliography}
+
+\end{document}
+

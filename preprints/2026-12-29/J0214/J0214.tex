@@ -1,0 +1,368 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!45!black,citecolor=blue!45!black,urlcolor=blue!45!black]{hyperref}
+\hypersetup{pdftitle={Distant hitting asymptotics for sums of invariant branching random walks},pdfauthor={Zhen Wang}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Capacity}{Cap}
+\DeclareMathOperator{\BCap}{BCap}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Tr}{\mathcal T}
+\newcommand{\Ra}{\mathcal R}
+\newcommand{\br}[1]{\langle #1\rangle}
+\title[Distant hitting of invariant branching sums]{Distant hitting asymptotics for sums of invariant branching random walks}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J80, 60G50, 60J45, 60F15}
+\keywords{Branching random walk, Minkowski sum, branching capacity, Palm probability, local times}
+\begin{document}
+\begin{abstract}
+Consider $N$ independent invariant branching random walks on $\ZZ^d$ with simple symmetric nearest-neighbor spatial increments and possibly different critical offspring laws of finite positive variance. For $d>4N$ we identify the exact limit of the probability that a distant translate of their Minkowski sum hits a fixed finite set, normalized by the $2N$-fold convolution power of the simple random walk Green function. The coefficient is the product of the offspring variances times a reciprocal vertex-multiplicity functional of the target. We also derive the limiting conditional law of the entire multiplicity vector in the target and identify the same functional with the almost sure and $L^1$ limit of the normalized volume of the corresponding sausage. The proof uses a vertex Palm probability and a degree-truncated branching diagram, avoiding a third moment assumption on offspring. The comparable-order hitting estimate follows from previous results; the focus is the exact constant and conditional counts for several trees.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}
+
+Branching capacity describes the asymptotic probability that a critical branching random walk visits a fixed finite set from far away \cite{zhu}. Asselah, Okada, Schapira and Sousi \cite{aoss} established an intersection equivalence between invariant branching random walks and sums of simple walks. In their discussion of hitting times \cite[\S7]{aoss}, they asked for an analogue of their capacity-order estimate for sums of $N$ invariant trees when $d>4N$.
+
+The order of magnitude in that question follows from the theorem of Bai, Chen and Peres \cite[Theorem 1.1]{bcp} for sums of independent random sets, together with the earlier uniform single-tree hitting estimates recalled in \cite[Theorem 2.9]{ass}. We prove a more precise conclusion: a limit with a probabilistic coefficient, a conditional count-vector limit, and a multiple-tree sausage interpretation of that coefficient.
+
+For $i=1,\dots,N$, let $\mu_i$ be a critical offspring law on $\ZZ_{\ge0}$ satisfying
+\[
+ \sum_{k\ge0} k\mu_i(k)=1,\qquad
+ \sigma_i^2=\sum_{k\ge0}(k-1)^2\mu_i(k)\in(0,\infty).
+\]
+Use the invariant one-ended tree of \cite{aoss,bw,ass}. The tree $\Tr_i$ has spine $(q_{i,0},q_{i,1},\ldots)$ and root $q_{i,0}$. The root has one spine child and a number of ordinary children of law $\mu_i$. At each $q_{i,m}$, $m\ge1$, independently sample $K_{i,m}$ with size-biased law $k\mu_i(k)$ and choose one child uniformly to be $q_{i,m+1}$. Each of the remaining $D_{i,m}=K_{i,m}-1$ children starts an independent ordinary Galton--Watson tree of law $\mu_i$. Thus $\EE D_{i,m}=\sigma_i^2$ for $m\ge1$. Take the canonical plane ordering with the root spine child first, as in \cite{aoss}; the order of children does not affect spatial occupation counts.
+
+All trees and all spatial increments are independent across $i$. Each edge has an independent uniform nearest-neighbor increment in $\ZZ^d$ directed away from the root. Write $X_i(v)$ for the sum of increments from the root to $v\in\Tr_i$, and $\Ra_i=\{X_i(v):v\in\Tr_i\}$ for its range. Sums of ranges are Minkowski sums of sets; multiplicities below are numbers of vertex tuples.
+
+Fix $N\ge1$, $d>4N$, and a finite nonempty $A\subset\ZZ^d$. For a simple symmetric nearest-neighbor walk let $p_n(x)$ be its transition probabilities from zero, $p_0=\delta_0$, and let
+\[
+ g(x)=\sum_{n\ge0} p_n(x),\qquad G_r=g^{*r}\ (r\ge1),\qquad G_0=\delta_0 .
+\]
+Define the occupation counts into the target by
+\[
+ L_b(z)=\sum_{\mathbf v\in\prod_i\Tr_i}
+     \ind\{z+\textstyle\sum_iX_i(v_i)=b\},\qquad
+ L(z)=\sum_{b\in A}L_b(z).
+\]
+In a fresh independent sample of all trees let, for $a\in A$,
+\[
+ Z_{a,b}=\sum_{\mathbf v\in\prod_i\Tr_i}
+      \ind\{a+\textstyle\sum_iX_i(v_i)=b\},\qquad Z_a=\sum_{b\in A}Z_{a,b}.
+\]
+The counts $L(z),Z_a$ have finite expectation (Section~2). The root tuple gives $Z_a\ge1$. Set
+\begin{equation}\label{eq:F}
+ F_N(A)=\sum_{a\in A}\EE[1/Z_a]\in(0,|A|].
+\end{equation}
+
+\begin{theorem}\label{th:main}
+For every fixed $N,d,A$ and offspring laws as above,
+\begin{equation}\label{eq:main}
+ \lim_{|z|\to\infty}
+ \frac{\PP((z+\Ra_1+\cdots+\Ra_N)\cap A\ne\varnothing)}{G_{2N}(z)}
+   =\left(\prod_i\sigma_i^2\right)F_N(A).
+\end{equation}
+Moreover, the conditional law of $(L_b(z))_{b\in A}$ given $L(z)>0$ converges in total variation to the probability law specified on bounded test functions $\varphi$ by
+\begin{equation}\label{eq:law}
+ \Pi_A(\varphi)=\frac{1}{F_N(A)}\sum_{a\in A}
+       \EE\left[\frac{\varphi((Z_{a,b})_{b\in A})}{Z_a}\right].
+\end{equation}
+\end{theorem}
+
+Let $u_i(j)$, $j\in\ZZ$, denote the invariant depth-first labels of $\Tr_i$, with $u_i(0)=q_{i,0}$, as in \cite{aoss,bw}. Put $\Ra_i[0,n]=\{X_i(u_i(j)):0\le j\le n\}$. These are ranges of the first $n+1$ labeled vertices, not of generations.
+
+\begin{theorem}\label{th:sausage}
+In the setting of Theorem~\ref{th:main}, almost surely and in $L^1$,
+\begin{equation}\label{eq:sausage}
+ \lim_{n\to\infty}\frac{|\Ra_1[0,n]+\cdots+\Ra_N[0,n]+A|}{n^N}
+      = F_N(A).
+\end{equation}
+\end{theorem}
+
+The one-tree hitting asymptotics already follow from Zhu \cite[Proposition 8.1, Remark 8.2]{zhu}, and the one-tree sausage law is established in \cite{aoss}; the change from the conditioned-survival root law to the invariant root law only replaces a finite-mean number of ordinary root bushes, making a lower-order difference for distant hits. Thus the new focus is the exact multiple-tree coefficient for $N\ge2$ together with the conditional count-vector law. The recent estimates of Ishak \cite[Theorem 1.3]{ishak} concern mixed ordinary critical branching and simple walk sums, with capacity comparison, rather than the exact invariant-tree asymptotic. Aurillard \cite[Theorem 1.14]{aurillard} treats individual infinite half-trees in the stable-offspring setting. We do not assert results about infinite-variance offspring, growing targets, general nonsymmetric or unbounded spatial steps, or the critical dimension.
+
+\section{Occupation kernels and vertex Palm probability}
+
+Write $\br{x}=1+|x|$. For $1\le r\le2N$ the simple-walk Green powers satisfy
+\begin{equation}\label{eq:green}
+ G_r(x)\asymp\br{x}^{2r-d},\qquad
+ G_r(x)\sim c_{d,r}|x|^{2r-d}\quad (|x|\to\infty),\quad c_{d,r}>0.
+\end{equation}
+Here comparison constants are independent of $x$. We include the argument to keep track of the walk's period. By nonnegative summation,
+\[
+ G_r(x)=\sum_{n\ge0}\binom{n+r-1}{r-1}p_n(x).
+\]
+On the range $\varepsilon |x|^2\le n\le |x|^2/\varepsilon$, the period-two local central limit theorem gives
+\[
+ p_n(x)=2(d/(2\pi n))^{d/2}\exp(-d|x|^2/(2n))+o(n^{-d/2})
+\]
+on parity-compatible times, and zero on the other times. These standard local limit estimates are recorded in \cite{ll}. The factor of two cancels the density $1/2$ of compatible times. The weight in the sum has asymptotic $n^{r-1}/(r-1)!$, so a Riemann sum in $n/|x|^2$ gives a positive direction-independent multiple of $|x|^{2r-d}$. For all $n\ge1$, $p_n(x)\le C n^{-d/2}\exp(-c|x|^2/n)$: split the time into two nearly equal parts, apply the uniform transition upper bound to one part and the bounded-step large-deviation bound to the part whose displacement exceeds $|x|/2$. The normalized large-time tail is $O(\varepsilon^{d/2-r})$, and the small-time tail is bounded, in the limit, by a constant times $\int_0^\varepsilon t^{r-1-d/2}e^{-c/t}\,dt$. Both vanish as $\varepsilon\downarrow0$ because $d>2r$. The asymptotic and finiteness plus positivity on bounded lattice regions prove \eqref{eq:green}. In particular $G_r(x+w)/G_r(x)\to1$ for each fixed $w$, and $G_r$ is even.
+
+For each tree, define its mean occupation kernel $H_i(x)=\EE\sum_{v\in\Tr_i}\ind\{X_i(v)=x\}$. At tree distance $n\ge1$ the mean number of vertices is $2+(n-1)\sigma_i^2$: there is one spine vertex, one expected descendant from the root bushes, and $\sigma_i^2$ expected descendants from each among the $n-1$ possible nonroot spine attachments. At $n=0$ the count is one. Hence
+\begin{equation}\label{eq:Hi}
+ H_i=\sigma_i^2G_2+(2-2\sigma_i^2)g+(\sigma_i^2-1)\delta_0 .
+\end{equation}
+The coefficients in this expansion need not be positive, but the occupation measure is nonnegative and is bounded by $C_iG_2$. The convolution $H=H_1*\cdots*H_N$ is the mean tuple occupation field by independence. Expanding \eqref{eq:Hi} and using \eqref{eq:green} gives
+\begin{equation}\label{eq:H}
+ H(x)\sim(\textstyle\prod_i\sigma_i^2)G_{2N}(x).
+\end{equation}
+Since $H\le C G_{2N}$, $\EE L(z)=\sum_{b\in A}H(b-z)<\infty$. In particular all previously asserted finiteness properties hold.
+
+Define a probability $\QQ_x$ on samples of the independent spatial trees with a distinguished vertex tuple $\mathbf v=(v_i)_{i=1}^N$ by
+\begin{equation}\label{eq:palm}
+ \QQ_x(B)=\frac{1}{H(x)}\EE\sum_{\mathbf v\in\prod_i\Tr_i}
+       \ind\{\textstyle\sum_iX_i(v_i)=x\}\,
+       \ind\{(\Tr_1,\ldots,\Tr_N,\mathbf v)\in B\}.
+\end{equation}
+The denominator is positive everywhere (each spine can reach arbitrary lattice points) and normalizes the total to one. If $a\in A$, put $x=a-z$. The distinguished tuple is a hit at $a$ under $\QQ_x$ and $L(z)\ge1$ there. Count each nonempty hit realization by summing the reciprocal total number of hitting tuples:
+\begin{equation}\label{eq:recip}
+ \PP(L(z)>0)=\sum_{a\in A}H(a-z)\,
+       \EE_{\QQ_{a-z}}[1/L(z)].
+\end{equation}
+The left event is exactly the numerator of \eqref{eq:main}. This identity holds equally with a bounded function of the count vector inserted on both sides.
+
+\section{Local convergence at the mark}
+
+For an off-spine vertex in tree $i$, write $m$ for its attachment depth on the original spine and $h\ge1$ for its distance from that attachment. The expected number of vertices with fixed $m\ge1,h\ge1$ is $\sigma_i^2$, with occupation kernel $\sigma_i^2 p_{m+h}$. Fix $M\ge0$. Exclude spine vertices, root bushes and ordinary vertices with $h\le M$. The excluded kernel is bounded by $C_Mg$: for the last class, for each $h\le M$ use $\sum_{m\ge1}p_{m+h}\le g$. Convolving it with the other $H_j\le C G_2$ and dividing by \eqref{eq:H}, we obtain
+\begin{equation}\label{eq:deep}
+ \QQ_x(\text{some mark is excluded})=O_M(|x|^{-2}).
+\end{equation}
+All remaining marks lie off the spine with $m\ge1$ and $h\ge M+1$.
+
+Denote the radius-$M$ graph ball about a mark $v_i$, with relative spatial positions $X_i(w)-X_i(v_i)$, by $\mathcal B_M(v_i)$. The balls may also record the direction to the unique infinite end.
+
+\begin{proposition}\label{prop:local}
+For every fixed $M$, the joint law of $(\mathcal B_M(v_i))_{i=1}^N$ under $\QQ_x$ converges in total variation to the law of independent radius-$M$ root balls of the fresh invariant trees.
+\end{proposition}
+\begin{proof}
+Fix $m\ge1$, $h\ge M+1$ in one coordinate. Under the expectation measure summing over the marked vertices in that class, normalized by $\sigma_i^2$, the side-bush count at the attachment is tilted by $D_{i,m}$, one side child is chosen uniformly, and each ordinary ancestor along the path to the mark has size-biased law $k\mu_i(k)$ with one uniformly chosen path child. All nonpath child subtrees and the descendants of the marked vertex retain their ordinary law. This elementary many-to-one identity follows by expanding the sum over chosen child indices: weight $\mu_i(k)$ for each of the $k$ possible indices equals $k\mu_i(k)$ times $1/k$, and it iterates independently over the path.
+
+The old attachment is outside the radius-$M$ ball. When the mark is regarded as the new root, its former parent is its spine child, and each subsequent ancestor has one neighbor toward the mark, one continuation toward the old root, and the remaining size-biased side offspring. All off-path descendants are ordinary. Thus the genealogy of the ball is exactly a fresh invariant root ball, including its spine direction. No second moment of the side count at the old attachment is needed.
+
+Now fix a possible realization $\mathcal C$ of all the relative radius-$M$ balls, with their edge labels; write $\pi(\mathcal C)$ for its probability for fresh trees. The last $M$ forward increments on each old root-to-mark path occur in its ball. In the new rooting they are traversed backwards, which preserves their step law by symmetry. Let $w$ be the sum of these $NM$ forward increments as specified by $\mathcal C$. All other increments prescribed by $\mathcal C$ are independent of the earlier root-to-mark increments.
+
+For fixed $m_i,h_i$ in the retained classes, after specifying the balls, the remaining old path length in coordinate $i$ is $m_i+h_i-M$. Since
+\[
+ U:=\sum_{m\ge1,h'\ge1}p_{m+h'}=G_2-2g+\delta_0,
+\]
+summing over these indices gives the following exact unnormalized mass of marks realizing $\mathcal C$ and having total endpoint $x$:
+\[
+ \left(\prod_i\sigma_i^2\right)\pi(\mathcal C)\,U^{*N}(x-w).
+\]
+The only endpoint restriction is on the sums of the independent unspecified earlier path increments, which accounts for the indicated convolution. Therefore its ratio to $H(x)$ converges to $\pi(\mathcal C)$ by \eqref{eq:H} and \eqref{eq:green}, since $U^{*N}(x-w)\sim G_{2N}(x)$. Excluded mark classes have vanishing probability by \eqref{eq:deep}. Balls are finite almost surely and their possible rooted graph data with relative lattice-position labels form a countable set; pointwise convergence of their probabilities to a probability measure yields total variation convergence.
+\end{proof}
+
+\section{Truncation of branch points and control of far tuples}
+
+A direct second moment of the occupation count for an invariant tree may require a third offspring moment. We truncate exactly the old attachment degree of the distinguished vertex. For $K\ge1$ let $\mathcal E_K$ denote the marked event that all $v_i$ are ordinary side-bush vertices with $m_i\ge1$ and $D_{i,m_i}\le K$. For every fixed $m,h\ge1$, the mean-weighted occupation kernel of the marked vertices with $D_{i,m}>K$ is $\EE[D_{i,m}\ind_{\{D_{i,m}>K\}}]p_{m+h}$. Summing over the indices and convolving the remaining means therefore yields
+\begin{equation}\label{eq:bad}
+ \limsup_{|x|\to\infty}\QQ_x(\mathcal E_K^c)
+ \le \sum_{i=1}^N
+     \frac{\EE[D_{i,1}\ind_{\{D_{i,1}>K\}}]}{\sigma_i^2}
+ \xrightarrow{K\to\infty}0
+\end{equation}
+using \eqref{eq:H}, the leading term of $U$, and \eqref{eq:deep} for root and spine classes. This convergence uses only the finite mean of the size-biased side count.
+
+For a single tree, suppress the index. For the ordered pair $(v,w)$ of vertices, with distinguished vertex $v$, let $q$ be their most recent common ancestor in the original orientation, and set
+\[
+ \ell=\dist(q_0,q),\qquad b=\dist(q,v),\qquad c=\dist(q,w).
+\]
+Lengths may equal zero.
+
+\begin{lemma}\label{lem:pair}
+For any fixed lengths $\ell,b,c\ge0$, the expected number of ordered pairs with these lengths and with $v$ satisfying the one-coordinate guard of $\mathcal E_K$ is bounded by
+\begin{equation}\label{eq:pair}
+ C_K((\ell+1)+(b+1)+(c+1)).
+\end{equation}
+\end{lemma}
+\begin{proof}
+If $q$ is off the spine, the expected number of choices at depth $\ell$ is at most $C(\ell+1)$ by the mean-depth formula. Its descendants form an ordinary critical tree independent of the existence of $q$. If $b,c>0$, the paths must take distinct child branches. Their expected count for fixed $q$ is $\EE[U_0(U_0-1)]=\sigma^2$ for $U_0$ of law $\mu$, since each child tree has mean one descendant in any generation. When one length is zero, the mean count is at most one, including the diagonal. Dropping the guard here gives the $\ell+1$ bound.
+
+If $q$ is a nonroot spine vertex, there is a single choice at depth $\ell$. When both branches start in distinct side children, the mark's attachment is $q$ itself and the guard forces $D_\ell\le K$. The expected ordered number of choices, including expected downstream descendants, is at most $\EE[D_\ell(D_\ell-1)\ind_{\{D_\ell\le K\}}]\le K\EE D_\ell$. If one branch uses the continuing spine edge and the other a side edge, the latter has expected count at most $\EE D_\ell$, and the continuing subtree has expected number of descendants $O(b+1)$ or $O(c+1)$ at the required distance. Indeed, its later spine side counts are independent of the offspring at $q$ and have finite mean. Both paths cannot use the continuing edge when $q$ is their most recent common ancestor and $b,c>0$. When one length vanishes, the sole descendant count is $O(b+c+1)$ by the same mean-depth formula for a spine root. At the original root the side count has the ordinary law $\mu$ with finite second moment, so the same estimates hold there. This proves \eqref{eq:pair}.
+\end{proof}
+
+Fix $a,b_0\in A$, set $x=a-z$ and $h=b_0-a$. Consider ordered pairs of tuples $(\mathbf v,\mathbf w)$ whose total marks are $x,x+h$. For prescribed path lengths $\ell_i,b_i,c_i$ their three root-path segments have independent displacements with laws $p_{\ell_i},p_{b_i},p_{c_i}$, since the three paths meet only at endpoints. This independence remains valid for zero lengths. Denote by $C,B,D$ the sums over the coordinates of the displacements on the common, distinguished, and other branches, respectively. The constraints are $C+B=x$, $C+D=x+h$. The genealogy and the mark guard depend on no spatial increments. Apply \eqref{eq:pair} independently in all coordinates and expand the product of its three terms. Each unweighted time summation gives $g$, and a weight $(n+1)$ gives $G_2$. Summing over all length choices, each of the $3^N$ nonnegative diagrams is bounded by a constant times
+\begin{equation}\label{eq:diagram}
+ I_{r,s,t}(x;h)=\sum_{y\in\ZZ^d}
+       G_r(x-y)G_s(y)G_t(y+h),
+ \qquad r+s+t=4N,\quad N\le r,s,t\le2N.
+\end{equation}
+These are upper bounds, not exact joint genealogical laws. The case $r=2N$ occurs only if each coordinate's weight was placed on the common path, hence then $s=t=N$.
+
+If $\max_i\dist(v_i,w_i)>M$, at least one branch length $b_i$ or $c_i$ exceeds $M/2$. Union-bound over these $2N$ possibilities and restrict that time sum accordingly. In the case $r=2N$ the branch weights are all unweighted, and the restricted $G_N$ factor becomes $g_{>M/2}*G_{N-1}$, where $g_{>M/2}(y)=\sum_{n>M/2}p_n(y)$.
+
+\begin{lemma}\label{lem:diagram}
+For fixed $h$ and $r,s,t$ as in \eqref{eq:diagram}:
+\begin{enumerate}
+\item If $r<2N$, then $I_{r,s,t}(x;h)/G_{2N}(x)\to0$ as $|x|\to\infty$.
+\item If $r=2N$, and one $G_N$ branch factor is replaced by $g_{>M/2}*G_{N-1}$, the corresponding ratio tends to zero in the iterated limit $M\to\infty$ after $\limsup_{|x|\to\infty}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Write $R=|x|$, $B_*=2d-2(s+t)=2d-8N+2r$. By \eqref{eq:green}, $G_s(y)G_t(y+h)\le C_h\br{y}^{-B_*}$. On $|y|\le R/2$ the normalized common kernel is at most $CR^{2r-4N}$. The sum of the product bound is $O(1)$ for $B_*>d$, $O(1+\log R)$ for $B_*=d$, and $O(R^{d-B_*})$ for $B_*<d$. If $r<2N$, the first two cases vanish after multiplication, while the combined exponent in the last case is $2r-4N+d-B_*=4N-d<0$.
+
+On $R/2<|y|\le2R$, the branch product is at most $C_hR^{-B_*}$ for large $R$, and the sum of $G_r(x-y)$ there is $O(R^{2r})$. After division by $G_{2N}(x)$ the bound is $O(R^{4N-d})$. On $|y|>2R$, bound the entire summand by $C_h|y|^{8N-3d}$. Its sum is $O(R^{8N-2d})$, again $O(R^{4N-d})$ after normalization. This proves (1).
+
+If $r=2N$ the middle and far bounds still vanish, whereas the near normalized common kernel is bounded and converges pointwise to one. Here $s=t=N$ and $G_N(y)G_N(y+h)$ is summable because $2d-4N>d$. The truncated branch kernel is pointwise bounded by $G_N$ and converges to zero as $M\to\infty$, by nonnegative tail convergence of the finite convolution. For fixed $M$, dominated convergence on the near region bounds the limiting normalized sum by the sum of the restricted product. Dominated convergence in that sum as $M\to\infty$ proves (2).
+\end{proof}
+
+\begin{proposition}\label{prop:tail}
+For each $a\in A$, writing $x=a-z$,
+\begin{multline}\label{eq:tail}
+ \lim_{M\to\infty}\limsup_{|x|\to\infty}
+ \QQ_x\big(\exists\mathbf w:\ z+\textstyle\sum_iX_i(w_i)\in A,\ 
+       \max_i\dist(v_i,w_i)>M\big)=0.
+\end{multline}
+\end{proposition}
+\begin{proof}
+Fix $K$ and restrict to $\mathcal E_K$. For $b_0\in A$, the expected number under $\QQ_x$ of other tuples hitting $b_0$ at the indicated large distance, with the guard, is expressed by \eqref{eq:palm} as $H(x)^{-1}$ times a sum over ordered pairs. Bound this sum by the restricted diagrams above, then invoke Lemma~\ref{lem:diagram} and \eqref{eq:H}. For this fixed $K$ the iterated limsup is zero. Sum over the finite set $A$ and use Markov's inequality. The complement of the guard has limiting probability at most \eqref{eq:bad}. Let $K\to\infty$ to conclude.
+\end{proof}
+
+The sole potentially infinite second factorial moment of the size-biased side-child count arises when both divergent branches start at the same old spine vertex and neither follows the spine. The guard bounds it by $K\EE D_m$; at ordinary branch points only the ordinary second moment is used. Thus no third offspring moment enters the argument.
+
+\section{The exact hit constant and limiting multiplicities}
+
+Under $\QQ_{a-z}$ let $L_b^{(M)}(z)$ be the count restricted to tuples having $\dist(v_i,w_i)\le M$ in every coordinate. Define $Z_{a,b}^{(M)}$ by restricting fresh-tree vertices to radius $M$ around their roots. The marked root tuples ensure positive totals. By Proposition~\ref{prop:local}, for each fixed $M$ the full vector $(L_b^{(M)}(z))_{b\in A}$ converges in total variation to $(Z_{a,b}^{(M)})_{b\in A}$: these counts are functions of the recentered balls since the marked endpoint is $a$. Proposition~\ref{prop:tail} shows that the probability that the truncated and full marked vectors differ vanishes in the iterated limit. The fresh counts are finite almost surely, so $Z_{a,b}^{(M)}=Z_{a,b}$ simultaneously for all $b\in A$ for all sufficiently large $M$, almost surely. By the triangle inequality for total variation,
+\begin{equation}\label{eq:tv}
+ \mathcal L_{\QQ_{a-z}}\big((L_b(z))_{b\in A}\big)
+ \xrightarrow[\ |z|\to\infty\ ]{\rm TV}
+ \mathcal L\big((Z_{a,b})_{b\in A}\big).
+\end{equation}
+In particular $\EE_{\QQ_{a-z}}[1/L(z)]\to\EE[1/Z_a]$. Divide \eqref{eq:recip} by $G_{2N}(z)$ using \eqref{eq:H}, evenness and the ratio limit in \eqref{eq:green}. This proves \eqref{eq:main}.
+
+For $|\varphi|\le1$, the reciprocal-count identity with $\varphi$ inserted gives
+\[
+ \EE[\varphi((L_b(z))_{b\in A});L(z)>0]
+ =\sum_{a\in A}H(a-z)
+    \EE_{\QQ_{a-z}}\!\left[\frac{\varphi((L_b(z))_{b\in A})}{L(z)}\right].
+\]
+The test function divided by the positive count is bounded uniformly by one. Thus \eqref{eq:tv} gives convergence of the normalized numerator uniformly over all such tests; the normalized hit probability converges to the positive number in \eqref{eq:main}. This proves \eqref{eq:law} in total variation and finishes Theorem~\ref{th:main}.
+
+\section{Reciprocal counts and the sausage law}
+
+We use the invariant label shift $\theta_i$ which moves the root from label zero to label one, relabels all vertices and recenters marks at the new root. It is invertible, measure preserving and ergodic under the invariant law \cite[Proposition 2.2]{bw}; see also \cite[\S2.3]{aoss} and \cite[Proposition 2.2]{ass} in the simple-walk case. The structural rerooting proof in \cite{bw} uses uniform spine-child choice and symmetry of the spatial labels, not aperiodicity of the walk: the invariance and ergodicity apply here. The relabeled position at index $j$ after $\theta_i^k$ is $X_i(u_i(j+k))-X_i(u_i(k))$.
+
+The independent coordinate shifts give an ergodic product $\ZZ^N$ action $\theta^{\mathbf k}=(\theta_i^{k_i})_i$: an event invariant under each coordinate shift is independent of that coordinate by its section-wise ergodicity, and iterating over the independent coordinates shows that it has probability zero or one. For bounded functions, the multiparameter pointwise ergodic theorem \cite{ak} thus gives convergence of averages over growing boxes $\{0,\ldots,n\}^N$ to their expectations.
+
+Let $J_n=\{0,\ldots,n\}^N$. Each point of the sausage has one or more representations
+\[
+ y=a+\sum_i X_i(u_i(k_i)),\qquad \mathbf k\in J_n,\quad a\in A.
+\]
+For a given representation denote the total number of its representations by $M_{a,\mathbf k,n}$. Then exactly
+\begin{equation}\label{eq:srecip}
+ |\Ra_1[0,n]+\cdots+\Ra_N[0,n]+A|
+   =\sum_{\mathbf k\in J_n}\sum_{a\in A}1/M_{a,\mathbf k,n}.
+\end{equation}
+For an alternative tuple with labels $\mathbf k+\mathbf j\in J_n$ the corresponding element $a'\in A$ is forced to satisfy
+\[
+ a'=a-\sum_i\bigl(X_i(u_i(k_i+j_i))-X_i(u_i(k_i))\bigr).
+\]
+Define in the fresh invariant-tree product the positive counts
+\begin{align*}
+ W_a&=\sum_{\mathbf j\in\ZZ^N}
+       \ind\{a-\textstyle\sum_iX_i(u_i(j_i))\in A\},\\
+ W_{a,M}&=\sum_{\mathbf j\in[-M,M]^N\cap\ZZ^N}
+       \ind\{a-\textstyle\sum_iX_i(u_i(j_i))\in A\}.
+\end{align*}
+We have $W_{a,M}\uparrow W_a<\infty$ almost surely, and $W_a$ has the law of $Z_a$ since reflection of all edge increments preserves the joint law of the spatial trees.
+
+For every $\mathbf k\in J_n$, the representation count $M_{a,\mathbf k,n}$ is at most the shifted full count $W_a\circ\theta^{\mathbf k}$. When $\mathbf k$ has distance at least $M$ from both endpoints in all coordinates, its count is at least $W_{a,M}\circ\theta^{\mathbf k}$. Thus the reciprocal in \eqref{eq:srecip} lies between shifted $1/W_a$ and shifted $1/W_{a,M}$ for interior tuples, and always between shifted $1/W_a$ and $1$. The boundary fraction is $O(NM/(n+1))$ for fixed $M$. Divide \eqref{eq:srecip} by $(n+1)^N$ and apply the pointwise ergodic theorem to these bounded functions. Almost surely,
+\begin{multline*}
+ \sum_{a\in A}\EE[1/W_a]\le
+ \liminf_{n\to\infty}\frac{|\Ra_1[0,n]+\cdots+\Ra_N[0,n]+A|}{(n+1)^N}\\
+ \le\limsup_{n\to\infty}\frac{|\Ra_1[0,n]+\cdots+\Ra_N[0,n]+A|}{(n+1)^N}
+ \le\sum_{a\in A}\EE[1/W_{a,M}].
+\end{multline*}
+Take the intersection of these events for integer $M$ and let $M\to\infty$ by dominated convergence. Both outer expressions become $F_N(A)$. Normalization by $n^N$ is equivalent as $n\to\infty$. Since the normalized sausage is bounded by $|A|(1+1/n)^N$, convergence also holds in $L^1$. Theorem~\ref{th:sausage} follows.
+
+\section{Relation to earlier capacity-order estimates}
+
+For $\gamma>0$ the capacity $\Capacity_\gamma(A)$ of a finite nonempty set is the reciprocal of the infimum of $\sum_{x,y\in A}\nu(x)\nu(y)\br{x-y}^{-\gamma}$ over probability measures $\nu$ on $A$.
+
+\begin{corollary}
+Under the stated hypotheses $F_N(A)\asymp\Capacity_{d-4N}(A)$, with comparison constants uniform over finite nonempty $A$ when $N,d$ and the offspring laws are fixed.
+\end{corollary}
+\begin{proof}
+For a single invariant tree at $x$, the probability that its past half hits $A$ is comparable to $\dist(x,A)^{4-d}\BCap(A)$ when $\dist(x,A)$ is at least a fixed positive multiple of $\operatorname{diam}(A)$, by \cite[Theorem 2.9]{ass}. This estimate bounds also the reflected side with the shared spine: each nonroot spine vertex has exchangeable left and right side-child counts. The root and its ordinary bushes form an ordinary critical tree, whose hitting probability in that separated range is of order $\dist(x,A)^{2-d}\BCap(A)$ by the same theorem. The past alone supplies the lower bound and a union bound supplies the upper bound for the full invariant tree. By \cite[Corollary 1.4]{ass}, $\BCap(A)\asymp\Capacity_{d-4}(A)$ with finite variance sufficient.
+
+For a target containing zero and $|x|\ge2\operatorname{diam}(A)$, $|x|\ge1$, the spatial distances are comparable to $|x|$. Thus the hypotheses of \cite[Theorem 1.1]{bcp} apply to $\Ra_i$ with $\alpha_i=\beta_i=d-4$ (the trivial singleton origin case can be assigned weight $1\vee|x|$). The sum conditions hold by $d>4N$. As $|z|\to\infty$ their theorem yields
+\[
+ \PP((z+\Ra_1+\cdots+\Ra_N)\cap A\ne\varnothing)
+      \asymp |z|^{4N-d}\Capacity_{d-4N}(A)
+\]
+with uniform comparison constants and distance threshold allowed to depend on $A$; translating the target handles $0\notin A$. Divide by $G_{2N}(z)$ and take the limit using \eqref{eq:green} and Theorem~\ref{th:main}.
+\end{proof}
+
+For $N=1$, Zhu's conditioned-survival asymptotic \cite[Remark 8.2, (8.11)]{zhu} is $\PP(\text{hit from }z)\sim\sigma^2G_2(z)\BCap(A)$. Couple the same nonroot spine and side bushes with those of the invariant tree; their root side counts may differ but each has finite mean, and the probability of a hit from either set of root bushes is bounded by a constant times $\sum_{b\in A}g(b-z)=o(G_2(z))$. This verifies compatibility with the known one-tree coefficient. Also \cite{aoss} gives the one-tree sausage limit $\BCap(A)$, which agrees with \eqref{eq:sausage}. The capacity-order question for several invariant trees is thus already settled by the prior comparison results, and the contribution here is the sharper exact limit, conditional multiplicity law, and common sausage coefficient without relying on simultaneous stopping times.
+
+\section*{AI use declaration}
+Generative AI contributed substantially to the research strategy, the vertex Palm construction, the moment-truncation and branching diagram arguments, literature comparison, mathematical proof checking and manuscript preparation. These checks on a private research draft are not independent external peer review or formal verification.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ak}
+M. A. Akcoglu and U. Krengel,
+\emph{Ergodic theorems for superadditive processes},
+J. Reine Angew. Math. \textbf{323} (1981), 53--67.
+
+\bibitem{aoss}
+A. Asselah, I. Okada, B. Schapira and P. Sousi,
+\emph{Branching random walks and Minkowski sum of random walks},
+Probab. Theory Related Fields \textbf{191} (2025), 1289--1322.
+\href{https://doi.org/10.1007/s00440-024-01352-7}{doi:10.1007/s00440-024-01352-7};
+\href{https://arxiv.org/abs/2308.12948v1}{arXiv:2308.12948v1} (2023).
+
+\bibitem{ass}
+A. Asselah, B. Schapira and P. Sousi,
+\emph{Local times and capacity for transient branching random walks},
+Probab. Theory Related Fields \textbf{194} (2026), 1443--1493.
+\href{https://doi.org/10.1007/s00440-025-01378-5}{doi:10.1007/s00440-025-01378-5};
+\href{https://arxiv.org/abs/2303.17572}{arXiv:2303.17572}. The theorem numbering refers to the author preprint.
+
+\bibitem{aurillard}
+A. Aurillard,
+\emph{Recurrence and capacity of stable branching random walks},
+\href{https://arxiv.org/abs/2608.30668v1}{arXiv:2608.30668v1} (2026).
+
+\bibitem{bcp}
+T. Bai, X. Chen and Y. Peres,
+\emph{Minkowski sum of fractal percolation and random sets},
+Math. Proc. Cambridge Philos. Soc. \textbf{179} (2025), 557--578.
+\href{https://doi.org/10.1017/S030500412500043X}{doi:10.1017/S030500412500043X};
+\href{https://arxiv.org/abs/2412.16415v1}{arXiv:2412.16415v1} (2024).
+
+\bibitem{bw}
+T. Bai and Y. Wan,
+\emph{Capacity of the range of tree-indexed random walk},
+Ann. Appl. Probab. \textbf{32} (2022).
+\href{https://doi.org/10.1214/21-AAP1689}{doi:10.1214/21-AAP1689};
+\href{https://arxiv.org/abs/2004.06018v6}{arXiv:2004.06018v6}.
+
+\bibitem{ishak}
+J. Ishak,
+\emph{Capacities and hitting times for simple and (critical) branching random walk sausages},
+\href{https://arxiv.org/abs/2610.12160v1}{arXiv:2610.12160v1} (2026).
+
+\bibitem{ll}
+G. F. Lawler and V. Limic,
+\emph{Random Walk: A Modern Introduction},
+Cambridge University Press, 2010.
+
+\bibitem{zhu}
+Q. Zhu,
+\emph{On the critical branching random walk I: Branching capacity and visiting probability},
+Probab. Theory Related Fields \textbf{196} (2026), \href{https://doi.org/10.1007/s00440-026-01530-9}{doi:10.1007/s00440-026-01530-9};
+preprint \href{https://arxiv.org/abs/1611.10324v2}{arXiv:1611.10324v2} (2017). The cited numbering refers to the preprint.
+\end{thebibliography}
+\end{document}
+

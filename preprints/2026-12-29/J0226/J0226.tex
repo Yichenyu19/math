@@ -1,0 +1,478 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\ifdefined\pdfmapfile\pdfmapfile{+lm.map}\fi
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{needspace}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Stabilization of the covering-to-intersection ratio of matroid tuples},pdfauthor={Zhen Wang},pdfsubject={Matroid intersection and rank connectivity},pdfkeywords={Matroid intersection, Ryser ratio, elongation, girth, cogirth}}
+\setlength{\textwidth}{6.05in}
+\setlength{\textheight}{8.65in}
+\setlength{\oddsidemargin}{.225in}
+\setlength{\evensidemargin}{.225in}
+\setlength{\topmargin}{.0in}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\N}{\mathcal N}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Pp}{\mathcal P}
+\newcommand{\F}{\mathbb F}
+\title[Stabilization of the matroid intersection ratio]{Stabilization of the covering-to-intersection ratio of matroid tuples}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{05B35, 05C65}
+\keywords{Matroid intersection, rank partition, connectivity, girth, cogirth, elongation}
+
+\begin{document}
+\begin{abstract}
+For a tuple of matroids on a common finite ground set, let
+$\nu$ denote the maximum size of a common independent set
+and $\tau$ the minimum sum of ranks over partitions of the
+ground set, with one part assigned to each matroid.
+We show that every ratio $\tau/\nu$ with $\nu>0$ is
+a limit of ratios from tuples whose matroids have any
+prescribed lower bounds on rank connectivity, girth and
+cogirth. If the original tuple is representable over
+an infinite field, then all the approximating tuples
+can be represented over that field. The construction uses
+parallel copies, direct sums and a fixed elongation.
+Consequently the supremum of the ratio is unchanged by
+these three structural restrictions. In particular, known
+counterexamples to Ryser's covering conjecture with $\nu=1$
+and $\tau=r$ yield sharp supremum $r$ for the corresponding
+classes of $r$ matroids, including rationally representable
+ones. The contribution here is the stabilization
+construction, not the underlying hypergraph counterexamples.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+For an integer $r\geq 2$, consider an ordered tuple
+$\M=(M_1,\ldots,M_r)$ of matroids on a common finite set $E$.
+Write $\rk_i$ for the rank function of $M_i$ and define
+\begin{align*}
+ \nu(\M)
+ &=\max\{|I|: I\subseteq E,\ \rk_i(I)=|I|
+                      \text{ for every }i\},\\
+ \tau(\M)
+ &=\min\left\{\sum_{i=1}^{r}\rk_i(X_i):
+                  E=X_1\sqcup\cdots\sqcup X_r\right\},
+\end{align*}
+where empty parts in the partition are allowed.
+These definitions give the two quantities in the
+matroidal version of Ryser's covering conjecture of
+Aharoni and Berger \cite[Conjecture 7.1]{AB}, which
+proposed $\tau\leq(r-1)\nu$. The case $r=2$ is
+Edmonds' intersection theorem, and Aharoni and Berger
+proved the case $r=3$ \cite[Theorem 7.3]{AB}.
+The general proposed inequality is now false, by the
+2026 hypergraph counterexamples \cite{OAI1,OAI2}
+and the usual partition-matroid correspondence.
+Our aim is to investigate whether imposing strong
+structural requirements on the individual matroids
+changes the possible ratios.
+
+For a matroid $M$ on $E$, put
+\[
+ \lambda_M(X)=\rk_M(X)+\rk_M(E\setminus X)-\rk_M(E).
+\]
+We use the rank-connectivity convention: a $j$-separation
+is a partition $E=X\sqcup Y$ with $|X|,|Y|\geq j$ and
+$\lambda_M(X)\leq j-1$. A matroid is $k$-connected
+if it has no $j$-separation for $1\leq j<k$.
+Below, our $k$-connected matroids also have
+$|E|\geq 2(k-1)$. The girth is the minimum circuit
+size, and cogirth is the minimum cocircuit size;
+we use $+\infty$ when no such set exists.
+
+\begin{theorem}\label{thm:stabilize}
+Let $\M$ be a tuple of $r\geq 2$ matroids on a common
+finite ground set with $\nu(\M)>0$.
+For any integers $k\geq 2$ and $a,b\geq 1$ there
+is a sequence $\N^{(t)}$ of $r$-tuples on common
+finite ground sets (whose sizes tend to infinity)
+with the following properties:
+\begin{enumerate}
+\item Each matroid of $\N^{(t)}$ is $k$-connected,
+has girth at least $a$ and cogirth at least $b$.
+\item For some nonnegative integer $g$ independent of $t$,
+\begin{align}
+ t\nu(\M)&\leq \nu(\N^{(t)})\leq t\nu(\M)+rg,\label{eq:nu}\\
+ t\tau(\M)&\leq \tau(\N^{(t)})\leq t\tau(\M)+rg.\label{eq:tau}
+\end{align}
+Here $t$ ranges over all sufficiently large integers.
+In particular,
+\[
+ \lim_{t\to\infty}\frac{\tau(\N^{(t)})}{\nu(\N^{(t)})}
+     =\frac{\tau(\M)}{\nu(\M)}.
+\]
+\item If all the $M_i$ are representable over an infinite
+field $\F$, then all the matroids in the sequence may be
+chosen representable over $\F$.
+\end{enumerate}
+\end{theorem}
+
+The connectivity of an individual independence
+complex as a topological space, as used in \cite{AB},
+is a different notion from the rank connectivity
+in this statement. In particular, our restrictions
+do not assert that the intersection complex itself
+has high connectivity.
+
+\section{Construction and rank estimates}
+Fix $k,a,b$ as in the theorem. Choose integers
+\[
+ D\geq\max(2,k,b),\qquad
+ g\geq\max(k-1,a-1).
+\]
+Replace each element $e\in E$ by $D$ labeled copies,
+and let $M_i^{[D]}$ be the matroid obtained by making
+these copies parallel if $e$ is a nonloop in $M_i$,
+and loops if $e$ is a loop. More precisely, for the
+projection $\pi:E\times[D]\to E$, its independent
+sets are those on which $\pi$ is injective and whose
+images are independent in $M_i$. This indeed defines
+a matroid by the augmentation axiom of $M_i$, and
+its rank on a set $X$ is $\rk_i(\pi X)$.
+
+Use the same labeled copies for all the matroids.
+Choosing one representative of every element of a
+common independent set, or projecting any common
+independent set of the new tuple, shows that
+$\nu(\M^{[D]})=\nu(\M)$, where
+$\M^{[D]}=(M_i^{[D]})_{i=1}^r$.
+Similarly, lifting a rank-minimizing partition of $E$
+to the copied ground set proves
+$\tau(\M^{[D]})\leq\tau(\M)$.
+For the reverse inequality, fix one representative of
+every $e$. Given any partition of $E\times[D]$, the
+parts containing the fixed representatives induce a
+partition of $E$, and the rank of each induced part
+is at most the corresponding rank of the original
+copied part. Hence
+\begin{equation}\label{eq:copy}
+ \nu(\M^{[D]})=\nu(\M),\qquad
+ \tau(\M^{[D]})=\tau(\M).
+\end{equation}
+
+On $E_t=E\times[D]\times[t]$, use $P_i$ for the
+direct sum of $t$ copies of $M_i^{[D]}$, one in each
+block corresponding to the last coordinate. Put
+$\Pp=(P_1,\ldots,P_r)$. Independent sets and ranks
+decompose across the blocks. Taking unions of optimal
+common independent sets and combining optimal rank
+partitions, and conversely restricting to each block,
+give
+\begin{equation}\label{eq:sum}
+ \nu(\Pp)=t\nu(\M),\qquad \tau(\Pp)=t\tau(\M).
+\end{equation}
+We call the $D$ copies of a fixed element in a fixed
+block its \emph{copy group}, regardless of whether
+they are loops in a particular matroid. Each copy
+group contributes at most one to the rank, and if any
+copy survives a deletion the group has unchanged
+rank contribution. Thus for every $Z\subseteq E_t$
+and every $i$,
+\begin{equation}\label{eq:loss}
+ \rk_{P_i}(E_t)-\rk_{P_i}(E_t\setminus Z)
+       \leq\lfloor |Z|/D\rfloor.
+\end{equation}
+Indeed, at most $\lfloor |Z|/D\rfloor$ whole groups
+can be removed, and deletion of each original element
+decreases rank by at most one.
+
+For any matroid $P$, let $\delta_P(X)=|X|-\rk_P(X)$
+denote the nullity of $X$. Its $g$-fold elongation
+$P^{+g}$ is defined by the independent sets
+$X$ with $\delta_P(X)\leq g$. This is the standard
+Higgs lift towards the free matroid
+\cite[Section 2.3]{BS}, with rank function
+\begin{equation}\label{eq:elong}
+ \rk_{P^{+g}}(X)=\min\{|X|,\rk_P(X)+g\}.
+\end{equation}
+For completeness, nullity is nondecreasing by
+inclusion and increases by at most one when adding
+an element. If $I,J$ have nullity at most $g$ and
+$|I|<|J|$, the augmentation axiom follows as follows.
+When $\delta_P(I)<g$, any element of $J\setminus I$
+can be added to $I$. Otherwise
+$\rk_P(J)\geq |J|-g>|I|-g=\rk_P(I)$,
+so some element of $J\setminus I$ increases the rank
+of $I$ and can again be added without exceeding
+nullity $g$. Formula \eqref{eq:elong} follows by
+adding up to $g$ elements to a basis of $X$ within
+$X$.
+
+Set $N_i=P_i^{+g}$ and $\N^{(t)}=(N_1,\ldots,N_r)$.
+No rank decreases, and each rank increases by at most
+$g$. Hence \eqref{eq:sum} gives \eqref{eq:tau}.
+Likewise, every common independent set of $\Pp$ is
+independent in all $N_i$. Conversely, if $I$ is
+independent in all $N_i$, then for each $i$ choose a
+basis $B_i$ of $I$ in $P_i$. By \eqref{eq:elong},
+$|I\setminus B_i|\leq g$, and
+\[
+ I\setminus\bigcup_{i=1}^{r}(I\setminus B_i)
+\]
+is independent in every $P_i$ and has size at least
+$|I|-rg$. This proves \eqref{eq:nu}.
+
+\section{Structural properties}
+We now take $t$ sufficiently large that
+\begin{equation}\label{eq:slack}
+ |E_t|\geq 2(k-1),\quad
+ \delta_{P_i}(E_t)\geq g+\max(k-1,b-1)
+ \quad(i=1,\ldots,r).
+\end{equation}
+This is possible since $E$ is nonempty by
+$\nu(\M)>0$, and
+$\delta_{P_i}(E_t)=t(D|E|-\rk_i(E))\geq t|E|$.
+In particular
+$\rk_{N_i}(E_t)=\rk_{P_i}(E_t)+g$.
+
+Every set of size at most $a-1$ has nullity in $P_i$
+at most $a-1\leq g$ and is independent in $N_i$.
+Therefore the girth is at least $a$.
+If $Z\subseteq E_t$ has size $|Z|<b$, then $|Z|<D$.
+By \eqref{eq:loss}, $\rk_{P_i}(E_t\setminus Z)=\rk_{P_i}(E_t)$.
+The slack in \eqref{eq:slack} gives
+$\delta_{P_i}(E_t\setminus Z)\geq g$.
+Formula \eqref{eq:elong} now implies
+$\rk_{N_i}(E_t\setminus Z)=\rk_{N_i}(E_t)$.
+Thus no set of size less than $b$ is a cocircuit:
+equivalently every such set is independent in the
+dual, by the dual rank formula. The cogirth is
+at least $b$.
+
+For rank connectivity, fix $i$ and abbreviate
+$P=P_i$, $N=N_i$. We prove for every partition
+$E_t=X\sqcup Y$ that
+\begin{equation}\label{eq:lambda}
+ \lambda_N(X)\geq\min\{k-1,|X|,|Y|\}.
+\end{equation}
+There are three cases.
+
+\smallskip
+\noindent\emph{Both nullities at least $g$.}
+By \eqref{eq:elong},
+\[
+ \lambda_N(X)=\lambda_P(X)+g\geq g\geq k-1,
+\]
+using submodularity of the rank function.
+
+\smallskip
+\noindent\emph{One nullity below $g$.}
+By symmetry assume $\delta_P(X)<g\leq\delta_P(Y)$.
+Using \eqref{eq:elong} and \eqref{eq:loss},
+\[
+ \lambda_N(X)
+ = |X|-\bigl(\rk_P(E_t)-\rk_P(Y)\bigr)
+ \geq |X|-\lfloor |X|/D\rfloor .
+\]
+The last expression is at least $\min(k-1,|X|)$:
+the function $s\mapsto s-\lfloor s/D\rfloor$ is
+nondecreasing on the nonnegative integers and equals
+$s$ for $s\leq k-1<D$. This proves \eqref{eq:lambda}
+in this case as well.
+
+\smallskip
+\noindent\emph{Both nullities below $g$.}
+Then $\lambda_N(X)=|E_t|-\rk_P(E_t)-g
+=\delta_P(E_t)-g\geq k-1$ by \eqref{eq:slack}.
+
+\smallskip
+These cases prove \eqref{eq:lambda}, ruling out each
+$j$-separation with $j<k$.
+Hence all the $N_i$ satisfy the structural assertions.
+The ground set size grows linearly with $t$, and
+\eqref{eq:nu}--\eqref{eq:tau} imply convergence of
+the ratios by division by $t$, since $\nu(\M)>0$.
+
+\section{Representability}
+Suppose all the original matroids are represented over
+an infinite field $\F$. Parallel copies are represented
+by repeated columns, including zero columns for loops.
+Direct sums are represented by block-diagonal matrices.
+It therefore suffices to show that the $g$-fold
+elongation of a finite $\F$-representable matroid $P$
+on a set $S$ is $\F$-representable. We supply
+the argument because the field is relevant here.
+
+Let $A$ be a representing matrix with columns indexed
+by $S$. Append $g$ rows of undetermined entries to
+form a matrix $\binom{A}{B}$. For a subset $X\subseteq S$,
+write $A_X,B_X$ for the corresponding submatrices.
+Then
+\[
+ \operatorname{rank}\binom{A_X}{B_X}
+  =\operatorname{rank}(A_X)
+          +\operatorname{rank}(B_X|_{\ker A_X}).
+\]
+There are at most $g$ new rows, so the second term
+is at most $\min(g,\dim\ker A_X)$. For each fixed $X$,
+some choice of $B_X$ realizes this upper bound: choose
+a linear map from $\ker A_X$ to $\F^g$ of that rank
+and extend it to $\F^X$. If the bound is positive,
+fix a basis for $\ker A_X$ and a corresponding
+minor of the restriction matrix that is nonzero for
+such a choice. The minor is a nonzero polynomial in
+the entries of $B$. For subsets with zero bound
+there is no condition.
+Finiteness of $S$ ensures that the product of all
+these chosen nonzero polynomials is nonzero. Because
+$\F$ is infinite, there is an evaluation at entries
+in $\F$ at which the product does not vanish.
+For this one choice of the appended rows, all subset
+ranks are
+\[
+ \operatorname{rank}(A_X)+\min\{g,|X|-\operatorname{rank}(A_X)\}
+       =\min\{|X|,\rk_P(X)+g\}.
+\]
+By \eqref{eq:elong}, the resulting matrix represents
+$P^{+g}$. Applying this independently to every $P_i$
+proves the representability assertion, and completes
+the proof of Theorem~\ref{thm:stabilize}.
+No finite-field preservation assertion is needed.
+
+\section{Consequences for the extremal ratio}
+For every tuple $\M$ one has
+\begin{equation}\label{eq:trivial}
+ \nu(\M)\leq\tau(\M)\leq r\nu(\M).
+\end{equation}
+The lower bound follows by restricting an arbitrary
+rank partition to a common independent set.
+For the upper bound, choose a largest common
+independent set $I$. Any element outside $I$
+must belong to the closure of $I$ in at least one
+matroid, since otherwise it could be added.
+The closures $\cl_{M_i}(I)$ therefore cover $E$.
+Assign every element to one closure containing it;
+the resulting partition has rank at most $|I|$
+in each part. This yields \eqref{eq:trivial}
+and in particular $\tau=0$ if $\nu=0$.
+
+\begin{corollary}\label{cor:sup}
+For each fixed $r,k,a,b$ as in Theorem~\ref{thm:stabilize},
+the supremum of $\tau/\nu$ over tuples with $\nu>0$
+does not change when one requires all matroids to
+be $k$-connected with girth at least $a$ and cogirth
+at least $b$.
+The same equality of suprema holds within the class
+of tuples representable over any fixed infinite field.
+\end{corollary}
+
+\begin{proof}
+The restricted class is contained in the corresponding
+unrestricted class, so its supremum is no larger.
+Theorem~\ref{thm:stabilize} gives a sequence in the
+restricted class converging in ratio to the ratio of
+every tuple in the unrestricted class. This proves the
+reverse inequality. The field-specific assertion follows
+from the field-specific part of the theorem.
+\end{proof}
+
+To explain the consequence of the known counterexamples
+\cite{OAI1,OAI2}, let $H$ be an $r$-uniform $r$-partite
+hypergraph, with all its edges meeting each part once.
+Take its hyperedges as the common ground set.
+For each part $i$, make a capacity-one partition
+matroid $M_i$ by grouping edges according to their
+vertex in that part.
+Common independent sets are exactly matchings of $H$.
+For every edge partition, the vertices in part $i$
+met by the edges assigned to $i$, taken together over
+all $i$, form a vertex cover of $H$; its size is the
+corresponding sum of ranks.
+Conversely any vertex cover assigns each hyperedge
+to a covered vertex and its part, giving an edge
+partition of total rank at most the cover size.
+The two parameters of this tuple equal the matching
+and covering numbers of $H$, respectively.
+These capacity-one partition matroids can be
+represented over every field by assigning one
+standard basis vector to each group of elements.
+
+\begin{corollary}\label{cor:ryser}
+Suppose there exists a finite $r$-uniform $r$-partite
+hypergraph of matching number one and vertex covering
+number $r$. For this value of $r$, the supremum in
+Corollary~\ref{cor:sup} equals $r$, also when all
+matroids must be represented over a fixed infinite
+field. In particular, for every prescribed $k,a,b$ there
+are rationally representable tuples in the restricted
+class that violate $\tau\leq(r-1)\nu$.
+\end{corollary}
+
+\begin{proof}
+Apply Theorem~\ref{thm:stabilize} to the partition
+tuple just constructed, which has $\tau/\nu=r$.
+The corresponding sequences converge in ratio to $r$,
+and \eqref{eq:trivial} gives the upper bound $r$.
+Since the limiting ratio strictly exceeds $r-1$,
+all sufficiently late terms violate the proposed
+inequality. The field-specific conclusion follows by
+taking representations over $\mathbb Q$.
+\end{proof}
+
+OpenAI's September 2026 preprints \cite{OAI1,OAI2}
+give the input to Corollary~\ref{cor:ryser} for
+infinitely many values of $r$; in particular the
+balanced prime-order construction \cite{OAI2}
+gives it for $r=q+1$ for every sufficiently large
+prime $q$. We do not assert this input for every $r$.
+Nor do we assert that the ratio $r$ is attained
+by any one tuple under the structural restrictions:
+the conclusion concerns the supremum.
+The original counterexamples and their direct
+partition-matroid translations are prior results;
+the point of the construction here is the
+asymptotic invariance of the ratio under simultaneous
+rank-connectivity, girth and cogirth restrictions.
+
+\section*{AI use declaration}
+Generative AI tools were used substantially in the
+development and reconstruction of the proof route,
+the checking of individual arguments, literature queries,
+and the writing and revision of this manuscript.
+The proof of the stabilization theorem is an ordinary
+mathematical proof, not a formally verified proof.
+The author is responsible for checking the claims and
+citations, the completeness of the proof, and the
+manuscript's final content.
+
+\begin{thebibliography}{9}
+\bibitem{AB}
+R.~Aharoni and E.~Berger,
+The intersection of a matroid and a simplicial complex,
+\emph{Trans. Amer. Math. Soc.} \textbf{358} (2006),
+no.~11, 4895--4917.
+\href{https://doi.org/10.1090/S0002-9947-06-03833-5}{doi:10.1090/S0002-9947-06-03833-5}.
+
+\bibitem{BS}
+J.~Bonin and W.~Schmitt,
+Splicing matroids,
+\emph{European J. Combin.} \textbf{32} (2011),
+no.~6, 722--744.
+\href{https://doi.org/10.1016/j.ejc.2011.01.018}{doi:10.1016/j.ejc.2011.01.018}.
+
+\bibitem{OAI1}
+OpenAI,
+\emph{A counterexample to Ryser's covering conjecture},
+public preprint, 23 September 2026.
+\href{https://github.com/openai/math/blob/main/preprints/A-Counterexample-to-Rysers-Covering-Conjecture-September-23-2026/paper.pdf}{Manuscript}.
+
+\bibitem{OAI2}
+OpenAI,
+\emph{Balanced counterexamples to Ryser's conjecture at prime orders},
+public preprint, 27 September 2026.
+\href{https://github.com/openai/math/blob/main/preprints/Balanced-Counterexamples-to-Rysers-Conjecture-at-Prime-Orders-September-27-2026/paper.pdf}{Manuscript}.
+See also the authors' \href{https://github.com/openai/math/blob/main/lean/docs/162.md}{formalization scope record}
+for these two preprints.
+\end{thebibliography}
+\end{document}
+

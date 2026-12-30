@@ -1,0 +1,451 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ind}{\mathbf 1}
+\title[Additive-walk local-time tails]{Stretched-exponential tails and factorial-moment limits for transient additive random walks}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60G50, 60J55, 60F10}
+\keywords{Additive random walk, local time, stretched exponential, Fourier transform, Young's inequality}
+\begin{document}
+\begin{abstract}
+Let $L_N(x)$ count the time tuples at which the sum of $N$ independent walks on $\Z^d$ equals $x$. For $d>2N$ we prove the sharp tail scale $\exp(-\Theta(u^{1/N}))$ for all fixed $x$, allowing distinct centered irreducible finite-range increment laws. The upper bound is uniform in $x$. For identical symmetric laws, if $N$ is even or the characteristic function is nonnegative, we obtain an exact logarithmic tail constant from a submultiplicative factorial-moment sequence. It is the same at every fixed site and on the bilateral time domain. We also prove the almost-sure order $(\log n)^N$ of the largest local time in a box of time indices of side $n+1$. For simple and lazy nearest-neighbour laws we describe the tail of the limiting conditional count at a distant hit. The two-walk case reduces to the classical mutual intersection problem; our principal scope concerns $N\ge3$.
+\end{abstract}
+\maketitle
+
+\section{Introduction and results}
+
+Let $S_1,\ldots,S_N$ be independent discrete-time random walks on $\Z^d$, started at the origin. Unless otherwise specified, their increment laws may differ; each law is centered, irreducible (every lattice point is accessible) and has finite support. Define
+\begin{align*}
+ L_{N,n}(x)&=\sum_{0\le t_1,\ldots,t_N\le n}
+  \ind\{S_1(t_1)+\cdots+S_N(t_N)=x\},\\
+ L_N(x)&=\lim_{n\to\infty} L_{N,n}(x).
+\end{align*}
+The time $0$ is included for every walk. This counts tuples with multiplicity, not distinct spatial points in a Minkowski sum of ranges. Write
+\[
+ g_i(x)=\sum_{t=0}^\infty \PP(S_i(t)=x),\qquad
+ q=\frac{N}{N-1},\quad D=\prod_{i=1}^N\|g_i\|_{\ell^q}
+\]
+for $N\ge2$; for $N=1$ interpret $q=\infty$. We will prove that $D$ is finite if $d>2N$.
+
+The definition of additive local time appears in Asselah, Okada, Schapira and Sousi \cite{AOSS}, preprint equation (1.9), and Section 3 of the revised manuscript. In Section 7 they ask about its tails; the explicitly stated two-walk prediction in $d\ge5$ is a stretched exponential, contrasting with the invariant branching tree.
+
+For two symmetric walks there is the identity
+\[
+ L_2(x)=\sum_{s,t\ge0}\ind\{S_1(s)=x-S_2(t)\}.
+\]
+At $x=0$ this is the usual mutual intersection local time of two independent copies. The exponent $1/2$ for simple symmetric walks in $d>4$ is classical (Khanin, Mazel, Shlosman and Sinai \cite{KMSS}, as recorded in \cite[Section 1.1]{CM}). Chen and M\"orters \cite[Theorem 2]{CM} obtain an exact logarithmic tail limit and a spectral variational representation for mutual intersection local times of $p$ identical symmetric aperiodic finite-variance walks in the regime $p(d-2)>d$. Their formally stated aperiodicity assumption should be noted when comparing with the nonlazy nearest-neighbour walk, which has period two. Their moment-subadditivity argument \cite[Lemma 4]{CM} does not require aperiodicity once the relevant moments are finite. We make no novelty claim about the native two-walk tail prediction. For $N\ge3$, a sum constraint on $N$ positions is distinct from the simultaneous equality of $N$ positions in the intersection problem. The moderate-deviation theory for additive local times of Chen \cite{Chen} treats a growing finite time domain in the opposite dimension regime $d<\alpha N$, where $\alpha$ is the stable index (see equation (1.5) and Theorem 1.2 there). In this paper we consider infinite time in $d>2N$.
+
+\begin{theorem}[All-order tail scale]\label{thm:scale}
+Suppose $d>2N$. For every integer $m\ge1$ and every $x\in\Z^d$,
+\begin{equation}\label{eq:youngmom}
+ \E L_N(x)^m\le (m!)^N D^m.
+\end{equation}
+There exist positive constants $c,C$, independent of $x$, and for each fixed $x$ a constant $c_x>0$, such that for $u\ge1$,
+\begin{equation}\label{eq:scale}
+ c_x\exp(-C u^{1/N})\le \PP(L_N(x)\ge u)
+ \le C\exp(-c u^{1/N}).
+\end{equation}
+The exponent is the same for the sum of the local times over any fixed nonempty finite set, and for bilateral time domains (with reflected increment laws on the backward halves). Moreover, there exist deterministic $0<c'<C'<\infty$ such that almost surely, eventually
+\begin{equation}\label{eq:maximum}
+ c'(\log n)^N\le \max_{x\in\Z^d} L_{N,n}(x)
+ \le C'(\log n)^N.
+\end{equation}
+\end{theorem}
+
+The exact logarithmic result uses additional algebraic symmetry. When the laws are identical and symmetric, denote their common one-step characteristic function on $\T^d$ by $\phi$, their common Green function by $g$, and set
+\[
+ G_k=g^{*k},\quad k\ge1,\qquad G_0=\delta_0.
+\]
+For a bilateral walk $Y_i$, let $(Y_i(t))_{t\ge0}$ and $(Y_i(-t))_{t\ge0}$ be independent copies of the common symmetric walk from zero, independent over $i$. Define
+\[
+ W_N(x)=\sum_{t\in\Z^N}\ind\Big\{\sum_iY_i(t_i)=x\Big\}.
+\]
+
+\begin{theorem}[Exact logarithmic rate]\label{thm:rate}
+Suppose $d>2N$, the laws are identical and symmetric, and either $N$ is even or $\phi(\theta)\ge0$ for every $\theta$. With
+\begin{equation}\label{eq:kappa}
+ b_m=\frac{\E L_N(0)^m}{(m!)^N},
+ \qquad \kappa=\inf_{m\ge1} b_m^{1/m},
+\end{equation}
+one has $b_{k+l}\le b_k b_l$ and
+\[
+ 0<\kappa=\lim_{m\to\infty}b_m^{1/m}\le G_N(0)<\infty.
+\]
+For every fixed $x$,
+\begin{equation}\label{eq:rate}
+ \lim_{u\to\infty} u^{-1/N}\log\PP(L_N(x)\ge u)
+ =\lim_{u\to\infty}u^{-1/N}\log\PP(W_N(x)\ge u)
+ =-N\kappa^{-1/N}.
+\end{equation}
+In particular this applies to ordinary simple random walks for even $N$, and to nearest-neighbour simple walks with holding probability at least $1/2$ for every $N$.
+\end{theorem}
+
+Thus \eqref{eq:scale} is an order estimate, and \eqref{eq:rate} is an actual logarithmic limit. The infimum in \eqref{eq:kappa} gives a factorial-moment characterization, rather than an explicit spectral optimizer. For odd $N\ge3$ with a signed characteristic function we prove \eqref{eq:scale}, not \eqref{eq:rate}. There is no assertion here in the critical dimension $d=2N$.
+
+\begin{theorem}[Distant conditional-cluster tail]\label{thm:palm}
+For identical nearest-neighbour simple walks with a fixed holding probability in $[0,1)$, $d>2N$, and a nonempty fixed finite set $A\subset\Z^d$, let
+\[
+ X_z=\sum_{a\in A}L_N(z+a),\qquad
+ W_a=\sum_{b\in A} W_N(b-a),\quad a\in A.
+\]
+As $|z|\to\infty$ the law of $X_z$ given $X_z>0$ converges in total variation to the probability distribution
+\begin{equation}\label{eq:cluster}
+ \PP(C_A=j)=
+ \frac{\displaystyle\sum_{a\in A}
+        j^{-1}\PP(W_a=j)}
+      {\displaystyle\sum_{a\in A}\E[1/W_a]},\qquad j\ge1.
+\end{equation}
+The tail of $C_A$ has the sharp scale $\exp(-\Theta(u^{1/N}))$. If $A$ is a singleton, and the parity or Fourier hypothesis of Theorem \ref{thm:rate} holds, then
+\begin{equation}\label{eq:palmrate}
+ \lim_{u\to\infty}u^{-1/N}\log\PP(C_A\ge u)
+  =-N\kappa^{-1/N}.
+\end{equation}
+\end{theorem}
+This describes an iterated limit, first in the distance and then in the level of the count. No assertion of a tail approximation uniform in both parameters is made. The marked-hit convergence will be established here for the tail deduction.
+
+\section{Uniform moment estimates}
+
+\begin{lemma}[Green integrability]\label{lem:integrability}
+Under the assumptions of Theorem \ref{thm:scale}, $g_i\in\ell^q$.
+\end{lemma}
+\begin{proof}
+For one increment law $\mu$, write $p_t=\mu^{*t}$. The points where $|\widehat\mu|=1$ form a finite subset of $\T^d$: at such a point all phases on the support agree, so the character is trivial on the subgroup generated by the differences of support points. That subgroup has full rank. Indeed, if a real linear functional were constant on the support, centering would make the constant zero, contradicting irreducibility unless the functional is zero. Near each of these finitely many torus points, $|\widehat\mu|$ is bounded by $1-c|\theta-\theta_0|^2$ for sufficiently small distance. This follows from the Taylor expansion of $|\widehat\mu|^2$, the characteristic function of the difference of two independent increments, whose covariance is positive definite. Away from their neighbourhoods, $|\widehat\mu|\le1-\eta$ for some $\eta>0$. Fourier inversion now gives $\|p_t\|_\infty\le C(1+t)^{-d/2}$, with no aperiodicity assumption. Since $\|p_t\|_1=1$,
+\[
+ \|g\|_q\le \sum_{t\ge0}\|p_t\|_q
+ \le C\sum_{t\ge0}(1+t)^{-d(1-1/q)/2}<\infty,
+\]
+including $q=\infty$ when $N=1$.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:youngmom}]
+Expand the $m$th power as a sum over $m$ labelled hit tuples. For the $i$th walk, order its $m$ time coordinates nondecreasingly by a permutation $\pi_i$ of $\{1,\ldots,m\}$. Ties may be covered several times; only an upper bound is needed in this sum of nonnegative probabilities. Writing $x_{i,\pi_i(0)}=0$, the Markov property and summation over all nonnegative time gaps yield
+\begin{align}
+ \E L_N(x)^m\le
+ \sum_{\pi_1,\ldots,\pi_N}
+ \sum_{\substack{x_{ij}\in\Z^d\\ \sum_i x_{ij}=x,\ 1\le j\le m}}
+ \prod_{i=1}^N\prod_{j=1}^m
+ g_i(x_{i,\pi_i(j)}-x_{i,\pi_i(j-1)}).
+ \label{eq:diagram}
+\end{align}
+All rearrangements are justified by Tonelli's theorem. Set $H=(\Z^d)^m$. The inner sum is an $N$-fold convolution on $H$, evaluated at $(x,\ldots,x)$, of the functions
+\[
+ f_i(X)=\prod_{j=1}^m g_i(x_{\pi_i(j)}-x_{\pi_i(j-1)}),
+ \qquad X=(x_1,\ldots,x_m),\quad x_{\pi_i(0)}=0.
+\]
+The triangular difference map is a bijection of $H$, so $\|f_i\|_q=\|g_i\|_q^m$. For $N\ge2$, the generalized Young inequality gives
+\[
+ \|f_1*\cdots*f_N\|_\infty\le\prod_i\|f_i\|_q,
+ \qquad \sum_i q^{-1}=N-1.
+\]
+It follows by iterating the two-factor inequality, with exponent $N/(N-k)$ after $k$ convolutions (last exponent $\infty$). For $N=1$ the bound is simply the supremum norm of $f_1$. There are $(m!)^N$ diagrams, giving \eqref{eq:youngmom}.
+\end{proof}
+
+\begin{proof}[Tail order and the bilateral extension]
+Markov's inequality and $m!\le m^m$ give
+\[
+ \PP(L_N(x)\ge u)\le (Dm^N/u)^m.
+\]
+For large $u$, take $m=\lfloor(u/(e^{2N}D))^{1/N}\rfloor$ and absorb bounded levels into the constant. In particular $L_N(x)$ is finite almost surely. For a fixed target $x$, irreducibility allows a word of increments with positive probability $p_x$ taking the first walk from zero to $x$; for each $i$ choose a nonempty return word with probability $p_i>0$. After the initial word for the first walk, force $k$ copies of its return word, and force $k$ copies for each other walk from time zero. There are at least $k$ visits to the designated position by each walk, hence at least $k^N$ hit tuples. The event has probability $p_x(\prod_i p_i)^k$. Taking $k=\lceil u^{1/N}\rceil$ proves the lower bound.
+
+For a nonempty finite $A$ use a union bound at level $u/|A|$ and the lower bound for one site. Splitting each bilateral walk into its forward and backward halves bounds its additive local time by a sum of $2^N$ one-sided counts, including zero in both halves for an upper bound. Each orientation has independent walks, whose increment laws on the backward halves are reflections of the forward laws. They satisfy the same integrability hypothesis. A union bound gives the upper scale and the forward domain gives the lower scale.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{eq:maximum}]
+Finite range implies that at most $C_0(1+n)^d$ sites can be reached by the sum of the walks with each time at most $n$. The uniform infinite-time upper bound and a union bound give, for large $K$,
+\[
+ \PP\big(\max_x L_{N,n}(x)\ge K(\log n)^N\big)
+ \le C(1+n)^d n^{-cK^{1/N}}.
+\]
+Choose $K$ so that the right side is summable; Borel--Cantelli yields the upper bound. For the lower bound choose a nonempty return word of length $l_i$ and probability $p_i\in(0,1)$ for each walk. Irreducibility on $\Z^d$ excludes a deterministic increment law. With $k_i=\lfloor\varepsilon_i\log n\rfloor$, take $\varepsilon_i>0$ so small that $p_i^{k_i}\ge n^{-1/2}$. Partition the first $n$ increments of walk $i$ into disjoint blocks of length $l_i k_i$, ignoring the remainder. In each block, the event of exactly $k_i$ repetitions of the return word has probability $p_i^{k_i}$ and these events are independent for disjoint blocks. Thus the probability no block succeeds is at most
+\[
+ \exp\big(-\lfloor n/(l_i k_i)\rfloor n^{-1/2}\big).
+\]
+For large $n$ this is summable. Almost surely, eventually every walk has such a block, and its starting site is visited at least $k_i$ times in the window. The sum of those starting sites has additive local time at least $\prod_i k_i\ge c'(\log n)^N$. This proves Theorem \ref{thm:scale}.
+\end{proof}
+\section{A sharper symmetric moment bound and the norm cut}
+
+For identical symmetric laws write $\phi(\theta)=\E e^{i\theta\cdot S_1(1)}$. Torus integrals below use normalized Haar measure. The bound in the next lemma does not require that $\phi$ be nonnegative.
+
+\begin{lemma}\label{lem:geo}
+For every integer $m\ge1$ and $x\in\Z^d$,
+\begin{equation}\label{eq:sharpmom}
+ \E L_N(x)^m\le (m!)^N G_N(0)^m,\qquad
+ G_N(0)=\int_{\T^d}(1-\phi(\theta))^{-N}\,d\theta.
+\end{equation}
+\end{lemma}
+\begin{proof}
+For $r\in(0,1)$ give each walk an independent geometric horizon
+$T_i$ with $\PP(T_i\ge t)=r^t$. Use the expansion in labelled times as in \eqref{eq:diagram}, but retain the exact survival factor $r^{\max_j t_{ij}}$ of each walk. Fourier inversion on $(\Z^d)^m$ shows that, for each fixed tuple of permutations, the integral representing its contribution has phase $e^{-i\sum_j\theta_j\cdot x}$ and product
+\begin{equation*}
+ \prod_{i=1}^N\prod_{j=1}^m
+ Q_r\big(\theta_{\pi_i(j)}+\cdots+\theta_{\pi_i(m)}\big),
+ \qquad Q_r=(1-r\phi)^{-1}.
+\end{equation*}
+Indeed, for the first gap of walk $i$, the frequency is the sum of all its marked frequencies; subsequent gaps have the frequencies of the marks yet to be reached. The survival factor is $r$ to the sum of the gaps; each gap gives an absolutely convergent geometric series. The factors $Q_r$ are positive because $-1\le\phi\le1$.
+
+H\"older's inequality across the $N$ walks bounds the integral by
+$\big(\int Q_r^N\big)^m$. In each factor, the triangular map sending $\theta$ to its permuted partial sums is an invertible Haar-preserving torus map. Summing over $(m!)^N$ permutation tuples gives the claimed moment bound with $\int Q_r^N$ in place of $G_N(0)$ for the geometric horizons. Equivalently, $\int Q_r^N=g_r^{*N}(0)$, where $g_r=\sum_{t\ge0}r^t p_t$; this follows from ordinary Fourier inversion of the absolutely summable kernels. The spatial expression increases to $G_N(0)$ as $r\uparrow1$. It is finite by Lemma \ref{lem:integrability} and Young's inequality. The integral converges to that in \eqref{eq:sharpmom}: irreducibility implies that the only point with $\phi=1$ is zero, and near zero $1-\phi$ is comparable to $|\theta|^2$ by the positive covariance. Also $Q_r\le2/(1-\phi)$ off that point, and $d>2N$ ensures integrability. Monotone coupling of the horizons as $r\uparrow1$ proves the result.
+\end{proof}
+
+We next prove submultiplicativity under the parity or Fourier hypothesis. Crucially we work with \emph{deterministic finite horizons} for the norm argument; replacing the infinite-time full moment function directly by a Fourier transform would require additional integrability.
+
+For $T\ge0$ and $m\ge1$, define a nonnegative function on $(\Z^d)^m$ by
+\[
+ F_m^T(x_1,\ldots,x_m)=
+ \sum_{0\le t_1,\ldots,t_m\le T}
+ \PP\big(S(t_j)=x_j,\ 1\le j\le m\big).
+\]
+It has finite support and is globally even, meaning $F_m^T(-X)=F_m^T(X)$; its Fourier transform is real. Let
+\[
+ \|F\|_{\mathcal F,N}=\Big(\int_{\T^{dm}}|\widehat F|^N\Big)^{1/N}.
+\]
+This is a norm on finite-support functions, by Minkowski's inequality and Fourier uniqueness. All convolutions in this section are on product lattices. Independence of the walks gives the identity
+\begin{equation}\label{eq:conv}
+ \E L_{N,T}(x)^m=(F_m^T)^{*N}(x,\ldots,x).
+\end{equation}
+If $N$ is even then $|\widehat F|^N=\widehat F^N$ for every globally even real $F$. For odd $N$ the same equality holds for the specific functions needed below when $\phi\ge0$: for each fixed time vector the Fourier transform of the joint spatial probability function is a product of values of $\phi$ to nonnegative integer powers (order the times and use independent gaps). Every nonnegative sum over allowed time vectors retains nonnegative Fourier transform.
+
+In either of these settings, set $M_m(T)=\E L_{N,T}(0)^m$. Inverting \eqref{eq:conv} at the origin and at the diagonal point $(x,\ldots,x)$ gives
+\begin{equation}\label{eq:originmax}
+ M_m(T)=\|F_m^T\|_{\mathcal F,N}^N,\qquad
+ \E L_{N,T}(x)^m\le M_m(T).
+\end{equation}
+
+\begin{lemma}[Grouped-time cut]\label{lem:cut}
+Under the hypotheses of Theorem \ref{thm:rate}, for $k,l\ge1$,
+\begin{equation}\label{eq:cut}
+ M_{k+l}(T)^{1/N}
+ \le \binom{k+l}{k} M_k(T)^{1/N}M_l(T)^{1/N}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put $m=k+l$ and let $B$ denote the spatial function defined like $F_m^T$ but restricting the times to
+\[
+ \max_{1\le j\le k}t_j\le \min_{k<j\le m}t_j.
+\]
+For a set $U\subset\{1,\ldots,m\}$ of size $k$, let $B_U$ be the corresponding function with the coordinates in $U$ in the first group. Every time vector belongs to some such group (ties may be repeated). Thus pointwise in space $0\le F_m^T\le \sum_{|U|=k}B_U$. All these functions are globally even; in the nonnegative-$\phi$ case all have nonnegative Fourier transforms. Positivity of these \emph{spatial} functions means the $N$-fold convolution at zero is monotone under the displayed bound. Therefore, using the Fourier-norm identity and Minkowski,
+\[
+ M_m(T)^{1/N}
+ \le \Big\|\sum_{|U|=k} B_U\Big\|_{\mathcal F,N}
+ \le \binom{m}{k}\|B\|_{\mathcal F,N}.
+\]
+Coordinate permutation invariance gives the last step. This does not rely on any pointwise monotonicity of Fourier transforms.
+
+The quantity $\|B\|_{\mathcal F,N}^N=B^{*N}(0)$ is the sum of probabilities of $m$ additive hits with the first group of $k$ marked times lying no later than all final $l$ marks on \emph{each individual walk}. Fix all $kN$ initial time indices. For walk $i$, let $t_i^*$ be their maximum. Condition on all prefixes up to these deterministic indices, including their endpoints. The constraints on the first $k$ additive hits are measurable there. Relative increments after these indices are independent new walks. The last $l$ time coordinates for walk $i$ range from $t_i^*$ to $T$; after translating they range from zero to $T-t_i^*$. Their conditional expected contribution is at most the $l$th moment with every relative horizon enlarged to $T$ and target equal to minus the sum of the prefix endpoints. This is at most $M_l(T)$ by \eqref{eq:originmax}. Summing over the first time indices and their hit probabilities gives
+\[
+ B^{*N}(0)\le M_k(T) M_l(T),
+\]
+which proves \eqref{eq:cut}. This is a convolution analogue of the grouped-time argument for ordinary mutual intersection local times in \cite[Lemma 4]{CM}.
+\end{proof}
+
+\begin{remark}[The parity condition]
+For a nonlazy nearest-neighbour walk the Fourier transforms of these finite-horizon functions need not be nonnegative. For example, at $T=1$, $m=3$ and $\theta=(2\pi/3,\ldots,2\pi/3)$,
+\[
+ \widehat F_3^1(\theta,\theta,\theta)
+ =1+3\phi(\theta)+3\phi(2\theta)+\phi(3\theta)=-1.
+\]
+At odd $N$ a signed Fourier transform cannot be replaced by its absolute value in the convolution-at-zero identity. The proof above does not establish the exact rate for this case. It remains valid for all $N$ when $\phi\ge0$, which includes the specified lazy laws.
+\end{remark}
+
+\section{Moment limits and bilateral time domains}
+
+By Theorem \ref{thm:scale}, all infinite-horizon moments are finite. Letting $T\uparrow\infty$ in \eqref{eq:cut} and dividing by the factorials gives $b_{k+l}\le b_kb_l$ for the sequence in \eqref{eq:kappa}. Since $b_m>0$, Fekete's lemma and \eqref{eq:sharpmom} give $\lim_m b_m^{1/m}=\inf_m b_m^{1/m}\le G_N(0)$. This limit is positive: let $p$ be the probability that the common walk returns to zero at a positive time. Then $p\in(0,1)$ by irreducibility and transience. The total occupation count $\ell(0)$ has $\PP(\ell(0)\ge j)=p^{j-1}$ for $j\ge1$ by the strong Markov property. Since $L_N(0)\ge\prod_i\ell_i(0)$,
+\[
+ \E L_N(0)^m\ge
+   (m^m p^{m-1})^N\ge(m!)^N p^{N(m-1)}.
+\]
+Thus $\kappa\ge p^N$.
+
+For completeness, we give the moment-tail implication, known in this form from the K\"onig--M\"orters moment method \cite[Lemma 2.3]{KM} and used in \cite[equation (6)]{CM}.
+
+\begin{lemma}[Moment-tail implication]\label{lem:tauberian}
+Let $V$ be nonnegative and suppose for some $0<\lambda<\infty$ and $\beta>0$,
+\[
+ \lim_{m\to\infty}\frac{1}{m}\log\frac{\E V^m}{(m!)^\beta}
+ =\log\lambda .
+\]
+Then $\lim_{u\to\infty}u^{-1/\beta}\log\PP(V\ge u)
+ =-\beta\lambda^{-1/\beta}$.
+\end{lemma}
+\begin{proof}
+Write $\rho=\lambda^{1/\beta}$ and $a_m=\E V^m$. Stirling's formula gives
+\begin{equation}\label{eq:stirling}
+ \log a_m=\beta m(\log(\rho m)-1)+o(m).
+\end{equation}
+Markov with $m=\lfloor u^{1/\beta}/\rho\rfloor$ yields the desired upper limit. For the lower bound let $\PP_m$ be the probability measure tilted by $V^m/a_m$. Fix $0<\delta<1$. For small fixed $\varepsilon\in(0,1)$, let $j=\lfloor\varepsilon m\rfloor$. The upper and lower exceptional tails under $\PP_m$ are bounded respectively by
+\[
+ \frac{a_{m+j}}{a_m((1+\delta)\rho m)^{\beta j}},
+ \qquad
+ \frac{a_{m-j}((1-\delta)\rho m)^{\beta j}}{a_m}.
+\]
+After dividing their logarithms by $\beta m$, the limits, by \eqref{eq:stirling}, are respectively
+\[
+ (1+\varepsilon)\log(1+\varepsilon)-\varepsilon
+       -\varepsilon\log(1+\delta),
+\]
+\[
+ (1-\varepsilon)\log(1-\varepsilon)+\varepsilon
+       +\varepsilon\log(1-\delta).
+\]
+Both are negative for sufficiently small $\varepsilon>0$. Hence the tilted probability of $(1-\delta)\rho m\le V^{1/\beta}\le(1+\delta)\rho m$ tends to one. Undoing the tilt on that interval,
+\begin{align*}
+ \PP\{V^{1/\beta}\ge(1-\delta)\rho m\}
+ &\ge \frac{a_m}{((1+\delta)\rho m)^{\beta m}}(1-o(1))\\
+ &=\exp\{-\beta m(1+\log(1+\delta))+o(m)\}.
+\end{align*}
+For an arbitrary large $u$ take $m=\lceil u^{1/\beta}/((1-\delta)\rho)\rceil$. Let $\delta\downarrow0$ to finish.
+\end{proof}
+
+Apply Lemma \ref{lem:tauberian} with $\beta=N$ and $\lambda=\kappa$ to obtain the exact limit for $L_N(0)$. The origin maximality of all finite-horizon moments extends by monotone convergence to infinite time, implying the same upper logarithmic limit for $L_N(x)$. For the lower limit, force the first walk along a fixed positive-probability path to $x$ and start its fresh relative walk there, leaving the other walks unchanged. The selected subsequent time tuples contribute a variable with law $L_N(0)$ independently of that path event. This supplies the matching lower limit for every fixed $x$.
+
+\begin{proof}[Bilateral part of Theorem \ref{thm:rate}]
+Work first in a symmetric time window $[-T,T]$. Let $\widetilde F_m^T$ be the joint occupation-moment function of one bilateral walk. It is globally even, finitely supported, and has nonnegative Fourier transform when $\phi\ge0$, since in each allowed time tuple its two halves have independent increments. Counting the common root twice gives a pointwise upper bound
+\[
+ \widetilde F_m^T(X)\le
+ \sum_{U\subset\{1,\ldots,m\}}
+       F_{|U|}^T(X_U)F_{m-|U|}^T(X_{U^c}),
+\]
+with $F_0^T=1$. Each summand is a tensor product on disjoint coordinates. The convolution at zero is monotone, and has the Fourier-norm representation as before. Minkowski's inequality and factorization of the Fourier norm over the two disjoint torus factors show, after dividing by $m!$ and letting $T\uparrow\infty$, that
+\[
+ \frac{(\E W_N(0)^m)^{1/N}}{m!}
+ \le\sum_{k=0}^m \frac{(\E L_N(0)^k)^{1/N}}{k!}
+             \frac{(\E L_N(0)^{m-k})^{1/N}}{(m-k)!}.
+\]
+For any $\varepsilon>0$, put $r=\kappa^{1/N}+\varepsilon$. The factorial-moment root limit gives $b_k^{1/N}\le C_\varepsilon r^k$ for all $k\ge0$ (with $b_0=1$). The right side is at most $(m+1)C_\varepsilon^2 r^m$. Since $W_N(0)\ge L_N(0)$, the root limit normalized by $(m!)^N$ for $W_N(0)$ is exactly $\kappa$. Apply Lemma \ref{lem:tauberian}. The same origin bound for moments holds for all fixed shifts of the bilateral local time, by Fourier inversion in finite windows and monotone convergence. A lower bound follows from the one-sided result at that shift. This completes the proof.
+\end{proof}
+\section{Limits at distant hits}
+
+We now prove Theorem \ref{thm:palm} for the nearest-neighbour laws specified there. The following estimates will be useful. For all $1\le k\le N$,
+\begin{equation}\label{eq:g_asym}
+ G_k(y)\sim c_k |y|^{2k-d}\quad(|y|\to\infty),
+ \qquad G_k(y)\le C_k(1+|y|)^{2k-d},
+ \qquad c_k>0.
+\end{equation}
+For $k=1$ this is the classical Green-function asymptotic (see Lawler and Limic \cite[Theorem 4.3.1]{LL}, which includes the bipartite case). For holding probability $h<1$, the Green function is $(1-h)^{-1}$ times that of the nonlazy walk, by grouping its successive holding times between jumps. The general convolution-power asymptotic follows inductively as follows. Suppose two lattice kernels have positive asymptotic constants and decay powers $\alpha-d$ and $\gamma-d$, with $\alpha,\gamma>0$ and $\alpha+\gamma<d$. For $y$ with length $R$, scale their convolution sum by $R^{d-\alpha-\gamma}$ and restrict the summation variable $w/R$ away from small $\varepsilon$-balls about zero and $y/R$, and to a bounded region of radius $B$. On such a region the scaled sums are Riemann sums for the product of the two radial power kernels, uniformly along converging directions $y/R$. The omitted parts near zero and $y/R$ are bounded by constants times $\varepsilon^\alpha$ and $\varepsilon^\gamma$, by summing the respective polynomial orders in balls. The part $|w|>BR$ is bounded by a constant times $B^{\alpha+\gamma-d}$ for $B>2$. The limiting integral is independent of direction by rotational invariance, finite and positive. Let $\varepsilon\downarrow0$ and $B\uparrow\infty$ to conclude the convolution asymptotic. Apply this successively with $\alpha=2(k-1)$ and $\gamma=2$. This also gives the uniform global upper bounds, enlarging their constants for finitely many small sites. In particular,
+\begin{equation}\label{eq:ratio}
+ G_N(y-v)/G_N(y)\longrightarrow 1 \quad\text{for each fixed }v.
+\end{equation}
+
+For any site $x$, the law $Q_x$ on paths and a marked tuple $t\in\N_0^N$ is defined by
+\begin{equation}\label{eq:mark}
+ Q_x(dS,t)=\frac{\ind\{\sum_i S_i(t_i)=x\}}{G_N(x)}\PP(dS).
+\end{equation}
+It is a probability measure because $\E L_N(x)=G_N(x)$ and $G_N(x)>0$. For each fixed $R$, the chance under $Q_x$ that some mark coordinate $t_i<R$ tends to zero. Indeed each such contribution to the numerator of \eqref{eq:mark} is bounded by
+$(\sum_{s<R}p_s)*G_{N-1}(x)$, where $p_s$ is the common $s$-step kernel. The truncated sum has finite support, so for $N\ge2$, \eqref{eq:g_asym} and the positive asymptotic for $G_N$ give a ratio $O_R(|x|^{-2})$. For $N=1$ the numerator has finite support.
+
+For marks with all $t_i\ge R$, consider the window of increments of each walk from $t_i-R$ to $t_i+R$. Fix an entire vector of increments in these windows, and let $v$ be the sum of all fixed increments in their first $R$ steps. Summing the unconditioned prefixes over $t_i\ge R$ shows that its weighted probability under $Q_x$ with these marks is exactly its fresh-product probability times
+\[
+ G_N(x-v)/G_N(x).
+\]
+Here the fixed trailing $R$ increments on each walk are independent of the hit. By \eqref{eq:ratio}, this probability converges to the fresh-product probability. Because there are finitely many vectors of increments, and early marks are negligible, the joint relative positions in the windows around the mark converge in total variation to those of independent bilateral walks $(Y_i(s))_{-R\le s\le R}$ rooted at zero. For the negative-time half the increments are read backwards and negated, which preserves the law by symmetry.
+
+We must also control hits outside this window. For a fixed displacement $b$ and $x$ large, define
+\[
+ D_{x,b,R}=\sum_{\substack{s\in\N_0^N\\ \max_i|s_i-t_i|>R}}
+             \ind\{\textstyle\sum_i S_i(s_i)=x+b\}
+\]
+under $Q_x$. We claim
+\begin{equation}\label{eq:tight}
+ \lim_{R\to\infty}\limsup_{|x|\to\infty}\E_{Q_x}D_{x,b,R}=0.
+\end{equation}
+To prove it, group the ordered pair $(t,s)$ by the set $I$ of coordinates where $t_i\ge s_i$ (ties may be counted in both orientations for an upper bound). Put $r=|I|$, and set $a_i=\min(t_i,s_i)$. In each walk, after the common prefix of length $a_i$, only one of the two hit tuples has a further increment segment of positive length. By independence of the increments and then summation over prefixes and segment lengths, the contribution to the double-hit numerator in $\E_{Q_x}D_{x,b,R}$ is bounded by
+\begin{align}
+ \sum_{w\in\Z^d}G_N(x-w)
+  \big[ G_{r,>R}(w)G_{N-r}(w+b)
+       +G_r(w)G_{N-r,>R}(w+b)\big].
+ \label{eq:tight_bound}
+\end{align}
+Here $G_{k,>R}(w)=\sum_{u_1,\ldots,u_k\ge0,\ \sum_j u_j>R}p_{\sum_j u_j}(w)$ for $k\ge1$ and $G_{0,>R}=0$. In this expression $w$ is the sum of the extra increments for the marked tuple, and $w+b$ must be the sum for the second tuple. A segment length greater than $R$ implies that the total length in its group exceeds $R$, justifying the truncated factor. This includes $r=0,N$ with $G_0=\delta_0$. There are at most $2^N$ terms of form \eqref{eq:tight_bound}.
+
+For fixed $r,b$, denote the bracket in \eqref{eq:tight_bound} by $H_R(w)$. By \eqref{eq:g_asym} (and the compactly supported delta factors at the endpoints),
+\[
+ 0\le H_R(w)\le C_b(1+|w|)^{2N-2d},\qquad
+ H_R(w)\longrightarrow0\quad(R\to\infty).
+\]
+The limiting statement follows from finiteness of $G_k(w)$ for $k\le N$. For any function $H$ bounded by this summable envelope,
+\begin{equation}\label{eq:conv_lim}
+ \frac{\sum_w G_N(x-w)H(w)}{G_N(x)}
+ \longrightarrow\sum_w H(w)\qquad (|x|\to\infty).
+\end{equation}
+Indeed, over $|w|\le|x|/2$ the ratio of Green functions is uniformly bounded, and converges pointwise to one by \eqref{eq:ratio}; dominated convergence applies. On $|w|>|x|/2$, write $L=|x|$ and first restrict to $|x-w|\le2L$. The unnormalized sum there is bounded by a constant times $L^{2N-2d}L^{2N}$, since $\sum_{|v|\le2L}G_N(v)=O(L^{2N})$. For the remaining $|x-w|>2L$ one has $|w|\ge|x-w|/2$, and the unnormalized sum is $O(L^{4N-2d})$ by the summed power bound. Both quantities divided by $G_N(x)$ are $O(L^{2N-d})$, tending to zero. This proves \eqref{eq:conv_lim}. Applying it for each fixed $R$ to $H_R$ and then dominated convergence as $R\to\infty$ proves \eqref{eq:tight}.
+
+Now take a mark at $x=z+a$, $a\in A$. The preceding window convergence gives total variation convergence of the window count of hits in $z+A$ to the analogous bilateral count in $A-a$, for each fixed $R$. The difference between the full count $X_z$ and the window count is nonzero with probability at most $\sum_{b\in A}\E_{Q_{z+a}}D_{z+a,b-a,R}$, which is negligible in the iterated limit by \eqref{eq:tight}. The bilateral window count increases to $W_a$, which is finite almost surely by Theorem \ref{thm:scale} and is at least one because it includes the marked zero tuple. Consequently
+\[
+ \mathcal L_{Q_{z+a}}(X_z)\ \longrightarrow\ \mathcal L(W_a)
+ \quad\text{in total variation}.
+\]
+To remove the mark, the exact identity for bounded test functions $\psi$ is
+\[
+ \frac{\E[\psi(X_z)\ind\{X_z>0\}]}{\sum_{a\in A}G_N(z+a)}
+ =\sum_{a\in A}\frac{G_N(z+a)}{\sum_{b\in A}G_N(z+b)}
+              \E_{Q_{z+a}}\!\left[\frac{\psi(X_z)}{X_z}\right].
+\]
+Each marked measure has $X_z\ge1$. By \eqref{eq:ratio}, all the mixture weights converge to $1/|A|$, and each reciprocal-weighted measure converges in total variation because its multiplier $1/j$ is bounded by one on positive integers. Normalizing by the converging positive total mass gives precisely \eqref{eq:cluster}.
+
+Finally \eqref{eq:scale} and its bilateral finite-set version imply
+$\PP(W_a\ge u)\le C e^{-cu^{1/N}}$ and
+$\PP(W_a\ge u)\ge c_1e^{-C_1u^{1/N}}$.
+The upper bound for the tilted law is immediate; for a lower bound choose one $a$ and a fixed $B>1$ with $c B^{1/N}>C_1$. For large $u$,
+\[
+ \E\big[\ind\{W_a\ge u\}/W_a\big]\ge
+ \frac{\PP(u\le W_a\le Bu)}{Bu}
+ \ge\frac{c_1}{2Bu}e^{-C_1u^{1/N}}.
+\]
+This proves the sharp order for $C_A$. For a singleton, $W_a=W_N(0)$ has logarithmic rate \eqref{eq:rate} in the stated parity/Fourier setting. For any fixed $B>1$ the tail beyond $Bu$ is then exponentially smaller, at speed $u^{1/N}$, than the tail at $u$. The same sandwich by the reciprocal weights shows that the logarithmic rate does not change under the tilt. This proves \eqref{eq:palmrate} and completes Theorem \ref{thm:palm}.
+
+\section*{AI-use declaration}
+Generative AI was used extensively in exploring the mathematical approach, checking the moment and Fourier arguments, developing the marked-hit proof and preparing and revising the manuscript. The proofs are presented in full for mathematical scrutiny; no formal certification in a proof assistant or external referee verification is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{AOSS}
+A. Asselah, I. Okada, B. Schapira and P. Sousi,
+\emph{Branching random walks and Minkowski sum of random walks},
+Probab. Theory Related Fields \textbf{191} (2025), 1289--1322.
+\href{https://doi.org/10.1007/s00440-024-01352-7}{DOI: 10.1007/s00440-024-01352-7};
+preprint \href{https://arxiv.org/abs/2308.12948}{arXiv:2308.12948}.
+
+\bibitem{Chen}
+X. Chen, \emph{Moderate deviations and laws of the iterated logarithm
+for the local times of additive L\'evy processes and additive random walks},
+Ann. Probab. \textbf{35} (2007), 954--1006.
+\href{https://doi.org/10.1214/009117906000000520}{DOI: 10.1214/009117906000000520}.
+
+\bibitem{CM}
+X. Chen and P. M\"orters,
+\emph{Upper tails for intersection local times of random walks in supercritical dimensions},
+J. Lond. Math. Soc. (2) \textbf{79} (2009), 186--210.
+\href{https://doi.org/10.1112/jlms/jdn074}{DOI: 10.1112/jlms/jdn074}.
+
+\bibitem{KMSS}
+K. M. Khanin, A. E. Mazel, S. B. Shlosman and Ya. G. Sinai,
+\emph{Loop condensation effects in the behavior of random walks},
+in The Dynkin Festschrift, Progr. Probab. \textbf{34}, Birkh\"auser, Boston, 1994, pp. 167--184.
+
+\bibitem{KM}
+W. K\"onig and P. M\"orters,
+\emph{Brownian intersection local times: upper tail asymptotics and thick points},
+Ann. Probab. \textbf{30} (2002), 1605--1656.
+
+\bibitem{LL}
+G. F. Lawler and V. Limic,
+\emph{Random Walk: A Modern Introduction},
+Cambridge Studies in Advanced Mathematics \textbf{123},
+Cambridge University Press, Cambridge, 2010.
+\href{https://math.uchicago.edu/~lawler/srwbook10.pdf}{Author's copy}.
+\end{thebibliography}
+\end{document}
+

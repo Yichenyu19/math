@@ -4,7 +4,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 
 本目录收录已在 Zenodo 公开、并同步至本仓库的数学预印本。每行链接到对应版本、论文及材料。它们尚未经过期刊同行评审；准确结论、证明依赖及 AI 使用说明请参阅各论文。论文数不等于已解决猜想数。
 
-**242 independent publication records / 242 条独立发表记录** (2026-12-30).
+**248 independent publication records / 248 条独立发表记录** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -124,21 +124,27 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0186 | The sharp order of the critical density of planar activated random walk at small sleep rate | [10.5281/zenodo.25742023](https://doi.org/10.5281/zenodo.25742023) | [Paper and sources](2026-12-29/J0186/README.md) |
 | J0187 | Stationary reversibility and absence of periodic orbits for degenerate finite-range dynamics in dimensions one and two | [10.5281/zenodo.25777700](https://doi.org/10.5281/zenodo.25777700) | [Paper and sources](2026-12-29/J0187/README.md) |
 | J0188 | The optimal order of Koldobsky's discrete slicing constant | [10.5281/zenodo.25737694](https://doi.org/10.5281/zenodo.25737694) | [Paper and sources](2026-12-29/J0188/README.md) |
+| J0197 | Busemann–Hausdorff volume collapse in every fixed Finsler flow class | [10.5281/zenodo.25778535](https://doi.org/10.5281/zenodo.25778535) | [Paper and sources](2026-12-29/J0197/README.md) |
 | J0198 | Nonpolygonal clusters of diagonal Padé poles near multiple poles | [10.5281/zenodo.25777812](https://doi.org/10.5281/zenodo.25777812) | [Paper and sources](2026-12-29/J0198/README.md) |
 | J0199A | The ordered edge marginals of perfect matchings in sparse random regular graphs | [10.5281/zenodo.25777820](https://doi.org/10.5281/zenodo.25777820) | [Paper and sources](2026-12-29/J0199A/README.md) |
 | J0199B | Extreme and nearly uniform perfect-matching edge marginals in sparse bipartite expanders | [10.5281/zenodo.25777827](https://doi.org/10.5281/zenodo.25777827) | [Paper and sources](2026-12-29/J0199B/README.md) |
 | J0204 | Sharp commute-time bounds under unnormalized edge isoperimetry in regular graphs | [10.5281/zenodo.25778105](https://doi.org/10.5281/zenodo.25778105) | [Paper and sources](2026-12-29/J0204/README.md) |
 | J0206 | Attainment and nonattainment of the integral plank covering number | [10.5281/zenodo.25777832](https://doi.org/10.5281/zenodo.25777832) | [Paper and sources](2026-12-29/J0206/README.md) |
 | J0207 | Vertex splitting and fractional planks: counterexamples in every dimension at least three | [10.5281/zenodo.25740685](https://doi.org/10.5281/zenodo.25740685) | [Paper and sources](2026-12-29/J0207/README.md) |
+| J0211 | Almost square-root polar volume growth under every Steiner symmetrization | [10.5281/zenodo.25778540](https://doi.org/10.5281/zenodo.25778540) | [Paper and sources](2026-12-29/J0211/README.md) |
 | J0213 | A complemented l1 obstruction to projectivity of free Banach lattices and the separable Schur question | [10.5281/zenodo.25778045](https://doi.org/10.5281/zenodo.25778045) | [Paper and sources](2026-12-29/J0213/README.md) |
+| J0214 | Distant hitting asymptotics for sums of invariant branching random walks | [10.5281/zenodo.25778498](https://doi.org/10.5281/zenodo.25778498) | [Paper and sources](2026-12-29/J0214/README.md) |
+| J0215 | Stretched-exponential tails and factorial-moment limits for transient additive random walks | [10.5281/zenodo.25778514](https://doi.org/10.5281/zenodo.25778514) | [Paper and sources](2026-12-29/J0215/README.md) |
 | J0217 | Projective Finsler rigidity on compact higher-rank symmetric spaces | [10.5281/zenodo.25777848](https://doi.org/10.5281/zenodo.25777848) | [Paper and sources](2026-12-29/J0217/README.md) |
 | J0219 | Discrimination of abelian groups: an endomorphism criterion and the failure of Ulm–Szmielew invariants | [10.5281/zenodo.25777866](https://doi.org/10.5281/zenodo.25777866) | [Paper and sources](2026-12-29/J0219/README.md) |
 | J0221 | Spanning-tree local limits do not transfer between locally equivalent regular expanders | [10.5281/zenodo.25777873](https://doi.org/10.5281/zenodo.25777873) | [Paper and sources](2026-12-29/J0221/README.md) |
 | J0222 | Approximate versus exact measurable colouring of expanding graphings | [10.5281/zenodo.25777947](https://doi.org/10.5281/zenodo.25777947) | [Paper and sources](2026-12-29/J0222/README.md) |
 | J0225 | Nonquadratic locally polynomially integrable hypersurfaces | [10.5281/zenodo.25777960](https://doi.org/10.5281/zenodo.25777960) | [Paper and sources](2026-12-29/J0225/README.md) |
+| J0226 | Stabilization of the covering-to-intersection ratio of matroid tuples | [10.5281/zenodo.25778523](https://doi.org/10.5281/zenodo.25778523) | [Paper and sources](2026-12-29/J0226/README.md) |
 | J0227 | Failure of the exact neighborhood waist for scalar maps and compact radial measures | [10.5281/zenodo.25740902](https://doi.org/10.5281/zenodo.25740902) | [Paper and sources](2026-12-29/J0227/README.md) |
 | J0228 | The least one-dimensional waist of an isotropic convex body | [10.5281/zenodo.25777989](https://doi.org/10.5281/zenodo.25777989) | [Paper and sources](2026-12-29/J0228/README.md) |
 | J0230 | Nonendogeny of max-type recursive tree processes under a positive shift | [10.5281/zenodo.25740829](https://doi.org/10.5281/zenodo.25740829) | [Paper and sources](2026-12-29/J0230/README.md) |
+| J0237 | Unique giant components need not have concentrated hitting times: a counterexample and an averaged variance bound | [10.5281/zenodo.25778548](https://doi.org/10.5281/zenodo.25778548) | [Paper and sources](2026-12-29/J0237/README.md) |
 | J0265 | The false-center theorem over the complex and quaternionic numbers | [10.5281/zenodo.25740693](https://doi.org/10.5281/zenodo.25740693) | [Paper and sources](2026-12-29/J0265/README.md) |
 | J0267 | A sharp fixed-volume inequality for the c-affine surface area of ball-bodies | [10.5281/zenodo.25740497](https://doi.org/10.5281/zenodo.25740497) | [Paper and sources](2026-12-29/J0267/README.md) |
 | J0269 | A counterexample to the whole-sphere fixed-first-eigenvalue Payne-Polya-Weinberger conjecture | [10.5281/zenodo.25740555](https://doi.org/10.5281/zenodo.25740555) | [Paper and sources](2026-12-29/J0269/README.md) |
