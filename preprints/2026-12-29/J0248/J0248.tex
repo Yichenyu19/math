@@ -1,0 +1,385 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,pdftitle={The common limit of online random-weight spanning tree costs},pdfauthor={Zhen Wang}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Pmod}{\mathrm P}
+\newcommand{\Bmod}{\mathrm B}
+\newcommand{\pos}[1]{[#1]_+}
+\title[Online random-weight spanning tree costs]{The common limit of online random-weight spanning tree costs}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60C05, 60G55, 05C80, 49L20, 90C40}
+\keywords{Online minimum spanning tree, random weights, Poisson arrivals, stochastic control, fluid limit}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Aldous, Angel and Berestycki asked in 2008 whether the optimal expected cost of an online spanning tree of the randomly weighted complete graph converges, and whether the random-order and Poisson arrival models have the same limiting cost. We establish both convergence and equality of the limits, and characterize their common value by finite-dimensional deterministic control problems with certified errors tending to zero. The proof truncates both price and component size, derives a uniform controlled fluid limit, and completes arbitrary cheap-offer forests at a cost bounded in terms of their remaining component count. The resulting value characterization gives a finite procedure for approximation to any prescribed accuracy. We further establish the certified analytic bounds $16/9\le C\le31/16$, uniform convergence for initial component profiles, and a cylinder-test viscosity equation for the limiting Bellman value retaining the mass in large components. No closed elementary expression or numerical evaluation of the exact limit is asserted.
+\end{abstract}
+\maketitle
+
+\section{Models and main results}
+Let $K_n$ be the complete graph on $n\ge2$ labelled vertices. An online algorithm accepts or rejects each arriving edge irrevocably, with the final accepted edges required to form a spanning tree almost surely. Since prices are nonnegative, we may require every accepted edge to join distinct current components. More generally, start from a deterministic partition $\Pi$ with components already connected at no additional cost, and require the accepted edges to connect these components as a tree. Denote the infimal expected additional cost by $C_n^m(\Pi)$ in either of the following models.
+\begin{itemize}
+\item In the Poisson model ($m=\Pmod$), for each unordered vertex pair, independently, a Poisson point process on $[0,1]\times[0,\infty)$ with intensity $dt\,dw$ gives offers of that edge at time $t$ with price $w$. This is equivalent by independent marking to the original model in \cite{aab}.
+\item In the combinatorial model ($m=\Bmod$), every edge is offered once in uniform random order, with independent uniform $[0,1]$ price. Equivalently, assign independent uniform times $T_e$ and prices $W_e$ to each edge and offer edges chronologically.
+\end{itemize}
+The chronological and sequence-only formulations have identical values: the ordered numerical times are independent of the ordered edge identities and prices. A randomized sequence-only algorithm can simulate these times and reveal them one at a time to a chronological policy. Conditioning on its independent seed cannot improve the infimum, since a feasible randomized policy is feasible for almost every seed. The Poisson history is the natural marked-point-process filtration, with price-bounded regions locally finite; policies may use all past observations.
+
+For the singleton partition let $C_n^m=C_n^m(\Pi)$. In their June 2008 draft Aldous, Angel and Berestycki \cite{aab} obtained a finite Poisson partition recursion, a uniform upper bound $4$ in the Poisson model, a lower bound about $1.368$ in both models, and numerical indications of a limit near $1.9$. They conjectured convergence and related the prospective limit to an infinite-simplex equation. Aldous's open problem page \cite{problem}, posted in 2018, asks for convergence and determination of the constant. The comparison between the models is also left incomplete in \cite[Section 4]{aab}. Subsequently Frieze and Pegden \cite[Theorem 1.6 and Section 7.1.1]{fp} studied the same random-order purchasing problem and obtained an upper bound below $2.31$ by giant-component attachment; their stated lower bound $1.38$ credits \cite{aab}. Their correction \cite{fp-corr} withdraws certain adversarial-order bounds, leaving the random-order results unchanged.
+
+\begin{theorem}\label{thm:main}
+There exists a common limit $C$ such that
+\[
+ \lim_{n\to\infty}C_n^\Pmod
+ =\lim_{n\to\infty}C_n^\Bmod=C,\qquad
+ \frac{16}{9}\le C\le\frac{31}{16}.
+\]
+There is an explicit sequence of finite-dimensional controlled ODE values $V_j$ for integers $j\ge2$, defined below, such that
+\begin{equation}\label{eq:interval}
+ \frac{V_j}{1+1/j}\le C\le\frac{V_j}{1-1/j}+\frac1j .
+\end{equation}
+The interval widths are $O(1/j)$, and each $V_j$ admits a finite rational approximation procedure with certified error of any prescribed positive rational size. Thus the characterization determines $C$ as a computable real.
+\end{theorem}
+We discard high prices and large--large mergers in a relaxed finite-dimensional model, take an optimal-control limit, and recover full spanning trees via a uniform completion estimate. Giant attachment and a feasibility fallback already appear in \cite[Section 4]{aab} and \cite[Sections 4 and 7]{fp}; here we quantify completion for arbitrary cheap-offer histories and combine this with a lower-bound truncation covering arbitrary adaptive policies.
+
+We also resolve the initial-profile convergence claim of \cite[Section 2.3, p.~7]{aab}. Write
+\[
+ y_i(\Pi)=\frac{i}{n}\#\{A\in\Pi:|A|=i\},\qquad
+ \D_\infty=\{y_i\ge0:\ \sum_{i\ge1}y_i\le1\}
+\]
+with the product topology.
+\begin{theorem}\label{thm:profiles}
+There is a continuous function $G:\D_\infty\to[0,4]$ such that, for every sequence of deterministic initial partitions with $y_i(\Pi_n)\to y_i$ for each fixed $i$,
+\[
+ C_n^\Pmod(\Pi_n),\ C_n^\Bmod(\Pi_n)\longrightarrow G(y).
+\]
+Moreover $\sup_{\Pi}|C_n^m(\Pi)-G(y(\Pi))|\to0$ for both models, and $G$ is uniformly approximable by the finite-dimensional cylinder values of \eqref{eq:interval}. In particular $C=G(1,0,0,\ldots)$.
+\end{theorem}
+The combinatorial model here starts with fresh independent offers, not an arbitrary partition obtained from a depleted edge history. Section~\ref{sec:bellman} gives a cylinder-test Bellman equation. We do not assert classical differentiability or uniqueness of the infinite-dimensional PDE proposed in \cite{aab}, nor a limiting distribution of individual selected prices.
+
+\section{Truncated values and deterministic control}\label{sec:fluid}
+Scale price by $z=nw$, so an accepted price $z$ costs $z/n$. Fix an integer $M\ge1$, cap $K>0$, penalty $\lambda\ge0$ and horizon $b\in(0,1]$. Components of size at most $M$ are called small. The relaxed problem accepts offers only with $z\le K$ joining distinct components, at least one small. There is no requirement to finish, but the objective includes a terminal penalty of $\lambda/n$ per small component. Write $V_n^m(M,K,\lambda;b;\Pi)$ for the minimal expected relaxed objective over policies using all available past information.
+
+Set $x_i=n^{-1}\#\{\text{size-}i\text{ components}\}$ for $1\le i\le M$, and
+\[
+ \D_M=\{x_i\ge0:\ \sum_{i=1}^M i x_i\le1\},\qquad
+ m_*(x)=1-\sum_{i=1}^M i x_i .
+\]
+For relevant types $ij$ ($1\le i\le j\le M$) and $i*$ (small--large), define rates and integer jump vectors
+\begin{align*}
+ r_{ij}(x)&=ijx_ix_j\ (i<j),&
+ r_{ii}(x)&=i^2x_i^2/2,&
+ r_{i*}(x)&=i x_i m_*(x),\\
+ \xi_{ij}&=-e_i-e_j+\mathbf1_{\{i+j\le M\}}e_{i+j},&&
+ \xi_{i*}=-e_i .
+\end{align*}
+The last term in $\xi_{ij}$ is omitted when $i+j>M$. The real state jumps by $\xi_l/n$ at a type-$l$ merger. Given $x^0\in\D_M$ and measurable controls $\alpha_l(t)\in[0,K]$, define
+\begin{align}
+ \dot x(t)&=\sum_l r_l(x(t))\xi_l\alpha_l(t),\quad x(0)=x^0,\label{eq:ode}\\
+ J_b(\alpha;x^0)&=\int_0^b\sum_l r_l(x(t))\frac{\alpha_l(t)^2}{2}\,dt
+                   +\lambda\sum_{i=1}^M x_i(b),\label{eq:objective}
+\end{align}
+and $V(M,K,\lambda;b;x^0)=\inf_\alpha J_b(\alpha;x^0)$. The polynomial vector field is uniformly bounded and Lipschitz on the compact domain. Each coordinate loss has a factor $x_i$ and total small mass has nonpositive drift. These facts also follow by sufficiently small positivity-preserving Euler steps. Thus the domain is invariant and the ODE has a unique absolutely continuous solution for each bounded measurable control.
+
+\begin{lemma}\label{lem:fluid}
+For fixed $M,K,\lambda,b$, if $x^n(0)\to x^0$ for deterministic initial partitions $\Pi_n$, then
+\[
+ V_n^m(M,K,\lambda;b;\Pi_n)
+        \longrightarrow V(M,K,\lambda;b;x^0)\quad(m=\Pmod,\Bmod).
+\]
+For each deterministic measurable control $\alpha$, the threshold policy accepting a relevant offer of type $l$ exactly when $z\le\alpha_l(t)$ has expected objective converging to $J_b(\alpha;x^0)$ and state converging uniformly in probability to \eqref{eq:ode}.
+\end{lemma}
+\begin{proof}
+\emph{Poisson model.}
+Conditional on the labelled partition, type-$l$ scaled-price offers in $dz$ have intensity $(n r_l(x^n(t-))+O_M(1))\,dz$. Indeed distinct-size and small--large types are products of vertex counts divided by $n$, while equal-size types have intensity $n i^2(x_i^n)^2/2-i^2x_i^n/2$. For any predictable policy let $u_l(t,z)\in[0,1]$ average its acceptance probabilities over eligible labelled pairs of type $l$, taking zero if there are none. Such averages follow from the marked point process compensator applied to the price- and endpoint-dependent acceptance function. Put $\alpha_l(t)=\int_0^K u_l(t,z)\,dz$. The normalized count drift is $\sum_l(r_l(x^n)+O_M(1/n))\alpha_l\xi_l$; the mean price compensator has rate $\sum_l(r_l(x^n)+O_M(1/n))\int_0^K z u_l(t,z)\,dz$. For any $u:[0,K]\to[0,1]$ with $\int u=\alpha$,
+\begin{equation}\label{eq:rearrange}
+ \int_0^K z u(z)\,dz\ge\alpha^2/2,
+\end{equation}
+by integrating $(z-\alpha)(u(z)-\mathbf1_{\{z\le\alpha\}})\ge0$.
+
+The centered count martingale $\mathcal M^n$ has $\E\sup_{t\le b}\|\mathcal M^n(t)\|^2=O_{M,K}(n^{-1})$ by bounded jumps $O_M(n^{-1})$, rate $O_K(n)$, and the square-integrable martingale maximal inequality. Along each realized path of the random control $\alpha$, solve \eqref{eq:ode} with that same measurable control. Gronwall bounds the supremum difference from the actual process by
+\[
+ C_{M,K}\big(\|x^n(0)-x^0\|+n^{-1}+\sup_{t\le b}\|\mathcal M^n(t)\|\big).
+\]
+This pathwise comparison requires no independence of the control. The Lipschitz cost bounds and \eqref{eq:rearrange} imply expected objective at least $\E J_b(\alpha;x^0)-o(1)\ge V-o(1)$ uniformly over the policies. Conversely deterministic threshold policies attain equality in \eqref{eq:rearrange}, giving convergence of objectives and states. Taking infima proves the Poisson result.
+
+\emph{Combinatorial model, away from time one.}
+Expose all past arrival identities, times and prices in the mathematical filtration, even if a policy intentionally ignores some. Conditional on the past at $t<1$, every still-unseen pair has independent uniform arrival on $(t,1)$ and independent uniform price. Its scaled-price hazard is $dz/[n(1-t)]$ for $z\le K$, $n\ge K$. For disjoint vertex sets $A,B$, let $N_t(A,B)$ count unseen crossing pairs. With probability tending to one,
+\begin{equation}\label{eq:uniform-cut}
+ |N_t(A,B)-(1-t)|A||B||\le3 n^{7/4}
+\end{equation}
+simultaneously for all disjoint $A,B$ and all $t\in[0,1]$, with the analogous within-set estimate using $\binom{|A|}{2}$. For fixed sets and time use Hoeffding on independent Bernoulli indicators: deviation $n^{7/4}$ has probability at most $2e^{-c n^{3/2}}$. Union over at most $3^n$ disjoint pairs, $2^n$ single sets, and a mesh of width $n^{-2}$; monotonicity and expectation slope at most $n^2$ extend the estimate to all times. The exceptional probability is $O(e^{-c'n^{3/2}})$.
+
+For $t\le1-\varepsilon$ with fixed $\varepsilon>0$, apply \eqref{eq:uniform-cut} to the sets of vertices in components of a specified size or all large components. For equal types subtract ignored intra-component pairs, at most $nM/2$. On the good event every type offer rate is $(n r_l(x^n)+O_{M,\varepsilon}(n^{3/4}))\,dz$, uniformly for adaptive partitions. On the exceptional event rates divided by $n$ are still bounded by constants depending on $\varepsilon$. Expected integrated normalized rate error is therefore $o(1)$ uniformly in policies. With averages over eligible unseen pairs, the same drift, martingale ($O_{M,K,\varepsilon}(n^{-1})$ maximal squared bound) and cost comparison, using \eqref{eq:rearrange}, prove the result for $b\le1-\varepsilon$.
+
+\emph{Terminal window.}
+In either model the unconditional expected number of all offers with $z\le K$ during $[1-\varepsilon,1]$ is at most $K\varepsilon n/2$. Stopping a relaxed policy at $1-\varepsilon$ changes its expected objective by at most $(K+2\lambda)K\varepsilon/2$, since a purchase costs at most $K/n$ and changes the small count by at most two. Its expected count-state variation obeys a similar bound. The deterministic ODE has bounded drift and cost and obeys corresponding estimates. Let $\varepsilon\downarrow0$ after $n\to\infty$ to prove the lemma at $b=1$.
+\end{proof}
+
+\section{Truncation lower bound}
+Simulate any admissible full policy virtually on the actual offers, starting both the real relaxed forest and virtual forest at the same initial partition. Omit any virtual purchase with $z>K$. Otherwise keep it unless both real endpoint components are large. This is online; the real forest refines the virtual partition, so any virtual purchase joins distinct real components. Its cost is at most the virtual total price $W$.
+
+At the end, contract the real components in the virtual spanning tree (including initial connections). Every edge of the resulting tree is an omitted purchase. A cheap omitted edge was skipped when its real endpoint components were both large, so neither endpoint lies in a final small component. Unless there is only one final component, every final small component has an incident omitted edge, necessarily expensive. Each expensive omitted edge accounts for at most two small components, and there are at most $nW/K$ expensive edges. Thus the terminal penalty is at most $2\lambda W/K+\lambda/n$. Taking near-minimizing full policies in either model yields
+\begin{equation}\label{eq:lower}
+ V_n^m(M,K,\lambda;1;\Pi)
+ \le (1+2\lambda/K) C_n^m(\Pi)+\lambda/n .
+\end{equation}
+This comparison allows arbitrary adaptive full algorithms and requires no rescaling of their information.
+
+\section{Uniform online completion}\label{sec:completion}
+Set $B=512$. We need estimates that apply to arbitrary initial partitions and suitably censored combinatorial histories.
+\begin{lemma}\label{lem:poissoncomplete}
+In the Poisson model, from a partition of $b$ components with remaining duration $\delta>0$, one can finish almost surely at expected additional cost at most $4(b-1)/(\delta n)$.
+\end{lemma}
+\begin{proof}
+By time--price scaling suffice to prove for unit duration. This is the bound of \cite[Corollary 4 and its proof]{aab} for every initial partition. For completeness use a common threshold $4/[n(1-t)]$ on all intercomponent offers. With $b_t$ components there are at least $n(b_t-1)/2$ intercomponent vertex pairs: the sum of squared sizes is maximized by one component of size $n-b_t+1$ and the others singletons. For $g(t)=\E(b_t-1)$ we get $g'(t)\le-2g(t)/(1-t)$, hence $g(t)\le(b-1)(1-t)^2$, implying almost-sure completion. The expected running cost rate is $-2g'(t)/[n(1-t)]$ because the mean accepted threshold price is half the threshold. Integration by parts yields
+\[
+ \frac2n\left(g(0)-\frac{g(t)}{1-t}
+                 +\int_0^t\frac{g(s)}{(1-s)^2}\,ds\right)
+ \le\frac{4(b-1)}n .
+\]
+Monotone convergence of the cost at $t\uparrow1$ and time rescaling prove the claim.
+\end{proof}
+
+\begin{lemma}\label{lem:bincomplete}
+In the combinatorial model let $a=1-\delta$, $0<\delta\le1$ fixed. Suppose the main policy on $[0,a]$ uses only the identities, times and prices of offers with $w\le K'/n$, for fixed $K'\ge0$, ignoring other offers in its main decisions. Starting from its current forest with $b$ (possibly random) components, it can be completed so that the expected full cost is at most its expected initial main cost plus
+\begin{equation}\label{eq:compB}
+ B\E b/(\delta n)+o(1).
+\end{equation}
+The full algorithm is feasible almost surely, and the error is uniform in such main policies and deterministic initial partitions for fixed $K',\delta$.
+\end{lemma}
+\begin{proof}
+We use the giant-component idea and feasibility repair of \cite[Section 4.3]{aab}, related also to \cite[Section 7.1.1]{fp}, with explicit cheap-history conditioning. Set $L=128$ and $t_0=a+\delta/2$. During $[a,t_0]$ accept all offers with price at most $L/(\delta n)$ joining distinct components. This part costs at most $Lb/(\delta n)$. Record all offers below the deterministic caps in both phases regardless of whether accepted. Conditional on this cheap history at $a$, all pairs not yet cheap-seen are independent, each with its original $(T_e,W_e)$ distribution conditioned only on absence of earlier cheap exposure. This holds because the conditioning observations are separate deterministic censoring events per pair; adaptive decisions measurable from these observations add no constraints. We do not condition on expensive rejected identities.
+
+For each such pair the conditional probability of a qualifying offer in $[a,t_0]$ is $[L/(2n)]/[1-aK'/n]\ge L/(2n)$ for large $n$. The number of cheap-seen edges at $a$ is binomial with mean $O_{K'}(n)$, exceeding $n^2/32$ only with superexponentially small probability by the binomial bound $(e\mu/k)^k$ for $k>\mu$. On the complementary event every cut with size in $[n/4,3n/4]$ has at least $n^2/8$ crossing pairs not cheap-seen. Conditional independence and a union bound over at most $2^n$ such cuts give failure probability at most $2^ne^{-Ln/16}$ for any cut lacking a cheap crossing offer in this half. The forest at $t_0$ coarsens the components of the whole graph of such offers, since an unaccepted cheap edge already joins vertices in the same component. A partition with no component larger than $n/2$ has a union of components of size in $[n/4,3n/4]$ (take a medium component or accumulate smaller ones). Hence except with exponentially small probability there is a giant $G$ of size greater than $n/2$ at $t_0$.
+
+By $t_0$ every vertex has fewer than $n/4$ incident cheap-seen edges, except with superexponentially small probability: each vertex's count is a sum of independent Bernoulli indicators with probability $q=aK'/n+L/(2n)=O(n^{-1})$, so apply the binomial bound and union over vertices. On the good cheap history choose a representative $v_u$ for each remaining component $u$ outside $G$. Each has at least $n/4$ pairs to the original giant not yet cheap-seen, and different representatives have disjoint pair sets. Conditional on the cheap history these pair variables remain independent with density on $t>t_0$, $w\in[0,1]$ equal to $1/(1-q)\ge1$.
+
+Until $t_c=1-L/n$ accept for each component only the first eligible offer from its representative to the original giant with price at most
+\[
+ \gamma(t)=L/[n(1-t)],\quad t_0<t\le t_c.
+\]
+For large $n$, $t_c>t_0$ and $\gamma(t)\le1$. Do not accept other mergers in this phase. Each original outer component is attached at its first eligible representative offer. Conditional on the cheap history, the probability of no eligible offer by $s\in[t_0,t_c]$ is bounded by
+\begin{equation}\label{eq:rep-tail}
+ \left((1-s)/(1-t_0)\right)^{L/4}
+\end{equation}
+because each of at least $n/4$ independent pairs has eligible-offer probability at least $(L/n)\log[(1-t_0)/(1-s)]$; apply $1-p\le e^{-p}$. Failure at $t_c$ is $O_\delta(n^{-L/4})$ per representative. If $T_u$ denotes the first eligible time ($\infty$ if none), the conditional expected attachment cost is at most
+\begin{align}
+ \E[\gamma(T_u)\mathbf1_{\{T_u\le t_c\}}\mid\text{cheap history}]
+ &\le \gamma(t_0)+\int_{t_0}^{t_c}
+               \gamma'(s)\PP(T_u>s\mid\text{cheap history})\,ds \notag\\
+ &\le\frac{2L}{\delta n}\left(1+\frac1{L/4-1}\right),\label{eq:rep-cost}
+\end{align}
+using \eqref{eq:rep-tail}. There are at most $b$ representatives. Stop main purchases if a good-history condition fails. Otherwise failure occurs only if a representative lacks an eligible offer by $t_c$. Total unconditional main failure probability is $o(1/n)$, and the expected additional main cost is at most
+\[
+ \frac{\E b}{\delta n}
+       \left(L+2L\left(1+\frac1{L/4-1}\right)\right)<B\E b/(\delta n).
+\]
+
+For always-feasible completion, keep a separate record of all seen identities from time zero and the graph of accepted edges (including initial connections) plus all unseen edges. Whenever the main policy would reject an edge whose removal disconnects this graph, accept it instead and permanently switch to accepting every subsequent edge joining distinct components. This implements the rare-failure repair of \cite[Lemma 16]{aab}, with a full connectivity check. A forced edge must join distinct components, and connectivity of the accepted-plus-unseen graph is maintained. The terminal accepted forest is therefore connected. Before the first intervention, the main and monitored policies coincide; on any realization where the main policy would finish, every rejection leaves a future completion path, so no intervention occurs. The intervention probability is bounded by the unconditional main failure probability, without conditioning the main estimates on monitor observations. All prices are at most one and there are at most $n-1$ accepted edges. Thus the additional expected intervention cost is $o(1)$, proving \eqref{eq:compB}.
+\end{proof}
+
+\section{Common value and effective characterization}\label{sec:squeeze}
+Fix a limiting initial profile $y$ as in Theorem~\ref{thm:profiles}; write $x^0=(y_i/i)_{1\le i\le M}$ and $V=V(M,K,\lambda;1;x^0)$. Lemma~\ref{lem:fluid} and \eqref{eq:lower} imply $\liminf_n C_n^m(\Pi_n)\ge V/(1+2\lambda/K)$.
+
+For the upper estimate fix $\delta\in(0,1)$, $a=1-\delta$. Choose a deterministic nearly minimizing control $\alpha$ for $V$, with running cost $A$ and terminal small count fraction $\sigma=\sum_i x_i(1)$, so $A+\lambda\sigma\le V+\eta$. On $[0,a]$ use the time-compressed control $\tilde\alpha_l(t)=\alpha_l(t/a)/a$. The drift depends linearly on the controls, so the endpoint is unchanged and the running cost becomes $A/a$. The deterministic threshold policy has fixed cap $K'=K/a$ and is measurable with respect to the cheap history; Lemma~\ref{lem:fluid} implies its expected cost tends to $A/a$ and expected terminal small count fraction to $\sigma$. The total number $b$ of components at time $a$ satisfies
+\[
+ \E b/n\le\E\sum_i x_i^n(a)+1/(M+1)
+\]
+since each large component has at least $M+1$ vertices. Lemmas~\ref{lem:poissoncomplete}--\ref{lem:bincomplete} give $\limsup C_n^m(\Pi_n)\le A/a+B\sigma/\delta+B/[\delta(M+1)]$. If $\lambda\ge B/\delta$ then $B\sigma/\delta\le\lambda\sigma/a$. Letting $\eta\downarrow0$ gives the same bounds for both models:
+\begin{equation}\label{eq:squeeze}
+ \frac{V}{1+2\lambda/K}\le\liminf_n C_n^m(\Pi_n)
+ \le\limsup_n C_n^m(\Pi_n)
+ \le\frac{V}{1-\delta}+\frac{B}{\delta(M+1)}.
+\end{equation}
+For $j\ge2$ choose $\delta_j=1/j$, $\lambda_j=Bj$, $K_j=2Bj^2$ and $M_j=\lceil Bj^2\rceil$, and put
+\[
+ V_j(y)=V\left(M_j,K_j,\lambda_j;1;(y_i/i)_{1\le i\le M_j}\right).
+\]
+Since $\limsup C_n^\Pmod(\Pi_n)\le4$ by Lemma~\ref{lem:poissoncomplete}, $V_j(y)\le4(1+1/j)$. Thus all four liminf/limsup values in \eqref{eq:squeeze} lie in
+\[
+ \left[\frac{V_j(y)}{1+1/j},\
+       \frac{V_j(y)}{1-1/j}+\frac1j\right]
+\]
+of width at most $8/(j-1)+1/j$. The widths tend to zero, giving the common limit.
+
+Every $y\in\D_\infty$ is realizable as a limiting profile: for $i\le k_n$ with $k_n\to\infty$, choose $\lfloor n y_i/i\rfloor$ components of size $i$; put leftover vertices in one extra component. For fixed $i$, floor and possible extra component affect that fraction by at most $2i/n$. The common limit for any such sequence defines $G(y)$ uniquely because the intervals depend only on $y$. For fixed $M,K,\lambda$, Gronwall comparing two states under the same control gives a Lipschitz bound on $V$ as a function of its initial state (rates and costs uniformly Lipschitz; take infima). Thus $V_j(y)$ are continuous cylinder functions converging uniformly to $G(y)$ at rate $O(1/j)$, and $G$ is continuous. The domain $\D_\infty$ is compact in product topology: it is closed in $[0,1]^\N$ by finite partial-sum inequalities. Any sequence of partitions contradicting the claimed uniform convergence admits a subsequence of coordinatewise convergent profiles, contradicting the sequential result and continuity of $G$. This proves Theorem~\ref{thm:profiles}. For singletons $V_j=V_j(1,0,0,\ldots)$, giving \eqref{eq:interval} and the common-limit assertion of Theorem~\ref{thm:main}. Equivalently, for singleton initial state write $V(M,K,\lambda)=V(M,K,\lambda;1;x^0)$; then
+\begin{align}
+ C&=\sup_{M,K,\lambda}\frac{V(M,K,\lambda)}{1+2\lambda/K},\label{eq:sup}\\
+ C&=\inf_{\substack{0<\delta<1,\,M,K\\ \lambda\ge B/\delta}}
+       \left(\frac{V(M,K,\lambda)}{1-\delta}+\frac{B}{\delta(M+1)}\right).\label{eq:inf}
+\end{align}
+These follow from both sides of \eqref{eq:squeeze} and the explicit sequence of shrinking intervals. Here $M\ge1$ is an integer, $K>0$, $\lambda\ge0$; rational $K,\lambda,\delta$ suffice.
+
+\subsection*{Certified approximation}
+For rational $K,\lambda$ and singleton initial state we now give finite approximation to any prescribed rational accuracy. The drift and running cost in \eqref{eq:ode}--\eqref{eq:objective} are polynomials; explicit rational bounds on their magnitudes, Lipschitz constants and velocities on the compact domain times the control cube can be obtained by bounding coefficients and derivatives on a containing box.
+
+Partition $[0,1]$ into intervals of width $h=1/q$, replacing any measurable control by its average on each interval. Along a reference path freeze the rate coefficients at the left endpoint of each interval. Because the drift depends linearly on controls, the integral of the difference between original and averaged controls against these coefficients is zero on each complete interval. Coefficient variation is at most a Lipschitz constant times the velocity bound times $h$, yielding $O(h^2)$ integrated error per interval and $O(h)$ for any partial interval. Summing and applying Gronwall bounds the state difference uniformly by a computable constant times $h$. For cost, freeze the coefficients along the reference path and use Jensen on each control square; the averaged control cannot increase this frozen running cost. The errors from the state differences, coefficient variation and terminal linear penalty are $O_{M,K,\lambda}(h)$ with computable constants. Hence restricting to piecewise constant controls of mesh $h$ raises the infimum by at most that bound.
+
+Quantize the control cube with a rational grid of spacing at most $\rho$, including endpoints. Uniform Lipschitz dependence on the controls, again by Gronwall, bounds the additional error by an explicit constant times $\rho$. For each of the finitely many candidate grid controls, integrate its polynomial ODE and accumulated cost by Euler on subdivisions of the control intervals. A local truncation bound is a Lipschitz constant times a velocity bound times the step squared; Gronwall gives a global error. A slightly enlarged rational box with polynomial bounds there and sufficiently small step guarantees the computed state stays in that box, by the same error bound (or one may use positivity-preserving Euler in $\D_M$). Exponential factors in these bounds can be replaced by rational upper bounds such as $e^L\le3^{\lceil L\rceil}$ for $L\ge0$. Taking the minimum over the finite grid with propagated rational error intervals gives arbitrary certified accuracy for $V$. No efficiency is asserted. To approximate $C$, first choose $j$ to make the uniform interval width small, then approximate $V_j$ and enlarge the endpoints of \eqref{eq:interval} by the propagated error.
+
+\section{The finite and limiting Bellman equations}\label{sec:bellman}
+Write $F_n(\Pi)=C_n^\Pmod(\Pi)$ and let $\Pi^{AA'}$ denote the merger of distinct components $A,A'$. The finite partition recursion of \cite[Theorem 3(a)]{aab} can be written
+\begin{equation}\label{eq:bell-fin}
+ F_n(\Pi)=\frac12\sum_{\{A,A'\}\subseteq\Pi}
+            |A|\,|A'|\pos{F_n(\Pi)-F_n(\Pi^{AA'})}^2,\quad
+ F_n(\{[n]\})=0 .
+\end{equation}
+Here each unordered pair appears once. We give a verification using positive parts, without assuming which root of the draft's quadratic recursion must be chosen.
+
+Recursively assign zero at the connected state, and at each unfinished state choose the positive root $f$ of the corresponding equation, with children $f(\Pi^{AA'})$ already defined. This root exists and is unique: divide the right-hand side by $f>0$, observing that each nonzero summand strictly increases beyond its child $d\ge0$ (the derivative of $(f-d)^2/f$ is $1-d^2/f^2$ for $f>d$), and the sum goes to infinity while below one for small $f$. This defines positive finite potentials on all unfinished states.
+
+Let $W_t$ be accumulated cost. Under any feasible policy of finite mean cost, the process $W_t+f(\Pi_t)/(1-t)$ has nonnegative expected drift on $t<1$. Indeed for a prospective merger $AA'$, a price $w$ contributes cost plus potential jump $w-(f(\Pi_t)-f(\Pi_t^{AA'}))/(1-t)$; the Poisson rate is $|A||A'|\,dw\,dt$. Its integrated minimum over acceptance functions is attained by the threshold equal to the positive part of the potential difference divided by $1-t$, giving minus the corresponding squared positive part times $|A||A'|/[2(1-t)^2]$. The sum cancels the time derivative of the potential by the equation. Bounded finite-state potential on compact subintervals of $[0,1)$ and finite expected price justify the compensator inequality; for the threshold minimizer we have drift equality, with bounded thresholds on these subintervals.
+
+For a feasible finite-mean policy the terminal potential tends to zero in expectation. Conditional on the past, if unfinished, at least one more edge must be purchased. Even the cheapest future offer among all $\binom n2$ pairs has expected price $1/[\binom n2(1-t)]$ by the marked Poisson minimum distribution. Consequently
+\[
+ \frac{f(\Pi_t)}{1-t}\le \binom n2 \max_\Pi f(\Pi)\,
+                              \E(W_1-W_t\mid\mathcal F_t).
+\]
+The right tends to zero in mean by integrability and finite almost-sure completion before time one. Thus the policy costs at least its starting potential. For the threshold minimizer,
+$\E W_t+\E[f(\Pi_t)/(1-t)]=f(\Pi_0)$, so the positive minimum of $f$ on unfinished states gives $\PP(\Pi_t\text{ unfinished})=O_n(1-t)$ and hence almost-sure completion. Its expected cost is at most $f(\Pi_0)$ by monotone convergence. Therefore $f=F_n$ and \eqref{eq:bell-fin} follows.
+
+\subsection*{Cylinder contacts and large-component mass}
+Let $\phi(y)=\phi(y_1,\ldots,y_M)$ be a continuously differentiable cylinder test with a differentiable neighborhood extension. For $p=D\phi$ define
+\[
+ \Delta_{ij}=-i e_i-j e_j+(i+j)\mathbf1_{\{i+j\le M\}} e_{i+j}
+           \quad(1\le i\le j\le M)
+\]
+with the last term omitted if $i+j>M$, and
+\begin{align}
+ \mathcal H_M(y,p)&=
+ \frac12\sum_{1\le i<j\le M}y_i y_j\pos{-p\cdot\Delta_{ij}}^2
+ +\frac14\sum_{i\le M}y_i^2\pos{-p\cdot\Delta_{ii}}^2 \notag\\
+ &\quad+\frac12\sum_{i\le M} y_i
+                 \left(1-\sum_{j\le M}y_j\right)\pos{i p_i}^2 .
+ \label{eq:ham}
+\end{align}
+The last term accounts for all mass beyond the cylinder cutoff, including mass escaping to large sizes. Enlarging the coordinate set with zero derivatives there leaves \eqref{eq:ham} unchanged by reaggregating that mass.
+
+\begin{theorem}\label{thm:viscosity}
+At every relative local maximum of $G-\phi$ in $\D_\infty$,
+\[
+ \mathcal H_M(y,D\phi(y))\le G(y),
+\]
+The reverse inequality holds at relative local minima. Also $G(0,0,\ldots)=0$.
+\end{theorem}
+\begin{proof}
+For a global maximum at $y$, add to $\phi$ the nonnegative penalty $\eta\sum_{i\le M}(y_i'-y_i)^2$, obtaining $\phi_\eta$ with unchanged derivatives at $y$. Every global maximum of $G-\phi_\eta$ has the same first $M$ coordinates and same value of $G$ as $y$. Let $y^n$ maximize $F_n-\phi_\eta$ over the finite set of $n$-vertex profiles (the value depends on profile by symmetry). Compactness, density of feasible profiles in the sequential sense proved above, and Theorem~\ref{thm:profiles}'s uniform approximation imply every subsequential profile limit is such a global maximum. Thus $y^n_{1:M}\to y_{1:M}$ and $F_n(y^n)\to G(y)$.
+
+At those finite maxima,
+\[
+ F_n(y^n)-F_n((y^n)^{AA'})
+ \ge\phi_\eta(y^n)-\phi_\eta((y^n)^{AA'})
+\]
+for every possible merger. Insert squared positive parts into the right side of \eqref{eq:bell-fin}. The total vertex-pair counts for small sizes $i,j$ are $n^2y_i^ny_j^n$ if $i\ne j$, and $(n^2(y_i^n)^2-n i y_i^n)/2$ if $i=j$, with cylinder change $\Delta_{ij}/n$. Pairs from size $i$ to all larger-than-$M$ components have count $n^2 y_i^n(1-\sum_{j\le M}y_j^n)$ and cylinder shift $-i e_i/n$. All other mergers leave the cylinder unchanged. Differentiability on the compact cylinder gives limit \eqref{eq:ham} for the lower bound, yielding $G(y)\ge\mathcal H_M$. At a global minimum subtract the square penalty instead, take finite minimizers and reverse the inequalities to get $G(y)\le\mathcal H_M$.
+
+For local extrema take a smaller finite-coordinate cylinder neighborhood inside the contact neighborhood, enlarging the coordinate set if necessary. Add (at a maximum) or subtract (at a minimum) a smooth nonnegative cylinder cutoff, zero near $y$ and sufficiently large outside the contact neighborhood, to make the extremum global. The transition can lie entirely in the original contact neighborhood, and boundedness on the compact domain supplies a sufficient cutoff height. Added derivatives are zero at $y$ and \eqref{eq:ham} reaggregates them. Finally if $y_i(\Pi_n)\to0$ for all $i$, then $\#\Pi_n/n=\sum_i y_i(\Pi_n)/i\le\sum_{i\le M} y_i(\Pi_n)/i+1/(M+1)\to0$ by sending $M\to\infty$ after $n$. Lemma~\ref{lem:poissoncomplete} gives $G(0,0,\ldots)=0$.
+\end{proof}
+This gives a cylinder-test viscosity equation for $\mathcal H-G=0$. We do not claim uniqueness for this bare equation and boundary; in particular the zero function satisfies them. The variational characterization selects the actual value.
+
+\section{Certified analytic bounds}
+\subsection*{Lower bound}
+Aldous, Angel and Berestycki suggested reciprocal component sizes as a potential in \cite[Corollary 5 and following remark]{aab}. For a partition of $b$ components of sizes $s_1,\ldots,s_b$, put $S_{\rm raw}=\sum_a s_a^{-1}$ and
+\[
+ f(\Pi)=\frac c n\left(S_{\rm raw}-\frac1n\right),\quad c=\frac{16}{9}.
+\]
+It is zero at connectivity and decreases by $c d_{ij}/n$ upon merging sizes $i,j$, where direct expansion gives
+\[
+ d_{ij}=1/i+1/j-1/(i+j),\qquad
+ ijd_{ij}^2=i/j+j/i+ij/(i+j)^2.
+\]
+Thus the sum over unordered pairs of distinct components is
+\[
+ \sum_{a<a'}s_as_{a'}d_{s_a,s_{a'}}^2
+ =n S_{\rm raw}-b+Q,\qquad
+ Q=\sum_{a<a'}\frac{s_as_{a'}}{(s_a+s_{a'})^2}\le b(b-1)/8.
+\]
+By Cauchy--Schwarz $n S_{\rm raw}\ge b^2$, so
+\begin{align*}
+ \frac12\sum_{a<a'} s_as_{a'}[f(\Pi)-f(\Pi^{aa'})]^2
+ &\le\frac{9c^2}{16n^2}(nS_{\rm raw}-b)\\
+ &\le\frac{9c^2}{16n^2}(nS_{\rm raw}-1)=f(\Pi).
+\end{align*}
+As in the verification of \eqref{eq:bell-fin}, this inequality makes $W_t+f(\Pi_t)/(1-t)$ have nonnegative expected drift under every feasible finite-mean policy: the minimal price-plus-potential-jump compensator is given by the squared differences. The same terminal argument with the cheapest future Poisson offer shows the terminal test vanishes in mean. Hence $C_n^\Pmod(\Pi)\ge f(\Pi)$. At the singleton partition $S_{\rm raw}=n$, so $C_n^\Pmod\ge(16/9)(1-n^{-2})$; the common limit gives $C\ge16/9$.
+
+\subsection*{Upper bound}
+Use the finite fluid control with $M\ge3$ and singleton initial state. Fix $c>2$, write $s=1-t$, and on $0\le t\le1-\delta$ use the deterministic thresholds
+\[
+ d_{ij}^{(M)}=1/i+1/j-\frac{\mathbf1_{\{i+j\le M\}}}{i+j},
+ \quad d_{i*}=1/i,\qquad \alpha_l(t)=c d_l/s.
+\]
+Here $d_l$ is constant per type and the price cap $K=2c/\delta$ suffices. Set $S=\sum_i x_i/i$, $m=\sum_i i x_i$, $A(x)=\sum_l r_l d_l^2$. Since each merger has $S$-derivative $-d_l$ in its jump vector, the ODE yields $S'=-cA/s$ and cost rate $c^2 A/(2s^2)=-cS'/(2s)$. Using $d_{ij}^{(M)}\ge d_{ij}$, the lower-bound identity, and diagonal half-rates, we have
+\begin{align}
+ A(x)&\ge m S+\frac12\sum_{i,j\le M}x_ix_j\frac{ij}{(i+j)^2}
+                       +(1-m)S\notag\\
+ &\ge S+x_1^2/8+2x_1x_2/9 .\label{eq:excess}
+\end{align}
+Here $(1-m)S$ is the small--large term, and the two additional terms come from $(1,1)$ and the two ordered $(1,2)$ entries.
+
+No merger creates a singleton, and $d_{1j}^{(M)}\le3/2$ for all $j$, $d_{1*}=1$. This follows from the formula $1+1/[j(j+1)]$ for $1+j\le M$, and $1+1/M$ otherwise. Counting two singleton losses at a $1,1$ merger, we get
+\[
+ -x_1'\le(3c/2s)x_1\left(\sum_j jx_j+m_*\right)
+       =(3c/2s)x_1,\qquad x_1(t)\ge s^{3c/2}.
+\]
+Likewise $d_{2j}^{(M)}\le7/6$ (for $j=1$ this uses $M\ge3$, and for $j\ge2$ the sum $1/2+1/j$ is at most one), and $d_{2*}=1/2$. Loss of size-two components has rate at most $(7c/3s)x_2$; their gain from $1,1$ mergers is $(3c/4s)x_1^2$. Thus
+\[
+ x_2'\ge(c/s)\big((3/4)s^{3c}-(7/3)x_2\big),\quad x_2(0)=0,
+ \qquad x_2(t)\ge(9/8)(s^{7c/3}-s^{3c})
+\]
+by the integrating factor. Put $Q(t)=x_1^2/8+2x_1x_2/9$. Since $S(0)=1$, \eqref{eq:excess} implies
+\[
+ S(t)\le s^c-cs^c\int_0^t \frac{Q(u)}{(1-u)^{c+1}}\,du\le s^c .
+\]
+For fixed $M$ the ODE is well defined on every compact time subinterval of $[0,1)$; continuing the same controls gives these estimates also as $\delta$ decreases. Tonelli applied to the nonnegative correction, using $c>2$, gives
+\begin{equation}\label{eq:tonelli}
+ \int_0^1\frac{S(t)}{(1-t)^2}\,dt
+ \le\frac1{c-1}-\frac{c}{c-1}\int_0^1\frac{Q(u)}{(1-u)^2}\,du .
+\end{equation}
+Integration of cost by parts up to $1-\delta$, dropping the nonpositive terminal term, bounds the running cost by
+\[
+ \frac c2\left(1+\int_0^1 S(t)/(1-t)^2\,dt\right).
+\]
+This bound together with \eqref{eq:tonelli} is uniform in $M$, since
+\[
+ Q(t)\ge \tfrac18 s^{3c}+\tfrac14 s^{3c/2}(s^{7c/3}-s^{3c}).
+\]
+At time $1-\delta$, the small component count fraction obeys $\sum_i x_i\le\sqrt{mS}\le\delta^{c/2}$ by Cauchy--Schwarz. Adding large components costs at most another $1/(M+1)$ in the component fraction. For fixed $c,\delta,M$, implement the finite-model controls and take $n\to\infty$ by Lemma~\ref{lem:fluid}. Apply Lemmas~\ref{lem:poissoncomplete}--\ref{lem:bincomplete}; additional limiting cost is at most $B[\delta^{c/2-1}+1/(\delta(M+1))]$. Now send $\delta\downarrow0$ with $M\delta\to\infty$, always after the large-$n$ estimates for fixed parameters. Both errors vanish for fixed $c>2$. Finally let $c\downarrow2$, using the explicit integrable power bounds. We conclude
+\begin{align*}
+ C&\le2-2\int_0^1
+    \left[\tfrac18 s^6+\tfrac14 s^3(s^{14/3}-s^6)\right]s^{-2}\,ds\\
+ &=2-\frac1{20}-\frac12\left(\frac3{20}-\frac18\right)
+  =\frac{31}{16}.
+\end{align*}
+This completes Theorem~\ref{thm:main}. Both endpoints improve the bounds of \cite{aab,fp}; neither is asserted to equal $C$. The finite approximants can in principle narrow the interval arbitrarily, but we do not perform that large computation.
+
+\section*{AI use declaration}
+Generative AI contributed substantially to the mathematical investigation in this work, including the development of the finite truncation, controlled fluid comparison and completion estimates, the initial-profile and Bellman analysis, the quantitative bound derivations, and critical checking of proofs and literature. AI also assisted with English exposition and \LaTeX{} preparation. Its role was not limited to editing or proofreading. The arguments are given in full for independent mathematical review; this manuscript has not been externally refereed or formally verified.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{aab}
+D. Aldous, O. Angel and N. Berestycki, \emph{Online random weight minimal spanning trees and a stochastic coalescent}, unfinished draft, 16 June 2008.
+\href{https://www.stat.berkeley.edu/~aldous/Research/OP/Beres2008.pdf}{Author manuscript}.
+\bibitem{problem}
+D. Aldous, \emph{The online MST of the randomly-weighted complete graph}, author open-problem page, posted in 2018.
+\href{https://www.stat.berkeley.edu/~aldous/Research/OP/online_zeta3.html}{Problem statement}.
+\bibitem{fp}
+A. Frieze and W. Pegden, \emph{Online purchasing under uncertainty}, Random Structures Algorithms \textbf{53} (2018), 327--351.
+\href{https://doi.org/10.1002/rsa.20764}{doi:10.1002/rsa.20764}.
+\bibitem{fp-corr}
+A. Frieze and W. Pegden, \emph{Corrigendum to Online purchasing under uncertainty}, Random Structures Algorithms \textbf{59} (2021), 288.
+\href{https://doi.org/10.1002/rsa.21012}{doi:10.1002/rsa.21012}.
+\end{thebibliography}
+\end{document}
+

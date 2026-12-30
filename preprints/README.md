@@ -4,7 +4,7 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 
 本目录收录已在 Zenodo 公开、并同步至本仓库的数学预印本。每行链接到对应版本、论文及材料。它们尚未经过期刊同行评审；准确结论、证明依赖及 AI 使用说明请参阅各论文。论文数不等于已解决猜想数。
 
-**254 independent publication records / 254 条独立发表记录** (2026-12-30).
+**260 independent publication records / 260 条独立发表记录** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -151,6 +151,12 @@ This index lists research preprints by Zhen Wang publicly deposited on Zenodo an
 | J0237 | Unique giant components need not have concentrated hitting times: a counterexample and an averaged variance bound | [10.5281/zenodo.25778548](https://doi.org/10.5281/zenodo.25778548) | [Paper and sources](2026-12-29/J0237/README.md) |
 | J0238 | Sharp-order concentration for edge-connectivity and simultaneous Poisson count thresholds | [10.5281/zenodo.25778646](https://doi.org/10.5281/zenodo.25778646) | [Paper and sources](2026-12-29/J0238/README.md) |
 | J0240 | The collision probability of two random two-dimensional partial orders | [10.5281/zenodo.25778662](https://doi.org/10.5281/zenodo.25778662) | [Paper and sources](2026-12-29/J0240/README.md) |
+| J0242 | The central pile-size law in patience sorting via temporal averaging of ranked Hammersley gaps | [10.5281/zenodo.25778758](https://doi.org/10.5281/zenodo.25778758) | [Paper and sources](2026-12-29/J0242/README.md) |
+| J0243 | Exact dilute spectral gaps of one-neighbor facilitated dynamics on fixed finite graphs | [10.5281/zenodo.25778769](https://doi.org/10.5281/zenodo.25778769) | [Paper and sources](2026-12-29/J0243/README.md) |
+| J0245 | An elementary counterexample to the three arc-transitive random-walk bounds of Aldous and Fill | [10.5281/zenodo.25778780](https://doi.org/10.5281/zenodo.25778780) | [Paper and sources](2026-12-29/J0245/README.md) |
+| J0246 | A sharp variance identity for downcrossings of feasible martingale systems | [10.5281/zenodo.25778789](https://doi.org/10.5281/zenodo.25778789) | [Paper and sources](2026-12-29/J0246/README.md) |
+| J0248 | The common limit of online random-weight spanning tree costs | [10.5281/zenodo.25778802](https://doi.org/10.5281/zenodo.25778802) | [Paper and sources](2026-12-29/J0248/README.md) |
+| J0249 | Strong asymptotics for balanced Sobolev polynomials in the Szegő class | [10.5281/zenodo.25778812](https://doi.org/10.5281/zenodo.25778812) | [Paper and sources](2026-12-29/J0249/README.md) |
 | J0265 | The false-center theorem over the complex and quaternionic numbers | [10.5281/zenodo.25740693](https://doi.org/10.5281/zenodo.25740693) | [Paper and sources](2026-12-29/J0265/README.md) |
 | J0267 | A sharp fixed-volume inequality for the c-affine surface area of ball-bodies | [10.5281/zenodo.25740497](https://doi.org/10.5281/zenodo.25740497) | [Paper and sources](2026-12-29/J0267/README.md) |
 | J0269 | A counterexample to the whole-sphere fixed-first-eigenvalue Payne-Polya-Weinberger conjecture | [10.5281/zenodo.25740555](https://doi.org/10.5281/zenodo.25740555) | [Paper and sources](2026-12-29/J0269/README.md) |

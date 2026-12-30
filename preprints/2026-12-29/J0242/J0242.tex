@@ -1,0 +1,451 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\st}{\mathop{\le_{\rm st}}}
+\title[Central pile sizes in patience sorting]{The central pile-size law in patience sorting via temporal averaging of ranked Hammersley gaps}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60K35, 60C05, 60F15, 05A05}
+\keywords{Patience sorting, longest increasing subsequence, Hammersley process, ranked gaps, temporal ergodicity}
+\begin{document}
+\begin{abstract}
+Let $S_n(i)$ denote the size of the $i$th pile produced by greedy patience sorting of a uniformly random permutation of $n$ cards. We prove that for every deterministic index sequence $i\sim\theta\sqrt n$ with $0<\theta<2$, the normalized size $S_n(i)/\sqrt n$ converges in $L^1$ to $\theta\log(2/\theta)$. This establishes Conjecture 16 of the 1993 Aldous--Diaconis notes. The proof uses the ranked-gap version of the Hammersley local limit: at high deterministic rank, fixed consecutive gaps converge jointly, after scaling, to independent exponential variables. We establish a local process limit, prove temporal ergodicity of its stationary one-sided mass-transfer dynamics on the two-sided index lattice, and average the counting intensity of a high-ranked particle over a fixed interval of logarithmic time. A compensator estimate and de-Poissonization yield the $L^1$ assertion. We do not claim the stronger variance assertion of the 1999 published Conjecture 11.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+In greedy patience sorting, each distinct card value is placed on the leftmost pile whose top card exceeds that value, or starts a new pile at the right if there is no such pile. The tops of existing piles are strictly increasing from left to right. For a uniformly random $n$-permutation write $S_n(i)$ for the size of pile $i$ counted from the left, with size zero for an absent pile. The number of piles is the longest increasing subsequence length.
+
+We prove the following central-window result.
+
+\begin{theorem}\label{thm:main}
+For every deterministic integer sequence $i=i(n)$ such that
+$i/\sqrt n\to\theta\in(0,2)$,
+\begin{equation}\label{eq:main}
+ \frac{S_n(i)}{\sqrt n}\xrightarrow{L^1}
+ \theta\log(2/\theta).
+\end{equation}
+\end{theorem}
+
+This is precisely Conjecture 16 in Section 2.3, page 23, of the Aldous--Diaconis notes dated July 8, 1993 \cite{AD93}. The preceding integrated shape result in those notes, and Theorem 12 in the 1999 review \cite{AD99}, concern cumulative counts of cards in the first several piles. The pointwise-in-rank assertion \eqref{eq:main} is stronger. It also gives the \emph{mean} assertion of Conjecture 11 on page 427 of \cite{AD99}. That published conjecture additionally asks for $\operatorname{Var}(S_n(i))=o(\sqrt n)$; no such variance rate follows from \eqref{eq:main}, and we do not claim it.
+
+The result is uniform in mean error over any compact central rank window, in the following precise sense.
+
+\begin{corollary}\label{cor:compact}
+For every $0<a<b<2$,
+\[
+ \lim_{n\to\infty}
+ \sup_{a\le i/\sqrt n\le b}
+ \E\left|\frac{S_n(i)}{\sqrt n}
+ -\frac{i}{\sqrt n}\log\frac{2\sqrt n}{i}\right|=0,
+\]
+where the supremum is over integer ranks. 
+\end{corollary}
+This follows from Theorem \ref{thm:main} and compactness: a sequence of ranks contradicting the supremum convergence would have a subsequence with $i/\sqrt n$ converging in $[a,b]$; then \eqref{eq:main} and continuity of $\theta\log(2/\theta)$ give a contradiction. This is a uniform bound on the \emph{expected} pointwise errors, not on the expected random supremum over ranks. We make no assertion at $\theta=0,2$, concerning the rightmost piles, growing-window joint independence, fluctuations, or almost-sure convergence.
+
+The main input is a ranked-gap theorem from the companion note \cite{Companion}. It converts the classical local Poisson limit for \emph{deterministic spatial rays} in the Hammersley process \cite[Theorem 5(b)]{AD95} to a local exponential limit for a \emph{deterministic rank} of the drift-jump process. We include the relevant proof from that companion in Section 2 so that all new probabilistic inputs for \eqref{eq:main} are documented in one place; the companion's explicit joint stationary densities and strict mean-order results are not asserted as new central-pile results here. Sections 3--4 derive process convergence and temporal averaging. Section 5 then counts pile insertions and removes Poissonization.
+
+\section{The ranked-gap input}
+
+Let a rate-one planar Poisson process in $\R_+^2$ generate the ordinary empty-start Hammersley process, whose ordered particle positions at physical time $s>0$ are
+\[
+ 0<Y_1(s)<Y_2(s)<\cdots .
+\]
+A point $(y,s)$ moves the closest particle strictly to its right to $y$. The counting function $N(y,s)$ of particles in $[0,y]$ equals the maximal increasing chain length of planar Poisson points in $[0,y]\times[0,s]$. These facts, including the meaning of the empty start, are the classical graphical representation in \cite[Section 2]{AD95}. In a bounded spatial strip, if no particle lies to the right of an arriving point within the strip, the jump imports the first particle outside it. The rule within a strip therefore agrees with greedy patience sorting of its space-time points ordered by time.
+
+Set
+\begin{equation}\label{eq:scale}
+ X_i(t)=e^tY_i(e^t),\quad -\infty<t<\infty,\qquad
+ G_i(t)=X_i(t)-X_{i-1}(t),\quad X_0(t)=0.
+\end{equation}
+The coordinate transformation $(y,s)\mapsto(x=sy,t=\log s)$ has Jacobian determinant one. Between events each $X_i$ grows at rate $X_i$; each event moves the closest particle to its right onto the event's spatial coordinate. Moreover the entire law of $X$ is stationary in logarithmic time: shifting $t$ by $h$ corresponds to the area-preserving transformation $(y,s)\mapsto(e^h y,e^{-h}s)$ of the underlying planar Poisson process used in the expression $e^{t+h}Y_i(e^{t+h})$. Thus the stationary one-time law at $t=0$ is that of $Y(1)$. This classical transformation is discussed in \cite[Section 4.1]{AD93} and \cite[Section 5.2]{AD99}.
+
+For each finite prefix, the gap dynamics can be realized by independent Poisson random measures $\mathcal P_j(dt,du)$ on time and retained-mass coordinates $u>0$, each of intensity $dt\,du$. Between marks, $\dot G_j=G_j$. A mark $(t,u)$ at $j$ with $u<G_j(t-)$ replaces the gap by $u$ and adds $G_j(t-)-u$ to gap $j+1$; if $j$ is the last retained index, the mass is discarded. A mark with $u\ge G_j(t-)$ has no effect. The rate of an effective mark at $j$ is $G_j$, and the marked update is exactly a jump of particle $j$. This realization has the same finite-prefix transition law as \eqref{eq:scale}: the spatial events in the gap before particle $j$ have rate its length and uniform position, and its retained mass is precisely the new gap length. Total gap mass in any retained prefix is at most its initial mass times $e^t$ over forward intervals of length $t$, and hence there is no finite-prefix explosion. The finite-prefix laws are consistent, since only indices to the right receive transfers. We may realize the stationary law forward from any deterministic logarithmic time using independent future index marks.
+
+\begin{proposition}[Ranked-gap law]\label{prop:rank}
+For every fixed $k\ge1$,
+\begin{align}
+ X_i(0)/i^2&\xrightarrow{L^1}1/4,\label{eq:pos}\\
+ \E G_i(0)/i&\longrightarrow 1/2,\label{eq:mean}\\
+ (G_i(0),\ldots,G_{i+k-1}(0))/i
+ &\xrightarrow{\mathrm d}(E_1,\ldots,E_k),
+ \label{eq:gaps}
+\end{align}
+where the $E_j$ are independent exponentials of rate $2$. The scaled gap marginals, including any fixed index offset, are uniformly integrable. In particular, for every fixed integer $j$ and $R\ge0$,
+\begin{equation}\label{eq:stop}
+ \E[(G_{i+j}(0)/i-R)_+]\longrightarrow \tfrac12 e^{-2R}.
+\end{equation}
+\end{proposition}
+
+Here and below, stochastic order for vectors means order against bounded coordinatewise nondecreasing test functions.
+
+\begin{lemma}[Stationary shift order]\label{lem:order}
+For each fixed $k$, the stationary gap vectors satisfy
+\[
+ (G_1,\ldots,G_k)\st(G_2,\ldots,G_{k+1}).
+\]
+Consequently the distribution of a fixed-length consecutive gap vector is stochastically nondecreasing in its starting rank.
+\end{lemma}
+\begin{proof}
+We first recall finite-prefix convergence to stationarity, corresponding to the coupling in \cite[Section 4.1]{AD93}. For two finite $k$-particle systems with positive ordered initial positions, use the same spatial Poisson events and undo the logarithmic transform \eqref{eq:scale} starting at physical time $1$. Each position can only move left in physical time. The two first particles couple at the first event below the smaller initial first position: until then the smaller stays fixed and the larger cannot pass it. Inductively, once the first $j-1$ particles agree, an event in the interval between their common $(j-1)$st particle and the smaller $j$th particle makes both $j$th positions equal. Until that happens, the smaller $j$th position is fixed and the common predecessor only moves to the left, so the positive length interval at the previous coupling time contains a persistent interval for the coupling. Independent Poisson future increments ensure the next coupling occurs almost surely in finite physical time. All first $k$ positions eventually coincide. This couples any positive finite initial state with a stationary one and proves convergence in total variation of the finite-prefix marginal.
+
+Every marked transfer map preserves coordinatewise order. If a mark acts on both an ordered pair of gap vectors, both marked coordinates reset to the same value and the larger vector transfers at least as much to the next coordinate. If it acts only on the larger, its reset is no smaller than the other coordinate and its next gap only gains mass. The drift preserves order as well.
+
+Start a stationary $(k+1)$-gap system and a $k$-gap system initially equal to the last $k$ gaps of the former. Couple the lower system's index-$j$ marks with upper index-$j+1$ marks. By monotonicity the upper tail is always at least the lower system coordinatewise, since it receives extra nonnegative transfers from the first upper gap. The lower marginal converges to the stationary $k$-law, while the upper marginal remains stationary. Along a subsequence the joint laws converge by tightness and preserve the coordinatewise order, a closed condition. This proves the displayed order. Projection and consistency, applied with longer prefixes, yield the shift assertion.
+\end{proof}
+
+\begin{proof}[Proof of Proposition \ref{prop:rank}]
+Write all positions and gaps at time zero. The classical law of large numbers for increasing subsequences, or \cite[Theorem 5(a) and Section 2.1]{AD95}, gives $N(y,1)/\sqrt y\to2$ in probability. Inverting proves $X_i/i^2\to1/4$ in probability. For a uniform moment bound, place inside $[0,vi^2]\times[0,1]$ a sequence of $2i$ disjoint ordered diagonal subrectangles of equal area $v/4$, where one subrectangle follows the other in both coordinates. An occupied subrectangle provides one point of an increasing chain through the occupied rectangles. If the chain length is less than $i$, at least $i$ of the subrectangles must be empty. Independence and a union bound give, for $v\ge8\log4$,
+\[
+ \PP(X_i>vi^2)\le \binom{2i}{i}e^{-vi/4}
+                   \le e^{-vi/8}\le e^{-v/8}.
+\]
+This proves uniform integrability of all fixed positive powers of $X_i/i^2$, in particular \eqref{eq:pos}. By Lemma \ref{lem:order}, $c_i=\E G_i$ is nondecreasing. For $j=\lfloor(1+\varepsilon)i\rfloor$,
+\[
+ (j-i)c_i\le \E X_j-\E X_i,
+\]
+and for $r=\lfloor(1-\varepsilon)i\rfloor$,
+\[
+ \E X_i-\E X_r\le(i-r)c_i .
+\]
+Using $\E X_i/i^2\to1/4$ gives $\limsup_i c_i/i\le(2+\varepsilon)/4$ and $\liminf_i c_i/i\ge(2-\varepsilon)/4$, hence \eqref{eq:mean}.
+
+We now pay the distinction between a deterministic spatial ray and a fixed rank. For $x>0$ not a particle position let
+\[
+ J(x)=\min\{j:X_j>x\},\qquad R(x)=X_{J(x)}-x.
+\]
+For each fixed $v>0$, the configuration around $i^2v$ in units of spatial length $i$ has the law of the ordinary Hammersley configuration around $iv$ at time $i$, by area-preserving scaling. By the primary result \cite[Theorem 5(b)]{AD95}, its local law tends to a homogeneous Poisson point process of rate $v^{-1/2}$. Thus
+\begin{equation}\label{eq:spatial}
+ R(i^2v)/i\xrightarrow{\mathrm d}\operatorname{Exp}(v^{-1/2}).
+\end{equation}
+Jointly with this residual, the next $k$ complete gaps to its right, divided by $i$, tend to independent exponentials of the same rate, independent of the residual. Indeed this holds for the limiting homogeneous Poisson process. To justify the assertion under local configuration convergence, first restrict to a bounded right window and the event that it contains at least $k+1$ points, on which the relevant ordered-point maps are continuous at simple Poisson configurations having no point at the boundaries. Then increase the window; the probability of its having too few points tends to zero in the Poisson limit.
+
+For $0<a<b$, $r=\lfloor ai\rfloor$, $s=\lfloor bi\rfloor$ and $z\ge0$ we have the pathwise identity
+\[
+ \int_{X_r}^{X_s}\ind\{R(x)>zi\}\,dx
+       =\sum_{j=r+1}^s (G_j-zi)_+ .
+\]
+Replace the two random endpoints in this integral by $a^2i^2/4$ and $b^2i^2/4$. By \eqref{eq:pos} the expected error is $o(i^2)$ since the integrand is bounded. From \eqref{eq:spatial}, Fubini and bounded convergence after substituting $x=i^2v$,
+\begin{equation}\label{eq:avgstop}
+ \frac{1}{i^2}\sum_{j=r+1}^s \E(G_j-zi)_+
+ \longrightarrow
+ \int_{a^2/4}^{b^2/4} e^{-z/\sqrt v}\,dv.
+\end{equation}
+At fixed $i,z$ the summands are nondecreasing in $j$ by Lemma \ref{lem:order}. Sandwiching $i^{-1}\E(G_i-zi)_+$ by the averages over the intervals of ranks given by $(a,b)=(1-\varepsilon,1)$ and $(1,1+\varepsilon)$ in \eqref{eq:avgstop}, and sending $\varepsilon\downarrow0$, gives
+\begin{equation}\label{eq:stopone}
+ \E(G_i/i-z)_+\longrightarrow\tfrac12 e^{-2z}.
+\end{equation}
+For example, the lower average is obtained by dividing \eqref{eq:avgstop} by $(s-r)/i$, tending to $\varepsilon$. Its limit as $\varepsilon\downarrow0$ is the derivative at $a=1$ of the integrated expression, namely $\tfrac12 e^{-2z}$; the upper average has the same limit. The mean bound gives tightness. Expectations of the bounded functions $\min(G_i/i,z)$ converge, by \eqref{eq:mean} and \eqref{eq:stopone}, to those for an exponential of rate $2$. These functions determine the law on $\R_+$ (their derivatives determine the survival function). Thus $G_i/i$ converges weakly to that exponential. Convergence of the means implies uniform integrability and gives \eqref{eq:stop} for fixed offsets, since $(i+j)/i\to1$.
+
+For the joint law, let $f$ be a bounded continuous function of $k$ nonnegative gaps, and write $V(x)=(G_{J(x)+1},\ldots,G_{J(x)+k})$. For $\delta>0$,
+\begin{align*}
+ &\int_{X_r}^{X_s}\ind\{R(x)\le\delta i\}f(V(x)/i)\,dx\\
+ &\qquad=\sum_{j=r+1}^s\min(G_j,\delta i)
+              f(G_{j+1}/i,\ldots,G_{j+k}/i).
+\end{align*}
+Again replace random endpoints with an expected $o(i^2)$ error, and use \eqref{eq:spatial} jointly with the full-gap limit around that spatial origin. With $\mathbf e$ a vector of $k$ independent rate-one exponentials, we obtain
+\begin{align}
+ &\frac1i\sum_{j=r+1}^s \E\left[
+     \min\left(\frac{G_j}{\delta i},1\right)
+     f(G_{j+1}/i,\ldots,G_{j+k}/i)\right]\notag\\
+ &\quad\longrightarrow
+ \frac1\delta\int_{a^2/4}^{b^2/4}
+       (1-e^{-\delta/\sqrt v})\E f(\sqrt v\,\mathbf e)\,dv .
+ \label{eq:avgjointweighted}
+\end{align}
+The difference on removing the weight on the left is bounded by
+\[
+ \frac{s-r}{i}\|f\|_\infty\,\PP(G_{r+1}<\delta i)
+\]
+by shift order. The marginal limit previously proved, with $r+1\sim ai$, makes its limsup tend to zero as $\delta\downarrow0$. On the right of \eqref{eq:avgjointweighted}, bounded convergence on the interval away from zero and the substitution $v=w^2/4$ give
+\begin{equation}\label{eq:avgjoint}
+ \frac1i\sum_{j=r+1}^s
+ \E f(G_{j+1}/i,\ldots,G_{j+k}/i)
+ \longrightarrow \int_a^b \E f(w\mathbf e/2)\,dw .
+\end{equation}
+If $f$ is also coordinatewise nondecreasing, the expectation on the left is nondecreasing with its starting rank at fixed $i$. The same sandwich by the adjacent fractional rank intervals (an endpoint shift of one rank costs only $O(\|f\|_\infty/i)$ in the sum) and then $\varepsilon\downarrow0$ proves convergence to $\E f(\mathbf e/2)$ at rank $i$. Such bounded continuous increasing tests determine the joint law on $\R_+^k$: marginal tightness holds by the preceding marginal result, and products of increasing continuous cutoffs approximate upper orthant indicators at continuity thresholds. This proves \eqref{eq:gaps}.
+\end{proof}
+\section{A stationary local dynamical limit}
+
+Proposition \ref{prop:rank} gives an instantaneous local law. To count cards at a large index, we also need temporal averaging; we cannot infer this from instantaneous independence or spatial ergodicity. We establish the appropriate process limit first.
+
+For $i\to\infty$ define, for $s\ge0$ and $j\ge1-i$,
+\[
+ H^{(i)}_j(s)=\frac{G_{i+j}(s/i)}{i}.
+\]
+The rescaling of a retained-mass mark $(t,u)$ to $(s=it,v=u/i)$ preserves Poisson intensity. Accordingly these gaps have the same one-sided mass-transfer updates as $G$, with independent index marks of intensity $ds\,dv$, and drift $\dot H^{(i)}_j=H^{(i)}_j/i$. For every fixed collection of consecutive indices, their initial joint law tends to independent rate-two exponentials by Proposition \ref{prop:rank}. That proposition also gives the limit of the expected excess above a fixed cutoff, namely \eqref{eq:stop}. The process $H^{(i)}$ is stationary in $s$.
+
+We will obtain a zero-drift limiting process $H=(H_j(s):j\in\Z,s\ge0)$ on the two-sided index lattice. Each mark $(s,v)$ at index $j$ with $v<H_j(s-)$ sets $H_j$ to $v$ and transfers the excess $H_j(s-)-v$ to $H_{j+1}$. Marks at distinct indices arise from independent random measures of intensity $ds\,dv$. Its stationary marginal law will be
+\[
+ \mu=\bigotimes_{j\in\Z}\operatorname{Exp}(2).
+\]
+The exponential stationary environment seen from a tagged particle in the homogeneous full-line Hammersley process is classical; see, for example, \cite[Proposition 3.9, author preprint]{BGGS}. This is distinct from convergence at high deterministic rank in our nonhomogeneous drift-jump environment. The following construction proves that convergence and justifies continuation of the limit process at times needed for ergodicity.
+
+\begin{lemma}[Local process convergence]\label{lem:dynamic}
+There exists a stationary process $H$ with the stated zero-drift dynamics and one-time law $\mu$. For every integer $K\ge0$ and $T<\infty$ the restrictions of $H^{(i)}$ to the indices $[-K,K]\cap\Z$ and time interval $[0,T]$ converge in law to the corresponding restrictions of $H$ in the Skorokhod path space. The process is constructed measurably from its independent initial state of law $\mu$ and its index Poisson marks. It is Markov under that law and has the fresh-mark continuation property at bounded stopping times whenever the continuation state has law absolutely continuous with respect to $\mu$.
+\end{lemma}
+\begin{proof}
+Fix $L>K+1$ and $R>0$. Restrict to the finite interval $[-L,K]\cap\Z$, omit incoming transfers from index $-L-1$, and discard all marks with retained-mass coordinate $v>R$. Use the actual initial vector of $H^{(i)}$ and the same low marks, with drift $\dot h=h/i$. This is a well-defined finite system. Compare it to the original $H^{(i)}$ on $[-K,K]$ up to time $T$.
+
+A discrepancy can be caused by an effective original mark with $v>R$ in $[-L,K]$. The expected number of such events is
+\[
+ T\sum_{j=-L}^{K}\E[(H^{(i)}_j(0)-R)_+],
+\]
+by the predictable Poisson compensator and stationarity. On the complement of that event, a difference can enter from the left at index $-L$, but reaching index $-K$ requires an ordered chain of at least $L-K$ low marks, one at each successive index $-L,-L+1,\ldots,-K-1$ in strictly increasing time order. The drift is coordinatewise and cannot propagate a discrepancy across indices; an update affects only its own and the next index. Since the low marks at each index form independent rate-$R$ time processes, the expected number of such ordered chains is $(RT)^{L-K}/(L-K)!$. This follows by integrating over the ordered times in $[0,T]^{L-K}$. Therefore, by \eqref{eq:stop}, the probability of disagreement anywhere on the target window has limsup as $i\to\infty$ at most
+\begin{equation}\label{eq:localbound}
+ \epsilon_{L,R,K,T}:=
+ \frac{(L+K+1)T}{2}e^{-2R}
+       +\frac{(RT)^{L-K}}{(L-K)!}.
+\end{equation}
+This estimate takes account of the unbounded original jump rates, rather than presuming a deterministic propagation speed.
+
+For fixed $L,R,K,T$ the finite truncated law converges to that of the corresponding finite zero-drift system with independent rate-two exponential initial gaps. To see this, couple the finitely many initial coordinates to converge almost surely, using their convergence in law, and use the same independent low Poisson marks. There are finitely many such marks. In the limit the drift between marks vanishes, and each threshold comparison is continuous at the limiting state and mark except in the case of equality. Equality has probability zero because the retained-mass coordinate of each successive mark is independent and continuously distributed given the past. Induction over the marks gives convergence of the finite paths, even uniformly under this coupling. The same reasoning proves joint convergence for any fixed finite number of truncations sharing initial coordinates and marks.
+
+We now construct the infinite process rather than assume its existence. On one probability space put the initial independent exponentials at all integer indices and independent marked Poisson processes at all indices. For every dyadic integer $L=2^m$ use cutoff $R_L=2\log(L+2)$. For fixed $K,T$, compare two of the limiting finite truncations using their common initial coordinates and low marks. Their joint law is the limit of the two corresponding prelimit laws. The probability that their restricted paths differ is at most
+\[
+ \epsilon_{L,R_L,K,T}+
+ \epsilon_{L',R_{L'},K,T}.
+\]
+Indeed this bound is valid as a limsup for the prelimit pair by comparison with the full original process, and equality of the restricted paths is a closed condition in the product of Skorokhod path spaces, so its lower probability bound passes to the limit.
+
+For clarity choose the finite construction on $[-L,L]\cap\Z$ once for each $L$; restricting its paths to $[-L,K]$ is the same as constructing only that prefix, since transfers are directed to the right. For each fixed $K,T$, \eqref{eq:localbound} with $R=R_L$ tends to zero and is summable over dyadic $L$ (the first term is $O(L^{-3})$ and the second decays faster than any power of $L$). By Borel--Cantelli the restrictions of consecutive dyadic truncations are eventually identical on the whole window, almost surely. Intersecting these events over integer $K,T$ gives a measurable process $H$ whose every finite space-time restriction is the eventual restriction of the finite systems. Its coordinates have locally finite jumps and right-continuous paths with left limits. It is adapted to the filtration of the initial variables and Poisson marks. The full marked update rule follows on each window by eventual equality, since all the finitely many coordinates relevant there are bounded on that time interval, and for sufficiently large $L$ every mark below those bounds is retained by the cutoff.
+
+The same bound \eqref{eq:localbound} and the convergence of fixed truncations show that $H^{(i)}$ converges locally in path law to $H$. Explicitly, for any bounded continuous test on the restricted path space, the expectation error produced by replacing the original path by its truncated path is at most twice the supremum norm of the test times the disagreement probability. For the limiting process the dyadic truncations eventually agree on the window almost surely. Let $i\to\infty$ for a fixed truncation, then increase $L$ through dyadic values. At any deterministic time, almost surely no local effective mark occurs at that exact time. Thus local convergence of the stationary prelimit processes (also for any finite collection of time points) proves that $H$ is stationary and its one-time law is $\mu$.
+
+We verify the stated continuation property. Under $H$ the expected number of effective marks with $v>R_L$ in $[-L,K]$ over $[0,T']$ is exactly $(L+K+1)T'e^{-2R_L}/2$, by the compensator, adaptation, and the established stationary one-time law. The same ordered-chain bound for low marks applies on $[0,T']$. For each fixed $K,T'$ and almost every realization, along all sufficiently large dyadic $L$ there is neither such a high effective mark nor such an ordered low-mark chain anywhere in this interval. This follows again from summability. For any starting time $\tau\le T'$, the restriction of the full path to $[\tau,T']$ must therefore agree, on $[-K,K]$, with the eventual restrictions of finite truncations started at its state at $\tau$, using the marks strictly after $\tau$. The comparison argument is the same: the initial data agree, and a difference can only propagate across the forbidden chain or be caused by a high effective mark. This argument holds simultaneously for all starting times of the given realization and hence for bounded stopping times (on an integer enlargement of $T'$ if required).
+
+The construction as a function of an initial configuration and independent marks is defined almost surely for $\mu$-distributed initial data, and therefore for any initial law absolutely continuous with respect to $\mu$. At a bounded stopping time the future independent Poisson marks have the original joint law and are independent of the past, by the strong Markov property of the countable family of independent Poisson random measures. Combining this with pathwise continuation gives the asserted conditional law of the future whenever the stopping state is absolutely continuous with respect to $\mu$. At deterministic times the state has law $\mu$, so this proves the Markov property under the stationary initial law, including its transition semigroup up to $\mu$-null sets. We require no existence assertion for arbitrary unbounded nonstationary configurations.
+\end{proof}
+
+\section{Temporal ergodicity and high-rank averaging}
+
+\begin{lemma}[Temporal ergodicity of the limiting gap dynamics]\label{lem:ergodic}
+For the stationary process of Lemma \ref{lem:dynamic},
+\begin{equation}\label{eq:ergodic}
+ \frac1T\int_0^T H_0(s)\,ds\xrightarrow{L^2}\frac12
+ \qquad(T\to\infty).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let $P_t$ denote the transition semigroup on the real Hilbert space $L^2(\mu)$; it is a contraction by stationarity and Jensen's inequality. It is strongly continuous: for bounded continuous cylinder functions, local paths converge to their initial state at time zero, which gives continuity in $L^2$ by bounded convergence and Jensen's inequality. Density of such cylinder functions and contractivity extend this to all of $L^2(\mu)$.
+
+We show that any common fixed vector $h\in L^2(\mu)$, that is $P_t h=h$ for all $t\ge0$, is constant. Choose a measurable representative of $h$. Stationarity implies for each deterministic $t$,
+\[
+ \E|h(H(t))-h(H(0))|^2
+ =2(\|h\|_2^2-\langle h,P_t h\rangle)=0.
+\]
+Thus along almost every trajectory $h(H(t))=h(H(0))$ at Lebesgue-almost every time. We must justify invariance not just at deterministic times, but across individual mass transfers.
+
+Fix an index $j$ and a finite time horizon $T_0$. The effective jumps at $j$ form a finite sequence almost surely, of expected length $T_0/2$ by stationarity. At any such jump time $\tau$, almost surely $h(H(\tau-))=h(H(0))$. To see this, the expected number of exceptions equals, by the predictable compensator,
+\[
+ \E\int_0^{T_0}H_j(s-)
+       \ind\{h(H(s-))\ne h(H(0))\}\,ds=0.
+\]
+Indeed the entire countable process has at most countably many jump times and agrees with its left limits for Lebesgue-almost every positive time, and the fixed-vector identity holds almost everywhere along each trajectory.
+
+Next we show that the state after an enumerated effective jump at $j$, on $\tau\le T_0$, has a (possibly subprobability) law absolutely continuous with respect to $\mu$. For a $\mu$-null set $B$, the expected number of effective jumps landing in $B$ equals
+\begin{equation}\label{eq:postAC}
+ T_0\int\mu(dx)\int_0^{x_j}\ind\{\mathcal T_{j,v}x\in B\}\,dv ,
+\end{equation}
+where $\mathcal T_{j,v}$ is the map replacing $x_j$ by $v$ and adding the excess $x_j-v$ to $x_{j+1}$. Under $\mu$, conditional on all coordinates except $j,j+1$ and on their sum $z=x_j+x_{j+1}$, the coordinate $x_j$ is uniform on $[0,z]$. This follows from the product exponential density. The retained coordinate $v$ in \eqref{eq:postAC} is integrated over $0\le v\le x_j$; its integrated conditional density is proportional to $z-v$ with respect to Lebesgue measure. Consequently \eqref{eq:postAC} is zero for every $\mu$-null $B$. In particular the law of the state at any specified enumerated jump before $T_0$ is absolutely continuous. Such jump times are stopping times for the filtration of the marks and initial data.
+
+The continuation property of Lemma \ref{lem:dynamic} now gives for any deterministic $\eta>0$,
+\[
+ h(H(\tau+\eta))=h(H(\tau))
+ \quad\text{almost surely on }\{\tau\le T_0\}.
+\]
+For example, apply that property at the bounded time $\tau\wedge T_0$: on $\{\tau\le T_0\}$ its state has the absolutely continuous jump law, while on $\{\tau>T_0\}$ it is the state at deterministic time $T_0$ restricted to that event, also absolutely continuous. The fixed-vector equality for a stationary process implies the same conditional equality at $\mu$-almost every initial state for this $\eta$, so it holds for the absolutely continuous state as well. Fubini's theorem in $\eta\in(0,1)$ and the almost-everywhere-in-time equality to $h(H(0))$ give $h(H(\tau))=h(H(0))$ almost surely on this event. Together with the prejump equality, this proves invariance across every enumerated effective jump. Taking a countable union over indices and integer horizons and then its compensator once more gives, for every $j$,
+\begin{equation}\label{eq:hinvariant}
+ \int\mu(dx)\int_0^{x_j}
+       \ind\{h(\mathcal T_{j,v}x)\ne h(x)\}\,dv=0 .
+\end{equation}
+
+Again condition on all other coordinates and the sum $z$ of the adjacent pair. For almost every conditioned state the measurable function of $x_j$ has equal values at almost every pair $(x_j,v)$ with $0\le v\le x_j\le z$, by \eqref{eq:hinvariant}. The same holds for almost every unordered pair by exchanging the two coordinates of this triangle, so the function is almost everywhere constant on the segment. In particular $h$ is invariant $\mu$-almost everywhere under swapping the adjacent indices $j,j+1$. These swaps generate all finite permutations of the indices; hence by the Hewitt--Savage zero-one law for independent identically distributed coordinates, $h$ is constant $\mu$-almost everywhere.
+
+For a centered $f\in L^2(\mu)$ the mean ergodic theorem for the strongly continuous contraction semigroup yields
+\[
+ \frac1T\int_0^T P_t f\,dt\longrightarrow0\quad\text{in }L^2(\mu).
+\]
+For this implication one can note that the common fixed spaces of $P_t$ and $P_t^*$ agree by the equality case of Cauchy--Schwarz for contractions. The orthogonal complement of the fixed space is the closed span of differences $(I-P_s)g$, whose averages are bounded by $2s\|g\|_2/T$ using the semigroup property. This proves the stated convergence. By the Markov property and stationarity the variance of the path average is
+\begin{align*}
+ \E\left|\frac1T\int_0^T f(H(t))\,dt\right|^2
+ &=\frac{2}{T}\int_0^T (1-t/T)
+                  \langle f,P_t f\rangle\,dt .
+\end{align*}
+This tends to zero: the unweighted Ces\`aro mean of $\langle f,P_t f\rangle$ tends to zero by the semigroup convergence, and the weighted mean above is the integral of its partial integrals divided by $T^2/2$. More explicitly the partial integral to $u$ is $o(u)$, and the displayed expression is $2/T^2$ times its integral over $u\in[0,T]$. Taking $f(x)=x_0-1/2$, centered and square-integrable under $\mu$, proves \eqref{eq:ergodic}.
+\end{proof}
+\begin{proposition}[Averaging at high deterministic rank]\label{prop:averaging}
+For any fixed $\tau>0$, and uniformly over deterministic starting times $a\in\R$ in the sense that the expectation does not depend on the choice of $a$,
+\begin{equation}\label{eq:gapavg}
+ \frac1i\int_a^{a+\tau}G_i(t)\,dt
+ \xrightarrow{L^1}\frac{\tau}{2}.
+\end{equation}
+The same conclusion holds for deterministic $\tau_i\to\tau\ge0$ and starting times $a_i$. If $J_i((a,a+\tau])$ counts jumps of particle $i$ in the interval, then
+\begin{equation}\label{eq:jumpavg}
+ \frac1i J_i((a_i,a_i+\tau_i])
+       \xrightarrow{L^1}\frac{\tau}{2}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Fix $T<\infty$. Lemma \ref{lem:dynamic} gives convergence in law of the truncated time average $(1/T)\int_0^T\min(H_0^{(i)}(s),A)\,ds$ to the analogous average of $H$ for any $A>0$. Integration of this bounded continuous coordinate function is continuous on the Skorokhod space: convergence holds pointwise at continuity times of a limit path and hence under the integral by bounded convergence. By stationarity and \eqref{eq:stop}, for the original and limiting process, respectively, the costs in $L^1$ of removing the cutoff are
+\[
+ \E[(H^{(i)}_0(0)-A)_+]\longrightarrow\tfrac12 e^{-2A},
+ \qquad
+ \E[(H_0(0)-A)_+]=\tfrac12 e^{-2A}.
+\]
+Using the absolute difference from $1/2$ as a bounded test for the truncated averages and then removing $A$ yields
+\begin{align}
+ &\lim_{i\to\infty}
+ \E\left|\frac1T\int_0^T H^{(i)}_0(s)\,ds-\frac12\right|\notag\\
+ &\qquad=\E\left|\frac1T\int_0^T H_0(s)\,ds-\frac12\right| .
+ \label{eq:block}
+\end{align}
+
+Partition a fixed interval $[a,a+\tau]$ of original logarithmic time into blocks of length $T/i$ and a remainder shorter than $T/i$. By stationarity each normalized block has the same law as the rescaled time average in \eqref{eq:block}, namely its contribution to the integral in \eqref{eq:gapavg} is $(T/i)$ times that average. The triangle inequality for expectations bounds the normalized total absolute error by $\tau$ times the left side of \eqref{eq:block} before its limit, plus a remainder tending to zero as $i\to\infty$ for fixed $T$ because $\E G_i/i$ stays bounded by \eqref{eq:mean}. Send $i\to\infty$ and then $T\to\infty$, using Lemma \ref{lem:ergodic} for the right side of \eqref{eq:block}. This proves \eqref{eq:gapavg}. A deterministic change from $\tau$ to $\tau_i$ costs at most $|\tau_i-\tau|\E G_i/i$ in $L^1$ for the integrals, so the conclusion extends, including $\tau=0$. Stationarity handles any deterministic starting times.
+
+In the marked index realization the jump count has predictable intensity $G_i(t-)$. On a bounded deterministic interval its compensated counting martingale has squared mean equal to the expected integrated intensity, which is $\tau_i\E G_i(0)=O(i)$ for bounded lengths. Thus after division by $i$ the martingale error tends to zero in $L^2$, hence also $L^1$. The compensator integral already satisfies \eqref{eq:gapavg}; this proves \eqref{eq:jumpavg}.
+\end{proof}
+
+\section{The central pile-size limit}
+
+\subsection{Poissonization, entrance time and concentration}
+In physical time use the ordinary Hammersley process and restrict its space-time arrivals to $[0,1]\times[0,\infty)$. The time process of these arrivals is Poisson of rate one; their spatial labels in arrival order are independent uniforms on $(0,1)$, independent of the arrival clock. Greedy patience sorting of this infinite sequence of labels has exactly the pile-top evolution of the particles in $[0,1]$ (with a new pile upon entrance of the first outside particle when necessary). The relative order of the first $n$ labels is a uniformly random permutation.
+
+Denote the number of strip arrivals up to physical time $n$ by $P_n$; it has mean $n$ and Poisson law. The first entrance time of rank $i$ into the strip is
+\[
+ T_i=\inf\{s>0:Y_i(s)\le1\}.
+\]
+Almost surely $T_i\in(0,\infty)$: in any fixed strip there is a positive first arrival time, and eventually arbitrarily many increasing labels occur (also by the classical shape law). Each $Y_i$ only moves left, so a particle that enters never leaves the strip. Its rank does not change under any of the jumps. Its pile count at physical time $n$ is, exactly,
+\begin{equation}\label{eq:pilecount}
+ S_{P_n}(i)=
+ \begin{cases}
+  0,&T_i>n,\\
+  1+J_i((\log T_i,\log n]),&T_i\le n.
+ \end{cases}
+\end{equation}
+Here $J_i$ is the logarithmic-time jump count from Proposition \ref{prop:averaging}; the unique entrance jump itself contributes the first card. Boundary events have probability zero by continuity of the Poisson locations and times.
+
+Since $\{T_i\le s\}=\{X_i(\log s)\le s\}$ and the logarithmic system is stationary, \eqref{eq:pos} implies
+\begin{equation}\label{eq:entrylln}
+ T_i/i^2\xrightarrow{\PP}1/4.
+\end{equation}
+For deterministic $i\sim\theta\sqrt n$ with $0<\theta<2$, choose $\varepsilon>0$ small enough that $(1+\varepsilon)\theta^2/4<1$. With probability tending to one, $T_i$ lies between $(1-\varepsilon)i^2/4$ and $(1+\varepsilon)i^2/4$, with both endpoints below $n$. On that event the count in \eqref{eq:pilecount} is squeezed between one plus logarithmic-time counts starting at, respectively, $\log((1+\varepsilon)i^2/4)$ and $\log((1-\varepsilon)i^2/4)$, ending at $\log n$. The two deterministic interval lengths converge to
+\[
+ \log\frac{4}{(1+\varepsilon)\theta^2}
+ \quad\text{and}\quad
+ \log\frac{4}{(1-\varepsilon)\theta^2}.
+\]
+By \eqref{eq:jumpavg}, first letting $n\to\infty$ and then $\varepsilon\downarrow0$, we conclude
+\begin{equation}\label{eq:poisprob}
+ S_{P_n}(i)/i\xrightarrow{\PP}\log(2/\theta).
+\end{equation}
+Although the entry time is random and depends on the entire process, no independence of the count after entry is assumed here; the two deterministic-window counts sandwich it on the entry event.
+
+\subsection{Convergence of the first moment}
+To prove $L^1$ rather than only convergence in probability, compute the expectation of the post-entrance count by its compensator. At logarithmic time $t$, once the particle has entered, a jump of rank $i$ automatically occurs in the strip. The predictable rate of post-entrance jumps at rank $i$ is exactly
+\[
+ G_i(t-)\ind\{X_i(t-)\le e^t\}.
+\]
+It excludes the entrance itself because the pre-jump position at entrance is still beyond the strip. By the compensator identity, stationarity and the change of variable $s=e^t$,
+\begin{equation}\label{eq:expcount}
+ 0\le \E S_{P_n}(i)
+    -\int_0^n \E[G_i(0)\ind\{X_i(0)\le s\}]\frac{ds}{s}
+ \le 1 .
+\end{equation}
+For precision one can first integrate over finite logarithmic intervals and then monotonically extend their lower endpoints to $-\infty$; both sides are nonnegative counts and their expected integrals, so Tonelli and monotone convergence apply. At each deterministic time the pre- and post-state agree almost surely.
+
+Divide the integral in \eqref{eq:expcount} by $i$ and substitute $s=i^2v$. By \eqref{eq:pos}, \eqref{eq:mean} and uniform integrability of $G_i(0)/i$, for each fixed $v\ne1/4$,
+\[
+ \E\left[\frac{G_i(0)}{i}\ind\{X_i(0)/i^2\le v\}\right]
+ \longrightarrow \tfrac12\ind\{v>1/4\}.
+\]
+On any interval bounded away from zero the expectations are uniformly bounded. Near zero we need an additional integrable estimate. The event $X_i(0)\le i^2v$ is that the rectangle $[0,i^2v]\times[0,1]$ contains an increasing chain of length $i$. The expected number of such chains in a planar Poisson process of unit intensity equals $(i^2v)^i/(i!)^2$ (integrate the $i$ ordered spatial and $i$ ordered time coordinates). Thus
+\[
+ \PP(X_i(0)\le i^2v)\le\frac{(i^2v)^i}{(i!)^2}
+                      \le (e^2 v)^i .
+\]
+Here $i!\ge (i/e)^i$. Also $G_i(0)\le X_i(0)$, so for any fixed $0<a<e^{-2}$,
+\begin{align*}
+ \int_0^a
+  \E\left[\frac{G_i(0)}{i}\ind\{X_i(0)\le i^2v\}\right]\frac{dv}{v}
+ &\le i\int_0^a (e^2v)^i\,dv\\
+ &=\frac{ia}{i+1}(e^2a)^i\longrightarrow0.
+\end{align*}
+Since $n/i^2\to\theta^{-2}>1/4$, choose $a$ also smaller than $1/4$ and apply dominated convergence on $v\ge a$ up to a fixed upper bound, allowing the endpoint $n/i^2$ to vary. We obtain from \eqref{eq:expcount}
+\[
+ \frac{\E S_{P_n}(i)}{i}
+ \longrightarrow \frac12\int_{1/4}^{\theta^{-2}}\frac{dv}{v}
+ =\log(2/\theta).
+\]
+Together with \eqref{eq:poisprob} and nonnegativity, this proves
+\begin{equation}\label{eq:poisL1}
+ S_{P_n}(i)/i\xrightarrow{L^1}\log(2/\theta).
+\end{equation}
+Indeed nonnegative random variables converging in probability to a finite nonnegative constant and with converging first moments converge in $L^1$ (use the identity for absolute difference via the minimum with the constant).
+
+\subsection{De-Poissonization}
+Under the common infinite label sequence, $S_m(i)$ is nondecreasing in $m$ for each rank $i$: later arrivals never remove previously assigned cards. Fix $\varepsilon>0$ sufficiently small that $\theta/\sqrt{1-\varepsilon}<2$. Independently of the sequence, take $P^-$ and $P^+$ with Poisson means $(1-\varepsilon)n$ and $(1+\varepsilon)n$, respectively. With probability tending to one exponentially rapidly, $P^-\le n\le P^+$. The monotonicity then gives
+\[
+ S_{P^-}(i)\le S_n(i)\le S_{P^+}(i).
+\]
+The Poissonized argument \eqref{eq:poisL1} applies at physical times $(1\pm\varepsilon)n$ as well, with limiting normalized rank $\theta/\sqrt{1\pm\varepsilon}$. Dividing the sandwich by $i$, the corresponding limiting lower and upper constants are $\log(2\sqrt{1-\varepsilon}/\theta)$ and $\log(2\sqrt{1+\varepsilon}/\theta)$. Letting $\varepsilon\downarrow0$ proves convergence in probability of $S_n(i)/i$ to $\log(2/\theta)$.
+
+The same squeeze holds for first moments, since without conditioning,
+\[
+ S_{P^-}(i)-P^-\ind\{P^->n\}\le S_n(i)
+ \le S_{P^+}(i)+n\ind\{P^+<n\}.
+\]
+The expected error terms are exponentially small up to polynomial factors in $n$ by Poisson Chernoff bounds (for the first, also apply Cauchy--Schwarz and its second moment). Thus after division by $i\sim\theta\sqrt n$ they vanish, and the means have the same limit after sending $\varepsilon\downarrow0$. Nonnegativity again gives convergence in $L^1$. Multiplying by $i/\sqrt n\to\theta$ proves Theorem \ref{thm:main}.
+
+\section*{AI-use declaration}
+Generative AI was used extensively in mathematical exploration, derivation and checking of the ranked-gap and temporal arguments, and preparing and revising the manuscript, including the companion note. All arguments needed from the private companion are presented here to permit independent mathematical scrutiny. No formal proof-assistant certification or external referee verification is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AD93}
+D. Aldous and P. Diaconis,
+\emph{Patience Sorting, Longest Increasing Subsequences and a Continuous Space Analog of the Simple Asymmetric Exclusion Process},
+unpublished notes, July 8, 1993.
+\href{https://www.stat.berkeley.edu/~aldous/Research/OP/patience.pdf}{Author's copy}.
+
+\bibitem{AD95}
+D. Aldous and P. Diaconis,
+\emph{Hammersley's interacting particle process and longest increasing subsequences},
+Probab. Theory Related Fields \textbf{103} (1995), 199--213.
+\href{https://doi.org/10.1007/BF01204214}{DOI: 10.1007/BF01204214}.
+
+\bibitem{AD99}
+D. Aldous and P. Diaconis,
+\emph{Longest increasing subsequences: from patience sorting to the Baik--Deift--Johansson theorem},
+Bull. Amer. Math. Soc. (N.S.) \textbf{36} (1999), 413--432.
+\href{https://www.stat.berkeley.edu/~aldous/Papers/me86.pdf}{Author's copy}.
+
+\bibitem{BGGS}
+A.-L. Basdevant, L. Gerin, J.-B. Gou\'er\'e and A. Singh,
+\emph{From Hammersley's lines to Hammersley's trees},
+Probab. Theory Related Fields \textbf{171} (2018), 1--51.
+\href{https://arxiv.org/abs/1605.02981}{arXiv:1605.02981}.
+
+\bibitem{Companion}
+Z. Wang,
+\emph{Left Hammersley: exact stationary joint densities, strict increasing gaps and particle-index local limit},
+private companion note, December 25, 2026, Sections 1--4.
+The ranked local limit used here is reproduced with proof in Proposition \ref{prop:rank}.
+\end{thebibliography}
+\end{document}
+

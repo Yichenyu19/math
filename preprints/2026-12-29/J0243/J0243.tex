@@ -1,0 +1,688 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\gap}{\operatorname{gap}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf1}
+\title[Dilute gaps of facilitated dynamics]{Exact dilute spectral gaps of one-neighbor facilitated dynamics on fixed finite graphs}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{}
+\subjclass[2020]{60K35, 60J27, 60J28, 05C50}
+\keywords{Facilitated dynamics, spectral gap, biased annihilating branching process, FA-1f, independent sets}
+\begin{document}
+\begin{abstract}
+For every fixed finite connected graph we determine the leading
+low-density spectral gap of the one-neighbor facilitated particle
+system appearing in Aldous and Fill's Open Problem~14.31. The result
+also allows a nondecreasing facilitation rate depending on the
+number of occupied neighbors, including the standard indicator
+FA-1f model. The coefficient is the minimum of the singleton
+random-walk gap, at its effective rate, and a two-particle killed
+independent-set eigenvalue. A symmetric Schur reduction yields all
+first-order slow eigenvalues with a fixed-graph error estimate,
+and a tagged-pair Poisson coupling shows that higher independent-set
+layers cannot give a smaller gap. At the opposite endpoint we
+also determine the high-density coefficient, which is the
+edge-connectivity for the original multiplicity-rate model.
+These are fixed-graph asymptotics, not uniform estimates along
+growing graphs.
+\end{abstract}
+\maketitle
+
+\section{Model, background and results}
+
+In their unfinished monograph \cite[Chapter~14, Section~14.6.1]{AF},
+Aldous and Fill describe a continuous-time particle process on a
+finite graph, attributed to Neuhauser and Sudbury \cite{NS}, and
+ask in Open Problem~14.31 for bounds on its relaxation time
+$\tau_2$. The original chapter is dated March 10, 1994.
+For each oriented edge whose source is occupied, the target
+flips from empty to occupied at rate $\theta$ and from occupied
+to empty at rate $1$. This is the biased annihilating branching
+process (BABP), with the rate at a target proportional to its
+number of occupied neighbors. The standard one-spin facilitated
+Fredrickson--Andersen model (FA-1f) uses instead an indicator
+of the presence of at least one facilitating neighbor.
+We treat both cases.
+
+Let $G=(V,E)$ be a fixed finite connected simple undirected graph
+with $n=|V|\geq2$ and maximum degree $\Delta$. The state space is
+$\Omega=\{A\subset V:A\ne\varnothing\}$, the sets of occupied
+vertices. In FA-1f terminology these sets correspond to the
+facilitating vacancies. For $A\subset V$ put
+\[
+ m_A(x)=|\{y\in A:\{x,y\}\in E\}|.
+\]
+Fix a function $c:\{0,1,\ldots,\Delta\}\to[0,\infty)$ such
+that $c(0)=0$ and $c(j)>0$ for $j\geq1$, and assume $c$ is
+nondecreasing. For $\theta>0$ the transition rates are
+\begin{equation}\label{rates}
+\begin{split}
+ Q_\theta(A,A\cup\{x\})&=\theta c(m_A(x)), \quad x\notin A,\\
+ Q_\theta(A,A\setminus\{x\})&=c(m_A(x)), \quad x\in A.
+\end{split}
+\end{equation}
+The last occupied vertex cannot be removed. The original
+Aldous--Fill model is $c(j)=j$, while the unnormalized
+indicator FA-1f case is $c(j)=\one_{\{j\geq1\}}$.
+Writing $p=\theta/(1+\theta)$, the conventional heat-bath
+normalization for the latter has generator $Q_\theta/(1+\theta)$,
+so its birth and death rates are respectively $p$ and $1-p$
+on facilitated sites.
+
+The chain is irreducible for $\theta>0$: any nonempty occupied
+set can grow to $V$ by births along the boundary, and each such
+positive-rate path has a positive-rate reverse path.
+The reversible probability measure is
+\begin{equation}\label{invariant}
+ \pi_\theta(A)
+   =\frac{\theta^{|A|}}{(1+\theta)^n-1},\qquad A\ne\varnothing.
+\end{equation}
+Indeed $m_A(x)$ is unchanged by flipping the occupancy of $x$,
+and the reversible weight ratio for a birth is $\theta$.
+Write $\gamma_c(G,\theta)$ for the least positive eigenvalue
+of $-Q_\theta$, so the relaxation time is $1/\gamma_c(G,\theta)$.
+
+The historical problem asks broadly for bounds on the
+relaxation time, not specifically for a dilute asymptotic with
+the graph fixed. Extensive work on the indicator FA-1f model
+already provides gap and mixing estimates on both finite and
+infinite graphs. In particular, Cancrini, Martinelli, Roberto
+and Toninelli \cite{CMRTnotes} give general finite-graph
+estimates, and the work of Pillai and Smith \cite{PS17,PS19},
+Shapira \cite{Shapira}, and Hartarsky, Martinelli and Toninelli
+\cite{HMT} addresses sparse-density growing-graph regimes.
+We do not claim to be the first to give bounds related to
+Open Problem~14.31. Here the question is the exact coefficient
+as $\theta\downarrow0$ with an arbitrary given finite $G$
+held fixed. In particular these limits do not prescribe the
+gap when $|V|$ grows with $1/\theta$.
+
+Let $L_G$ be the continuous-time generator of a single random
+walker which jumps across each edge incident to its position at
+rate $1$. Thus $-L_G$ is the combinatorial graph Laplacian,
+and let $\lambda_G>0$ be its least positive eigenvalue.
+Set
+\begin{equation}\label{aandh}
+ a=\frac{c(1)}{2},\qquad
+ h(j)=\frac{c(j)\,j c(1)}{c(j)+j c(1)}\quad(2\leq j\leq\Delta).
+\end{equation}
+For the pair process, the states are unordered pairs
+$\{u,v\}$ of distinct nonadjacent vertices. One particle
+may jump to a neighboring vertex that remains nonadjacent
+to the other particle, at rate $a$ for each such edge.
+In addition, for each common neighbor of the pair it is
+killed at rate $h(2)$. The total killing rate is the sum
+over the common neighbors. Denote by $\Lambda_2^c$
+the smallest eigenvalue of minus this killed generator;
+if there are no such independent pairs, set
+$\Lambda_2^c=+\infty$. When $\Delta=1$, there are no pairs
+in a connected graph, so $h(2)$ need not be defined.
+
+\begin{theorem}\label{main}
+For every $G$ and $c$ as above,
+\begin{equation}\label{maintheorem}
+ \gamma_c(G,\theta)
+   =\theta\min\{a\lambda_G,\Lambda_2^c\}
+      +O_{G,c}(\theta^{3/2})\qquad(\theta\downarrow0).
+\end{equation}
+The coefficient in \eqref{maintheorem} is strictly positive.
+In the original Aldous--Fill model $c(j)=j$, let
+$\Lambda_{\mathrm{pair}}$ be the least minus-generator
+eigenvalue for two independent rate-one-per-edge walkers
+killed upon reaching distance at most one, on the
+unordered nonadjacent distinct pairs. With the same empty
+state-space convention,
+\begin{equation}\label{BABP}
+ \lim_{\theta\downarrow0}\frac{\gamma_c(G,\theta)}{\theta}
+ =\frac12\min\{\lambda_G,\Lambda_{\mathrm{pair}}\}.
+\end{equation}
+\end{theorem}
+
+A complete description of the slow spectrum will be given
+in Section~\ref{slow}. The opposite-density endpoint is
+also explicit.
+
+\begin{theorem}\label{high}
+For the same fixed $G$ and $c$, put
+\[
+ b(A)=\sum_{x\notin A}c(m_A(x)).
+\]
+Then
+\begin{equation}\label{highformula}
+ \lim_{\theta\to\infty}\frac{\gamma_c(G,\theta)}{\theta}
+   =\min_{\varnothing\ne A\subsetneq V} b(A)>0.
+\end{equation}
+For $c(j)=j$ the right-hand side is the edge-connectivity
+of $G$. For the indicator case it is one, and the
+heat-bath-normalized gap tends to one.
+\end{theorem}
+
+\section{A symmetric reduction of the generator}\label{slow}
+
+Write the sum of possible death rates at a state $A$ as
+\[
+ d(A)=\sum_{x\in A}c(m_A(x)).
+\]
+At $\theta=0$ the possible transitions are deaths, and the
+absorbing states are precisely the nonempty independent
+sets $\mathcal I$ of $G$. All other states have at least
+one occupied edge and hence $d(A)>0$; their pure-death
+dynamics must eventually reach $\mathcal I$. These are
+exactly the transient states of this finite pure-death chain.
+Write $\mathcal T=\Omega\setminus\mathcal I$.
+
+We use a symmetric matrix reduction, taking the singular
+reversible measure into account explicitly. Let
+$D_{\pi_\theta}=\diag(\pi_\theta(A):A\in\Omega)$ and form
+\[
+ H_\theta=-D_{\pi_\theta}^{1/2}
+             Q_\theta D_{\pi_\theta}^{-1/2}.
+\]
+It is real symmetric and positive semidefinite, with the
+same eigenvalues as $-Q_\theta$. Its diagonal at $A$
+is $d(A)+\theta b(A)$. If $A$ and $A\cup\{x\}$ are
+connected by a legal birth, its corresponding off-diagonal
+entries in either direction are
+$-\sqrt\theta\,c(m_A(x))$, by the weight ratio in
+\eqref{invariant}. All other off-diagonal entries are zero.
+
+Order the matrix by $(\mathcal I,\mathcal T)$. Independent
+sets do not have transitions directly between one another,
+since a legal birth to an independent set creates an edge
+and no death is possible there. Consequently
+\begin{equation}\label{block}
+ H_\theta=
+ \begin{pmatrix}
+    \theta B&-\sqrt\theta\,C\\
+    -\sqrt\theta\,C^{\mathsf T}&D_\theta
+ \end{pmatrix},\qquad
+ D_\theta=D_0+O_{G,c}(\sqrt\theta),
+\end{equation}
+where $B=\diag(b(J):J\in\mathcal I)$,
+$D_0=\diag(d(A):A\in\mathcal T)>0$, and $C$ is
+the fixed matrix with entry
+\[
+ C_{J,A}=
+ \begin{cases}
+ c(m_J(x)),& A=J\cup\{x\},\ x\notin J,\ m_J(x)\geq1,\\
+ 0,&\text{otherwise}.
+ \end{cases}
+\]
+Define the finite symmetric effective matrix
+\begin{equation}\label{K}
+ K=B-CD_0^{-1}C^{\mathsf T}
+ \quad\text{on }\mathbb R^{\mathcal I}.
+\end{equation}
+The diagonal positivity of $D_0$ makes $D_\theta$ strictly
+positive definite for sufficiently small $\theta>0$.
+The Schur complement of $D_\theta$ in $H_\theta$ is
+positive semidefinite and after division by $\theta$
+converges to $K$. Hence $K$ is positive semidefinite.
+
+\begin{lemma}\label{slowlemma}
+Let $N=|\mathcal I|$ and let $\kappa_1\leq\cdots\leq\kappa_N$
+be the eigenvalues of $K$, counted with multiplicity.
+Let the ordered eigenvalues of $H_\theta$ be
+$\lambda_1(\theta)\leq\cdots\leq\lambda_{|\Omega|}(\theta)$.
+Then
+\begin{equation}\label{slowformula}
+ \lambda_i(\theta)=\theta\kappa_i+O_{G,c}(\theta^{3/2})
+ \quad(1\leq i\leq N).
+\end{equation}
+The remaining eigenvalues tend to the multiset of
+$d(A)$ for $A\in\mathcal T$.
+\end{lemma}
+
+\begin{proof}
+The symmetric matrices $H_\theta$ converge in norm to
+$\diag(0,D_0)$, so Weyl's eigenvalue inequality gives
+convergence of the remaining eigenvalues and shows that
+exactly $N$ eigenvalues tend to zero. We make their first
+order precise using inertia. For $w$ in any fixed bounded
+interval the block $D_\theta-\theta wI$ is positive
+definite for small $\theta$. The Schur complement of that
+block in $H_\theta-\theta wI$ is
+\[
+ \theta\left(K_\theta(w)-wI\right),\qquad
+ K_\theta(w)=B-C(D_\theta-\theta wI)^{-1}C^{\mathsf T}.
+\]
+The resolvent identity for matrix inverses and
+\eqref{block} give
+\[
+ \|K_\theta(w)-K\|\leq M\sqrt\theta
+\]
+uniformly for $w$ in the chosen interval, with $M>0$
+depending only on $G,c$ and the interval. Take it large
+enough in advance to contain
+$[-1,\kappa_N+1]$.
+By congruence elimination, Sylvester's law of inertia
+says that the number of eigenvalues of $H_\theta$ below
+$\theta w$ is precisely the number of negative eigenvalues
+of $K_\theta(w)-wI$, counted with multiplicity.
+For each $i\leq N$, choose
+$w_\pm=\kappa_i\pm2M\sqrt\theta$.
+Weyl's inequality shows that $K_\theta(w_-)-w_-I$
+has at most $i-1$ negative eigenvalues, while
+$K_\theta(w_+)-w_+I$ has at least $i$.
+Thus
+\[
+ \theta(\kappa_i-2M\sqrt\theta)\leq
+ \lambda_i(\theta)<\theta(\kappa_i+2M\sqrt\theta).
+\]
+This proves \eqref{slowformula} with multiplicities,
+without assuming simplicity of any slow eigenvalue.
+\end{proof}
+
+\section{The effective matrices on independent-set layers}
+
+Let $\mathcal I_k$ be the collection of independent sets of
+cardinality $k$. The matrix $K$ is block diagonal with
+respect to these layers: a transient state contributing to
+$C_{J,A}$ has one more particle than $J$; if it contributes
+also to $C_{J',A}$, then $|J'|=|J|$.
+
+Fix $J\in\mathcal I_k$ and a permitted birth at
+$x\notin J$. Put $j=m_J(x)\geq1$.
+The occupied graph induced by $A=J\cup\{x\}$ is a star
+with center $x$ and $j$ leaves from $J$, plus possibly
+isolated vertices. In particular
+\[
+ d(A)=c(j)+j c(1),\qquad C_{J,A}=c(j).
+\]
+The diagonal contribution of this birth to $K$ equals
+\begin{equation}\label{diagbirth}
+ c(j)-\frac{c(j)^2}{c(j)+jc(1)}
+       =\frac{c(j)jc(1)}{c(j)+jc(1)} .
+\end{equation}
+If $j=1$, there is exactly one other independent set $J'$
+which can give $A$ by one birth: it is obtained from $J$
+by moving its unique adjacent particle to $x$.
+In this case $C_{J',A}=c(1)$ and
+$d(A)=2c(1)$, so the off-diagonal entry contributed to
+$K_{J,J'}$ is $-c(1)/2=-a$. The diagonal contribution
+\eqref{diagbirth} is $a$. There is no double counting,
+as this move identifies $A=J\cup J'$.
+
+If $j\geq2$, no deletion of a single leaf from $A$
+can remove all its occupied edges, and removal of the
+center is the only one-vertex deletion giving an independent
+set. Therefore this transient state produces no off-diagonal
+entry in the independent-set matrix; it contributes only
+the diagonal term $h(j)$ in \eqref{diagbirth}.
+
+It follows that $K|_{\mathcal I_k}=-F_k$, where $F_k$
+is the generator (restricted to the surviving states) of
+the following killed Markov chain on independent $k$-sets:
+\begin{itemize}
+\item for any empty vertex $x$ having exactly one occupied
+neighbor, move that particle to $x$ at rate $a$;
+\item for any empty vertex $x$ having $j\geq2$ occupied
+neighbors, kill the entire chain at rate $h(j)$.
+\end{itemize}
+The moves are reversible with respect to counting measure
+on $\mathcal I_k$: they have the same rate in each direction,
+since both initial and final sets are independent and the
+unique-neighbor property holds in the reverse move.
+Thus $F_k$ is symmetric and substochastic.
+
+This has an equivalent interpretation by fast absorption.
+In the zero-birth chain starting from $A=J\cup\{x\}$,
+the first death removes the center at rate $c(j)$ or one
+of the leaves at total rate $jc(1)$. If $j=1$ the leaf
+death gives precisely the singleton move described above.
+If $j\geq2$ and the first death removes a leaf, some
+occupied edge remains, so further deaths are needed before
+reaching an independent set and its cardinality is then
+strictly below $k$. The probabilities in this description
+give the same rates $a$ and $h(j)$ as
+\eqref{diagbirth}. The symmetric reduction has the advantage
+that it directly yields all first-order eigenvalues and
+their error bound.
+
+For $k=1$ no killing is possible and $F_1=aL_G$.
+For $k=2$ the chain is exactly the pair process defining
+$\Lambda_2^c$. Critically, it is not enough to know these
+two blocks alone: independent sets with many particles
+have negligible equilibrium weight as $\theta\downarrow0$
+but may in principle contribute slow eigenvalues.
+The next section compares all of them.
+
+\section{A tagged-pair comparison}
+
+\begin{lemma}\label{pairlemma}
+For every nonempty independent-set layer $\mathcal I_k$ with
+$k\geq2$, the smallest eigenvalue $\Lambda_k^c$ of $-F_k$
+satisfies $\Lambda_k^c\geq\Lambda_2^c>0$.
+\end{lemma}
+
+\begin{proof}
+Start the killed $k$-particle chain at any independent set.
+Assign distinct labels to the particles and track them during
+moves. Select two labels, and start the killed pair process
+at their initial positions. Let
+$R\geq\max(a,h(2),\ldots,h(\Delta))$; use independent rate
+$R$ Poisson clocks at all vertices and independent marks
+uniform on $[0,R]$. A clock at a vertex with one occupied
+neighbor yields its unique particle move if the mark is
+less than $a$. A clock at a vertex with $j\geq2$
+neighbors kills if its mark is less than $h(j)$.
+The respective process ignores all other rings. This
+gives exactly the specified rates. Use the same clocks
+and marks for both processes.
+
+While the larger process survives, maintain the property
+that the two-particle set is exactly the positions of its
+two selected labels. We check every possible clock ring.
+If the target vertex is occupied in the larger set, it
+has no other occupied neighbor since that set is independent.
+It is ineligible in both processes, whether or not its
+label is selected. For an empty target, let $j$ and $j'$
+be the numbers of its occupied neighbors in the full and
+selected pair sets; then $j'\leq j$.
+
+If $j=0$, both processes ignore the ring. If $j=1$, a
+selected-particle move agrees in both processes, and a
+move of an unselected label leaves the pair unchanged.
+If $j\geq2$ and $j'=0$, the pair ignores the ring.
+If $j'=1$ then a pair move would require a mark less
+than $a$; if $j'=2$ a pair killing requires a mark less
+than $h(2)$. In either case that mark kills the larger
+process. Indeed the function $(u,v)\mapsto uv/(u+v)$ is
+increasing in each strictly positive argument, and
+$c$ is nondecreasing. Hence $h(j)\geq h(2)\geq
+2c(1)/3>a$ for every $j\geq2$ for which it is defined.
+This exhausts the possibilities while both are alive.
+Thus the selected positions agree with the pair until the
+larger chain's killing time, and the larger chain cannot
+outlive the pair. Continue the pair after the larger
+chain dies, using the same clocks. The marginal rates
+of each chain are correct at every surviving state.
+
+Write $s_k(t)=\max_{J\in\mathcal I_k}\Pp_J(\text{alive at }t)$.
+The lifetime coupling gives $s_k(t)\leq s_2(t)$ for all $t$.
+For any finite symmetric substochastic generator $F$ on a
+nonempty set with smallest minus-generator eigenvalue
+$\Lambda$, the exponential decay rate of this maximal
+survival probability is $\Lambda$. To see this, let
+$S_t=\exp(tF)$. Its nonnegative entries give
+$\|S_t\|_{\infty\to\infty}=\|S_t\one\|_\infty$.
+Its Euclidean operator norm is $e^{-\Lambda t}$, and
+equivalence of norms in the finite-dimensional space
+bounds these two operator norms by fixed multiples of
+one another. Taking $-t^{-1}$ times logarithms as
+$t\to\infty$ proves the assertion. Consequently the
+survival comparison yields $\Lambda_k^c\geq\Lambda_2^c$.
+
+For the pair, any initial independent pair can reach
+a pair at distance two along a shortest path between
+the two vertices: if the distance is greater than two,
+move one towards the other, stopping while that distance
+remains at least two. These are legal rate-$a$ moves
+in the pair process. At distance two there is a common
+neighbor, and thus positive killing rate. In a finite
+state space, this implies that every state's probability
+of being killed by some fixed time $T>0$ is bounded away
+from zero uniformly over all states (choose a finite
+positive-probability path and killing sequence from each
+state and take a finite minimum). The Markov property
+then bounds $s_2(\ell T)\leq(1-\epsilon)^\ell$ for some
+$\epsilon>0$. The exponential rate is strictly positive,
+as required.
+\end{proof}
+
+The block $-F_1=-aL_G$ has one zero eigenvalue and its
+least positive one is $a\lambda_G$. Every other nonempty
+layer is strictly positive by Lemma~\ref{pairlemma}.
+As $k=2$ is itself one of these layers whenever it
+exists, the least strictly positive eigenvalue of the
+effective matrix $K$ is exactly
+$\min(a\lambda_G,\Lambda_2^c)$, including the convention
+for an empty pair layer. Thus $K$ has simple zero and
+Lemma~\ref{slowlemma} proves \eqref{maintheorem}. It also
+proves the claimed complete slow-spectrum description:
+the eigenvalues of the $-F_k$, with multiplicities,
+are the coefficients in \eqref{slowformula}.
+
+For $c(j)=j$ we have $a=1/2$ and $h(j)=j/2$.
+From any independent set, two or more of its particles
+can individually jump to a specified empty vertex
+precisely when that vertex has two or more occupied
+neighbors. For independent half-rate walkers the total
+rate of these proposed jumps is $j/2$, and each would
+bring the moved particle adjacent to another. Therefore
+the effective killed layer is exactly the motion of
+independent rate-$1/2$-per-edge walkers killed upon a
+proposed violation of independence, on unordered
+independent $k$-sets. For $k=2$ its principal eigenvalue
+is $\Lambda_{\mathrm{pair}}/2$; this gives
+\eqref{BABP}.
+
+For the indicator facilitation $a=1/2$ and $h(2)=2/3$.
+Unlike $c(j)=j$, its pair killing rate is not the
+full half-rate independent-walker killing rate. By
+comparison of the symmetric Dirichlet forms, the
+interior motion energies agree and only the killing
+term is reduced, by the factor $2/3$. It follows that
+\[
+ \tfrac13\Lambda_{\mathrm{pair}}\leq
+ \Lambda_2^c\leq\tfrac12\Lambda_{\mathrm{pair}}.
+\]
+These two killed rates must be distinguished, even
+though the ordinary FA-1f heat-bath normalization also
+has the same leading dilute coefficient in its
+density parameter $p=\theta/(1+\theta)\sim\theta$.
+
+\section{Two examples and the high-density limit}
+
+On a complete graph of order $n$, $\mathcal I$ consists
+only of the singletons, and $\lambda_G=n$. Its dilute
+coefficient for every allowed $c$ is $nc(1)/2$.
+The pair term can genuinely control the gap on other
+graphs. For illustration, take the original BABP rates
+on the cycle $C_\ell$, $\ell\geq4$.
+For two independent full-rate walkers with oriented
+relative displacement $r\in\{2,\ldots,\ell-2\}$, the
+relative coordinate moves by $\pm1$ with rate $2$
+in each direction, killed at the boundary values $1$
+and $\ell-1$. The positive function
+\[
+ f(r)=\sin\left(\frac{\pi(r-1)}{\ell-2}\right)
+\]
+satisfies the corresponding eigenvalue equation with
+minus-generator eigenvalue
+$4(1-\cos(\pi/(\ell-2)))$. It is invariant under
+$r\mapsto\ell-r$, so it lifts to a strictly positive
+eigenfunction on all unordered nonadjacent pairs.
+This eigenvalue is the principal one: a smallest
+eigenvector can be chosen nonnegative by minimizing
+the symmetric Dirichlet form, and must have a
+positive scalar product with the strictly positive
+function $f$. Thus
+\[
+ \Lambda_{\mathrm{pair}}(C_\ell)
+ =4\left(1-\cos\frac{\pi}{\ell-2}\right),\qquad
+ \lambda_{C_\ell}=2\left(1-\cos\frac{2\pi}{\ell}\right).
+\]
+The ratio of these two quantities tends to $1/2$ as
+$\ell\to\infty$, so the pair term in \eqref{BABP}
+controls the fixed-graph dilute coefficient for
+all sufficiently large cycles. This comparison of
+coefficients across graphs is not a simultaneous
+limit in $\theta$ and $\ell$.
+
+For the high-density result use the same symmetric
+matrix $H_\theta$ as above. The diagonal of
+$H_\theta/\theta$ is $b(A)+d(A)/\theta$ and the
+off-diagonal entries are $-c(j)/\sqrt\theta$ at legal
+flips. Thus it converges in operator norm, for the
+fixed graph, to the diagonal matrix $\diag(b(A):A\in\Omega)$.
+By connectivity a proper nonempty $A$ has at least one
+edge to its complement, hence $b(A)>0$, and $b(V)=0$.
+Weyl's inequality therefore shows convergence of the
+least positive eigenvalue to the smallest nonzero
+diagonal entry. This proves \eqref{highformula}
+(and gives the fixed-graph error
+$O_{G,c}(\theta^{-1/2})$ for the rescaled gap).
+For $c(j)=j$, $b(A)$ counts the crossing edges,
+yielding the edge-connectivity. For indicator
+facilitation $b(A)$ is the number of outside vertices
+adjacent to $A$; its minimum is one, as witnessed
+by taking $V\setminus A$ a singleton. The usual
+heat-bath normalization multiplies the generator
+by $1/(1+\theta)$, so its high-density gap tends to
+one. This proves Theorem~\ref{high}.
+
+\begin{corollary}
+There are constants $C_1(G,c),C_2(G,c)>0$ such that
+\[
+ C_1(G,c)\theta\leq\gamma_c(G,\theta)
+ \leq C_2(G,c)\theta\qquad(\theta>0).
+\]
+For a fixed graph the relaxation time is therefore
+of order $\theta^{-1}$ for the unnormalized rates,
+uniformly over the parameter $\theta$ up to constants
+depending on $G,c$.
+\end{corollary}
+\begin{proof}
+Theorems~\ref{main} and \ref{high} give positive
+finite limits of $\gamma_c(G,\theta)/\theta$ at
+the two endpoints. In between it is positive by
+irreducibility and continuous by the symmetric
+matrix representation. On a compact subinterval
+of $(0,\infty)$ it has a positive minimum and
+finite maximum. Combining the three intervals
+gives the asserted constants.
+\end{proof}
+
+\section{Relation to existing bounds and limitations}
+
+We emphasize the normalization and the role of fixed size.
+Write $\gamma_{\mathrm{FA}}(G,p)$ for the standard
+indicator FA-1f heat-bath gap. Since the reversible
+measure is the same when $p=\theta/(1+\theta)$,
+the variational characterization of the gap directly gives
+\begin{equation}\label{comparisonFA}
+ c(1)(1+\theta)\gamma_{\mathrm{FA}}(G,p)
+ \leq \gamma_c(G,\theta)
+ \leq c(\Delta)(1+\theta)\gamma_{\mathrm{FA}}(G,p).
+\end{equation}
+Indeed these inequalities hold termwise for the
+respective Dirichlet forms. Thus known indicator
+FA-1f estimates already transfer to the original
+Aldous--Fill multiplicity rates, up to the degree
+and the explicit time normalization. For example,
+\cite[Section~6, Theorem~6.4 in the preprint]{CMRTnotes}
+provides a general finite-graph lower bound for the
+indicator gap using the East-model gap and the
+probability of the nonempty ergodic component.
+
+The sparse regime $|V|\asymp p^{-1}$ has been studied
+on tori by Pillai and Smith \cite{PS17,PS19}.
+Shapira \cite[Theorem~1.2]{Shapira} proves an
+upper bound of order $p$ divided by the average
+time for two rate-one walkers to reach distance at
+most one when $|V|=C/p$. This is an important precursor
+to the description of a slow mode in terms of two
+mobile vacancies. The same paper treats infinite
+lattice gaps; the relevant scale depends strongly on
+graph size and dimension. Hartarsky, Martinelli and
+Toninelli \cite[Theorem~1, equation (3), Corollary~3.2]{HMT}
+give relaxation and logarithmic Sobolev bounds for
+the related CBSEP process on general finite graphs,
+and comparison estimates transferring bounds to
+indicator FA-1f. These are not limits of the fixed
+finite matrix $Q_\theta/\theta$ treated here.
+A recent survey \cite{Martinelli} discusses the
+relation of BABP to indicator FA-1f and the
+continuing study of these models.
+
+Our result does not give constant-factor sharp estimates
+uniformly in a growing graph, nor does it resolve
+possible logarithmic corrections for the infinite
+two-dimensional lattice. It strengthens the dilute
+fixed-graph description by determining its exact
+leading coefficient, distinguishing the two
+facilitation rules, identifying every slow
+first-order eigenvalue, and proving the higher-layer
+comparison. The matrix error constants depend on the
+fixed graph and rates. The high-density endpoint
+likewise is a finite-graph statement.
+
+\section*{AI use declaration}
+Generative AI provided substantial assistance in the
+development and checking of the mathematical results,
+including the singular spectral reduction, effective
+independent-set matrices, tagged-pair coupling, endpoint
+proofs, literature searches and drafting and revision.
+This is an internally checked research candidate,
+not externally peer-reviewed or formally verified.
+No AI system is listed as an author. The human author
+is responsible for evaluating the mathematical assertions
+and the cited sources and deciding whether to disseminate
+this version.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AF}
+D. Aldous and J. A. Fill,
+\emph{Reversible Markov Chains and Random Walks on Graphs},
+unfinished monograph, 2002, recompiled 2014,
+\href{https://www.stat.berkeley.edu/~aldous/RWG/book.html}{author's book site}.
+Chapter 14 dated March 10, 1994,
+\href{https://www.stat.berkeley.edu/~aldous/RWG/Book_Ralph/Ch14.S6.html}{Section 14.6.1, Open Problem 14.31}.
+
+\bibitem{CMRTnotes}
+N. Cancrini, F. Martinelli, C. Roberto and C. Toninelli,
+\emph{Facilitated spin models: recent and new results},
+in \emph{Methods of Contemporary Mathematical Statistical Physics},
+Lecture Notes in Math. \textbf{1970}, Springer, 2009, 307--340;
+\href{https://arxiv.org/abs/0712.1934}{arXiv:0712.1934}.
+
+\bibitem{HMT}
+I. Hartarsky, F. Martinelli and C. Toninelli,
+\emph{Coalescing and branching simple symmetric exclusion process},
+Ann. Appl. Probab. \textbf{32} (2022), 2841--2859,
+\href{https://doi.org/10.1214/21-AAP1750}{doi:10.1214/21-AAP1750}.
+
+\bibitem{Martinelli}
+F. Martinelli, \emph{Kinetically constrained spin models: a short survey},
+Proceedings of the International Congress of Mathematicians 2026,
+vol. 5, SIAM,
+\href{https://doi.org/10.1137/25M180425X}{doi:10.1137/25M180425X}.
+
+\bibitem{NS}
+C. Neuhauser and A. Sudbury, \emph{The biased annihilating branching
+process}, Adv. Appl. Probab. \textbf{25} (1993), 24--38,
+\href{https://doi.org/10.2307/1427494}{doi:10.2307/1427494}.
+
+\bibitem{PS17}
+N. S. Pillai and A. Smith, \emph{Mixing times for a constrained Ising
+process on the torus at low density}, Ann. Probab. \textbf{45}
+(2017), 1003--1070,
+\href{https://doi.org/10.1214/15-AOP1080}{doi:10.1214/15-AOP1080}.
+
+\bibitem{PS19}
+N. S. Pillai and A. Smith, \emph{Mixing times for a constrained Ising
+process on the two-dimensional torus at low density},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{55} (2019),
+1649--1678,
+\href{https://doi.org/10.1214/18-AIHP930}{doi:10.1214/18-AIHP930}.
+
+\bibitem{Shapira}
+A. Shapira, \emph{A note on the spectral gap of the
+Fredrickson--Andersen one spin facilitated model},
+J. Stat. Phys. \textbf{181} (2020), 2346--2352,
+\href{https://doi.org/10.1007/s10955-020-02666-1}{doi:10.1007/s10955-020-02666-1}.
+\end{thebibliography}
+\end{document}
