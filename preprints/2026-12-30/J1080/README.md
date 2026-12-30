@@ -6,4 +6,6 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 Research preprint. This manuscript has not been peer reviewed. See the paper for the precise scope, dependencies and disclosure of AI assistance. The dimension range is restricted to 4, 7 and 8. Run the three JavaScript certificates using Node.js and compare with the supplied JSON outputs.
 
+Zenodo DOI: https://doi.org/10.5281/zenodo.25794949
+
 The files in this directory are licensed under [CC BY 4.0](LICENSE.md).
