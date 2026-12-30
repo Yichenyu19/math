@@ -1,0 +1,215 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\PP}{\mathbb P}\newcommand{\EE}{\mathbb E}
+\newcommand{\R}{\mathbb R}\newcommand{\one}{\mathbf1}
+\title[Spanning trees and local convergence]{Spanning-tree local limits do not transfer between locally equivalent regular expanders}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 30, 2026}
+\subjclass[2020]{Primary 05C80; Secondary 05C05, 05C35}
+\keywords{Benjamini--Schramm convergence, spanning tree, expander, vertex cover, local-global convergence}
+\begin{document}
+\begin{abstract}
+We construct two sequences of connected simple five-regular expanders with the same Benjamini--Schramm limit such that a convergent sequence of spanning trees in the first cannot be matched by any sequence in the second. The obstruction is a bounded-radius statistic of the unmarked trees themselves. A forced backbone converts an independence-density gap into an exact maximal-leaf gap; private finite regularizing gadgets are recognizable from a spanning tree and preserve the obstruction. We also give the positive transfer statement for local-global convergence by encoding edge marks with vertex colours and repairing the transferred subgraph using a vanishing fraction of edges.
+\end{abstract}
+\maketitle
+\section{Question and answers}
+For a finite graph $G$, root it at a uniformly sampled vertex. Its radius-$R$ rooted ball is the induced graph at distance at most $R$ with that root. A sequence of bounded-degree finite graphs converges locally, or in the Benjamini--Schramm sense, when these rooted-ball distributions converge for every fixed $R$. We call two such sequences locally equivalent if their limits are the same; alternatively, their radius-$R$ distributions differ by $o(1)$ for each fixed $R$ when both converge. For a spanning tree we can use either its own graph metric and forget the ambient graph entirely, or retain the original graph with each edge marked according to membership in the tree. Equality in the latter sense implies equality of the former tree distributions.
+
+Ab\'ert's list of problems \cite[Question 36, p.~5]{Ab} asks whether a convergent spanning-tree sequence in one of two graph sequences with a common limit can always be matched by a spanning-tree sequence in the other. The question occurs under the section on graphings and does not explicitly specify whether convergence is local or local-global. We distinguish these notions. For local convergence the answer is negative, even when both sequences consist of connected simple regular expanders. For the stronger local-global interpretation we give an affirmative answer. The counterexample uses only finite graphs, so the random-root limit convention applies independently of the choice of a graphing representation.
+
+\begin{theorem}\label{th:main}
+There are two sequences $(G_n)$ and $(H_n)$ of connected simple five-regular graphs, with orders tending to infinity, uniform positive edge expansion and the same local limit, and a sequence of spanning trees $T_n\subset G_n$ whose local limit cannot be attained by any sequence of spanning trees in $H_n$. This remains false for unmarked trees, with no ambient information retained. There is also such a pair of seven-regular expander sequences.
+\end{theorem}
+The unmarked obstruction for the five-regular construction is an indicator determined by the radius-ten rooted tree ball. In the seven-regular construction it uses radius fourteen. Connectedness is part of the assertion, as otherwise a spanning tree might fail to exist.
+
+The construction exploits a familiar fact: the independence ratio is not a continuous parameter in the local topology. Ab\'ert, Thom and Vir\'ag \cite[Section~2]{ATV} describe the ordinary versus bipartite random regular graph example, and we use an elementary cycle-plus-matching realization with an expansion proof. The other ingredient is the use of subdividers to encode independent sets through leaves of spanning trees; it occurs in a classical reduction, for example Jansen \cite[Section~5, Lemma 20]{J}, with vertex weights and a high-degree root. We replace that root by a bounded-degree forced backbone and then regularize so the gap remains recoverable in the unmarked tree. The question concerns arbitrary existentially chosen spanning trees, not the normalized number of spanning trees or the law of a uniform spanning tree; see Lyons \cite{Ly} for tree entropy and its relation to random walks. There is no conflict with those continuity theorems.
+
+For local-global convergence we use the finite-colour neighbourhood sets introduced by Bollob\'as and Riordan and developed by Hatami, Lov\'asz and Szegedy \cite{HLS}. For radius $R$ and $k$ colours, let $\mathcal Q_{R,k}(G)$ be the set of distributions of rooted radius-$R$ coloured balls over all vertex colourings of $G$ by $k$ colours.
+\begin{theorem}\label{th:positive}
+Suppose connected bounded-degree finite graph sequences $G_n,H_n$, both with orders tending to infinity, satisfy
+\[
+ d_{\rm H}(\mathcal Q_{R,k}(G_n),\mathcal Q_{R,k}(H_n))\to0
+ \quad\text{for every fixed }R,k ,
+\]
+where $d_{\rm H}$ is Hausdorff distance in total variation. Then for every sequence of spanning trees $T_n\subset G_n$ there exist spanning trees $S_n\subset H_n$ such that for each fixed radius the edge-marked ambient rooted-ball distributions of $(G_n,T_n)$ and $(H_n,S_n)$ differ by $o(1)$. In particular any local tree limit transfers, and if a marked ambient limit exists it transfers as well.
+\end{theorem}
+This is a direct repair argument from the local-global definition, rather than a separate claim of an obstruction in that stronger topology.
+
+\section{Base expanders with a common local limit}
+We first establish all input graph properties. For large even $n$, let $C_n$ be the fixed Hamilton cycle on $n$ labelled vertices, with alternating bipartition $A_0,A_1$. Add a perfect matching in one of two ways: either a uniform matching between $A_0,A_1$ (the bipartite model), or an unrestricted uniform perfect matching (the ordinary model). Delete duplicate edges if a matching edge is already a cycle edge. The resulting graphs are connected, simple, of maximum degree three. Label the surviving edges by their source, cycle or matching (a duplicate is kept as a cycle edge).
+
+\begin{lemma}\label{lem:base}
+There exist deterministic sequences $B_n^+,B_n^-$ of such graphs, for increasing common even orders $n$, and constants $\delta,h>0$ such that both have edge expansion at least $h$, the same local limit equal to the three-regular tree, and the same limit even retaining the cycle/matching edge labels. Writing $m_n^\pm=|E(B_n^\pm)|$ and $\alpha(B)$ for the maximum independent-set size, we have
+\[
+ m_n^\pm/n\to3/2,\qquad
+ \alpha(B_n^+)=n/2,\qquad
+ \alpha(B_n^-)\le(1/2-\delta)n .
+\]
+\end{lemma}
+\begin{proof}
+\emph{Local convergence.} For any fixed $k$ prescribed disjoint matching edges, the probability that all occur in the unrestricted model is $\prod_{j=0}^{k-1}(n-2j-1)^{-1}=O_k(n^{-k})$. In the bipartite model this probability is either zero or $((n/2)_k)^{-1}=O_k(n^{-k})$. Thus the expected number of duplicates with the cycle is bounded. For every fixed length $r\ge3$ and $n>r$, assign each edge of a putative simple $r$-cycle in the union to one of its two possible sources; at most $2^r$ choices. There must be edges of both types, since neither the Hamilton cycle alone nor the matching contains such a cycle. If $r_1$ edges are cycle edges, they form disjoint paths on the abstract cycle, and their injective vertex assignments number $O_r(n^{r-r_1})$: choose a starting vertex for each path or isolated point, then only two directions per step. The remaining $r-r_1$ matching edges have joint probability $O_r(n^{-(r-r_1)})$ if compatible and zero otherwise. The expected number of $r$-cycles is therefore bounded uniformly in $n$. Every radius-$R$ ball not isomorphic to the corresponding regular tree ball lies within bounded distance of a duplicate or a cycle of length at most $2R+1$. The number of such vertices has bounded expectation for fixed $R$. Away from them the edge labels give two cycle edges and one matching edge at each interior vertex. There is a unique such rooted edge-labelled tree ball up to isomorphism: extend a label-preserving bijection recursively away from the root. This proves both local convergence statements in probability, and $m_n/n\to3/2$.
+\par
+\emph{Independent sets.} The bipartite model has independence number $n/2$ because its Hamilton cycle forbids any larger independent set. For the ordinary model, the number of $s$-subsets independent on the cycle is
+\[
+ I(n,s)=\frac{n}{n-s}\binom{n-s}{s},
+ \qquad 1\le s\le n/2 .
+\]
+This follows by selecting one distinguished chosen vertex and specifying the cyclic positive gaps of unchosen vertices (of total length $n-s$), then dividing by the $s$ possible distinguished choices. Each such subset can remain independent after the matching only if its $s$ vertices have distinct partners outside it. The probability of this is
+\[
+ P(n,s)=\frac{(n-s)_s (n-2s-1)!!}{(n-1)!!}
+       =\frac{2^s(n-s)!(n/2)!}{(n/2-s)!n!}.
+\]
+Duplicates do not change independence. For $s/n\to x\in(0,1/2)$, the exponential rate $n^{-1}\log(I(n,s)P(n,s))$ tends, by Stirling's formula, to
+\begin{align*}
+ &(1-x)\mathcal H\!\left(\frac{x}{1-x}\right)
+     +x\log 2+(1-x)\log(1-x)\\
+ &\hspace{12mm}+\tfrac12\log\tfrac12-(\tfrac12-x)\log(\tfrac12-x),
+\end{align*}
+where $\mathcal H(u)=-u\log u-(1-u)\log(1-u)$ with the endpoint convention $0\log0=0$. This expression extends continuously to $x=1/2$, where its value is $-\tfrac12\log2<0$. Hence there exists fixed $\delta>0$ such that for $s=\lceil(1/2-\delta)n\rceil$ the expected number of independent sets of size $s$ tends to zero exponentially. Markov's inequality gives the desired gap with probability tending to one.
+\par
+\emph{Expansion in both models.} Fix $\epsilon=1/100$. A set $Q$ of size $s\le n/2$ having at most $\epsilon s$ outgoing edges in the simple union has at most that many in each constituent cycle and matching. Its cycle boundary has at least two edges, hence $s\ge 2/\epsilon$ for a nonempty bad set. The number of such subsets allowed by the cycle is at most
+\begin{equation}\label{eq:cycle}
+ 2\sum_{j\le\epsilon s}\binom nj
+ \le2(\epsilon s+1)\big(en/(\epsilon s)\big)^{\epsilon s},
+\end{equation}
+since the transition edges around the cycle and the first membership bit determine the subset. The binomial bound uses monotonicity of $(en/j)^j$ for $j\le n$.
+
+A matching with at most $\epsilon s$ outgoing edges has at least $r=\lceil(1-\epsilon)s/2\rceil$ internal edges, impossible if $2r>s$. Otherwise there is a $2r$-subset of $Q$ perfectly matched internally. For a fixed such subset the probability is at most $(2r/n)^r$. In the ordinary model this follows from the product of successive conditional partner probabilities $(2r-2j-1)/(n-2j-1)$, $0\le j<r$; each is at most $2r/n$. In the bipartite model the probability vanishes for unbalanced subsets and equals $\binom{n/2}{r}^{-1}$ otherwise, also at most $(2r/n)^r$ by the corresponding product. The choice count is at most $\binom{s}{2r}\le\exp(s\mathcal H(\epsilon))$. Thus for either model the probability that a bad set of size $s$ exists is at most
+\begin{equation}\label{eq:union}
+ 2(\epsilon s+1)
+  \exp\{s[C_\epsilon-c_\epsilon\log(n/s)]\},
+\end{equation}
+where $C_\epsilon=\epsilon\log(e/\epsilon)+\mathcal H(\epsilon)<0.113$ and $c_\epsilon=(1-\epsilon)/2-\epsilon=0.485$. Indeed $(2r/n)^r\le(s/n)^{(1-\epsilon)s/2}$ in the admissible case, and \eqref{eq:cycle} accounts for the remaining logarithm. For $\sqrt n\le s\le n/2$ use $c_\epsilon\log2>0.336$ to sum an exponentially small tail. For $2/\epsilon\le s<\sqrt n$ use $\log(n/s)\ge(\log n)/2$; summing the resulting geometric series also tends to zero. Thus both graphs have edge expansion at least $\epsilon$ with probability tending to one. Deleting duplicates cannot invalidate the argument since each constituent's boundary is contained in the union boundary.
+
+Finally choose a deterministic increasing sequence of even sizes and outcomes satisfying both high-probability conditions and the local tests for the first $k$ radii with accuracy $1/k$ at the $k$th size. Their joint probability tends to one for each finite list. Diagonal selection gives the asserted deterministic sequences.
+\end{proof}
+\section{A forced-backbone leaf gap}
+Here is the unweighted construction before regularization. Let $B=(V,E)$ be any finite connected simple graph with $n\ge2$ vertices and $m$ edges. Define a core graph $L(B)$ with a backbone vertex $b_v$, private leaf $\ell_v$ and selector $c_v$ for each $v\in V$. Join $b_v$ to both $\ell_v$ and $c_v$. For each base edge $uv$ include the backbone edge $b_ub_v$ and create one demand vertex $d_{uv}$ adjacent precisely to $c_u,c_v$. Thus the core graph is connected and simple, with
+\[
+ N=|V(L(B))|=3n+m,\qquad |E(L(B))|=2n+3m ,
+\]
+and maximum degree at most $\Delta(B)+2$.
+
+\begin{lemma}\label{lem:leaf}
+If $\tau(B)=n-\alpha(B)$ is the minimum vertex-cover size of $B$, the maximal number of leaves of a spanning tree of $L(B)$ equals
+\[
+ N-n-\tau(B)=N-2n+\alpha(B).
+\]
+\end{lemma}
+\begin{proof}
+Every backbone vertex must be internal in every spanning tree, because its private leaf edge is forced and the pair must connect to the other vertices. Moreover the set of base vertices whose selectors are internal forms a vertex cover: if both selectors adjacent to a demand vertex were leaves, its tree component could not connect to the rest of the tree. Indeed all edges from the demand terminate at one or both of these degree-one vertices. Thus at least $n+\tau(B)$ vertices are internal.
+
+Conversely let $S$ be a minimum vertex cover, take a spanning tree of the backbone, and include all private leaf and selector-attachment edges. Each demand can be attached by one edge to a selector corresponding to a covering endpoint in $S$. The result is a spanning tree with all demands and private leaves of degree one. Each $v\in S$ has a neighbour outside $S$, by inclusion minimality of $S$; the demand for this edge is forced to attach to $c_v$. Thus exactly those selectors corresponding to $S$ are internal. This attains equality.
+\end{proof}
+
+Apply this to the sequences of Lemma~\ref{lem:base}. The resulting cores have degree at most five and orders $N/n\to9/2$. Their local laws agree: each type $b_v,c_v,\ell_v$ sees a finite rooted graph determined by a bounded-radius base neighbourhood of $v$; a demand sees a bounded-radius base neighbourhood of its edge. A uniform random base edge has the regular edge-rooted tree limit because the degrees are bounded and almost all vertices lie in any fixed-radius regular tree neighbourhood. Equivalently count edge types by summing their incidence counts over uniform base vertices and dividing by $2m/n\to3$. The limiting weights of the three vertex-based types and the demand type are $2/9,2/9,2/9,1/3$, respectively. Hence the same uncoloured local law results after forgetting all types.
+
+The maximum leaf density on the positive sequence tends to $2/3$, while on the negative sequence every spanning tree has limiting upper leaf density at most $2/3-2\delta/9$, by Lemma~\ref{lem:leaf}. Choose maximizing trees on the positive sequence and pass to a locally convergent subsequence, restricting the negative sequence to the same indices. Such subsequences exist by diagonal compactness over finitely many possible rooted balls of each radius. The degree-one probability of the positive tree limit is $2/3$, which no negative tree sequence can attain. This is already a counterexample using the radius-one statistic of an unmarked tree.
+
+\section{Preserving expansion}
+We record a bounded-fibre observation to handle the expanded, regularized graphs. All expansion here is edge expansion: a positive lower bound on $|\partial S|/|S|$ for every nonempty vertex set $S$ of order at most half the graph.
+\begin{lemma}\label{lem:exp}
+Let connected bounded-degree graphs $B_i$ have a common positive edge-expansion bound. Suppose graphs $Q_i$ have uniformly bounded degree and a partition into connected fibres indexed by $V(B_i)$, of uniformly bounded nonzero size. Select an anchor in each fibre. Suppose the anchors of each base edge can be connected by a path of uniformly bounded length in $Q_i$, with uniformly bounded congestion (each edge of $Q_i$ is used by boundedly many of these paths). Then the $Q_i$ have a common positive edge-expansion bound.
+\end{lemma}
+\begin{proof}
+Let $h$ be the edge expansion of $B$ and $d$ its maximum degree. For every nonnegative function $q$ supported on at most half of $V(B)$, coarea for $q^2$, then Cauchy--Schwarz, gives
+\[
+ \begin{aligned}
+ h\sum_v q(v)^2&\le\sum_{uv\in E(B)}|q(u)^2-q(v)^2|\\
+ &\le\left(\sum_{uv}(q(u)-q(v))^2\right)^{1/2}
+      \left(2d\sum_v q(v)^2\right)^{1/2}.
+ \end{aligned}
+\]
+Apply the resulting inequality to positive and negative parts of a function minus a median; their summed squared edge differences are at most the original energy. As the mean minimizes squared distance to constants, this proves the unnormalized Poincar\'e bound
+\[
+ \sum_v(g(v)-\bar g)^2
+       \le \frac{2d}{h^2}\sum_{uv\in E(B)}(g(u)-g(v))^2.
+\]
+For $f$ on $Q$, set $g(v)$ to its value at the anchor in fibre $v$. Along paths within each bounded connected fibre, Cauchy--Schwarz bounds the sum of $|f-g(v)|^2$ over that fibre by a fixed constant times its internal edge energy; sum over fibres. Similarly the bounded lengths and congestion of the paths representing base edges give $\sum_{uv\in E(B)}(g(u)-g(v))^2\le C\sum_{xy\in E(Q)}(f(x)-f(y))^2$. Combining the two inequalities, with the bounded sizes of fibres, controls $\sum_{x\in V(Q)}(f(x)-\bar g)^2$ by the full energy. Replacing $\bar g$ by the mean of $f$ can only decrease the left side. Apply this Poincar\'e bound to an indicator of a set $S$ of size at most half of $V(Q)$; its centered squared norm is at least $|S|/2$ and its energy is $|\partial S|$. This yields uniform expansion.
+\end{proof}
+
+For $L(B)$ assign each demand to the fibre of one of its endpoints, arbitrarily. Each fibre consists of its backbone, selector, private leaf and boundedly many demand vertices attached to its selector, so it is connected and bounded. The base edges are the backbone edges between the anchors. Lemma~\ref{lem:exp} therefore applies. Adding uniformly bounded private connected pendant graphs to core vertices only enlarges these fibres by a bounded factor, preserving the conditions.
+
+\section{Regular padding recognizable in the tree}
+Let $D$ be an odd integer and $M=2D-1$. Let $J_D$ be the graph obtained from $K_{D-1,D}$ by adding a matching on $D-1$ of the $D$-side vertices, leaving one vertex $p$ unmatched. Every vertex except $p$ has degree $D$, and $p$ has degree $D-1$. For any core graph $L$ of maximum degree strictly less than $D$, attach $D-\deg_L(v)$ disjoint private copies of $J_D$ to each core vertex $v$, joining $v$ to the port $p$ of each copy by a single edge. Denote the padded graph by $Q_D(L)$. It is connected, simple and $D$-regular. It has
+\begin{equation}\label{eq:size}
+ |V(Q_D(L))|=|V(L)|+M(D|V(L)|-2|E(L)|).
+\end{equation}
+All these assertions are exact. This padding is local: the number of gadgets attached to a vertex is determined by its degree, their types and attachments are fixed, and each has bounded order. More explicitly, the count of a given rooted-ball type in the padded graph is the sum over core vertices of contributions from the vertex itself and the vertices of its own pads; each contribution is a bounded function of a fixed enclosing core radius. If core rooted balls converge together, these sums divided by core order converge together, including the total padded size via \eqref{eq:size}. Thus locally equivalent cores have locally equivalent padded graphs. Expansion follows from Lemma~\ref{lem:exp} by enlarging the fibres with their pendant graphs.
+
+\begin{lemma}\label{lem:marker}
+Assume $L$ has at least two vertices and $\Delta(L)<D$. In every spanning tree $T$ of $Q_D(L)$, a bounded-radius indicator of the unmarked rooted tree identifies precisely the leaves of the core restriction $T|_{V(L)}$. The radius is $M+1$.
+\end{lemma}
+\begin{proof}
+The single attachment edge to each gadget is forced in every tree, and the restriction to each gadget is a spanning tree of it. The restriction to $V(L)$ is a spanning tree of the core, since a pendant gadget cannot connect two core vertices. Conversely any core spanning tree extends by arbitrary gadget spanning trees and the forced attachments.
+
+For a vertex $x$ of an unmarked spanning tree, call an incident edge a marker at $x$ if the component on its far side after deleting that tree edge has exactly $M$ vertices. This is a function of the radius-$(M+1)$ rooted tree ball: if the branch reaches distance $M+1$ it contains at least $M+1$ vertices along that path and cannot qualify; otherwise the entire branch lies within the observable ball and its order can be counted.
+
+Only the directed attachment edges from core vertices towards a pad are markers. They have exactly the $M$ pad vertices on their far side. A tree edge inside a pad separates a strict subset of its vertices on one side from the rest, which contains the whole padded core except for that subset and has more than $M$ vertices (each of the at least two core vertices has a pad). For a core tree edge, each side contains an entire core vertex and all of its pads, hence at least $M+1$ vertices. The reverse direction of an attachment edge also contains more than $M$ vertices. This proves the claim for every spanning tree, regardless of the choices inside the pads.
+
+Consequently $x$ is a core vertex if and only if it has at least one marker (every core vertex has at least one attached pad). Subtracting its number of markers from its degree in $T$ recovers its precise degree in the core tree. Thus the indicator
+\[
+ \varphi_D(T,x)=\one_{\{x\text{ has a marker and residual degree }1\}}
+\]
+is an unmarked radius-$(M+1)$ statistic whose uniform-root mean equals the number of core leaves divided by the total padded order.
+\end{proof}
+Taking $D=7$ and padding the cores of Section~3 gives connected simple seven-regular expanders with the same local limit. Since $N/n\to9/2$ and $|E(L)|/n\to13/2$, equation \eqref{eq:size} gives padded order divided by $n$ tending to
+\[
+ 9/2+13(7\cdot9/2-2\cdot13/2)=245.
+\]
+The chosen maximizing core trees on the positive graphs, extended arbitrarily into the pads, have $\EE\varphi_7\to3/245$, while every such negative spanning tree has $\limsup \EE\varphi_7\le(3-\delta)/245$. Select a convergent subsequence of the positive extended trees and the corresponding ambient sequences. Since $\varphi_7$ depends only on an unmarked radius-fourteen ball, any tree sequence with that same local limit would have to agree on its limiting expectation. This is impossible.
+\section{The five-regular construction}
+A small modification lowers the regular degree and the radius of the witness. Use the edge-labelled bases of Lemma~\ref{lem:base}. Replace the backbone vertex at each $v$ by two vertices $b_v^1,b_v^2$ joined by an edge, each with its own private leaf. Route the two cycle edges at $v$ through $b_v^1$, and its surviving matching edge (if any) through $b_v^2$. Attach the selector $c_v$ to $b_v^2$; demand vertices and their two incident selector edges are as before. Call this core $\widetilde L(B)$. Its maximum degree is four: $b_v^1$ has degree four, $b_v^2$ degree at most four, a selector degree at most four, and all other vertices degree at most two. Counting gives
+\[
+ \widetilde N=5n+m,\qquad
+ |\!E(\widetilde L(B))\!|=4n+3m.
+\]
+Now both backbone vertices at each $v$ are forced internal by their private leaf edges. The same demand argument as in Lemma~\ref{lem:leaf} forces the internal selectors to form a vertex cover. Attain the bound by taking a tree of the split backbone, including all within-pair edges and the edges of a base spanning tree. This is connected and has $2n-1$ edges on $2n$ vertices, hence a tree. Attach all private leaves and selectors, then each demand to a selector in a minimum cover. As before, inclusion minimality forces every covering selector to receive a demand. Thus the exact maximum number of leaves in the core is
+\[
+ \widetilde N-2n-\tau(B)=\widetilde N-3n+\alpha(B).
+\]
+Both split cores have the same local limit by the edge-labelled local equivalence of the bases and bounded-radius substitution; forget the labels at the end. For expansion, take as anchor $b_v^1$ in the fibre containing the two backbone vertices, their leaves, the selector and assigned demands. Each base edge corresponds to a path of length at most three between the anchors (using the within-pair edge at either end if needed). Congestion is bounded by the base degree, so Lemma~\ref{lem:exp} applies.
+\par
+Pad these split cores with $D=5$ in Section~5. Every core vertex now has a pad, the gadget $J_5$ has $M=9$ vertices, and the output graphs are five-regular, simple, connected, expanders and locally equivalent. Equation \eqref{eq:size} yields order divided by $n$ tending to
+\[
+ 13/2+9(5\cdot13/2-2\cdot17/2)=146 .
+\]
+By the exact leaf maximum and Lemma~\ref{lem:base}, maximum-core-leaf trees in the positive sequence, extended through their pads, have $\EE\varphi_5\to4/146$. Every spanning tree in the negative sequence has $\limsup\EE\varphi_5\le(4-\delta)/146$. Extract a locally convergent subsequence of the positive trees. The ambient sequences remain locally equivalent, but the unmarked radius-ten statistic $\varphi_5$ prevents transfer of this tree limit. This proves the five-regular assertion of Theorem~\ref{th:main}. No minimal-degree claim is made.
+
+These examples are edge expanders even though the private attachments are bridges: the portions cut off by a single such edge have bounded size. If one uses the stronger two-sided spectral-gap convention for regular expanders, the same examples also have a uniform gap at the bottom of the adjacency spectrum. Indeed each core vertex and every vertex of its pads lies at bounded distance, within that connected core-vertex-and-pads set, of a triangle (two matched vertices on the larger side of $J_D$ and one common neighbour form a triangle). On a triangle the square of each vertex value is bounded by the sum of squared edge sums $(f(x)+f(y))^2$, by alternately summing those three edge sums. Propagating along the bounded paths to that triangle bounds the sum of all squared vertex values in each core-vertex-and-pads set by a uniform constant times its squared edge sums. These sets are disjoint and of bounded size. Summing gives $\sum_x f(x)^2\le C\sum_{xy\in E}(f(x)+f(y))^2$. The latter quadratic form is that of $D I+A$, where $A$ is adjacency, so its smallest eigenvalue is bounded below away from zero. Combined with the top gap from edge expansion, this gives the two-sided version as well.
+
+\section{Local-global transfer by editing a vanishing edge fraction}
+We prove Theorem~\ref{th:positive}. Let the common degree bound be $d$. Properly vertex-colour the square of each $G_n$ with at most $d^2+1$ colours, called identifiers. This is possible by greedy colouring, since at distance at most two there are at most $d+d(d-1)=d^2$ neighbours. In particular a given vertex has neighbours with distinct identifiers. Equip every vertex of $G_n$ with an additional bitmask indicating the identifiers of precisely its neighbours along the tree $T_n$. Together with its own identifier this is a colouring from a fixed palette of size at most $(d^2+1)2^{d^2+1}$. A symmetric local decoding rule declares an edge selected if both endpoint masks contain the other's identifier. On $G_n$ this recovers $T_n$ exactly.
+
+By the assumed Hausdorff convergence of coloured-neighbourhood distribution sets, choose a colouring of $H_n$ with that same fixed palette whose coloured-ball distributions approach those of the chosen colouring of $G_n$, at radii tending slowly to infinity. This is possible by diagonal selection: require accuracy $1/j$ at radius $j$ for all sufficiently large $n$, and let $j$ grow. Use the same local rule on $H_n$ to decode a subgraph $A_n$. Its identifiers need not be a proper square colouring, but the symmetric rule always produces a well-defined spanning subgraph; for every fixed radius, the decoded marked ambient distributions agree asymptotically with $(G_n,T_n)$. Indeed the decoded edge membership within a ball is a function of its vertex colours and adjacency (one extra radius also suffices), and pushforward cannot increase total variation. The same holds for the unmarked balls of $A_n$: distances in the selected-edge graph up to a fixed radius and selected edges between vertices reached within that radius are determined from the enclosing marked ambient ball.
+
+Let $N_n=|V(H_n)|$, $e_n=|E(A_n)|$ and $c_n$ be its number of connected components. Comparing degree distributions gives
+\[
+ 2e_n/N_n=2+o(1),
+\]
+because the mean tree degree is $2-2/|V(G_n)|$ and degrees are uniformly bounded. For each fixed $R$, the fraction of vertices of $A_n$ in components of size at most $R$ tends to zero, since the event is determined by the selected radius-$(R+1)$ ball and has probability zero on the connected trees $T_n$ for all sufficiently large $n$. Larger components contribute at most $N_n/(R+1)$ to the component count, and the smaller ones contribute at most their total number of vertices, which is $o_R(N_n)$. First take the upper limit in $n$ and then send $R$ to infinity, to obtain $c_n=o(N_n)$.
+
+Remove $e_n-N_n+c_n=o(N_n)$ edges from $A_n$ to obtain a tree in each component (the displayed nonnegative number is its total cycle excess). Because $H_n$ is connected, one can then add $c_n-1=o(N_n)$ edges of $H_n$ to connect those components into a spanning tree $S_n$. The number of edited edges is $o(N_n)$. For each fixed radius $R$, a marked ambient $R$-ball is changed only if its root lies within ambient distance $R$ of an edited edge. The degree bound makes the number of such vertices at most a constant depending on $R,d$ times the number of edited edges. Thus the marked distributions of $(H_n,S_n)$ differ from those of $(H_n,A_n)$ by $o(1)$. They therefore match those of $(G_n,T_n)$ asymptotically, proving Theorem~\ref{th:positive}.
+
+This also explains why the two convergence notions yield different answers. The local-global topology preserves the set of feasible finite-colour neighbourhood distributions, permitting the selected-edge density and component-size constraints to be transferred at negligible repair cost. Under mere local convergence the independent-set obstruction survives even after regularization and even after all ambient marks are discarded.
+
+\section*{AI use declaration}
+AI systems contributed substantially to the design, derivation and testing of the forced-backbone construction, expansion estimates, local marker argument, local-global repair, literature comparisons and drafting and revision of the English manuscript. The complete finite-graph constructions and proofs are given for mathematical scrutiny. They have not received formal verification or external peer review.
+
+\begin{thebibliography}{9}
+\bibitem{Ab} M. Ab\'ert, \emph{Some questions}, November 2, 2010, Question 36. \href{https://www.renyi.hu/~abert/questions.pdf}{Author's list}.
+\bibitem{ATV} M. Ab\'ert, A. Thom and B. Vir\'ag, Benjamini--Schramm convergence and pointwise convergence of the spectral measure, author manuscript. \href{https://www.renyi.hu/~abert/luckapprox.pdf}{Author's version}.
+\bibitem{HLS} H. Hatami, L. Lov\'asz and B. Szegedy, Limits of local-global convergent graph sequences, \href{https://arxiv.org/abs/1205.4356}{arXiv:1205.4356}, 2012.
+\bibitem{J} B. Jansen, Kernelization for maximum leaf spanning tree with positive vertex weights, Technical Report UU-CS-2009-027, Utrecht University, revised May 2010. \href{https://ics-archive.science.uu.nl/research/techreps/repo/CS-2009/2009-027.pdf}{Report}.
+\bibitem{Ly} R. Lyons, Asymptotic enumeration of spanning trees, \emph{Combin. Probab. Comput.} \textbf{14} (2005), 491--522.
+\end{thebibliography}
+\end{document}
+

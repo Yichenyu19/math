@@ -1,0 +1,137 @@
+\documentclass[10pt]{amsart}
+\usepackage{amsmath,amssymb}
+\addtolength{\textheight}{22pt}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Pb}{\mathbb P}
+\title[Edge marginals in sparse bipartite expanders]{Extreme and nearly uniform perfect-matching edge marginals in sparse bipartite expanders}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{}
+\subjclass[2020]{Primary 05C70; Secondary 05C40, 05C81}
+\keywords{Perfect matching, expander, edge marginal, girth, alternating cycle}
+\hypersetup{pdftitle={Extreme and nearly uniform perfect-matching edge marginals in sparse bipartite expanders},pdfauthor={Zhen Wang}}
+\begin{document}
+\begin{abstract}
+For every fixed $d\ge3$ we construct a family of simple $d$-regular bipartite graphs with a common positive vertex-expansion constant, in which the minimum edge marginal of a uniform perfect matching tends to zero and the maximum tends to one. This answers the deterministic endpoint question of Ab\'ert, Csikv\'ari, Frenkel and Kun in the intended existence-of-an-expander-family sense. Conversely, if a fixed-degree bipartite expander family also has girth larger than a sufficiently large multiple of $\log\log n$, its edge marginals approach $1/d$ uniformly. For the former result we implement a fixed weight on a base matching via finite two-port graph replacements and prove that expansion survives; for the latter we use length-weighted alternating-cycle switching and a conditional collision estimate for lazy directed walks.
+\end{abstract}
+\maketitle
+
+\section{Statement and model}
+Let $p_e$ denote the probability that an edge $e$ is present in a uniform perfect matching of a finite graph. In a bipartite graph with sides of equal size $n$, we use the expansion convention of \cite[Section 6]{ACFK}: for every subset $S$ of either side of size at most $n/2$, $|N(S)|\ge(1+\delta)|S|$. The relevant Problem 7.2 of that paper asks whether edge probabilities of expanders with bounded degree can approach both endpoints, and separately asks for their expected extrema in random regular graphs. We focus here on the deterministic part. The problem prints $p_{\min}$ before both endpoints; the nontrivial interpretation of the upper endpoint is $p_{\max}\to1$, since at any vertex of degree at least two the incident marginals sum to one. Our first theorem asserts existence of a uniform positive expansion constant depending on $d$, not on the graph size; it does not prescribe an arbitrary expansion constant in advance.
+
+\begin{theorem}\label{extreme}
+For every integer $d\ge3$ there is $\delta_d>0$ and a sequence of simple $d$-regular bipartite $\delta_d$-expanders of increasing orders such that
+\[
+ \min_e p_e\longrightarrow0,\qquad \max_e p_e\longrightarrow1.
+\]
+In fact a positive fraction of their edges have probabilities tending uniformly to one, and a positive fraction have probabilities tending uniformly to zero.
+\end{theorem}
+
+\begin{theorem}\label{girth}
+Fix $d\ge3$ and $\delta>0$. There exist constants $\kappa\in(0,1)$ and $C_0,C_1>0$ depending only on $d,\delta$ such that for a simple $d$-regular bipartite $\delta$-expander on $n+n$ vertices with girth $g$, taking $L=\lceil C_0\log n\rceil$ gives
+\[
+ \max_e\left|p_e-\frac1d\right|
+ \le C_1\left(n\kappa^L+\frac{(L+1)^2}{n}
+                     +(L+1)^2\kappa^{g/2-1}\right).
+\]
+Thus girth at least a sufficiently large constant times $\log\log n$ implies uniform asymptotic equality of the marginals in such a family.
+\end{theorem}
+The theorem of Ab\'ert et al.\ giving extreme edge probabilities in regular bipartite graphs \cite[Theorem 1.7]{ACFK} supplies a finite building block for our first result; it does not assert uniform expansion of the resulting large graph. Their \cite[Theorem 1.9]{ACFK} gives polynomial marginal lower bounds for expanders. The second theorem employs a mixing and alternating-switching method in the fixed sparse degree regime; related mixing-based switches in dense regular robust expanders were used by Granet and Joos \cite{GJ}. There is no assertion here for arbitrarily slowly growing girth.
+
+\section{An expanding base with large girth}
+For clarity we give the elementary existence argument needed below. Take the union of $d$ independently uniform bijections from one $n$-set to another, with each bijection a different edge color. For a fixed $k\le n/2$, let $t=\lfloor(1+\delta)k\rfloor$. The probability that some $k$-set on one side has all its neighbors in some $t$-set on the other side is at most
+\begin{equation}\label{union}
+ \binom nk\binom nt \left(\frac{\binom tk}{\binom nk}\right)^d.
+\end{equation}
+For a sufficiently small constant $\delta_0>0$, $d-2-\delta_0>0$, and $0<\delta\le\delta_0$, bound the ratio by $(t/n)^k$ and binomial coefficients by $(en/k)^k$ or $(en/t)^t$. This gives an upper bound $[C_d(k/n)^{d-2-\delta_0}]^k$. For fixed small $\eta>0$ the sum up to $k\le\eta n$ tends to zero: split at $\sqrt n$, on the smaller side the base is uniformly a negative power of $n$, on the larger it is at most $1/2$.
+
+For $x=k/n\in[\eta,1/2]$, $y=t/n$, the logarithm of \eqref{union} divided by $n$ is
+\[
+ (1-d)H(x)+H(y)+dyH(x/y)+O_d(\log n/n),
+\]
+where $H(z)=-z\log z-(1-z)\log(1-z)$, with continuous endpoint convention. At $y=x$ the main term equals $(2-d)H(x)$ and is uniformly negative. Choose one sufficiently small $\delta>0$ so it stays uniformly negative on $x\le y\le(1+\delta)x$. Thus the sum over the remaining $k$ tends to zero. Interchange the sides to get two-sided expansion with high probability.
+
+For each fixed $R$, the counts of cycles of lengths $2,4,\ldots,2R$ in the colored model converge jointly to independent Poisson variables of finite means. Indeed for length $2\ell$ choose ordered $\ell$ distinct vertices per side, one of the finitely many proper color sequences on the cyclic edges, and divide by $2\ell$. For a pattern having $m_j$ edges of color $j$, its probability is $\prod_j(n)_{\underline{m_j}}^{-1}\sim n^{-2\ell}$ if the demands are compatible with the bijections. Mixed factorial moments of disjoint cycles have the product limits. Overlapping distinct cycles have a union with a component of positive surplus and all other components of nonnegative surplus. A bounded union of $e$ edges on $v$ vertices has $O(n^v)$ descriptions with probabilities $O(n^{-e})$, so these overlap contributions are $O(1/n)$. This proves the Poisson assertion by the factorial moment method. Length two denotes a differently colored parallel pair, so its absence ensures simplicity. The probability of no cycles of the indicated lengths tends to a positive constant for fixed $R$. Intersecting with the expansion event, and then choosing a graph of sufficiently large order for each successive $R$, gives a sequence of simple $d$-regular bipartite graphs $B$ of girth tending to infinity with a fixed expansion constant. Hall's theorem provides a perfect matching $M_0$ in each.
+
+\section{Amplifying a fixed weight}
+Put weight $L_0>d-1$ on the edges of $M_0$ in the base graph $B$, and weight one on all other edges, giving each perfect matching $M$ weight $L_0^{|M\cap M_0|}$. If $M$ contains some nonbaseline edge $f$, the symmetric difference $M\triangle M_0$ has one alternating cycle through $f$, of length $2k\ge g(B)$. Flipping that cycle to the baseline multiplies weight by $L_0^k$, and for each specified cycle and image matching at most one preimage occurs. Contract the pairs of $M_0$, orient nonbaseline edges from left to right, and view them as arcs between pairs. The directed nonloop graph has in- and outdegree $d-1$. At most $(d-1)^{k-1}$ directed simple cycles of length $k$ contain a fixed directed edge, by enumerating the successive arcs. Therefore in the weighted measure
+\begin{equation}\label{vanish}
+ \Pb_{L_0}(f\in M)\le
+   \sum_{k\ge\lceil g(B)/2\rceil}(d-1)^{k-1}L_0^{-k}
+   \longrightarrow0
+\end{equation}
+uniformly in nonbaseline $f$. Since the incident probabilities at each vertex sum to one, baseline edges are selected with probability tending uniformly to one.
+
+To implement such weights in unweighted $d$-regular graphs, use \cite[Theorem 1.7]{ACFK} to fix a finite simple $d$-regular bipartite graph $H$ with edge $ab$ (left endpoint $a$, right endpoint $b$) whose perfect-matching probability exceeds $(d-1)/d$. Take the connected component containing $ab$. Regular bipartite graphs admit a decomposition into $d$ disjoint perfect matchings by iterated Hall's theorem, so the two integers
+\[
+ Z_0=\operatorname{pm}(H-ab)>0,\qquad
+ Z_1=\operatorname{pm}(H-\{a,b\})>0
+\]
+satisfy $L_0=Z_1/Z_0=p_{ab}(H)/(1-p_{ab}(H))>d-1$.
+
+For each baseline edge $u_xv_x$ of $B$ remove that edge, insert a disjoint copy of $H-ab$, and join $u_x$ to $b_x$ and $a_x$ to $v_x$. The resulting graph is simple $d$-regular and bipartite. Each gadget has only these two exterior edges. A perfect matching uses either both or neither, since using exactly one would leave unequal part sizes inside its copy of $H-ab$. Thus a base perfect matching $M$ lifts to exactly $Z_1^{|M\cap M_0|}Z_0^{n-|M\cap M_0|}$ perfect matchings in the enlarged graph, with the converse projection unique. Its uniform law projects to the weighted law above. The two connectors of every gadget have high edge probability and all original nonbaseline edges have low probability by \eqref{vanish}. Both sets have fixed positive densities since the gadget size is fixed. The remaining requirement is uniform expansion.
+
+\section{Expansion of the replacement graph}
+Contract each pair of $M_0$ in $B$ to a vertex, representing all original edges as directed arcs from left to right, including the unique matching loop. The two-sided neighbor expansion is exactly the directed in- and out-neighbor expansion of this graph: via the matched-pair identification there is a loop at each index. Deleting loops leaves a regular directed graph of in- and outdegree $d-1$.
+
+Choose a reference perfect matching of the enlarged graph using all connectors, together with the restriction of some perfect matching of $H$ containing $ab$ in each gadget. Contract its matched pairs in the same way. We obtain $n$ blocks of fixed size $b_0=|U(H)|+1$, indexed by base pairs. In each block denote the outgoing port by $A_x=(u_x,b_x)$ and incoming port by $C_x=(a_x,v_x)$. Its internal digraph is obtained from the contracted $H$ by splitting the matched pair $ab$ into a source port $C_x$ (its outgoing arcs) and a sink port $A_x$ (its incoming arcs), with matching loops at both. Every block vertex has an internal directed path to $A_x$, and $C_x$ has a directed path to every block vertex. Indeed the contracted $H$ before splitting is strongly connected: it is weakly connected because $H$ is connected, and every vertex has equal in- and outdegree, so any sink strong component has no incoming arcs either. Simple paths to and from the split pair retain the desired directions, and a nontrivial directed cycle through the old pair gives a path from the source port to the sink port. The external arcs are exactly $A_x\to C_y$ of the loopless base graph.
+
+For a set $S$ of at most $b_0 n/2$ contracted vertices, let $F,P$ index its full and partially occupied blocks, with sizes $f,p_0$. Thus $f\le n/2$ and $|S|\le b_0(f+p_0)$. We claim at least $p_0/4$ out-neighbor vertices lie outside $S$. Charge a partial block if its $A$ is outside or its $C$ is inside. In the former case follow a path from an included vertex to $A$; in the latter follow a path from $C$ to an excluded vertex. Each yields an internal outgoing boundary vertex, distinct across blocks. If fewer than $p_0/4$ are charged, the indices $I_A,I_C$ of included outgoing and incoming ports obey $|I_A|-|I_C|\ge p_0/2$, since every uncharged partial contributes $+1$ and every charged partial at worst $-1$. The regular external arc graph has at least $(d-1)(|I_A|-|I_C|)$ arcs from $I_A$ to outside $I_C$, by subtracting its total incoming capacity on $I_C$. Each outside incoming port receives at most $d-1$ such arcs, supplying at least $p_0/2$ outside neighbors. The incoming version uses charged partial blocks with $A$ inside or $C$ outside, following paths from excluded vertices to $A$, or from $C$ to included vertices. If few are charged, $|I_C|-|I_A|\ge p_0/2$, and the same capacity argument gives at least that many outside outgoing ports.
+
+In either direction the base expansion of $F$ also gives at least $\delta f-p_0$ empty neighbor blocks, hence at least that many outside port vertices adjacent to full blocks. If $p_0\ge\delta f/2$, then $|S|\le b_0(1+2/\delta)p_0$ and the first bound applies. Otherwise the second bound gives $\delta f/2$, with $|S|\le b_0(1+\delta/2)f$. Both in- and out-boundaries therefore have size at least
+\[
+ \delta' |S|,\qquad
+ \delta'=\min\left\{\frac1{4b_0(1+2/\delta)},
+                   \frac{\delta}{2b_0(1+\delta/2)}\right\}>0 .
+\]
+Because each index also has its matching loop, translating the contracted expansion back to the two bipartite sides proves Theorem~\ref{extreme}.
+
+\section{High girth and nearly uniform edge probabilities}
+Fix any perfect matching $M$ of the graph in Theorem~\ref{girth}. Form its directed contracted graph, as above, including matching loops. Its transition matrix $P$ chooses uniformly among all $d$ arcs, and is doubly stochastic. For a set of rows $S$ of size at most $n/2$, let $k_y$ be the number of arcs from $S$ to column $y$. In the symmetric stochastic matrix $PP^*$,
+\[
+ \sum_{i\in S,j\notin S}(PP^*)_{ij}
+ =d^{-2}\sum_y k_y(d-k_y)
+ \ge d^{-1}(|N(S)|-|S|)
+ \ge(\delta/d)|S|.
+\]
+The standard reversible Cheeger inequality \cite{LP} implies that the norm of $P$ on the mean-zero subspace is at most $\kappa=\sqrt{1-(\delta/d)^2/2}<1$ (one can reduce $\delta$ to at most one). We used that $PP^*$ is positive semidefinite; no assumption about eigenvalues of the nonsymmetric $P$ is needed. For all $x,y$ and $j\ge0$,
+\begin{equation}\label{mix}
+ |P^j(y,x)-1/n|\le\kappa^j .
+\end{equation}
+Its constants hold uniformly for every reference $M$. Any loopless directed simple cycle of length $k$ gives an alternating simple $2k$-cycle in the original bipartite graph, so every directed closed walk with at least one offloop move requires at least $g/2$ such moves.
+
+Fix an offloop arc $x\to y$ and take $L$ lazy steps from $y$. Remove repetitions due exclusively to the matching loops. A path ending at $x$ with no repeated vertex after these removals corresponds, together with the designated arc, to one directed simple cycle. For a cycle of length $k$ there are $\binom L{k-1}$ lazy realizations of its remaining path, each of probability $d^{-L}$. Thus the probability $W_M(x\to y)$ of such a good path is the sum of length weights $w_k=\binom L{k-1}d^{-L}$ over all the directed simple cycles through that arc. Binomial coefficients outside range are zero.
+
+Choose $C_0$ so $\kappa^{L/3}\le1/n$ and $n\kappa^L\to0$ for $L=\lceil C_0\log n\rceil$ (enlarge it for small $n$ if necessary). The probability of ending at $x$ is $1/n+O(\kappa^L)$. If the offloop move sequence repeats a vertex, there are times $s<t$ with the same state and at least one offloop move in between. The probability of this and ending at $x$ for specified $s,t$ is
+\[
+ \sum_v P^s(y,v)\big(P^{t-s}(v,v)-d^{-(t-s)}\big)P^{L-t}(v,x).
+\]
+The subtracted term excludes exactly the all-loop path. The expression is zero when $t-s<g/2$. Otherwise the middle bracket is at most $1/n+\kappa^{g/2}$ by \eqref{mix}. If $s$ or $L-t$ is at least $L/3$, the corresponding outer factor is at most $2/n$; the other sums to one. If both are shorter, the middle factor is at most $2/n$, and the remaining convolution is $P^{L-t+s}(y,x)$. Any path from $y$ to $x$ together with the fixed arc needs at least $g/2$ offloop moves, so the convolution is zero when $L-t+s<g/2-1$, and otherwise at most $1/n+\kappa^{g/2-1}$. In either case the expression is at most $(2/n)(1/n+\kappa^{g/2-1})$. Union bound over at most $(L+1)^2$ time pairs yields
+\begin{equation}\label{walkweight}
+ |W_M(x\to y)-1/n|\le C\left(\kappa^L+
+          \frac{(L+1)^2}{n}(1/n+\kappa^{g/2-1})\right).
+\end{equation}
+All parameters are uniform in $M$ and the arc.
+
+Finally fix a physical edge $e$. If $e\notin M$, the total length weight over alternating cycles through it equals $W_M(e)$. If $e\in M$, it is the sum of these weights over the $d-1$ outgoing nonloop arcs at its contracted vertex: each alternating cycle through that vertex has exactly one such arc. Write $E_n$ for $n$ times the bound in \eqref{walkweight}. The respective total weights are between $(1\pm E_n)/n$ and $(d-1)(1\pm E_n)/n$. Flipping an alternating cycle $C$ through $e$ is an involution on pairs $(M,C)$ exchanging the two classes while preserving the weight, which depends only on cycle length. If $a,b$ count the matchings excluding and including $e$ respectively, then for $E_n<1$
+\[
+ (d-1)(1-E_n)/(1+E_n)\le a/b
+      \le(d-1)(1+E_n)/(1-E_n).
+\]
+Both counts are positive by the decomposition into $d$ matchings. Thus $p_e=b/(a+b)=1/d+O_d(E_n)$ when $E_n$ is small. For larger $E_n$ increase the constant and use $|p_e-p|\le1$. This proves Theorem~\ref{girth}; its error goes to zero for $g\ge C_2\log\log n$ with sufficiently large $C_2$.
+
+\section*{AI use and verification}
+AI systems participated substantially in developing the two mathematical arguments in this manuscript, including the port-expansion construction and the sparse weighted-walk switching bound, reviewing their scope and relating them to primary sources, and writing the English presentation. The finite high-probability edge donor and classical mixing bound are explicitly credited. The manuscript is a private candidate, without external peer review or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{ACFK} M. Ab\'ert, P. Csikv\'ari, P.~E. Frenkel and G. Kun, Matchings in Benjamini--Schramm convergent graph sequences, \emph{Trans. Amer. Math. Soc.} \textbf{368} (2016), 4197--4218.
+\href{https://doi.org/10.1090/tran/6464}{doi:10.1090/tran/6464}.
+\bibitem{GJ} B. Granet and F. Joos, Random perfect matchings in regular graphs, \emph{Random Structures Algorithms} \textbf{64} (2024).
+\href{https://doi.org/10.1002/rsa.21172}{doi:10.1002/rsa.21172}.
+\bibitem{LP} D.~A. Levin and Y. Peres, \emph{Markov Chains and Mixing Times}, second ed., American Mathematical Society, 2017.
+\end{thebibliography}
+\end{document}
+
