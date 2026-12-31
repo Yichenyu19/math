@@ -1,0 +1,344 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\IfFileExists{hyperref.sty}{\usepackage[hidelinks]{hyperref}}{\newcommand{\href}[2]{#2}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\emergencystretch}{2em}
+\newcommand{\m}{\mathfrak m}
+\newcommand{\n}{\mathfrak n}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\perfd}{\mathrm{perfd}}
+\newcommand{\Fr}{\operatorname{Frac}}
+\newcommand{\Tor}{\operatorname{Tor}}
+\newcommand{\Kos}{\operatorname{Kos}}
+\newcommand{\E}{\mathsf E}
+\newcommand{\Sig}{\mathsf s}
+\title[Bounds and flat extensions for perfectoid multiplicities]{Bounds, sharp small-dimensional minima, and flat extensions for perfectoid Hilbert--Kunz multiplicity}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 31, 2026}
+\subjclass[2020]{13A35,13H15,13D40,14B05}
+\keywords{Perfectoid Hilbert--Kunz multiplicity, signature, normalized length, flat local extensions}
+\begin{document}
+\begin{abstract}
+We use the parameter-ideal formula of Cai et al. and the fixed-tower degree formula of Dai and Yang to obtain two families of estimates in mixed characteristic. First, we prove the factorial lower bound for every primary ideal, and a stronger volume inequality giving strictness, a dimension-dependent singular gap, and the sharp singular minima $3/2$ and $4/3$ in dimensions two and three. Second, we prove monotonicity under arbitrary flat local maps of complete mixed-characteristic domains with perfect residue fields: perfectoid Hilbert--Kunz multiplicity cannot decrease, and signature cannot increase. These establish Question 4.0.19 and the perfect-residue-field case of Conjecture 8.3 of Cai et al., using the cited recent preprint for the fixed-tower degree formula and, for arbitrary choices of towers in the second assertion, parameter independence. We do not assume Cohen--Macaulay closed fibers.
+Version 2 adds an exact perfectoid-signature formula and equality classification in the same simplicial lattice family.\end{abstract}
+\maketitle
+\noindent{\small Version 2 continuation of \href{https://doi.org/10.5281/zenodo.25829909}{DOI:10.5281/zenodo.25829909}. The prior theorems and their proofs are retained.}\par\medskip
+\section{Input and notation}
+Throughout $(R,\m,k)$ is a complete Noetherian local domain of mixed characteristic $(0,p)$, dimension $d>0$, with perfect residue field. Fix parameters $x=(p,x_2,\ldots,x_d)$. Let $A=W(k)[[x_2,\ldots,x_d]]$ be the associated regular subring over which $R$ is finite. Write $X$ for the $p$-adic completion of the union of the stages $A_j$ obtained by adjoining the compatible $p^j$-th roots of the indicated parameters. For each finite domain extension $T$ of $A$ let
+\[
+ B_T=(T\otimes_A X)_{\perfd}.
+\]
+The length $\lambda_X$ below is Faltings' normalized length on modules killed elementwise by powers of $\m_A$, restricting to the uncompleted tower. For an $\m$-primary ideal $I$, put $\E_R(I)=\lambda_X(B_R/IB_R)$, the perfectoid Hilbert--Kunz multiplicity for the chosen tower. Write $\Sig_R$ for perfectoid signature using that tower.
+
+We explicitly use the following prior theorems. All references to numbers in \cite{CLMST} are to its arXiv text.
+\begin{enumerate}
+\item \cite[Prop.~2.2.6]{CLMST}: normalized length is nonnegative, additive in exact sequences, continuous for directed unions and for systems of surjections of finite length. By \cite[Prop.~4.0.10]{CLMST}, an almost-zero module in the length category for the almost ideal associated to a nonzero element of the normalization has length zero.
+\item \cite[Prop.~4.0.14 and Cor.~4.0.18]{CLMST}: $\E_R(I)\le e(I;R)$ for all primary ideals, and equality holds for parameter ideals in $R$, including systems not containing $p$ or used to define $X$. By \cite[\S2, (2)]{DY}, if $T$ has residue extension of degree $f$ over $k$, measuring over the original $X$ multiplies its normalized length over the coefficient-extended tower by $f$. Consequently, for every parameter ideal $Q$ of $T$,
+\begin{equation}\label{eq:par}
+ \lambda_X(B_T/QB_T)=f e(Q;T).
+\end{equation}
+\item \emph{Fixed-tower degree formula}: Dai and Yang \cite[Prop.~3.1]{DY}, for finite domains $A\subseteq T\subseteq U$ and any $B_T$-module $V$ of finite normalized length killed by a power of $\m_A$, give
+\begin{equation}\label{eq:degree}
+ \lambda_X(B_U\otimes_{B_T} V)=[\Fr U:\Fr T]\lambda_X(V).
+\end{equation}
+In particular this includes $V=B_T/IB_T$. This is expressly a result from the December 17, 2026 preprint, not our theorem. Its proof uses almost purity and normalized-length calculations. The subsequent deductions below rely on that result; they do not presume its peer-reviewed publication.
+\item The signature satisfies \cite[Prop.~4.0.23]{CLMST}:
+\begin{equation}\label{eq:sig}
+ \Sig_R=\inf_{I\subsetneq J}
+ \frac{\E_R(I)-\E_R(J)}{\ell_R(J/I)}.
+\end{equation}
+where the infimum ranges over primary ideals $I\subsetneq J$. For $R$ regular, $\E_R(I)=\ell_R(R/I)$: \cite[Prop.~4.1.3--4.1.4]{CLMST} give almost flatness and $\E_R(\m)=1$, so the equality follows from a composition series after ignoring zero-length Tor errors.
+\end{enumerate}
+In particular all lengths of primary quotients in these statements are finite by comparison with a contained parameter ideal.
+
+Theorem A of Dai and Yang \cite{DY} asserts that for a finite-length $R$-module the normalized length after perfectoid base change is independent of the $p$-first parameter system. By \eqref{eq:sig} it gives independence for signature as well. We distinguish bounds holding for each fixed tower from comparisons which require this additional statement. Neither \eqref{eq:degree} nor the independence theorem is new here.
+
+\section{A root reduction and the volume bound}
+\begin{lemma}\label{lem:mono}
+Let $T$ be finite over $A$, $f=[k_T:k]$, and $Z=(z_1,\ldots,z_d)$ a parameter ideal of $T$. For a formal monomial ideal in the $z_i$ containing their coordinatewise $q$-th powers, the normalized length of its extended quotient in $B_T$ is the count of standard monomials times $c=f e(Z;T)$. In particular
+\[
+ \lambda_X(B_T/Z^nB_T)=c\binom{n+d-1}{d}.
+\]
+\end{lemma}
+\begin{proof}
+First choose a common box with all sides sufficiently large. By \eqref{eq:par} and ordinary multiplicity scaling under coordinatewise powers the box of side $a$ has length $a^d c$. Adjoin first the monomials in the ideal inside this box and then the others, in each portion by decreasing total degree. Each cyclic factor is a quotient of $B_T/ZB_T$. If there are $b$ standard monomials, the two lengths are bounded by $(a^d-b)c$ and $bc$, respectively. Since their sum equals $a^dc$, each bound is exact. Apply this to all monomials of total degree at least $n$ for the last assertion. The count is formal; no independence of their evaluations is assumed.
+\end{proof}
+For a finite local extension $R\subset T$ of domains we also use
+\begin{equation}\label{eq:rank}
+ [k_T:k]e(IT;T)=[\Fr T:\Fr R]e(I;R).
+\end{equation}
+Indeed $T$ is a finite torsion-free $R$-module of this rank and length of its finite-length quotients over $R$ is residue degree times length over $T$.
+
+\begin{lemma}\label{lem:reduction}
+After a finite unramified coefficient extension that preserves dimension, multiplicity, generator counts, regularity, Cohen--Macaulayness, and the perfectoid Hilbert--Kunz values of extended ideals, each fixed $\m$-primary ideal $I$ has a minimal reduction $Q=(u_1,\ldots,u_d)$.
+\end{lemma}
+\begin{proof}
+For infinite $k$ use linear Noether normalization of the fiber cone. For finite $k$, extend to the field $k'$ of prime degree $l$ over $k$, with $l$ arbitrarily large and not dividing $[\Fr R:\Fr A]$. The extension of $A$ obtained by adjoining $W(k')$ has fraction field Galois of degree $l$, hence is linearly disjoint from $\Fr R$ (the compositum degree over $\Fr A$ is divisible by both degrees, which are coprime). Thus $R'=R\otimes_{W(k)}W(k')$ is a complete local domain, finite \'etale over $R$, with closed fiber $k'$. Its fraction and residue degrees over $R$ are both $l$. The usual length and flat-local properties preserve the ordinary invariants, and \eqref{eq:degree} with the coefficient correction preserves $\E_R(I)$. Linear systems of parameters of the fiber cone form a nonempty open set over an algebraic closure, so a sufficiently large prime-degree field has a point in this open set, by the elementary polynomial zero bound over finite fields. Hence the extended ideal has the required reduction.
+\end{proof}
+
+\begin{lemma}\label{lem:root}
+Let $Q=(u_1,\ldots,u_d)$ be a minimal reduction of $I$. For every integer $q\ge d$ there exists a finite extension $T$ of $R$ by a domain and parameters $z_1,\ldots,z_d$ in $T$ such that
+\[
+ z_i^q=u_i,\qquad IT\subseteq Z^{q-d+1},\qquad Z=(z_1,\ldots,z_d)T.
+\]
+\end{lemma}
+\begin{proof}
+Adjoin $q$-th roots of the $u_i$ in an algebraic closure of $\Fr R$ to get a finite complete local domain $S$. The ideal of those roots is primary. Each element of $IS$ is integral over the ideal of the $u_i$, hence over $Z^q$. The Brian\c con--Skoda containment in the $p$-adic completion of absolute integral closure, \cite[Prop.~4.10 in v2]{BSK}, gives
+\[
+ IS\subseteq Z^{q-d+1}\widehat{S^+}\cap S.
+\]
+To descend this membership to a finite extension, choose $b$ with $p^b\in Z^{q-d+1}S$ and project the finitely many generator identities to $S^+/p^bS^+$. Lift their finitely many coefficients to $S^+$. The errors are $p^b$ times elements of $S^+$. Adjoining these elements and coefficients to $S$ gives the finite domain $T$ and the asserted exact membership there. This root-and-descent mechanism is also used for other multiplicity comparisons in \cite[\S6]{OAI}.
+\end{proof}
+
+For real $s$, let $v_d(s)$ be the volume of the part of the unit cube where the coordinate sum is at most $s$. Let $Q\subseteq I$ be a minimal reduction after the possible extension in Lemma~\ref{lem:reduction}.
+\begin{theorem}\label{thm:volume}
+If $r=\mu(I/Q)$, then for all real $s\ge1$,
+\[
+ \E_R(I)\ge e(I;R)\{v_d(s)-r v_d(s-1)\}.
+\]
+Consequently $e(I;R)/d!\le \E_R(I)\le e(I;R)$, with strict lower inequality for $d\ge2$. The coefficient $1/d!$ is optimal uniformly over primary ideals.
+\end{theorem}
+\begin{proof}
+Use the extension in Lemma~\ref{lem:root}. Let $h=[\Fr T:\Fr R]$, $f=[k_T:k]$. By \eqref{eq:rank}, reduction and coordinate-power scaling, $c=f e(Z;T)=he(I;R)/q^d$. For $N\in\Z$ set $A_q(N)=\#\{\alpha\in[0,q-1]^d\cap\Z^d:|\alpha|<N\}$. Put $N=\lceil sq\rceil$, $M=N-q+d-1$. The quotient of $B_T$ by $(u_1,\ldots,u_d)+Z^N$ has normalized length $cA_q(N)$ by Lemma~\ref{lem:mono}. The image of each of the $r$ additional generators of $I$ is annihilated in this quotient by $Q+Z^M$, since its representative belongs to $Z^{q-d+1}T$. The cyclic submodule it generates thus has length at most $cA_q(M)$. Additivity bounds the sum of the images by $rcA_q(M)$. Applying \eqref{eq:degree} and quotient monotonicity gives
+\[
+ h\E_R(I)\ge c\{A_q(N)-rA_q(M)\}.
+\]
+Cancel $h$, then let $q\to\infty$ and use Riemann sums. At $s=1$ we have $v_d(1)=1/d!$ and $v_d(0)=0$. If $d>1$ choose $s=1+\epsilon$ with $0<\epsilon<1$; the bound divided by $e(I;R)$ is
+\[
+ \frac{(1+\epsilon)^d-(d+r)\epsilon^d}{d!},
+\]
+which exceeds $1/d!$ for sufficiently small $\epsilon$. The upper bound is in \cite{CLMST}. For a regular ring and $I=\m^n$, \eqref{eq:par} and Lemma~\ref{lem:mono} give the ratio $\binom{n+d-1}{d}/n^d\to1/d!$.
+\end{proof}
+The case $s=1$ answers Question 4.0.19 of \cite{CLMST} for its exact defining hypotheses, using \eqref{eq:degree}. The stronger estimate is a mixed-characteristic version of the volume method of Watanabe--Yoshida and Aberbach--Enescu \cite{WY,AE}. We next specialize to singular rings.
+
+\section{Singular gaps}
+Let $I=\m$, $e=e(\m;R)$, $a=\E_R(\m)$. If $R$ is singular then $e\ge2$ by the multiplicity-one theorem for unmixed rings. For $Q=(u_1,\ldots,u_d)$ a minimal reduction, set
+\[
+ Q^{\lim}=\bigcup_{j\ge1}(u_1^j,\ldots,u_d^j):_R(u_1\cdots u_d)^{j-1}.
+\]
+By \cite[Thm.~9]{MQS}, $\ell_R(R/Q^{\lim})\le e$, with equality only in the Cohen--Macaulay case for the complete domain here. The ideal is proper: the monomial theorem, or the existence of a balanced big Cohen--Macaulay algebra, gives this. In every finite extension $T$ appearing in Lemma~\ref{lem:root}, the image of $Q^{\lim}$ in $B_T/QB_T$ has zero normalized length. This follows from the almost injectivity of multiplication by $(u_1\cdots u_d)^{j-1}$ from the parameter quotient to the raised-power quotient \cite[Cor.~4.0.4 and Rem.~4.0.5]{CLMST}, applied over $T$ with its coefficient-extended normalization. The union defining the limit closure stabilizes by Noetherianness. Thus the preceding volume proof works with $r=\mu(\m/Q^{\lim})\le e-1$; the image of the limit closure can be discarded at no cost in length. In addition, the parameter quotient $B_R/Q^{\lim}B_R$ has length $e$. Its ordinary composition filtration on $R/Q^{\lim}$ gives the estimate $e\le \ell_R(R/Q^{\lim})a$. In summary,
+\begin{equation}\label{eq:limit}
+ \begin{split}
+ a&\ge e\{v_d(s)-(e-1)v_d(s-1)\},\quad s\ge1,\\
+ a&\ge e/(e-1)\qquad\text{if $R$ is not Cohen--Macaulay}.
+ \end{split}
+\end{equation}
+
+\begin{theorem}\label{thm:gap}
+If $R$ is not regular and $d\ge2$, then
+\[
+ a\ge 1+\frac{1}{d^d(d!)^d}.
+\]
+If $R$ is Cohen--Macaulay, the stronger ring-specific lower bound is $1+1/(d^d e^d)$.
+\end{theorem}
+\begin{proof}
+We prove the Cohen--Macaulay bound. Use Lemma~\ref{lem:root} with $q=d$ and $I=\m$. Thus $\m T\subset Z$, and with $L=B_T$, $h=[\Fr T:\Fr R]$, equations \eqref{eq:par}--\eqref{eq:rank} give
+\[
+ \lambda_X(L/\m L)=ha,\quad \lambda_X(L/QL)=he,\quad
+ \lambda_X(L/ZL)=he/q^d.
+\]
+Write $t_i=\lambda_X(\Tor_i^R(L,k))$. The regular sequence $u$ on $R$ resolves $R/Q$ by a Koszul complex, and its positive homology after tensoring with $L$ has zero normalized length by \cite[Cor.~4.0.4]{CLMST}. Take a composition filtration of $R/Q$ of length $e$, written as quotients $R/I_j$ with $I_0=Q$ and $I_{e-1}=\m$. The exact sequences with kernel $k$ induce the bound
+\[
+ t_1\le\sum_{j=0}^{e-2}
+ \left\{ha-\lambda_X(L/I_jL)+\lambda_X(L/I_{j+1}L)\right\}
+ =he(a-1).
+\]
+Indeed the expression in braces is the length of the kernel of the map from $L/\m L$ induced by the chosen embedding of $k$ into $R/I_j$ (its image has length equal to the difference of the two quotient lengths). The long exact Tor sequence bounds the increase in the first Tor length by this kernel. The exact sequence $0\to\m/Q\to R/Q\to k\to0$ and its length-$e-1$ composition filtration give $t_i\le(e-1)t_{i-1}$ for $i\ge2$. Thus
+\[
+ t_i\le he(e-1)^{i-1}(a-1).
+\]
+Consider $K=\Kos(z_1,\ldots,z_d;L)$ as an $R$-complex. Its positive homology is almost zero by \cite[Cor.~4.0.4]{CLMST}, and each Tor of that homology with $k$ is killed by the same almost ideal (the scalar action on the module is functorial). These Tor groups are in the length category and have length zero. The zeroth homology $L/ZL$ is a $k$-vector space as an $R$-module. A minimal free resolution of $k$ therefore shows that
+\[
+ \lambda_X H_{d+1}(K\otimes_R^{\mathbf L} k)
+ =\beta_{d+1}^R(k)\,he/q^d
+\]
+by the homology spectral sequence. The terms spectral sequence, on the same finite total-degree diagonal, gives the upper bound
+\[
+ \sum_{j=0}^d\binom dj t_{d+1-j}\le he^{d+1}(a-1).
+\]
+All sums are finite in normalized length by the previous bounds. Nonregularity implies $\beta_{d+1}^R(k)\ge1$. Cancelling proves $a-1\ge1/(d^d e^d)$. If $e\le d!$ this and the non-Cohen--Macaulay part of \eqref{eq:limit} give the uniform result; otherwise Theorem~\ref{thm:volume} gives $a\ge e/d!\ge1+1/d!$.
+\end{proof}
+
+\section{Sharp values in dimensions two and three}
+\begin{theorem}\label{thm:sharp}
+The minimum of $\E_R(\m)$ among singular complete mixed-characteristic local domains with perfect residue field is $3/2$ in dimension two and $4/3$ in dimension three, for every residue prime. These bounds hold for every allowed defining tower. In dimension three equality requires Cohen--Macaulayness and multiplicity two.
+\end{theorem}
+\begin{proof}
+In dimension two if $e\ge3$, Theorem~\ref{thm:volume} gives $a\ge3/2$. For $e=2$, \eqref{eq:limit} at $s=3/2$ gives $2(7/8-1/8)=3/2$. The node $R=W(k)[[u,v]]/(v^2-pu)$ embeds in the regular ring $S=W(k)[\pi][[z]]$ by $u=z^2$, $v=\pi z$, $\pi^2=p$. Over $W(k)[[u]]$ the two rings are free of ranks two and four, respectively, so this is a finite extension of degree two and identical residue field. Its extended maximal ideal is $(\pi,z)^2$. Thus \eqref{eq:degree} and the regular length identity give $2a=3$.
+
+In dimension three, for $e=2$ put $s=2$ in \eqref{eq:limit}, giving $2(5/6-1/6)=4/3$. For $3\le e\le7$, take $s=3/2$ to obtain $e(25-e)/48\ge66/48>4/3$. For $e\ge8$ the strict factorial bound suffices. The non-Cohen--Macaulay estimate rules out equality for $e=2$ if $R$ is not Cohen--Macaulay.
+
+We exhibit equality in dimension three. Let $R=W(k)[[u,v,w]]/(uv-pw)$. For each integer $q\ge1$ let $\pi^q=p$ and
+\[
+ S_q=W(k)[\pi][[U,V,W]]/(UV-\pi W).
+\]
+Both are singular Cohen--Macaulay domains of multiplicity two. In fact their initial homogeneous equation in the polynomial associated graded ring is the irreducible quadric $UV-\Pi W$; the principal initial ideal is generated by that equation, so the graded quotient and the separated local ring are domains. The map $u\mapsto U^q$, $v\mapsto V^q$, $w\mapsto W^q$ is finite and injective: $p,w,u+v$ and its images generate parameter ideals in the two three-dimensional domains, and both rings are finite over the corresponding complete regular subring. The rank formula yields $[\Fr S_q:\Fr R]=q^3$: the parameter quotient in $R$ has length two and the quotient by $\pi,W,U^q+V^q$ in $S_q$ has length $2q$ (use $UV=0$ after reduction). Raising $\pi,W$ to $q$-th powers multiplies that multiplicity by $q^2$. The fields of residues are identical. Thus, with $J_q=(\pi^q,U^q,V^q,W^q)$,
+\[
+ q^3a=\lambda_X(B_{S_q}/J_q B_{S_q}).
+\]
+We bound this length without identifying $S_q$ with a regular ring. Modulo $J_q$, the quotient is spanned by monomials on two branches,
+\[
+\begin{gathered}
+ U^i\pi^bW^c\ (0\le i<A_{bc}),\qquad
+ V^i\pi^bW^c\ (1\le i<A_{bc}),\\
+ A_{bc}=q-\min(b,c),\quad 0\le b,c<q.
+\end{gathered}
+\]
+Indeed use $UV=\pi W$ to remove mixed $U,V$ terms. A monomial with $i+\min(b,c)\ge q$ in either branch vanishes by replacing common powers of $\pi W$ with $UV$. Order the pairs $(b,c)$ lexicographically in decreasing order. For each pair adjoin first the noncentral $U$ branch in blocks with corner exponents $1+jH<A_{bc}$ for an integer $H\ge1$, in decreasing order of $j$, then the $V$ branch in the same order, then the central monomial $\pi^b W^c$. The resulting ideal chain in $B_{S_q}/J_qB_{S_q}$ ends with $1$. Each branch factor is cyclic and killed by $(\pi,W,U^H+V)$ or $(\pi,W,V^H+U)$: multiplying by $\pi,W$ or the opposite branch variable moves to an earlier pair or zero, and multiplying by the $H$-th power moves to an earlier block or zero. These are parameter ideals of multiplicity $H+1$. Central factors are killed by the parameter ideal $(\pi,W,U+V)$ of multiplicity two. Therefore \eqref{eq:par} gives
+\[
+ q^3a\le
+ 2(H+1)\sum_{b,c=0}^{q-1}
+ \left\lceil\frac{A_{bc}-1}{H}\right\rceil+2q^2
+ \le 2(1+H^{-1})\sum_{b,c}A_{bc}+2(H+2)q^2 .
+\]
+Since $\sum_{b,c}\min(b,c)=(q-1)q(2q-1)/6$, we have $q^{-3}\sum A_{bc}\to2/3$. Let $H=\lfloor\sqrt q\rfloor$ and pass to the limit. This proves $a\le4/3$ and hence equality, even for $p=2$.
+\end{proof}
+The two-dimensional example has already been computed by \cite[\S7]{DY}. The general lower bound and the three-dimensional matching example above are the mixed-characteristic assertions. The classical prime-characteristic theorem in dimension three is \cite{WY}; our proof gives neither its equality classification nor a general mixed-characteristic analogue of the strong Watanabe--Yoshida conjecture in higher dimensions.
+
+\section{Flat local monotonicity}
+\begin{theorem}\label{thm:flat}
+Let $R\to S$ be any flat local homomorphism of complete Noetherian local domains of mixed characteristic $(0,p)$ with perfect residue fields. Fix a $p$-first parameter system $x$ on $R$, and lift a system of parameters $y$ of the closed fiber to $S$. With the compatible tower $(x,y)$ on $S$,
+\[
+ \E_R(\m)\le\E_S(\n),\qquad \Sig_R\ge\Sig_S.
+\]
+Using the parameter independence assertion of \cite[Theorem A]{DY}, the same inequalities hold for arbitrary defining towers on $R$ and $S$.
+\end{theorem}
+Let $k,\ell$ be the residue fields of $R,S$ respectively and $F=S/\m S$, $t=\dim F$. The flat-local dimension formula gives $\dim S=d+t$. Since the fields are perfect, the canonical Witt coefficient maps $W(k)\to R$, $W(\ell)\to S$ are compatible with the given homomorphism. This follows from uniqueness of the multiplicative lifts of compatible $p$-power roots in the complete local rings. Put
+\[
+\begin{gathered}
+ A_\ell=W(\ell)[[x_2,\ldots,x_d]],\quad R_\ell=R\otimes_A A_\ell,\\
+ D=A_\ell[[y_1,\ldots,y_t]],\quad C=R_\ell[[y_1,\ldots,y_t]].
+\end{gathered}
+\]
+Here the formal variables in $C$ and $D$ map to the lifted parameters of $F$ in $S$. The ring $A_\ell$ is flat local over $A$: the regular parameters of $A$ remain a regular sequence on $A_\ell$, and the local flatness criterion applies. Its base change $R_\ell$ is finite over $A_\ell$, complete local, flat over $R$ and has closed fiber $\ell$. The map $R_\ell\to S$ is flat, since derived base change gives $\Tor_i^{R_\ell}(\ell,S)=\Tor_i^R(k,S)=0$ for $i>0$, and the local criterion of flatness applies to $S$ as a finite module over itself. Hence the flat local map is injective, and $R_\ell$ is a domain. In particular $C$ is a domain. The ring $C=R\otimes_A D$ maps finitely and injectively to $S$: the quotient modulo the maximal ideal of $C$ is the finite-dimensional $\ell$-algebra $F/(y)$, so completeness gives finite generation by lifts, and a nonzero prime kernel would contradict equality of dimensions. Set $h=[\Fr S:\Fr C]$, and let $Y$ be the tower of the regular ring $D$.
+
+\begin{lemma}\label{lem:product}
+For each $\m$-primary ideal $I$ and each positive integer $N$,
+\[
+ \E_S(IS+(y)^N S)=h\binom{N+t-1}{t}\E_R(I).
+\]
+\end{lemma}
+\begin{proof}
+Let $B_C=(C\otimes_D Y)_{\perfd}$. With compatible roots the map $X\to Y$ is defined. By \cite[Prop.~2.1.11(b)]{CS} the ordinary $p$-adically completed tensor product of the perfectoid algebras $B_R,Y$ over $X$ is perfectoid (use the base element $p^{1/p}$, whose topology is equivalent to that of $p$). Its universal mapping property for perfectoid algebras identifies it with $B_C$: maps from it correspond to maps from $R$ and $Y$ agreeing over $A$. Here $C=R\otimes_A D$ and all perfectoid test algebras are $p$-complete. For an ideal containing $p^b$ we can calculate the quotient before completion, because finite-generated-ideal completion induces the same quotient modulo each $p^b$ \cite[Tag 05GG]{Stacks}. We get
+\begin{equation}\label{eq:prodquot}
+ B_C/(IC+(y)^N)B_C\ \simeq\
+ (B_R/IB_R)\otimes_X Y/(y)^NY.
+\end{equation}
+We check the length of this module. At level $j$ put $P=p^j$ and write
+\[
+ \begin{split}
+ A_j&=W(k)[p^{1/P}][[x_2^{1/P},\ldots,x_d^{1/P}]],\\
+ D_j&=W(\ell)[p^{1/P}][[x_2^{1/P},\ldots,x_d^{1/P},
+ y_1^{1/P},\ldots,y_t^{1/P}]].
+ \end{split}
+\]
+The coefficient extension in these displays is flat local with field closed fiber and extends the chosen roots. As a module over the coefficient-extended $A_j$, the quotient $D_j/(y)^N$ is finite free with $P^t\binom{N+t-1}{t}$ basis monomials: the exponent tuple $b$ in root coordinates must have $\sum_i\lfloor b_i/P\rfloor<N$. Thus for a finite-length module presented at a finite level, the usual lengths after tensor are multiplied by that factor. The weights of normalized length are $P^{-d}$ and $P^{-(d+t)}$, respectively, and extension of residue field preserves the lengths of base-changed finite modules. This gives
+\begin{equation}\label{eq:prodlength}
+ \lambda_Y(V\otimes_X Y/(y)^NY)=\binom{N+t-1}{t}\lambda_X(V).
+\end{equation}
+Here and below, $t=0$ means the empty list and $(y)=0$, and the coefficient is one.
+
+For completeness \eqref{eq:prodlength} holds for all $V$ of finite normalized length killed by a power of $\m_A$. Choose $b$ with $p^bV=0$. Modulo $p^b$ the two completed towers are the unions of their finite levels. Since each $A_j$ is finite free over earlier $A_i$, the finite-level calculation also gives flatness of $Y/(p^b,(y)^N)$ over $X/p^b$ by the finite relation criterion. For a finitely generated $V$ present it as a quotient of a finite free module over $X/p^b$, and approximate the relations by finite sets including generators of a fixed power of $\m_A$ annihilating $V$. These finite presentations descend to finite stages, and normalized-length continuity for surjective systems gives \eqref{eq:prodlength}. General $V$ is the directed union of its finitely generated submodules; the stated flatness preserves their inclusions after tensor, so continuity for unions gives the equality. This explains why no unproved additivity after a nonflat base change is used. Apply \eqref{eq:prodlength} to \eqref{eq:prodquot}, then apply the fixed-degree result \eqref{eq:degree} over $D$ to $C\subseteq S$, with residue fields $\ell$. The claimed identity follows.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:flat}]
+We first identify $h$. For a system of parameters $u$ of $R$, the multiplicity in $C$ of $(u,y)$ is $e((u);R)$ by coefficient extension and adjoining formal variables. The finite rank formula gives $e((u,y);S)=h e((u);R)$. On the other hand flatness gives $H_i(\Kos(u;S))=H_i(\Kos(u;R))\otimes_R S$. Composition filtrations of the finite-length $R$-modules on the right have graded terms $F$ after tensoring. The Koszul Euler characteristic of $y$ on such a module is its original $R$-length times $e((y);F)$, by additivity. Apply the Euler characteristic to the bounded double Koszul complex for $(u,y)$; all the relevant homologies have finite $S$-length after the full parameter sequence. Serre's parameter Euler formula gives
+\[
+ e((u,y);S)=e((u);R)e((y);F).
+\]
+Hence $h=e((y);F)$. The ordinary Hilbert--Samuel leading coefficient for the $t$-dimensional module $S/IS$ is $\ell_R(R/I)h$, since flatness gives a composition filtration with $\ell_R(R/I)$ factors $F$. Therefore
+\begin{equation}\label{eq:HS}
+ \ell_S(S/(IS+(y)^NS))=\ell_R(R/I)h N^t/t!+O_I(N^{t-1}).
+\end{equation}
+If $t=0$, this holds with the main term exactly.
+
+A composition filtration over $S$ of its primary quotient bounds its perfectoid HK value above by $\E_S(\n)$ times ordinary length, using quotients of $B_S/\n B_S$ for the image factors. Apply this and Lemma~\ref{lem:product} with $I=\m$, divide by $hN^t/t!$ and pass to the limit in \eqref{eq:HS}. This gives the HK inequality.
+
+For $I\subsetneq J$ primary in $R$, apply the signature lower bound on relative drops from \eqref{eq:sig} in $S$ to $IS+(y)^N\subseteq JS+(y)^N$:
+\[
+ \begin{split}
+ &h\binom{N+t-1}{t}(\E_R(I)-\E_R(J))\\
+ &\qquad\ge \Sig_S\left[
+ \ell_S(S/(IS+(y)^N))-\ell_S(S/(JS+(y)^N))\right].
+ \end{split}
+\]
+Coincident ideals give the harmless inequality with zero right side. Dividing by $hN^t/t!$ and applying \eqref{eq:HS} gives $(\E_R(I)-\E_R(J))/\ell_R(J/I)\ge\Sig_S$. Take the infimum to obtain the signature inequality. No regularity of the fiber $F$ was imposed. For arbitrary towers, apply \cite[Theorem A]{DY} to the primary modules and use \eqref{eq:sig}.
+\end{proof}
+CLMST formulate Conjecture 8.3 allowing characteristic-$p$ residue fields generally and granting parameter independence in Conjecture 8.1. Our argument establishes both its inequalities for the originally defined invariants in the perfect-residue mixed-characteristic domain setting. It does not construct invariants for imperfect residue fields, or answer localization and semicontinuity Conjectures 8.2 and 8.4.
+
+
+\section{A simplicial lattice family}
+For a supplementary sharp computation, fix $d\ge2$, $N\ge1$, and a lattice $L\subseteq\Z^d$ containing $N\Z^d$. Let $V=W(k)$, $\pi^N=p$, $S=V[\pi][[z_2,\ldots,z_d]]$ and $A_0=V[[z_2^N,\ldots,z_d^N]]$. Write $t^\alpha=\pi^{\alpha_1}z_2^{\alpha_2}\cdots z_d^{\alpha_d}$. Let $R$ be the $A_0$-span of the $t^\alpha$ for $\alpha\in L\cap[0,N-1]^d$. This is a finite complete local domain: multiplication reduces exponents into the box with coefficients in $A_0$, and modulo the maximal ideal of $A_0$ all nonconstant box monomials are nilpotent. Let $G=\Z^d/L$, with $g_i$ the images of the coordinate vectors.
+
+\begin{proposition}\label{prop:toric}
+For a primary monomial ideal $I$ in $R$, let $D_I$ be the set of nonnegative exponents not dominating any monomial generator of $I$. Then
+\[
+ \E_R(I)=|D_I|/|G|.
+\]
+For a singular $R$ of this form $\E_R(\m)\ge3/2$. Equality occurs exactly when, writing $o_i=\operatorname{ord}(g_i)$, the lattice is generated by all $o_i e_i$ and a single vector $(o_i/2)e_i+(o_j/2)e_j$ for distinct $i,j$ with both orders even.
+\end{proposition}
+\begin{proof}
+The $A_0$-ranks of $S$ and $R$ are $N^d$ and $|L/N\Z^d|$, so the finite extension $R\subset S$ has degree $|G|$ and the same residue field. The regular quotient $S/IS$ has length $|D_I|$: separate each power-series monomial in the $z_i$, then count its allowed uniformizer exponents in the DVR $V[\pi]$. The formula follows by \eqref{eq:degree} and the regular length identity. Apply it with any defining tower of $R$ (the same parameters are parameters of $S$). For $I=\m$, $D_I$ consists of tuples of multiplicities of the $g_i$ having no nonempty zero-sum submultiset.
+
+Order the coordinates and put $H_i=\langle g_1,\ldots,g_i\rangle$, $r_i=[H_i:H_{i-1}]$, $H_0=0$. The digit box $0\le a_i<r_i$ maps bijectively onto $G$, and all its vectors are zero-sum-free by inspection of the largest nonzero coordinate of any subvector. If all $r_i=o_i$, the group is the direct sum of the coordinate groups, and the ring is the regular power-series ring over the DVR with uniformizer $\pi^{o_1}$, in variables $z_i^{o_i}$ for $i>1$.
+
+Otherwise choose a dependent index $i$ with $k_i=o_i/r_i>1$. The nonzero element $r_i g_i$ has order $k_i$ in $H_{i-1}$. Partition $H_{i-1}$ into orbits under its cyclic subgroup. Each orbit has a representative minimal in the componentwise order of the previous digit box. Attach to that representative any $a_i$ with $r_i\le a_i<o_i$, and every suffix digit $a_j<r_j$ for $j>i$. The resulting vectors are zero-sum-free: any nonzero zero-sum subvector must have largest nonzero index at most $i$. If its $i$-coordinate is nonzero, it is a nonzero multiple of $r_i$ strictly below $o_i$, and its earlier digits represent a nonzero element of the orbit subgroup. Subtracting them from the chosen representative would give a strictly smaller vector in the same orbit, a contradiction. The construction gives $|G|(1-1/k_i)$ new vectors outside the original box. Constructions for distinct indices are disjoint, because precisely the specified index exceeds its standard digit interval. Hence
+\[
+ |D_\m|/|G|\ge1+\sum_i(1-r_i/o_i).
+\]
+Equality at $3/2$ forces a unique dependent index, with $k_i=2$. The earlier coordinate groups are independent, so the involution $r_i g_i$ has digits zero or half an even order. If two of its digits are nonzero, choose an orbit having digit zero in one of those positions and half the order in the other; its two members are incomparable and both minimal. This yields strictly more extra vectors than the displayed estimate, a contradiction. Hence the involution is $(o_j/2)g_j$ for exactly one $j<i$, and $r_i=o_i/2$. The listed generators of $L$ span a sublattice of index $\prod o_i/2=|G|$, proving equality of lattices. Conversely the listed lattice imposes just the paired half-order relation. In the two relevant coordinates the zero-sum-free tuples occupy three quarters of their full $o_i\times o_j$ digit box, and other coordinates are independent. The resulting ratio is $3/2$.
+\end{proof}
+This is a simplicial monomial family, not a theorem about arbitrary toric cones or arbitrary finite quotients. The nonsimplicial node in Theorem~\ref{thm:sharp} is outside it.
+
+
+\subsection*{Perfectoid signature of the lattice family (added in version 2)}
+Let $L_0=\bigoplus_i \rho_i\Z e_i$, where $\rho_i$ is the positive generator of the projection of $L$ onto the $i$-th coordinate. Put $D_0=\prod_i\rho_i$ and $h=[\Z^d:L]$, so $L\subseteq L_0$ and $h/D_0=[L_0:L]$.
+\begin{theorem}
+For the rings of Proposition~\ref{prop:toric}, the signature is
+\[
+ \Sig_R=\frac{D_0}{h}=\frac{1}{[L_0:L]}.
+\]
+In particular, among singular rings in this family the largest signature is $1/2$, attained exactly when $[L_0:L]=2$. The formula holds for each fixed allowed tower, even when $p$ divides the index; as in the preceding proposition it uses the degree formula of \cite[Prop.~3.1]{DY}.
+\end{theorem}
+\begin{proof}
+The finite module $S$ over $R$ decomposes as the direct sum of its monomial coset modules indexed by $\Z^d/L$: use the basis of $S$ over the pure-power coefficient ring $A_0$, grouping the representatives by their cosets. These summands are preserved by multiplication by $R$. If $0\le c_i<\rho_i$ for every coordinate, the summand belonging to $c+L$ is precisely $t^c R$. Indeed any nonnegative exponent $a$ in this coset satisfies $a_i\equiv c_i\pmod{\rho_i}$, so $a-c$ is nonnegative and lies in $L$. Thus the $D_0$ such distinct summands are free of rank one over $R$.
+
+For arbitrary primary ideals $I\subsetneq J$ of $R$, not necessarily monomial, the degree formula \eqref{eq:degree} and the regular length identity in $S$ imply
+\[
+ \E_R(I)-\E_R(J)=h^{-1}\ell_S(JS/IS).
+\]
+The residue fields agree, so the length here is also the ordinary $R$-length. Extension of the ideals along the direct sum of coset modules shows that the $D_0$ free summands contribute exactly $D_0\ell_R(J/I)$ to the latter length. All other contributions are nonnegative. Apply the relative-drop characterization \eqref{eq:sig} to obtain $\Sig_R\ge D_0/h$.
+
+For the opposite inequality, for each $i$ choose $v^{(i)}\in L$ with $v^{(i)}_i=\rho_i$. Using the pure-axis vectors in $N\Z^d$ subtract sufficiently large positive multiples in the other coordinates to make $v^{(i)}_j\le0$ for $j\ne i$. Choose $b\in L$ with all coordinates positive so large that $b+v^{(i)}$ is nonnegative for all $i$ (a large multiple of $N(1,\ldots,1)$ suffices). Let $I_b$ be the ideal of $R$ generated by all $t^a$ for nonnegative lattice exponents $a\in L$ not dominated by $b$; set $J_b=I_b+(t^b)$. The ideal $I_b$ is primary since it contains high pure-axis powers. The monomial $t^b$ survives modulo $I_b$ and is killed by the maximal ideal, hence $\ell_R(J_b/I_b)=1$. The nonmembership is immediate from the exponent criterion for monomial ideals: a divisor of $t^b$ with exponent in $L$ cannot exceed $b$ in any coordinate. Equivalently, the basis over $A_0$ separates the coefficient uniformizer powers, so no combination of the specified generators creates $t^b$.
+
+In $JS/IS$ with $J=J_b,I=I_b$, the surviving exponents of multiples of $t^b$ are precisely $b+c$ where $0\le c_i<\rho_i$ for all $i$. In fact if $c_i\ge\rho_i$, the exponent $b+v^{(i)}$, which exceeds $b_i$ in coordinate $i$, is nonnegative and at most $b+c$, so it supplies a divisor from $I_b$. Conversely if every $c_i<\rho_i$, a nonnegative lattice exponent exceeding $b$ in some coordinate must exceed that coordinate by a positive multiple of $\rho_i$, hence cannot divide $t^{b+c}$. Counting these $D_0$ exponents in the regular cover gives $\ell_S(J_bS/I_bS)=D_0$. This count is an ordinary length calculation over the coefficient DVR, not a claim that the quotient is a $k$-vector space. By \eqref{eq:sig} this single pair gives $\Sig_R\le D_0/h$, proving equality.
+
+If $L=L_0$, $R$ is explicitly a power-series ring over the DVR with uniformizer $\pi^{\rho_1}$ in the variables $z_i^{\rho_i}$ for $i>1$. Conversely regularity forces signature one by \cite[Cor.~4.1.5]{CLMST}, hence $L=L_0$. The index formula now yields the maximum singular signature and its equality condition, which is realized by the two-coordinate parity lattice.
+\end{proof}
+For completeness, an index-two sublattice of $L_0$ is the kernel of a nonzero parity linear form in the scaled-coordinate basis. Because the $\rho_i$ are the actual projections of $L$, the parity form involves at least two coordinates: a one-coordinate form would force that projection to be twice the chosen generator. If $m$ coordinates are active, rescale by the independent $\rho_i$. The resulting group is of order two and its zero-sum-free multiplicity vectors consist of the zero tuple and a single unit on any active coordinate. The previous monomial formula therefore gives $\E_R(\m)=(m+1)/2$. In particular simultaneous equality $\Sig_R=1/2$ and $\E_R(\m)=3/2$ occurs exactly for two active coordinates, the node lattice times free variables.
+
+This is a supplementary result about the same simplicial family as Proposition~\ref{prop:toric}; no assertion about all singular rings is intended. The general transformation rules of \cite[Thm.~6.0.1, Prop.~6.3.1]{CLMST} give prior finite-cover computations under quasi-\'etale or compatible-parameter and trace hypotheses. Their Corollary 6.3.2 includes the indicated classical rational surface cases. We do not claim those known cases as new. The point of the calculation above is the explicit arbitrary-lattice formula, including the effective projection index, by the relative-drop argument with no tameness or quasi-\'etale hypothesis and for each defining tower. The common-tower degree formula is still a preprint dependency \cite{DY}, as explained in Section 1.
+
+
+\section*{AI use and scope of verification}
+AI systems were extensively involved in generating and checking the proposed proofs: the finite root and volume estimates, the Koszul bound and block filtration, the product-tower comparison, literature comparison, and drafting. The prior fixed-tower degree theorem and parameter independence of Dai--Yang, the perfectoid framework of Cai et al., and the Brian\c con--Skoda theorem are credited inputs, not results of this work. The present deductions are ordinary mathematical proofs depending on the stated results, particularly the December 2026 Dai--Yang preprint. They have not been independently peer reviewed or formally verified. AI also contributed substantively to the added coset and socle signature argument and its review.
+
+\begin{thebibliography}{99}
+\bibitem[AE]{AE} I. Aberbach and F. Enescu, \emph{Lower bounds for Hilbert--Kunz multiplicities in local rings of fixed dimension}, \href{https://arxiv.org/abs/0708.0537}{arXiv:0708.0537}.
+\bibitem[CLMST]{CLMST} H. Cai, S. Lee, L. Ma, K. Schwede and K. Tucker, \emph{Perfectoid signature, perfectoid Hilbert--Kunz multiplicity, and an application to local fundamental groups}, Invent.\ Math.\ \textbf{244} (2026), 357--454; \href{https://doi.org/10.1007/s00222-025-01399-w}{DOI}; numbered results from \href{https://arxiv.org/abs/2209.04046}{arXiv:2209.04046}.
+\bibitem[CS]{CS} K. \v Cesnavi\v cius and P. Scholze, \emph{Purity for flat cohomology}, \href{https://www.math.uni-bonn.de/people/scholze/flat-purity.pdf}{author manuscript}, Prop.~2.1.11.
+\bibitem[DY]{DY} G. Dai and X. Yang, \emph{Parameter independence for perfectoid Hilbert--Kunz multiplicity and signature}, \href{https://arxiv.org/abs/2612.27797v1}{arXiv:2612.27797v1}, December 17, 2026.
+\bibitem[BSK]{BSK} L. Ma, P. M. McDonald, R. R. G. and K. Schwede, \emph{The Brian\c con--Skoda theorem for pseudo-rational and Du Bois singularities and uniformity in excellent rings}, \href{https://arxiv.org/abs/2510.11540v2}{arXiv:2510.11540v2}, Prop.~4.10.
+\bibitem[MQS]{MQS} L. Ma, P. H. Quy and I. Smirnov, \emph{Colength, multiplicity, and ideal closure operations}, \href{https://arxiv.org/abs/1907.00951}{arXiv:1907.00951}.
+\bibitem[OAI]{OAI} OpenAI, \emph{Lech's multiplicity conjecture}, September 23, 2026, \href{https://github.com/openai/math/tree/main/preprints/Lechs-multiplicity-conjecture-September-23-2026}{public manuscript}.
+\bibitem[Sta]{Stacks} Stacks Project, \href{https://stacks.math.columbia.edu/tag/05GG}{Tag 05GG}.
+\bibitem[WY]{WY} K. Watanabe and K. Yoshida, \emph{Hilbert--Kunz multiplicity of three-dimensional local rings}, Nagoya Math.\ J.\ \textbf{177} (2005), 47--75; \href{https://arxiv.org/abs/math/0307294}{arXiv:math/0307294}.
+\end{thebibliography}
+\end{document}

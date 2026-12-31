@@ -1,0 +1,295 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype}
+\usepackage[margin=0.96in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\F}{\mathbb F}
+\newcommand{\C}{\mathbb C}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle#1|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\CP}{C_p}
+\title[Fixed-error stabilizer rank in prime dimensions]{Exponential fixed-error stabilizer rank in every prime dimension: coded cycles and correlated-noise reduction}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology (Xuzhou, China)}
+\email{w1957474816@gmail.com}
+\date{December 31, 2026}
+\keywords{Stabilizer rank, qudits, approximate rank, magic states, transversal gates, tensor geometry}
+\subjclass[2020]{Primary 81P68; Secondary 94B60, 15A69}
+\begin{document}
+\begin{abstract}
+Assuming the complex planar shared-label approximation theorem in the December 2026 preprint \emph{Arithmetic tensor geometry}, we prove an exponential lower bound on the approximate stabilizer rank of the controlled-controlled-phase resource in every prime dimension. The bound is pointwise in the squared fidelity of an arbitrary approximating vector. The proof uses a coded cyclic permutation, a direct partial-trace identity, operator-norm clipping at a single tensor site, and a positive-rate stabilizer protocol which reduces arbitrary correlated resource errors. Using recent exact pure magic-state concentration results as additional premises, we extend the bound to tensor powers of every fixed pure nonstabilizer on finitely many prime-dimensional sites. A separate consequence holds for squarefree cyclic Weyl dimensions. The new statements concern the odd-prime case; exponential fixed-error qubit bounds are already known. The rank bounds are deductions from the named geometric and concentration preprints, whose main theorems are not re-proved here.
+\end{abstract}
+\maketitle
+
+\section{Results and hypotheses}
+Let $p$ be prime, $\omega=\exp(2\pi i/p)$, and take the usual prime-dimensional Weyl operators $X\ket t=\ket{t+1}$, $Z\ket t=\omega^t\ket t$. Let $\chi(v)$ be the minimum number of pure stabilizer vectors spanning a complex vector $v$, with $\chi(0)=0$. For a unit vector $\psi$, define
+\[
+ \chi_\delta(\psi)=\min\{\chi(v):\|v-\psi\|_2\le\delta\},\qquad
+ \ket{\CP}=p^{-3/2}\sum_{a,b,c\in\F_p}\omega^{abc}\ket{a,b,c}.
+\]
+The approximating vector need not be normalized.
+
+\begin{theorem}[Conditional on the planar approximation input below]\label{mainC}
+For each prime $p$ there is $c_p>0$ such that for every $n\ge1$ and nonzero vector $v$ on $3n$ sites,
+\[
+       \chi(v)\ \ge\ e^{c_p n}\frac{|\ip{\CP^{\otimes n}}{v}|^2}{\|v\|_2^2}.
+\]
+Consequently $\chi_\delta(\CP^{\otimes n})\ge(1-\delta^2)e^{c_p n}$ for every $0\le\delta<1$.
+\end{theorem}
+
+\begin{theorem}[Conditional on the named geometric and concentration inputs]\label{general}
+For each prime $p$, each fixed $d\ge1$, and each unit nonstabilizer $\psi\in(\C^p)^{\otimes d}$, there is $c_\psi>0$ such that, for every $0\le\delta<1$, there is $A_{\psi,\delta}>0$ satisfying
+\[
+                    \chi_\delta(\psi^{\otimes n})\ge A_{\psi,\delta}e^{c_\psi n}
+                    \qquad(n\ge1).
+\]
+In particular the exponential rate can be chosen independently of $\delta$.
+\end{theorem}
+
+The following is the only recent geometric premise needed.
+
+\paragraph{Planar approximation input (G).}
+We assume the ordinary complex planar cost systems and shared-label stability given by Theorems 5.8 and 8.1 (the $G=0$ clause) of OpenAI~\cite{OAI}, December 11, 2026 edition; see also the compatible-system formulation in Labib--Russo~\cite[\S2]{LRplanar}. A compatible system assigns costs $H$ to tensors on finite planar placements, with the following properties. Local linear maps cannot increase $H$; a nonzero scalar leaves it invariant; adding unused sites preserves it; products grouping colocated factors have additive costs. A common label of alphabet size $q$ on a nonempty support $S$ contributes $W(S)\log_2 q$, where $W(S)$ is the half-perimeter of the convex hull (for a segment, its length). If $T$ nonzero tensors of cost at most $B$ on the same placement $S$ are added, their sum has cost at most $B+W(S)\log_2 T$. This follows by folding a direct sum. Write $H(0)=-\infty$. The final clause of Theorem 8.1 permits arbitrary complex approximants and alphabet sizes, and will be applied in Lemma~\ref{cross}. We use this unrefereed theorem as a premise, rather than asserting its independent proof or formal verification here.
+
+We also use two established structural ingredients:
+\begin{itemize}
+\item Looi--Griffiths~\cite[Theorem 7]{LG}: in prime dimension any pure tripartite stabilizer is locally Clifford-equivalent to a product of local stabilizers, maximally entangled pairs and GHZ triples.
+\item Golowich--Guruswami~\cite[Theorem 6.1, Definition 2.9 and Lemma 2.11]{GG}: for every fixed prime $p$, along an infinite set of block lengths $N$ there are triples of CSS codes with a common dimension $K$, minimum distance among the three $D$, and $K,D\ge a_pN$ for some $a_p>0$. A physical product of weighted $\mathrm{CCZ}_p^{b_i}$ gates ($b_i\in\F_p$) acting transversally between the three codes implements the product of $K$ logical $\mathrm{CCZ}_p$ gates. The three codes need not coincide.
+\end{itemize}
+For Theorem~\ref{general}, we specify the additional exact concentration premises in Section~\ref{sec:transfer}. In particular the prime-$p$ CCZ result does not depend on either odd-prime concentration preprint.
+
+\paragraph{Prior scope.}
+The conjectural exponential exact rank of qubit magic-state powers has recently received several treatments; fixed-error qubit results include Lu--Ding~\cite{LD}, Liu--Zhou~\cite{LZ}, and Labib--Russo~\cite{LRplanar}, with geometric inputs. The last paper gives a pointwise fidelity bound for qubit T and CCZ states using coded binary partial swaps and direct reconstruction. Gamboa Salazar~\cite{GS} transfers a fixed-error T-state result to arbitrary fixed pure magic blocks on qubits. Prior exact-rank results for qudits include Wang~\cite{Wang} and the Rajvardhan--Gemini manuscript~\cite{Raj}; we make no priority claim about exact rank in those settings. The lower bounds in Labib~\cite{Lab} and Labib--Russo~\cite{LRorbit} address related odd-prime states, not the present constant-error theorem. We adapt the projector geometry to prime-length cycles and use a code-based correlated-error reduction instead of the binary Bell-label reconstruction. The pointwise fidelity conclusion and general block transfer are the new odd-prime scope.
+
+\paragraph{Pure branches.}
+A fine-grained stabilizer protocol branch has a linear Kraus operator $K$ taking any stabilizer vector to a scalar multiple of another stabilizer vector or zero. This follows for Clifford gates, pure stabilizer preparation, and Pauli projections, hence for their compositions. Discards can be refined by complete computational-basis measurements; random choices and measurements are retained in the branch record. Consequently $\chi(Kv)\le\chi(v)$. We never infer a pure stabilizer-rank bound from a mixed state directly: every such inference below selects an actual pure branch.
+
+\section{Planar crossing costs and coded cycles}
+Place the sites
+\[
+ O=(0,0),\quad A=(1/2,\sqrt3/2),\quad B=(-1/2,\sqrt3/2),
+ \quad A'=-A,\quad B'=-B .
+\]
+The triangles $OAB$ and $OA'B'$ are equilateral of unit side and half-perimeter $3/2$. The four outside sites have half-perimeter $W=1+\sqrt3$. Wires $AA',BB'$ have length two, whereas $AB',BA'$ have length $\sqrt3$.
+\begin{lemma}\label{cross}
+Let $I$ be the tensor of identity wires on $AA'$ and $BB'$ of arbitrary dimensions $d_A,d_B$. Put $w=2(\log_2 d_A+\log_2 d_B)$. For $Y$ of the same format and $\eta=\|Y-I\|_F/\|I\|_F$, if $\alpha=\log_2(1+3\eta)<1$, then under (G)
+\[
+                   \sup_H H(Y)\ \ge\ w-\frac{Wh_2(\alpha)}{1-\alpha},
+\]
+where $h_2$ is binary entropy.
+\end{lemma}
+\begin{proof}
+Apply Theorem 8.1 of~\cite{OAI} to the product of shared labels $I$, the ordinary tensor $Y$, the complex error $I-Y$, and no divisible error. The geometric excess upper bound for the error cost is zero: evaluating at $O$, each wire contributes its two unit endpoint distances, exactly its length times the logarithm of the alphabet size. The entropy term is therefore the only loss. Both label dimensions are arbitrary positive integers in this theorem. In particular the loss is $o(1)$ if $\eta=o(1)$.
+\end{proof}
+On either equilateral triangle, a pure stabilizer on $r_0$ prime-dimensional sites has cost at most $(r_0/2)\log_2 p$ for every compatible system. Indeed, by~\cite{LG}, each EPR pair consumes two sites and costs $\log_2 p$, each GHZ consumes three sites and costs $(3/2)\log_2 p$, and local factors cost zero. Local Clifford equivalence preserves cost. Thus a sum of $r$ stabilizers on these sites costs at most $(r_0/2)\log_2 p+(3/2)\log_2 r$.
+
+Fix $\varepsilon>0$ sufficiently small, and $h=\lfloor\varepsilon m\rfloor$ for an integer $m$ tending to infinity. There is a matrix $G\in\F_p^{m\times h}$ with
+\begin{equation}\label{code}
+                        \wt(Gu)\ge m/4\quad(0\ne u\in\F_p^h).
+\end{equation}
+To see this take independent uniform entries of $G$. For fixed $u\ne0$, $Gu$ is uniform with independent coordinates, and its weight has mean at least $m/2$. Hoeffding's bound gives failure probability at most $e^{-m/8}$. The union bound suffices for $\varepsilon<(16\ln p)^{-1}$ and all sufficiently large $m$. In particular $G$ is injective.
+
+For each of $m$ groups of $p$ data sites let $S_a$ denote cyclic permutation by $a\in\F_p$ of its $p$ coordinate positions. For $a\in\F_p^m$ let $S_a$ be the tensor product of the indicated permutations. Use control label $z\in\F_p^h$ and data label $x\in\F_p^{pm}$. The normalized witness is
+\begin{equation}\label{witness}
+ \Psi_G=p^{-(pm+h)/2}\sum_{z,x}\ket z\,S_{Gz}\ket x\,\ket x .
+\end{equation}
+All control sites and the position-zero site of each data group lie at $A$, the remaining $p-1$ sites of each group at $B$, and reference sites $\ket x$ at $O$. View this tensor as matrix $V_0$ with column index $x$ at $O$ and rows the control and permuted data sites. Its columns are orthogonal and have squared norm $p^{-pm}$, so $\|V_0\|_{\rm op}=p^{-pm/2}$. The direct trace identity is
+\begin{align}
+ M_0=p^{pm+h}V_0V_0^\dagger
+   &=\sum_{z,z'}\ket z\bra{z'}\otimes S_{G(z-z')}\nonumber\\
+   &=\sum_{u\in\F_p^h}X_u\otimes S_{Gu}=I+R,\label{trace}
+\end{align}
+where $X_u\ket z=\ket{z+u}$, and $R$ is the sum over $u\ne0$. In the first equality the sum over $x$ contracts the reference and leaves $S_{Gz}S_{Gz'}^\dagger$, which equals $S_{G(z-z')}$. Reindex $u=z-z'$ to get the second equality. This is valid for every displayed prime, without selecting any eigenbasis.
+
+Place the column leg of $M_0$ at the reflected sites $A',B'$. The identity has $pm+h$ wires, target cost $w=2(pm+h)\log_2 p$ and Frobenius norm $p^{(pm+h)/2}$. A nonzero rotation of a group moves the distinguished position zero to a nonzero position and exactly one nonzero position to zero. Thus two diagonal wires are replaced by shorter side wires, with all others still between their own group of sites. Control translations act locally on their wires. Therefore for every $u\ne0$,
+\[
+ H(X_u\otimes S_{Gu})=w-2(2-\sqrt3)\wt(Gu)\log_2 p.
+\]
+By \eqref{code} and the four-site sum rule, uniformly over compatible systems,
+\begin{equation}\label{Rcost}
+ H(R)\le w-\big((2-\sqrt3)m/2-Wh\big)\log_2 p
+         \le w-\gamma_p m
+\end{equation}
+for some $\gamma_p>0$ if $\varepsilon<(2-\sqrt3)/(8W)$.
+
+\begin{lemma}[Robust coded-cycle lemma]\label{robust}
+Assume (G). For any fixed $\beta>0$, if $\varepsilon$ is sufficiently small depending on $p,\beta$, then for all sufficiently large $m$, each vector $v$ with $\|v-\Psi_G\|_2\le e^{-\beta m}$ satisfies $\chi(v)\ge p^{h/6}$.
+\end{lemma}
+\begin{proof}
+Let $r=\chi(v)$, let $V$ be the matrix of $v$ with the format of $V_0$, and write $\xi=\|V-V_0\|_F$. Clip the singular values of $V$ at $p^{-pm/2}$ to obtain $\widetilde V$. This is obtained by right multiplication by a linear contraction on the column space (use a diagonal contraction in a right singular-vector basis); as a tensor this acts locally on $O$. The operator-norm ball projection in Frobenius norm is obtained by precisely this clipping, as follows from unitary invariance and the singular-value variational inequality. Since $V_0$ is in the ball, $\|\widetilde V-V\|_F\le\xi$ and $\|\widetilde V-V_0\|_F\le2\xi$. Both clipped and target matrices have operator norm at most $p^{-pm/2}$.
+
+Put $M=p^{pm+h}\widetilde V\widetilde V^\dagger$. The elementary bound
+\[
+ \|\widetilde V\widetilde V^\dagger-V_0V_0^\dagger\|_F
+ \le(\|\widetilde V\|_{\rm op}+\|V_0\|_{\rm op})\|\widetilde V-V_0\|_F
+\]
+gives
+\begin{equation}\label{error}
+                  \frac{\|M-M_0\|_F}{\|I\|_F}\le4p^{h/2}\xi .
+\end{equation}
+The clipping is used only for tensor spectral cost: it need not preserve stabilizer rank. The cost of $V$, a sum of $r$ stabilizers on $2pm+h$ sites, is at most $(pm+h/2)\log_2 p+(3/2)\log_2 r$. The same bound holds for the conjugate tensor on the reflected triangle because conjugation preserves stabilizer rays. Clipping is local, and the contraction producing $M$ is also local at $O$. Hence
+\begin{equation}\label{Mcost}
+                    H(M)\le (2pm+h)\log_2 p+3\log_2 r .
+\end{equation}
+If $r<p^{h/6}$, this is $<w-(h/2)\log_2 p$. By \eqref{Rcost}, the sum rule gives
+\[
+ \sup_H H(M-R)\le w-\min\{\gamma_pm,(h/2)\log_2 p\}+W=w-\Omega(m).
+\]
+But by \eqref{trace}, \eqref{error} and $\varepsilon\ln p/2<\beta$ the relative Frobenius distance from $M-R$ to $I$ tends to zero. Lemma~\ref{cross} gives the incompatible lower bound $w-o(1)$.
+\end{proof}
+
+\section{A resource preparation circuit}
+The witness \eqref{witness} is obtainable exactly and deterministically by stabilizer injection from at most $L_pm$ copies of $\CP$, where $L_p$ depends only on $p$.
+
+We explain the injection used throughout. For a cubic polynomial $f$ over $\F_p$ acting diagonally by $\omega^{f(x)}$, attach its flat phase resource, subtract the data labels from its labels with SUM gates, and measure the resource. Outcome $t$ gives on the data the phase $\omega^{f(x+t)}$ up to the common normalization; correct it by the diagonal Clifford $\omega^{f(x)-f(x+t)}$. The first difference is of degree at most two, also modulo two, so the correction is Clifford. The result is exactly the desired diagonal gate, with uniform measurement outcome probabilities independent of data, even data entangled with other sites. If a Pauli $Z^e$ fault preceded injection, the extra phase is $\omega^{e\cdot(x+t)}$; up to global phase this is precisely the data Pauli $Z^e$. This statement holds for every fixed fault and every measurement branch.
+
+Prepare $h$ controls in $\ket{+}$ and $pm$ maximally entangled pairs between data and reference sites. Compute $Gz$ with linear Clifford SUM gates. A controlled cyclic permutation of $p$ positions can be implemented with $O_p(1)$ modular Toffoli and linear gates. For explicitness, for the control value $a$, compute the one-hot bit $b_t=1-(a-t)^{p-1}$ for each $t\in\F_p$ using modular multiplications into scratch registers, with reversal to uncompute. For each $t$ conditionally apply the fixed permutation $S_t$, a product of at most $p-1$ transpositions. A conditional transposition on values $x,y$ with $b=0,1$ computes scratch $s=y-x$, updates $x'=x+bs$, $y'=y-bs$, and clears scratch by subtracting $(1-2b)(y'-x')$. This works since $y'-x'=(1-2b)s$ and $(1-2b)^2=1$. Each step uses a constant number of modular multiplications into an additive register and linear operations. Uncompute the one-hot controls and $Gz$. Modular Toffoli is the Fourier conjugate of $\mathrm{CCZ}_p$ (or its inverse, obtained by an invertible Clifford coordinate sign change). All non-Clifford gates are therefore injected using $\CP$ resources, and the ideal output equals $\Psi_G$ on every nonzero fine branch up to its scalar. Extra scratch registers can be measured and discarded.
+
+\section{Correlated-noise reduction using transversal codes}
+This section has no planar tensor premise. We prove a rank-preserving exponentially accurate branch from constant-fidelity resources with arbitrary correlations. The result uses the Golowich--Guruswami code theorem~\cite{GG} and a Clifford basis twirl, related to the qubit error-reduction methods of Liu~\cite{LiuErr} and Labib--Russo~\cite{LRplanar}.
+
+\begin{lemma}\label{purify}
+For every sufficiently large length $N$ in the code family~\cite{GG}, and a normalized vector $v$ on $2N$ triples with $F=|\ip{\CP^{\otimes2N}}v|^2>0$, a fine-grained stabilizer branch yields a normalized vector $v'$ on $K\ge a_pN$ triples with
+\[
+ \chi(v')\le\chi(v),\qquad
+ |\ip{\CP^{\otimes K}}{v'}|^2\ge1-e^{-\kappa_pN}/F
+\]
+for a constant $\kappa_p>0$. This is a branch-existence assertion, without independence assumptions on the resource errors.
+\end{lemma}
+\begin{proof}
+\emph{Twirl.} On $2N$ triples write $U$ for the diagonal phase with polynomial $\sum_i x_i y_i z_i$, and $C=\CP^{\otimes2N}=U\ket+^{\otimes6N}$. The unitaries
+\[
+                         A_a=UX^aU^\dagger,\qquad a\in\F_p^{6N},
+\]
+are Clifford since the first difference of this cubic phase is quadratic. They form a representation of the additive label group and fix $C$. The vectors $C_e=Z^eC$ form an orthonormal basis, since the original amplitudes have constant modulus. In this basis $A_aC_e=\omega^{-a\cdot e}C_e$. Averaging over $a$ gives a density diagonal in $C_e$, with weight $F$ on $e=0$. The random choice of $a$ is recorded in a fine branch.
+
+\emph{Testing.} Partition the $2N$ triples into predetermined pairs. Independently choose one triple in each pair to test; keep its partner. Test by choosing uniformly one of the three sites, applying inverse Fourier there, and computationally measuring all sites of the tested triple. Accept exactly when the Fourier readout equals the product of the other two labels. For $C_p$ this holds with certainty. On $Z^{(e_1,e_2,e_3)}C_p$, the Fourier readout is shifted by the corresponding $e_j$; the other two phase faults do not affect its value. Thus a nonzero triple fault is detected with probability at least $1/3$ conditional on testing it. On a corrupted pair the rejection probability is at least $1/6$. For a fixed global fault label $e$ of triple weight $w$, at least $w/2$ pairs are corrupted. The basis fault state is a product across triples, so the acceptance probability for all tests, conditional on that label, is at most $(5/6)^{w/2}$.
+
+\emph{Correction.} Let the three length-$N$ CSS codes have dimension $K$, minimum distance $D$, and transversal coefficients $b_i\in\F_p$ as above. Prepare each encoded $\ket+^{\otimes K}$ by a Clifford encoder. Use the $N$ retained triples to inject the physical weighted gates; if $b_i\ne0$, scaling one resource coordinate by an invertible Clifford permutation gives the required weighted phase, and maps a $Z$ fault to another $Z$ fault. For $b_i=0$ discard that triple. Section 3's injection formula shows that the only induced faults are Pauli $Z$ operators on the corresponding three data sites. On ideal input the transversal gates yield the encoded $\CP^{\otimes K}$ by~\cite[Lemma 2.11]{GG}. If $w\le t=\lfloor(D-1)/2\rfloor$, each of the three blocks has at most $t$ faulty sites; independent stabilizer syndrome correction corrects them exactly. Clifford/Pauli operations suffice for the correction and decoding; no efficient decoding hypothesis is required. All such low-weight accepted errors therefore decode to the target.
+
+For $w>t$, the testing acceptance probability is at most $(5/6)^{(t+1)/2}\le e^{-\kappa_pN}$ for some $\kappa_p>0$ by $D\ge a_pN$. Denote the successful unnormalized output weights from low and high faults by $q_{\rm good},q_{\rm bad}$. All low outputs are correct, $q_{\rm good}\ge F$ from the zero-fault label alone, and $q_{\rm bad}\le e^{-\kappa_p N}$. Thus the successful mixed output has squared fidelity at least
+\[
+                1-\frac{q_{\rm bad}}{q_{\rm good}+q_{\rm bad}}
+                    \ge 1-e^{-\kappa_pN}/F .
+\]
+The original $v$ is pure. Refine all random choices, syndrome and injection measurements, and discards to pure stabilizer Kraus branches. Their conditional average fidelity equals the mixed-output fidelity just bounded. A successful nonzero branch attains at least this average, and its pure rank is at most $\chi(v)$.
+\end{proof}
+
+\section{From the code subsequence to the all-length fidelity inequality}
+Assume (G). First take a large code length $N$. Suppose a normalized vector $v$ on $2N$ triples has squared fidelity at least $1/2$ to $\CP^{\otimes 2N}$. Lemma~\ref{purify} gives a pure output $v'$ on $K\ge a_pN$ triples of no larger rank and squared fidelity at least $1-2e^{-\kappa_pN}$. Align its phase with the unit target; its Euclidean error is at most $2e^{-\kappa_pN/2}$.
+
+We use a simple pure-branch observation. If a trace-preserving instrument has refined Kraus maps $B_\ell$ with $B_\ell C=a_\ell\Phi$ for a fixed unit ideal input $C$ and target $\Phi$, then $\sum_\ell|a_\ell|^2=1$. For any vector $z$,
+\[
+             \sum_\ell\|B_\ell(z-C)\|^2=\|z-C\|^2 .
+\]
+Consequently at least one branch with $a_\ell\ne0$ has $\|B_\ell z/a_\ell-\Phi\|\le\|z-C\|$. If the refined instrument is a stabilizer protocol, its rank does not increase on this branch. This observation also applies when tensor factors of a fixed ideal product are measured and discarded.
+
+Use Section 3's witness preparation with $m=\lfloor K/L_p\rfloor$, discarding any unused triples. The observation supplies a vector approximating $\Psi_G$ with the exponentially small error just obtained and rank at most $\chi(v')$. Since $m=\Theta(N)$, choose a fixed small $\varepsilon>0$ so that Lemma~\ref{robust} applies, with some $\beta>0$. The resulting $p^{\lfloor\varepsilon m\rfloor/6}$ bound gives
+\begin{equation}\label{subseq}
+ \chi(v)\ge e^{c'_p\,2N}\quad\text{for all sufficiently large code lengths }N
+\end{equation}
+with $c'_p>0$ independent of $v$. No assumption about ratios of successive code lengths has been used.
+
+Fix now any $n\ge1$ and normalized $v$ on $n$ triples, of rank $r$ and squared fidelity $F>0$ to $C_n=\CP^{\otimes n}$. Choose its global phase so the overlap is $\sqrt F$. For each large code length $N$, let $T=\lceil2N/n\rceil$. The rank of $v^{\otimes T}$ is at most $r^T$ and its overlap with $C_{nT}$ is $F^{T/2}$. On these $nT$ triples the Clifford group $\{A_a\}$ from the twirl in Lemma~\ref{purify} has average \emph{operator} $\ket{C_{nT}}\bra{C_{nT}}$ by character orthogonality. This allows the Clifford-vector averaging method of Kalra--Sinha~\cite{KS} and Labib--Russo~\cite[\S5.3]{LRplanar}.
+
+Take $J$ independent uniform group elements. The random vector
+\[
+              z=\frac1{JF^{T/2}}\sum_{j=1}^J A_{a_j}v^{\otimes T}
+\]
+has expectation $C_{nT}$, rank at most $Jr^T$, and expected squared Euclidean error $(1-F^T)/(JF^T)\le1/(JF^T)$. With $J=\lceil16F^{-T}\rceil$, some realization has error at most $1/4$. Measure away the at most $n-1$ excess triples by the pure-branch observation, obtaining an equally accurate vector on $2N$ triples of rank at most $Jr^T$. Any vector within Euclidean distance $\delta<1$ of a unit target is nonzero and has normalized squared fidelity at least $1-\delta^2$ (orthogonal projection onto its span minimizes distance). In particular we may normalize the resulting vector and apply \eqref{subseq}. We get
+\[
+                    \log J+T\log r\ge c'_p\,2N,
+\]
+with natural logarithms in this display. Since $\log J\le\log17-T\log F$, dividing by $T$ and letting $N$ tend to infinity along the code sequence proves
+\[
+                         \log r-\log F\ge c'_pn .
+\]
+This holds for any fixed $n$ and $F>0$; the case $F=0$ is trivial. Scaling invariance proves Theorem~\ref{mainC} for unnormalized $v$. The approximate-rank statement follows from the same projection bound. This establishes the fidelity inequality even though the codes may be available only on a sparse infinite sequence.
+
+\section{Exact concentration and transfer to all fixed pure magic blocks}\label{sec:transfer}
+For Theorem~\ref{general} we use the following exact concentration inputs, in addition to (G). Only positive probability for each fixed finite pure nonstabilizer is needed, not a uniform success floor or optimal copy number.
+\begin{itemize}
+\item For $p\ge5$, Grenfell~\cite[Theorem 1]{Grenfell}, an unrefereed preprint with partial Lean checks, states that a fixed protocol on $p$ copies of any pure nonstabilizer on a finite block heralds a prescribed nonzero cubic phase state $p^{-1/2}\sum_t\omega^{\kappa t^3}\ket t$ with positive probability.
+\item For $p=3$, the AI-authored preprint coordinated by Richard Clarke~\cite[Corollary 13]{Clarke} (v2, and authorship-corrected v3) states that six copies of any fixed finite pure nonstabilizer qutrit block suffice to herald exactly the Norrell ray $(\ket1+\ket2)/\sqrt2$ with positive probability.
+\item For $p=2$, the stabilizer reduction of Gamboa Salazar~\cite[Lemma 6]{GS} reduces any fixed pure magic block to one nonstabilizer qubit in a positive-probability branch. Rizzo--Leone~\cite[Theorem 5]{RL} obtain exact CCZ from six copies of such a qubit. The all-qubit fixed-error conclusion itself is prior art~\cite{GS}; we include it only to close the stated range and the squarefree corollary.
+\end{itemize}
+The first two concentration theorems are recent claims used as explicit premises; we do not replace them by a generic universality assertion. For each fixed input state, success in finite time with positive probability allows truncating at a finite time with some positive success probability, which suffices here.
+
+For $p\ge5$, the identity
+\[
+ 6xyz=(x+y+z)^3-(x+y)^3-(x+z)^3-(y+z)^3+x^3+y^3+z^3
+\]
+holds in $\F_p$ with $6$ invertible. Any coefficient of a cubic phase is an integral multiple modulo $p$ of the prescribed nonzero $\kappa$. Using linear Clifford computations of the indicated forms and uncomputing, a fixed finite number of cubic resource injections (Section 3) produces $\CP$ exactly. Demand success of all finitely many independent extractions. This uses a finite number of copies of the fixed pure magic block and has strictly positive probability.
+
+For $p=3$ division by six is impossible; we give a separate exact construction. Starting from two Norrell states $(\ket1+\ket2)/\sqrt2$, apply SUM from site 1 to site 2, then SUM from site 2 to site 1. The four pairs of computational labels become
+\[
+                  (0,2),\quad (1,0),\quad (2,0),\quad (0,1).
+\]
+Apply forward Fourier to the first and measure it, keeping outcome $1$. Using $\omega+\omega^2=-1$, the second site is
+\[
+                \frac{-\ket0+\ket1+\ket2}{2\sqrt3}
+\]
+before normalization, so this outcome occurs with probability $1/4$. This achieves the known phase-state conversion of~\cite[Theorem 6]{LRorbit} with an explicit circuit for the representative used in~\cite{Clarke}. Let $D_0=\operatorname{diag}(-1,1,1)$. By injecting the normalized flat resource and postselecting additive measurement result zero, it implements $D_0$ exactly on any data with success probability $1/3$. Only that outcome is required; no non-Clifford byproduct correction is assumed.
+
+For $b\in\F_3^s\setminus\{0\}$ compute the linear form $b\cdot x$ into scratch via SUM gates, inject $D_0$ on it, and uncompute. The induced phase is $(-1)^{\ind_{\{b\cdot x=0\}}}$. Choose one representative for each one-dimensional projective normal line in $\F_3^s$ and multiply these phases. For $x=0$ their negative-factor count is $(3^s-1)/2$; for $x\ne0$ it is $(3^{s-1}-1)/2$, because the orthogonal hyperplane has dimension $s-1$. The difference $3^{s-1}$ is odd. The product therefore equals, up to an irrelevant global sign, the reflection about the single basis ket $\ket0$. Clifford translation gives the reflection about any specified basis ket. This uses a fixed finite number of postselected $D_0$ injections for fixed $s$, each with positive probability independent of data. Here $\ind$ denotes an indicator.
+
+Set $s=4$, write the four coordinates as $(a,b,c,y)$, and multiply the point reflections for all $27$ distinct labels $(a,b,c,abc)$. Up to global sign the resulting phase is $(-1)^{\ind_{\{y=abc\}}}$. Initialize $y$ in $\ket+$ and project it onto the Fourier ket $3^{-1/2}\sum_y\omega^y\ket y$. The resulting multiplier on data is
+\[
+             \frac13\sum_y\omega^{-y}(-1)^{\ind_{\{y=abc\}}}
+                 =-\frac23\omega^{-abc}.
+\]
+The equality uses $\sum_y\omega^{-y}=0$. The outcome has probability $4/9$ independent of data. An invertible sign change of one data coordinate conjugates this inverse $\mathrm{CCZ}_3$ to $\mathrm{CCZ}_3$. With initial data $\ket+^{\otimes3}$ we therefore obtain exactly $C_3$. No ninth-root phase state or exact universality statement is needed.
+
+In all cases, for each fixed pure nonstabilizer $\psi$ there is a finite integer $B_\psi$ and a heralded stabilizer extraction from $B_\psi$ copies with success probability $s_\psi>0$, yielding exactly $\CP$. Repeat on $M=\lfloor n/B_\psi\rfloor$ disjoint blocks of the ideal input. Let $J=\lfloor s_\psi M/2\rfloor$. Keep the first $J$ successful triples if enough occur, otherwise output a fixed stabilizer state on $J$ triples. This gives a trace-preserving stabilizer instrument (with fine branch refinements as above). By the binomial tail bound on the ideal product input, its output has target-projector probability at least $1-e^{-\Omega_\psi(n)}$.
+
+For any vector $v$ with $\|v-\psi^{\otimes n}\|\le\delta<1$, normalization gives squared fidelity at least $1-\delta^2$ to the target. Hence the trace distance between the two pure normalized input densities is at most $\delta$. Contractivity under the trace-preserving output map and the target-projector measurement implies that the output for normalized $v$ has target probability at least
+\[
+                         1-e^{-\Omega_\psi(n)}-\delta .
+\]
+For all sufficiently large $n$ this is at least $(1-\delta)/2$. Some fine pure branch attains at least this fidelity and has rank at most $\chi(v)$. Theorem~\ref{mainC} yields
+\[
+                  \chi(v)\ge \frac{1-\delta}{2}e^{c_pJ}.
+\]
+For all large $n$, $J\ge c_\psi' n$ with $c_\psi'>0$ depending on the fixed extraction, not on $\delta$. Set $c_\psi=c_p c_\psi'$. Absorb finitely many smaller $n$ into a positive constant $A_{\psi,\delta}$, using the fact that any vector within error $<1$ of a unit vector is nonzero. This proves Theorem~\ref{general}.
+
+\section{Squarefree cyclic Weyl dimensions}
+\begin{corollary}\label{square}
+Under the relevant prime-dimensional hypotheses of Theorem~\ref{general}, its conclusion extends to every squarefree local dimension $D\ge2$ with the standard cyclic Weyl stabilizer convention.
+\end{corollary}
+\begin{proof}
+Under the fixed local Chinese remainder basis identification $\C^D\cong\bigotimes_{p\mid D}\C^p$, the cyclic Weyl label group and its commutator pairing split into prime factors, up to invertible phase rescalings of the characters. The stabilizer factorization is established in greater generality by Looi--Griffiths~\cite[Corollary 5]{LG}: each pure cyclic stabilizer in squarefree dimension factors into pure prime-species stabilizers. The identification can be chosen independently of the state. Conversely a tensor product of stabilizers on the prime factors is cyclic-Weyl stabilizer, by combining their commuting label subgroups via the Chinese remainder theorem.
+
+If a fixed $\psi$ is entangled across any one of the prime-species cuts, let $\lambda<1$ be the largest squared Schmidt coefficient there. Each cyclic stabilizer has Schmidt rank one on this cut, so a rank-$r$ approximant has Schmidt rank at most $r$. Its squared normalized overlap with $\psi^{\otimes n}$ is at most the sum of the $r$ largest squared Schmidt coefficients, which is at most $r\lambda^n$. Thus $\chi_\delta(\psi^{\otimes n})\ge(1-\delta^2)\lambda^{-n}$, without the geometric or concentration inputs. Otherwise all prime-species factors of the pure input are pure, so $\psi$ is a product of them. At least one prime factor is a nonstabilizer. Measure away the other species in complete stabilizer bases; the pure-branch norm argument of Section 5 gives a branch no worse in Euclidean error and no larger in prime-dimensional rank, since every cyclic stabilizer term contracts to a scalar multiple of one prime stabilizer. Apply Theorem~\ref{general} to the remaining pure block.
+\end{proof}
+We do not extend this claim to cyclic dimensions divisible by prime squares. A block of $a$ prime sites with the field-linear Pauli convention is covered as a prime-dimensional block; this is not the same stabilizer convention as a single cyclic $p^a$-level site.
+
+\paragraph{Scope and AI involvement.}
+The results are mathematical implications of the named planar and exact-concentration statements with their stated scopes; the noise-reduction and cycle algebra do not require assuming a general odd-prime approximate-rank assertion. No exponent optimization or lower bound against all classical simulation algorithms is claimed. AI systems materially contributed to developing these mathematical arguments, particularly the coded cyclic witness, arbitrary correlated-noise protocol, singular-value clipping, and qutrit reflection--Fourier conversion. OpenAI tools independently reconstructed those arguments from the supplied research notes, checked primary literature and exact finite algebraic identities, and drafted and revised this text. There is no claim of a complete Lean verification or external refereeing of this paper or of the recent donor theorems.
+
+\begin{thebibliography}{99}
+\bibitem{Clarke} OpenAI Codex and Claude (Anthropic), directed and coordinated by R. Clarke, \emph{Optimal copy number and Haar yield for exact qutrit magic concentration}, Diderot OA:9f7807cd, v2 (9 Dec.\ 2026); \href{https://projectdiderot.com/papers/99891e69-a16c-42fd-b2d5-2e9b276f4e61}{authorship-corrected v3 OA:99891e69} (22 Dec.\ 2026), Corollary 13.
+\bibitem{GG} L. Golowich and V. Guruswami, \emph{Asymptotically good quantum codes with transversal non-Clifford gates}, \href{https://arxiv.org/abs/2408.09254}{arXiv:2408.09254}.
+\bibitem{Grenfell} M. Grenfell, \emph{Exact cubic phase concentration in prime dimension}, \href{https://hexagonmath.org/2612.03081v2}{Hexagon:2612.03081v2}, 16 Dec.\ 2026.
+\bibitem{GS} D. F. Gamboa Salazar, \emph{A fixed-error criterion for exponential approximate stabilizer rank}, \href{https://hexagonmath.org/2612.04009v1}{Hexagon:2612.04009v1}, 18 Dec.\ 2026.
+\bibitem{KS} A. R. Kalra and P. Sinha, \emph{Stabilizer ranks, Barnes Wall lattices and magic monotones}, Quantum \textbf{10} (2026), 2179, \href{https://arxiv.org/abs/2503.04101}{arXiv:2503.04101}.
+\bibitem{Lab} F. Labib, \emph{Stabilizer rank and higher-order Fourier analysis}, Quantum \textbf{6} (2022), 645, \href{https://arxiv.org/abs/2107.10551}{arXiv:2107.10551}.
+\bibitem{LRplanar} F. Labib and V. Russo, \emph{Exponential lower bounds on approximate stabilizer rank from planar tensor stability}, \href{https://arxiv.org/abs/2612.22763}{arXiv:2612.22763}, 14 Dec.\ 2026.
+\bibitem{LRorbit} F. Labib and V. Russo, \emph{Stabilizer rank bounds for magic-state orbits}, \href{https://arxiv.org/abs/2605.28586}{arXiv:2605.28586}, 2026.
+\bibitem{LiuErr} Y. Liu, \emph{Rank-preserving error reduction for approximate stabilizer rank}, 2026, \href{https://doi.org/10.5281/zenodo.25008559}{doi:10.5281/zenodo.25008559}.
+\bibitem{LZ} Y. Liu and H. Zhou, \emph{Exponential lower bounds on approximate stabilizer rank of T states}, \href{https://hexagonmath.org/2612.01733v1}{Hexagon:2612.01733v1}, 2026.
+\bibitem{LG} S. Y. Looi and R. B. Griffiths, \emph{Tripartite entanglement in qudit stabilizer states and application in quantum error correction}, Phys. Rev. A \textbf{84} (2011), 052306, \href{https://arxiv.org/abs/1107.1761}{arXiv:1107.1761}.
+\bibitem{LD} Y. Lu and X. Ding, \emph{An exponential lower bound on the approximate stabilizer rank of T-state powers}, \href{https://hexagonmath.org/2612.01599v1}{Hexagon:2612.01599v1}, 2026.
+\bibitem{OAI} OpenAI, \emph{Arithmetic tensor geometry}, 11 Dec.\ 2026, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{edition at commit 0a7d702}; \href{https://mathcommunity.github.io/oai-math-revised/papers/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}{readable copy}. Theorems 5.8, 8.1.
+\bibitem{Raj} Gemini 4 Hydrogen and Rajvardhan, \emph{Exponential exact stabilizer rank lower bounds for prime-dimensional qudits and all four qutrit magic orbits}, 2026, \href{https://github.com/rajvardhan270/qudit-stabilizer-rank/tree/196b5314ca274c8240afba81e77c3255455433bd}{GitHub manuscript, commit 196b531}; see also the A24 literature update of the Open Quantum Problems catalogue.
+\bibitem{RL} J. Rizzo and L. Leone, \emph{Universal magic state concentration}, \href{https://arxiv.org/abs/2608.13376}{arXiv:2608.13376}, 2026.
+\bibitem{Wang} X. Wang, \emph{Exponential lower bounds on exact stabilizer rank in composite-dimension qudits via Euclidean tensor geometry and Pauli-coset lifting}, \href{https://github.com/vexpaer/justsomepaper/blob/c6233e7a3e7321b65db1b711220fd1955abb6b11/papers/composite-qudit-exact-stabilizer-rank/paper.tex}{GitHub manuscript, commit c6233e7}, 2026.
+\end{thebibliography}
+\end{document}
+

@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**510 preprints / 510 篇预印本** · **510 Zenodo DOI links / 510 条 Zenodo DOI 链接** (2026-12-31).
+**514 preprints / 514 篇预印本** · **514 Zenodo DOI links / 514 条 Zenodo DOI 链接** (2026-12-31).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -15,8 +15,10 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | BUSERALLP | Sharp reverse Cheeger inequalities for log-concave probabilities and higher Neumann p-variational levels | [10.5281/zenodo.25825990](https://doi.org/10.5281/zenodo.25825990) | [Paper and sources](2026-12-31/BUSERALLP/README.md) |
 | BVSTAB | From sharp Petty projection stability to affine Sobolev stability on BV | [10.5281/zenodo.25827107](https://doi.org/10.5281/zenodo.25827107) | [Paper and sources](2026-12-31/BVSTAB/README.md) |
 | CPLOG | Arithmetic in the full principal-unit logarithm on Cp | [10.5281/zenodo.25828898](https://doi.org/10.5281/zenodo.25828898) | [Paper and sources](2026-12-31/CPLOG/README.md) |
+| FALCONERNORM | The Falconer bound for curved and stratified convex norms | [10.5281/zenodo.25830789](https://doi.org/10.5281/zenodo.25830789) | [Paper and sources](2026-12-31/FALCONERNORM/README.md) |
 | FHKL | A quadratic counterexample to the sharp total L1 influence bound on the discrete cube | [10.5281/zenodo.25828894](https://doi.org/10.5281/zenodo.25828894) | [Paper and sources](2026-12-31/FHKL/README.md) |
 | FP-Q5.5 | Failure of affine log-concavity for the first nonzero Neumann eigenvalue | [10.5281/zenodo.25739729](https://doi.org/10.5281/zenodo.25739729) | [Paper and sources](2026-12-29/FP-Q5.5/README.md) |
+| GAMMAEULER | An o-minimality-arithmetic dichotomy for complex Gamma and polynomial Euler products | [10.5281/zenodo.25830820](https://doi.org/10.5281/zenodo.25830820) | [Paper and sources](2026-12-31/GAMMAEULER/README.md) |
 | GAUSS1801 | A sharp five-exponent window for Gauss's transformation of indefinite binary quadratic forms | [10.5281/zenodo.25826663](https://doi.org/10.5281/zenodo.25826663) | [Paper and sources](2026-12-31/GAUSS1801/README.md) |
 | HEATSTAB | Sharp fixed-time stability for Brownian heat content and mass concentration | [10.5281/zenodo.25828942](https://doi.org/10.5281/zenodo.25828942) | [Paper and sources](2026-12-31/HEATSTAB/README.md) |
 | HUNEKEPRIME | Prime ideals realizing prescribed symbolic containments, with applications to Huneke's question and uniform resurgence | [10.5281/zenodo.25829883](https://doi.org/10.5281/zenodo.25829883) | [Paper and sources](2026-12-31/HUNEKEPRIME/README.md) |
@@ -283,7 +285,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0367 | Algebraic growth rates for ambient automorphisms of Lie-group lattices | [10.5281/zenodo.25795060](https://doi.org/10.5281/zenodo.25795060) | [Paper and sources](2026-12-30/J0367/README.md) |
 | J0369 | Binary bilaterally deterministic finitary factors with nearly exponential maximal-correlation mixing | [10.5281/zenodo.25795064](https://doi.org/10.5281/zenodo.25795064) | [Paper and sources](2026-12-30/J0369/README.md) |
 | J0370 | Stationary binary lattice-halfspace one-dependent fields with deterministic tails and sharp coding-radius envelopes | [10.5281/zenodo.25795072](https://doi.org/10.5281/zenodo.25795072) | [Paper and sources](2026-12-30/J0370/README.md) |
-| J0372 | Bipyramidal counterexamples to Brannen's symmetric projection-volume bound | [10.5281/zenodo.25744298](https://doi.org/10.5281/zenodo.25744298) | [Paper and sources](2026-12-29/J0372/README.md) |
+| J0372 | Bipyramidal counterexamples to Brannen's symmetric projection-volume bound | [10.5281/zenodo.25831054](https://doi.org/10.5281/zenodo.25831054) | [Paper and sources](2026-12-29/J0372/README.md) |
 | J0374 | Discontinuous addition on higher sphere earrings despite local connectivity | [10.5281/zenodo.25795076](https://doi.org/10.5281/zenodo.25795076) | [Paper and sources](2026-12-30/J0374/README.md) |
 | J0375 | The third and fourth ordinary homotopy groups of the two-dimensional sphere earring | [10.5281/zenodo.25795081](https://doi.org/10.5281/zenodo.25795081) | [Paper and sources](2026-12-30/J0375/README.md) |
 | J0376 | Collapsing closed totally disconnected subspaces: injective homotopy groups and higher splittings | [10.5281/zenodo.25795085](https://doi.org/10.5281/zenodo.25795085) | [Paper and sources](2026-12-30/J0376/README.md) |
@@ -507,14 +509,16 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | MULTIVDC | A local criterion for power-saving signed van der Corput witnesses on multivariate polynomial spectra | [10.5281/zenodo.25825984](https://doi.org/10.5281/zenodo.25825984) | [Paper and sources](2026-12-31/MULTIVDC/README.md) |
 | NOETHER2 | Unramified differential forms in characteristic two and sparse Brauer-symbol criteria | [10.5281/zenodo.25826692](https://doi.org/10.5281/zenodo.25826692) | [Paper and sources](2026-12-31/NOETHER2/README.md) |
 | NPFK | Small concentric holes and the Faber-Krahn problem for the normalized p-Laplacian | [10.5281/zenodo.25826667](https://doi.org/10.5281/zenodo.25826667) | [Paper and sources](2026-12-31/NPFK/README.md) |
-| PERFHK | Bounds, sharp small-dimensional minima, and flat extensions for perfectoid Hilbert-Kunz multiplicity | [10.5281/zenodo.25829909](https://doi.org/10.5281/zenodo.25829909) | [Paper and sources](2026-12-31/PERFHK/README.md) |
+| PERFHK | Bounds, sharp small-dimensional minima, and flat extensions for perfectoid Hilbert-Kunz multiplicity | [10.5281/zenodo.25830973](https://doi.org/10.5281/zenodo.25830973) | [Paper and sources](2026-12-31/PERFHK/README.md) |
+| PERFHKCOEFF | The first perfectoid Hilbert-Kunz coefficient and a stability criterion in mixed characteristic | [10.5281/zenodo.25830804](https://doi.org/10.5281/zenodo.25830804) | [Paper and sources](2026-12-31/PERFHKCOEFF/README.md) |
 | PETTY2D | The exact exponent threshold for the planar direct Lp projection inequality | [10.5281/zenodo.25828910](https://doi.org/10.5281/zenodo.25828910) | [Paper and sources](2026-12-31/PETTY2D/README.md) |
 | POLYLOG | Bounded-degree rigidity and power-saving level-set estimates for finite polylogarithms | [10.5281/zenodo.25827101](https://doi.org/10.5281/zenodo.25827101) | [Paper and sources](2026-12-31/POLYLOG/README.md) |
 | QENT12 | A twelve-party lift of the first Matus family and nonpolyhedrality of the quantum entropy cone | [10.5281/zenodo.25828929](https://doi.org/10.5281/zenodo.25828929) | [Paper and sources](2026-12-31/QENT12/README.md) |
 | QSEQ | Quasilength of parameter ideals via perfectoid normalized length | [10.5281/zenodo.25828891](https://doi.org/10.5281/zenodo.25828891) | [Paper and sources](2026-12-31/QSEQ/README.md) |
+| QUDITRANK | Exponential fixed-error stabilizer rank in every prime dimension: coded cycles and correlated-noise reduction | [10.5281/zenodo.25830797](https://doi.org/10.5281/zenodo.25830797) | [Paper and sources](2026-12-31/QUDITRANK/README.md) |
 | RIEMANN1855 | Strict curvature of streamlines in Riemann's model of Nobili's rings | [10.5281/zenodo.25825955](https://doi.org/10.5281/zenodo.25825955) | [Paper and sources](2026-12-31/RIEMANN1855/README.md) |
 | RIEMANN1861 | A real-variable proof of uniqueness for Riemann's S-type ellipsoid energy | [10.5281/zenodo.25825966](https://doi.org/10.5281/zenodo.25825966) | [Paper and sources](2026-12-31/RIEMANN1861/README.md) |
 | SAFFARIVAUGHAN | Two conjectural extensions of Saffari and Vaughan: paired Dickman limit laws at logarithmic-power cutoffs | [10.5281/zenodo.25829877](https://doi.org/10.5281/zenodo.25829877) | [Paper and sources](2026-12-31/SAFFARIVAUGHAN/README.md) |
-| SIMPLEXMOM | Sharp moments of random simplices under a second-moment constraint: the Eisenberg-Sullivan conjecture and a planar transition | [10.5281/zenodo.25829895](https://doi.org/10.5281/zenodo.25829895) | [Paper and sources](2026-12-31/SIMPLEXMOM/README.md) |
+| SIMPLEXMOM | Sharp moments of random simplices under a second-moment constraint: the Eisenberg-Sullivan conjecture and a planar transition | [10.5281/zenodo.25830876](https://doi.org/10.5281/zenodo.25830876) | [Paper and sources](2026-12-31/SIMPLEXMOM/README.md) |
 | VITERBOPROD | The Ekeland-Hofer-Zehnder volume bound for affine products of Euclidean balls | [10.5281/zenodo.25829951](https://doi.org/10.5281/zenodo.25829951) | [Paper and sources](2026-12-31/VITERBOPROD/README.md) |
 | WHREAL | The exact two-copy maximum output norm of the Werner-Holevo channel at every real order | [10.5281/zenodo.25826678](https://doi.org/10.5281/zenodo.25826678) | [Paper and sources](2026-12-31/WHREAL/README.md) |
