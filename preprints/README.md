@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**465 preprints / 465 篇预印本** · **465 Zenodo DOI links / 465 条 Zenodo DOI 链接** (2026-12-30).
+**468 preprints / 468 篇预印本** · **468 Zenodo DOI links / 468 条 Zenodo DOI 链接** (2026-12-31).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -473,3 +473,6 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J1993 | A projective counterexample to the two-body flat-shadow conjecture of Zawalski | [10.5281/zenodo.25738654](https://doi.org/10.5281/zenodo.25738654) | [Paper and sources](2026-12-29/J1993/README.md) |
 | J2034 | Neves's singular tori and the literal Thomas–Yau volume condition | [10.5281/zenodo.25796074](https://doi.org/10.5281/zenodo.25796074) | [Paper and sources](2026-12-30/J2034/README.md) |
 | J2145 | A counterexample to Salkowski's reciprocal equal-arc chord rigidity | [10.5281/zenodo.25738089](https://doi.org/10.5281/zenodo.25738089) | [Paper and sources](2026-12-29/J2145/README.md) |
+| MFX543 | Constant width and constant codimension-two brightness without regularity assumptions | [10.5281/zenodo.25821905](https://doi.org/10.5281/zenodo.25821905) | [Paper and sources](2026-12-31/MFX543/README.md) |
+| MFX573 | Convex bodies of constant two- and three-dimensional brightness in four dimensions | [10.5281/zenodo.25821908](https://doi.org/10.5281/zenodo.25821908) | [Paper and sources](2026-12-31/MFX573/README.md) |
+| MFX624 | An affine quermassintegral comparison between order one and codimension two | [10.5281/zenodo.25821914](https://doi.org/10.5281/zenodo.25821914) | [Paper and sources](2026-12-31/MFX624/README.md) |
