@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**471 preprints / 471 篇预印本** · **471 Zenodo DOI links / 471 条 Zenodo DOI 链接** (2026-12-31).
+**489 preprints / 489 篇预印本** · **489 Zenodo DOI links / 489 条 Zenodo DOI 链接** (2026-12-31).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -479,3 +479,21 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | MFX617FULL | The sharp dimension threshold for Lutwak's first affine quermassintegral comparison | [10.5281/zenodo.25822336](https://doi.org/10.5281/zenodo.25822336) | [Paper and sources](2026-12-31/MFX617FULL/README.md) |
 | MFX564 | The centrally symmetric Grünbaum equipartition problem in dimension five | [10.5281/zenodo.25823449](https://doi.org/10.5281/zenodo.25823449) | [Paper and sources](2026-12-31/MFX564/README.md) |
 | J0712 | Prescribed matrix thresholds and tensor products for the Behrens radical | [10.5281/zenodo.25823729](https://doi.org/10.5281/zenodo.25823729) | [Paper and sources](2026-12-31/J0712/README.md) |
+| RIEMANN1855 | Strict curvature of streamlines in Riemann's model of Nobili's rings | [10.5281/zenodo.25825955](https://doi.org/10.5281/zenodo.25825955) | [Paper and sources](2026-12-31/RIEMANN1855/README.md) |
+| RIEMANN1861 | A real-variable proof of uniqueness for Riemann's S-type ellipsoid energy | [10.5281/zenodo.25825966](https://doi.org/10.5281/zenodo.25825966) | [Paper and sources](2026-12-31/RIEMANN1861/README.md) |
+| BEH5 | Individual Betti bounds for cyclic quotients in height five | [10.5281/zenodo.25825976](https://doi.org/10.5281/zenodo.25825976) | [Paper and sources](2026-12-31/BEH5/README.md) |
+| MULTIVDC | A local criterion for power-saving signed van der Corput witnesses on multivariate polynomial spectra | [10.5281/zenodo.25825984](https://doi.org/10.5281/zenodo.25825984) | [Paper and sources](2026-12-31/MULTIVDC/README.md) |
+| BUSERALLP | Sharp reverse Cheeger inequalities for log-concave probabilities and higher Neumann p-variational levels | [10.5281/zenodo.25825990](https://doi.org/10.5281/zenodo.25825990) | [Paper and sources](2026-12-31/BUSERALLP/README.md) |
+| MFX834 | Sum-product estimates for algebraic numbers of bounded individual degree | [10.5281/zenodo.25825995](https://doi.org/10.5281/zenodo.25825995) | [Paper and sources](2026-12-31/MFX834/README.md) |
+| J0714 | Continuity points of Euclidean magnitude on compact convex sets | [10.5281/zenodo.25823772](https://doi.org/10.5281/zenodo.25823772) | [Paper and sources](2026-12-31/J0714/README.md) |
+| J0905B | An exponentially small Robin fundamental gap on a fixed ball with a uniformly convex quadratic potential | [10.5281/zenodo.25826000](https://doi.org/10.5281/zenodo.25826000) | [Paper and sources](2026-12-31/J0905B/README.md) |
+| J0706 | The first two Robin eigenvalues at weak positive coupling: a uniform ball comparison | [10.5281/zenodo.25826004](https://doi.org/10.5281/zenodo.25826004) | [Paper and sources](2026-12-31/J0706/README.md) |
+| MFX571 | The Auslander-Reiten conjecture for quotients by monomial ideals | [10.5281/zenodo.25823562](https://doi.org/10.5281/zenodo.25823562) | [Paper and sources](2026-12-31/MFX571/README.md) |
+| MFX113 | Smooth counterexamples to Martini's question on projection and difference bodies | [10.5281/zenodo.25826009](https://doi.org/10.5281/zenodo.25826009) | [Paper and sources](2026-12-31/MFX113/README.md) |
+| MFX129 | Three closure operations for Turan densities of finite forbidden families | [10.5281/zenodo.25826016](https://doi.org/10.5281/zenodo.25826016) | [Paper and sources](2026-12-31/MFX129/README.md) |
+| MFX626 | Equality and strictness in stationary cover-time comparisons on weighted networks | [10.5281/zenodo.25826025](https://doi.org/10.5281/zenodo.25826025) | [Paper and sources](2026-12-31/MFX626/README.md) |
+| J0755 | A strict hierarchy of matrix nilness over countable fields | [10.5281/zenodo.25826032](https://doi.org/10.5281/zenodo.25826032) | [Paper and sources](2026-12-31/J0755/README.md) |
+| J0710 | Nonspectrahedral hyperbolicity cones of degree nine | [10.5281/zenodo.25826040](https://doi.org/10.5281/zenodo.25826040) | [Paper and sources](2026-12-31/J0710/README.md) |
+| J0748 | Local Mahler minimizers among zonoids and segment-summand rigidity | [10.5281/zenodo.25826051](https://doi.org/10.5281/zenodo.25826051) | [Paper and sources](2026-12-31/J0748/README.md) |
+| MFX585 | Equality of intrinsic volumes for Meissner ball bodies and their dimension raises | [10.5281/zenodo.25826058](https://doi.org/10.5281/zenodo.25826058) | [Paper and sources](2026-12-31/MFX585/README.md) |
+| J0842 | A C^1 extension of the circle-function homotopy calculation of Pardon | [10.5281/zenodo.25826063](https://doi.org/10.5281/zenodo.25826063) | [Paper and sources](2026-12-31/J0842/README.md) |

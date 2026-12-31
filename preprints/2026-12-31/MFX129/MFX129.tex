@@ -1,0 +1,100 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathcal F}
+\newcommand{\G}{\mathcal G}
+\newcommand{\C}{\mathcal C}
+\newcommand{\B}{\mathcal B}
+\newcommand{\ex}{\operatorname{ex}}
+\newcommand{\Pifin}{\Pi_{\rm fin}}
+\title[Finite-family Tur\'an densities]{Three closure operations for Tur\'an densities of finite forbidden families}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 31, 2026}
+\begin{document}
+\begin{abstract}
+We establish finite-family versions of three closure operations for hypergraph Tur\'an densities, answering all three parts of Question 2 of Grosu's 2016 paper. We additionally prove a two-input extension of the rank-preserving one-vertex join. The proofs use bounded certificates of nonexistence of an exact two-part partition and homomorphism-compatible symmetrization.
+\end{abstract}
+\maketitle
+\section{Statement}
+For $r\ge1$ let $\Pifin^{(r)}$ be the set of densities $\pi(\F)$ of finite families of forbidden $r$-uniform hypergraphs, where
+$\pi(\F)=\lim_{n\to\infty}\ex(n,\F)/\binom nr$ and copies are not required to be induced. We include the empty family (density one) and the single-edge forbidden family (density zero); $\Pifin^{(1)}=\{0,1\}$. We take each forbidden graph to have at least one edge. Isolated vertices can be removed from each member without changing its density, since in sufficiently large graphs any copy of the nonisolated subgraph extends to a copy.
+\begin{theorem}\label{main}
+For positive integers $r,s$, $a\in\Pifin^{(r)}$, $b\in\Pifin^{(s)}$, and $c_{r,s}=\binom{r+s}{r}r^rs^s/(r+s)^{r+s}$, both
+\[
+ c_{r,s}ab,\qquad c_{r,s}(a+b-ab)
+\]
+belong to $\Pifin^{(r+s)}$. Also, if $r\ge2$, $a\in\Pifin^{(r)}$ and $b\in\Pifin^{(r-1)}$, then
+\[
+ \Theta_r(a,b)=\max_{0\le x\le1}\{ax^r+rb(1-x)x^{r-1}\}\in\Pifin^{(r)}.
+\]
+In particular $\Theta_r(a,1)=((r-1)/(r-a))^{r-1}$.
+\end{theorem}
+Grosu \cite[Theorems 4,43,44]{grosu} established the original three operations for arbitrary forbidden families and explicitly asked for the finite-family counterparts in Section 8.4, Question 2. Li--Liu \cite[Lemma 2.5, v3]{liliu} studied the two-input operation for unrestricted families, by Lagrangians. This paper establishes finite realization rather than merely approximation by finite-family densities.
+
+\section{Bounded certificates}
+\begin{lemma}\label{bounded}
+Suppose a subgraph-closed class $\C$ of $k$-graphs, $k\ge2$, is defined by existence of a partition $V=A\sqcup B$ having exactly $r$ vertices in $A$ on each edge ($1\le r<k$), together with additional hereditary partition conditions. Suppose failure of a fixed partition is witnessed on at most $w$ vertices (its induced restriction still fails). If the asymptotic maximum density in $\C$ is $d$, then $d\in\Pifin^{(k)}$.
+\end{lemma}
+\begin{proof}
+If $d=0$ use the single edge. Otherwise fix $\eta=d/2$, $t=\lceil2/\eta\rceil$. Let $H\notin\C$ have order $n\ge2k$ and minimum degree at least $\eta\binom{n-1}{k-1}$. On its vertices form the ordinary graph $T$ joining $u,v$ if their open $(k-1)$-links intersect. The two corresponding edges with the same link member force $u,v$ to be in the same part of any legal partition. Independent sets of $T$ have disjoint links, so
+\[
+ \alpha(T)\eta\binom{n-1}{k-1}\le\binom n{k-1}
+\]
+and $\alpha(T)\le t$. Thus there are at most $t$ components, each of diameter at most $2t-1$ (alternate vertices of a shortest path are independent).
+
+Choose one representative per component. Each of at most $2^t$ assignments of representatives to parts extends uniquely to a component-constant partition; all fail. For every assignment retain a witness on at most $w$ vertices, and join each witness vertex to its component representative via a shortest path in $T$, retaining the two certifying hyperedges for each path step. All included vertices number at most $M=t+2^t w[1+(2t-1)(k+1)]$. The induced subgraph on these vertices cannot have a legal partition: the retained edges force every witness vertex to agree in color with its representative, contradicting the witness selected for that assignment.
+
+Let $\B$ be every $k$-graph on at most $M$ vertices not in $\C$, up to isomorphism. The lower density $\pi(\B)\ge d$ follows by heredity. If arbitrarily large $\B$-free $H$ have density at least $d+\varepsilon$, repeatedly delete vertices of degree less than $\eta\binom{N-1}{k-1}$ when the current order is $N$. Total deleted edges are at most $\eta\binom nk$, so the remaining order stays linear in $n$; density never decreases because the current density always exceeds $\eta$. The process terminates with a large $\B$-free graph of minimum degree as above, which must be in $\C$ by the bounded certificate. This contradicts the assumed asymptotic maximum $d$. Hence $\pi(\B)=d$.
+\end{proof}
+
+\section{Rank-changing operations}
+Take finite forbidden families $\F,\G$ in ranks $r,s$ with densities $a,b$. For $k=r+s$ use the class of exact $r/s$ partitions $A,B$ whose projected shadows on $A,B$ are $\F$-free and $\G$-free. Violations have bounded witnesses: a wrong-profile edge, or a forbidden copy in a shadow together with one original edge certifying each edge of that copy. For fixed sizes $u,v$, the maximum number of edges is exactly $\ex(u,\F)\ex(v,\G)$, attained by the full product of extremal shadows. Normalizing, the asymptotic maximum is
+$\binom{k}{r}ab\max_{x\in[0,1]}x^r(1-x)^s=c_{r,s}ab$. The asymptotic estimate is uniform in $u,v$ with $u+v=n$ since small parts contribute $o(n^k)$, and otherwise the extremal density limits apply. Lemma~\ref{bounded} proves the first assertion.
+
+For the OR operation, use a deliberately weaker class than exact OR representations. For an $r$-set $e\subset A$ let $H_e=\{f\in\binom Bs:e\cup f\in H\}$ and let $J=\{e:H_e\text{ contains a member of }\G\}$. Require only that $J$ be $\F$-free. This is hereditary; a forbidden copy in $J$ with a forbidden copy in each indexed fiber is certified by boundedly many original edges. For $|A|=u,|B|=v$,
+\[
+ e(H)\le \ex(u,\F)\binom vs+
+            \bigl(\binom ur-\ex(u,\F)\bigr)\ex(v,\G).
+\]
+Equality is attained by taking extremal shadows $F_A,G_B$ and including $e\cup f$ if $e\in F_A$ or $f\in G_B$; then $J\subseteq F_A$. Optimizing the part sizes gives limiting density $c_{r,s}(a+b-ab)$. The same bounded-certificate lemma completes the proof. Empty families cause no change, and the zero target density is immediate.
+
+\section{Homomorphic closure and symmetrization}
+A homomorphism of uniform hypergraphs sends every edge injectively to an edge. Let $\F^h$ be the finite family of all homomorphic images, up to isomorphism. Then $\pi(\F^h)=\pi(\F)$. Indeed if $Q$ is an image of $F\in\F$, then $F$ embeds in some balanced blowup $Q(t)$; blowup-invariance of Tur\'an density even with additional forbidden graphs \cite[Lemma 25(iv)]{grosu} gives
+\[
+ \pi(\F)\ge\pi(\F\cup\{Q\})=\pi(\F\cup\{Q(t)\})\ge\pi(\F).
+\]
+Add the finitely many images one at a time; in rank one the assertion follows immediately from the two possible densities.
+
+\begin{lemma}\label{sym}
+For any homomorphic-image-closed forbidden family in rank $r\ge2$, among extremal avoiding graphs on $n$ vertices there is one whose two-shadow is complete multipartite, with parts the classes of vertices having identical open links.
+\end{lemma}
+\begin{proof}
+Choose an extremal graph maximizing the sum of squares of twin class sizes. Nonadjacent vertices $u,v$ in different classes $U,V$ have no common edge between any vertices of these two classes (replace by twins). Clone each vertex of $U$ onto $v$, preserving all edges avoiding $U$ and using the open link of $v$ for every vertex of $U$. The resulting graph maps homomorphically to the original, so remains avoiding. By extremality in both directions $d(u)=d(v)$, since the edge change is $|U|(d(v)-d(u))$. Cloning merges $U,V$ and splits no other class (transpositions within former classes preserve both retained and inserted edges). This strictly increases the secondary sum of squares by at least $2|U||V|$, contradiction. A twin class is independent, since two vertices of identical open links cannot share an edge.
+\end{proof}
+
+\section{Rank-preserving two-input operation}
+Take finite homomorphic-image-closed families $\F,\G$ of ranks $r,r-1$ and densities $a,b$, with no isolated vertices, as we may by the preceding argument. Define $\C_J$ by existence of a partition $A,B$ with no edge meeting $A$ twice, $H[B]$ $\F$-free, and every vertex of $A$ having a $\G$-free link on $B$. This class is subgraph closed and closed under homomorphic preimages: pull a legal partition back along the homomorphism (injective on edges). Any violation by a forbidden copy would map to a forbidden homomorphic image in the corresponding part or link.
+
+If $\F$ is empty, every graph is legal, and the conclusion follows with density one. Otherwise let $m$ bound orders in both families and set $M=m+(r-1)m^2$. Let $\B$ consist of all nonmembers of $\C_J$ of order at most $M$. This family is closed under homomorphic images by the preceding preimage property. Every member of $\C_J$ is $\B$-free. For any order $n$, choose a $\B$-free extremal graph with complete multipartite two-shadow by Lemma~\ref{sym}.
+If it is not in $\C_J$, it contains some forbidden $\F$-copy $P$; otherwise take $A$ empty. For every $v\in P$ denote its twin class by $U_v$, and put $B_v=V(H)\setminus U_v$. The partition $U_v,B_v$ fails, so either $H[B_v]$ contains an $\F$-copy $Q_v$, or the link of $v$ on $B_v$ contains a $\G$-copy $R_v$. In the first case retain the copy and for each vertex $q$ of it one edge through $v,q$ (available by the complete multipartite shadow). At most $(r-1)m$ new vertices per $v$ suffice. In the second case retain the copy's vertices and edges through $v$; all its vertices belong to edges because isolated vertices were removed. The resulting induced subgraph on the retained vertices and $P$ has order at most $M$. Any legal partition of this subgraph must assign some vertex $v$ of $P$ to $A$; all retained vertices of its chosen witness must then be in $B$ because their adjacency to $v$ is certified. This contradicts the forbidden-neighborhood or forbidden-link condition. Thus the bounded subgraph is in $\B$, impossible. The extremal graph belongs to $\C_J$.
+
+For fixed part sizes $|B|=u$, $|A|=n-u$, its maximum edge count is
+\[
+ \ex(u,\F)+(n-u)\ex(u,\G),
+\]
+attained by attaching the same extremal $\G$-free link on $B$ to each vertex of $A$ while placing an extremal $\F$-free graph on $B$. The preceding symmetrization shows this is exactly the extremal function of the finite family $\B$ after maximizing over $u$. Its density is therefore $\Theta_r(a,b)$. Differentiating the objective shows it is $a$ if $a\ge b$ and otherwise equals
+$b[(r-1)b/(rb-a)]^{r-1}$. Putting $b=1$ proves the third operation requested by Grosu. All positive-rank cases are treated, with the formal rank-zero unit and trivial endpoints requiring no new construction.
+
+\section*{AI use declaration}
+Generative AI was used substantially in mathematical exploration, proof development and checking (including bounded partition certificates and symmetrization), literature comparison, and manuscript preparation. No formal proof-assistant certification or external peer review is asserted.
+
+\begin{thebibliography}{99}
+\bibitem{grosu} C. Grosu, On the algebraic and topological structure of the set of Tur\'an densities, J. Combin. Theory Ser. B 118 (2016), 137--185; arXiv:1403.4653v3, DOI 10.1016/j.jctb.2016.01.001.
+\bibitem{liliu} H. Li and X. Liu, On possible Tur\'an densities under general uniformity conditions, arXiv:2610.07049v3 (2026).
+\end{thebibliography}
+\end{document}

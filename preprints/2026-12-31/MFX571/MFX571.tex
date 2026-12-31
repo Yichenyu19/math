@@ -1,0 +1,132 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\Ext}{Ext}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\depth}{depth}
+\DeclareMathOperator{\lk}{lk}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Ga}{\mathbb G_a}
+\newcommand{\m}{\mathfrak m}
+\title[Auslander--Reiten for monomial quotients]{The Auslander--Reiten conjecture for quotients by monomial ideals}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 31, 2026}
+\begin{document}
+\begin{abstract}
+We prove the ordinary Auslander--Reiten conjecture for every quotient of a polynomial or formal power series ring over a field by a monomial ideal, without restrictions on characteristic or Cohen--Macaulayness. The central ingredient is a rigidity theorem: over an algebraically closed field every finite module without first self-extensions over a completed monomial ring is the completion of a finite multigraded module. Compatible actions on finite quotients establish the grading, including in positive characteristic, and permit induction on links of simplicial complexes. Polarization and regular-element descent yield the general result.
+\end{abstract}
+\maketitle
+\section{Introduction}
+The ordinary commutative Auslander--Reiten conjecture says that a finite module $M$ over a commutative Noetherian ring $R$ satisfying
+$\Ext_R^j(M,M\oplus R)=0$ for every $j>0$ is projective; see \cite{ar,hl,kimura}.
+\begin{theorem}\label{main}
+For any field $k$ and monomial ideal $I\subset k[x_1,\ldots,x_n]$, both $k[x_1,\ldots,x_n]/I$ and $k[[x_1,\ldots,x_n]]/I$ satisfy the ordinary Auslander--Reiten conjecture.
+\end{theorem}
+No grading on the input module, reducedness, Cohen--Macaulayness or Gorenstein condition on the ring is required. Our result does not settle eventual generalized Auslander--Reiten vanishing or unrestricted commutative rings.
+
+\section{Rigid multigraded algebraization}
+Put $A=k[x_1,\ldots,x_n]/I$, $\m=(x_1,\ldots,x_n)$, $R=\widehat A$ and $T=\Gm^n$. The torus scales variables independently.
+\begin{theorem}\label{rigid}
+Suppose $k$ is algebraically closed. If $M$ is a finite $R$-module with $\Ext^1_R(M,M)=0$, there is a finite $\Z^n$-graded $A$-module $N$ with standard variable degrees $\deg x_i=e_i$ and $R\otimes_A N\cong M$.
+\end{theorem}
+
+\begin{lemma}\label{jets}
+For $r\ge1$ put $B_r=k[s_1,\ldots,s_n]/(s_1,\ldots,s_n)^r$. The usual $R$-action on $M\otimes_k B_r$ is isomorphic to that obtained by scaling $x_i$ by $1+s_i$. The isomorphisms can be chosen compatibly with reduction.
+\end{lemma}
+\begin{proof}
+The scaling is an automorphism of $R\otimes B_r$, since all relations are monomial and $B_r$ is finite dimensional. The claim is trivial for $r=1$. Inductively lift the previous isomorphism to a $B_{r+1}$-linear isomorphism on underlying free $B_{r+1}$-modules (choose lifts of a basis's images; nilpotence of the kernel gives invertibility). Let $J=\ker(B_{r+1}\to B_r)$, so $J^2=0$ and $(s_1,\ldots,s_n)J=0$. After transporting one action by the lift, the two agree modulo $J$. Their difference $\delta:R\to\Hom_k(M,M\otimes J)$ satisfies
+$\delta(ab)=a\delta(b)+\delta(a)b$ with the original module actions, because $J^2=0$ and the base maximal ideal kills $J$. The corresponding triangular action makes $(M\otimes J)\oplus M$ an extension of $M$ by $M\otimes J$. This extension splits, since $\Ext_R^1(M,M\otimes J)=0$ by finite dimensionality of $J$ and rigidity. Thus $\delta(a)=ua-au$ for a $k$-linear map $u:M\to M\otimes J$. The $B_{r+1}$-linear automorphism $1+u$ (or its inverse, according to the transported-action convention), identity modulo $J$, corrects the lift to an intertwiner. This preserves compatibility and completes induction.
+\end{proof}
+
+For $q\ge1$ let $V_q=M/\m^qM$ and let $X_i$ be the multiplication matrices by $x_i$. Define the affine group scheme
+\[
+ G_q=\{(t,g)\in T\times\GL(V_q):gX_i=t_iX_i g\ \text{for all }i\}.
+\]
+The equations are interpreted over arbitrary coefficient $k$-algebras. Each semilinear automorphism preserves all powers of $\m$, giving restriction homomorphisms $G_j\to G_q$ for $j\ge q$.
+\begin{lemma}\label{surj}
+Every projection $G_q(k)\to T(k)$ is surjective.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{jets} gives points of $G_q(B_r)$ with first coordinate $(1+s_1,\ldots,1+s_n)$ at every order (use the inverse intertwiner if necessary). If the projection on geometric points were not dense, a nonzero Laurent polynomial $f$ would vanish on this image. Its pullback vanishes at every $k$-point of the finite-type scheme $G_q$ and hence is nilpotent by the Nullstellensatz. For some $a>0$ we would have $f(1+s_1,\ldots,1+s_n)^a=0$ in every $B_r$, hence in $k[[s_1,\ldots,s_n]]$, contrary to injectivity of substitution from the Laurent polynomial ring. The image is closed on geometric points by the standard closed-image theorem for morphisms of algebraic groups, applied to the reduced algebraic group over the algebraically closed field. Density proves surjectivity.
+\end{proof}
+\begin{lemma}\label{vector}
+The scheme-theoretic kernel of $G_{q+1}\to G_q$ is the additive vector group associated to
+\[
+ \Hom_k(M/\m M,\m^qM/\m^{q+1}M).
+\]
+It contains no nontrivial subgroup scheme of multiplicative type.
+\end{lemma}
+\begin{proof}
+A kernel element has first component $1$ and second component $1+u$, where $u$ is $R$-linear with image in $\m^qM/\m^{q+1}M$. Since $\m$ kills that image, $u$ factors through $M/\m M$. Conversely every such $k$-linear map is $R$-linear, has square zero and satisfies the kernel equations. Products of two such maps vanish, so composition of the automorphisms adds the maps. The argument works over any base $k$-algebra, giving the scheme identity. A multiplicative-type group over $k$ is diagonalizable; its coordinate group algebra has a basis of group-like elements and no nonzero primitive element, by comparing coefficients in $\Delta z=z\otimes1+1\otimes z$. Hence all its homomorphisms to $\Ga$ are trivial, including for $\mu_p$ in characteristic $p$.
+\end{proof}
+
+\begin{lemma}\label{torus}
+There are a positive integer $h$ and compatible rational $T$-actions on all $V_q$ for which $x_i$ shifts weights by $he_i$.
+\end{lemma}
+\begin{proof}
+For each fixed $q$, the images of $G_j(k)\to G_q(k)$, $j\ge q$, are a descending chain of closed algebraic subgroups and stabilize by Noetherianity. Let $H_q$ be the reduced closed subgroup scheme with this stable image. The maps $H_{q+1}\to H_q$ are surjective, by choosing $j$ with stabilized images at both levels. The maps factor through the indicated reduced groups since the source is reduced and $k$ algebraically closed. Each $H_q\to T$ is surjective by Lemma~\ref{surj} and the definition of the stable image.
+
+Choose a maximal torus $S_1$ of $H_1^\circ$. Its image in $T$ is all of $T$: the identity component still surjects onto the connected torus (finite component group), and the image of a maximal torus under a surjective homomorphism of connected algebraic groups is a maximal torus \cite[Section 11]{borel}. Having chosen $S_q$, let $S_{q+1}$ be a maximal torus of the identity component of the reduced inverse image of $S_q$ in $H_{q+1}$. The same argument shows $S_{q+1}\to S_q$ is surjective. Its scheme-theoretic kernel, a subgroup of a torus, is diagonalizable; it is inside the kernel in Lemma~\ref{vector}, hence trivial. A surjective map of tori with trivial scheme kernel is an isomorphism. This excludes accumulated inseparable isogenies in positive characteristic.
+
+We identify all these tori with a single torus $S$ acting compatibly on the jets. Its map $\pi:S\to T$ is surjective. On cocharacter lattices this is an integral map surjective after tensoring with $\mathbb Q$. Taking a rational right inverse and clearing denominators yields a homomorphism $T\to S$ with composite $[h]:T\to T$ the coordinatewise $h$th power. Composing the compatible actions by this map gives the claimed weight shifts.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{rigid}]
+The compatible $T$-actions are diagonalizable on each finite $V_q$. Choose a basis of $V_1=M/\m M$ of weight vectors, and lift each successively within its weight subspaces along the equivariant surjections. Their inverse limits $m_j$ generate $M$ by Nakayama's lemma; write their weights $\alpha_j\in\Z^n$. Temporarily grade $A$ by $\deg x_i=he_i$ and form free $F=\bigoplus_j Af_j$ with $\deg f_j=\alpha_j$. The map $f_j\mapsto m_j$ induces a surjection $\widehat F\to M$ equivariant on every finite quotient, and with closed kernel $K$.
+
+Every weight component of an element of $\widehat F$ lies in $F$: for each generator and fixed weight $\eta$ there is at most one monomial exponent $a$ with $\alpha_j+ha=\eta$. The weight components of an element of $K$ themselves lie in $K$ by equivariance on every quotient and separatedness of $M$. For any element of $K$, summing all weight components that contain polynomial monomials of degree less than $q$ gives an element of $K\cap F$ approximating it modulo $\m^q\widehat F$. Thus $K=\overline{K\cap F}$. Exactness of Noetherian completion for finite modules yields $\widehat{F/(K\cap F)}\cong M$. Split the finite graded quotient by its finitely many weight cosets modulo $h\Z^n$ and reindex each coset's degrees by $(\eta-c)/h$ for a fixed representative $c$. This gives the required standard $\Z^n$-graded module.
+\end{proof}
+
+\section{Stanley--Reisner rings}
+For a standard multigraded Noetherian polynomial quotient $A$ and a finite multigraded $Q$, $Q_{\m}=0$ implies $Q=0$: a nonzero such module has total degree bounded below and $Q/\m Q\ne0$ by graded Nakayama, which survives localization. Similarly if $Q_{\m}$ is free then $Q$ has a homogeneous free basis: choose a homogeneous basis modulo $\m$, lift to obtain a graded free surjection, and localize. Its kernel is graded and vanishes at $\m$, so is zero.
+
+\begin{proposition}\label{sr}
+Over an algebraically closed field every completed Stanley--Reisner ring satisfies ordinary Auslander--Reiten.
+\end{proposition}
+\begin{proof}
+Induct on the number of vertices of the simplicial complex $\Delta$, omitting ghost variables. Zero or one vertex gives a regular local ring; finite global dimension and nonvanishing of the last Ext-to-ring group at positive projective dimension imply the assertion. Put $A=k[\Delta]$ and $R=\widehat A$. Let $M$ have the assumed Ext vanishing.
+If $\Delta$ is disconnected, its completed ring splits as a nontrivial local fiber product over $k$, which satisfies the conjecture by \cite[Theorem 4.5(b)]{nsw}. Otherwise $\Delta$ is connected and has at least two vertices. Its standard Stanley--Reisner depth formula
+\[
+ \depth A_\m=\min\{j:\widetilde H_{j-|F|-1}(\lk_\Delta F;k)\ne0
+                   \text{ for some }F\in\Delta\}
+\]
+implies $\depth R\ge2$: connectedness eliminates the empty-face contribution in degrees below two, and each vertex has a nonempty link.
+
+By Theorem~\ref{rigid}, $M=\widehat N$ for a finite multigraded $A$-module. Flat base change of Ext and faithful flatness at $\m$ imply
+$\Ext_A^j(N,N\oplus A)_\m=0$ for every $j>0$. These modules are finite and multigraded (use finite-rank multigraded free resolutions), hence vanish globally.
+
+For a vertex $i$, localization gives
+$A[x_i^{-1}]\cong B[x_i^{\pm1}]$ with $B=k[\lk_\Delta(i)]$: the nonlink variables vanish and the remaining relations are exactly link relations. Retain the $i$th coordinate degree of $L=N[x_i^{-1}]$ and set $W=L_0$. Multiplication by $x_i$ is invertible, giving $L\cong W\otimes_B B[x_i^{\pm1}]$. The module $W$ is finite and multigraded over $B$ by moving finitely many homogeneous generators of $L$ to $i$th degree zero. Localization and faithful flat Ext base change show $\Ext_B^j(W,W\oplus B)=0$ for $j>0$. The link has fewer vertices; its completed ring satisfies the conjecture by induction, so $\widehat W$ is free. Faithful flat descent gives $W_{\m_B}$ free and the multigraded observation above gives $W$ free over $B$. Thus $N[x_i^{-1}]$ is free. Every nonmaximal prime of $R$ omits some variable $x_i$; by completion base change $M$ is locally free on the punctured spectrum.
+
+Now $t=\depth R\ge2$, and Ext vanishing supplies $\Ext_R^{t-1}(M,M)=0$ and $\Ext_R^j(M,R)=0$ for $1\le j\le2t+1$. Kimura's local criterion \cite[Proposition 2.8(2), arXiv version]{kimura}, exactly under these hypotheses and punctured-spectrum freeness, gives $M$ free.
+\end{proof}
+
+\section{General monomial quotients}
+For an algebraically closed field polarize an arbitrary monomial ideal to a squarefree monomial ideal in more variables. The differences of clone variables form a regular sequence with quotient the original ideal quotient \cite[Proposition 2.8]{faridi}. After localizing at the homogeneous maximal ideal and completing, regularity persists and the squarefree ring satisfies ordinary Auslander--Reiten by Proposition~\ref{sr}. Huneke--Leuschke \cite[Lemma 1.1]{hl} prove ordinary Auslander--Reiten descends from a complete Noetherian local ring along a nonunit nonzerodivisor. Iteration proves the completed monomial case without a Cohen--Macaulay assumption.
+
+For any field extension $K/k$, $R=k[[x]]/I\to R'=K[[x]]/I$ is faithfully flat: each quotient by the $q$th power of the variable ideal is coefficient-field extension, so is flat over $R/\m^q$, and the local flatness criterion \cite[Lemma 10.99.11]{stacks} applies to the finite $R'$-module $R'$; the map is local. Hence an input module with Ext vanishing over $R$ retains it over $R'$ and becomes free for $K=\overline k$. Faithfully flat descent gives finite projectivity and thus freeness over $R$.
+
+For polynomial quotients we similarly may extend $k$ to an algebraic closure. At any maximal ideal corresponding to a point $a$, variables with $a_i\ne0$ are units, so each monomial generator can lose its factors involving those variables. After shifting $y_i=x_i-a_i$ for the nonzero coordinates, the completed local ring at $a$ is again a formal power series quotient by a monomial ideal in the zero coordinates. Ext vanishing is preserved by localization and completion; the complete case gives freeness and faithful flatness descends it to the local ring. Freeness at every maximal ideal gives finite projectivity, which descends to the original field. This proves Theorem~\ref{main}.
+
+\section*{Scope, related work, and AI use}
+Amiot--Oppermann \cite[Corollary 4.5]{ao} established gradability for finite-dimensional rigid modules, rather than finite modules over completed rings. The completed multigrading argument is the new ingredient allowing induction via links before using known local criteria. Related graded or generalized results \cite{lyle,aks} impose other restrictions such as generic freeness with the totally acyclic condition, reduced Gorenstein hypotheses, or canonical-module embeddings. The theorem here does not settle the general conjecture. Generative AI substantially assisted mathematical exploration, proof development (notably the compatible group actions), proof checking, literature comparison and manuscript drafting. No machine-checked formalization or external peer review is claimed.
+\begin{thebibliography}{99}
+\bibitem{ar} M. Auslander and I. Reiten, On a generalized version of the Nakayama conjecture, Proc. Amer. Math. Soc. 52 (1975), 69--74.
+\bibitem{ao} C. Amiot and S. Oppermann, The image of the derived category in the cluster category, IMRN (2013), no.4, 733--760, doi:10.1093/imrn/rns010.
+\bibitem{aks} T. N. An, S. Kumashiro and M. Samanta, On embeddings of rings into their canonical modules, arXiv:2609.34395 (2026).
+\bibitem{borel} A. Borel, Linear Algebraic Groups, Springer, 1991.
+\bibitem{faridi} S. Faridi, Monomial ideals via square-free monomial ideals, arXiv:math/0507238 (2005).
+\bibitem{hl} C. Huneke and G. J. Leuschke, On a conjecture of Auslander and Reiten, J. Algebra 275 (2004), 781--790; arXiv:math/0305001.
+\bibitem{kimura} K. Kimura, Auslander--Reiten conjecture for normal rings, Israel J. Math. 274 (2026), 441--453; arXiv:2304.03956.
+\bibitem{lyle} J. Lyle, On the totally acyclic condition and the Auslander--Reiten conjecture, arXiv:2610.00022 (2026).
+\bibitem{nsw} S. Nasseh and S. Sather-Wagstaff, Vanishing of Ext and Tor over fiber products, Proc. Amer. Math. Soc. 145 (2017), 4661--4674; arXiv:1603.05711.
+\bibitem{stacks} The Stacks Project, Section 10.99, Criteria for flatness, \url{https://stacks.math.columbia.edu/tag/00MD}.
+\end{thebibliography}
+\end{document}

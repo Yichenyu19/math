@@ -1,0 +1,117 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\title[Equality in stationary cover-time comparisons]{Equality and strictness in stationary cover-time comparisons on weighted networks}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 31, 2026}
+\begin{document}
+\begin{abstract}
+We determine the exact kernel and rank of the first-variation matrix for stationary expected cover times with an arbitrary target set and fixed strictly positive speed measure. Starting from the two-discovery-order calculations of Aquila and Rozho\v{n}, we identify precisely the vertices which can occur in the Pareto frontier of the two orders. This yields a necessary and sufficient condition for equality between positive-semidefinite-ordered network Laplacians. For full coverage the comparison is strict for any two distinct ordered Laplacians, even when the infinitesimal gradient is singular on the contrast space.
+\end{abstract}
+\maketitle
+\section{Statement and attribution}
+Let $L$ be the Laplacian of a finite connected weighted undirected graph on $V$, with conductances $c_{xy}\ge0$ and support graph $G_L$. For a fixed strictly positive probability column $\nu$, consider the chain of generator $-D_\nu^{-1}L$ with $D_\nu=\operatorname{diag}(\nu)$ started at stationarity $\nu$. For a nonempty target set $B\subset V$, let $F_B(L,\nu)=\E_\nu\max_{b\in B}T_b$, counting the initial vertex at time zero.
+Write $L^+$ for the inverse on $\one^\perp$ vanishing on constants, and write $\preceq$ for positive-semidefinite order.
+Define $S(G,B)$ as the set of $b\in B$ for which at most two connected components of $G-b$ intersect $B\setminus\{b\}$.
+\begin{theorem}\label{main}
+For connected graph Laplacians $L_1\preceq L_2$, put $\Delta=L_2-L_1$, $G=G_{L_1}\cup G_{L_2}$, $S=S(G,B)$. Then $F_B(L_2,\nu)\le F_B(L_1,\nu)$, with equality if and only if
+\[
+ (e_b-\nu)^{\top}L_1^+\Delta=0\qquad(b\in S).
+\]
+For $B=V$, equality holds if and only if $L_1=L_2$.
+\end{theorem}
+Aquila \cite[Sections 2.1--2.2, Proposition 2]{aquila} gives the two-order signed matrix and its positivity, and Rozho\v{n} \cite[Section 2 and Appendix B.2]{roz} uses the Pareto path in a variational representation of the stationary cover time. We credit these prior methods and their basic comparison implications. Here the new focus is equality, exact rank and strictness at a fixed speed measure. This is distinct from the original Aldous--Fill extremal problem \cite{af}, for which Rozho\v{n} reports a computer-assisted proof; the present results do not rely on that computation.
+
+\section{First variation}
+For $\varnothing\ne A\subset V$ let $Z_A$ be the inverse of the grounded principal matrix on $V\setminus A$ embedded in $V$, and $Z_V=0$. First-step equations give $\E_\nu T_A=\nu^{\top}Z_A\nu$ for $T_A=\min_{a\in A}T_a$. Thus with $\epsilon_A=(-1)^{|A|+1}$, inclusion--exclusion yields
+\[
+ F_B(L,\nu)=\sum_{\varnothing\ne A\subseteq B}\epsilon_A\nu^{\top}Z_A\nu.
+\]
+It is differentiable on an open neighborhood of $L$ in symmetric zero-row-sum matrices, since the principal inverses remain defined. For $v\perp\one$, differentiating in direction $vv^{\top}$ yields
+\[
+ -DF_B[vv^{\top}]=\sum_{\varnothing\ne A\subseteq B}\epsilon_A(\nu^{\top}Z_Av)^2.
+\]
+Put $f=L^+v$, $g=f-(\nu^{\top}f)\one$. By harmonic extension of $f|_A$ and subtraction the grounded Poisson equation gives
+\[
+ \nu^{\top}Z_Av=\nu^{\top}f-\E_\nu f(X_{T_A})=-\E_\nu g(X_{T_A}).
+\]
+ If $\pi,\sigma$ are the first-discovery permutations of $B$ under two independent stationary trajectories, and $a_\pi(A)$ denotes the earliest element in $\pi$ of $A$, independence identifies the square above with $\E[g(a_\pi(A))g(a_\sigma(A))]$.
+
+Call $b\in B$ jointly maximal if no target is later than it in both orders; list these vertices $m_1,\ldots,m_k$ in increasing $\pi$ order, decreasing $\sigma$ order.
+\begin{lemma}\label{identity}
+For every real function $g$ on $B$,
+\begin{align*}
+ \sum_{\varnothing\ne A\subseteq B}\epsilon_A g(a_\pi(A))g(a_\sigma(A))
+ &=\sum_{j=1}^k g(m_j)^2-\sum_{j<k}g(m_j)g(m_{j+1})\\
+ &=\tfrac12\{g(m_1)^2+g(m_k)^2+\sum_{j<k}(g(m_j)-g(m_{j+1}))^2\}.
+\end{align*}
+\end{lemma}
+\begin{proof}
+Group by the ordered pair $(i,j)$ of earliest members. For $i=j$, optional elements are later than $i$ in both orders; cancellation leaves coefficient 1 exactly when none exists, namely joint maximality. For $i\ne j$, the pair must have $i$ before $j$ in $\pi$ and $j$ before $i$ in $\sigma$. Optional elements are later than $i$ in $\pi$ and later than $j$ in $\sigma$; cancellation leaves coefficient $-1$ exactly if this intersection is empty. In that case both are maximal and consecutive in the increasing $\pi$ maximal list. Conversely an optional vertex can be extended to a jointly maximal vertex in that intersection, distinct from $i,j$ and between them if $i,j$ are both maximal; this contradicts consecutiveness. Expanding the squares proves the second identity.
+\end{proof}
+The two endpoints are respectively the last targets in $\sigma$ and $\pi$. With $Y$ the last target of one walk define
+\[
+ M_B=\E[(e_Y-\nu)(e_Y-\nu)^{\top}]
+       +\tfrac12\E\sum_{j<k}(e_{m_j}-e_{m_{j+1}})
+                            (e_{m_j}-e_{m_{j+1}})^{\top}.
+\]
+It is positive semidefinite and kills constants. By Lemma~\ref{identity}, linearity and spectral decomposition of symmetric zero-row-sum directions $D$ give
+\begin{equation}\label{variation}
+ -DF_B[D]=\tr(DL^+M_BL^+).
+\end{equation}
+Scaling gives $F_B(aL,\nu)=a^{-1}F_B(L,\nu)$, so taking $D=L$ also yields $F_B=\tr(L^+M_B)$.
+
+\section{Exact kernel and rank}
+\begin{lemma}\label{support}
+The target vertices appearing with positive probability in the jointly maximal list are exactly $S(G_L,B)$.
+\end{lemma}
+\begin{proof}
+Before first visiting $b$, one walk lies in at most one component of $G_L-b$ (possibly no vertices if it starts at $b$). If $b$ is maximal every remaining target is discovered before $b$ by at least one of the two walks. Thus at most two target-containing components are possible. Conversely for at most two such components, choose for each a finite walk visiting all its targets, reaching a neighbor of $b$ within the component, then entering $b$. Use these as the paths of the two walks; for a missing component one may start directly at $b$. There is positive probability of the chosen starts and paths since $\nu$ is strictly positive and every used edge has positive conductance. Then all other targets precede $b$ in at least one order. If no components contain remaining targets $B=\{b\}$ and the conclusion is immediate.
+\end{proof}
+\begin{theorem}\label{rank}
+The exact kernel is
+\[
+ \ker M_B=\{f:f(b)=\nu^{\top}f \ \text{for every }b\in S(G_L,B)\}.
+\]
+Moreover $\rank M_B=\min(|S(G_L,B)|,|V|-1)$, and $L^+M_BL^+$ has the same rank.
+\end{theorem}
+\begin{proof}
+The quadratic form is the expectation of the squares in Lemma~\ref{identity} with $g=f-\nu^{\top}f$. A particular maximal list contributes zero precisely when every member has zero centered value. All possible lists form a finite set, so Lemma~\ref{support} gives the kernel. For a proper subset $S$ the vectors $e_b-\nu$, $b\in S$, are linearly independent: any vanishing linear combination at a coordinate outside $S$ forces the sum of coefficients to be zero by positivity of $\nu$, then all coordinates in $S$ force the individual coefficients to vanish. For $S=V$ they span $\one^\perp$. Multiplication on both sides by $L^+$ is an invertible congruence on the contrast space.
+\end{proof}
+
+\section{Global equality and strictness}
+For $L_t=L_1+t\Delta$ and $0<t<1$, the support graph is the union $G$. All $L_t$ are connected. Equation~\eqref{variation} gives $-dF_B(L_t,\nu)/dt=\tr(\Delta L_t^+M_B(L_t,\nu)L_t^+)\ge0$. Taking $Q=\Delta^{1/2}$, this vanishes precisely when
+$(e_b-\nu)^{\top}L_t^+Q=0$ for all $b\in S$, by Theorem~\ref{rank}. Since $\ran Q=\ran\Delta$, replace $Q$ by $\Delta$. On $\one^\perp$ put $A=L_1^+\Delta$; the resolvent gives $L_t^+\Delta=(I+tA)^{-1}A$. The operator $I+tA$ is invertible and preserves $\ran A$, so the range is $\ran A$, independent of $t$. The derivative vanishes at any interior $t$ precisely under the stated equality criterion; integrating proves the first part of Theorem~\ref{main}.
+
+Suppose now $B=V$ and equality holds, fix $t=1/2$, and form $H=(I-\one\nu^{\top})L_t^+Q$. Denote its rows $h_b$. We have $L_tH=Q$, and all rows at $b\in S(G,V)$ vanish. If $U=\{b:h_b\ne0\}$ were nonempty, every vertex therein would be a cut vertex whose deletion leaves at least three components. When $|U|\ge2$, choose $r\in U$ and $b\in U$ farthest from $r$ in graph distance. All other $U$ lie in the component of $G-b$ containing $r$ (any path from $r$ to another component must pass $b$, giving greater distance). When $U$ is a singleton take its sole vertex $b$. Thus at least two components of $G-b$ contain no member of $U$. Choose neighbors $x,y$ of $b$ in those two distinct components, with positive conductances $c_{xb},c_{yb}$ in $L_t$. All $H$ rows in these components vanish, and $L_tH=Q$ gives $Q_x=-c_{xb}h_b$, $Q_y=-c_{yb}h_b$. Hence $\Delta_{xy}=(QQ^{\top})_{xy}=c_{xb}c_{yb}\|h_b\|^2>0$. Yet $x,y$ are not adjacent in the union graph, so $\Delta_{xy}=0$, contradiction. Therefore $H=0$, $Q=0$ and $\Delta=0$. The one-vertex case is trivial. This proves all of Theorem~\ref{main}.
+
+\section{Consequences}
+For reversible finite irreducible discrete-time chains $P_1,P_2$ with the same stationary law $\nu$, independent unit-rate Poissonization shows their expected stationary cover times equal those for Laplacians $D_\nu(I-P_i)$. Thus Dirichlet form domination implies cover-time comparison for every target, strictly for full coverage unless the transition matrices coincide. In particular this applies to Peskun order. If $(1-\varepsilon)L\preceq\widetilde L\preceq(1+\varepsilon)L$ for $0<\varepsilon<1$, homogeneity gives
+\[
+ \frac{F_B(L,\nu)}{1+\varepsilon}\le F_B(\widetilde L,\nu)
+ \le\frac{F_B(L,\nu)}{1-\varepsilon}.
+\]
+For full coverage, equality at either boundary forces the respective scaled Laplacian. The common speed measure is essential.
+
+Strictness need not hold for proper targets. For $\nu$ uniform on three vertices, equal conductances $a>0$, and target $\{1\}$, increasing only the edge $\{2,3\}$ leaves $F_{\{1\}}=2/(9a)$ unchanged because the instantaneous rate of hitting vertex $1$ from either other vertex is $3a$. Also, for full coverage of a tree with at least two vertices of degree at least three, Theorem~\ref{rank} shows the sensitivity matrix is singular on the contrast space despite the strict comparison of actual networks.
+
+\section*{AI use and scope}
+Generative AI substantially assisted mathematical exploration, derivation and checking (including the equality and rank characterizations), literature comparison and manuscript preparation. The original two-order cancellation is credited to the earlier sources, not claimed as new. No completed Lean proof or external peer review is asserted.
+\begin{thebibliography}{99}
+\bibitem{af} D. Aldous and J. A. Fill, Reversible Markov Chains and Random Walks on Graphs, unfinished monograph, 2002, revised 2014, Open Problem 6.30.
+\bibitem{aquila} W. Aquila, The Aldous--Fill stationary cover-time bound at small and large orders, Hexagon:2612.05108v1 (2026), \url{https://hexagonmath.org/pdf/2612.05108v1}.
+\bibitem{roz} V. Rozho\v{n}, The minimum stationary cover time of a reversible Markov chain, Hexagon:2612.08277v1 (2026), \url{https://hexagonmath.org/pdf/2612.08277v1}.
+\end{thebibliography}
+\end{document}
