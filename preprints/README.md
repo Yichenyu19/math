@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**462 preprints / 462 篇预印本** · **462 Zenodo DOI links / 462 条 Zenodo DOI 链接** (2026-12-30).
+**465 preprints / 465 篇预印本** · **465 Zenodo DOI links / 465 条 Zenodo DOI 链接** (2026-12-30).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -323,6 +323,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0479 | Continuous center families for equifacetal simplices and a seven-dimensional counterexample to the perimeter criterion | [10.5281/zenodo.25795186](https://doi.org/10.5281/zenodo.25795186) | [Paper and sources](2026-12-30/J0479/README.md) |
 | J0482 | Vanishing variance of point-sampled random secants at fixed volume | [10.5281/zenodo.25738539](https://doi.org/10.5281/zenodo.25738539) | [Paper and sources](2026-12-29/J0482/README.md) |
 | J0489 | Simultaneous projections of Brownian double-time and multiple-time sets | [10.5281/zenodo.25795190](https://doi.org/10.5281/zenodo.25795190) | [Paper and sources](2026-12-30/J0489/README.md) |
+| J0491A | Second Exterior Ranks and Product Bounds for Cross-Union Families of Subspaces | [10.5281/zenodo.25796326](https://doi.org/10.5281/zenodo.25796326) | [Paper and sources](2026-12-30/J0491A/README.md) |
 | J0491B | Equality Rigidity for Multicolour Products in Exterior Algebras | [10.5281/zenodo.25796251](https://doi.org/10.5281/zenodo.25796251) | [Paper and sources](2026-12-30/J0491B/README.md) |
 | J0492 | Bidual extreme boundaries and a Banach–Stone theorem for free Banach lattices | [10.5281/zenodo.25795193](https://doi.org/10.5281/zenodo.25795193) | [Paper and sources](2026-12-30/J0492/README.md) |
 | J0493 | The complete exponent diagram for sharpness of the general Figiel–Lindenstrauss–Milman inequality | [10.5281/zenodo.25795214](https://doi.org/10.5281/zenodo.25795214) | [Paper and sources](2026-12-30/J0493/README.md) |
@@ -338,6 +339,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0520 | Exact recovery of convex bodies from a few sparse Fourier lattices | [10.5281/zenodo.25795239](https://doi.org/10.5281/zenodo.25795239) | [Paper and sources](2026-12-30/J0520/README.md) |
 | J0523 | A sharp comparison of an even s-concave function with its double s-polar | [10.5281/zenodo.25740513](https://doi.org/10.5281/zenodo.25740513) | [Paper and sources](2026-12-29/J0523/README.md) |
 | J0524 | Polychromatic infinite configurations in finite-dimensional analytic normed spaces | [10.5281/zenodo.25738671](https://doi.org/10.5281/zenodo.25738671) | [Paper and sources](2026-12-29/J0524/README.md) |
+| J0526 | An Alternative Proof of the Equal-Dimension Frankl–Tokushige Product Bound for Vector Spaces | [10.5281/zenodo.25796328](https://doi.org/10.5281/zenodo.25796328) | [Paper and sources](2026-12-30/J0526/README.md) |
 | J0529 | Universal scalar measurable selectors: finite simplex obstructions and a density dichotomy | [10.5281/zenodo.25795243](https://doi.org/10.5281/zenodo.25795243) | [Paper and sources](2026-12-30/J0529/README.md) |
 | J0532 | Critical constants and renewal criteria for one-dimensional frog models with finite lifetimes | [10.5281/zenodo.25795250](https://doi.org/10.5281/zenodo.25795250) | [Paper and sources](2026-12-30/J0532/README.md) |
 | J0533 | Functional Mahler equality from geometric Mahler: perspective derivatives and cone rigidity | [10.5281/zenodo.25795252](https://doi.org/10.5281/zenodo.25795252) | [Paper and sources](2026-12-30/J0533/README.md) |
@@ -442,6 +444,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J1311 | A perimeter gap for the pentagonal topology of six-chamber disk partitions | [10.5281/zenodo.25738237](https://doi.org/10.5281/zenodo.25738237) | [Paper and sources](2026-12-29/J1311/README.md) |
 | J1329 | A sharp inverse bound for hypergraph weight spaces and recovery from stopped occupations | [10.5281/zenodo.25741289](https://doi.org/10.5281/zenodo.25741289) | [Paper and sources](2026-12-29/J1329/README.md) |
 | J1334 | Shortest escape paths of planar convex bodies are simple | [10.5281/zenodo.25738510](https://doi.org/10.5281/zenodo.25738510) | [Paper and sources](2026-12-29/J1334/README.md) |
+| J1335 | Sharp Retained-State Bounds for Streaming Softmax Attention on a Coordinate Dictionary | [10.5281/zenodo.25796334](https://doi.org/10.5281/zenodo.25796334) | [Paper and sources](2026-12-30/J1335/README.md) |
 | J1336 | A smooth counterexample to hereditary convexity of even log-concave measures | [10.5281/zenodo.25739671](https://doi.org/10.5281/zenodo.25739671) | [Paper and sources](2026-12-29/J1336/README.md) |
 | J1352 | Conformal radius, boundary distance, and the medial vertices of convex polygons | [10.5281/zenodo.25740585](https://doi.org/10.5281/zenodo.25740585) | [Paper and sources](2026-12-29/J1352/README.md) |
 | J1385 | A holomorphic-disk counterexample to the Wulff conjecture for minimal submanifolds | [10.5281/zenodo.25739605](https://doi.org/10.5281/zenodo.25739605) | [Paper and sources](2026-12-29/J1385/README.md) |

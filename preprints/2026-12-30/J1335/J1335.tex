@@ -1,0 +1,402 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title{Sharp Retained-State Bounds for Streaming Softmax Attention\\on a Coordinate Dictionary}
+\author{Zhen Wang\\{\small School of Mathematics, China University of Mining and Technology}\\{\small Xuzhou, China}\\{\small\texttt{w1957474816@gmail.com}}}
+\date{December 30, 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+Consider one-pass softmax attention with keys in a public set consisting of zero and \(M\) coordinate vectors, arbitrary real values in \([-1,1]\), and a query in the unit \(\ell_p\) ball. The query arrives after a stream of known length \(n\); success with constant probability is required for each fixed stream and query. We determine the optimal worst-case number of bits retained between updates. Put \(J=\tau/\eps\), where \(0<\tau\le1\) is the temperature parameter and \(\eps\) the additive error. For every fixed \(1\le p<\infty\), the bound is
+\(\Theta_p(\log(1/\eps)+r\log(eJ/r^\alpha))\), with
+\(\alpha=\min\{1,1/2+1/p\}\) and \(r=\min\{n,M,J^{1/\alpha}\}\).
+The lower bound holds even for an offline encoder. The streaming upper bound uses a stochastic counter with bounded accumulated rounding variance and separately chosen scales for sampling and identifying coordinates. This separation is what avoids a logarithmic overhead on short streams. A free time index suffices for the same rate at each fixed output time without advance knowledge of \(n\); a strictly time-homogeneous finite-state machine without such an index cannot estimate even the empirical mean uniformly over all lengths. The bounds concern retained state, not update workspace or runtime.
+The main statement concerns a known horizon. Separate results specify the clock and horizon assumptions. The mathematical argument is presented for review without a claim of complete formal verification.
+\end{abstract}
+
+\section{The problem and the rate}
+
+Let \(k_i\in\{0,e_1,\ldots,e_M\}\) and \(z_i\in[-1,1]\). A query \(q\in\R^M\) asks for
+\begin{equation}\label{eq:attention}
+ F(q)=\frac{\sum_{i=1}^n z_i\exp(\tau\ip q{k_i})}
+                 {\sum_{i=1}^n\exp(\tau\ip q{k_i})},
+ \qquad \norm q_p\le1 .
+\end{equation}
+The order and multiplicities of the keys and their associated values are unrestricted. Even on this dictionary, the query geometry matters. A coordinate query can inspect one category's mean contribution. A query spread across \(d\) coordinates tests all \(d\) of them at once, but each signed test coefficient can then be only \(d^{-1/p}\) in magnitude. The competition between these two tests accounts for the change at \(p=2\).
+
+The encoder reads the records once, does not see \(q\), and retains a state after each update. A \(B\)-bit bound means that this state can always be represented in \(B\) bits, even on executions producing an erroneous answer. The state may depend on an uncharged public random table, independent of the data and the query; transitions may also use fresh independent coins. The parameters \(n,M,\tau,\eps,p\) are public. In the known-horizon construction the transition does not need an external time index. We do not charge the representation of the current input record, the query or the public parameters, or temporary computation inside a transition or readout. Thus this is a finite-state information measure; in particular, arbitrary real-input transition probabilities and exhaustive decoder sums are permitted. The requirement is
+\[
+  \text{for every fixed stream and fixed }q,\qquad
+  \Prb\bigl\{|\widehat F(q)-F(q)|\le\eps\bigr\}\ge 2/3 .
+\]
+It is not a joint event over \(q\), and \(q\) is not chosen by inspecting a sketch.
+
+\begin{theorem}[Known-horizon retained bits]\label{thm:main}
+Let \(n,M\ge1\), \(0<\tau\le1\), \(J=\tau/\eps\ge2\), and \(1\le p<\infty\) be fixed. Set
+\[
+ L=\log(1/\eps),\qquad
+ \alpha=\min\{1,\tfrac12+\tfrac1p\},\qquad
+ K=J^{1/\alpha},\qquad r=\min\{n,M,K\}.
+\]
+The optimal worst-case peak retained state for \eqref{eq:attention} is
+\begin{equation}\label{eq:rate}
+ \Theta_p\!\left(L+r\log\!\left(\frac{eJ}{r^\alpha}\right)\right).
+\end{equation}
+The lower bound also holds for the length of a public-coin terminal message computed after arbitrary offline preprocessing.
+\end{theorem}
+Logarithms in rates can be taken to any fixed base \(>1\). Constants may depend on \(p\); no assertion uniform as \(p\to\infty\) is intended. In saturation (\(n,M\ge K\)) the non-scalar term is of order \(J\) for \(p\le2\) and \(J^{2p/(p+2)}\) for \(p>2\). For instance it is \(J^{4/3}\) for \(p=4\). In contrast, if there are only \(m<K\) possible nonzero keys and \(n\ge m\), the term is \(m\log(eJ/m^\alpha)\). The same dependence holds with \(m=n\) when the stream, rather than the dictionary, is small. No factor \(\log M\) per observed token is necessary.
+
+\paragraph{Related work.}
+He and Yu \cite{heyu} also study orthogonal unit keys with a zero key. Their free-clock result is for cyclic population rounds and uniform Euclidean queries, with a joint all-prefix requirement and a finite continuation horizon. Here the data order is arbitrary and the accuracy event is pointwise at a specified output time with no appended suffix. Their horizon law and our precision and dictionary law answer different questions. Kochetkova et al.\ \cite{balance} study streaming attention approximation more broadly: their BalanceKV algorithm selects balanced subsets of key--value tokens using geometric discrepancy and is accompanied by streaming lower bounds. Our transitions need not retain a subset of tokens, and the coordinate identity \(\ip q{e_j}=q_j\) is essential below. Chen et al.\ \cite[Definition~2.2 and Theorems~7.1--7.2]{chen} obtain bounds in specified dimension and radius regimes for Euclidean keys and queries. Their vector estimate has error scaled by the product of the Euclidean norm of the attention weights and the Frobenius norm of the value matrix; our target is absolute error on a scalar response. The precision exponents are therefore not directly comparable. Andoni, B{\l}asiok and Filtser \cite{abf} study communication for inner products on a norm ball and its dual ball. Our reduction is instead from an \(\ell_1\) data ball to a generally nondual \(\ell_p\) test ball, with the additional requirement of updates to a finite state.
+
+We use classical sampling and signed hashing ideas \cite{vitter,ccf}, but the precision of the mass counter, the size of a sampling piece and the two hash ranges must be budgeted separately. Unlike a relative-error event counter \cite{morris}, the grid used here becomes \emph{finer} at large mass: the aim is an absolute, not a relative, error in a chosen bin. The converse uses only ordinary real-valued amplitudes and two kinds of legal queries; no streaming-specific lower bound is needed.
+
+A companion result, Theorem~\ref{thm:alltime} in the appendix, gives a single algorithm not told when the stream will end. With time \(t\) supplied for free during updates and readout, the same expression holds with \(r=\min(t,M,K)\) on every prefix; correctness is still pointwise in the specified time and query.
+
+\section{Reduction to a linear query}\label{sec:reduction}
+Write \(g_j(q)=(e^{\tau q_j}-1)/(e\tau)\). The mean value theorem gives \(|g_j(q)|\le|q_j|\), hence \(\norm{g(q)}_p\le1\). For each nonzero key \(e_j\), let \(a_j\) be its empirical frequency and \(x_j\) its signed empirical value mass. With \(\mu=n^{-1}\sum_i z_i\), the normalized numerator and denominator are
+\[
+ N=\mu+e\tau\ip{x}{g(q)},\qquad D=1+e\tau\ip{a}{g(q)}.
+\]
+We have \(D\in[e^{-1},e]\) and \(|N|\le D\). Project the reconstructed denominator onto \([e^{-1},e]\); this does not increase its error. For the projected value \(\widehat D\) and any \(\widehat N\),
+\[
+ \left|\frac{\widehat N}{\widehat D}-\frac ND\right|
+ \le e\bigl(|\widehat N-N|+|\widehat D-D|\bigr).
+\]
+It is therefore enough to estimate each linear form at precision \(c/J\), and the scalar mean at precision \(c\eps\), with small constant failure probabilities.
+
+For the linear problem the stream contributes nonnegative masses \(w\) to coordinates \(i\) in a finite alphabet \(\mathcal D\); total mass is at most one. Denote the resulting vector by \(x\), its support by \(A\), and the fixed test by \(v\). In the signed problem a contribution of sign \(\pm\) is sent to \((i,\pm)\) with absolute mass, and the test is replaced by \((v,-v)\). This increases its norm by at most two and the alphabet size by at most two, but still \(|A|\le n\). Constants in the precision absorb this change. Zero-key tokens make no contribution to the linear forms. A one-bin version of the counter below estimates the positive and negative parts of \(\mu\) separately.
+
+\section{A one-level streaming estimator}\label{sec:level}
+There are four public parameters: the clock scale \(S>0\), a coarse bin count \(R\), reciprocal piece mass \(b>0\), and a fine hash range \(B\). In contrast to an offline partition by final coordinate weights, routing and all sample updates will be performed at arrival.
+
+\subsection{A clock with bounded accumulated rounding variance}
+Put \(d_j=(j+1)^{-2}\) for integers \(j\ge0\). The grid in \([j,j+1)\) consists of the numbers \(j+m d_j\), \(0\le m<(j+1)^2\); the right endpoint belongs to the next band. Initialize a clock \(c=0\). Given a nonnegative increment \(a\), update to one of the two grid neighbours of \(y=c+a\) with probabilities giving conditional expectation \(y\); leave exact grid targets unchanged. Write \(A_c=c'-c\). The update is nondecreasing.
+
+\begin{lemma}[Clock variation]\label{lem:clock}
+For any finite sequence of nonnegative predictable increments, the sum of expected conditional variances of the rounding errors on a given clock is at most \(C_0=1+\sum_{j\ge0}(j+1)^{-2}\). It is also at most the expected sum of its increments \(a\).
+\end{lemma}
+\begin{proof}
+Set \(d(y)=d_{\floor y}\). If \(\ell\le y\le u\) are adjacent grid points, the conditional variance equals \((y-\ell)(u-y)\le a\,d(y)\): the grid point \(c\) lies at or below \(\ell\), and exact targets have zero variance. Since \(d(y)\) is predictable and \(\E[A_c\mid\text{past}]=a\), the expected sum of \(a\,d(y)\) equals that of \(A_c d(y)\). Along every sample path, \(c'\le y+1\), and for every \(z\in[c,c']\)
+\(
+ d(y)\le d_{\floor{\max\{z-1,0\}}}.
+\)
+Integrate over the disjoint interiors of successive clock intervals. The integral over the whole nonnegative half-line is \(C_0\). The second bound follows from \(d(y)\le1\). No bound on individual jump sizes, or subdivision into unit increments, is needed.
+\end{proof}
+
+\subsection{Routing, pieces, and readout}
+Choose a public hash \(H:\mathcal D\to[R]\) with pairwise independent uniform images. Each bin \(g\) maintains its own clock \(c_g\). For an arrival \((i,w)\), update the clock of \(H(i)\) with \(a=Sw\). The \emph{artificial mass} of this arrival is \(A_c/S\), and is credited to \(i\); it is nonnegative and conditionally unbiased. Within each bin partition artificial mass, in arrival order, into consecutive pieces of mass \(1/b\), with possibly one unfinished piece. Equivalently, cut its clock axis at the multiples of \(S/b\). The clock locates the boundaries exactly, whether or not they are grid points.
+
+For each nonempty piece \(P\), denote its mass by \(W_P\) and its bin by \(g(P)\). Keep one representative sampled proportionally to artificial mass: on appending mass \(a'\) of an arriving coordinate to a piece of old mass \(m'\), replace the representative by that coordinate with probability \(a'/(m'+a')\). Start the first nonzero contribution with probability one. Split a crossing update between its successive pieces. By induction the representative \(I_P\) has the required distribution, conditional on all clocks, and representatives are conditionally independent between pieces. This claim uses rounding and reservoir coins independent of one another.
+
+The state does \emph{not} store \(I_P\). Each piece has independent public hashes \(h_P:\mathcal D\to[B]\) and signs \(\sigma_P:\mathcal D\to\{-1,1\}\), indexed by its coarse bin and ordinal (and by its sketch copy). These tables are independent of \(H\), the clocks, and the reservoir choices. Retain only the label \((h_P(I_P),\sigma_P(I_P))\). Replacing it requires just the arriving coordinate, not the old identity. Given \(v\), sum over the pieces the estimates
+\begin{equation}\label{eq:readout}
+ W_P\sigma_P(I_P)
+ \sum_{\substack{j:H(j)=g(P)\\h_P(j)=h_P(I_P)}}\sigma_P(j)v_j .
+\end{equation}
+Full pieces have weight \(1/b\); the final partial weight follows from \(c_g/S\). The decoder can evaluate the finite sum even for coordinates never observed in the stream.
+
+\begin{lemma}[Three variance bounds]\label{lem:charges}
+Before any state cap is imposed, \eqref{eq:readout} summed over all pieces is unbiased for \(\ip{x}{v}\). The mean squared error is at most an absolute constant times
+\begin{equation}\label{eq:variance}
+ \min\left\{\frac{\norm{v_A}_2^2}{S^2},\frac{\norm v_\infty^2}{S}\right\}
+ +\min\left\{\frac{\norm{v_A}_2^2}{bR},\frac{\norm v_\infty^2}{b}\right\}
+ +\frac{\norm v_2^2}{bRB}.
+\end{equation}
+Here \(v_A\) denotes restriction to the true support, not to a set known to the encoder.
+\end{lemma}
+\begin{proof}
+Consider successively the ideal estimate on artificial masses, its reservoir estimate using exact identities, and the actual fingerprint estimate. Their successive differences from their preceding targets are mean zero conditionally on the preceding layers. The clock error itself is a sum of martingale differences. Thus the three variance contributions add.
+
+For the clock noise condition on \(H\). An update of coordinate \(i\) contributes \(v_i(A_c-a)/S\) to the error. In each bin bound \(v_i^2\) by its maximum on the true support in that bin (zero for an empty bin), and apply Lemma~\ref{lem:clock}. The sum of these maxima is at most \(\norm{v_A}_2^2\). Alternatively use \(\norm v_\infty^2\) and total scaled input at most \(S\).
+
+For the reservoir noise fix the clock paths. Write \(x'_{Pi}\) for the artificial mass of \(i\) in piece \(P\), and \(x'_i=\sum_P x'_{Pi}\). In a bin \(g\) choose any reference value \(t_g\). Conditional independence and the minimizing property of the mean give
+\[
+ \sum_P W_P^2\Var(v_{I_P}\mid\text{clocks},H)
+ \le \sum_P W_P\sum_i x'_{Pi}(v_i-t_{g(P)})^2
+ \le b^{-1}\sum_i x'_i(v_i-t_{H(i)})^2 .
+\]
+For fixed \(H\), \(\E[x'_i\mid H]=x_i\), by unbiasedness of every clock update. Taking \(t_g=0\) proves the infinity bound. For the other bound let \(d(g)\) be a coordinate of greatest \emph{true} mass in a nonempty bin, and set \(t_g=v_{d(g)}\). This anchor is for analysis only. After replacing \(x'\) by \(x\), expand each nonanchor squared difference using \((a-b)^2\le2(a^2+b^2)\). A nonanchor coordinate's coefficient is \(2x_i\), no more than twice the competing mass in its bin; the anchor's coefficient is twice the sum of nonanchor masses. Every such coefficient is supported on \(A\) and bounded by \(2\sum_{j\ne i} x_j{\bf1}_{H(j)=H(i)}\). Taking expectation over routing bounds each coefficient by \(2/R\).
+
+Finally fix \(H\), the clocks, and the representatives independently of the fine tables. A piece contributes an unbiased estimate with conditional variance
+\[
+ \frac{W_P^2}{B}
+ \sum_{\substack{j\ne I_P\\H(j)=g(P)}}v_j^2 .
+\]
+Indeed the signs cancel all mixed terms, and every other coordinate hits the specified fine bucket with probability \(1/B\). Distinct pieces use independent tables. Bound \(W_P^2\le W_P/b\) and average over the representatives and clocks. For any coordinate \(j\), the expected sum of \(W_P\) in its bin with representative unequal to \(j\), conditional on \(H\), is exactly \(\sum_{i\ne j}x_i{\bf1}_{H(i)=H(j)}\). Averaging over \(H\) bounds that mass by \(1/R\). This last calculation charges the entire query, including coordinates outside \(A\).
+\end{proof}
+
+\subsection{Encoding a hard-capped state}\label{sec:encoding}
+For \(\lambda\ge1\), abort a level when \(U=\sum_g c_g\) would exceed \(\lambda S\). A single symbol suffices for an aborted level. In the ideal uncapped process \(U\) is nondecreasing and its expectation at the terminal time is at most \(S\). Thus the probability of \emph{ever} exceeding this cap up to that time is at most \(1/\lambda\). We first analyze the ideal estimator and then union its error event with cap failures. We do not condition its variance on success of the cap.
+
+Suppose at most \(u_0\le R\) bins can be occupied, and the realized number with positive clock is \(u\). Specify their subset in coarse-bin order, in at most \(O(u_0\log(eR/u_0))\) bits for \(u_0\ge1\); the cumulative binomial count up to \(u_0\) gives this bound including the subset size. Alternatively visit all \(R\) bins in a predetermined order. In each stored bin encode the integer \(j=\floor{c_g}\) by a self-delimiting code for \(j+1\), then encode its offset using \(\ceil{\log_2((j+1)^2)}\) bits. Concavity of the logarithm gives a cost of
+\[
+ O\bigl(u+u\log(1+\lambda S/u)\bigr)
+\]
+for the positive clocks, with zero cost when \(u=0\), or \(O(R+R\log(1+\lambda S/R))\) in the dense encoding. After a bin's clock, the next \(\ceil{b c_g/S}\) labels are its pieces in order. Across positive bins there are at most \(u+\lambda b\) labels, each of \(1+\ceil{\log_2 B}\) bits. Ordinals are implicit; no raw coordinate identity or timestamp is stored. All stated costs apply before every update, not just to the final transcript.
+
+\section{Choosing the scales}\label{sec:upper}
+We prove the upper bound by targeting root-mean-square error \(O_p(1/J)\) for each uncapped linear estimate, and a small constant probability of any cap failure. Scaling \(J\) by a sufficiently large constant gives the desired fixed-query accuracy by Chebyshev's inequality. Such a change does not alter \eqref{eq:rate} by more than constant factors: \(r\) changes by at most a constant factor and the logarithm, always at least one, increases by at most a constant. Integer parameters below may be rounded up; comparisons are up to constants, including at ties.
+
+\subsection{Small dictionaries}
+If \(M\le\min(n,K)\), put one clock at each (possibly sign-split) coordinate, with no reservoirs or fingerprints, and use \(S=J M^{1-\alpha}\). The clock bound gives variance at most \(C\norm v_2^2/S^2\) for the direct sum of the test values times the normalized clocks. For \(p>2\), \(\norm v_2^2\lesssim M^{1-2/p}\) by H\"older; for \(p\le2\), \(\norm v_2^2\lesssim1\). In either case the bound is \(O(J^{-2})\). The cap \(\lambda S\) for a large absolute constant and the dense coding rule give
+\(O(M[1+\log(1+S/M)])=O(M\log(eJ/M^\alpha))\) bits. To encode the scalar \(\mu\) at any dictionary size, run two separate one-bin clocks of scale \(S_0=C/\eps\), for positive and negative mass, and subtract. Their variance is \(O(S_0^{-2})\), and each capped state needs \(O(\log(1/\eps))\) bits.
+
+\subsection{Queries with \texorpdfstring{\(1\le p\le2\)}{1 <= p <= 2}}
+Outside the small-dictionary case let \(b=\min(n,J)\), \(S=J\), \(R=\ceil{J^2/b}\), and \(B=1\). Use the full fixed test \(v\) at this one level. Because \(\norm v_2\le1\) after constant rescaling, \eqref{eq:variance} is \(O(J^{-2})\). If \(n\le J\), at most \(n=b\) coarse bins are occupied; subset encoding, clocks and labels cost respectively \(O(b\log(eR/b))\), \(O(b\log(e+J/b))\), and \(O(b)\) for constant \(\lambda\). If \(n\ge J\), use dense encoding with \(R\asymp b\asymp J\) and \(O(J)\) total bits. This yields the non-scalar term of \eqref{eq:rate}.
+
+\subsection{Head and tail for \texorpdfstring{\(2<p<\infty\)}{2 < p < infinity}}
+It remains to treat \(M\ge b=\min(n,K)\). Put \(f=J/b^\alpha\ge1\). Our two relevant cases can use the same parameter choices:
+\[
+ S=bf,\qquad R=\ceil{bf^2},\qquad T=\ceil{bf^p},\qquad B=\ceil{T/R}.
+\]
+Use these four parameters (and piece cap \(1/b\)) for the \(T\) largest entries of \(|v|\), padding the test with zeros if needed. Ties are broken by coordinate index. Only the decoder performs this ranking. If \(b=n\), the true support intersects this head in at most \(b\) indices. If \(b=K\), one has \(f=1\) and the head itself has \(O(b)\) indices. In either case
+\(\norm{v_{A,\mathrm{head}}}_2^2\lesssim b^{1-2/p}\), whereas \(\norm{v_{\mathrm{head}}}_2^2\le T^{1-2/p}\) after normalization. Hence the three terms in \eqref{eq:variance} are bounded by constants times
+\[
+ \frac{b^{1-2/p}}{(bf)^2},\qquad
+ \frac{b^{1-2/p}}{b^2 f^2},\qquad
+ \frac{T^{-2/p}}{b},
+\]
+each \(O_p(J^{-2})\). The first two bounds use only the true support; this substitution would be invalid in the third.
+
+For the head take a constant \(\lambda\). If \(b=n\), sparse bin IDs take \(O(b\log(eR/b))\) bits, its clocks take \(O(b[1+\log(1+S/b)])\) bits, and the \(O(b)\) labels take \(O(b[1+\log B])\) bits. Since \(S/b=f\), \(R/b\asymp f^2\), and \(T/b\asymp f^p\), all three costs are \(O_p(b\log(e f))\). If \(b=K\), use dense encoding instead; \(S,R,T\asymp b\), and the cost is \(O(b)\). These estimates agree even at the crossover \(n\asymp K\).
+
+For \(\ell=1,\ldots,\floor{p\log_2 b}\), set \(t_\ell=2^\ell T\) and use independent levels with
+\[
+  s_\ell=\ceil{b\,2^{-\ell/p}},\qquad
+  S_\ell=b_\ell=R_\ell=s_\ell,\qquad B_\ell=\ceil{t_\ell/s_\ell}.
+\]
+Use level \(\ell\) only on ranks \((t_\ell/2,t_\ell]\). There \(\norm v_\infty\le(t_\ell/2)^{-1/p}\) and \(\norm v_2^2\lesssim_p t_\ell^{1-2/p}\), both for the restricted vector. The infinity estimates for the clock and reservoir, and the full-test estimate for the fingerprint, bound the variance by
+\[
+ C_p t_\ell^{-2/p}/s_\ell
+ \ \lesssim_p\ (T^{-2/p}/b)\,2^{-\ell/p}.
+\]
+The sum of the standard deviations is \(O_p(J^{-1})\). The largest omitted entry is at most \(C_p T^{-1/p}/b\) (also when the tail schedule is empty); total omitted bias is no greater, since \(\norm x_1\le1\). This is \(O_p(J^{-1})\) as \(T^{-2/p}/b\lesssim J^{-2}\).
+
+Take \(\lambda_\ell=C(\ell+1)^2\). The sum of all cap failure probabilities is small for large \(C\). On retained levels \(s_\ell\le 2b\,2^{-\ell/p}\) and \(\log(2+B_\ell)\lesssim_p\ell+1+\log f\). Dense encoding and the label count give a total of at most
+\[
+ C_p b\sum_{\ell\ge1}2^{-\ell/p}(\ell+1)^2
+                  (\ell+1+\log f)=O_p(b\log(e f))
+\]
+bits. Adding the head, scalar and denominator gives the asserted rate.
+
+\section{Lower bounds from fixed queries}\label{sec:lower}
+It is enough to consider an offline message of bounded length. Constant streams have \(F(0)=z\) for any \(z\in[-1,1]\), so packing scalar outputs separated by more than \(2\eps\) gives \(\Omega(L)\) bits. For randomized encoders, fix all coins averaging over the finite packing; a constant fraction of the inputs must be correct, and such inputs need distinct states. If \(r\) is bounded, the other term in \eqref{eq:rate} is already \(O(L)\) because \(J\le1/\eps\); this handles, in particular, \(n=1\) and \(M=1\).
+
+For the remaining cases take an even \(d\) within constant factors of \(r\), using a sufficiently small constant factor. We may assume \(M\ge d\), \(n\ge2d\), and \(J/d^\alpha\) exceeds a sufficiently large constant. With \(h=\floor{n/(2d)}\), use \(h\) copies of each of \(e_1,\ldots,e_d\), so \(1/(4d)\le w=h/n\le1/(2d)\). Fill unused positions with zero keys and zero values. Each pair \(e_{2j-1},e_{2j}\) receives values \(a_j,-a_j\), where \(a\in[-1,1]^{d/2}\). The scalar mean vanishes and all these streams have identical key frequencies. Any fixed order for them suffices.
+
+\paragraph{Singleton tests for \(p\le2\).}
+For \(q=e_{2j-1}\), the answer equals
+\[
+ \frac{w(e^\tau-1)}{1+w(e^\tau-1)}\,a_j .
+\]
+The multiplier is bounded below by an absolute constant times \(\tau/d\).
+Use an alphabet of \(Q\asymp J/d\) equally spaced values with spacing at
+least \(C d/J\), so different symbols yield answers more than \(4\eps\)
+apart. A greedy quarter-Hamming-distance code of length \(m=d/2\), as
+constructed below, has at least \(Q^{m}/(2^m Q^{\lfloor m/4\rfloor})\)
+words. Distinct codewords are separated by more than \(4\eps\) on at least
+a quarter of the singleton tests. The common finite-query packing argument
+below then gives \(\Omega(d\log Q)\) bits. This is the non-scalar lower
+bound for \(\alpha=1\).
+
+\paragraph{Distributed tests for \(p>2\).}
+Now take \(q_{2j-1}=d^{-1/p}\xi_j\), \(q_{2j}=-d^{-1/p}\xi_j\), zero elsewhere, with independent fair signs \(\xi_j\). Every test is legal. The normalized denominator
+\[
+ D=1+dw\bigl(\cosh(\tau d^{-1/p})-1\bigr)
+\]
+is independent of both \(a\) and the signs. Thus for any \(a,a'\)
+\[
+ F_a(q)-F_{a'}(q)
+ =\frac{2w\sinh(\tau d^{-1/p})}{D}
+     \sum_{j=1}^{d/2}(a_j-a_j')\xi_j .
+\]
+The positive prefactor is bounded below by \(c\tau d^{-1-1/p}\). For a Rademacher sum with coefficient vector \(z\), its second moment is \(\norm z_2^2\) and fourth moment is at most \(3\norm z_2^4\). Applying Paley--Zygmund to its square shows that \(|\sum_jz_j\xi_j|\ge\norm z_2/\sqrt2\) with probability at least \(1/12\), for \(z\ne0\).
+
+Choose \(Q\asymp J/d^\alpha\) equally spaced values in \([-1,1]\), at mutual spacing at least \(C d^\alpha/J\), increasing the lower threshold on \(J/d^\alpha\) as necessary. A greedy code of relative Hamming distance at least \(1/4\) in this alphabet, of length \(m=d/2\), has cardinality at least \(Q^{3m/4}/2^m\): a deleted radius-\(\floor{m/4}\) ball has size at most \(2^m Q^{m/4}\). Distinct codewords then have Euclidean distance at least \(cC d^{1/2+\alpha}/J=cC d^{1+1/p}/J\). For large \(C\), every pair of codeword streams has answers more than \(4\eps\) apart on at least a \(1/12\) fraction of the \emph{same} tests.
+
+\paragraph{Common finite-query packing.}
+Use 128 independent copies of the candidate pointwise scheme. On a fixed
+input--query pair let \(X\) count their errors exceeding \(\eps\).
+Then \(\mathbb E 2^X\le(4/3)^{128}\), and
+\(\Pr(X\ge64)\le (4/3)^{128}/2^{64}<1/192\).
+Select a center of any strict-majority cluster of predictions of radius
+\(\eps\), using a fixed default if none exists. When the true answer has
+a strict majority, the clusters intersect and the center lies within
+\(2\eps\) of the truth. Thus amplified error exceeding \(2\eps\) occurs
+with probability at most \(1/192\). For an arbitrary measurable seed,
+only finitely many codeword--test accuracy flags and retained states are
+needed; assign the corresponding finite table its probability and select a representative seed in every nonempty fiber. This finite replacement preserves each pointwise success probability.
+
+Fix the random tapes with average error over uniform codewords and tests
+at most \(1/192\). At least half the codewords have bad-query mass at most
+\(1/64\). Two such words with the same amplified state would have the
+same decoded answers, so their true answers could differ by more than
+\(4\eps\) on at most \(1/32\) of the tests, contrary to \(1/12\).
+The amplified state has at most \(2^{128b}\) values if the original state
+has \(b\) bits. Consequently in either test case
+\[
+ Q^m\le 2\cdot2^{128b}\,2^m Q^{\lfloor m/4\rfloor}.
+\]
+This gives \(\Omega(d\log(J/d^\alpha))\) bits for sufficiently large
+\(J/d^\alpha\). Since \(d\) is a sufficiently small constant multiple
+of \(r\), the bound is \(\Omega_p(r\log(eJ/r^\alpha))\).
+Combining with scalar packing completes Theorem~\ref{thm:main}.
+
+\section{What changes without advance knowledge of the length?}\label{sec:clock}
+We distinguish a public time index from a strictly time-homogeneous transition. The first gives a single algorithm for arbitrarily many possible output times, with a marginal guarantee at each fixed time. It gives no shared success event over all prefixes. We first give the saturated construction used in the full finite-size extension of Appendix~\ref{app:finiteclock}.
+
+\begin{theorem}[Free public clock]\label{thm:time}
+Fix the public dictionary and the parameters of Theorem~\ref{thm:main} other than \(n\). Suppose both updates and readout can use the absolute current time \(t\) at no retained cost. There is a horizon-independent algorithm with \(O_p(L+K)\) peak retained bits that achieves additive error \(\eps\) with probability at least \(2/3\) at every fixed time and fixed query. For \(t,M\ge K\) this order is necessary. No guarantee is asserted for random stopping times tied to the sketch.
+\end{theorem}
+\begin{proof}
+First consider nonnegative linear masses. Divide positive integer times into epochs \(E_h=[2^h,2^{h+1})\). Normalize updates during epoch \(h\) by \(2^h\), including while it is still incomplete. Its total mass is at most one. For requested linear precision \(\delta=c/J\), set \(\delta_j=\delta\,2^{j/2}\) for \(0\le j\le j_*=\floor{2\log_2(1/\delta)}\). At the start of each epoch prepare one linear sketch for every such \(j\). Use the saturated parameter choice at precision \(\delta_j\), regardless of the epoch length: for \(p>2\) use the head and dyadic tail with \(b\asymp_p\delta_j^{-1/\alpha}\), \(f=1\); for \(p\le2\) use one scale \(S,R,b\asymp\delta_j^{-1}\), \(B=1\). These saturated upper bounds use no lower bound on input support or on dictionary size: in the \(p>2\) head proof the query's head length supplies the needed restriction. The uncapped sketches have linear root-mean-square error \(O_p(\delta_j)\), including any deterministic tail omission, for any partial or complete epoch. For each version \(j\), multiply its level caps by \(C(j+1)^2\) to make its entire probability of abort at most \(c_0/(j+1)^2\) for a sufficiently small \(c_0\).
+
+At current time \(t\in E_H\), keep in epoch \(h\) only the versions with index at least its age \(H-h\). Drop the epoch entirely once that age exceeds \(j_*\). A completion or deletion needs no stored absolute time: the positions of these versions are determined by the publicly supplied \(t\). At most \(j+1\) active epochs retain each version \(j\); the state contains an abort flag for that version alone. The cap inflation changes its cost by at most \(O((j+1)^2)\). Consequently total linear state is bounded by
+\[
+ C_p\sum_{j=0}^{j_*}(j+1)^3\delta_j^{-1/\alpha}
+ \ \lesssim_p\ \delta^{-1/\alpha}.
+\]
+The constants also cover the last versions where \(\delta_j\) is of order one. Public tables can be indexed independently by epoch and version.
+
+At \(t\) select version \(j=H-h\) of each active epoch and multiply its answer by \(2^h/t\le2^{-j}\). This reconstructs the normalization by \(t\). The uncapped combined root-mean-square error is \(O_p(\sum_j2^{-j}\delta_j)=O_p(\delta)\) by the triangle inequality in \(L^2\). The omitted epochs contribute at most \(O(2^{-j_*})=O(\delta^2)\). Only the selected versions matter: their abort probabilities sum to a small constant. In particular a failure long ago is not made permanent. Choosing \(c\) small and using Chebyshev gives the linear guarantee.
+
+For the scalar mean maintain a grid in \([-1,1]\), including both endpoints, of mesh at most \(h_0=c'\eps^2\). At time \(t\), stochastically round \((1-1/t)\widehat\mu_{t-1}+z_t/t\) to this grid. The target moves by at most \(2/t\) from a grid point, so its conditional rounding variance is at most \(2h_0/t\). At terminal time \(t\) the rounding error from step \(i\) has coefficient \(i/t\); the variance of the accumulated martingale differences is therefore at most \(2h_0t^{-2}\sum_{i=1}^t i=O(h_0)\). An arbitrary initial grid point is harmless at \(t=1\). This bounded scalar state takes \(O(L)\) bits. Apply Section~\ref{sec:reduction}; the lower bound follows by fixing \(t\) and using the offline part of Theorem~\ref{thm:main}.
+\end{proof}
+
+\begin{proposition}[No clock and homogeneous updates]\label{prop:noclock}
+No single finite-state time-homogeneous stochastic machine, even with a fixed public random seed and fresh independent transition randomness, can estimate the empirical mean of every binary stream at every fixed terminal length to error \(\eps<1/4\) with probability \(2/3\). This remains true when only the decoder is told the final length.
+\end{proposition}
+\begin{proof}
+Condition on the public seed. Write \(P_0,P_1\) for the two transition matrices, of order at most \(s\), padding states if necessary. On the subsequence of \(N\) divisible by \(s!\), the powers \(P_i^N\) converge, and \(P_i^{3N}\) have the same limit: each closed irreducible class has period at most \(s\), and transient mass has vanishing probability of remaining transient. More explicitly, the \(s!\)-step chain has aperiodic closed classes and a transient block of spectral radius less than one, so its powers converge. It follows, using stochastic contraction, that the terminal distributions on \(0^N1^{3N}\) and \(0^{3N}1^N\) approach each other in total variation. Dominated convergence yields the same claim when the public seed is included in the observations. Both lengths are \(4N\), but the means are \(3/4\) and \(1/4\); a decoder successful for both would distinguish them with total variation advantage at least \(1/3\), a contradiction.
+\end{proof}
+This proposition concerns the empirical mean of an arbitrary ordered stream, not parameter estimation from independent Bernoulli samples. Since \(F(0)\) is precisely the empirical mean, it applies to attention. Time-indexed random tape access or a transition family hardwired to \(n\) is not a homogeneous machine in the sense of the proposition.
+
+\section{Discussion}
+The lower bounds identify what the stream must retain: independently chosen amplitudes are visible either individually, or through their aggregate fluctuations under a spread-out query. The matching upper bound avoids reconstructing all of them at once. In particular, only fingerprint errors on unobserved coordinates charge the full query norm. If those errors were charged to the true support one would obtain an unjustified saving; if every error were charged to the full query, the short-stream bound would be lost.
+
+The free-clock bounds still require a fixed time independent of the sketch. A single simultaneous guarantee over prefixes, or over all queries, is a different approximation problem. Charging transient bit-level workspace, public-table implementation, or query time would likewise require an explicit computational model and new bounds.
+
+
+\appendix
+\section{The finite-size rate with a free time index}\label{app:finiteclock}
+We strengthen Theorem~\ref{thm:time} from its saturated statement to a bound at each individual time. The distinction between an unconditional mean-square estimate and the loss from resetting a capped state is important here.
+
+\begin{theorem}[Pointwise finite size, no advance horizon]\label{thm:alltime}
+Under the free-clock assumptions of Theorem~\ref{thm:time}, one horizon-independent algorithm has, after every prefix \(t\ge1\), worst-case retained state at most
+\[
+ C_p\bigl(L+r_t\log(eJ/r_t^\alpha)\bigr),\qquad r_t=\min\{t,M,K\}.
+\]
+For every fixed input stream, deterministic output time and query independent of the coins, its error is at most \(\eps\) with probability at least \(2/3\). The rate is optimal at every such time, even among offline terminal encoders.
+\end{theorem}
+\begin{proof}
+Use the scalar running mean in Theorem~\ref{thm:time}. For the signed and unsigned linear forms again work with nonnegative updates on an alphabet of size \(m\le2M\), and let \(\norm v_p\lesssim1\). Let \(N_h=2^h\), \(E_h=[N_h,2N_h)\). Each raw mass in epoch \(h\) is divided by \(N_h\), not by the unknown final time. At \(t\in E_H\) the multiplier \(N_h/t\) restores the desired normalization.
+
+\paragraph{Small dictionary, \(M\le K\).}
+Put \(\theta=1-\alpha\) and \(S=\ceil{C J M^\theta}\), where \(C\) is a sufficiently large constant. Then \(S\ge m\) after increasing \(C\), and \(S\lesssim_p K\). Maintain one adaptive-grid clock \(c_i\) per presently occupied coordinate. At the start of a new epoch independently round each \(c_i/2\) to adjacent grid points, unbiasedly. A zero coordinate remains zero. Within epoch \(h\), add \(S w/N_h\) at coordinate \(i\) for each raw incoming mass \(w\). If the sum of clock values would exceed \(\Lambda S\), for fixed \(\Lambda\ge8\), reset \emph{all} clocks to zero and ignore the rest of this epoch. Resume from zero in the next epoch. This is a local reset, not permanent failure.
+
+Fix a complete epoch or its prefix through the specified readout time. Let \(C_{h-1}\) be the vector at the end of the preceding epoch (zero at initialization), \(X_h\) the vector of exact scaled contributions \(S w/N_h\) through this endpoint, and \(Z_h\) the sum of actual centered rounding innovations, including halving and the update triggering a reset, if any. Conditional on the entering state these innovations are orthogonal martingale differences. Lemma~\ref{lem:clock} applies to a monotone within-epoch clock even from a nonzero grid point. Ignoring all rounding after a predictable decision to stop attempting updates can only remove nonnegative predictable variance terms in the coupled uncapped process. Halving adds conditional variance at most \(1/4\) per coordinate. Consequently
+\[
+ \E[Z_h\mid\mathrm{past}]=0,\qquad
+ \E[\ip v{Z_h}^2\mid\mathrm{past}]\le C_1\norm v_2^2,\qquad
+ \E[\ip{\mathbf1}{Z_h}^2\mid\mathrm{past}]\le C_1m .
+\]
+For the last two inequalities one can first condition on the halved starting vector for the subsequent monotone updates.
+
+We bound the loss incurred on a reset, rather than conditioning on its never occurring. The old sum is at most \(\Lambda S\); after halving and rounding it is deterministically at most \(\Lambda S/2+m\le\Lambda S\). Its unrounded half plus the incoming true mass in this epoch is at most \((\Lambda/2+1)S\). Therefore a cap hit requires a centered total clock innovation of at least \((\Lambda/2-1)S\) at some prefix, including the halving innovation in this comparison. The martingale maximal inequality and the preceding total-variance bound for the ideal within-epoch path give
+\[
+ \Prb(\text{hit in this epoch}\mid\mathrm{past})\le C_2m/(\Lambda^2S^2).
+\]
+On a hit, let \(D_h\) be the vector that would have been present on the crossing update just before clearing, \emph{plus the exact scaled input mass skipped from the next token through the endpoint}; otherwise \(D_h=0\). Then \(D_h\ge0\) componentwise,
+\[
+ C_h=C_{h-1}/2+X_h+Z_h-D_h,\qquad
+ \norm{D_h}_1\le(\Lambda+3)S,\qquad
+ \E[\norm{D_h}_1\mid\mathrm{past}]\le C_3m/(\Lambda S).
+\]
+Indeed a crossing update increases clock sum by at most \(S+1\), and the total remaining exact mass is at most \(S\). The identity accounts explicitly for both the removed state and the missing future updates.
+
+Read out \(N_H\ip v{C_H}/(St)\). Iterating the identity gives the correct weight \(1/t\) for every raw token in the \(X_h\) terms. The discounted \(Z_h\) terms have root-mean-square contribution at most \(C_4\norm v_2/S\) by summing a geometric series, even without exploiting orthogonality across epochs. The expected absolute reset loss is at most \(C_5\norm v_\infty m/(\Lambda S^2)\) by the same geometric discount. Now \(\norm v_2\lesssim_p M^\theta\) and
+\[
+ \frac{M}{S^2}\le C^{-2}\frac{M^{2\alpha-1}}{J^2}
+ \le C^{-2}K^{-1}\le C^{-2}J^{-1}.
+\]
+Chebyshev's inequality for the first term and Markov's for the second prove the required \(O(J^{-1})\) fixed-test accuracy with any prescribed small constant failure probability after choosing \(C\). This argument handles arbitrarily many earlier resets.
+
+The active nonzero subset has size \(u\le a=\min(t,m)\), total clock sum at most \(\Lambda S\), and is coded in sorted index order. The number of states is bounded using \(O(a\log(em/a))\) bits for the subset and \(O(a[1+\log(1+\Lambda S/a)])\) bits for its clocks, including zero and aborted states. For \(t<M\) this is \(O_p(t\log(eK/t))=O_p(t\log(eJ/t^\alpha))\), since both \(M,S=O_p(K)\). For \(t\ge M\), use the dense clock bound \(O_p(M\log(e+S/M))=O_p(M\log(eJ/M^\alpha))\). The state is sparse from the start; it does not allocate an \(M\)-entry array on a short prefix.
+
+\paragraph{Large dictionary, \(M>K\).}
+For startup epochs of length \(N_h<K\), keep one short-stream summary per epoch, at linear precision \(c/J\), independent of its future age. Finished startup summaries may be retained forever. For an incomplete startup epoch the fixed-horizon error proof applies by appending zero mass to reach its nominal length. By Section~\ref{sec:upper}, writing \(b_0=\min(t,K)\), their peak costs sum to at most a constant times
+\[
+ \sum_{2^h\le t,\, 2^h<K} 2^h\log(eK/2^h)
+   =O\bigl(b_0\log(eK/b_0)\bigr).
+\]
+The last estimate uses convergence of both \(\sum_{j\ge0}2^{-j}\) and \(\sum_{j\ge0}j2^{-j}\). Once the startup epochs are complete, the total remains \(O(K)\).
+
+A separate probability argument is needed: a fixed failure budget per startup epoch cannot be summed uniformly over all of them. The head clock scale \(S_h\) of a startup summary is at least \(N_h\), including the single-level \(p\le2\) choice. A step overshoots its exact increment by at most one. Thus the head's total scaled mass is at most \(S_h+N_h\le2S_h\) deterministically; this cap requires no failure allowance. When \(p>2\), for each tail level \(\ell\le\floor{p\log_2 N_h}\), its \(s=\ceil{N_h2^{-\ell/p}}\) clocks have total expectation at most \(s\) and total variance \(O(s)\) by Lemma~\ref{lem:clock} and orthogonality, conditional on the coarse routing. The total conditional expectation is the fixed true total scaled mass, so the unconditional bound is identical. Since the total is nondecreasing, its probability of crossing \(\Lambda(\ell+1)^2s\) in the epoch is at most \(C_6/(\Lambda^2(\ell+1)^4s)\) by Chebyshev. For each fixed \(\ell\),
+\[
+ \sum_{h\ge\ceil{\ell/p}}\frac{1}{\ceil{2^{h-\ell/p}}}\le2 .
+\]
+Therefore all startup tail caps together fail with probability \(O(\Lambda^{-2})\), without increasing their asymptotic state costs. When \(p\le2\) no tail cap is needed. The root-mean-square errors for the \emph{ideal} startup estimates combine to \(O_p(c/J)\) since \(\sum_{h\le H} N_h/t\le2\). Couple the actual startup collection to this ideal one up to the cap event.
+
+For epochs of length at least \(K\), use the age-version construction in Theorem~\ref{thm:time}, starting at the first such epoch; do not feed startup tokens into it a second time. Before any large epoch exists these versions occupy no state. Afterwards they occupy \(O_p(K)\) bits, and their weighted uncapped error, omission bias and cap probability obey the same bounds as in that theorem; deleting the unavailable earlier terms from its geometric estimates only improves the bounds. Add the startup and later estimates with their true weights, then apply Section~\ref{sec:reduction} and the scalar running-mean estimate. This proves the upper bound at each fixed \(t\). For the lower bound, specialize any such procedure to time \(t\): its state there is already a valid offline terminal message for a stream of that length. Apply Theorem~\ref{thm:main}.
+\end{proof}
+
+\section*{AI use and review status}
+Generative AI was used in the research and preparation of this preprint,
+including work on the mathematical arguments and their exposition.
+The present version was prepared with AI assistance from the author's
+research materials. No external peer review or end-to-end formal
+verification of this manuscript is claimed.
+\begin{thebibliography}{9}
+\bibitem{abf}
+A.~Andoni, J.~B{\l}asiok, and A.~Filtser.
+Communication complexity of inner product in symmetric normed spaces.
+In \emph{ITCS}, LIPIcs 251, 4:1--4:22, 2023.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2023.4}{doi:10.4230/LIPIcs.ITCS.2023.4}.
+\bibitem{ccf}
+M.~Charikar, K.~Chen, and M.~Farach-Colton.
+Finding frequent items in data streams.
+\emph{Theoretical Computer Science}, 312:3--15, 2004.
+\href{https://doi.org/10.1016/S0304-3975(03)00400-6}{doi:10.1016/S0304-3975(03)00400-6}.
+\bibitem{chen}
+J.~Y.~Chen, Y.~Feng, P.~Indyk, M.~Kapralov, E.~Kochetkova, and B.~Prokhorov.
+Towards tight bounds for streaming attention.
+\href{https://arxiv.org/abs/2606.07205v1}{arXiv:2606.07205v1}, 2026.
+\bibitem{heyu}
+J.~He and D.~Yu.
+Finite-horizon observability and streaming complexity of softmax attention.
+\href{https://arxiv.org/abs/2612.10650v1}{arXiv:2612.10650v1}, 2026.
+\bibitem{balance}
+E.~Kochetkova, K.~J.~Sheth, I.~Han, A.~Zandieh, and M.~Kapralov.
+Streaming attention approximation via discrepancy theory.
+\emph{Advances in Neural Information Processing Systems}, 38, 2025.
+\href{https://proceedings.nips.cc/paper_files/paper/2025/hash/1de510838faddd72f79a7a0e9c564f0c-Abstract-Conference.html}{Conference proceedings}.
+\bibitem{morris}
+R.~Morris. Counting large numbers of events in small registers.
+\emph{Communications of the ACM}, 21:840--842, 1978.
+\href{https://doi.org/10.1145/359619.359627}{doi:10.1145/359619.359627}.
+\bibitem{vitter}
+J.~S.~Vitter. Random sampling with a reservoir.
+\emph{ACM Transactions on Mathematical Software}, 11:37--57, 1985.
+\href{https://doi.org/10.1145/3147.3165}{doi:10.1145/3147.3165}.
+\end{thebibliography}
+\end{document}
