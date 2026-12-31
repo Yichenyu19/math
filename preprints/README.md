@@ -4,12 +4,16 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**495 preprints / 495 篇预印本** · **495 Zenodo DOI links / 495 条 Zenodo DOI 链接** (2026-12-31).
+**497 preprints / 497 篇预印本** · **497 Zenodo DOI links / 497 条 Zenodo DOI 链接** (2026-12-31).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
 | AMCRA-P2 | An l1 dichotomy for projective Banach lattices | [10.5281/zenodo.25778116](https://doi.org/10.5281/zenodo.25778116) | [Paper and sources](2026-12-29/AMCRA-P2/README.md) |
+| BEH5 | Individual Betti bounds for cyclic quotients in height five | [10.5281/zenodo.25825976](https://doi.org/10.5281/zenodo.25825976) | [Paper and sources](2026-12-31/BEH5/README.md) |
+| BUSERALLP | Sharp reverse Cheeger inequalities for log-concave probabilities and higher Neumann p-variational levels | [10.5281/zenodo.25825990](https://doi.org/10.5281/zenodo.25825990) | [Paper and sources](2026-12-31/BUSERALLP/README.md) |
+| BVSTAB | From sharp Petty projection stability to affine Sobolev stability on BV | [10.5281/zenodo.25827107](https://doi.org/10.5281/zenodo.25827107) | [Paper and sources](2026-12-31/BVSTAB/README.md) |
 | FP-Q5.5 | Failure of affine log-concavity for the first nonzero Neumann eigenvalue | [10.5281/zenodo.25739729](https://doi.org/10.5281/zenodo.25739729) | [Paper and sources](2026-12-29/FP-Q5.5/README.md) |
+| GAUSS1801 | A sharp five-exponent window for Gauss's transformation of indefinite binary quadratic forms | [10.5281/zenodo.25826663](https://doi.org/10.5281/zenodo.25826663) | [Paper and sources](2026-12-31/GAUSS1801/README.md) |
 | J0001 | Invariant pure states of amenable Bernoulli quantum shifts: sparse sentinels, local purification, and a prime-algebra criterion | [10.5281/zenodo.25742313](https://doi.org/10.5281/zenodo.25742313) | [Paper and sources](2026-12-29/J0001/README.md) |
 | J0002 | Nonergodic consistent flows with stationary Galton–Watson law | [10.5281/zenodo.25744711](https://doi.org/10.5281/zenodo.25744711) | [Paper and sources](2026-12-29/J0002/README.md) |
 | J0003 | Amenability of compact gauge groups in the uniform topology in covering dimension two | [10.5281/zenodo.25742323](https://doi.org/10.5281/zenodo.25742323) | [Paper and sources](2026-12-29/J0003/README.md) |
@@ -407,11 +411,17 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0702 | A counterexample to Lassak's centered capability conjecture | [10.5281/zenodo.25742072](https://doi.org/10.5281/zenodo.25742072) | [Paper and sources](2026-12-29/J0702/README.md) |
 | J0704 | Failure of concavity of the second Robin eigenvalue on a convex polytope | [10.5281/zenodo.25740563](https://doi.org/10.5281/zenodo.25740563) | [Paper and sources](2026-12-29/J0704/README.md) |
 | J0705 | Existence of first magnetic Dirichlet shape optimizers for every constant field | [10.5281/zenodo.25795397](https://doi.org/10.5281/zenodo.25795397) | [Paper and sources](2026-12-30/J0705/README.md) |
+| J0706 | The first two Robin eigenvalues at weak positive coupling: a uniform ball comparison | [10.5281/zenodo.25826004](https://doi.org/10.5281/zenodo.25826004) | [Paper and sources](2026-12-31/J0706/README.md) |
+| J0710 | Nonspectrahedral hyperbolicity cones of degree nine | [10.5281/zenodo.25826040](https://doi.org/10.5281/zenodo.25826040) | [Paper and sources](2026-12-31/J0710/README.md) |
 | J0711 | Strong solutions for one-dimensional coarsening by protected gap blocks | [10.5281/zenodo.25741526](https://doi.org/10.5281/zenodo.25741526) | [Paper and sources](2026-12-29/J0711/README.md) |
+| J0712 | Prescribed matrix thresholds and tensor products for the Behrens radical | [10.5281/zenodo.25823729](https://doi.org/10.5281/zenodo.25823729) | [Paper and sources](2026-12-31/J0712/README.md) |
+| J0714 | Continuity points of Euclidean magnitude on compact convex sets | [10.5281/zenodo.25823772](https://doi.org/10.5281/zenodo.25823772) | [Paper and sources](2026-12-31/J0714/README.md) |
 | J0722 | A singular-set counterexample to Lin's quadratic frequency bound from nodal counterexamples | [10.5281/zenodo.25795964](https://doi.org/10.5281/zenodo.25795964) | [Paper and sources](2026-12-30/J0722/README.md) |
 | J0727 | A robust logarithmic lower bound for sparse trigonometric polynomials with complex coefficients | [10.5281/zenodo.25742348](https://doi.org/10.5281/zenodo.25742348) | [Paper and sources](2026-12-29/J0727/README.md) |
 | J0738 | Almost-sure quasilocality of stationary determinantal processes on the integer lattice | [10.5281/zenodo.25741711](https://doi.org/10.5281/zenodo.25741711) | [Paper and sources](2026-12-29/J0738/README.md) |
+| J0748 | Local Mahler minimizers among zonoids and segment-summand rigidity | [10.5281/zenodo.25826051](https://doi.org/10.5281/zenodo.25826051) | [Paper and sources](2026-12-31/J0748/README.md) |
 | J0751 | Noncongruent smooth convex bodies with identical offset-distance data and common-flat signed-distance fields | [10.5281/zenodo.25743758](https://doi.org/10.5281/zenodo.25743758) | [Paper and sources](2026-12-29/J0751/README.md) |
+| J0755 | A strict hierarchy of matrix nilness over countable fields | [10.5281/zenodo.25826032](https://doi.org/10.5281/zenodo.25826032) | [Paper and sources](2026-12-31/J0755/README.md) |
 | J0775 | Explicit finite-moment counterexamples for random simplices in symmetric bodies | [10.5281/zenodo.25743785](https://doi.org/10.5281/zenodo.25743785) | [Paper and sources](2026-12-29/J0775/README.md) |
 | J0776 | Equality cases for the first variation of magnitude of convex bodies | [10.5281/zenodo.25742693](https://doi.org/10.5281/zenodo.25742693) | [Paper and sources](2026-12-29/J0776/README.md) |
 | J0780 | A smaller volume cocycle and a lower bound for simplicial volume in three hyperbolic-plane factors | [10.5281/zenodo.25739617](https://doi.org/10.5281/zenodo.25739617) | [Paper and sources](2026-12-29/J0780/README.md) |
@@ -419,8 +429,10 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0824 | Simple closed quasigeodesics through at most one vertex on convex polyhedra | [10.5281/zenodo.25742662](https://doi.org/10.5281/zenodo.25742662) | [Paper and sources](2026-12-29/J0824/README.md) |
 | J0830 | Counterexamples to the annular curvature principle and the exact planar p-capacitary range | [10.5281/zenodo.25741584](https://doi.org/10.5281/zenodo.25741584) | [Paper and sources](2026-12-29/J0830/README.md) |
 | J0832 | Euclidean three-dimensional orthoschemes of zero Dehn invariant | [10.5281/zenodo.25744583](https://doi.org/10.5281/zenodo.25744583) | [Paper and sources](2026-12-29/J0832/README.md) |
+| J0842 | A C^1 extension of the circle-function homotopy calculation of Pardon | [10.5281/zenodo.25826063](https://doi.org/10.5281/zenodo.25826063) | [Paper and sources](2026-12-31/J0842/README.md) |
 | J0868 | Failure of outer-domain monotonicity for the mixed Dirichlet-Neumann ground state in convex domains | [10.5281/zenodo.25742410](https://doi.org/10.5281/zenodo.25742410) | [Paper and sources](2026-12-29/J0868/README.md) |
 | J0900 | Reptile counts of orthogonal boxes and rational-coordinate polygons | [10.5281/zenodo.25741303](https://doi.org/10.5281/zenodo.25741303) | [Paper and sources](2026-12-29/J0900/README.md) |
+| J0905B | An exponentially small Robin fundamental gap on a fixed ball with a uniformly convex quadratic potential | [10.5281/zenodo.25826000](https://doi.org/10.5281/zenodo.25826000) | [Paper and sources](2026-12-31/J0905B/README.md) |
 | J0925 | The perimeter of ordinary hyperbolic reduced polygons at small and large thickness | [10.5281/zenodo.25742700](https://doi.org/10.5281/zenodo.25742700) | [Paper and sources](2026-12-29/J0925/README.md) |
 | J0935 | Smooth three-dimensional norm spheres of girth greater than 2π | [10.5281/zenodo.25742778](https://doi.org/10.5281/zenodo.25742778) | [Paper and sources](2026-12-29/J0935/README.md) |
 | J0937 | Generic failure of positive Crofton measures for Busemann hypersurface area | [10.5281/zenodo.25744450](https://doi.org/10.5281/zenodo.25744450) | [Paper and sources](2026-12-29/J0937/README.md) |
@@ -473,33 +485,23 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J1993 | A projective counterexample to the two-body flat-shadow conjecture of Zawalski | [10.5281/zenodo.25738654](https://doi.org/10.5281/zenodo.25738654) | [Paper and sources](2026-12-29/J1993/README.md) |
 | J2034 | Neves's singular tori and the literal Thomas–Yau volume condition | [10.5281/zenodo.25796074](https://doi.org/10.5281/zenodo.25796074) | [Paper and sources](2026-12-30/J2034/README.md) |
 | J2145 | A counterexample to Salkowski's reciprocal equal-arc chord rigidity | [10.5281/zenodo.25738089](https://doi.org/10.5281/zenodo.25738089) | [Paper and sources](2026-12-29/J2145/README.md) |
-| MFX543 | Constant width and constant codimension-two brightness without regularity assumptions | [10.5281/zenodo.25821905](https://doi.org/10.5281/zenodo.25821905) | [Paper and sources](2026-12-31/MFX543/README.md) |
-| MFX573 | Convex bodies of constant two- and three-dimensional brightness in four dimensions | [10.5281/zenodo.25821908](https://doi.org/10.5281/zenodo.25821908) | [Paper and sources](2026-12-31/MFX573/README.md) |
-| MFX624 | An affine quermassintegral comparison between order one and codimension two | [10.5281/zenodo.25821914](https://doi.org/10.5281/zenodo.25821914) | [Paper and sources](2026-12-31/MFX624/README.md) |
-| MFX617FULL | The sharp dimension threshold for Lutwak's first affine quermassintegral comparison | [10.5281/zenodo.25822336](https://doi.org/10.5281/zenodo.25822336) | [Paper and sources](2026-12-31/MFX617FULL/README.md) |
-| MFX564 | The centrally symmetric Grünbaum equipartition problem in dimension five | [10.5281/zenodo.25823449](https://doi.org/10.5281/zenodo.25823449) | [Paper and sources](2026-12-31/MFX564/README.md) |
-| J0712 | Prescribed matrix thresholds and tensor products for the Behrens radical | [10.5281/zenodo.25823729](https://doi.org/10.5281/zenodo.25823729) | [Paper and sources](2026-12-31/J0712/README.md) |
-| RIEMANN1855 | Strict curvature of streamlines in Riemann's model of Nobili's rings | [10.5281/zenodo.25825955](https://doi.org/10.5281/zenodo.25825955) | [Paper and sources](2026-12-31/RIEMANN1855/README.md) |
-| RIEMANN1861 | A real-variable proof of uniqueness for Riemann's S-type ellipsoid energy | [10.5281/zenodo.25825966](https://doi.org/10.5281/zenodo.25825966) | [Paper and sources](2026-12-31/RIEMANN1861/README.md) |
-| BEH5 | Individual Betti bounds for cyclic quotients in height five | [10.5281/zenodo.25825976](https://doi.org/10.5281/zenodo.25825976) | [Paper and sources](2026-12-31/BEH5/README.md) |
-| MULTIVDC | A local criterion for power-saving signed van der Corput witnesses on multivariate polynomial spectra | [10.5281/zenodo.25825984](https://doi.org/10.5281/zenodo.25825984) | [Paper and sources](2026-12-31/MULTIVDC/README.md) |
-| BUSERALLP | Sharp reverse Cheeger inequalities for log-concave probabilities and higher Neumann p-variational levels | [10.5281/zenodo.25825990](https://doi.org/10.5281/zenodo.25825990) | [Paper and sources](2026-12-31/BUSERALLP/README.md) |
-| MFX834 | Sum-product estimates for algebraic numbers of bounded individual degree | [10.5281/zenodo.25825995](https://doi.org/10.5281/zenodo.25825995) | [Paper and sources](2026-12-31/MFX834/README.md) |
-| J0714 | Continuity points of Euclidean magnitude on compact convex sets | [10.5281/zenodo.25823772](https://doi.org/10.5281/zenodo.25823772) | [Paper and sources](2026-12-31/J0714/README.md) |
-| J0905B | An exponentially small Robin fundamental gap on a fixed ball with a uniformly convex quadratic potential | [10.5281/zenodo.25826000](https://doi.org/10.5281/zenodo.25826000) | [Paper and sources](2026-12-31/J0905B/README.md) |
-| J0706 | The first two Robin eigenvalues at weak positive coupling: a uniform ball comparison | [10.5281/zenodo.25826004](https://doi.org/10.5281/zenodo.25826004) | [Paper and sources](2026-12-31/J0706/README.md) |
-| MFX571 | The Auslander-Reiten conjecture for quotients by monomial ideals | [10.5281/zenodo.25823562](https://doi.org/10.5281/zenodo.25823562) | [Paper and sources](2026-12-31/MFX571/README.md) |
+| KUGA | Interpreting number fields with a relative special-closure predicate on a mixed Shimura variety | [10.5281/zenodo.25826684](https://doi.org/10.5281/zenodo.25826684) | [Paper and sources](2026-12-31/KUGA/README.md) |
+| LPSTAB | Sharp stability for Lp Petty and centroid inequalities, finite-power Orlicz projections, and affine variational problems | [10.5281/zenodo.25826698](https://doi.org/10.5281/zenodo.25826698) | [Paper and sources](2026-12-31/LPSTAB/README.md) |
 | MFX113 | Smooth counterexamples to Martini's question on projection and difference bodies | [10.5281/zenodo.25826009](https://doi.org/10.5281/zenodo.25826009) | [Paper and sources](2026-12-31/MFX113/README.md) |
 | MFX129 | Three closure operations for Turan densities of finite forbidden families | [10.5281/zenodo.25826016](https://doi.org/10.5281/zenodo.25826016) | [Paper and sources](2026-12-31/MFX129/README.md) |
-| MFX626 | Equality and strictness in stationary cover-time comparisons on weighted networks | [10.5281/zenodo.25826025](https://doi.org/10.5281/zenodo.25826025) | [Paper and sources](2026-12-31/MFX626/README.md) |
-| J0755 | A strict hierarchy of matrix nilness over countable fields | [10.5281/zenodo.25826032](https://doi.org/10.5281/zenodo.25826032) | [Paper and sources](2026-12-31/J0755/README.md) |
-| J0710 | Nonspectrahedral hyperbolicity cones of degree nine | [10.5281/zenodo.25826040](https://doi.org/10.5281/zenodo.25826040) | [Paper and sources](2026-12-31/J0710/README.md) |
-| J0748 | Local Mahler minimizers among zonoids and segment-summand rigidity | [10.5281/zenodo.25826051](https://doi.org/10.5281/zenodo.25826051) | [Paper and sources](2026-12-31/J0748/README.md) |
+| MFX543 | Constant width and constant codimension-two brightness without regularity assumptions | [10.5281/zenodo.25821905](https://doi.org/10.5281/zenodo.25821905) | [Paper and sources](2026-12-31/MFX543/README.md) |
+| MFX564 | The centrally symmetric Grünbaum equipartition problem in dimension five | [10.5281/zenodo.25823449](https://doi.org/10.5281/zenodo.25823449) | [Paper and sources](2026-12-31/MFX564/README.md) |
+| MFX571 | The Auslander-Reiten conjecture for quotients by monomial ideals | [10.5281/zenodo.25823562](https://doi.org/10.5281/zenodo.25823562) | [Paper and sources](2026-12-31/MFX571/README.md) |
+| MFX573 | Convex bodies of constant two- and three-dimensional brightness in four dimensions | [10.5281/zenodo.25821908](https://doi.org/10.5281/zenodo.25821908) | [Paper and sources](2026-12-31/MFX573/README.md) |
 | MFX585 | Equality of intrinsic volumes for Meissner ball bodies and their dimension raises | [10.5281/zenodo.25826058](https://doi.org/10.5281/zenodo.25826058) | [Paper and sources](2026-12-31/MFX585/README.md) |
-| J0842 | A C^1 extension of the circle-function homotopy calculation of Pardon | [10.5281/zenodo.25826063](https://doi.org/10.5281/zenodo.25826063) | [Paper and sources](2026-12-31/J0842/README.md) |
-| GAUSS1801 | A sharp five-exponent window for Gauss's transformation of indefinite binary quadratic forms | [10.5281/zenodo.25826663](https://doi.org/10.5281/zenodo.25826663) | [Paper and sources](2026-12-31/GAUSS1801/README.md) |
-| NPFK | Small concentric holes and the Faber-Krahn problem for the normalized p-Laplacian | [10.5281/zenodo.25826667](https://doi.org/10.5281/zenodo.25826667) | [Paper and sources](2026-12-31/NPFK/README.md) |
-| WHREAL | The exact two-copy maximum output norm of the Werner-Holevo channel at every real order | [10.5281/zenodo.25826678](https://doi.org/10.5281/zenodo.25826678) | [Paper and sources](2026-12-31/WHREAL/README.md) |
-| KUGA | Interpreting number fields with a relative special-closure predicate on a mixed Shimura variety | [10.5281/zenodo.25826684](https://doi.org/10.5281/zenodo.25826684) | [Paper and sources](2026-12-31/KUGA/README.md) |
+| MFX617FULL | The sharp dimension threshold for Lutwak's first affine quermassintegral comparison | [10.5281/zenodo.25822336](https://doi.org/10.5281/zenodo.25822336) | [Paper and sources](2026-12-31/MFX617FULL/README.md) |
+| MFX624 | An affine quermassintegral comparison between order one and codimension two | [10.5281/zenodo.25821914](https://doi.org/10.5281/zenodo.25821914) | [Paper and sources](2026-12-31/MFX624/README.md) |
+| MFX626 | Equality and strictness in stationary cover-time comparisons on weighted networks | [10.5281/zenodo.25826025](https://doi.org/10.5281/zenodo.25826025) | [Paper and sources](2026-12-31/MFX626/README.md) |
+| MFX834 | Sum-product estimates for algebraic numbers of bounded individual degree | [10.5281/zenodo.25825995](https://doi.org/10.5281/zenodo.25825995) | [Paper and sources](2026-12-31/MFX834/README.md) |
+| MULTIVDC | A local criterion for power-saving signed van der Corput witnesses on multivariate polynomial spectra | [10.5281/zenodo.25825984](https://doi.org/10.5281/zenodo.25825984) | [Paper and sources](2026-12-31/MULTIVDC/README.md) |
 | NOETHER2 | Unramified differential forms in characteristic two and sparse Brauer-symbol criteria | [10.5281/zenodo.25826692](https://doi.org/10.5281/zenodo.25826692) | [Paper and sources](2026-12-31/NOETHER2/README.md) |
-| LPSTAB | Sharp stability for Lp Petty and centroid inequalities, finite-power Orlicz projections, and affine variational problems | [10.5281/zenodo.25826698](https://doi.org/10.5281/zenodo.25826698) | [Paper and sources](2026-12-31/LPSTAB/README.md) |
+| NPFK | Small concentric holes and the Faber-Krahn problem for the normalized p-Laplacian | [10.5281/zenodo.25826667](https://doi.org/10.5281/zenodo.25826667) | [Paper and sources](2026-12-31/NPFK/README.md) |
+| POLYLOG | Bounded-degree rigidity and power-saving level-set estimates for finite polylogarithms | [10.5281/zenodo.25827101](https://doi.org/10.5281/zenodo.25827101) | [Paper and sources](2026-12-31/POLYLOG/README.md) |
+| RIEMANN1855 | Strict curvature of streamlines in Riemann's model of Nobili's rings | [10.5281/zenodo.25825955](https://doi.org/10.5281/zenodo.25825955) | [Paper and sources](2026-12-31/RIEMANN1855/README.md) |
+| RIEMANN1861 | A real-variable proof of uniqueness for Riemann's S-type ellipsoid energy | [10.5281/zenodo.25825966](https://doi.org/10.5281/zenodo.25825966) | [Paper and sources](2026-12-31/RIEMANN1861/README.md) |
+| WHREAL | The exact two-copy maximum output norm of the Werner-Holevo channel at every real order | [10.5281/zenodo.25826678](https://doi.org/10.5281/zenodo.25826678) | [Paper and sources](2026-12-31/WHREAL/README.md) |
