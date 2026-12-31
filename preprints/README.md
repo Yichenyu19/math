@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**489 preprints / 489 篇预印本** · **489 Zenodo DOI links / 489 条 Zenodo DOI 链接** (2026-12-31).
+**495 preprints / 495 篇预印本** · **495 Zenodo DOI links / 495 条 Zenodo DOI 链接** (2026-12-31).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -497,3 +497,9 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0748 | Local Mahler minimizers among zonoids and segment-summand rigidity | [10.5281/zenodo.25826051](https://doi.org/10.5281/zenodo.25826051) | [Paper and sources](2026-12-31/J0748/README.md) |
 | MFX585 | Equality of intrinsic volumes for Meissner ball bodies and their dimension raises | [10.5281/zenodo.25826058](https://doi.org/10.5281/zenodo.25826058) | [Paper and sources](2026-12-31/MFX585/README.md) |
 | J0842 | A C^1 extension of the circle-function homotopy calculation of Pardon | [10.5281/zenodo.25826063](https://doi.org/10.5281/zenodo.25826063) | [Paper and sources](2026-12-31/J0842/README.md) |
+| GAUSS1801 | A sharp five-exponent window for Gauss's transformation of indefinite binary quadratic forms | [10.5281/zenodo.25826663](https://doi.org/10.5281/zenodo.25826663) | [Paper and sources](2026-12-31/GAUSS1801/README.md) |
+| NPFK | Small concentric holes and the Faber-Krahn problem for the normalized p-Laplacian | [10.5281/zenodo.25826667](https://doi.org/10.5281/zenodo.25826667) | [Paper and sources](2026-12-31/NPFK/README.md) |
+| WHREAL | The exact two-copy maximum output norm of the Werner-Holevo channel at every real order | [10.5281/zenodo.25826678](https://doi.org/10.5281/zenodo.25826678) | [Paper and sources](2026-12-31/WHREAL/README.md) |
+| KUGA | Interpreting number fields with a relative special-closure predicate on a mixed Shimura variety | [10.5281/zenodo.25826684](https://doi.org/10.5281/zenodo.25826684) | [Paper and sources](2026-12-31/KUGA/README.md) |
+| NOETHER2 | Unramified differential forms in characteristic two and sparse Brauer-symbol criteria | [10.5281/zenodo.25826692](https://doi.org/10.5281/zenodo.25826692) | [Paper and sources](2026-12-31/NOETHER2/README.md) |
+| LPSTAB | Sharp stability for Lp Petty and centroid inequalities, finite-power Orlicz projections, and affine variational problems | [10.5281/zenodo.25826698](https://doi.org/10.5281/zenodo.25826698) | [Paper and sources](2026-12-31/LPSTAB/README.md) |
