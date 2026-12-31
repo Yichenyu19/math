@@ -1,0 +1,444 @@
+\documentclass[11pt]{amsart}
+\usepackage[a4paper,hmargin=27mm,vmargin=25mm]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Z}{\mathbb Z}
+\newcommand{\Rea}{\operatorname{Re}}\newcommand{\Ima}{\operatorname{Im}}
+\title[Complex special functions and definable arithmetic]{An o-minimality--arithmetic dichotomy for complex Gamma, Dirichlet series, and $L$-functions}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology (Xuzhou, China)}
+\email{w1957474816@gmail.com}
+\date{31 December 2026. Version 2. Research preprint; not peer reviewed.}
+\begin{document}
+\begin{abstract}
+We prove an exact tame-versus-arithmetic classification for restrictions of the complex Gamma function, generalized Dirichlet series and Dirichlet $L$-functions. On semialgebraic domains Gamma is o-minimal exactly on eventually shrinking positive-real power cusps. On closed half-planes strictly inside absolute Dirichlet convergence, generalized Dirichlet series have the corresponding criterion of bounded imaginary part. Outside the tame regions the single graph over the ordered real field defines ordinary integers without parameters. Version 2 extends the result to whole-plane restrictions of the extended Selberg class in every degree, including all primitive and imprimitive Dirichlet characters. At positive degree the tame criterion is bounded imaginary part and real part bounded below; at degree zero a nonconstant Dirichlet polynomial needs only bounded imaginary part. New analytic ingredients are Gaussian contour resonance for arbitrary bounded-real-part paths, a fixed-shift highest-frequency extraction for gamma factors, and an exponentially small residual that handles main-phase cancellation. The results extend to arbitrary domains definable in the common o-minimal generalized multisummable and exponential ambient. We retain the direct polynomial Euler-product jump proof from version 1.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+For a meromorphic function $f$ and $D\subset\C$, let $\mathcal R_{f,D}$ denote the real ordered field expanded by a single four-ary relation, the graph of $f|_D$ in real coordinates, omitting graph points at poles. We allow finitely many parameters during the proofs, then remove them. We work with the standard real numbers.
+\begin{theorem}\label{gamma}
+If $D\subset\C$ is semialgebraic, $\mathcal R_{\Gamma,D}$ is o-minimal exactly when there are $R,C,\delta>0$ such that, outside a bounded set,
+\[
+ D\subset\{x+iy:x>R,\ |y|\le Cx^{-\delta}\}.
+\]
+In every other case $\mathcal R_{\Gamma,D}$ defines $\Z$ without parameters.
+\end{theorem}
+\begin{theorem}\label{euler}
+Consider a polynomial Euler product
+\[
+ F(s)=\prod_p P_p(p^{-s})^{-1},\qquad
+ P_p(z)=\prod_{j=1}^{d_p}(1-\alpha_{p,j}z),
+\]
+with $d_p$ finite and some $P_p$ nonconstant. Suppose there are real numbers $\sigma'<\sigma$ such that
+\begin{equation}\label{convergence}
+ |\alpha_{p,j}|p^{-\sigma'}<1,\qquad
+ \sum_{p,j}|\alpha_{p,j}|p^{-\sigma'}<\infty.
+\end{equation}
+For every semialgebraic $D\subset\{\Rea s\ge\sigma\}$, $\mathcal R_{F,D}$ is o-minimal if and only if $\Ima D$ is bounded. Otherwise it defines $\Z$ without parameters.
+\end{theorem}
+Both nontame structures have undecidable and non-recursively-enumerable complete first-order theories. The second result covers $\zeta$ and every Dirichlet $L$-function on any closed half-plane $\Rea s\ge\sigma>1$, and more general polynomial Euler products satisfying \eqref{convergence}; it makes no assertion on zero locations or the Riemann hypothesis.
+
+Padgett and Speissegger \cite[Theorems 1, 5, 12; Corollary 18; Section 6]{PS} obtain the bounded-angle generalized-series and bounded Stirling-phase continuations used for our tame regions. Their negative results include nondefinability of $\zeta$ on unbounded-imaginary-part domains in $\Rea s>2$ over o-minimal expansions of $\R_{\mathrm{an}^*,\exp}$, and analogous Gamma restrictions (Proposition 27 and Corollary 28). We strengthen these obstructions to parameter-free arithmetic definable in the \emph{single restricted graph over the ordered real field}, for the stated semialgebraic domains. Tame-versus-wild questions for real canonical Weierstrass products were studied by Miller and Speissegger \cite{MS}, a different setting.
+
+\section{Preliminaries}
+Limits, one-sided derivatives and finite limsups of definable functions are definable by the usual first-order epsilon or eventual-bound conditions. Least minimizers of continuous definable functions on compact intervals are definable by quantification over the interval. Complex arithmetic and absolute values are definable in real coordinates. The analytic logarithms and trigonometric functions in the proofs of limit identities need not belong to the graph language.
+
+\begin{lemma}\label{par}
+If a real-field expansion defines a nonzero discrete additive subgroup of $\R$ with parameters, it defines $\Z$ without parameters.
+\end{lemma}
+\begin{proof}
+Write the subgroup as $P(x;c)$ for a formula with finite tuple $c$. Let $G(c,a)$ assert $a>0$, $P(0;c)$, $P(a;c)$, closure under addition and negation, and absence of any member strictly between $0$ and $a$. Some tuple satisfies this formula because a nonzero discrete subgroup has a positive generator. For every satisfying tuple the set must be $a\Z$: subtract integer multiples of $a$ from a member until its remainder lies in $[0,a)$, and this remainder must be zero. Thus
+\[
+ \Z=\{x:\exists c\,\exists a\ [G(c,a)\wedge P(ax;c)]\}.
+\]
+This gives a parameter-free effective interpretation of true first-order arithmetic in the standard real structure, by restricting real addition and multiplication to nonnegative integers. Undecidability follows. A recursively enumerable complete theory would decide sentences by parallel enumeration for a sentence and its negation, so recursive enumerability fails too.
+\end{proof}
+By semialgebraic choice and curve selection at infinity we can choose paths parametrized by a coordinate or norm tending to infinity. Each such path uses finitely many parameters and is eventually real analytic with a Puiseux expansion at infinity in rational powers; leading terms may be differentiated on a sufficiently late tail.
+
+\section{Gamma: tame domains and selection of paths}
+A bounded semialgebraic restriction of Gamma has definable meromorphic graph in $\R_{\mathrm{an}}$: cover a compact neighborhood by finitely many analytic charts, multiplying by a local pole factor at each of its finitely many poles. On a positive-real cusp use Stirling's formula
+\[
+ \Gamma(z)=\sqrt{2\pi}\exp((z-\tfrac12)\log z-z+\phi(z))
+\]
+with principal logarithm and remainder $\phi$. On a fixed right sector $\phi$ is definable in $\R_{\mathcal G}$ by \cite[Corollary 18]{PS}. For $z=x+iy$ in the cusp $|y|\le Cx^{-\delta}$, the imaginary part of the exponent is $O(|y|\log x+|y|+1/x)$ and tends uniformly to zero. Thus only restricted sine and cosine are needed in the o-minimal structure $\R_{\mathcal G,\exp}$, giving the desired tame restriction by \cite{DS}. This uses the established Stirling-continuation theory.
+
+In the converse direction, if $D$ contains unboundedly many nonpositive integral poles, its semialgebraic intersection with the real line contains a negative ray. The absent graph points on that ray are the poles, whose additive differences give $\Z$. Lemma~\ref{par} applies. Otherwise remove finitely many poles.
+
+Failure of the cusp condition implies a semialgebraic path with a limiting direction at infinity different from the positive real direction, or a path approaching that direction whose imaginary coordinate does not tend to zero. Indeed, if all limiting directions are positive real and the imaginary parts tend uniformly to zero at infinity, the supremum of $|\Ima z|$ on norm-$t$ slices is a finite semialgebraic function tending to zero, hence eventually zero or bounded by $Ct^{-\delta}$ by Puiseux expansion. Since $\Rea z/t\to1$ uniformly this yields the cusp. Otherwise choose a path by semialgebraic choice in a neighborhood of a limiting direction other than the positive real one, or with $|\Ima z|\ge\epsilon$ witnessing failure of uniform convergence. Such a path can be taken to have a limiting direction by monotonicity of its normalized coordinates. We use $|z(t)|=t$ unless its limiting direction is negative real, when we use $-\Rea z(t)=t$.
+
+\section{Gamma: recovering a circle character}
+For a path away from the negative real direction with limiting argument $\theta\in(-\pi,\pi)$ write $z(t)=x(t)+iy(t)$, $|z(t)|=t$. The graph defines
+\[
+ H(t)=\Gamma(z(t)),\quad U(t)=H(t)/|H(t)|,\quad
+ \Psi(t)=\frac{H'(t)}{H(t)z'(t)},\quad q(t)=\Ima(\Psi(t)z'(t)).
+\]
+Gamma has no zeros, and $z'(t)\ne0$ by the norm parametrization. We have $\Psi(t)=\psi(z(t))$ (digamma), $U'(t)=iq(t)U(t)$. On any sector away from the negative real axis, the standard differentiated Stirling expansion \cite[Section 5.11]{DLMF} gives
+\begin{equation}\label{asymp}
+ \psi(z)=\log z-\frac1{2z}+O(|z|^{-2}).
+\end{equation}
+Thus $\Rea\Psi(t)=\log t+o(1)$ and, when needed, the ordinary real logarithm and its inverse exponential are definable by
+\begin{equation}\label{log}
+ \log a=\lim_{t\to\infty}(\Rea\Psi(at)-\Rea\Psi(t)),\qquad a>0 .
+\end{equation}
+
+If $\sin\theta\ne0$, Puiseux gives $z'(t)\to e^{i\theta}$, so $q(t)\sim\sin\theta\log t$. If $\theta=0$ and $|y(t)|\to\infty$, write $y(t)\sim c t^r$, $c\ne0$, $0<r<1$. Then $x'(t)\to1$, $y'(t)\sim cr t^{r-1}$, and \eqref{asymp} gives $\Ima\Psi(t)=O(t^{r-1})$, whence $q(t)\sim cr t^{r-1}\log t$. In both cases $|tq(t)|\to\infty$, with $q$ eventually of fixed sign. For each fixed real $u$ the interval between $t$ and $t+u/q(t)$ has $v/t\to1$ uniformly on it, and $q(v)/q(t)\to1$ uniformly by the displayed asymptotics. Integration of $U'/U=iq$ proves
+\begin{equation}\label{shift}
+ \lim_{t\to\infty}\frac{U(t+u/q(t))}{U(t)}=e^{iu}.
+\end{equation}
+The analytic identity establishes a definable finite limit; its kernel is $(2\pi)\Z$.
+
+When $\theta=0$ and $y(t)\to c\ne0$, Puiseux gives $y'(t)=O(t^{-1-\eta})$ for some $\eta>0$, or it vanishes identically. Also $x'(t)\to1$ and $\Ima\Psi(t)\sim c/t$ by \eqref{asymp}. Thus $q(t)\sim c/t$. Now use \eqref{log} to take $t'=t\exp(u/c)$, and integrate from $t$ to $t'$. The integral of $q$ tends to $u$ because the endpoints are fixed multiples of $t$ and $q(v)\sim c/v$. Again $U(t')/U(t)\to e^{iu}$. Remaining positive-real-direction paths have $y$ eventually zero or decaying with negative Puiseux exponent and cannot witness failure. In all these cases apply Lemma~\ref{par}.
+
+\section{Gamma: the negative real direction}
+Write $z(t)=-t+iy(t)$ with $y=o(t)$. The sign is eventually nonzero and constant by semialgebraicity: a tail on the negative real line contains infinitely many poles. By conjugating both argument and graph values if necessary assume $y>0$. Use the same $H,U,\Psi,q$ as above. The digamma reflection formula \cite[Section 5.5]{DLMF} is
+\[
+ \psi(z)=\psi(1-z)-\pi\cot(\pi z).
+\]
+For $y\to\infty$, Puiseux gives $y'(t)\log t\to0$. Cotangent tends uniformly to $-i$, while $\psi(1+t-iy(t))$ has real part $\log t+o(1)$ and imaginary part $o(1)$. Hence $q(t)\to-\pi$, and \eqref{shift} applies by the same integration.
+
+Suppose finally $y(t)\to c\ge0$ finite. The graph defines $b(t)=\Ima\Psi(t)/y(t)$, which satisfies
+\begin{equation}\label{b}
+ b(t)=O(1/t)+
+ \frac{\pi\sinh(2\pi y(t))}
+ {y(t)(\cosh(2\pi y(t))-\cos(2\pi t))}.
+\end{equation}
+The first-term estimate remains uniform for $y\downarrow0$: $\psi(1+t)$ is real and the trigamma series \cite[Section 5.15]{DLMF} gives $|\psi'(1+t-iv)|\le\sum_{n\ge0}(n+1+t)^{-2}=O(1/t)$ along the vertical segment. The second term is the imaginary part of the reflected cotangent divided by $y$.
+
+For sufficiently large $T$ let $\tau(T)$ be the least minimizer of the continuous definable function $b$ over $[T,T+1]$. At a half-integer in that interval, \eqref{b} tends to $\pi\tanh(\pi c)/c$ for $c>0$, or $\pi^2$ for $c=0$. For $c>0$ the limiting expression in the cosine has strict unique minimum at $-1$. For $c=0$, along any subsequence with cosines tending to $v<1$, its limit is $2\pi^2/(1-v)$; if $v=1$ it tends to $+\infty$. The minimum again occurs uniquely at $-1$. Comparing with the half-integer and using compactness proves
+\[
+ \cos(2\pi\tau(T))\to-1,\qquad \sin(2\pi\tau(T))\to0 .
+\]
+Consequently the shifted cosine at $\tau(T)+u$ converges to $-\cos(2\pi u)$. If $c>0$, the shifted $b$ tends to
+\[
+ \frac{\pi\sinh(2\pi c)}{c(\cosh(2\pi c)+\cos(2\pi u))}.
+\]
+For $c=0$ it tends to $\pi^2/\cos^2(\pi u)$ when the denominator is nonzero, and $+\infty$ otherwise. In each case
+\[
+ \lim_{T\to\infty}\big(b(\tau(T)+u)-b(\tau(T))\big)=0
+ \quad\Longleftrightarrow\quad u\in\Z .
+\]
+This is a definable finite-limit predicate, with at most the finitely many path parameters. Lemma~\ref{par} removes them and completes Theorem~\ref{gamma}.
+
+\section{Euler products: convergence and rightward paths}
+By \eqref{convergence}, $\sup_{p,j}|\alpha_{p,j}|p^{-\sigma'}<1$ (there are only finitely many terms above any fixed positive threshold). Absolute summation bounds the Euler logarithms uniformly on $\Rea s\ge\sigma'$. Consequently both $F$ and its inverse are bounded there. The gap $\sigma-\sigma'>0$ gives a summable bound for their logarithmic derivatives on $\Rea s\ge\sigma$, since $\log p\,p^{-(\sigma-\sigma')}$ is bounded. In particular $F'$ is bounded there.
+
+Expanding the reciprocals gives an absolutely convergent Dirichlet series $F(s)=1+\sum_{n\ge2}a_n n^{-s}$ on $\Rea s\ge\sigma'$ by the product of the geometric-series majorants. Some $a_n$ beyond $1$ is nonzero: the reciprocal of a nonconstant local polynomial has a nonzero coefficient at positive degree, and its coefficient at the corresponding pure prime power survives by unique factorization. If $\Ima D$ is bounded, the generalized power series $\sum_{n\ge1}a_n X^{\log n}$ with $a_1=1$ has locally finite support and radius of convergence at least $e^{-\sigma'}$. Split real and imaginary coefficient parts and apply \cite[Theorem 5]{PS} on bounded-argument sectors at radii strictly between $e^{-\sigma}$ and $e^{-\sigma'}$. Composing with the definable logarithmic-polar map $s=x+iy\mapsto(e^{-x},-y)$ gives a graph definable in $\R_{\mathrm{an}^*,\exp}$, an o-minimal structure by \cite{DS}.
+
+Otherwise choose a semialgebraic path $s(t)=x(t)+it$, $t\to+\infty$, with $x(t)\ge\sigma$, or one with negative imaginary coordinate. In the latter case conjugate the graph values and all local coefficients, thereby reducing to the upper-half-plane case for $\overline{F(\bar s)}$. The real part tends either to infinity or to some $c\ge\sigma$. In the former case let $n_0\ge2$ be the first index with $a_{n_0}\ne0$. Absolute convergence implies
+\[
+ \frac{F(s)-1}{a_{n_0}n_0^{-s}}\longrightarrow1
+\]
+uniformly in imaginary part as $\Rea s\to+\infty$. Indeed the tail error has the bound
+\[
+ \sum_{n>n_0}|a_n/a_{n_0}|(n_0/n)^{\Rea s}\to0
+\]
+by dominated convergence at $\sigma'$. Thus $V(t)=(F(s(t))-1)/|F(s(t))-1|$ is definable on a tail and
+\[
+ \lim_{t\to\infty} V(t+u)/V(t)=e^{-iu\log n_0}.
+\]
+Its kernel is $(2\pi/\log n_0)\Z$. Lemma~\ref{par} finishes this case without presupposing any analytic symbols.
+
+\section{Euler products at finite real part: a jump invariant}
+Suppose $x(t)\to c\ge\sigma$. Define the finite positive function
+\[
+ M(u)=\limsup_{t\to\infty}|F(s(t+u))/F(s(t))|.
+\]
+Uniform bounds on $F$, $1/F$ and $F'$ permit replacement of $x(t)$ and $x(t+u)$ by $c$ with error $o(1)$ for fixed $u$. For each prime introduce the ordinary analytic functions
+\[
+ g_p(\theta)=\log|P_p(p^{-c}e^{-i\theta})|,\qquad
+ m_p(w)=\max_{\theta\bmod 2\pi}[g_p(\theta)-g_p(\theta+w)].
+\]
+We first prove the exact identity
+\begin{equation}\label{sup}
+ \log M(u)=\sum_p m_p(u\log p).
+\end{equation}
+The log of the shifted Euler ratio is the sum of the corresponding local differences; absolute uniform convergence of Euler logarithms bounds it above by this sum. For a finite set of primes the phases $t\log p$ modulo $2\pi$ run jointly densely for arbitrarily large real $t$. Logs of distinct primes are rationally independent by factorization; the continuous Kronecker conclusion follows, for example, by time-averaging each nontrivial torus Fourier character, which tends to zero since its frequency is nonzero. Thus it is possible to approximate simultaneous maximizing phases on any finite prime set, and the remaining tail has sup norm at most $\sum_{p>P}2\|g_p\|_\infty\to0$. This proves the reverse inequality. The logarithm commutes with the limsup because the Euler ratios lie in a fixed positive compact interval.
+
+Each $m_p$ is Lipschitz with constant $\|g'_p\|_\infty$ and has finite one-sided derivatives at every $w$. If $A_p(w)$ is the compact set of maximizing arguments, these derivatives are
+\[
+ m'_{p,+}(w)=\max_{\theta\in A_p(w)}[-g_p'(\theta+w)],
+ \qquad
+ m'_{p,-}(w)=\min_{\theta\in A_p(w)}[-g_p'(\theta+w)] .
+\]
+Indeed evaluate the shifted maximum at a fixed original maximizer to bound its forward difference quotient from below. For the reverse bound take any sequence of shifted maximizing arguments and a convergent subsequence; uniform differentiability of the objective and continuity of the maximum give a limiting maximizer of the original objective. For backward difference quotients inequalities reverse. The derivative jump
+\[
+ j_p(w)=m'_{p,+}(w)-m'_{p,-}(w)
+\]
+is therefore nonnegative. It vanishes outside a finite set modulo $2\pi$: the function $\exp(m_p(w))$ is the maximum of $|P_p(p^{-c}z)|/|P_p(p^{-c}e^{-iw}z)|$ over $|z|=1$. Its graph as a function of the circle point $e^{-iw}$ is semialgebraic by real quantifier elimination, since the denominator is nonzero. Such a function is $C^1$ on finitely many open arcs, and composition with the local circle parameter and real logarithm preserves differentiability. Also, for a nonconstant $P_p$ its leading coefficient of degree $d>0$ yields a nonzero Fourier coefficient of frequency $d$ in $|P_p(p^{-c}e^{i\theta})|^2$ (the constant coefficient is $1$). Hence $g_p$ is nonconstant. Since every $\theta$ maximizes the difference at $w=0$,
+\begin{equation}\label{pos}
+ j_p(0)=\max g_p'-\min g_p'>0\qquad(P_p\text{ nonconstant}).
+\end{equation}
+
+We have a summable bound for the differentiated series:
+\[
+ \sum_p \log p\,\|g'_p\|_\infty\le
+ \sum_{p,j}\frac{\log p\,|\alpha_{p,j}|p^{-c}}
+                     {1-|\alpha_{p,j}|p^{-c}}<\infty.
+\]
+Here $c\ge\sigma>\sigma'$, the denominators are bounded uniformly below, and the gap gives the required summability of the numerator. Both one-sided difference quotients in \eqref{sup} are dominated termwise by this bound independently of $u$. Dominated convergence gives the derivatives of the sum, and the chain rule for the two one-sided derivatives proves
+\begin{equation}\label{jump}
+ J(u)=\frac{M'_+(u)-M'_-(u)}{M(u)}
+      =\sum_p(\log p)j_p(u\log p).
+\end{equation}
+This is a definable, nonnegative function, given by a uniformly convergent series of nonnegative periodic jumps. Only the left formula is used for definability, so the wild-side argument does not presume the ordinary real logarithm available. We need no global differentiability statement for this infinite series.
+
+For orientation, in the case $P_p(z)=1-z$, put $a=p^{-c}$. The image of the circle by $(1-az)/(1-ae^{iw}z)$ is a circle of radius $B=2a|\sin(w/2)|/(1-a^2)$ with center of modulus $\sqrt{1+B^2}$, obtained by solving for $z$ and imposing $|z|=1$. Thus $m_p(w)=\operatorname{arsinh}B$ and its derivative jump at multiples of $2\pi$ is $2a/(1-a^2)$. For $\zeta$ the corresponding weighted jumps at nonzero lattice points decrease strictly with the prime, because $v/\sinh(cv)$ decreases for $v>0$. The largest nonzero jump identifies the lattice for $p=2$. The general proof next avoids any monotonicity or comparison of different local jump sizes.
+
+\section{Isolating arithmetic}
+Fix $p_*$ with nonconstant $P_{p_*}$ and $T=2\pi/\log p_*$. By \eqref{pos} its jump contribution $b_*=(\log p_*)j_{p_*}(0)>0$ occurs at every $T\Z$. Choose $\eta=b_*/2$ and a finite set of primes containing $p_*$ so that the total uniform bound for omitted jump terms is less than $\eta$. By \eqref{jump} and positivity the definable set $S=\{u:J(u)>\eta\}$ contains $T\Z$ and is contained in a finite union of cosets of $T_p\Z$, $T_p=2\pi/\log p$, for the selected primes; this follows from their finite jump support and the small tail. For any $p\ne p_*$, the ratio $T/T_p$ is irrational by factorization of integers.
+
+Let $N$ be the number of listed cosets belonging to primes other than $p_*$. Define $A=\{u:u+jT\in S,\ j=0,\ldots,N\}$. This contains $T\Z$. If $u$ belongs to none of the listed $p_*$-cosets, no translate $u+jT$ can belong to them. Every other-prime coset contains at most one of those $N+1$ translates, by irrationality. Pigeonhole contradicts $u\in A$. Thus $A$ lies in a union of $r\ge1$ cosets of $T\Z$. Next put $B=\{u:ju\in A,\ j=0,\ldots,r\}$. Again $T\Z\subset B$. Two of the $r+1$ multiples of $u\in B$ lie in the same coset, so $(j-i)u\in T\Z$ with $0\le i<j\le r$ and
+\[
+ T\Z\subset B\subset (T/r!)\Z .
+\]
+Set $C_0=B-B$. It is symmetric, contains zero and all of $T\Z$, and lies in $(T/r!)\Z$. The subgroup $H$ it generates has a finite definable description: in the finite Cayley graph of $H/T\Z$ (of order at most $r!$), every element is reached by at most $r!-1$ moves from the image of $C_0$. The remaining difference lies in $T\Z\subset C_0$. Hence $H$ is exactly the sum of $r!$ copies of $C_0$ (using zeros for padding). This is a finite formula, not an assumed generated-subgroup operator or a quantification over all integers. $H$ is a nonzero discrete additive subgroup. The finite number of parameters, including the path, $T$ and threshold, is allowed by Lemma~\ref{par}, which defines $\Z$ without parameters. This proves Theorem~\ref{euler}.
+
+
+\section{Recurrent signals and generalized Dirichlet series (version 2)}
+We now extend the results beyond polynomial Euler products and beyond the original right half-plane. Theorems~\ref{gamma} and~\ref{euler} and their preceding proofs are unchanged. The direct local Euler jump proof is retained because it also identifies the analytic mechanism in that special class.
+
+We use the following general theorem of Fornasiero, Hieronymi and Miller \cite{FHM}: in an expansion of the standard real field, either the integers are definable or every bounded nowhere dense definable subset of the line has upper Minkowski dimension zero. Its following consequence requires no discreteness of individual zero sets.
+
+\begin{lemma}\label{boundary}
+Suppose finitely many continuous definable real functions on a tail have the following property: for all sufficiently large $T$ their positive-set boundaries together contain at least $cT^\beta/(\log T)^C$ points in $[T,2T]$ separated by at least $1$, where $\beta,c>0$ and $C\ge0$ are fixed. Then the expansion defines $\Z$ without parameters. In particular this holds if one such function has both strict signs in every sufficiently late interval of a fixed length.
+\end{lemma}
+\begin{proof}
+Restrict the union of the boundaries to a sufficiently late closed tail and denote it by $B$. It is definable, closed and nowhere dense (the boundary of an open subset of the real line is nowhere dense). The set $E=\{0\}\cup\{1/t:t\in B\}$ is compact and nowhere dense. Reciprocals of the separated points in $[T,2T]$ are separated by at least $1/(4T^2)$. At radius $1/(12T^2)$ the number of balls required to cover $E$ is at least the number of these points, giving upper Minkowski dimension at least $\beta/2>0$. The theorem of \cite{FHM} gives definability of the integers with parameters, and Lemma~\ref{par} eliminates the parameters. A continuous sign-changing function has a positive-set boundary in the interval of the sign change, even when there is an interval of zeros. Selecting fixed-length intervals with intervening gaps gives the required separated points with $\beta=1$. 
+\end{proof}
+As a useful corollary, let a continuous definable signal on a real tail have two levels $a<b$ such that values $\le a$ and values $\ge b$ both occur in every sufficiently late interval of a fixed length. Subtract the midpoint of these levels and apply Lemma~\ref{boundary}. No uniform continuity hypothesis on the given signal is required for this consequence. In particular, it applies to a continuous signal asymptotic to a nonconstant continuous Bohr almost-periodic signal (take a real or imaginary coordinate that is nonconstant); fixed distinct values recur with strict margins by the relatively dense uniform almost-periods. Also, if a definable real signal divided by a positive analytic function, not necessarily definable, differs by $o(1)$ from an almost-periodic real function taking both signs, the same criterion holds.
+
+Let $\mathcal S=(\R_{\mathcal G^*},\exp)$. The Main Corollary of Rolin, Servi and Speissegger \cite{RSS} gives its o-minimality, and their class contains $\R_{\mathcal G}$ and all convergent generalized power series with natural support. In the proof of \cite[Theorem 5]{PS}, bounded-angle continuation of a series with natural support uses convergent mixed generalized series whose supports are still natural (see their Lemma 6), followed by restricted analytic charts away from zero. Hence these particular continuations belong to $\mathcal S$. We do not suppose that it contains all of $\R_{\mathrm{an}^*}$.
+
+\begin{theorem}\label{generalseries}
+Let
+\[
+ F(s)=a_0+\sum_{\lambda\in\Lambda}a_\lambda e^{-\lambda s},
+ \quad
+ \Lambda\subset(0,\infty)\ \text{nonempty and locally finite in }[0,\infty),
+\]
+where coefficients $a_\lambda$ are nonzero and the series converges absolutely at a real number $\sigma'$. Fix $\sigma>\sigma'$. For every semialgebraic $D\subset\{\Rea s\ge\sigma\}$, $\mathcal R_{F,D}$ is o-minimal exactly when $\Ima D$ is bounded, and otherwise defines $\Z$ without parameters. The same holds for arbitrary $\mathcal S$-definable $D$ when expanding $\mathcal S$ (the tame graph is already definable in $\mathcal S$ with parameters). The negative direction holds over any o-minimal base in which $D$ is definable.
+\end{theorem}
+\begin{proof}
+The series $a_0+\sum a_\lambda X^\lambda$ has natural support and converges at every radius less than $e^{-\sigma'}$. The same bounded-angle argument as for Theorem~\ref{euler} proves the tame side. If imaginary parts are unbounded, choose an eventually continuous definable path $s(t)=x(t)+it$; for negative imaginary parts conjugate the graph and the coefficients. O-minimal choice and monotonicity give $x(t)\to+\infty$ or $x(t)\to c\ge\sigma$. In the former case the least positive exponent $\lambda_0$ gives uniformly
+\[
+ \frac{F(s)-a_0}{a_{\lambda_0}e^{-\lambda_0 s}}\to1
+\]
+as $\Rea s\to\infty$, by dominated convergence using absolute summability at $\sigma'$. Ratios of normalized phases at $t+u$ and $t$ converge to $e^{-i\lambda_0 u}$. Its kernel $(2\pi/\lambda_0)\Z$ is recoverable by Lemma~\ref{par}. In the finite-limit case the convergence margin bounds $F'$ uniformly for $\Rea s\ge\sigma$, and hence $F(s(t))=F(c+it)+o(1)$. The latter function is Bohr almost periodic by uniform convergence of the trigonometric sums. It is nonconstant: multiplying by $e^{i\lambda_0 t}$ and taking the time average exposes the nonzero coefficient $a_{\lambda_0}e^{-c\lambda_0}$, since other frequencies have zero mean. The recurrent-signal consequence of Lemma~\ref{boundary} now applies. This requires neither Euler factors nor division by function values in the bounded-real-part case.
+\end{proof}
+
+\section{A contour criterion valid across critical strips}
+The preceding almost-periodic argument uses absolute convergence at the limiting real part. We replace it by a Gaussian contour deformation to handle arbitrary finite real parts, using only global meromorphic continuation and vertical-strip growth.
+
+\begin{theorem}[Gaussian resonance]\label{contour}
+Let $F$ be a nonconstant generalized Dirichlet series as in Theorem~\ref{generalseries}, with absolute convergence somewhere on the real axis. Assume $F$ extends meromorphically to $\C$ with finitely many poles and has at most polynomial growth as $|\Ima s|\to\infty$ uniformly in each fixed vertical strip. Suppose a real-field expansion defines $x(t)$ and $F(x(t)+it)$ on a positive real tail, where $x$ is bounded, eventually $C^1$ and monotone. Then it defines $\Z$ without parameters.
+\end{theorem}
+\begin{proof}
+Choose $t_0>1$ above all pole heights, and a real $\sigma$ inside absolute convergence and larger than all $x(t)$ for $t\ge t_0$. Write $s(t)=x(t)+it$, $g(t)=(F(s(t))-a_0)(1-ix'(t))$. The function $g$ is continuous definable on the chosen tail. Monotonicity and boundedness of $x$ give $\int_{t_0}^\infty |x'|\,dt<\infty$.
+
+Let $0<\alpha<1$, $L=T^\alpha$ for a large real $T$, and $W(s)=\exp((s-iT)^2/L^2)$. For a fixed real $\nu\ge0$ form the analytic integrals
+\begin{equation}\label{int}
+ I_\nu(T)=\int_{t_0}^\infty g(t)e^{\nu s(t)}W(s(t))\,dt.
+\end{equation}
+These equal contour integrals divided by $i$; the factor $1-ix'$ is precisely $s'/i$. Shift the contour to $\Rea s=\sigma$ at the same heights. For a finite upper endpoint the region between the graphs contains no poles by the choice of $t_0$; then the top horizontal connector tends to zero as its height tends to infinity, by strip polynomial growth and Gaussian decay. The bottom connector contributes $O(e^{-cT^2/L^2})$ for some fixed $c>0$. The curved integrals converge absolutely, using the bounded strip and the finite variation measure $|x'|dt$. On the right vertical line extend the lower endpoint to $-\infty$, with another exponentially small error, by absolute convergence uniformly on that line.
+
+On the line insert the absolutely convergent Dirichlet series for $F-a_0$ and integrate termwise. With $v=\nu-\lambda$ the Gaussian identity reads
+\[
+ \int_{\R}e^{v(\sigma+it)}
+    e^{(\sigma+i(t-T))^2/L^2}\,dt
+ =\sqrt{\pi}L e^{ivT} e^{-L^2 v^2/4}.
+\]
+The factors involving $\sigma$ cancel. Dominated convergence for the resulting series divided by $L$ follows by retaining the original-line majorant
+$\sqrt\pi\,e^{\sigma^2/L^2}|a_\lambda|e^{(\nu-\lambda)\sigma}$, which is summable independently of $T\ge1$. Thus, taking $\lambda_0$ to be the first positive support frequency,
+\begin{equation}\label{res}
+ I_0=o(L),\qquad I_{\lambda_0}=a_{\lambda_0}\sqrt{\pi}L+o(L).
+\end{equation}
+
+Put $J_T=[T-L\log T,T+L\log T]$. The integrals outside $J_T$ are absolutely $o(L)$: polynomial strip growth multiplied by the Gaussian outside the $\log T$ normalized window beats all polynomial factors. For the $dt$ term use the Gaussian integral bound, and for the $|x'|dt$ term use finite total variation and the supremum of the weighted polynomial times the Gaussian on the discarded region. Since $e^{\lambda_0 x(t)}$ is bounded, the second estimate in \eqref{res} implies $\int_{J_T}|g(t)W(s(t))|\,dt\ge c_0L$ for some $c_0>0$. On $J_T$, $\arg W=2x(t)(t-T)/L^2=o(1)$ uniformly. If neither coordinate of the continuous complex signal $g$ has both strict signs there, all values lie in one closed quadrant. Projection onto the bisector of that quadrant after multiplication by $W$ would give
+\[
+ \left|\int_{J_T}g(t)W(s(t))\,dt\right|
+ \ \ge \tfrac13 \int_{J_T}|g(t)W(s(t))|\,dt .
+\]
+This contradicts the first part of \eqref{res} after restoring the negligible tails. Thus at least one real component has both signs on each sufficiently late $J_T$.
+
+Choose centers within $[T,2T]$ with gaps at least $10(2T)^\alpha\log(2T)$, avoiding endpoints by that same margin. This gives $\gg T^{1-\alpha}/\log T$ disjoint separated windows, each containing a positive-set boundary of one of the two components. Lemma~\ref{boundary} now proves the theorem, with reciprocal upper Minkowski dimension at least $(1-\alpha)/2>0$. No integrals or exponential test functions need to be definable; \eqref{int} is an analytic witness for sign recurrence of the definable $g$.
+\end{proof}
+In particular this theorem covers an arbitrary selected path of bounded real part over an o-minimal base. Such a path is eventually continuous, monotone and $C^1$ by definable choice and decomposition, and the polynomial-growth condition does not require any pointwise nonvanishing. Negative heights are handled by conjugation. 
+
+\section{Whole-plane classification for symmetric functional equations}
+We apply the contour criterion to ordinary Dirichlet series with a functional equation. Suppose
+$G(s)=\sum_{n\ge1}a_n n^{-s}$ converges absolutely in a right half-plane, is nonzero, extends meromorphically to $\C$ with finitely many poles, and has polynomial growth in every fixed vertical strip. Suppose also
+\begin{align}
+ \Phi(s)&=Q^s\prod_{j=1}^r\Gamma(\lambda_j s+\mu_j)G(s),
+ & \Phi(s)&=\omega\,\overline{\Phi(1-\bar s)},\label{FE}
+\end{align}
+where $Q>0$, $\lambda_j>0$, $\mu_j\in\C$, $|\omega|=1$, and $r\ge1$. Put $d=2\sum_j\lambda_j>0$. The standard center is $1/2$. For a nonzero finite Dirichlet polynomial $E$ put $F=EG$, and assume $F$ is nonconstant. Including $E$ allows the finite Euler factors of imprimitive Dirichlet characters. The case $E=1$ is the positive-degree functional-equation class itself.
+
+\begin{theorem}\label{wholeplane}
+Under these hypotheses, for every semialgebraic $D\subset\C$, $\mathcal R_{F,D}$ is o-minimal precisely when $\Rea D$ is bounded below and $\Ima D$ is bounded. Otherwise it defines $\Z$ without parameters. The same holds for arbitrary $\mathcal S$-definable $D$ when expanding $\mathcal S$, and the tame graph is already definable in $\mathcal S$ with parameters.
+\end{theorem}
+
+The bounded-imaginary, lower-bounded-real-part condition is sufficient: choose a line strictly inside absolute convergence, use the generalized-series result in Theorem~\ref{generalseries} to its right, and use finitely many bounded restricted meromorphic charts in the remaining rectangle. If imaginary parts are unbounded, choose a definable path $s(t)=x(t)+it$ or conjugate the lower-half path. If $x(t)\to+\infty$ use the leading-frequency argument of Theorem~\ref{generalseries}; if $x(t)$ has a finite limit, use Theorem~\ref{contour}. Indeed multiplication by $E$ preserves the strip growth and finite-pole assumptions and the ordinary Dirichlet series. The remaining cases are $x(t)\to-\infty$ with imaginary part unbounded, or a path $s=-t+iy(t)$ with $y(t)$ bounded. We treat them in the following sections.
+
+Write $G^\vee(s)=\overline{G(\bar s)}$. Reflection in the gamma factors gives the exact meromorphic identity
+\begin{equation}\label{reflect}
+ F(s)=\frac{\omega Q^{1-2s}}{\pi^r}
+      E(s)G^\vee(1-s)\prod_j
+      \Gamma(z_{j,1})\Gamma(z_{j,2})\sin(\pi(\lambda_j s+\mu_j)),
+\end{equation}
+where $z_{j,1}=\lambda_j(1-s)+\bar\mu_j$ and $z_{j,2}=1-\lambda_j s-\mu_j$. Their real parts are positive far to the left. Let $n_0$ be the first nonzero support index of $G$. For $A=-\Rea s\to\infty$, uniformly in imaginary part,
+\begin{align}
+ G^\vee(1-s)&=\bar a_{n_0}n_0^{s-1}(1+O(e^{-\kappa A})),\nonumber\\
+ E(s)&=C_E e^{-\eta s}(1+O(e^{-\kappa A})),\label{leadingleft}
+\end{align}
+for some $C_E\ne0$, $\eta\ge0$, $\kappa>0$ (for $E=1$ use $C_E=1,\eta=0$).
+The first estimate follows from the positive frequency gap after $n_0$ and absolute convergence on a fixed right line, the second from the highest support index of $E$. Differentiated tails satisfy the same estimates with a possibly smaller $\kappa$, by convergence at a fixed margin for $G$ and finiteness for $E$. In particular the logarithmic derivatives of these two functions of $s$ are $\log n_0+O(e^{-\kappa A})$ and $-\eta+O(e^{-\kappa A})$, respectively.
+
+\subsection*{A fixed shift at bounded imaginary part}
+Take $s(t)=-t+iy(t)$ with $y(t)\to y_0$ finite. Let $A_0(t)>0$ denote the absolute modulus of the product of all nonsine factors on the right of \eqref{reflect}. By \eqref{leadingleft} they are nonzero. The identity for the squared modulus of sine yields
+\[
+ |F(s(t))|^2/A_0(t)^2=P(t)+o(1)
+\]
+with bounded nonnegative real trigonometric polynomial
+\[
+ P(t)=\prod_j
+ \frac{\cosh(2\pi(\lambda_j y_0+\Ima\mu_j))
+       -\cos(2\pi(\Rea\mu_j-\lambda_j t))}{2}.
+\]
+This approximation is uniform on tails since $y(t)\to y_0$ and the trigonometric factors are bounded. Put
+\[
+ C_0=2\log Q+2\sum_j\lambda_j\log\lambda_j-\log n_0+\eta .
+\]
+For every fixed real $u$ we have
+\begin{equation}\label{amp}
+ A_0(t+u)/A_0(t)=t^{du}\exp(C_0u+o(1)).
+\end{equation}
+For the gamma factors, integrate $\psi(z)=\log z+O(1/|z|)$ along the straight segment joining their arguments at $t,t+u$. The real increments are $\lambda_j u$, the imaginary increments are bounded, and uniformly on each segment $\Rea\psi(z)=\log(\lambda_j t)+o(1)$ and $\Ima\psi(z)=O(1/t)$. This proves the contribution $\lambda_j u\log(\lambda_j t)+o(1)$ to the real logarithmic increment of each factor. There are two per $j$. The remaining contributions in \eqref{reflect} and \eqref{leadingleft} are $2u\log Q$, $-u\log n_0$, and $\eta u$, respectively. This establishes \eqref{amp} without differentiation of the path.
+
+Crucially fix $u=1/d$ and $K=\exp(C_0/d)>0$. The function
+\[
+ H(t)=\frac{|F(s(t+u))|^2}{K^2t^2}-|F(s(t))|^2
+\]
+is definable with real parameters, using only rational operations on the graph. Its positive normalization $H(t)/A_0(t)^2=P(t+u)-P(t)+o(1)$. The greatest positive frequency of $P$ (cycles per unit $t$) is $\sum_j\lambda_j=d/2$, with a nonzero coefficient obtained uniquely by taking the positive-frequency term of each factor. Translation subtraction multiplies this coefficient by $\exp(2\pi i (d/2)u)-1=-2$. Thus $P(t+u)-P(t)$ is a nonzero real trigonometric polynomial of Bohr mean zero. It takes both strict signs: if it had only one sign then a strict value, uniform continuity and relatively dense almost-periods would force a nonzero mean. These strict signs recur relatively densely with fixed margins. Apply the recurrent sign criterion from Lemma~\ref{boundary}, even though $A_0$ itself need not be definable. In particular common zeros among sine factors cause no problem; we have not divided by $F$. This argument covers arbitrary definable bounded-imaginary-part paths, not just Puiseux paths.
+
+\subsection*{Unbounded imaginary part: semialgebraic paths}
+Now take $s(t)=x(t)+it$ with $x(t)\to-\infty$, a semialgebraic path, and write $x(t)\sim -B t^\rho$, $x'(t)\sim-B\rho t^{\rho-1}$ with $B,\rho>0$. Set $w=1-s$, $\theta=\arg w\in(-\pi/2,0)$. For large $t$ the sine factors are nonzero, since their imaginary arguments tend to $+\infty$. Logarithmic differentiation of \eqref{reflect}, using \eqref{leadingleft}, $\psi(\lambda_j w+\text{constant})=\log w+\log\lambda_j+O(1/|w|)$ uniformly in the right sector, and the cotangent limit $-i+O(e^{-c_jt})$, gives
+\begin{equation}\label{logd}
+ \frac{F'}{F}(s)=-d\log w-C_0-i\pi d/2+
+ O(1/|w|+e^{-\kappa t}+e^{-\kappa A})
+\end{equation}
+for some $\kappa>0$. Multiplying by $s'(t)$ and using the power rates, the phase derivative of $F(s(t))$ is
+\[
+ q(t)=-d\log|w|-C_0-dx'(t)(\theta+\pi/2)+o(1).
+\]
+The multiplied error is $o(1)$ because $(1+|x'|)/|w|\to0$ and the exponential errors dominate polynomial factors. When $0<\rho\le1$, the $x'$ term is bounded and $q\sim-d\log t\to-\infty$. When $\rho>1$, $\theta\to0$ and $q(t)\sim(\pi d/2)B\rho t^{\rho-1}\to+\infty$. The phase therefore moves by more than a full turn in every sufficiently late interval of length one, with fixed direction. The real part of the definable unit phase takes both strict signs in each such interval. Lemma~\ref{boundary} completes the pure real-field proof.
+
+\subsection*{Unbounded imaginary part: arbitrary paths over $\mathcal S$}
+The Puiseux argument does not apply to all paths definable in $\mathcal S$. Let $A=-x(t)\to\infty$ as above. By o-minimal monotonicity $A/t$ either remains bounded or tends to infinity.
+
+If $A/t$ is bounded, choose the dominant exponential in each sine:
+\begin{equation}\label{sinexp}
+ \sin(\pi(\lambda_j s+\mu_j))=\frac{i}{2}e^{-i\pi(\lambda_j s+\mu_j)}
+        \big(1-e^{2\pi i(\lambda_j s+\mu_j)}\big).
+\end{equation}
+The reflected and $E$ corrections in \eqref{leadingleft}, and the correction in \eqref{sinexp}, tend to one. Each gamma argument lies in a right sector of angle at most $\pi/2$ and has modulus comparable to $t$. Define the real function
+\[
+ \Phi_0(t)=(-2\log Q+\log n_0-\eta)t
+ -\pi\Big(\sum_j\lambda_j\Big)x(t)
+ +\sum_{j=1}^r\sum_{\ell=1}^2\Ima\big((z_{j,\ell}-\tfrac12)\log z_{j,\ell}-z_{j,\ell}\big).
+\]
+Principal logarithms on the right half-plane use real logarithm and bounded arctangent and so are definable in $\mathcal S$. Uniform Stirling on these arguments makes the unit phase of $F(s(t))$ equal to $e^{i(\Phi_0(t)+c_0)}+o(1)$ for a constant $c_0$. Each logarithmic term in the sum equals $-\lambda_j t\log t+O(t)$, since $\Ima z_{j,\ell}=-\lambda_j t+O(1)$ and $\Rea z_{j,\ell}=O(t)$. Thus $\Phi_0(t)=-dt\log t+O(t)\to-\infty$. By definable monotonicity invert this phase on a late tail and parametrize by $-\Phi_0(t)\to\infty$. The unit signal then approaches a nonconstant periodic phase. Lemma~\ref{boundary} applies.
+
+For $A/t\to\infty$ dominant phases can cancel, so instead isolate the first nonzero exponentially small correction to the modulus. Let $B_0(t)>0$ be the modulus of the right hand side of \eqref{reflect} using the leading terms in \eqref{leadingleft} and the dominant factor in \eqref{sinexp}, but \emph{keeping both gamma factors exactly}. Explicitly this is
+\begin{align*}
+ B_0(t)={}& Q^{1-2x}\pi^{-r}|C_E|e^{-\eta x}
+       |a_{n_0}|n_0^{x-1}\\[-2pt]
+ &\quad\cdot\prod_j
+   \left[|\Gamma(z_{j,1})\Gamma(z_{j,2})|\,
+         \tfrac12 e^{\pi(\lambda_j t+\Ima\mu_j)}\right].
+\end{align*}
+It is definable in $\mathcal S$: the gamma arguments approach the positive real direction within a fixed right sector with angle strictly smaller than $\pi/2$, where the exact Stirling remainder is definable by \cite[Corollary 18]{PS}. Taking the real exponential of the real part of the Stirling expression gives their moduli, not requiring the complex Gamma phase there.
+
+The exact identity and the absolutely convergent logarithmic expansions of the correction factors give
+\begin{equation}\label{residual}
+ \log\frac{|F(s(t))|}{B_0(t)}
+ =-\sum_{j=1}^r\sum_{k\ge1}
+    \frac{e^{-2\pi k\lambda_j t}}{k}
+       \Rea\big[e^{2\pi i k\mu_j}e^{2\pi i k\lambda_j x(t)}\big]
+   +O(e^{-\kappa A}).
+\end{equation}
+The positive frequency set $h=k\lambda_j$ is locally finite, and the coefficient at a grouped frequency is
+\[
+ C_h=\sum_{\{(j,k):\,k\lambda_j=h\}}\frac{e^{2\pi i k\mu_j}}{k}.
+\]
+Not all $C_h$ can vanish. Otherwise the logarithm of the finite generalized polynomial
+$\prod_j(1-e^{2\pi i\mu_j}v^{\lambda_j})$ would vanish for all sufficiently small positive $v$, by the convergent series in \eqref{residual}; the polynomial would be identically one. But its highest exponent $\sum_j\lambda_j$ has nonzero coefficient, obtained uniquely by picking the nonconstant term from every factor. A finite sum of distinct real powers cannot vanish identically on a positive interval (use its least nonzero exponent as $v\downarrow0$).
+Let $h_0$ be the least frequency with $C_{h_0}\ne0$. After multiplying \eqref{residual} by $e^{2\pi h_0t}$ the grouped tail tends uniformly to zero in $x$ because the frequency set is a finite union of progressions with a positive next gap, whose tails have elementary geometric-series bounds. The term $O(e^{-\kappa A})$ also tends to zero after that multiplication since $A/t\to\infty$. Therefore
+\[
+ e^{2\pi h_0t}\log\frac{|F(s(t))|}{B_0(t)}
+       =-\Rea\big(C_{h_0}e^{2\pi i h_0x(t)}\big)+o(1).
+\]
+The left side is a definable real signal in $\mathcal S$. Invert the eventually strictly monotone $x(t)\to-\infty$ and reparametrize by $-x(t)$ to obtain a periodic nonconstant cosine with an $o(1)$ perturbation. The sign recurrence criterion applies. This handles cancellation among equal minimal gamma slopes and all higher-harmonic cancellations without any Puiseux assumption. Theorem~\ref{wholeplane} is proved in full.
+
+\section{Extended Selberg class, Dirichlet characters, and degree zero}
+The extended Selberg class requires a Dirichlet series absolutely convergent for $\Rea s>1$, meromorphic continuation with $(s-1)^mG(s)$ entire of finite order for some integer $m\ge0$, and the functional equation \eqref{FE}, allowing $r=0$ and the conventional $\Rea\mu_j\ge0$ \cite{KP}. The ordinary Selberg class imposes additional axioms not used here. The required strip growth follows unconditionally from these analytic axioms. Enclose any fixed strip between two lines sufficiently far right and left, so absolute convergence bounds $G$ on the right and the reflected series on the left. On the left-line, the gamma ratios in \eqref{FE} are polynomially bounded in $|t|$ by vertical Stirling: their imaginary arguments have opposite $t$ coefficients of equal absolute size, permitting cancellation of the leading exponential terms; the shifts are fixed. Thus $(s-1)^mG(s)$ is polynomially bounded on both lines. Divide this entire function by a sufficiently high power of $s-b$ with $b$ outside the strip, to obtain a quotient bounded on the two vertical edges and of finite order in the strip. The strip Phragm\'en--Lindel\"of principle here follows by multiplying this quotient by
+$\exp(-\epsilon \cos(k(s-s_0)))$ where $s_0$ is the real midpoint and $k>0$ is small enough that $\cos(k(\Rea s-s_0))$ is uniformly positive throughout the closed strip. This dominates finite-order growth on distant horizontal edges, has modulus at most one on the vertical edges, and the maximum principle then applies. Letting $\epsilon\downarrow0$ bounds the quotient throughout the strip. Restore its polynomial denominator and the removed pole factor to get polynomial growth for $G$ as $|t|\to\infty$. Hence Theorem~\ref{wholeplane} covers all positive-degree extended Selberg functions, not merely those with special degrees or Ramanujan bounds.
+
+For ordinary Dirichlet characters, primitive completion (including the modulus-one character giving $\zeta$) has one gamma factor $\Gamma((s+a)/2)$, parity $a\in\{0,1\}$, $Q=(q/\pi)^{1/2}$ for conductor $q$, and degree $1$. Imprimitive characters satisfy the standard finite-factor relation
+\[
+ L(s,\chi)=L(s,\chi^*)\prod_{p\mid q',\,p\nmid q}(1-\chi^*(p)p^{-s}),
+\]
+where $q'$ is the modulus and $\chi^*$ the inducing primitive character of conductor $q$ \cite[Section 25.15]{DLMF}. The extra factors form a finite Dirichlet polynomial $E$ as in Theorem~\ref{wholeplane}. The primitive functions have the familiar finite-order meromorphic continuation (finite-order pole-removed completion follows, for example, by the usual theta-series integral for primitive completed $L$-functions and the inverse gamma factor). Hence every Dirichlet character, including imprimitive and principal cases, has the asserted whole-plane restriction criterion. More generally any automorphic $L$-function known to satisfy the stated analytic hypotheses is covered; no separate automorphic conjecture is assumed.
+
+For $r=0$ in \eqref{FE}, the degree-zero structure theorem of Kaczorowski and Perelli \cite{KP0} asserts that the extended-class function is a finite Dirichlet polynomial. For completeness this also follows by the Gaussian calculation. On a sufficiently far left line the empty-product functional equation reads
+\[
+ G(s)=\omega Q\sum_{n\ge1}\frac{\bar a_n}{n}(n/Q^2)^s .
+\]
+Both this series and the ordinary series on a sufficiently far right line converge absolutely on their respective lines. Choose an integer $m\ge1$ and integrate $G(s)m^sW(s)\,ds/i$ over either vertical line, using the entire Gaussian in \eqref{int}. The two integrals differ by $o(L)$: deform the portions above a fixed height beyond all poles and use Gaussian decay on the remaining tails, exactly as in Theorem~\ref{contour}. The normalized right integral tends to $a_m$ (divide by $\sqrt\pi L$). The normalized left integral tends to zero unless $mn=Q^2$ for a positive integer $n$, in which case its limit is $\omega Q\bar a_n/n$. This uses the same Gaussian Fourier identity and dominated convergence on each absolutely convergent line. Every nonzero $a_m$ therefore has $m\le Q^2$ and $Q^2/m$ a positive integer. For a nonzero function $Q^2$ is an integer, and the support is finite, consisting of divisors of $Q^2$.
+
+For a nonconstant finite Dirichlet polynomial the tame criterion is simply bounded imaginary part, with no restriction on real part: each term uses a real exponential of the real coordinate and restricted trigonometric functions of the bounded imaginary coordinate. On an unbounded-imaginary path with finite real limit or one tending to the right, Theorem~\ref{contour} or Theorem~\ref{generalseries} applies. On a path tending to the left the largest support index $n_1\ge2$ dominates, with $G(s)/(a_{n_1}n_1^{-s})\to1$ uniformly in imaginary part. Its unit phase ratio recovers the lattice $(2\pi/\log n_1)\Z$. These statements hold for both semialgebraic domains and arbitrary $\mathcal S$-definable domains in the corresponding expansions. A constant function on such a domain is tame and its graph is already definable in the respective base. This proves the complete degree-zero classification.
+
+\section{Gamma and joint expansions over the common ambient}
+For completeness we give the full natural-ambient Gamma refinement. Let $D$ be $\mathcal S$-definable (with parameters). Then the expansion of $\mathcal S$ by $\Gamma|_D$ is o-minimal exactly when, outside a bounded set,
+\[
+ x>R>1,\qquad |y|\log x\le C .
+\]
+In that case the graph is already definable in $\mathcal S$ with parameters. Otherwise the expansion defines $\Z$ without parameters. The same statement holds with $\R_{\mathcal G,\exp}$ as base.
+
+The tame argument of Section 3 applies with bounded instead of vanishing imaginary Stirling exponent. If this criterion fails, select a bad definable path by choice and monotonicity as in Section 4, now replacing the Puiseux bound by the unbounded quantity $|y|\log x$ on the positive-real-direction path. Away from the negative real limiting direction use the definable main phase
+\[
+ A_1(z)=(x-\tfrac12)\arg z+y\log|z|-y.
+\]
+If the limiting direction is not positive real and not negative real, the $y\log|z|$ term dominates the terms of order $|z|$. If the limiting direction is positive real, then
+$(x-\tfrac12)\arg z-y=O(y^3/x^2)+O(|y|/x)$, and $y(\log|z|-\log x)=O(|y|^3/x^2)$, so $A_1=y\log x+o(|y|)$ as required. On every selected bad path one therefore has $A_1\to+\infty$ or $-\infty$, after restricting to a tail. A principal argument in a fixed sector avoiding the negative ray is definable using real logarithms and restricted arctangent. The unit Gamma phase is $e^{iA_1}+o(1)$ by the appropriate uniform Stirling asymptotic. Invert the eventually monotone $A_1$; ratios of unit phases at the new parameters $A_1+u$ and $A_1$ tend to $e^{iu}$, yielding a lattice.
+
+For an escaping negative-real-direction path $z=-t+iy(t)$, $y=o(t)$, use the pole argument if the real ray is selected. Otherwise $|\Gamma(1-z)|$ is definable from the exact Stirling remainder on a fixed right sector by taking the exponential of its real part. Reflection gives
+\[
+ \frac{\pi^2}{|\Gamma(z)|^2|\Gamma(1-z)|^2}
+   =|\sin(\pi z)|^2
+   =\sin^2(\pi t)+\sinh^2(\pi y(t)).
+\]
+Subtract the definable hyperbolic-sine square to obtain an exact $\sin^2(\pi t)$ on a real tail. The differences of its zeros give $\Z$. These cases exhaust bad paths over an o-minimal base as before. No statement of a pure-real-field dichotomy for arbitrary nonsemialgebraic domains is made.
+
+All tame restrictions in this revised paper are definable with parameters in the single ambient $\mathcal S$. Hence for a family of Gamma restrictions, generalized Dirichlet restrictions in the absolute-convergence setting, and positive-degree or degree-zero Dirichlet $L$-function restrictions as above, the joint real-field expansion on semialgebraic domains is o-minimal exactly when all individual tame criteria hold. If one fails, that graph already defines $\Z$ without parameters. The same conclusion holds for $\mathcal S$-definable domains when expanding $\mathcal S$, using the adjusted Gamma cusp. This remains true for an arbitrary family: each first-order formula involves only finitely many graph symbols, each definable in $\mathcal S$ in the tame case.
+
+Hieronymi's recent result \cite[Theorems 1.1--1.3 and Corollary 1.4]{Hier} already gives arithmetic from whole transcendental entire functions or holomorphic functions on full punctured neighborhoods of an isolated essential singularity; in particular it covers entire-plane finite-pole transcendental examples after removing poles. It does not cover arbitrary semialgebraic paths, strips or restricted graphs, which are the subject of the present classification. The Gaussian contour method and the highest-frequency and residual-correction arguments replace any need for central limit theorems, approximate functional equations, conjectural coefficient bounds or zero estimates.
+
+\section*{Scope, version history and AI use}
+Version 1, DOI \href{https://doi.org/10.5281/zenodo.25830820}{10.5281/zenodo.25830820}, proved Theorems~\ref{gamma} and~\ref{euler}. Version 2 retains both proofs and adds arbitrary generalized Dirichlet series on fixed absolute-convergence half-planes, the Gaussian criterion beyond those half-planes, whole-plane Dirichlet and extended Selberg restrictions, and the common-ambient refinement. The generalized series without continuation or a suitable functional equation are not asserted to satisfy a left-plane classification. All tame conclusions use the cited generalized-series and Stirling-continuation theory. No statement is made about arbitrary nondefinable thin domains, the location of zeros, the Riemann hypothesis, or decidability on the tame side. Undecidability and nonrecursive enumerability of the complete theory refer to the finite pure-field-plus-graph language, and to effectively presented ambient languages containing the finite formulas interpreting arithmetic. AI assistance was substantive: it developed the version-1 phase and Euler jump arguments, the recurrent-sign criterion and Gaussian resonance, the fixed-shift all-degree argument and exponentially small residual extraction, and assisted with proof comparison, checking and drafting. No numerical approximation or formal verification is used as a proof premise, and the preprint has not been independently human-refereed.
+
+
+\begin{thebibliography}{9}
+\bibitem{PS} A.\ Padgett and P.\ Speissegger, \emph{Definability of complex functions in o-minimal structures}, J.\ London Math.\ Soc., \href{https://doi.org/10.1112/jlms.70641}{10.1112/jlms.70641}; \href{https://arxiv.org/pdf/2506.15119v2}{arXiv:2506.15119v2} (13 July 2026). Numbering as in the v2 PDF.
+\bibitem{DS} L.\ van den Dries and P.\ Speissegger, \emph{The real field with convergent generalized power series}, Trans.\ Amer.\ Math.\ Soc.\ \textbf{350} (1998), 4377--4421; and \emph{The field of reals with multisummable series and the exponential function}, Proc.\ London Math.\ Soc.\ \textbf{81} (2000), 513--565.
+\bibitem{MS} C.\ Miller and P.\ Speissegger, \emph{Expansions of the real field by canonical products}, Canad.\ Math.\ Bull.\ \textbf{63} (2020), 506--521; \href{https://arxiv.org/abs/1812.05547}{arXiv:1812.05547}.
+\bibitem{DLMF} NIST Digital Library of Mathematical Functions, Chapter 5, Sections 5.5, 5.11 and 5.15, \href{https://dlmf.nist.gov/5}{dlmf.nist.gov/5}.
+\bibitem{FHM} A.\ Fornasiero, P.\ Hieronymi, C.\ Miller, \emph{A dichotomy for expansions of the real field}, \href{https://arxiv.org/pdf/1105.2946v3}{arXiv:1105.2946v3} (2011), Theorem on p.~1.
+\bibitem{RSS} J.-P.\ Rolin, T.\ Servi, P.\ Speissegger, \emph{Multisummability for generalized power series}, Canad.\ J.\ Math.\ (2024), \href{https://arxiv.org/pdf/2203.15047v4}{arXiv:2203.15047v4}, Main Corollary.
+\bibitem{KP} J.\ Kaczorowski and A.\ Perelli, \emph{On the structure of the Selberg class, VII: $1<d<2$}, Ann.\ Math.\ \textbf{173} (2011), 1397--1441, Introduction, \href{https://doi.org/10.4007/annals.2011.173.3.4}{10.4007/annals.2011.173.3.4}.
+\bibitem{KP0} J.\ Kaczorowski and A.\ Perelli, \emph{On the structure of the Selberg class, I: $0\le d\le1$}, Acta Math.\ \textbf{182} (1999), 207--241, \href{https://doi.org/10.1007/BF02392574}{10.1007/BF02392574}.
+\bibitem{Hier} P.\ Hieronymi, \emph{Every transcendental entire function defines $\mathbb Z$ over the real field}, \href{https://arxiv.org/abs/2612.16939}{arXiv:2612.16939v1} (10 December 2026).
+
+\end{thebibliography}
+\end{document}

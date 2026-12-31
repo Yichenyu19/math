@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**514 preprints / 514 篇预印本** · **514 Zenodo DOI links / 514 条 Zenodo DOI 链接** (2026-12-31).
+**517 preprints / 517 篇预印本** · **517 Zenodo DOI links / 517 条 Zenodo DOI 链接** (2026-12-31).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -14,11 +14,13 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | BLLMAX | Positive local maxima of Rogers-Brascamp-Lieb-Luttinger functionals on convex bodies and confined stability | [10.5281/zenodo.25828938](https://doi.org/10.5281/zenodo.25828938) | [Paper and sources](2026-12-31/BLLMAX/README.md) |
 | BUSERALLP | Sharp reverse Cheeger inequalities for log-concave probabilities and higher Neumann p-variational levels | [10.5281/zenodo.25825990](https://doi.org/10.5281/zenodo.25825990) | [Paper and sources](2026-12-31/BUSERALLP/README.md) |
 | BVSTAB | From sharp Petty projection stability to affine Sobolev stability on BV | [10.5281/zenodo.25827107](https://doi.org/10.5281/zenodo.25827107) | [Paper and sources](2026-12-31/BVSTAB/README.md) |
+| COVARSIGN | Covariogram sign rigidity in arbitrary dimension and uniqueness under smoothness or strict convexity | [10.5281/zenodo.25831682](https://doi.org/10.5281/zenodo.25831682) | [Paper and sources](2026-12-31/COVARSIGN/README.md) |
 | CPLOG | Arithmetic in the full principal-unit logarithm on Cp | [10.5281/zenodo.25828898](https://doi.org/10.5281/zenodo.25828898) | [Paper and sources](2026-12-31/CPLOG/README.md) |
-| FALCONERNORM | The Falconer bound for curved and stratified convex norms | [10.5281/zenodo.25830789](https://doi.org/10.5281/zenodo.25830789) | [Paper and sources](2026-12-31/FALCONERNORM/README.md) |
+| FALCONERNORM | The Falconer bound for curved and stratified convex norms | [10.5281/zenodo.25831777](https://doi.org/10.5281/zenodo.25831777) | [Paper and sources](2026-12-31/FALCONERNORM/README.md) |
 | FHKL | A quadratic counterexample to the sharp total L1 influence bound on the discrete cube | [10.5281/zenodo.25828894](https://doi.org/10.5281/zenodo.25828894) | [Paper and sources](2026-12-31/FHKL/README.md) |
+| FINSLERFALCONER | The Falconer distance theorem on smooth strongly convex Finsler manifolds | [10.5281/zenodo.25831648](https://doi.org/10.5281/zenodo.25831648) | [Paper and sources](2026-12-31/FINSLERFALCONER/README.md) |
 | FP-Q5.5 | Failure of affine log-concavity for the first nonzero Neumann eigenvalue | [10.5281/zenodo.25739729](https://doi.org/10.5281/zenodo.25739729) | [Paper and sources](2026-12-29/FP-Q5.5/README.md) |
-| GAMMAEULER | An o-minimality-arithmetic dichotomy for complex Gamma and polynomial Euler products | [10.5281/zenodo.25830820](https://doi.org/10.5281/zenodo.25830820) | [Paper and sources](2026-12-31/GAMMAEULER/README.md) |
+| GAMMAEULER | An o-minimality-arithmetic dichotomy for complex Gamma, Dirichlet series, and L-functions | [10.5281/zenodo.25831963](https://doi.org/10.5281/zenodo.25831963) | [Paper and sources](2026-12-31/GAMMAEULER/README.md) |
 | GAUSS1801 | A sharp five-exponent window for Gauss's transformation of indefinite binary quadratic forms | [10.5281/zenodo.25826663](https://doi.org/10.5281/zenodo.25826663) | [Paper and sources](2026-12-31/GAUSS1801/README.md) |
 | HEATSTAB | Sharp fixed-time stability for Brownian heat content and mass concentration | [10.5281/zenodo.25828942](https://doi.org/10.5281/zenodo.25828942) | [Paper and sources](2026-12-31/HEATSTAB/README.md) |
 | HUNEKEPRIME | Prime ideals realizing prescribed symbolic containments, with applications to Huneke's question and uniform resurgence | [10.5281/zenodo.25829883](https://doi.org/10.5281/zenodo.25829883) | [Paper and sources](2026-12-31/HUNEKEPRIME/README.md) |
@@ -271,7 +273,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0339 | Steiner symmetrization can decrease the relative isoperimetric profile | [10.5281/zenodo.25739711](https://doi.org/10.5281/zenodo.25739711) | [Paper and sources](2026-12-29/J0339/README.md) |
 | J0341 | Sharp isomorphic Bézout inequalities for mixed volumes | [10.5281/zenodo.25795017](https://doi.org/10.5281/zenodo.25795017) | [Paper and sources](2026-12-30/J0341/README.md) |
 | J0342 | Compact nongrazing invariant hypersurfaces on nonellipsoidal billiard tables with discrete symmetry | [10.5281/zenodo.25795022](https://doi.org/10.5281/zenodo.25795022) | [Paper and sources](2026-12-30/J0342/README.md) |
-| J0343 | Determination of polytopes by their complex Fourier zero sets | [10.5281/zenodo.25795024](https://doi.org/10.5281/zenodo.25795024) | [Paper and sources](2026-12-30/J0343/README.md) |
+| J0343 | Determination of polytopes by their complex Fourier zero sets | [10.5281/zenodo.25832053](https://doi.org/10.5281/zenodo.25832053) | [Paper and sources](2026-12-30/J0343/README.md) |
 | J0345 | Global regularity of strictly positive periodic solutions of dissipative scalar stretching equations | [10.5281/zenodo.25741516](https://doi.org/10.5281/zenodo.25741516) | [Paper and sources](2026-12-29/J0345/README.md) |
 | J0346 | Failure of the capacitary Wiener sufficiency test for the biharmonic Dirichlet problem in dimension eight | [10.5281/zenodo.25795028](https://doi.org/10.5281/zenodo.25795028) | [Paper and sources](2026-12-30/J0346/README.md) |
 | J0347 | Weak cone points and capacitary angular differentiation of Green functions | [10.5281/zenodo.25795034](https://doi.org/10.5281/zenodo.25795034) | [Paper and sources](2026-12-30/J0347/README.md) |
@@ -515,7 +517,8 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | POLYLOG | Bounded-degree rigidity and power-saving level-set estimates for finite polylogarithms | [10.5281/zenodo.25827101](https://doi.org/10.5281/zenodo.25827101) | [Paper and sources](2026-12-31/POLYLOG/README.md) |
 | QENT12 | A twelve-party lift of the first Matus family and nonpolyhedrality of the quantum entropy cone | [10.5281/zenodo.25828929](https://doi.org/10.5281/zenodo.25828929) | [Paper and sources](2026-12-31/QENT12/README.md) |
 | QSEQ | Quasilength of parameter ideals via perfectoid normalized length | [10.5281/zenodo.25828891](https://doi.org/10.5281/zenodo.25828891) | [Paper and sources](2026-12-31/QSEQ/README.md) |
-| QUDITRANK | Exponential fixed-error stabilizer rank in every prime dimension: coded cycles and correlated-noise reduction | [10.5281/zenodo.25830797](https://doi.org/10.5281/zenodo.25830797) | [Paper and sources](2026-12-31/QUDITRANK/README.md) |
+| QUADRATICFALCONER | Sharp Falconer thresholds for real quadratic forms | [10.5281/zenodo.25831674](https://doi.org/10.5281/zenodo.25831674) | [Paper and sources](2026-12-31/QUADRATICFALCONER/README.md) |
+| QUDITRANK | Exponential fixed-error stabilizer rank in all cyclic dimensions: coded cycles and a mean-magic criterion | [10.5281/zenodo.25831843](https://doi.org/10.5281/zenodo.25831843) | [Paper and sources](2026-12-31/QUDITRANK/README.md) |
 | RIEMANN1855 | Strict curvature of streamlines in Riemann's model of Nobili's rings | [10.5281/zenodo.25825955](https://doi.org/10.5281/zenodo.25825955) | [Paper and sources](2026-12-31/RIEMANN1855/README.md) |
 | RIEMANN1861 | A real-variable proof of uniqueness for Riemann's S-type ellipsoid energy | [10.5281/zenodo.25825966](https://doi.org/10.5281/zenodo.25825966) | [Paper and sources](2026-12-31/RIEMANN1861/README.md) |
 | SAFFARIVAUGHAN | Two conjectural extensions of Saffari and Vaughan: paired Dickman limit laws at logarithmic-power cutoffs | [10.5281/zenodo.25829877](https://doi.org/10.5281/zenodo.25829877) | [Paper and sources](2026-12-31/SAFFARIVAUGHAN/README.md) |

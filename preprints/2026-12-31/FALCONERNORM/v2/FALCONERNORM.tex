@@ -1,0 +1,2932 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zhen Wang},pdftitle={The Falconer bound for curved and stratified convex norms}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\Hd}{\dim_{\mathrm H}}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\id}{\mathrm{Id}}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\MM}{\mathcal M}
+\newcommand{\Gg}{\mathcal G}
+\newcommand{\Vv}{\mathcal V}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\title[The Falconer bound for convex norms]{The Falconer bound for curved and stratified convex norms}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology (Xuzhou, China)}
+\email{w1957474816@gmail.com}
+\date{December 31, 2026}
+\subjclass[2020]{Primary 28A78, 42B20; Secondary 52A21, 14P15}
+\keywords{Falconer distance problem, convex norms, stationary phase, Fourier dimension, subanalytic stratification}
+\begin{document}
+\begin{abstract}
+Let $E\subset\R^d$ be compact, $d\ge2$, with Hausdorff dimension
+greater than $d/2$. We prove that its distance set for any fixed
+smooth positively curved norm on $\R^d$ has positive length.
+More generally the conclusion holds for every $\ell_p$ norm,
+$1<p<\infty$, and every strictly convex norm that is real analytic
+off the origin, without a nonvanishing curvature hypothesis in
+these latter two cases. A stratified-gradient criterion also covers
+$C^2$ subanalytic strictly convex norms. In each case the distance
+set carries a probability with power Fourier decay and a density
+of positive Besov regularity in $L^u$ for some $u>1$. We use
+the geometric preparation and combinatorial depth argument of
+OpenAI's Euclidean Falconer proof, replacing its metric-dependent
+Fourier estimates on the dual hypersurface. A local curvature
+completion along actual cross-displacements then handles the
+degenerate norms. We also establish absolute continuity of the entire product-distance law for arbitrary Frostman pairs above the threshold, and a dimension lower bound $2s-d+1$ for every positive pair relation when $(d-1)/2<s\le d/2$, extending the Euclidean subcritical theorem of Ziming Wang. The critical endpoint conclusion is dimension one. A smooth power-uniformly convex gauge criterion extends these statements beyond the stratified class.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+This revised manuscript extends version 1 (\href{https://doi.org/10.5281/zenodo.25830789}{doi:10.5281/zenodo.25830789}) by the whole-law, endpoint and smooth power-modulus results in Sections~\ref{sec:whole}--\ref{sec:power}. The original strict-threshold proof is retained.
+For a norm $F$ on $\R^d$ write
+\[
+ \Delta_F(E)=\{F(x-y):x,y\in E\}.
+\]
+Falconer's original problem concerns the Euclidean norm. The
+September 2026 proof of OpenAI \cite{OAI}, hereafter denoted
+\textup{D}, establishes the half-dimensional threshold for
+Euclidean distances. Subsequent accounts include \cite{Inami,BIY};
+the latter in particular gives a stronger conclusion about the
+Fourier dimension and density of the Euclidean distance measure.
+None of those conclusions allows one to replace the norm merely
+by invoking equivalence of norms.
+
+For other norm balls the geometry matters: Iosevich and
+\L aba \cite{IL} obtain results for convex metrics, including
+the classical threshold for smooth nonvanishing curvature,
+and Iosevich--Rudnev \cite{IR} treat lattice-like sets. In
+contrast, Bishop--Drillick--Ntalampekos \cite{BDN} construct
+a full-dimensional compact set with a null distance set, for
+some strictly convex $C^1$ norm balls. Thus a theorem for all
+strictly convex norms is false. We prove the following
+result, and explain precisely which parts of the Euclidean
+argument it uses.
+
+\begin{theorem}\label{thm:main}
+Suppose $d\ge2$ and $E\subset\R^d$ is compact with
+$\Hd E>d/2$. The following classes of norms $F$ have the
+property that $\Delta_F(E)$ supports a probability $\nu$ with
+\begin{equation}\label{eq:strong}
+ |\widehat\nu(r)|\le C(1+|r|)^{-\delta},\qquad
+ \nu=f\,dt,\qquad f\in B^\epsilon_{u,1}(\R)
+\end{equation}
+for some $\delta,\epsilon>0$ and $1<u<\infty$:
+\begin{enumerate}
+\item norms with smooth unit sphere of everywhere positive
+Gaussian curvature;
+\item every $\ell_p$ norm with $1<p<\infty$, and its invertible
+linear images;
+\item every strictly convex norm real analytic off zero;
+more generally any strictly convex norm $C^2$ off zero for
+which, on each linear subspace $V$ of dimension at least two,
+the homogeneous gradient of $F|_V$ on the Euclidean unit
+sphere of $V$ admits a finite smooth constant-rank
+stratification with the frontier property.
+\end{enumerate}
+In (3), $C^2$ subanalytic strictly convex norms off zero,
+in particular $C^2$ semialgebraic ones, satisfy the stated
+condition. Smooth strata and restrictions of the gradient
+are understood to be $C^\infty$.
+\end{theorem}
+
+In particular these distance sets have positive Lebesgue measure
+and positive Fourier dimension. The strict-threshold theorem alone makes no positive-length claim at $\Hd E=d/2$, no pinned statement, and no claim of an optimal threshold for each norm. For instance \cite[\S1.8]{BIY} discusses
+the potential for a threshold lower than $d/2$ for $\ell_d$;
+our result is an upper threshold and does not determine the
+optimal one.
+
+Our proof is a transfer using the precise geometric and
+combinatorial inputs of D, not a new proof of those inputs.
+We will use D's Sections 2--5, its scale regularization and
+list schedule, and its two-depth potential. The main work
+below is to verify the modified versions of D's analytical
+Lemmas~6.4--6.6, Proposition~7.4, Proposition~8.1 and
+Proposition~9.4. We keep the distinction between the Euclidean
+normal direction used for line tests and the direction of the
+gradient used for scalar projection tests. We then derive
+the final norm-distance Fourier estimate with the same
+profile costs as D. Our references to D's equation and result
+numbers refer to its 64-page manuscript of September 23, 2026.
+
+\section{Prepared pairs and scale notation}
+\subsection{Starting geometry on prescribed pair regions}
+It is useful to formulate the geometric preparation for a
+probability $\mu$ on a compact subset of $\R^d$ with a
+ball bound of exponent $s>d/2$, and which vanishes on
+every proper affine subspace. This additional nullity will
+be ensured by a minimal-affine-support reduction in
+Section~\ref{sec:local}. Let $U_1,U_2$ be disjoint relatively
+open neighborhoods of two distinct support points of
+$\mu$, so small that their cross-displacements have
+directions in an arbitrarily small fixed spherical patch.
+We may work with compact restrictions inside these
+neighborhoods.
+
+We use the conclusion of D, Proposition~5.10, for this
+prescribed pair region. Here is why its proof provides
+that version. Choose the generic successive orthogonal
+projections in D, Lemma~5.6, for the original common
+probability. In odd dimension $d=2k-1$, the hypothesis that
+every affine $k$-plane has measure zero holds since $k<d$.
+The projected law in $\R^{k+1}$ can therefore be chosen
+hyperplane-null. If $k+1=d$ the original nullity suffices.
+All the target dimensions are strictly greater than $d/2$.
+The simultaneous potential restrictions in that lemma
+can discard less than half the smaller of
+$\mu(U_1),\mu(U_2)$: there are only finitely many potential
+bounds to impose, each with an arbitrarily small deletion.
+Both regions thus survive with a common ball exponent
+$S+\chi$, where $S=d/2$ and $\chi>0$. By inner regularity
+take compact subsets of both with positive mass. Their
+smallest projected laws have no atoms, so one can choose
+two support locations with distinct smallest projected
+images and shrink the two neighborhoods to be separated
+in all required spaces.
+
+Now apply the radial density estimate D, Lemma~5.7, to
+these separated laws projected to $\R^{\lfloor S\rfloor+1}$.
+The finite-energy hypotheses hold by the ball bounds,
+with the energy exponent chosen strictly below $S+\chi$.
+Pull back its positive compact restrictions and normalize.
+In even dimensions use D, Lemma~5.8. In odd dimensions
+the hyperplane-null laws in $\R^{k+1}$ satisfy D,
+Lemma~5.9, and the half-dimensional gain follows by
+D, Proposition~5.4 together with the lower-dimensional
+cap estimate. These lemmas require only the two separated
+laws and do not require adding pairs outside the prescribed
+regions. All restrictions are inside $U_1$ and $U_2$.
+This checks the localization; it is not an inference
+from the Euclidean unpinned distance theorem.
+
+After a common Euclidean similarity, the outcome is as
+follows. The probabilities $\mu_1,\mu_2$ have compact
+separated supports $E_1,E_2$ in a fixed root cube and
+the common ball exponent $S+\chi$. For each sufficiently
+small fixed $\omega>0$ there are decreasing pair sets
+$\Gamma_N\subset E_1\times E_2$ such that:
+\begin{itemize}
+\item the intersection $\Gamma_\infty$ has positive
+$(\mu_1\otimes\mu_2)$-mass;
+\item $\Gamma_N$ is a disjoint union of at most
+$C2^{2d\omega N}$ Borel products;
+\item for any fixed $e>0$, after discarding a pair
+exception of mass $O(2^{-c(e)N})$ within $\Gamma_N$,
+the two conditional direction subprobabilities have
+$S$-cap bounds with loss $2^{eN}$ at all radii
+$2^{-N}\le u\le1$.
+\end{itemize}
+The conditional direction measures here are restrictions
+of the original opposite marginal, without fiber
+renormalization. In even dimensions $\Gamma_N=E_1\times E_2$.
+In odd dimensions D's incremental deletion inequality
+(5.16) also gives
+\begin{equation}\label{eq:tail}
+ (\mu_1\otimes\mu_2)(\Gamma_N\setminus\Gamma_\infty)
+       \le C2^{-\eta_0 N},\qquad \eta_0>0.
+\end{equation}
+Indeed at fine preparatory scale $j$ the mass newly lost
+is bounded by
+$C2^{-j(a/2-2C_0 b)}+2^{-b\lfloor j/3\rfloor}$
+in the notation of D, Lemma~5.9, where $a>1/2$ and $b>0$
+is chosen sufficiently small. The construction cuts off
+at $\lfloor\omega N\rfloor$. Summing the tail of these
+losses gives \eqref{eq:tail}; pullback preserves product
+masses. This is a rate from the construction, not an
+assumption that monotone pair filters converge at a
+specified speed. In what follows $\omega$ is chosen
+after the main Fourier parameters as in D, Remark~5.11.
+
+\subsection{Profiles and descriptors}
+We use the regularized class laws of D, Lemma~3.1 and
+Section~6. Write $R=2^N$, fix small parameters
+$\kappa,\sigma>0$, and put $q_0=\lceil\kappa N\rceil$.
+For any one class law $\rho$ write its mass curve as
+$m:[0,1]\to[0,d]$ and set
+\[
+ \begin{split}
+ M(a)&=R^{-m(a/N)},\qquad A_a=m(a/N)-Sa/N,\\
+ I(a,p)&=m(p/N)-m(a/N),\\
+ k(g,p)&=A_p-\min_{g\le j\le p}A_j .
+ \end{split}
+\]
+In particular $M(p)/M(a)=R^{-I(a,p)}$ exactly.
+The mass and occupied-cell comparisons we use are
+D, Lemma~6.1; a depth-$a$ class cell has mass at
+most $R^{O_d(\sigma)}M(a)$, the number of its
+occupied depth-$p$ descendants is
+$R^{I(a,p)+O_d(\sigma)+o(1)}$, and the rescaled
+conditional law of a depth-$p$ cell has $S$-ball loss
+$R^{A_p-\min_{[p,t]}A+O_d(\sigma)}$ down to scale
+$2^{-(t-p)}$. The retained classes have original
+weights summing to at most one, a subpower count,
+and a power-small total omitted mass.
+
+A parallel descriptor $[g,p]$ has anchor $p$ and
+length $p-g$; a projection descriptor $[p,t]$ has
+anchor $p$ and length $t-p$. These types are distinct.
+We keep D's policy and descriptor lists $\MM(a,t)$
+of Lemma~6.7, including their polynomial size,
+containment, and anchor/length properties. All of
+these are defined by depth intervals and the profile,
+not the norm. The two-depth potential is
+\begin{equation}\label{eq:potential}
+ \Vv([a,t])=
+ \min_{\substack{a\le i<j\le t\\j-i\ge10q_0}}(A_i+A_j)
+\end{equation}
+for intervals having width at least $10q_0$.
+Its combinatorial payment and transition bounds are
+D, Lemmas~10.2--10.3. We restate the estimates needed
+for these inputs after deriving their analytical
+hypotheses.
+
+\section{Dual geometry and angular tests}\label{sec:geometry}
+Until Section~\ref{sec:local}, let $F$ be a norm whose
+unit sphere is smooth with everywhere positive
+Gaussian curvature, in the current Euclidean
+ambient dimension $d$. By a positive scalar
+normalization suppose
+\begin{equation}\label{eq:compar}
+ c|z|\le F(z)\le |z|,\qquad c>0.
+\end{equation}
+Use
+\[
+ e(z)=z/|z|,\qquad q(e)=\nabla F(e),\qquad
+ Q(e)=q(e)/|q(e)| .
+\]
+The homogeneous norm is the support function of
+its dual unit ball. Hence $q(e)$ is the unique
+supporting point of that ball with unit outward
+normal $e$, and $q(e)\cdot e=F(e)>0$.
+The map $dq_e=D^2F(e)$ on $e^\perp$ is symmetric
+positive definite: the Hessian on the tangent
+space of a unit level is proportional to the
+positive second fundamental form, and its
+kernel is precisely the radial line. Homogeneity
+gives $dq_e(e^\perp)\subset e^\perp$. By
+compactness the tangent eigenvalues are bounded
+above and away from zero. Thus $q$ parametrizes
+the entire dual boundary, and its radial
+projection $Q$ is a smooth bi-Lipschitz
+diffeomorphism of the Euclidean sphere. Both
+$q$ and $Q$ are odd.
+
+We always use Euclidean directions $e(x-y)$ for
+line incidence and stationary support masks.
+Set $D(x,y)=F(x-y)$ for scalar distances. To
+define the internal separated cells choose a
+power of two $K_0>1000(d+1)/c$, and replace
+D (7.1) by
+\begin{equation}\label{eq:sep}
+ K_0 2^{-a}/8\le F(c_X-c_Y)\le4K_0 2^{-a},
+\end{equation}
+where $c_X,c_Y$ are the centers of depth-$a$ cells.
+The point-to-center perturbation costs at most
+$2\sqrt d\,2^{-a}$ in $F$. Hence all distances
+are comparable to $2^{-a}$ and all normal
+directions lie in a small fixed cap. An outgoing
+smooth cutoff $\psi$ with $0\le\psi\le1$ is chosen
+to be one on a fixed neighborhood of these
+directions and zero near their antipodes, with
+uniformly bounded fixed-order derivatives. The
+outer root has its own fixed positive separation
+and small patch, from Section~2. Its constants
+may depend on the prepared supports.
+
+For each descriptor we use D's widths
+\[
+ W_i(n)=(2-i/J_0)2^{-n}R^{500\sigma},\qquad
+ 0\le i\le J_0,
+\]
+where $J_0=\lceil100(1/\kappa+1/\sigma)+100\rceil$.
+Retain the parallel test (6.4) as it stands,
+including the ball of radius $10(d+1)2^{-g}$,
+the Euclidean lines directed by $e$, and the
+threshold $R^{k(g,p)+C_d\sigma}$. Only the
+projection test (6.5) is changed: on an occupied
+depth-$p$ cell $P$, with conditional probability
+$\rho_P=\rho|_P/\rho(P)$, impose
+\begin{equation}\label{eq:test}
+ (\rho_P\otimes\rho_P)
+ \{ |(z-z')\cdot Q(e)|\le W_i(t)\}
+ \le 2^{-(t-p)}R^{A_p-\min_{[p,t]}A+C_d\sigma}.
+\end{equation}
+Denote a good set, of either type, by
+$\Gg_{i,\mathrm t}(P)$; for a point $x$ use its
+unique anchor cell, and set the good sets empty on
+unoccupied anchors.
+
+\begin{lemma}\label{lem:masks}
+The level-zero failure bound of D, Lemma~6.4,
+holds for these tests, with the same exponent
+$R^{-\sigma}$ for all sufficiently large $N$.
+The smooth masks of D, Lemmas~6.5--6.6, can be
+constructed with the same scales and their support
+and derivative conclusions.
+\end{lemma}
+\begin{proof}
+The parallel proof does not change. For the
+projection test, any spherical subprobability
+$\xi$ with cap bound $R^\sigma u^S$ on
+$[R^{-1},1]$ pushes by $Q$ to one with cap bound
+$C_F R^\sigma u^S$ on that interval: use a fixed
+cap covering at the lower endpoint. With
+$H=2^{t-p}$, D, Lemma~6.3, applied to the
+rescaled conditional law and this pushed angular
+law yields
+\[
+ \int_{-H}^H\int|\widehat{\rho_{P,\rm res}}(rQ(e))|^2
+       \,d\xi(e)\,dr
+ \lesssim_F
+ (1+\log H)R^{A_p-\min_{[p,t]}A+(C_d'+1)\sigma}.
+\]
+Here $\rho_{P,\rm res}$ is the conditional law
+scaled to a unit-size cell. The positive
+$\operatorname{sinc}^2$ majorant of the collision
+interval, with tolerance $2H^{-1}R^{500\sigma}$,
+has Fourier transform bounded by the tolerance
+and supported in $[-H,H]$. The expectation of
+the collision in \eqref{eq:test} at level zero
+is therefore at most
+\[
+ C_F H^{-1}(1+\log H)
+       R^{A_p-\min_{[p,t]}A+(C_d'+501)\sigma}.
+\]
+Markov's inequality with a fixed larger
+$C_d$ gives the stated exceptional bound for
+large $N$. A fixed $F$-dependent constant is
+absorbed by the spare power of $R^\sigma$.
+
+For a descriptor of length $\ell$ set
+$D_\ell=\max(1,2^\ell R^{-50\sigma})$.
+When $e$ changes by at most a fixed sufficiently
+small multiple of $D_\ell^{-1}$,
+the parallel test changes its displacement by at
+most $O_d(2^{-p}R^{50\sigma})$ at fine depth $p$.
+For a projection descriptor the Lipschitz bound
+for $Q$ gives $O_F(2^{-t}R^{50\sigma})$ at fine
+depth $t$. These are smaller than the consecutive
+width gaps $2^{-n}R^{500\sigma}/J_0$.
+Therefore a closed sufficiently small
+$D_\ell^{-1}$-neighborhood of the lower-level
+good set is contained in the next level.
+Convolution by an antipodally invariant spherical
+bump on this neighborhood yields a $[0,1]$ mask
+equal to one on $\Gg_{i,\mathrm t}$ and
+supported in $\Gg_{i+1,\mathrm t}$. It is
+even in $e$, constant in $x$ on its anchor,
+and has angular derivatives of order $j$
+bounded by $C_{j,F}D_\ell^j$.
+
+Products with a fixed polynomial number of factors,
+and a fixed total order of prescribed normalized
+derivatives, consequently have all the derivative
+and support properties of D, Lemma~6.6, with
+\begin{equation}\label{eq:Dstar}
+ D_* = R^\sigma D_{\max},\qquad
+ D_{\max}=\max(1,2^L R^{-50\sigma}),
+\end{equation}
+where $L$ is the greatest descriptor length.
+Indeed derivative expansion has only a polynomial
+number of terms in $N$ at each fixed order;
+the extra $R^\sigma$ absorbs this count.
+Each differentiated factor stays within its
+original support. No spatial differentiation
+has been used.
+\end{proof}
+
+\section{Uniform stationary phase and shell conversion}
+\subsection{Direct and inverse expansions}
+Put $n=d-1$. We prove the substitute for D,
+Lemma~7.5. For $z\ne0$, $r>0$, set
+$e_0=e(z)$ and $\Lambda=rF(z)$, so that
+\[
+ rq(e)\cdot z = \Lambda\phi_{e_0}(e),\qquad
+ \phi_{e_0}(e)=q(e)\cdot e_0/F(e_0).
+\]
+The two critical points are exactly $e=\pm e_0$:
+since $dq_e$ is invertible on $e^\perp$,
+stationarity is equivalent to $e_0\perp e^\perp$.
+Their values are $\pm1$. Differentiating
+$dq_e(u)\cdot e=0$ shows that the Hessian at
+$e_0$ is $-dq_{e_0}/F(e_0)$ on $e_0^\perp$.
+It is uniformly negative definite, and at
+$-e_0$ uniformly positive definite. All fixed
+derivatives of the normalized phase are bounded
+on the compact sphere parameter space.
+
+\begin{lemma}\label{lem:stat}
+Suppose $b$ is a smooth spherical amplitude with
+$\norm{b}_{C^j}\le C_j A^j$, $A\ge1$, at
+the orders used below. There are global
+smooth-coefficient differential operators
+$L_{j,\pm}$ of order at most $2j$ such that
+the outgoing expansion is
+\begin{equation}\label{eq:direct}
+ \begin{split}
+ \int_{\Sph^{d-1}}\ee^{ir q(e)\cdot z}\psi(e)b(e)\,de
+ &=\Lambda^{-n/2}\left[
+    \ee^{i\Lambda}\sum_{j=0}^{J-1}\Lambda^{-j}(L_{j,+}b)(e_0)
+     +E_J\right],\\
+ |E_J|&\le C_{J,F}\Lambda^{-J}A^{2J+d+2}.
+ \end{split}
+\end{equation}
+Without $\psi$, the full-sphere expansion adds\[
+ \ee^{-i\Lambda}\sum_{j<J}\Lambda^{-j}(L_{j,-}b)(-e_0)
+\]
+inside the brackets, with the same extracted error bound.
+If $\Lambda\ge R^{c_1\sigma}$,
+$A^2/\Lambda\le R^{-c_1\sigma}$ and $A\le R^2$,
+there are differential operators $B_j$, of order
+at most $2j$, giving the outgoing inverse expansion
+\begin{equation}\label{eq:inverse}
+ \ee^{i\Lambda} b(e_0)=
+ \Lambda^{n/2}\sum_{j=0}^{J-1}\Lambda^{-j}
+ \int\ee^{ir q(e)\cdot z}\psi(e)(B_jb)(e)\,de
+      +O(R^{-T})
+\end{equation}
+with any fixed desired $T>0$, by choosing fixed
+$J$ large enough. All expansions are uniform
+over the separated geometries with the stated
+derivative bounds.
+\end{lemma}
+\begin{proof}
+Use a finite collection of tangent charts with
+smaller closed parameter patches. Near the
+maximum, the smooth parameter-dependent
+Morse change of coordinates makes
+$\phi_{e_0}=1-|u|^2/2$ with derivatives bounded
+uniformly in $e_0$. For example one can factor the
+quadratic Taylor remainder in a moving tangent
+chart as $u^\top H(e_0,u)u/2$ with $H$ positive
+definite, and use $H(e_0,u)^{1/2}u$ as coordinates
+near the critical point. The inverse function
+theorem and compact parameter patches give the
+uniform bounds. Use a smooth cutoff identically
+one near the critical point. The corresponding
+amplitude $a(u)$, including the Jacobian, is
+compactly supported on a fixed patch and has
+derivatives bounded by $C_j A^j$.
+
+Fourier evaluation of the quadratic oscillatory
+integral and Taylor expansion of its multiplier
+$\ee^{i|\xi|^2/(2\Lambda)}$ yield coefficients of
+differential order at most $2j$ in $b$.
+The extracted remainder is bounded by
+\[
+ C_J\Lambda^{-J}\int|\xi|^{2J}|\widehat a(\xi)|\,d\xi
+ \lesssim_J \Lambda^{-J} A^{2J+d+2},
+\]
+by integration by parts in the Fourier transform
+of the compact amplitude. At the minimum the
+quadratic sign is reversed. Away from both
+stationary patches the angular gradient has a
+uniform lower bound. Integrating by parts
+$J+\lceil n/2\rceil$ times gives after extraction
+of $\Lambda^{-n/2}$ an error bounded by
+$C\Lambda^{-J}A^{J+\lceil n/2\rceil}$, hence by
+the stated bound. On overlaps, local coefficients
+agree, by uniqueness of an asymptotic expansion
+for each fixed $b$ and $e_0$. They thus determine
+the global differential operators.
+
+The leading outgoing coefficient is multiplication
+by the nonvanishing smooth function
+\[
+ c_0(e)=(2\pi)^{n/2}\ee^{-i\pi n/4}
+             \det(dq_e/F(e))^{-1/2}
+\]
+for ordinary area measure and an orthonormal
+tangent basis. Define
+\[
+ B_0=L_{0,+}^{-1},\qquad
+ B_j=-L_{0,+}^{-1}\sum_{h=1}^j L_{h,+}B_{j-h}.
+\]
+The order bounds follow by induction. Applying
+\eqref{eq:direct} to $B_jb$ through order $J-j$,
+then multiplying by $\Lambda^{n/2-j}$, yields
+the exact cancellation of all intermediate powers,
+by $\sum_{h+j=k}L_{h,+}B_j=\id$ for $k=0$ and
+zero for $k>0$. The extracted errors are bounded
+by $C_J\Lambda^{-J} A^{2J+d+2}$. Since
+$(A^2/\Lambda)^J A^{d+2}\le
+R^{-c_1\sigma J+2(d+2)}$, a fixed large $J$
+gives \eqref{eq:inverse}. The same observation
+makes the direct extracted errors arbitrarily
+power-small.
+
+Each operator is local, so if $b$ contains
+a product of masks (possibly already angularly
+differentiated), every nonzero coefficient
+imposes their original supports at the
+stationary point. Finally, coefficients of
+the form $\Lambda^{-j}(L_{j,\pm}b)(\pm e_0)$
+have uniformly bounded fixed-order derivatives
+in $r/2^v$ on a fixed positive shell, if
+$A^2/\Lambda$ is small: the sole radial
+dependence is a power of $r/2^v$. These
+facts also apply to the full-sphere expansion
+used below.
+\end{proof}
+
+\subsection{Weighted conversion}
+Use D's admissible endpoint symbols: a
+measurable bounded spatial multiplier,
+a bounded number of smooth angular factors,
+and the descriptor masks with prescribed
+normalized derivatives. Total prescribed
+order and fixed numerical bounds are
+independent of $N$. Define the endpoint
+transforms on a depth-$a$ cell by
+\[
+ U_X(r,e)=\frac{1}{M_1(a)}
+ \int_X\ee^{ir q(e)\cdot x}b_x(e)\,d\rho_1(x),
+\]
+with $V_Y$ defined using $\rho_2$, with
+the opposite Fourier sign for the shared
+difference phase as needed. The independent
+angular energy is
+\begin{equation}\label{eq:H}
+ \Hh(a,v)=2^{d(v-a)}\int\Psi(r/2^v)
+ \left(\int |U_X|^2 de\right)
+ \left(\int |V_Y|^2 de\right)\frac{dr}{2^v},
+\end{equation}
+where $\Psi$ is the fixed nonnegative shell
+majorant of D. The shared-angle energy
+$\Hh_F^{\rm sh}$ is instead defined by
+replacing the product of angular integrals
+with the square of $\int\psi(e)U_X(r,e)V_Y(r,e)\,de$.
+Conjugated spatial multipliers are permitted
+in these formulas. With the bounded cutoff,
+angular Cauchy--Schwarz gives the bound by
+\eqref{eq:H} (a fixed angular factor is
+harmless). A reached mask factor with anchor
+at most $a$ can be factored out of an
+endpoint transform as it is constant in
+space on that cell. Its normalized modulus
+bound permits its removal in the independent
+positive energy at bounded cost; this is
+not permissible before taking the square
+in an arbitrary shared-angle integral.
+
+For separated $X,Y$, let $\nu_{X,Y}$ be
+the scalar pushforward under $F(x-y)$,
+with weight
+\[
+ \frac{(2^a F(x-y))^{-n/2}}{M_1(a)M_2(a)}
+       b_x(e(x-y))b_y(e(x-y))
+\]
+and any extra bounded spatial factors.
+Initially the masks in $b$ are undifferentiated.
+This is the weight of D (7.9), now with
+norm distance.
+
+\begin{lemma}\label{lem:shell}
+For $v-a\ge20\sigma N$ and
+$L\le(v-a)/2+\sigma N$, the shell conversion
+of D, Proposition~7.4, holds:
+\[
+ 2^{-a}\int_{2^{v-1}}^{2^{v+1}}
+         |\widehat{\nu_{X,Y}}(r)|^2\,dr
+ \le R^{o(1)}\sup\Hh_F^{\rm sh}(a,v)+O(R^{-T}).
+\]
+The new symbols retain all descriptors, anchors
+and smoothing indices; their derivative
+budget and other angular bounds are enlarged
+by fixed amounts only. The same assertion
+holds at the separated outer root.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:sep}, on the shell
+$\Lambda=rF(x-y)\asymp_F2^{v-a}$, and
+\[
+ D_*^2/\Lambda\lesssim_F R^{-18\sigma},
+ \quad \Lambda\gtrsim_F R^{20\sigma},\quad
+ D_*\le R^2.
+\]
+Use \eqref{eq:inverse} with $A=D_*$.
+The weight cancels its main distance factor
+exactly:
+\begin{equation}\label{eq:cancel}
+ (2^aD)^{-n/2}(rD)^{n/2}(rD)^{-j}
+    =(r2^{-a})^{n/2-j}(2^aD)^{-j}.
+\end{equation}
+The order-$2j$ operator $B_j$ is a
+finite sum of words in fixed spanning
+smooth spherical fields, with smooth
+coefficients, by a partition of unity
+on sphere charts. Expand its derivatives
+over the individual masks and extra
+factors. Divide each differentiated
+mask by its own $D_\ell$ to the relevant
+power, as required by the admissibility
+convention. The extracted scales have
+product at most $D_{\max}^{2j}$. In
+\eqref{eq:cancel} the inverse power pays
+for them since
+\[
+ 2^{-j(v-a)}D_{\max}^{2j}
+ \le \max(2^{-(v-a)},R^{-98\sigma})^j\le1 .
+\]
+There are only $R^{o(1)}$ choices of
+derivative allocation at fixed order.
+The smooth angular coefficients are
+allowed extra factors.
+
+The remaining scalar function $(2^a D)^{-j}$
+on two separated cells is an absolutely
+summable sum of separated bounded endpoint
+functions. To see this, use center-plus-scaled
+coordinates on the two cells. The rescaled
+norm argument ranges over a fixed compact
+set away from zero in a neighborhood
+of these boxes. Extend the smooth
+negative power by cutoffs to a larger
+fixed torus and take its Fourier
+series in both variables. Uniform
+smoothness gives bounded absolute
+coefficient sum, and a Fourier
+exponential splits into two factors
+of modulus one. At the outer root a smooth cutoff
+away from the diagonal is equal to one on the compact
+separated supports, giving the same expansion there. It is the
+replacement of D, Lemma~7.6.
+
+As a result $\widehat\nu(-2^v s)$ is
+$2^{n(v-a)/2}$ times a linear combination
+of shared-angle integrals with total
+coefficient sup norm $R^{o(1)}$ on
+$1/2\le s\le2$, plus arbitrary-power
+error. The normalized cell masses,
+shell lengths and bounded distance
+weight cost at most fixed powers of
+$R$, so increasing the accuracy in
+Lemma~\ref{lem:stat} covers them.
+The triangle inequality in shell $L^2$
+and
+\[
+ 2^{-a}2^v2^{n(v-a)}=2^{d(v-a)}
+\]
+give the assertion for the outgoing
+sign. Conjugation gives the opposite
+sign. All symbol supports and
+descriptors are as claimed.
+\end{proof}
+
+\section{The two-angle graph estimate}\label{sec:graph}
+We now prove the replacement of D,
+Proposition~8.1. Let $0\le a<p\le v\le N$
+and set $h=p-a$, $q_*=v-p$. Its
+hypotheses are
+\begin{equation}\label{eq:graphhyp}
+ h\le q_*+2\sigma N,\quad
+ L\le q_*+2\sigma N,\quad q_*\ge10\sigma N.
+\end{equation}
+Each endpoint symbol must impose a
+parallel descriptor $[g_j,p]$ for its
+own class at a fixed admitted level,
+with $a\le g_j<p$, $g_j\le a+2\sigma N$.
+No separation is required between the
+two parent cells.
+
+\begin{lemma}\label{lem:graph}
+Under these hypotheses, the energy
+\eqref{eq:H} is at most
+\begin{equation}\label{eq:graph}
+ R^{-\sum_{j=1}^2(A_{j,p}-A_{j,a})
+        +\min_j k_j(a,p)+O_d(\sigma)+o(1)}
+ \max_{P,Q}\Hh_{P,Q}(p,v)+O(R^{-T}),
+\end{equation}
+where $P,Q$ are occupied depth-$p$
+descendants, and each child retains
+the restricted original symbols.
+The estimate holds for the shared-angle
+energy on separated supports as well.
+\end{lemma}
+\begin{proof}
+Set
+\[
+ \delta_*=\min(c_*,2^{-h}R^{10\sigma}),\qquad
+ \tau=2^{-p}R^{30\sigma},
+\]
+using a fixed small $c_*>0$. Split the
+transforms at depth $p$ and insert
+a nonnegative smooth partition of
+unity into angular caps of radius
+$O(\delta_*)$ in each variable, as in
+D (8.5)--(8.7). For fixed cap centers
+$e_1,e_2$, use row and column labels
+$(P,Q),(P',Q')$. If the integral of
+the cap weight times the squared
+symbol over a cell and its angles
+is zero, that cell-cap term vanishes;
+otherwise a point-angle witness
+satisfying the parallel descriptor
+exists. These are whole-term eligibility
+conditions, not pointwise angular
+restrictions.
+
+Let $d_1=c_P-c_{P'}$, $d_2=c_Q-c_{Q'}$,
+and let $\Delta_1,\Delta_2$ be the
+corresponding actual point differences.
+Their lengths are $O_d(2^{-a})$.
+Retain the whole term when eligible
+and
+\begin{equation}\label{eq:edge}
+ |P_{e_j^\perp}d_j|\le\tau\quad(j=1,2),\qquad
+ |q(e_1)\cdot d_1+q(e_2)\cdot d_2|\le\tau .
+\end{equation}
+The phase in the actual angular pair
+is $r(q(w_1)\cdot\Delta_1+q(w_2)\cdot\Delta_2)$.
+Replacing points by centers or
+angles by cap centers changes the
+tests in \eqref{eq:edge} by at most
+$O_F(2^{-p}+2^{-a}\delta_*)=o(\tau)$.
+
+If the scalar constraint fails,
+the radial derivative in $r/2^v$
+is bounded below in modulus by
+$2^v\tau/2$ throughout the term.
+Radial integration by parts, with
+$2^v\tau\ge R^{40\sigma}$, gives
+arbitrary power decay.
+
+If a perpendicular constraint
+fails, say at $e_1$, put
+$t=P_{e_1^\perp}d_1/|P_{e_1^\perp}d_1|$,
+$u=(dq_{e_1})^{-1}t$, and extend the
+tangent vector by $V(w)=u-(u\cdot w)w$.
+The vector field and all fixed
+derivatives are bounded uniformly.
+At the cap center
+$dq_{e_1}V(e_1)\cdot d_1
+    =|P_{e_1^\perp}d_1|>\tau$.
+The same perturbation bound now shows
+that $|V\Phi|\gtrsim2^v\tau$ throughout
+the cap, where $\Phi$ is the phase.
+All positive-order $V$ derivatives
+of $\Phi$ are $O_{j,F}(2^v2^{-a})$.
+For the amplitude the differentiation
+scale is $1+D_*+\delta_*^{-1}$.
+Repeated use of the formal adjoint
+of $(iV\Phi)^{-1}V$ bounds the angular
+integral, with $m$ repetitions, by
+\[
+ C_{m,F}\left(
+ \frac{1+D_*+\delta_*^{-1}+2^{-a}/\tau}{2^v\tau}
+ \right)^m.
+\]
+Indeed a differentiated reciprocal
+loses a factor at most a constant
+times $1+2^{-a}/\tau$, while each
+new reciprocal gains $(2^v\tau)^{-1}$;
+the bounded derivatives and divergence
+of $V$ cost constants. The reciprocal
+can be smoothly extended across a
+slightly larger cap since the
+derivative stays separated from zero.
+By \eqref{eq:graphhyp},
+\[
+ D_*\lesssim R^\sigma+2^{q_*}R^{-47\sigma},
+ \qquad
+ \delta_*^{-1}\lesssim 1+2^{q_*}R^{-8\sigma},
+ \qquad 2^{-a}/\tau\le 2^{q_*}R^{-28\sigma}.
+\]
+The ratio is $O_F(R^{-26\sigma})$.
+All cell sums, cap counts and mass
+normalizations prior to this estimate
+cost at most fixed powers of $R$.
+Choosing $m$ large proves that discarding
+nonretained edges changes the integrated
+energy by $O(R^{-T})$. No spatial
+derivative or nonsmooth angular cutoff
+occurs.
+
+We next count the retained graph.
+Fix a row and first consider the
+unknown partner of profile $j$.
+Its center lies within $\tau$ of a
+line in direction $e_j$ through the
+fixed mate. Group these candidates
+by depth-$g_j$ ancestors, of which
+there are at most $R^{2d\sigma}$.
+Within a nonempty group choose an
+eligible reference cell with witness
+angle $w_*$. All candidate centers
+are in the reference ancestor ball,
+and their distances to the line
+through the reference center in
+direction $w_*$ are
+$O_d(\tau+2^{-g_j}\delta_*)$,
+smaller than the parallel-test width.
+The count in the group is at most
+$R^{k_j(g_j,p)+C_d\sigma}$, and
+$k_j(g_j,p)\le k_j(a,p)$. Once that
+first unknown is fixed, the scalar
+condition in \eqref{eq:edge} fixes
+the remaining displacement's
+longitudinal coordinate along its
+own normal to an $O_F(\tau)$ interval:
+the coefficient is $q(e)\cdot e=F(e)\ge c$,
+and the transverse error is $O_F(\tau)$.
+The perpendicular coordinates already
+lie in a ball of radius $\tau$.
+Thus the other unknown has at most
+$O_F(R^{30d\sigma})$ choices.
+We may start with either profile,
+and the reverse row-column argument
+is identical. Both degrees are
+bounded by
+\[
+ R^{\min_j k_j(a,p)+O_d(\sigma)+o(1)} .
+\]
+No angle between the two cap directions
+has been divided out.
+
+On retained edges apply
+$2|uv|\le|u|^2+|v|^2$ using both graph
+degree bounds. Summing the nonnegative
+cap partition weights costs one, and
+integration against the common
+positive radial cutoff gives child
+independent energies with every
+symbol unchanged. The exact model-mass
+splitting factors occur squared; the
+number of row labels is at most
+$R^{I_1(a,p)+I_2(a,p)+O_d(\sigma)+o(1)}$.
+Consequently the remaining profile
+factor is
+\[
+ R^{-2(I_1+I_2)}R^{I_1+I_2+O_d(\sigma)+o(1)}
+             2^{d(p-a)}
+ =R^{-\sum_j(A_{j,p}-A_{j,a})+O_d(\sigma)+o(1)}.
+\]
+Combining this with the degree
+estimate proves \eqref{eq:graph}.
+Angular Cauchy--Schwarz supplies the
+shared-angle assertion.
+\end{proof}
+
+\section{Recursive states and the norm collision estimate}\label{sec:recursive}
+We verify the full analogue of D,
+Proposition~9.4. For a single class
+law $\rho$ and separated depth-$a$
+cells $X,Y$, let $\theta_i^{X,Y}(a,t)$
+be the raw product law restricted
+to pairs satisfying the whole
+$\MM(a,t)$ list at level $i$ at
+both endpoints. Its positive state is
+\[
+ \DD_i(a,t)=2^{t-a}M(a)^{-4}
+   (\theta_i^{X,Y}(a,t)\otimes\theta_i^{X,Y}(a,t))
+         \{|D-D'|\le C_0 2^{-t}\},
+\]
+where $C_0=100(d+1)$ and separation
+is \eqref{eq:sep}. We suppress the
+cells in the state notation. An
+angular state $\Hh_i^{B}(a,v)$
+is \eqref{eq:H} with the descriptor
+list of retained base interval $B$,
+discarding anchors already reached
+at depth $a$, and with the admitted
+symbols at index $i$. Use D's same
+policy for $p$ at a positive state,
+and at an angular state put
+\[
+ L_0=\max(L,\lceil10\sigma N\rceil),
+       \qquad h=v-2L_0.
+\]
+The possible types and costs are
+those in the following table, whose
+depth choices are exactly those of
+D (9.8)--(9.9):
+\[
+\begin{array}{c|c|c}
+ \text{type}&\text{child}&\text{cost}\\ \hline
+ \text{suffix}&\DD_{i+1}(a,p)&A_p-\min_{[p,t]}A\\
+ \text{low}&\DD_{i+1}(a,v)&0\\
+ \text{high}&\Hh_i^{[a,t]}(p,v)&k(a,p)\\
+ \text{direct}&\Hh_i^B(p,v)&k(a,p)\\
+ \text{near}&\Hh_i^B(h,v)&0\\
+ \text{far}&\DD_{i+1}(b,v)&0
+\end{array}
+\]
+Each non-low transition has multiplier
+$R^{-2(A_{a'}-A_a)+\mathrm{cost}+O_d(\sigma)+o(1)}$,
+where $a'$ is the child's start.
+The low transitions must have only
+$R^{o(1)}$ multiplier, without a fixed
+power loss. All estimates allow an
+arbitrary negative-power error and a
+polynomial number of children. We
+check these assertions in turn.
+
+\subsection{Suffix}
+This step, used when $2p>a+t$,
+is where the gradient projection test
+is needed. Retain a depth-$p$ cell
+pair $P,Q$ when it has a parent
+good-pair witness. Put $z_0=c_P-c_Q$,
+$e_0=e(z_0)$. By the homogeneous
+Hessian bound in separated cells
+and Euler's identity,
+\begin{equation}\label{eq:taylor}
+ F(x-y)=q(e_0)\cdot(x-y)+O_F(2^{a-2p})
+       =q(e_0)\cdot(x-y)+O_F(2^{-t}).
+\end{equation}
+The witness direction differs by
+$O_F(2^{a-p})$. Replacing $Q$ of
+the witness by $Q(e_0)$ changes
+the projected displacement between
+two points of $Q$ by at most
+$O_F(2^{a-2p})$. The gradient
+length $|q(e_0)|$ is bounded above
+and away from zero. Thus
+\eqref{eq:test} bounds the full
+conditional law projected by
+$q(e_0)$, for collision tolerance
+any fixed multiple of $2^{-t}$,
+by
+\[
+ B_{\rm col}=2^{-(t-p)}
+               R^{A_p-\min_{[p,t]}A+C_d\sigma}.
+\]
+The translated-window bin lemma
+D (9.5) applies to this univariate
+law. Fixing $x,x'\in P$ and using
+\eqref{eq:taylor}, the fine-bin
+square sum of the entire norm
+distance law from $P\times Q$ is
+at most
+$O_F(B_{\rm col})\rho(P)^2\rho(Q)^2$.
+In particular one has not restricted
+the conditional law to witness
+pairs.
+
+Group the retained cell pairs into
+bins of their center norm distances
+of width $2^{-p}$, and let
+$W_G=\sum_{(P,Q)\in G}\rho(P)\rho(Q)$.
+Each group's fine-bin vector has
+squared norm at most
+$O_F(B_{\rm col}) W_G^2$ by the
+triangle inequality in $\ell^2$.
+The group's distances lie in a
+fixed enlargement of its coarse
+bin, and the enlargements have
+bounded overlap. D, Lemma~9.3,
+then bounds the parent fine
+collision by
+$O_F(B_{\rm col})\sum_G W_G^2$.
+
+List containment guarantees that
+the child descriptors occur in
+the parent list and have anchors
+at most $p$ and lengths at most
+$(p-a)/2$. Since the direction
+perturbation inside the cell pair
+is $O_F(2^{a-p})$, the mask
+neighborhood in Lemma~\ref{lem:masks}
+shows every pair in a retained
+$P\times Q$ satisfies the child
+tests at level $i+1$. Distances of
+any two such pairs in one coarse
+group differ by at most
+$(1+4\sqrt d)2^{-p}<C_0 2^{-p}$,
+using $F\le|\cdot|$. Consequently
+$\sum_G W_G^2\le
+M(a)^4 2^{-(p-a)}\DD_{i+1}(a,p)$.
+The normalizing factors give the
+suffix multiplier
+$R^{A_p-\min_{[p,t]}A+C_d\sigma}$.
+
+\subsection{Prefix: low and high shells}
+In the other policy case $2p\le a+t$,
+push the positive product of masks
+at the pair direction to the norm
+distance, with the weight of
+Lemma~\ref{lem:shell} and normalization
+$M(a)^{-2}$. This positive measure
+dominates the tested-pair measure
+up to fixed constants, since all
+masks are one on the good pairs
+and the distance weight is bounded
+above and below. D (9.7) bounds
+the positive state by its Fourier
+square integral up to $2^t$ times
+$O_F(2^{-a})$. Frequencies below
+$2^a$ contribute a stopping term
+$R^{O_d(\sigma)}$ by the cell-mass
+bound.
+
+On a low shell $t-v\ge\sigma N$,
+a smooth majorant of the radial
+shell has inverse Fourier transform
+bounded by
+$C2^v(1+2^v|D-D'|)^{-2}$.
+The pair supports of the masks
+satisfy the nested child list
+$\MM(a,v)$ at level $i+1$, and
+D, Lemma~9.3, bounds this
+integral by $O_F(\DD_{i+1}(a,v))$.
+There is no mass-comparison loss:
+the old and new normalizations use
+the same $M(a)$, and each shell
+pay factor is constant. Summing
+shells costs only $R^{o(1)}$.
+
+For a high shell $0\le t-v<\sigma N$,
+the length bound of D, Lemma~6.7,
+and nonterminality (width exceeding
+$100q_0$) give
+\[
+ v-a>20\sigma N,\quad
+ L\le(v-a)/2+\sigma N.
+\]
+Lemma~\ref{lem:shell} therefore
+converts the shell. The prefix
+parallel descriptor $[a,p]$ and
+the inequalities
+\[
+ p-a\le v-p+\sigma N,\quad
+ L\le v-p+\sigma N,\quad v-p>10\sigma N
+\]
+allow the graph estimate
+Lemma~\ref{lem:graph}. In its positive
+independent children one can remove
+all reached factors and leave the
+unreached list of base $[a,t]$.
+The resulting high multiplier is
+$R^{-2(A_p-A_a)+k(a,p)+O_d(\sigma)+o(1)}$.
+Conversion created normalized
+derivatives but they impose the
+same level-$(i+1)$ tests; the
+angular child keeps index $i$ and
+a fixed enlarged derivative budget.
+
+\subsection{Direct and near angular steps}
+If $h\le a$, D's descriptor schedule
+provides an origin for a remaining
+descriptor of greatest length $L$
+and its anchor $p$: the parallel
+test $[\max(a,p-L),p]$ is present
+and all conditions \eqref{eq:graphhyp}
+and the endpoint hypotheses follow
+from precisely D's direct-depth
+inequalities. These inequalities
+involve only the descriptors and
+current/base intervals. Applying
+Lemma~\ref{lem:graph} and removing
+reached masks in the independent
+child gives the direct cost $k(a,p)$
+and factor $R^{-2(A_p-A_a)+O_d(\sigma)+o(1)}$
+in addition to that cost power.
+
+Suppose $h>a$. Split at depth $h$.
+For near terms the two center
+displacements both have Euclidean
+length at most $10(d+1)2^{-h}$.
+The two bounded grid-neighbor counts
+and row-column square inequality
+give child energies at $h$ with
+factor
+\[
+ 2^{d(h-a)}R^{-2I(a,h)+O_d(\sigma)+o(1)}
+     =R^{-2(A_h-A_a)+O_d(\sigma)+o(1)}.
+\]
+Only in these positive independent
+near children remove reached masks.
+Their base, index and fixed budgets
+do not otherwise change.
+
+\subsection{Far angular step}
+In any far term at least one actual
+displacement has Euclidean length
+$\gtrsim_d2^{-h}$. Here use norm
+lengths
+\[
+ d_+=\max(F(\Delta_1),F(\Delta_2)),\quad
+ d_-=\min(F(\Delta_1),F(\Delta_2)).
+\]
+The first satisfies $d_+\gtrsim_F2^{-h}$.
+Since $h=v-2L_0$ and \eqref{eq:Dstar},
+for $\Lambda_+=r d_+$ we have
+$\Lambda_+\gtrsim_F2^{2L_0}$ and
+$D_*^2/\Lambda_+\lesssim_F R^{-18\sigma}$
+(or $R^{-98\sigma}$ in the active
+mask range). Expand the larger
+full-sphere integral by
+Lemma~\ref{lem:stat}.
+
+If $d_+>2d_-$, leave the smaller
+integral unexpanded. The dual
+support property
+$|q(w)\cdot\Delta_-|\le F(\Delta_-)$
+implies the combined radial phase
+derivative has modulus at least
+$d_+/2$ for every smaller angle.
+Radial integration by parts, with
+bounded radial derivatives of
+the extracted stationary coefficients,
+gives arbitrary-power decay, even
+when $\Delta_-=0$.
+
+Otherwise the lengths are comparable
+and both integrals admit the
+stationary expansion. Choose
+$n_0$ with $d_+\in(2^{-n_0-1},2^{-n_0}]$
+and $b=n_0+\log_2 K_0$.
+Both lengths are between
+$K_0 2^{-b}/4$ and $K_0 2^{-b}$.
+The depth-$b$ center perturbation
+is at most $2\sqrt d\,2^{-b}$,
+so both internal pairs are separated
+in the sense of \eqref{eq:sep}.
+Since the displacements are inside
+depth-$a$ cells and $F\le|\cdot|$,
+we have $b>a$. The far lower bound
+gives $b\le h+O_F(1)<v$ for
+large $N$. Thus $[b,v]$ is a
+legal shorter interval of the
+same base.
+
+The two main stationary gains
+multiply to $O_F(2^{-(d-1)(v-b)})$.
+The normalized extracted coefficients
+and all fixed derivatives in $r/2^v$
+are bounded by Lemma~\ref{lem:stat}.
+After integration against the radial
+cutoff, for each choice of stationary
+sign the resulting kernel is bounded by
+\begin{equation}\label{eq:far}
+ C_F2^{-(d-1)(v-b)}
+  (1+2^v|F(\Delta_1)-F(\Delta_2)|)^{-2}.
+\end{equation}
+For the same stationary signs the
+sum of the two positive lengths is
+no smaller than their difference;
+opposite signs give the difference
+directly. This is the substitute
+for D (9.14).
+
+We verify the support detail before
+using the nonnegative kernel bound.
+Every descriptor of the new positive
+list $\MM(b,v)$ lies in the retained
+base and has anchor strictly greater
+than $b>a$ (D, Lemma~6.7). None
+of these factors was removed in
+the far parent, including those
+that would have been removed in
+the distinct near child. A stationary
+coefficient from the internal pair
+$(x,x')$ is a local angular
+differential operator applied to
+the product of the two original
+symbols, evaluated at
+$\pm e(x-x')$. Nonzero values
+impose all child mask supports at
+both spatial endpoints. The tests
+are even. The same conclusion
+holds for $(y,y')$, so the child
+positive test indicators apply
+in \eqref{eq:far}. No such support
+assertion is needed for expansions'
+already power-small remainders.
+
+Upon opening the four spatial
+transforms, the four model-mass
+splitting factors cancel the
+four depth-$h$ denominators exactly,
+leaving $M(a)^{-4}$. On the
+nonnegative kernel bound discard
+only the far-label restriction,
+reassemble the raw four-point
+measure and repartition at depth
+$b$. For the separated internal
+pairs, once one cell is fixed
+there are at most $O_F(1)$ possible
+mate centers. Hence there are at
+most $R^{2I(a,b)+O_d(\sigma)+o(1)}$
+quadruple labels. The two internal
+positive tested norm-distance
+measures have their kernel integral
+without the stationary prefactor
+bounded, by D (9.6), by
+\[
+ M(b)^4 2^{-(v-b)}
+                 \max\DD_{i+1}(b,v).
+\]
+The entire multiplier is therefore
+\[
+ \begin{split}
+ &2^{d(v-a)}M(a)^{-4}
+  2^{-(d-1)(v-b)}M(b)^4
+ 2^{-(v-b)}R^{2I(a,b)+O_d(\sigma)+o(1)}
+ \\[-2pt]&\hspace{50pt}
+   =R^{-2(A_b-A_a)+O_d(\sigma)+o(1)}.
+ \end{split}
+\]
+The sum over possible scales $b$
+and finitely many stationary
+coefficients costs $R^{o(1)}$.
+This proves the far reduction with
+zero cost, and completes the six
+analytical transitions.
+
+\subsection{Stopping and the potential}
+Terminal widths are bounded by
+$100q_0$. Symbol and cell-mass
+bounds alone give
+$R^{O_d(\kappa+\sigma)+o(1)}$
+for both kinds of terminal state;
+the low-frequency stopping term
+has already been bounded. Thus
+all multiplier, cost, support, and
+depth hypotheses of D,
+Proposition~9.4, are valid in the
+modified system. Only the fixed
+additive allowance in $b\le h+O_F(1)$
+depends on the norm; it has no
+effect on the depth combinatorics.
+In particular the interval is
+nested and $b<v$ for large $N$.
+
+Apply D, Lemmas~10.2--10.3: each
+potentially positive cost is paid
+by the increase of \eqref{eq:potential}.
+The number of non-low steps is
+bounded by $20/\kappa$ and low
+steps by $1/\sigma$. The start
+differences telescope and the
+last terminal potential is at
+most $2A_{\rm final}+O_d(\kappa)$.
+The same reasoning as D,
+Theorem~10.4, now gives
+\begin{equation}\label{eq:potentialbound}
+ \Hh_0^{[c,N]}(c,N)
+   \le R^{2A_c-\Vv([c,N])
+        +O_{d,F}(\kappa+\sigma/\kappa)+o(1)} .
+\end{equation}
+The losses from a low step are
+only $o(1)$, not a fixed
+$C\sigma$ per step. The number
+of terms in the bounded-length
+recursive tree is subpower.
+For clarity about analytical
+orders, first choose the number
+of inverse conversion
+coefficients using the desired
+negative-power accuracy. It fixes
+the persistent derivative budget
+of the symbols. Choose direct
+expansion and nonstationary
+integration orders for that
+budget and for an error absorbing
+all ancestor factors. These
+choices are finite before $N$
+tends to infinity. Fixed norm
+constants can be absorbed by the
+strict power margins already
+used, so the constants in the
+small-parameter losses can be
+chosen independently of $N$ and
+the small parameters. This
+is the order of choices in D,
+Theorem~10.4 and Proposition~11.3.
+
+\section{Positive root measure and its regularity}\label{sec:root}
+For the two prepared probabilities of Section~2,
+take the entry index $c_N$ for each pair of
+retained class profiles from D, Lemma~11.1.
+There is a fixed $\beta>0$, depending on
+the common Frostman gap, such that $c_N<N/4$,
+both $\Vv_j([c_N,N])\ge2\beta-O_d(N^{-1})$,
+and
+\[
+ \min_j k_j(0,c_N)\le\beta+C_d\sigma .
+\]
+Here $c_N>0$ and the entry intervals are
+nonterminal for all sufficiently large $N$
+with parameters fixed. Form endpoint mask
+products for the lists $\MM_j(c_N,N)$ and
+one additional parallel descriptor $[0,c_N]$
+on each side, at smoothing index zero.
+Let $\Theta_N(x,y)$ be the product of these
+two mask products at $e(x-y)$ on the
+respective retained class pair; outside
+all retained class pairs set it zero.
+Thus $0\le\Theta_N\le1$. Put
+\[
+ W(x,y)=F(x-y)^{-(d-1)/2}
+\]
+and define the positive scalar measures
+\begin{equation}\label{eq:rootnu}
+ \begin{split}
+ \alpha_N&=D_\#(W\ind_{\Gamma_N}(\mu_1\otimes\mu_2)),\\
+ \tau_N&=D_\#(W\ind_{\Gamma_N}\Theta_N(\mu_1\otimes\mu_2)).
+ \end{split}
+\end{equation}
+Here $D_\#$ denotes pushforward under the
+norm-distance map. They are carried by the
+fixed compact cross-distance set. The
+weight $W$ is bounded above and away
+from zero by separation.
+
+\begin{lemma}\label{lem:root}
+There exist $\eta,\gamma>0$ and a finite
+positive measure $\alpha$ of positive
+mass on the cross-distance set such that
+\begin{equation}\label{eq:finalest}
+ \norm{\tau_N-\alpha}_{\TV}\lesssim 2^{-\eta N},
+ \qquad
+ \int_{2^{N-1}\le |r|\le 2^{N+1}}
+          |\widehat\tau_N(r)|^2\,dr
+       \lesssim 2^{-\gamma N}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+The mass-restoration argument of D,
+Lemma~11.2, uses only its cap preparation,
+the level-zero exceptional test bound,
+and the bounded weight. We spell out why
+there is no loss when we change the
+gradient projection. For each fixed first
+endpoint and its class pair, the original
+opposite direction subprobability, restricted
+to the good pair set of Proposition~5.10,
+has the cap bound with loss $R^\sigma$.
+Lemma~\ref{lem:masks} therefore bounds the
+bad direction mass of each specified
+test by $R^{-\sigma}$. Integrate in the
+first endpoint using the original class
+mass and sum over its classes; their
+masses sum to at most one. Sum over
+the second class and descriptor counts
+at subpower cost, with no division by
+the opposite class mass. There is no
+additional sum over anchors, since each
+point and descriptor already specify
+the anchor. Reverse endpoints for the
+other failure sum. Adding the power-small
+exceptional pair mass and the omitted
+class mass, then multiplying by bounded
+$W$, proves
+$\norm{\alpha_N-\tau_N}_{\TV}\lesssim
+2^{-\eta_1N}$ for some $\eta_1>0$.
+The directional exceptional set used
+to prove this inequality is not inserted
+into the Fourier analysis. Instead
+the full $\Gamma_N$ is used as in
+\eqref{eq:rootnu}. By \eqref{eq:tail},
+$\alpha_N$ converges in total variation
+at a power rate to
+\[
+ \alpha=D_\#(W\ind_{\Gamma_\infty}
+                         (\mu_1\otimes\mu_2)),
+\]
+which is nonzero since $W>0$ and
+$\Gamma_\infty$ has positive mass.
+This proves the first estimate.
+
+We give the high-frequency estimate
+first on a single retained class pair
+and one product rectangle of $\Gamma_N$.
+The latter only inserts allowed bounded
+spatial multipliers. The largest
+descriptor length is at most $N/2$.
+Lemma~\ref{lem:shell} at $a=0,v=N$
+therefore applies to its weighted
+root scalar measure. Apply the
+shared-angle version of
+Lemma~\ref{lem:graph} at $p=c_N$
+using the additional parallel tests.
+The multiplier is
+\[
+ R^{-A_{1,c_N}-A_{2,c_N}
+     +\min_j k_j(0,c_N)+O_d(\sigma)+o(1)} .
+\]
+Remove the reached factors in the
+positive independent child energies
+only. The radial Cauchy--Schwarz
+inequality on the common positive
+radial measure splits the two
+profile factors into the geometric
+mean of the two single-profile
+energies by duplicating each
+endpoint class, cell and symbol.
+Their normalizations are precisely
+those in \eqref{eq:H}. By
+\eqref{eq:potentialbound} the
+exponent after combination is at most
+\[
+ \begin{split}
+ &\min_j k_j(0,c_N)-\tfrac12
+       \left(\Vv_1([c_N,N])+\Vv_2([c_N,N])\right)
+          +O_{d,F}(\kappa+\sigma/\kappa)+o(1)\\
+ &\qquad\le -\beta+O_{d,F}(\kappa+\sigma/\kappa)+o(1).
+ \end{split}
+\]
+No additional factor is introduced by
+duplicating symbols, and the derivative
+budget remains as required in
+\eqref{eq:potentialbound}.
+
+Now restore the original class weights.
+The class pair mass weights sum to at
+most one, so the shell $L^2$ triangle
+inequality costs no class count;
+there are $O(R^{2d\omega})$ spatial
+product rectangles and we allow their
+full square penalty $R^{4d\omega}$.
+Thus, for fixed arbitrarily large
+local remainder accuracy, the squared
+shell norm is bounded by
+\[
+ O\bigl(R^{-\beta+
+      O_{d,F}(\kappa+\sigma/\kappa)+4d\omega+o(1)}\bigr)
+       +O(R^{-T+4d\omega}).
+\]
+Choose $\beta$ with the entry lemma,
+then $\kappa,\sigma$ successively
+small so that the two displayed
+loss parts involving them are each
+less than $\beta/8$, then $\omega$
+admitted by geometric preparation
+so that $4d\omega<\beta/8$.
+All subsequent remainder orders
+can be made large enough as explained
+after \eqref{eq:potentialbound}.
+This gives a fixed negative exponent
+on the positive shell for large $N$.
+Since $\tau_N$ is real, the negative
+shell has the same squared norm.
+This is the second estimate.
+\end{proof}
+
+\subsection{Reconstruction}
+The estimates in Lemma~\ref{lem:root}
+are the hypotheses of the scalar
+reconstruction of Burstein--Iosevich--Yavicoli
+\cite[Lemma~12.4]{BIY}. We recall
+the argument to derive the precise
+regularity asserted here. Let $P_N$
+be a smooth dyadic Fourier band of
+frequencies $2^{N-1}\le |r|\le2^{N+1}$,
+with convolution kernel $2^N K(2^N t)$
+for a fixed Schwartz function $K$.
+On a fixed interval containing a
+unit enlargement of the supports,
+Plancherel and Cauchy--Schwarz show
+\[
+ \norm{P_N\alpha}_{L^1(\mathrm{interval})}
+ \lesssim
+ \norm{\alpha-\tau_N}_{\TV}+\norm{P_N\tau_N}_2
+ \lesssim 2^{-\eta N}+2^{-\gamma N/2}.
+\]
+Outside that interval use directly
+compact support of $\alpha$ and
+the kernel's rapid decay to obtain
+$O_A(2^{-AN})$ for every fixed
+$A>0$. Therefore
+\begin{equation}\label{eq:band}
+ \norm{P_N\alpha}_{1}\lesssim2^{-\delta N},
+       \qquad\delta=\min(\eta,\gamma/2)>0 .
+\end{equation}
+Summing bands with the fixed low
+frequency term gives an $L^1$
+density for $\alpha$, and
+\eqref{eq:band} also gives its
+$B^\delta_{1,\infty}$ regularity.
+The band symbols form a partition
+of unity at high frequencies with
+a bounded number active at each
+frequency; applying the Fourier
+sup norm bound by the $L^1$ norm
+to these bands yields
+$|\widehat\alpha(r)|\lesssim
+(1+|r|)^{-\delta}$.
+Finally a smooth multiplier equal
+to one on the support of a band
+has a convolution kernel whose
+$L^u$ norm is $O(2^{N(1-1/u)})$.
+Young's inequality consequently
+gives
+\[
+ \norm{P_N\alpha}_u\lesssim
+              2^{-N(\delta-1+1/u)} .
+\]
+Choose $u>1$ and $\epsilon>0$ with
+$\epsilon+1-1/u<\delta$.
+The weighted sum of these band
+norms is finite, including the
+low frequency part by convolution.
+This proves $B^\epsilon_{u,1}$
+regularity, in the usual inhomogeneous
+Littlewood--Paley convention.
+Normalizing by the positive total
+mass of $\alpha$ preserves all
+the conclusions.
+
+We have obtained \eqref{eq:strong}
+on the cross-distance set for any
+smooth positively curved norm, for
+the initially prescribed separated
+regions of an affine-subspace-null
+Frostman law. In particular our
+entire analytical argument can be
+applied inside a local norm-matching
+cone at the root; the internal
+angular states may still use
+distances in all directions of
+the auxiliary globally curved norm.
+This distinction will be important.
+
+\section{Local curvature completion}\label{sec:local}
+\subsection{A gluing lemma}
+We first isolate the local
+geometric operation.
+
+\begin{lemma}\label{lem:glue}
+Suppose a positive smooth,
+positively homogeneous function
+$J_0$ of degree one on a small cone
+about a ray $\R_+e_0$ has positive
+definite homogeneous Hessian on
+transverse directions there.
+Then on a smaller cone it agrees
+with a norm $G$, smooth away from
+zero and of positive curvature
+everywhere. The auxiliary norm
+can be chosen even.
+\end{lemma}
+\begin{proof}
+On the opposite cone prescribe
+the even reflection of $J_0$.
+Shrink the union of these cones
+within their positively curved
+region and extend these local
+functions to a global positive
+even smooth homogeneous function
+$J$ off zero, by interpolating on
+the sphere to the Euclidean norm
+with an even smooth cutoff.
+This extension is not assumed
+globally convex. Let $U$ be a
+symmetric neighborhood of
+$\{\pm e_0\}$ on which $J=J_0$
+(or the reflected version) and
+its transverse Hessian is positive.
+Choose $0<\varepsilon<1/4$ and
+$0<a<(1-\varepsilon)J(e_0)$.
+For a large number $M$, define
+\[
+ Q_M(z)=(a^2(z\cdot e_0)^2+
+                        M^2|P_{e_0^\perp}z|^2)^{1/2}.
+\]
+On the unit sphere outside $U$,
+$Q_M>(1+\varepsilon)J$ for sufficiently
+large $M$, since the transverse
+sine has a uniform positive lower
+bound. On a smaller symmetric
+neighborhood $U_0$ we instead have
+$Q_M<(1-\varepsilon)J$.
+Take an even smooth probability
+density $\zeta$ supported in
+$(-\varepsilon,\varepsilon)$ and put
+\begin{equation}\label{eq:smoothmax}
+ G(z)=\int \max((1+t)J(z),Q_M(z))\zeta(t)\,dt.
+\end{equation}
+It is positive, even, and homogeneous.
+Outside $U$ the result equals $Q_M$
+in a neighborhood; on $U_0$ it equals
+$J$ by the zero mean of $t$.
+Smoothness of the intermediate
+expression follows by writing it
+as $M_*(u,v)=u h(v/u)$, where
+$h(s)=\int\max(1+t,s)\zeta(t)\,dt$.
+This is smooth on $u,v>0$,
+jointly convex, and nondecreasing
+in both arguments. Its two first
+partials are nonnegative and not
+both zero (by homogeneity and
+positivity). Thus on $U$ its
+Hessian under composition is a
+sum of nonnegative multiples
+of $D^2J$ and $D^2Q_M$ plus the
+positive semidefinite form from
+$D^2 M_*$. It is positive definite
+on each nonzero transverse vector.
+Outside $U$ the same conclusion
+follows from $Q_M$. Every line
+not passing through zero has
+nonnegative second derivative
+of $G$ along it; lines through
+zero see a positive multiple
+of absolute value. Therefore
+$G$ is everywhere convex, and
+positive even homogeneity makes
+it a norm. The transverse Hessian
+condition gives positive curvature
+of its level sphere.
+\end{proof}
+
+\subsection{Minimal affine support and the $\ell_p$ range}
+Choose $d/2<s<\Hd E$ and an
+$s$-Frostman probability on $E$.
+Among affine subspaces with
+positive measure choose one of
+minimal dimension $m$, restrict
+to it and normalize. Every proper
+affine subspace of this affine
+support now has measure zero.
+Since an $s$-ball law vanishes
+on sets of Hausdorff dimension
+less than $s$, we have
+$m\ge s>1$ and $s>m/2$.
+Translate this affine support
+to a Euclidean linear space $V$
+of dimension $m$; call the
+restricted law $\mu$.
+
+If the original norm is smooth
+positively curved, its restriction
+to $V$ still has positive transverse
+Hessian, since the original
+Hessian has only the radial
+kernel. Thus any two distinct
+support points of $\mu$ can be
+used with the preceding
+cross-distance theorem, proving
+Theorem~\ref{thm:main}(1).
+This minimal-support reduction
+is also why the exceptional
+affine-plane fallback in D,
+Proposition~5.10, is not needed
+in our transfer.
+
+Now consider $F=\norm{\cdot}_p$,
+$1<p<\infty$, restricted to $V$.
+Call a coordinate active if its
+coordinate functional does not
+vanish identically on $V$.
+Each level set of an active
+coordinate is a proper affine
+subspace and thus $\mu$-null.
+Fubini implies that the pair
+set where any active coordinate
+difference vanishes has product
+mass zero. Choose a support
+pair $x_0,y_0$ with all active
+coordinates of $z_0=x_0-y_0$
+nonzero. Inactive coordinates
+vanish on $V$. Near $z_0$
+the restriction of the norm is
+smooth, including for $p<2$.
+For $z$ with active coordinates
+nonzero and $w\in V$ its Hessian
+is
+\[
+ \begin{split}
+ D^2 F(z)[w,w]=(p-1)F(z)^{1-p}
+ \left(\sum_j|z_j|^{p-2}w_j^2
+ -\frac{(\sum_j|z_j|^{p-2}z_jw_j)^2}
+              {\sum_j |z_j|^p}\right),
+ \end{split}
+\]
+where sums are over active
+coordinates. Weighted
+Cauchy--Schwarz and positivity
+of the weights show that this
+vanishes only for $w$ proportional
+to $z$. The restriction is thus
+smooth positively curved on a
+cone near the support-pair
+difference. Lemma~\ref{lem:glue}
+gives a globally curved norm
+$G$ on $V$ matching $F$ in a
+smaller cone around this ray.
+Choose disjoint relatively
+open support neighborhoods of
+$x_0,y_0$ so small that every
+cross-displacement stays within
+the matching cone. Both have
+positive mass. Apply the
+prepared cross-distance theorem
+for $G$ on these two regions
+within $V$. Its measure is
+carried by the cross $G$-distance
+set, which equals the cross
+$F$-distance set. In all
+auxiliary within-side distances
+only $G$ is used. This proves
+Theorem~\ref{thm:main}(2);
+invertible linear images follow
+by transforming $E$ and the
+norm. No regularity of the
+$\ell_p$ unit sphere at coordinate
+hyperplanes is required.
+
+There is a more general
+hereditary curvature criterion
+for this same reasoning.
+
+\begin{corollary}\label{cor:bad}
+In each subspace $V$ of dimension
+$m\ge2$, suppose that all the
+directions with no neighborhood
+of smooth positive transverse
+Hessian of $F|_V$ lie in the
+directions of countably many
+proper linear subspaces together
+with a spherical set of Hausdorff
+dimension at most $m/2-1$.
+Then the conclusion
+\eqref{eq:strong} holds for $F$.
+\end{corollary}
+\begin{proof}
+After the minimal-support
+reduction, for each fixed
+first point the translate of
+each exceptional linear
+subspace is $\mu$-null. The
+cone of the thin spherical
+exception, restricted to any
+compact radial annulus, has
+Hausdorff dimension at most
+$m/2$: cover spherical balls
+of radius $r$ with $O(r^{-1})$
+radial subintervals of the
+same scale and use the
+Lipschitz polar map. Countably
+many such annuli plus the
+origin give the same dimension
+bound on the full cone.
+Its translates are $\mu$-null
+by the strict $s>m/2$ bound.
+Equivalently its product
+pair exceptional mass is zero
+(by an outer measurable covering
+if needed). A support pair in
+a good direction exists.
+Complete its cone by
+Lemma~\ref{lem:glue} as above.
+\end{proof}
+
+\subsection{Stratified gradients}
+We now handle nonlinear curvature
+degeneracy without requiring the
+small-dimensional bad set of
+Corollary~\ref{cor:bad}. Let
+$H$ denote the restriction
+of a strictly convex $C^2$
+norm to the current subspace
+$V$, or of a positive convex
+positively one-homogeneous
+gauge with strictly convex
+compact unit body. Let
+$q(e)=\nabla_V H(e)$ on the
+Euclidean sphere of $V$.
+It is injective: if $q(e)=q(e')$,
+the common supporting functional
+takes value one on both
+$e/H(e)$ and $e'/H(e')$,
+by Euler's identity and
+convexity. Strict convexity of
+the unit body forces these
+points to coincide, so $e=e'$.
+
+Assume the finite smooth
+constant-rank frontier
+stratification in
+Theorem~\ref{thm:main}(3).
+On a stratum $S_0$, injectivity
+and the constant rank theorem
+imply that the gradient
+restriction has rank
+$\dim S_0$. In particular its
+differential is injective on
+$T_eS_0$. The ambient Hessian
+is symmetric positive semidefinite,
+since $H$ is $C^2$ and convex.
+A positive semidefinite matrix
+has zero quadratic form only
+on its kernel. Thus
+\begin{equation}\label{eq:tangentpd}
+ D^2H(e)[u,u]>0
+        \quad(0\ne u\in T_eS_0).
+\end{equation}
+This does not require positivity
+in all spherical tangent
+directions.
+
+\begin{lemma}\label{lem:stratum}
+Near any point $e_*$ of a
+stratum satisfying the above
+conditions, there exists an
+even smooth globally positively
+curved norm $G$ that agrees
+with $H$ on the stratum near
+$e_*$. More precisely it
+agrees in value on these
+directions and their positive
+rays, without asserting equality
+off the stratum.
+\end{lemma}
+\begin{proof}
+Use a smooth local sphere chart
+$e=e(u,v)$, so that the stratum
+is $v=0$, $e_*=e(0,0)$, with
+$u\in\R^k$ and $v\in\R^{m-1-k}$.
+The functions
+\[
+ f_0(u)=q(e(u,0))\cdot e(u,0),\qquad
+ a_j(u)=q(e(u,0))\cdot\partial_{v_j}e(u,0)
+\]
+are smooth by the stratum
+hypothesis. Set
+\[
+ \widetilde f(u,v)=f_0(u)+
+              \sum_j a_j(u)v_j+\tfrac12 M|v|^2 .
+\]
+Its degree-one homogeneous
+extension $\widetilde H$ is
+positive in a neighborhood of
+$e_*$. On $v=0$ it matches
+the full ambient first jet of
+$H$: the value and radial
+derivative match by homogeneity,
+the $u$ derivatives by the
+identity $f_0=H(e(u,0))$,
+and the $v$ derivatives by
+the definition of $a_j$.
+Consequently differentiating
+the gradient along the
+stratum gives
+$D^2\widetilde H(e)u=D^2H(e)u$
+for every $u\in T_eS_0$.
+
+By \eqref{eq:tangentpd} the
+tangent block of the Hessian
+in $e_*^\perp$ is positive
+definite. The mixed block
+is fixed independently of
+$M$, while addition of the
+quadratic term contributes
+$M(dv)^\top dv$ at $e_*$,
+a positive definite quadratic
+form transverse to the stratum
+inside the sphere, with kernel
+$T_{e_*}S_0$. Thus a sufficiently
+large $M$ makes the full
+transverse Hessian positive
+definite by the Schur complement.
+If the stratum has dimension
+zero or full sphere dimension
+the same argument holds with
+the empty block omitted.
+By continuity this positivity
+holds in a smaller cone.
+Apply Lemma~\ref{lem:glue}
+to $\widetilde H$ there. On a
+smaller stratum patch $G$
+therefore equals $\widetilde H=H$,
+as desired.
+\end{proof}
+
+It remains to ensure that a
+piece of the actual direction
+set of support pairs lies in
+one of these matching patches.
+This uses finiteness and the
+frontier property, rather than
+an estimate of the dimension
+of the exceptional cone.
+With $\mu$ as in the minimal
+affine reduction put
+\[
+ C=\overline{\{e(x-y):x,y\in\supp\mu,\ x\ne y\}}
+                 \subset\Sph(V).
+\]
+It is nonempty and compact.
+Choose a stratum $S_0$ of
+maximal dimension among the
+strata meeting $C$ and a point
+$e_*\in C\cap S_0$. If the closure
+of any different stratum of
+dimension at most $\dim S_0$
+met $S_0$, the frontier
+property would force that
+stratum to have strictly
+greater dimension, a
+contradiction. There are
+finitely many such other
+strata. Higher-dimensional
+strata are disjoint from $C$
+by maximality. Hence some
+open neighborhood $U$ of $e_*$
+satisfies $U\cap C\subset S_0$.
+Shrink it to the matching
+patch of Lemma~\ref{lem:stratum}.
+The actual support-pair
+directions are dense in $C$,
+so an actual distinct support
+pair has direction in $U$.
+Choose small disjoint positive
+mass support neighborhoods
+so every cross direction is
+in $U$ and hence in $C\cap U
+\subset S_0$. On these cross
+displacements the auxiliary
+norm $G$ is exactly $H$.
+Applying the cross-distance
+theorem proves the asserted
+Fourier regularity without any
+assumption that $C$ is
+definable, or that the
+degenerate locus is a union
+of linear cones.
+
+If $H$ is real analytic off
+the origin, the required
+stratification of the
+restricted gradient on the
+sphere follows from the
+analytic/subanalytic map
+stratification theorem of
+Hardt \cite[Cor.~4.4]{Hardt},
+in the form of Tamm
+\cite[Def.~1.3.3, Thm.~1.3.4]{Tamm}.
+In fact the same applies to a
+$C^2$ subanalytic norm off zero:
+on compact analytic charts
+the gradient is subanalytic,
+by definability of derivatives
+of differentiable globally
+subanalytic functions
+\cite[\S2.1.2]{Valette}. Local
+compact charts suffice by
+restriction. The sphere is
+compact and the continuous
+gradient is proper on it;
+the analytic map stratification
+is locally finite, hence finite
+there, has the frontier
+property and constant rank on
+each stratum. Linear
+restriction preserves the
+regularity and strict
+convexity. This proves
+Theorem~\ref{thm:main}(3).
+In particular the theorem
+covers analytic norms with
+nonlinear degeneracy strata;
+it does not require the
+hereditary small-exception
+criterion of Corollary~\ref{cor:bad}.
+
+\begin{corollary}
+The conclusion of
+Theorem~\ref{thm:main}(3)
+also holds for the ordered
+distance set $\{H(x-y):x,y\in E\}$
+of a positive convex
+positively one-homogeneous
+gauge with strictly convex
+compact unit body, under
+the same differentiability
+and stratification hypotheses.
+\end{corollary}
+\begin{proof}
+Gradient injectivity and
+\eqref{eq:tangentpd} use
+strict convexity and
+homogeneity, not evenness.
+Select the single cone and
+ordered neighborhoods in
+the preceding construction,
+shrinking to avoid the
+antipodal cone. In
+Lemma~\ref{lem:glue} prescribe
+the even reflection only
+for the auxiliary norm,
+not for the original gauge.
+The auxiliary $G$ equals
+the gauge on all ordered
+cross displacements in
+the chosen cone. All
+internal analytic steps
+take place with this even
+auxiliary norm. The root
+distance measure is thus
+carried by the desired
+ordered gauge-distance set.
+\end{proof}
+
+\section[Absolute continuity of the distance law]{Absolute continuity for the entire distance law}\label{sec:whole}
+We next upgrade the selected measure conclusion to a statement
+about arbitrary pairs of Frostman laws. For a gauge or norm $F$,
+write $D_F(x,y)=F(x-y)$ and use \emph{ordered} differences.
+A finite $s$-Frostman law means a finite Borel measure satisfying
+$\mu(B(x,r))\le C r^s$ for $0<r\le1$. Constants may depend on
+the laws. Consider the classes in Theorem~\ref{thm:main}, its
+stratified gauge extension, and the hereditary exception
+criterion in Corollary~\ref{cor:bad}.
+
+\begin{theorem}\label{thm:whole}
+Let $s>d/2$, $d\ge2$, and let $\mu,\nu$ be any finite
+$s$-Frostman measures on $\R^d$. For every $F$ in the
+preceding classes,
+\[
+ (D_F)_\#(\mu\otimes\nu)\ll dt .
+\]
+Equivalently, every Borel relation $P$ of positive $(\mu\otimes\nu)$-mass
+satisfies $\mathcal L^1(D_F(P))>0$.
+\end{theorem}
+
+The assertion is about the whole unpinned law.
+It does not assert power decay, an $L^p$ density for $p>1$,
+or a pinned conclusion. The scalar measure restored in
+Lemma~\ref{lem:root} is a whole weighted prepared-product
+law when $\Gamma_N$ is the full product; the corresponding
+planar Euclidean observation is also explicit in
+Cheng--Fang--Li--Qu--Xiao \cite[Cor.~13.4 and \S14.2]{Cheng}.
+The issue here is whether such an argument works in
+\emph{every} positive relation of arbitrary original
+marginals. We use the minimal common affine support and
+tube argument of Ziming Wang \cite[\S2.1]{ZW} for this purpose,
+with the summable, above-threshold deletions of D.
+
+\subsection{Common affine reduction}
+The relation formulation implies absolute continuity by
+taking $P=D_F^{-1}(B)$ for a Lebesgue-null Borel set $B$;
+the converse follows by restricting to a compact positive
+piece of $P$ and using domination. In general the image of
+a Borel relation is analytic, hence Lebesgue measurable.
+It suffices to work with bounded compact supports and a
+compact positive relation, by inner regularity and
+normalization. Among affine spaces $V$ for which
+$P\cap(V\times V)$ has positive product mass, choose one
+of least dimension $m$. Restrict both marginals to this
+space, retaining that portion of $P$, and normalize.
+Then $m\ge s>1$, $s>m/2$, and
+\begin{equation}\label{eq:minpair}
+ (\mu\otimes\nu)(P\cap(H\times H))=0
+ \quad\text{for every proper affine subspace }H\subset V.
+\end{equation}
+The Frostman bounds persist with changed constants.
+Delete the pins on either side whose opposite $P$-fiber
+has zero mass. Fubini shows no $P$-mass is lost, and any
+positive marginal set now meets positive $P$-mass.
+Indeed deleting a null-fiber set from one marginal
+does not affect the other side's fiber masses outside a null
+set. The individual marginals need not vanish on all proper
+affine spaces. Identify $V$ with $\R^m$ by an isometry;
+we first treat the case where $F|_V$ is globally smooth
+positively curved, and use $S=m/2$.
+
+\subsection{Retaining the relation through preparation}
+Suppose first that $m$ is even, or that $m=2k-1$ is odd
+and both marginals vanish on all affine $k$-planes.
+In D, Lemma~5.6, choose the generic projections
+for both marginals simultaneously: the underlying
+finite-energy estimates hold for almost every projection
+for each law, so the two admissible sets intersect in a
+full-measure set. In odd dimension the projection to
+$\R^{k+1}$ can also be required to have hyperplane-null
+laws on both sides. To see this, sample $k+2$ independent
+points from one marginal; by the $k$-plane hypothesis
+they are affinely independent almost surely. A generic
+projection preserves their affine independence almost
+surely in the product of the tuple and projection
+variables. By Fubini a fixed generic projection almost
+surely preserves it for tuples from each law, excluding
+positive mass on any projected hyperplane. The identity
+projection suffices if $k+1=m$. The finitely many
+potential cutoffs in Lemma~5.6 can be chosen to remove
+arbitrarily small total marginal mass, maintaining a
+common Frostman exponent $>S$ on every required space.
+
+Choose the cutoffs and inner compact restrictions so as
+to lose less than half the original positive $P$-mass.
+Equality of the smallest projected endpoints has zero
+product probability by their nonatomicity. Off this
+exception we can cover the relation by countably many
+products of small relatively open neighborhoods with
+closures separated in every projection and with original
+cross directions inside small spherical patches.
+Some product retains positive $P$-mass. Take compact
+restrictions maintaining that property and normalize.
+All subsequent losses are measured relative to these
+fixed laws. By D, Lemma~5.7, the radial $L^p$ norms
+($p>1$) are finite at almost every pin on both sides,
+using the finite-energy gap above $\lfloor S\rfloor$
+in the smallest projected space. Thus we may choose
+uniform finite bounds after arbitrarily small
+marginal deletions, and take compact subsets by inner
+regularity. Restricting an opposite marginal only
+decreases its positive radial law prior to normalization.
+Choose the losses small enough to retain positive
+$P$-mass. This is the precise use of the a.e.\ joint
+radial estimate, not an arbitrary selection of a good
+pin region without regard to $P$.
+
+Now D, Lemma~5.8, provides the $\lfloor S\rfloor$-cap
+preparation. In even dimension this is already sufficient,
+with $\Gamma_N$ the full product. In odd dimension lower
+the projected Frostman exponent, if needed, to a value
+strictly between $S$ and $k$, and apply D, Lemma~5.9
+in $\R^{k+1}$; then D, Proposition~5.4, provides the
+$S$-cap gain in the original space. We use an additional
+feature of that construction: the \emph{total}
+loss in $\Gamma_\infty$ can be made arbitrarily small.
+The initial-scale losses in D (5.15) and (5.17) tend
+to zero as its starting index $j_0\to\infty$.
+For the subsequent scales D (5.16) bounds the mass
+newly deleted at depth $j$ by the summable quantity
+\[
+ C2^{-j(a/2-2C_0b)}+2^{-b\lfloor j/3\rfloor},
+ \qquad a>1/2,\quad 0<b<a/(4C_0).
+\]
+Here the notation and choices are those of that lemma,
+and all other parameters are fixed before raising $j_0$.
+The tail of the sum tends to zero; at cutoff
+$\lfloor\omega N\rfloor$ it also yields
+\eqref{eq:tail}. Thus $j_0$ can be chosen so that
+$(\mu\otimes\nu)(P\cap\Gamma_\infty)>0$.
+The shell-specific bad pairs of the cap preparation
+are used only in the test-failure bound and do not
+change the analytically used $\Gamma_N$.
+
+We now have exactly the prepared-pair hypotheses
+of Sections~2--\ref{sec:root}, with two possibly
+different laws; neither the root estimate nor the
+geometric preparation requires them to be restrictions
+of a common law. The equality of the limiting
+measure in Lemma~\ref{lem:root} gives
+\[
+ \alpha=(D_F)_\#(W\ind_{\Gamma_\infty}\mu\otimes\nu)
+ \ll dt,\qquad W=F(x-y)^{-(m-1)/2}.
+\]
+The weight is bounded above and below on the separated
+supports. Restricting the weighted pair measure to
+$P\cap\Gamma_\infty$ gives a nonzero distance law
+dominated by $\alpha$. Its image consequently has
+positive length. In particular $P$ has not been
+inserted into any Fourier symbol or rectangle
+decomposition.
+
+\subsection{The odd-dimensional affine-plane case}
+Suppose $m=2k-1$, $k\ge2$, and one marginal charges
+an affine $k$-plane $H$. Relabel if necessary for the
+symmetric auxiliary norm. The fiber reduction and
+\eqref{eq:minpair} give positive relation mass on
+$H\times H^c$. Restrict the second law to points a fixed
+positive distance from $H$, retaining positive relation
+mass, and make compact separated restrictions with small
+cross angular aperture as before. We write $\mu$ for
+the on-plane law. As before a common Euclidean similarity puts both supports in the root cube. For $y\in\supp\nu$ and $x\in\supp\mu$,
+the radial map $w=(x-y)/|x-y|$ has the inverse formula
+\[
+ x=y+\frac{\operatorname{dist}(y,H)}
+                 {|\operatorname{proj}_{H_0^\perp}w|}w ,
+\]
+where $H_0$ is the direction space of $H$.
+The denominator is bounded away from zero on the
+angular image by boundedness and the fixed separation.
+Hence this inverse is uniformly Lipschitz there,
+and the radial $\mu$-law at each $y$ satisfies a cap
+bound $Cr^s$. Every tube of width $r$ about a line
+through $y$ therefore has $\mu$-mass at most
+$C\min(1,r^s)$ (use the two caps along its line
+and the fixed separation).
+
+Write $T_{xy}(r)$ for the $r$-tube about the line
+through $x,y$. Twice the triangle area gives
+\[
+ \operatorname{dist}(x,\operatorname{line}(y,y'))
+ =\frac{|x-y|}{|y-y'|}
+    \operatorname{dist}(y',\operatorname{line}(x,y)).
+\]
+For $S<u_1<s$, Tonelli, the preceding tube estimate
+and finite $u_1$-energy give the uniform integrated
+estimate (compare \cite[(2.4)]{ZW})
+\begin{equation}\label{eq:tube}
+ \iint\nu(T_{xy}(r))\,d\mu(x)d\nu(y)
+ \le C r^{u_1}\iint |y-y'|^{-u_1}\,d\nu(y)d\nu(y')
+ \le C' r^{u_1}.
+\end{equation}
+Indeed $y'\in T_{xy}(r)$ implies
+$x\in T_{yy'}(Cr/|y-y'|)$ and
+$\min(1,h^s)\le h^{u_1}$; $y=y'$ is a null
+exception. All constants concern the fixed bounded
+supports. At scale $R=2^N$, and for any $\varepsilon>0$,
+exclude the pairs for which
+\[
+ \nu(T_{xy}(2^{-j}))>R^{\varepsilon/2}2^{-jS}
+ \quad\text{for some integer }j\ge0 .
+\]
+By \eqref{eq:tube} and Markov the excluded mass is at most
+$C R^{-\varepsilon/2}\sum_{j\ge0}2^{-j(u_1-S)}$.
+This is a power-small exceptional set. For each $x$,
+if a cap of radius $r$ meets a retained direction
+$e(x-y)$, then all its source points lie in
+$T_{xy}(Cr)$. Choose a comparable larger dyadic width
+in the preceding test. It follows that the retained
+opposite radial law has cap bound $R^\varepsilon r^S$
+for sufficiently large $N$; the inverse-radial estimate
+already gives the reverse bound. These are conditional
+subprobabilities without extra normalization.
+The geometric tests are Borel by parametric integration
+and the countable dyadic conditions.
+
+Thus the hypotheses used in the root argument hold with
+$\Gamma_N$ equal to the \emph{whole} product, and with
+the above exceptional pairs used only to bound the
+mass of failed masks. The restored weighted law is
+absolutely continuous. Since the weight is positive
+and bounded away from zero, the entire unweighted
+law for these restricted marginals is absolutely
+continuous as well. Every remaining positive $P$
+has positive image length. This completes the
+globally curved case in every dimension.
+
+\subsection{Degenerate norms and relations}
+Return to the minimal common affine space in
+\eqref{eq:minpair}. Push the positive relation law
+forward by $e(x-y)$ off the diagonal (which is
+product-null); let $C$ be the support of its angular
+measure. For a stratified gradient choose a
+maximal-dimensional stratum meeting $C$.
+By the finite frontier property there is an open
+neighborhood $U$ of one such support point with
+$U\cap C$ contained in the stratum. Every smaller
+neighborhood of that point has positive angular mass.
+Lemma~\ref{lem:stratum} produces a globally curved
+even norm $G$ agreeing with $F|_V$ on these directions
+and their positive rays. Restrict the relation to
+this neighborhood; its original and auxiliary
+distance values agree almost everywhere.
+For a gauge reflect the auxiliary patch only,
+as before. The whole-law theorem for $G$ applies to
+this positive relation; it therefore gives positive
+length for the original image. No agreement is
+required outside the relation.
+
+For $\ell_p$, equality of an active coordinate
+at the two endpoints occurs, for independent
+marginals, only at their countably many common
+atomic coordinate values, up to product-null sets.
+Each corresponding equal-coordinate level is a
+proper affine hyperplane, so \eqref{eq:minpair}
+makes these pairs $P$-null. The Hessian computation
+in Section~\ref{sec:local} applies at almost every
+remaining direction; select a positive relation
+piece inside a smooth-curved cone. For the hereditary
+exception criterion apply the same reasoning to
+the quotient by each proper linear subspace:
+equality of quotient values is concentrated on
+countably many common atomic cosets. Their
+$P$-mass is zero by \eqref{eq:minpair}. The remaining
+thin spherical exception has cone dimension at
+most $m/2<s$, so its translates have zero
+marginal outer measure by Frostman and Fubini
+(use a Borel null hull if necessary).
+Thus the desired smooth-curved direction exists.
+Complete a local cone by Lemma~\ref{lem:glue}
+and use the whole-law result for $G$.
+This proves Theorem~\ref{thm:whole}; bounded
+localization exhausts arbitrary finite laws.
+
+\section[Dimension at and below the threshold]{Dimension at and below the half-dimensional threshold}\label{sec:subcrit}
+We now transfer the Euclidean positive-relation theorem
+of Ziming Wang \cite[Thm.~1.1, Cor.~1.2]{ZW},
+which already includes the Euclidean endpoint without
+a packing-dimension assumption. It removes the packing condition in the unpinned Euclidean consequence of Shmerkin--Wang \cite[Thm.~1.4]{SW}. Its numerical
+normalization differs from the above-threshold proof,
+and requires a different reconstruction argument.
+
+\begin{theorem}\label{thm:subcrit}
+Suppose $(d-1)/2<s\le d/2$, and $\mu,\nu$
+are finite $s$-Frostman laws on $\R^d$.
+Every positive Borel relation $P$ satisfies
+\[
+ \Hd D_F(P)\ge 2s-d+1
+\]
+for the classes of Theorem~\ref{thm:main}
+and its stratified gauge extension. The same holds
+for the hereditary exception criterion when the
+exceptional directions are in countably many
+proper linear subspaces, possibly together with
+additional spherical sets whose cones in every
+relevant subspace have dimension strictly less
+than $s$.
+\end{theorem}
+
+\begin{corollary}\label{cor:endpoint}
+For the unqualified norm and gauge classes of Theorem~\ref{thm:subcrit},
+any nonempty compact sets
+$E_1,E_2$ with $a=\min(\Hd E_1,\Hd E_2)$ satisfy
+\[
+ \Hd\{F(x-y):x\in E_1,\ y\in E_2\}
+       \ge \min(1,2a-d+1).
+\]
+In particular the distance set has dimension one at
+$\Hd E=d/2$. No positive-length assertion at
+this endpoint follows.
+\end{corollary}
+
+\subsection{Direction preparation and changed normalizations}
+Use the reduction \eqref{eq:minpair} retaining positive
+$P$. If $m=1$, a positive source fiber exists and one of
+the two half-lines from its pin has positive source
+mass. The gauge distance is a positive multiple of
+ordinary distance on that half-line, and the image has
+dimension at least $s\ge2s-d+1$.
+For $m\ge2$ with $s>m/2$ the preceding whole-law result already gives dimension one for these positive relations. Otherwise take $0<t<2s-d+1$ and choose
+\[
+ (m-1+t)/2<u<\min(s,m/2),\qquad
+ b=m-2u,\quad \vartheta=1-b=2u-m+1>t.
+\]
+Here $0<b<1$; the interval is nonempty because $m\le d$
+and $t<1$. We work first with a globally curved norm on
+$V$. Wang's Lemma~2.1 and its proof are Euclidean
+\emph{directional} results, so apply without changing
+the scalar norm: on compact separated marginal supports
+they give a positive Borel subset $\Gamma\subset P$
+of small cross angular aperture on which both
+conditional direction laws have a uniform bound
+$Cr^u$ for every cap of radius $0<r\le1$.
+The proof uses Ren \cite[Prop.~9.1]{Ren}, with
+energy exponent strictly between $\max(u,k-1)$ and $s$ (and at most $k=\lceil m/2\rceil$), on
+separated pairs of laws vanishing on $k$-planes.
+Its conclusion holds for a.e.\ pin and every
+positive source subset, which permits a common
+relation with fine-scale cap bounds. If one side
+charges a $k$-plane, Wang's (2.4) supplies the
+off-plane alternative, in the minimal common space.
+These inputs do not depend on the scalar function
+$F(x-y)$. Use a common Euclidean similarity so that the supports lie in a fixed root cube, as in Section~2.
+
+Use the profiles in \cite[\S3]{ZW} with slope $u$
+instead of $S$: thus $A_a=m_{\rho}(a/N)-ua/N$,
+$A_a\ge-C_m\sigma$, and the occupied-cell counts,
+mass ratios and conditional ball losses are the same
+formulas of Section~2 with this changed slope.
+The parallel test of Wang (3.2)(i) remains unchanged.
+For the projection test use $Q(e)=q(e)/|q(e)|$.
+By its bi-Lipschitz property the directional
+$u$-cap bound remains valid on pushing forward by $Q$.
+If $\rho$ is the rescaled conditional spatial law with
+$u$-ball loss $K$, then on $B\le |r|\le2B$,
+$B\ge1$, the radial Fourier-space measure
+has unit-ball mass $O(B^{-u})$ after smearing,
+whereas the Gaussian spatial Fourier-ball bound
+is $O(K B^{m-u})$. To see the first estimate, a
+frequency unit ball cuts out angular diameter
+$O(B^{-1})$ and radial interval of bounded length;
+the direction law contributes $O(B^{-u})$.
+The second is the standard Fourier-Gaussian
+identity with the spatial ball bound, exactly
+as in Section~\ref{sec:geometry}.
+Their product gives $O(KB^b)$ for the
+annular integral, and summing up to $H$ gives
+$O(K(1+\log H)H^b)$. The sinc-squared
+collision majorant of Wang (3.6) has Fourier
+support $O(H)$ and transform bound
+$O(H^{-1}R^{500\sigma})$; hence the test
+threshold can be taken
+\[
+ 2^{-\vartheta(h-p)}
+    R^{\ell(p,h)+C\sigma},\qquad H=2^{h-p}.
+\]
+Markov gives $R^{-\sigma}$ exceptional mass with
+the prescribed large $C\sigma$ slack.
+All buffers, anchor constancy and symbol bounds
+follow as in Lemma~\ref{lem:masks}, since angles
+are transformed by the fixed Lipschitz map $Q$.
+Use Wang's same list schedule and smoothing indices.
+
+Replace the prefactor of $\Hh(a,v)$ in
+\eqref{eq:H} by $2^{2u(v-a)}$ and that of
+the positive state of Section~\ref{sec:recursive}
+by $2^{\vartheta(t-a)}M(a)^{-4}$, as in
+\cite[\S4.1, \S5.1]{ZW}. Here and in the
+state notation the upper depth $t$ may be an integer;
+it is distinct from the target energy exponent
+chosen above. We denote the changed states by the
+same letters in this section.
+
+\subsection{Transfer of the six recursive estimates}
+All stationary expansions of Lemma~\ref{lem:stat}
+and their inverse coefficients depend only on
+the fixed dual hypersurface and smoothing scales.
+The distance weight cancels the leading
+stationary factor exactly as in \eqref{eq:cancel}.
+Multiplying Lemma~\ref{lem:shell} by
+$2^{-b(v-a)}$ yields the correct conversion:
+\begin{equation}\label{eq:subshell}
+ 2^{-a}2^{-b(v-a)}
+ \int_{2^{v-1}}^{2^{v+1}}|\widehat{\nu_{X,Y}}(r)|^2\,dr
+ \le R^{o(1)}\sup\Hh_F^{\rm sh}(a,v)+O(R^{-T}).
+\end{equation}
+The shared-angle state on the right now has the
+prefactor $2^{2u(v-a)}$. The smooth separated
+coefficients remain bounded in the same symbol class.
+
+The graph proof in Section~\ref{sec:graph}
+uses Euclidean line constraints in the normal
+direction, the scalar radial combination with
+$q(e)$, and occupied-label count and parallel
+test factors. None uses equality $S=m/2$ except
+for the prefactor. Indeed after replacing the
+slope the ratio identity becomes
+\[
+ 2^{2u(p-a)}R^{-I_1(a,p)-I_2(a,p)}
+  =R^{-(A_{1,p}-A_{1,a})-(A_{2,p}-A_{2,a})}.
+\]
+Thus the same graph estimate,
+including the shared-angle version and the
+minimum of the two parallel costs, holds in
+the new normalization. We verify the remaining
+scale ratios explicitly, to apply Wang's
+Proposition~5.1 and not simply substitute
+for the conclusion of his Euclidean theorem.
+\begin{itemize}
+\item In the suffix row, the Taylor and
+$Q$-projection test used in Section~\ref{sec:recursive}
+give collision allowance
+$B=2^{-\vartheta(t-p)}R^{\ell(p,t)+C\sigma}$.
+The ratio of parent and child positive prefactors
+is $2^{\vartheta(t-a)-\vartheta(p-a)}$.
+The powers cancel, giving precisely
+$R^{\ell(p,t)+C\sigma}$. Bin grouping, masks and
+potential comparison are unchanged.
+\item In the prefix row, conversion of the positive
+collision at depth $t$ starts with
+$2^{\vartheta(t-a)}2^{-t}
+ =2^{-a}2^{-b(t-a)}$.
+A high shell at $v\le t$ can use \eqref{eq:subshell},
+because $2^{-b(t-a)}\le 2^{-b(v-a)}$.
+For a low shell the inverse Fourier scalar
+majorant is bounded by
+$C2^v(1+2^v|D-D'|)^{-2}$.
+The comparison to the positive child
+prefactor gains $2^{-b(t-v)}\le1$.
+Thus the low row still has only subpower loss,
+and the high row retains its parallel cost.
+\item Direct graph and near bounded-neighbor
+steps use the ratio
+\[2^{2u(p-a)} R^{-2I(a,p)}=R^{-2(A_p-A_a)}\]
+for a single profile.
+Reached masks are removed only in positive
+independent-angle child energy.
+\item In the far row, the stationary and radial
+integrations of Section~\ref{sec:recursive}
+give a factor $2^{-(m-1)(v-a')}$ times the
+positive scalar collision majorant on separated
+child cells of depth $a'$. The gain from
+the child scalar normalization is
+$2^{-\vartheta(v-a')}$ and hence the
+combined factor is $2^{-2u(v-a')}$.
+All phases for unequal lengths are treated
+by the same nonstationary estimate using
+$|q(e)\cdot z|\le F(z)$. Combining with
+the parent angular factor and occupied-label
+masses gives
+$2^{2u(a'-a)}R^{-2I(a,a')}=
+R^{-2(A_{a'}-A_a)}$, as required.
+\end{itemize}
+All six costs thus equal those in the table of
+Section~\ref{sec:recursive}, with the slope replaced;
+there is no new fixed-power loss in a low step.
+Terminal bounds are $R^{O_m(\kappa+\sigma)+o(1)}$,
+since the two prefactors are harmless at width
+$O(q_0)$, and errors retain arbitrary negative-power
+accuracy. The support and nested-depth conditions
+are those of Wang \cite[\S5.3--5.4]{ZW}.
+Since $A_a\ge-C_m\sigma$, the two-depth
+potential has lower bound $-2C_m\sigma$.
+Wang's Proposition~5.1 and its cost argument
+in \S5.5 therefore give
+\begin{equation}\label{eq:subroot}
+ \Hh_0^{[0,L]}(0,v)
+ \le R^{O_{m,F}(\kappa+\sigma/\kappa)+o(1)}
+ \quad(v>100q_0,\quad v\le L\le v+\sigma N)
+\end{equation}
+with the truncated list and the usual independent-angle
+root states. Equivalently one may use the
+two-depth bound with the current interval $[0,v]$ within the base $[0,L]$ and its lower potential bound. The maximum
+descriptor length $L/2$ is within the allowance
+of the conversion at shell $v$.
+All parameter choices are made before $N\to\infty$;
+at root the two different class profiles are split
+by radial Cauchy--Schwarz as in Lemma~\ref{lem:root}.
+
+\subsection{Positive low-frequency reconstruction}
+Unlike the strict-threshold argument, the norm
+estimates \eqref{eq:subshell} and \eqref{eq:subroot} permit growth of the shell norm. One must compare
+different masked measures without comparing their
+Fourier transforms pointwise.
+
+Use \cite[\S6.1]{ZW} at the finest scale $N$
+with regularized class laws and with the lists
+$\MM(0,L)$ for all integers $0\le L\le N$.
+Let $\Theta_{N,L}$ be the nonnegative mask product
+on retained class pairs and zero on omitted class
+pairs, and put
+\[
+ \tau_{N,L}=(D_F)_\#(W\Theta_{N,L}\mu\otimes\nu),
+ \qquad W=F(x-y)^{-(m-1)/2}.
+\]
+By list containment these measures decrease
+with $L$ at fixed $N$. On $\Gamma$ the conditional
+cap bound and the exceptional-test estimates
+give a summable total mass of failures of
+the level-zero masks, even after summing
+over all lists, endpoints and retained class
+pairs: class weights on the pinned side sum
+to one, and the opposite class and descriptor
+counts are subpower in $R$. There is also the
+power-small omitted class mass. Thus for large
+$N_0$, deleting all failures in $\Gamma$ for
+$N\ge N_0$ removes less than half its mass.
+Take a fixed compact positive pair subset $K$
+of the remainder. Its weighted pushed-forward
+law $\lambda=(D_F)_\#(W\ind_K\mu\otimes\nu)$
+satisfies $0<\lambda\le\tau_{N,L}$ for all
+such $N,L$. Neither $\Gamma$ nor $P$ is an
+endpoint multiplier in any of these shell estimates.
+
+By \eqref{eq:subshell}, \eqref{eq:subroot}
+and the radial split of class profiles,
+\[
+ \int_{2^{v-1}\le |r|\le2^{v+1}}
+       |\widehat{\tau}_{N,L}(r)|^2\,dr
+ \le C2^{bv} R^{O_{m,F}(\kappa+\sigma/\kappa)+o(1)}.
+\]
+Here $100q_0<v\le L\le v+\sigma N$.
+Class weights restore with sum at most one
+on applying the shell triangle inequality;
+the positive and negative shells agree.
+For a positive scalar measure $\rho$ define
+\[
+ \mathcal E_L(\rho)=\int
+       (1-2^{-L}|r|)_+|\widehat\rho(r)|^2\,dr .
+\]
+Its inverse Fourier kernel is nonnegative
+by the sinc-squared formula, so
+$0\le\rho\le\rho'$ implies
+$\mathcal E_L(\rho)\le\mathcal E_L(\rho')$.
+For successive depths $L',L$ with
+$1\le L-L'\le\lfloor\sigma N\rfloor$,
+the contribution of $|r|\le2^{L'-1}$ to
+$\mathcal E_L(\tau_{N,L})$ is bounded by
+$2\mathcal E_{L'}(\tau_{N,L'})$.
+The remaining frequencies are covered by the shells
+$v=L',\ldots,L$, all of which satisfy the preceding
+estimate if $L'>100q_0$.
+Starting at $L_0=101q_0$ (with small $\kappa$)
+use the trivial initial bound $\mathcal E_{L_0}\le
+C2^{101q_0}$ from the bounded weight.
+There are $O(1/\sigma)$ successive steps to $N$.
+The positive-kernel comparison, identical
+to \cite[\S6.3]{ZW}, gives
+\[
+ \mathcal E_N(\tau_{N,N})\le
+ R^{b+O_{m,F}(\kappa+\sigma/\kappa)+o(1)} .
+\]
+The fixed factor depending on $\sigma$ and
+polynomial shell counts are subpower in $R$.
+By domination, for any prescribed $\epsilon>0$
+we can choose $\kappa,\sigma$ sufficiently small that
+\[
+ \int_{|r|\le2^{N-1}}|\widehat\lambda(r)|^2\,dr
+ \le 2\mathcal E_N(\lambda)
+ \le 2\mathcal E_N(\tau_{N,N})\le C R^{b+\epsilon}.
+\]
+Choose $\epsilon$ with $t+b+\epsilon<1$.
+Dyadic summation of the one-dimensional
+Riesz energy Fourier integral gives
+$\int|\widehat\lambda(r)|^2|r|^{t-1}\,dr<\infty$.
+The compact image of $K$ supports this nonzero
+measure, hence has dimension at least $t$.
+Taking all $t<2s-d+1$ proves the claimed bound
+for globally curved norms.
+
+\subsection{Local transfer and the set endpoint}
+In the minimal common space use the same angular
+support of the positive relation and local
+completion as in Section~\ref{sec:whole}.
+The proof just given applies to an arbitrary
+positive relation for the auxiliary $G$,
+so equality on its direction piece alone suffices.
+Quotient-coset nullity in \eqref{eq:minpair}
+handles $\ell_p$ and hereditary countable
+linear exceptions exactly as above.
+Extra nonlinear exceptional cones are now null
+only when their dimension is \emph{strictly less}
+than the working $s$. The equality-only
+$m/2$ bound of Corollary~\ref{cor:bad}
+cannot automatically be used at or below the
+threshold. This proves Theorem~\ref{thm:subcrit}
+with precisely the qualification in its statement.
+For Corollary~\ref{cor:endpoint}, if $a>(d-1)/2$,
+take Frostman probabilities on $E_1,E_2$ with
+exponents $(d-1)/2<s<\min(a,d/2)$ and let
+$s$ increase to $\min(a,d/2)$. For smaller $a$
+the bound is vacuous. This is a dimension statement
+at the critical threshold.
+
+\section{Smooth power-uniformly convex norms and gauges}\label{sec:power}
+Here we give another class requiring no definability
+or finite global stratification. A positive convex
+homogeneous gauge $H$ has power modulus if its
+compact unit body satisfies, for some $c>0$ and
+finite $p\ge2$,
+\begin{equation}\label{eq:moduc}
+ 1-H((x+y)/2)\ge c|x-y|^p\qquad(H(x)=H(y)=1).
+\end{equation}
+Equivalent choices of Euclidean norm in this definition
+only change constants.
+
+\begin{theorem}\label{thm:power}
+Every gauge $H$ smooth off zero and satisfying
+\eqref{eq:moduc} satisfies Theorems
+\ref{thm:main}, \ref{thm:whole} and \ref{thm:subcrit}
+and Corollary~\ref{cor:endpoint}, for ordered
+differences. More generally, the conclusion holds
+if $H$ is smooth and strictly convex, and its
+homogeneous gradient on the sphere of every
+linear subspace of dimension at least two
+has a locally H\"older inverse.
+\end{theorem}
+
+We first establish a smooth-carrier principle.
+\begin{lemma}\label{lem:holder}
+Let $f$ be a smooth map on a smooth embedded
+manifold $M$ of positive dimension $k$, and
+assume that locally
+$|f(x)-f(y)|\ge c|x-y|^\rho$ for some finite
+$\rho\ge1$. For any nonempty closed subset
+$C\subset M$, there exist a point $x\in C$,
+a neighborhood $U$ of $x$, and a smooth
+embedded local carrier $S$ with
+$U\cap C\subset S$ and with $df_x|_{T_xS}$
+injective.
+\end{lemma}
+\begin{proof}
+On a sufficiently small coordinate chart the
+lower bound persists, since the chart is locally
+bi-Lipschitz. In a compact coordinate cube of
+side $r$ about any interior point, the images of
+opposite faces are separated by at least
+$a=c' r^\rho$. For each $i$ define the function
+$T_i(z)=\min(a,\operatorname{dist}(z,f(Q_i^-)))$,
+with $Q_i^-$ the lower $i$-face. The map
+$T=(T_1,\ldots,T_k)$ is $\sqrt k$-Lipschitz, equals
+$0$ in coordinate $i$ on the lower face and
+$a$ on the upper face. Consequently $T\circ f$
+maps the cube onto $[0,a]^k$. For completeness,
+for any interior target $w$ apply Brouwer to
+the cube mapping $x\mapsto\operatorname{clip}_Q
+(x-\eta(T(f(x))-w))$ with $\eta>0$.
+A fixed point cannot have a boundary coordinate,
+by the opposite-face values, and in the
+interior its image is $w$. Closure gives the
+boundary targets. Lipschitz monotonicity of
+Hausdorff measure yields
+\[
+ \mathcal H^k(f(Q))\ge c_k a^k\ge c''r^{k\rho}.
+\]
+The area formula bounds the left-hand side by
+$\int_Q J_k f$. Let $g$ be the sum of squares of
+all $k$-minors of its coordinate derivative,
+so $J_k f=\sqrt g$. Were $g$ infinitely flat at
+the center, Taylor's formula would bound this
+integral by $C_L r^{k+L}$ for every integer
+$L$, contradicting the lower bound for
+$L>k(\rho-1)$. This works in every such chart
+and on every smooth embedded restriction:
+the local lower bound persists there.
+
+If $df$ has full rank at some point of the
+local closed set, take the chart itself as
+carrier. Otherwise $g=0$ on $C$ there.
+All its points have finite positive vanishing
+order; let $j$ be the minimum of these
+integer orders in the chart and choose
+$x$ attaining it. Every derivative of order
+less than $j$ vanishes at every point of
+$C$ in the chart. Choose a multi-index
+$\beta$ of order $j-1$ so that
+$\nabla\partial^\beta g(x)\ne0$.
+The smooth function $\partial^\beta g$
+vanishes on the local $C$, and its zero
+set is an embedded hypersurface near $x$
+by the implicit function theorem.
+Restrict $f$ to that hypersurface and carry
+out the same procedure with $C$ localized
+there. The dimension drops at each such
+step, and the rank condition is automatic
+at dimension zero. Shrinking neighborhoods
+at each step proves the assertion.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:power}]
+On the unit boundary the supporting inequality
+and \eqref{eq:moduc} imply
+$q(x)\cdot(x-y)\ge2c|x-y|^p$,
+where $q=\nabla H$. Interchange $x,y$,
+add, and use Cauchy--Schwarz to obtain
+\[
+ |q(x)-q(y)|\ge4c|x-y|^{p-1}.
+\]
+The radial parametrization from the Euclidean
+sphere to the gauge boundary is smooth and
+bi-Lipschitz on the compact sphere; $q$ is
+constant on each positive ray. All these
+properties and \eqref{eq:moduc} are inherited
+by linear restrictions, yielding the stated
+local H\"older inverse. In the more general
+hypothesis we assume this lower power bound
+directly (allowing it to depend on the chart
+and subspace).
+
+In the relevant linear space form $C$ as the
+compact closed secant-direction set in the
+single-set theorem, or as the support of the
+angular positive relation law in the pair
+theorems. Apply Lemma~\ref{lem:holder}
+to the gradient on the sphere.
+Its tangent differential is the convex Hessian
+of $H$, positive semidefinite. Injectivity on
+$T_x S$ therefore implies strict positivity of
+its quadratic form on that tangent space.
+The local first-jet construction of
+Lemma~\ref{lem:stratum} applies to the smooth
+carrier $S$ near $x$: add a large positive
+quadratic term in the transverse chart
+coordinates and then use the global curved
+completion, with reflection of only the
+auxiliary norm. Since the resulting norm
+agrees with $H$ on $C$ near $x$, choose
+a positive relation piece in this neighborhood
+and use Theorems~\ref{thm:whole} and
+\ref{thm:subcrit}. For the selected-measure
+conclusion of Theorem~\ref{thm:main}, use
+an actual support pair with direction close
+to $x$ and small positive support neighborhoods
+so that all their cross displacements have
+directions in the matching patch. This is
+possible because actual secants are dense in
+$C$ and the neighborhood of $x$ is open.
+The analytic root proof with these neighborhoods
+gives the full selected-measure conclusion.
+\end{proof}
+
+We record a weaker conclusion that does not need
+a power modulus, stratification, or inverse
+gradient regularity.
+\begin{corollary}
+Every smooth strictly convex planar norm or gauge
+has the selected-measure conclusion
+\eqref{eq:strong} for compact $E$ with $\Hd E>1$.
+In dimension $d$, the same conclusion holds if
+$\Hd E>d-1$ and the gauge has one open smooth
+cone of positive transverse Hessian.
+\end{corollary}
+\begin{proof}
+If the closed secant-direction set misses any
+direction, orthogonal projection onto its
+perpendicular hyperplane is bi-Lipschitz on
+$E$: all secants make a uniformly positive
+angle with the missed line (the set of secants
+is symmetric). Thus $\Hd E\le d-1$.
+For $\Hd E>d-1$ the secant directions are dense
+and can meet the stated open curved cone.
+Complete it locally and apply the original
+single-set proof on small support neighborhoods.
+In the planar smooth case such a cone must
+exist: otherwise the transverse Hessian would
+vanish everywhere, and homogeneity would force
+the gradient constant on the connected punctured
+plane, contradicting positivity of the gauge.
+\end{proof}
+
+\section*{Scope and AI use declaration}
+The metric-dependent part of the
+argument is the dual-surface
+stationary phase and inverse
+conversion, the graph localization
+with two distinct notions of angular
+direction, the preservation of the
+six recursive costs, and the local
+curvature completion along actual
+secants. The Euclidean geometric
+inputs, depth combinatorics and
+their original proof are explicitly
+taken from \cite{OAI}. The scalar
+power-rate reconstruction is the
+one in \cite{BIY}. The subcritical direction preparation, changed normalization, and positive scalar comparison come from \cite{ZW}; the radial projection theorem used there is \cite{Ren}. We claim no
+independent proof of those donor
+results and no transfer of their
+Lean formalization to general norms.
+
+AI assistants participated substantially
+in developing this extension, including
+the modified projection test, the
+global inverse stationary expansion,
+the two-angle localization and
+far-collision calculations, and the
+curvature-extension and stratum
+arguments. In this revision AI assistants additionally developed and checked the arbitrary-relation preparation, the subcritical normalization and positive-kernel comparison, and the smooth H\"older-gradient carrier argument. AI assistants also compared
+the hypotheses with the donor
+manuscripts, checked the proof and
+its limitations, and drafted and
+typeset this manuscript. This is not
+a claim of a new Lean verification
+or independent human referee review.
+
+\begin{thebibliography}{99}
+\bibitem{BDN}
+C. J. Bishop, H. Drillick and D. Ntalampekos,
+\emph{Falconer's $(K,d)$ distance set conjecture can
+fail for strictly convex sets $K$ in $\R^d$},
+Rev. Mat. Iberoam. \textbf{37} (2021), 1953--1968.
+\href{https://doi.org/10.4171/rmi/1254}{doi:10.4171/rmi/1254}.
+
+\bibitem{BIY}
+W. Burstein, A. Iosevich and A. Yavicoli,
+\emph{Falconer's conjecture through descent and chaining},
+preprint (11 November 2026),
+\href{https://arxiv.org/abs/2611.14867}{arXiv:2611.14867v1}.
+
+\bibitem{Cheng}
+G. Cheng, X. Fang, M. Li, H. Qu and C. Xiao,
+\emph{A quantitative form of the planar Falconer distance theorem},
+\href{https://arxiv.org/abs/2610.22222v2}{arXiv:2610.22222v2} (2026).
+
+\bibitem{Hardt}
+R. M. Hardt, \emph{Stratification of real analytic mappings
+and images}, Invent. Math. \textbf{28} (1975), 193--208.
+\href{https://doi.org/10.1007/BF01436073}{doi:10.1007/BF01436073}.
+
+\bibitem{IL}
+A. Iosevich and I. \L aba,
+\emph{$K$-distance sets, Falconer conjecture, and discrete analogs},
+\href{https://arxiv.org/abs/math/0303227}{arXiv:math/0303227}.
+
+\bibitem{IR}
+A. Iosevich and M. Rudnev,
+\emph{Endpoint bounds for the non-isotropic Falconer distance
+problem associated with lattice-like sets},
+\href{https://arxiv.org/abs/math/0409283}{arXiv:math/0409283}.
+
+\bibitem{Inami}
+K. Inami, J. Li, Y. Liang, B. Liu and F. Romero Acosta,
+\emph{On the proof of Falconer distance conjecture},
+preprint (10 November 2026),
+\href{https://arxiv.org/abs/2611.13789}{arXiv:2611.13789v1}.
+
+\bibitem{OAI}
+OpenAI, \emph{The Falconer distance conjecture in all dimensions},
+preprint dated September 23, 2026, 64 pp., result family 073.
+\href{https://github.com/openai/math/blob/main/preprints/The-Falconer-distance-conjecture-in-all-dimensions-September-23-2026/paper.pdf}{Original manuscript};
+\href{https://github.com/openai/math/blob/main/lean/docs/073.md}{formalization scope (Euclidean)}.
+
+\bibitem{Ren}
+K. Ren, \emph{Discretized radial projections in $\R^d$},
+\href{https://arxiv.org/abs/2309.04097}{arXiv:2309.04097v1} (2023).
+
+\bibitem{SW}
+P. Shmerkin and H. Wang, \emph{On the distance sets spanned by sets of dimension $d/2$ in $\R^d$}, Geom. Funct. Anal. \textbf{35} (2025), 283--358.
+
+\bibitem{Tamm}
+M. Tamm, \emph{Subanalytic sets in the calculus of variation},
+Acta Math. \textbf{146} (1981), 167--199.
+\href{https://doi.org/10.1007/BF02392462}{doi:10.1007/BF02392462}.
+
+\bibitem{Valette}
+G. Valette, \emph{On subanalytic geometry},
+\href{https://arxiv.org/abs/2507.23622}{arXiv:2507.23622},
+\S2.1.2.
+\bibitem{ZW}
+Ziming Wang, \emph{Hausdorff dimension of distance sets at and below
+the Falconer threshold}, preprint,
+\href{https://hexagonmath.org/pdf/2612.08524v1}{Hexagon:2612.08524v1} (2026).
+\end{thebibliography}
+\end{document}
