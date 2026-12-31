@@ -1,0 +1,241 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype}
+\usepackage[margin=0.96in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\argmin}{\operatorname*{arg\,min}}
+\title[Testing smoothness of halfspace depth contours]{Can rough points of halfspace depth contours be detected from a sample?}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology (Xuzhou, China)}
+\email{w1957474816@gmail.com}
+\date{31 December 2026}
+\subjclass[2020]{Primary 62G10; Secondary 62H05, 52A20}
+\keywords{Halfspace depth, rough points, consistent testing, Baire category, log-concavity}
+\begin{document}
+\begin{abstract}
+We study a statistical formulation of Nagy's 2019 problem on detecting rough points of halfspace depth contours. No classifier, even randomized, can have error tending to zero at every distribution in a class of positive smooth strongly log-concave planar densities with Gaussian tails, at one fixed nonmedian point. The proof continuously represents minima of arbitrary continuous functions on an interval as minimizing directions of halfspaces, while smoothing the densities and preserving the minimum set exactly. In contrast, a simple empirical finite-net classifier is almost surely pointwise consistent when the cap mass is Lipschitz and every unique minimizing direction has a finite-order growth bound. This includes real-analytic cap objectives. Uniform consistency remains impossible even for real-analytic strongly log-concave densities: we give an explicit near-Gaussian two-point construction. The negative statements concern consistency, not all finite-sample tests of fixed significance.
+\end{abstract}
+\maketitle
+
+\section{Problem and statements}
+For a probability measure $P$ on $\R^d$, a point $x$, and a unit vector $u$, write
+\[
+ H(x,u)=\{y:u\cdot(y-x)\ge0\},\qquad F_{P,x}(u)=P(H(x,u)),\qquad
+ D_P(x)=\inf_{u\in\Sph^{d-1}}F_{P,x}(u).
+\]
+The halfspace depth region is $K_\alpha(P)=\{x:D_P(x)\ge\alpha\}$. We call a point $x$ on the boundary of a full-dimensional $K_{D_P(x)}(P)$ smooth if that region has a unique supporting hyperplane at $x$, and rough otherwise. This notion of smoothness is pointwise; it is not a statement about higher differentiability of an entire contour.
+
+Nagy's 2019 problem list asks whether one can use the empirical distribution alone to detect whether the contour at a given point is smooth \cite[p.~3, Problem 7]{Nagy19}. Problem 6 of the same list connects the unique minimizing halfspace to smoothness and to asymptotic normality of empirical depth, citing Mass\'e~\cite{Masse}. The general survey literature and recent work have studied depth contours, their empirical approximation, and the distributional behavior of depth statistics \cite{Nagy25, MN}. We distinguish the following statistical formulations, since the source does not specify an error criterion.
+
+A (possibly randomized) classifier based on $n$ independent observations is a measurable $\psi_n:(\R^d)^n\to[0,1]$, giving the conditional probability of declaring smooth. Its error under a smooth law is $1-E_{P^{\otimes n}}\psi_n$, and under a rough law is $E_{P^{\otimes n}}\psi_n$. Pointwise consistency on a model means that the error tends to zero at \emph{every fixed} law in the model. Uniform consistency means that its supremum over the model tends to zero. General topological obstructions to consistent testing are classical; see, e.g., Dembo and Peres~\cite{DP}. Our contribution is the geometric realization of the competing hypotheses within very regular depth models, and the explicit classifier under a growth assumption.
+
+Write $\gamma(y)=(2\pi)^{-1}\exp(-|y|^2/2)$ on $\R^2$. A positive $C^2$ density $p$ is uniformly strongly log-concave with constant $1/2$ if $-\nabla^2\log p\succeq\tfrac12 I$ throughout $\R^2$.
+
+\newpage
+\begin{theorem}\label{imposs}
+Fix the queried point $x=0$ in $\R^2$. There is no pointwise-consistent classifier of smooth versus rough halfspace depth contour on the class of everywhere positive $C^\infty$ probability densities $p$ satisfying
+\[
+ -\nabla^2\log p\succeq\tfrac12 I,\qquad
+ p(y)=(1-\delta)\gamma(y)\quad (|y|\notin(1,2)),
+\]
+for a certain fixed $\delta\in(0,1)$, with $0$ not a halfspace median. In particular all these densities have all exponential moments $\int e^{a|y|}p(y)\,dy<\infty$ for every finite $a>0$. The impossibility holds even on a family with fixed depth $D_P(0)>0$.
+\end{theorem}
+
+\begin{theorem}\label{positive}
+Fix $d\ge2$ and $x\in\R^d$. Suppose $P$ has everywhere positive continuous density, $x$ is not a halfspace median, and $F=F_{P,x}$ is Lipschitz on the sphere. If $F$ has a unique minimizer $u_*$, additionally assume that for some $c,p>0$ and a neighborhood of $u_*$,
+\begin{equation}\label{growth}
+ F(u)-F(u_*)\ge c|u-u_*|^p .
+\end{equation}
+No extra condition is imposed in the case of multiple minimizing directions. There exists a single deterministic finite-net classifier, requiring no knowledge of the Lipschitz constant, $c$, or $p$, that almost surely gives the correct answer eventually for every law of this model. In particular the model includes laws with everywhere positive continuous density, a nonmedian query, and real-analytic cap objective on the sphere.
+\end{theorem}
+
+\begin{theorem}\label{uniform}
+Fix $x=0$ in $\R^2$. On the model of positive real-analytic densities $p$ with $-\nabla^2\log p\succeq\tfrac12 I$ and a nonmedian query, the supremum of the classification error of any (possibly randomized) classifier is at least $1/2$ for each $n$. This holds even within an arbitrarily small fixed $C^2$ neighborhood of the Gaussian relative density $p/\gamma=1$, where both hypotheses have all exponential moments and analytic cap objectives.
+\end{theorem}
+
+Theorem~\ref{imposs} is a negative answer to the universal pointwise-consistency interpretation of Problem 7. Theorems~\ref{positive} and~\ref{uniform} give a complementary separation between individual and uniform consistency. We do not rule out fixed-significance tests, tests with margin restrictions, or other statistical formulations of the question.
+
+\section{The geometric meaning of minimizing directions}
+We give the needed equivalence precisely under full support, rather than applying it to arbitrary measures or a possibly degenerate median region. Assume throughout this section that $P$ has everywhere positive continuous density. For $u\in\Sph^{d-1}$ and $0<\alpha<1$, let $q_\alpha(u)$ be the unique real number with $P\{y:u\cdot y\ge q_\alpha(u)\}=\alpha$. Each one-dimensional survival function is continuous and strictly decreasing with limits $1$ and $0$, because hyperplanes are null and open slabs have positive probability. By dominated convergence its value is jointly continuous in direction and threshold, and monotonicity implies that $q_\alpha$ is continuous (bracket its value by two nearby thresholds and use joint continuity). Thus
+\begin{equation}\label{quantile}
+ K_\alpha(P)=\bigcap_{u\in\Sph^{d-1}}\{z:u\cdot z\le q_\alpha(u)\}.
+\end{equation}
+The set is convex and compact, by boundedness of $q_\alpha$ on the sphere. The depth function is continuous by joint continuity of cap probabilities and compactness of the sphere. Every point has positive depth: all cap probabilities through that point are positive and their minimum is attained. Its depth is at most $1/2$ because opposite halfspaces have complementary probabilities.
+
+\begin{lemma}\label{geom}
+Let $\alpha=D_P(x)$ and $M=\argmin F_{P,x}$.
+\begin{enumerate}
+\item If $M$ is contained in an open hemisphere, then $x$ is not a halfspace median.
+\item If $x$ is not a halfspace median, then $K_\alpha(P)$ has nonempty interior, $x$ is on its boundary, and $x$ is smooth if and only if $M$ is a singleton.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+For (1), choose $v$ with $u\cdot v<0$ for all $u\in M$. A neighborhood $U$ of the compact set $M$ still has this strict inequality on its closure. For any $t>0$, the cap through $x+tv$ in direction $u\in\overline U$ gains positive mass. For fixed $t$, compactness and continuity give a uniform strictly positive gain on $\overline U$. On the complement of $U$, the cap probabilities through $x$ have a uniform positive gap above $\alpha$. Joint continuity ensures that this gap remains positive for sufficiently small $t$. Consequently $D_P(x+tv)>\alpha$.
+
+For (2), nonmedian means that a point with depth strictly larger than $\alpha$ exists, giving interior by continuity. Necessarily $0<\alpha<1/2$. At least one direction in $M$ gives equality in~\eqref{quantile}, so $x$ is on the boundary; each such direction supplies a supporting hyperplane. No opposite directions can simultaneously minimize, since they have cap masses summing to $1$. Hence multiple minimizing directions imply multiple supporting hyperplanes.
+
+Conversely suppose $M=\{u_*\}$. For every vector $v$ with $u_*\cdot v<0$, take a neighborhood $U$ of $u_*$ on which the inequality still holds. The constraints in~\eqref{quantile} for $u\in U$ hold at $x+tv$ for every $t\ge0$. On the complement there is a strictly positive minimum of the continuous slack $q_\alpha(u)-u\cdot x$. All constraints therefore hold for sufficiently small positive $t$. Every outward supporting normal at $x$ must be nonpositive on every vector $v$ with $u_*\cdot v<0$, hence is a positive multiple of $u_*$. This proves uniqueness.
+\end{proof}
+
+The first part is the familiar median criterion, see Nagy~\cite[Section 3.5]{Nagy25}; the geometric equivalence is also classical in the depth literature (Problem 6 in~\cite{Nagy19}). We supplied the elementary proof for the exact model used below.
+
+\section{A smooth family encoding arbitrary minimum sets}
+
+\begin{lemma}[Preserving zeros under smoothing]\label{zeros}
+Let $B$ be a nondegenerate compact interval strictly contained in an open interval $A$ in the circle, with $\overline A$ of angular length less than $\pi$. There is a map $S:C(B)_+\to C^\infty(\Sph^1)$ which is continuous with respect to the uniform norm in its domain and every $C^k$ norm in its range, uniformly bounded in each $C^k$ norm, and satisfies $0\le S(h)\le1$, $S(h)=0$ off $A$, and
+\[
+ S(h)(t)=0\quad\Longleftrightarrow\quad h(t)=0\qquad (t\in B).
+\]
+\end{lemma}
+\begin{proof}
+Extend $h$ constantly past either endpoint of $B$ within $A$, obtaining $\widetilde h$. Choose a countable collection of nonnegative smooth bumps $b_j$ with compact support in $A$, with the property that for every $t\in A$ and open neighborhood $U$ of $t$ in $A$, some $b_j$ is positive at $t$ and has support in $U$. Such a collection is obtained from intervals with rational endpoints. Choose strictly positive weights $\epsilon_j$ so that $\sum_j\epsilon_j\|b_j\|_{C^k}<\infty$ for every $k$, and $\sum_j\epsilon_j\|b_j\|_\infty\le1$; for example scale weights $2^{-j}/(1+\max_{0\le k\le j}\|b_j\|_{C^k})$. Define the globally smooth function
+\[
+ S(h)=\sum_{j\ge1}\epsilon_jb_j\min\{1,\inf_{\operatorname{supp} b_j}\widetilde h\}.
+\]
+Here each bump is extended by zero on the circle. The series converges in every $C^k$ norm and depends continuously on $h$ in those norms, since constant extension, infimum and truncation are nonexpansive in the uniform norm. All terms are nonnegative and the asserted uniform bounds hold. If $h(t)=0$, every bump positive at $t$ has coefficient zero. If $h(t)>0$, continuity of the extension gives a neighborhood where it is bounded below by a positive constant; use the basis property of the bumps. This includes endpoint values of $B$.
+\end{proof}
+
+We now construct the model of Theorem~\ref{imposs}. In polar coordinates write $u_\phi=(\cos\phi,\sin\phi)$, and select $A,B$ as in Lemma~\ref{zeros}. Choose a smooth cutoff $\chi$ supported compactly inside $A$ such that $0\le\chi\le1$ and $\chi^{-1}(1)=B$. Take the entire Banach space $E=C(B;\R)$ as parameter. For $f\in E$ let $h_f=f-\min_B f$. Define on $A$
+\[
+ G_f(\phi)=-\eta\,\chi(\phi)\bigl(1-S(h_f)(\phi)/2\bigr).
+\]
+On the antipodal arc $A+\pi$ define $G_f(\phi+\pi)=-G_f(\phi)$, and set it zero elsewhere. The arcs are disjoint. This is a smooth anti-periodic function with uniform $C^k$ bounds of order $O_k(\eta)$, depending continuously on $f$ by the lemma and continuity of the minimum. Its global minimum is $-\eta$, and the minimum set is exactly $\argmin_B f$: on $A$, equality requires both $\chi=1$ and $S(h_f)=0$, and on the antipodal arc the function is nonnegative.
+
+Define an angular density
+\[
+ w_f(\theta)=\frac1{2\pi}+\frac12 G_f'(\theta-\pi/2).
+\]
+It has integral one by periodicity and is uniformly strictly positive for a sufficiently small fixed $\eta>0$, because of the uniform derivative bound. Anti-periodicity gives the exact semicircle identity
+\begin{align}
+ \int_{\phi-\pi/2}^{\phi+\pi/2}w_f(\theta)\,d\theta
+ &=\frac12+\tfrac12\bigl(G_f(\phi)-G_f(\phi-\pi)\bigr)\notag\\
+ &=\frac12+G_f(\phi).\label{cap}
+\end{align}
+Choose a fixed nonnegative $b\in C_c^\infty((1,2))$ with $\int b(r)\,dr=1$. For $y=r(\cos\theta,\sin\theta)$ define
+\begin{equation}\label{density}
+ p_f(y)=(1-\delta)\gamma(y)+\delta a_f(y),\qquad
+ a_f(y)=b(r)w_f(\theta)/r,
+\end{equation}
+with $a_f=0$ off the annulus. Polar integration shows that $a_f$ is a probability density. Smoothness at the origin and inner and outer boundaries follows from compact support away from those boundaries. Thus $p_f$ is everywhere positive and smooth, and has the indicated Gaussian tails. The map $f\mapsto P_f$ is continuous in total variation, since the uniform convergence of $w_f$ bounds the integral of the density difference by $2\pi\delta\|w_f-w_g\|_\infty$.
+
+The uniform $C^k$ bounds in the lemma imply uniform $C^2$ bounds for the compactly supported smooth functions $a_f/\gamma$. The ratio $U_f=p_f/\gamma=1-\delta+\delta a_f/\gamma$ therefore tends to $1$ uniformly in $C^2$ as $\delta\downarrow0$, uniformly over $f$. For positive $U_f$ close in $C^2$ to $1$,
+\[
+ \nabla^2\log U_f=\frac{\nabla^2 U_f}{U_f}
+                  -\frac{\nabla U_f\otimes\nabla U_f}{U_f^2}
+\]
+has uniformly small operator norm. Fix $\delta\in(0,1)$ so small that this norm is $\le1/2$. Since $-\nabla^2\log\gamma=I$, all $p_f$ are strongly log-concave with constant $1/2$. The Gaussian tails give every exponential moment asserted in the theorem.
+
+By~\eqref{cap}, $F_{P_f,0}(u_\phi)=1/2+\delta G_f(\phi)$. In particular $D_{P_f}(0)=1/2-\delta\eta>0$ is independent of $f$. Its minimizing directions are precisely the angles $\argmin_B f$, all in the same open semicircle. Lemma~\ref{geom} implies $0$ is nonmedian and its contour is smooth exactly when $f$ has a unique minimum on $B$.
+
+\section{The consistency obstruction}
+In the complete metric space $E=C(B;\R)$ with the uniform norm, both the functions with a unique minimizer and those with multiple minimizers are dense. To see the first, choose a minimizer $t_0$ of $f$ and add $\epsilon|t-t_0|$ with $\epsilon>0$ arbitrarily small. The new minimum is unique at $t_0$. To see the second, fix a neighborhood of a minimizer $t_0$ on which $f(t)-f(t_0)$ is uniformly small. Choose a continuous cutoff $\rho\in[0,1]$ supported there and equal to $1$ in a smaller relative neighborhood of $t_0$. Replace $f(t)$ by $f(t)-\rho(t)(f(t)-f(t_0))$. This perturbation is uniformly small and equals the old minimum on an interval of positive length, including when $t_0$ is an endpoint of $B$.
+
+If there were a pointwise-consistent classifier as in Theorem~\ref{imposs}, the functions
+\[
+ A_n(f)=E_{P_f^{\otimes n}}\psi_n
+\]
+would converge pointwise to the indicator of the set of unique-minimum functions. For every fixed $n$ they are continuous on $E$, because $0\le\psi_n\le1$ and
+\[
+ |A_n(f)-A_n(g)|\le\TV(P_f^{\otimes n},P_g^{\otimes n})
+                      \le n\TV(P_f,P_g).
+\]
+Here total variation is the supremum of probability differences over measurable sets, and the product bound follows by telescoping probability measures. Such a pointwise limit is impossible by the Baire category theorem. For completeness, the closed sets
+\[
+ C_m^0=\bigcap_{n\ge m}\{f:A_n(f)\le1/3\},\qquad
+ C_m^1=\bigcap_{n\ge m}\{f:A_n(f)\ge2/3\}
+\]
+would form a countable cover of $E$. Some $C_m^i$ must have nonempty interior. But the other label is dense, and every point of $C_m^i$ must have label $i$ by the asserted limit. This is a contradiction. The argument applies equally to randomized tests and even to the full ordered sample, not just the empirical measure. This proves Theorem~\ref{imposs}.
+
+\section{A consistent finite-net classifier with finite-order growth}
+We prove Theorem~\ref{positive}. For each $n\ge3$ fix a deterministic finite $1/n$-net $\mathcal N_n$ of the unit sphere in Euclidean chord distance, of cardinality at most $(1+2n)^d$. A maximal $1/n$-separated set has these properties by the disjoint-ball volume comparison. Write
+\[
+ \widehat F_n(u)=\frac1n\sum_{i=1}^n\boldsymbol1_{H(x,u)}(X_i),
+ \qquad
+ C_n=\left\{u\in\mathcal N_n:\widehat F_n(u)\le
+                 \min_{v\in\mathcal N_n}\widehat F_n(v)+n^{-1/4}\right\}.
+\]
+The set is finite, nonempty and determined by the empirical distribution. Declare rough if
+\[
+                         \diam C_n\ge1/\log n;
+\]
+otherwise declare smooth. The rule is measurable and deterministic.
+
+Let $a_n=n^{-1/4}$, $F=F_{P,x}$, $m=\min F$, and $L$ be any Lipschitz constant of $F$. Hoeffding's bound~\cite{Hoeffding} and a union bound on the polynomial-sized net give
+\[
+ P\left\{\max_{\mathcal N_n}|\widehat F_n-F|>t\right\}
+ \le 2(1+2n)^d e^{-2nt^2}.
+\]
+Taking $t_n=\sqrt{(d+3)\log n/n}$ gives a summable bound. Borel--Cantelli thus yields $e_n=\max_{\mathcal N_n}|\widehat F_n-F|=o(a_n)$ almost surely. Work on this probability-one event. For each true minimizer $u$, take $v_n\in\mathcal N_n$ with $|u-v_n|\le1/n$. By Lipschitz continuity it satisfies
+\[
+ \widehat F_n(v_n)-\min_{\mathcal N_n}\widehat F_n
+            \le L/n+2e_n=o(a_n).
+\]
+Hence all such approximants are in $C_n$ eventually, uniformly over the true minimum set. Conversely every $v\in C_n$ has
+\[
+ F(v)-m\le a_n+2e_n+L/n\le2a_n
+\]
+eventually. If there are two distinct minimizing directions, their net approximants eventually give a positive lower bound for $\diam C_n$, and the rule declares rough. If the minimizer $u_*$ is unique, compactness first implies that $C_n$ is eventually contained in any neighborhood of $u_*$, because there is a positive gap outside that neighborhood. Applying~\eqref{growth} there gives
+\[
+ \diam C_n\le 2(2a_n/c)^{1/p}=O(n^{-1/(4p)})=o(1/\log n).
+\]
+The rule eventually declares smooth. By Lemma~\ref{geom} these two cases agree with contour smoothness. No uniform bound on $L,c,p$ was assumed.
+
+Finally, a real-analytic $F$ on the compact sphere is Lipschitz in chord distance. If its minimum is unique, apply the classical \L{}ojasiewicz inequality in a local analytic chart to the nonnegative analytic function $F-m$ with isolated zero. For example, in~\cite[Theorem 6.4]{BM} take the other analytic function to be the squared Euclidean distance to the coordinate origin; inclusion of zero sets holds on a sufficiently small compact chart neighborhood. This yields~\eqref{growth}, after comparing chart and chord distances. The claimed analytic-cap subclass follows. The condition concerns the cap objective, not merely pointwise analyticity of the density, which by itself does not automatically justify analytic integration over an unbounded domain.
+
+\section{Analytic near-Gaussian examples and uniform impossibility}
+We prove the additional assertion without an external rough-point construction. In the plane identify $z=y_1+iy_2$ and choose a fixed $\lambda>1/2$. For $k=1,3$ let
+\[
+ T_k(y)=\operatorname{Re}(z^k)e^{-\lambda|y|^2},\qquad
+ c_k=\frac{2\sin(k\pi/2)}k\int_0^\infty r^{k+1}e^{-\lambda r^2}\,dr\ne0,
+ \qquad h_k=T_k/c_k.
+\]
+Each $h_k$ is integrable and has integral zero by oddness. Direct polar integration, with $H(0,u_\phi)$ the angular interval from $\phi-\pi/2$ to $\phi+\pi/2$, gives
+\[
+                \int_{H(0,u_\phi)}h_k(y)\,dy=\cos(k\phi).
+\]
+Both ratios $h_k/\gamma$ are bounded in $C^2(\R^2)$ since they are polynomials times a decaying Gaussian. For sufficiently small fixed $s>0$, the real-analytic probability density
+\[
+                         p_0=\gamma+s(h_3-3h_1)
+\]
+is positive and strongly log-concave with constant $1/2$ by the same log-ratio estimate used for~\eqref{density}. More precisely as $s\downarrow0$ the ratio $p_0/\gamma$ tends to $1$ in $C^2$ and is bounded away from zero. Its cap objective is
+\[
+ F_0(u_\phi)=\tfrac12+s(\cos3\phi-3\cos\phi)
+            =\tfrac12+s(4\cos^3\phi-6\cos\phi).
+\]
+The cubic $4c^3-6c$, $-1\le c\le1$, has derivative $12c^2-6$ and critical values $-2\sqrt2$ at $c=1/\sqrt2$ and $2\sqrt2$ at $c=-1/\sqrt2$; its endpoint values are $-2,2$. Therefore its minimum on the interval is unique at $c=1/\sqrt2$. The angular minimizers are precisely $\phi=\pm\pi/4$, contained in one open semicircle. For small enough $s$ the minimum is positive. By Lemma~\ref{geom}, the origin is nonmedian and rough.
+
+Put $\phi_*=\pi/4$. Let $h_{1,*}$ be $h_1$ rotated by angle $\phi_*$, so its cap integral is $\cos(\phi-\phi_*)$. For $t>0$ set $p_t=p_0-t h_{1,*}$. These are positive analytic probability densities with the same strong log-concavity bound for sufficiently small $s$ and $t$, since both perturbations have zero integral and uniformly bounded $C^2$ Gaussian-relative ratios. Choose $s$ small enough that the same is true within any prescribed $C^2$ neighborhood of relative density $1$. The cap objective is then $F_t=F_0-t\cos(\phi-\phi_*)$, uniquely minimized at $\phi_*$: the first term is minimized there and the second term has a strict unique minimum there. In particular the same query is nonmedian and smooth, by both parts of Lemma~\ref{geom}. All densities have Gaussian-bounded tails and hence all exponential moments. All cap objectives here are trigonometric polynomials, including the rough law. The unique smooth minimum even has a positive quadratic growth constant (the selector alone has one).
+
+As $t\downarrow0$, $\TV(P_t,P_0)=t\|h_{1,*}\|_1/2\to0$. For any sample size $n$ and any classifier, the sum of the error under the rough law $P_0$ and that under the smooth law $P_t$ obeys
+\[
+ E_{P_0^{\otimes n}}\psi_n+1-E_{P_t^{\otimes n}}\psi_n
+     \ge1-\TV(P_0^{\otimes n},P_t^{\otimes n})
+     \ge1-nt\|h_{1,*}\|_1/2.
+\]
+For each fixed $n$ send $t\downarrow0$. The supremum error over the model is at least $1/2$, establishing Theorem~\ref{uniform}. This is the usual two-point testing inequality; the specific pair of regular distributions is the geometric contribution.
+
+\paragraph{Scope.}
+The construction with arbitrary continuous minimum sets concerns the $C^\infty$ density class and does not establish general pointwise impossibility for analytic cap functions. Conversely finite-order growth yields pointwise consistency, not a distribution-uniform rate; the analytic example shows why uniform consistency fails. Recent work on empirical depth, geometric smoothness and asymptotic laws \cite{Nagy25,MN} does not itself supply the binary consistency assertions studied here. We make no claim of novelty for the general Baire category testing obstruction, the two-point statistical inequality, Hoeffding's estimate or the \L{}ojasiewicz inequality, and no absolute priority claim for the original problem.
+
+\paragraph{AI use.}
+Generative AI was used substantively in the angular cap reduction, the zero-set-preserving smoothing and Baire-category construction, the empirical finite-net classifier, the analytic Gaussian perturbation and the strong log-concavity checks. AI was also used to compare the literature, independently recompute the proof, draft the article and verify compilation. No formal machine verification or human peer review is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BM} E. Bierstone and P. D. Milman, \emph{Semianalytic and subanalytic sets}, Publ. Math. IHES \textbf{67} (1988), 5--42. \href{https://doi.org/10.1007/BF02699126}{doi:10.1007/BF02699126}.
+\bibitem{DP} A. Dembo and Y. Peres, \emph{A topological criterion for hypothesis testing}, Ann. Statist. \textbf{22} (1994), 106--117. \href{https://doi.org/10.1214/aos/1176325360}{doi:10.1214/aos/1176325360}.
+\bibitem{Hoeffding} W. Hoeffding, \emph{Probability inequalities for sums of bounded random variables}, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30. \href{https://doi.org/10.1080/01621459.1963.10500830}{doi:10.1080/01621459.1963.10500830}.
+\bibitem{Masse} J.-C. Mass\'e, \emph{Asymptotics for the Tukey depth process, with an application to a multivariate trimmed mean}, Bernoulli \textbf{10} (2004), 397--419.
+\bibitem{MN} I. Molchanov and S. Nagy, \emph{Depth based on translates of a convex body: geometry, floating bodies, and empirical theory}, preprint, \href{https://arxiv.org/abs/2610.26108v1}{arXiv:2610.26108v1}, 19 October 2026.
+\bibitem{Nagy19} S. Nagy, \emph{PRIMUS GeMS: Some open problems}, 5 February 2019, \href{https://gems.karlin.mff.cuni.cz/pdf/Depth_problems.pdf}{author's problem list}, p.~3, Problems 6--7.
+\bibitem{Nagy25} S. Nagy, \emph{Halfspace depth}, WIREs Comput. Stat. (2025), e70038. \href{https://doi.org/10.1002/wics.70038}{doi:10.1002/wics.70038}.
+\end{thebibliography}
+\end{document}

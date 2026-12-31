@@ -1,0 +1,250 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype}
+\usepackage[margin=0.96in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\Ent}{\operatorname{Ent}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\op}{\mathrm{op}}
+\title[Entropy contraction for systematic Ising scans]{Field-uniform entropy contraction for weighted Ising systematic scans}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology (Xuzhou, China)}
+\email{w1957474816@gmail.com}
+\date{31 December 2026}
+\subjclass[2020]{Primary 60J27; Secondary 82C20, 82B20}
+\keywords{Ising model, systematic scan, tensorization of entropy, heat-bath dynamics, weighted interaction}
+\begin{document}
+\begin{abstract}
+We give a dimension- and field-uniform deterministic-sweep estimate for finite Ising models. If the law satisfies approximate entropy tensorization with constant $K$ and the entrywise absolute interaction matrix has bounded Euclidean operator norm, every permutation sweep contracts relative entropy by a factor bounded away from one in terms of those parameters alone. The key is a two-site square-root entropy-defect inequality with a coefficient proportional to the individual interaction, uniformly in the conditional fields. This refines the degree- and marginal-dependent entropy-defect framework of Blanca--Rafid (2026) in the Ising setting. For ferromagnetic models, an earlier zero-field gap-to-entropy estimate and the present sweep inequality give $O(\log n)$ total-variation mixing sweeps in the regime of zero-field random-scan gap $\Omega(1/n)$, even after adding arbitrary finite fields. In this regime both comparisons of systematic and random updates asked by Levin and Peres hold with constants depending on the gap parameter. Neither the arbitrary-temperature comparison nor a reverse rapid-mixing-to-gap implication is asserted.
+\end{abstract}
+\maketitle
+
+\section{Statements and relation to earlier results}
+Let $\mu$ be the law on $\Omega=\{-1,1\}^n$ with probabilities
+\[
+ \mu(\sigma)=Z^{-1}\exp\left(\sum_{i<j}J_{ij}\sigma_i\sigma_j+\sum_i h_i\sigma_i\right),
+\]
+where $J$ is real symmetric, $J_{ii}=0$, and all couplings and fields are finite. Signed interactions are allowed until we specialize to the ferromagnetic case. For a law $\nu$ on $\Omega$, let $H(\nu)=\KL(\nu\Vert\mu)$ and define its site-$i$ entropy defect
+\begin{equation}\label{D}
+ D_i(\nu)=H(\nu)-\KL(\nu_{-i}\Vert\mu_{-i})
+   =\E_{\nu_{-i}}\KL\big(\nu(\sigma_i\mid\sigma_{-i})\Vert
+                        \mu(\sigma_i\mid\sigma_{-i})\big).
+\end{equation}
+Let $P_i$ be heat-bath resampling at site $i$, and $P=n^{-1}\sum_i P_i$ the uniform random scan, in which one step updates one spin. For a permutation $\alpha$ of $[n]$, let $P_\alpha=P_{\alpha(1)}\cdots P_{\alpha(n)}$, with distributions acting on the left; one step of $P_\alpha$ updates every spin once. All have stationary law $\mu$. We use the worst-start total-variation mixing time at threshold $1/4$, unless another threshold is specified.
+
+Approximate tensorization (AT) with constant $K$ means
+\begin{equation}\label{AT}
+             H(\nu)\le K\sum_{i=1}^n D_i(\nu)\quad\text{for every law }\nu .
+\end{equation}
+Equivalently, writing $f=d\nu/d\mu$, this is the usual approximate tensorization of $\Ent_\mu f$. Write $|J|$ for the entrywise absolute matrix and $\|\cdot\|_{\op}$ for the Euclidean operator norm.
+
+\newpage
+\begin{theorem}\label{main}
+For any finite Ising model satisfying~\eqref{AT}, define the nonnegative matrix $C$ by $C_{ii}=0$ and
+\[
+ C_{ij}=\frac{e^{4|J_{ij}|}-1}{2\sqrt{1-\tanh|J_{ij}|}}\qquad(i\ne j).
+\]
+Then every deterministic full sweep satisfies
+\begin{equation}\label{factor}
+ H(\nu P_\alpha)\le \frac{A}{1+A}H(\nu),\qquad A=K\|C\|_{\op}^2 ,
+\end{equation}
+for every law $\nu$. If $\||J|\|_{\op}\le B$, then $A\le K c_B^2 B^2$, where $c_B$ is finite and depends only on $B$. For $B,K$ bounded, the total-variation mixing upper bound is $O_{K,B,\varepsilon}(\log(n+1))$ sweeps for any fixed threshold $0<\varepsilon<1$. These estimates hold for time-dependent deterministic orders and for a sequence of orders chosen independently of the heat-bath randomness and the initial state. No uniform lower bound on single-spin marginal probabilities or upper bound on the maximum degree or on the external fields is required.
+\end{theorem}
+
+\begin{corollary}\label{fast}
+Let $J_{ij}\ge0$, and suppose the zero-field uniform random-scan heat-bath chain has spectral gap $\gamma_0\ge c/n$ for some $c>0$. After adding any finite field $h\in\R^n$, the resulting Ising model satisfies
+\[
+ t_{\rm mix}(P_{\alpha,h})=O_c(\log(n+1)),\qquad
+ t_{\rm mix}(P_h)=\Theta_c(n\log n).
+\]
+The bounds are uniform over all sweep orders and fields. Here the asymptotic assertion is for $n\to\infty$; for $n\ge2$ the constants may be enlarged uniformly. In particular there are constants $C_c,a_c>0$ depending only on $c$ for which
+\[
+ a_c\frac{t_{\rm mix}(P_h)}{\log n}\le
+ n t_{\rm mix}(P_{\alpha,h})\le C_c t_{\rm mix}(P_h)
+ \qquad(n\ge2).
+\]
+\end{corollary}
+
+The question of comparing systematic and random scans is Question 5 in Chapter 23 of the first edition of Levin--Peres--Wilmer and Question 3 in Chapter 26 of the second edition~\cite{LPW09,LP17}. The latter asks for constant-factor upper comparison and a logarithmic-factor lower comparison when both times are counted in single-site updates. The corollary answers both arms only in the uniform fast zero-field gap regime, with constants depending on $c$. At infinite temperature one sweep mixes exactly, so no universal logarithmic \emph{lower} bound for systematic sweeps is possible. The distinct LPW question on relaxation versus mixing on transitive graphs (second edition Question 4) is treated in our separate companion manuscript~\cite{Wang}; it is not reclaimed here.
+
+The closest recent work is Blanca--Rafid~\cite[Theorems 1.7 and 4.4]{BR}: approximate tensorization plus total connectivity, $b$-marginal boundedness and a commutation graph of degree $\Delta$ imply entropy contraction for every permutation, with factor $K A_0/(1+K A_0)$, where $A_0=\Delta(6\log(1/b)/b^6)^\Delta$. Thus the general method of applying AT to the residual entropy defects after a sweep is already explicit in that work. Our contribution is the Ising-specific local estimate below, which weights each edge by its actual strength and avoids the factor depending on $b$; it permits a dimension-free result even when $\Delta\to\infty$ or $b\to0$. Earlier Blanca--Zhang~\cite[Theorem 1.6]{BZ} obtained systematic-scan mixing under spectral independence for monotone spin systems, with polynomial maximum-degree dependence and marginal assumptions. Dyer--Goldberg--Jerrum~\cite{DGJ} established matrix-norm criteria in the Dobrushin setting. Gaitonde--Mossel~\cite[Theorems 1.1--1.2]{GM} recently obtained polynomial comparisons for general Gibbs samplers in both directions, with a logarithmic dependence on the smallest stationary probability; these are distinct from our constant-factor and logarithmic-factor comparisons for fast-gap ferromagnets. We do not claim a new generic AT-to-sweep framework, an unrestricted Ising comparison, or a new stochastic localization result.
+
+\section{A two-site bound independent of the fields}
+For a heat-bath kernel the chain rule in~\eqref{D} gives
+\begin{equation}\label{reset}
+ H(\nu P_j)=H(\nu)-D_j(\nu),\qquad D_j(\nu P_j)=0.
+\end{equation}
+
+\begin{lemma}\label{local}
+For distinct sites $i,j$ and every initial law $\nu$,
+\begin{equation}\label{localbound}
+             \sqrt{D_i(\nu P_j)}\le\sqrt{D_i(\nu)}+C_{ij}\sqrt{D_j(\nu)}.
+\end{equation}
+The constant is independent of the fields and of all couplings other than $J_{ij}$.
+\end{lemma}
+\begin{proof}
+Fix the spins outside $\{i,j\}$ to $r$ with positive $\nu$-probability. This outside marginal is unchanged by $P_j$. In the conditional two-spin problem let $p,p_0$ be the probabilities of spin $i$ equal to $+1$ under the initial law and the reference law, respectively. Write $a,b_0$ for the corresponding initial and reference probabilities at $j$. Let the reference conditional channel from $i$ to $j$ have success probabilities $q_+,q_-$ for its two inputs, and set
+\[
+ b=pq_++(1-p)q_-,\qquad b_0=p_0q_++(1-p_0)q_- .
+\]
+After updating $j$, the new joint law is the initial $i$ marginal followed by this reference channel, and its $j$ marginal is $\operatorname{Ber}(b)$. All reference probabilities are strictly between zero and one. Write $d(x\Vert y)$ for binary relative entropy, and $d_i,d_j,d_i'$ for the conditional site defects initially and the new $i$ defect. The chain rule gives exactly
+\[
+ d_i'=d(p\Vert p_0)-d(b\Vert b_0),\qquad
+ d_i=d(p\Vert p_0)+d_j-d(a\Vert b_0).
+\]
+The divergence between the initial two-spin law and the law after updating $j$ is $d_j$ (the $i$ marginal is unchanged). By data processing to the $j$ marginal, $d_j\ge d(a\Vert b)$. The binary three-point identity therefore yields
+\begin{align}
+ d_i'-d_i
+ &\le d(a\Vert b_0)-d(b\Vert b_0)-d(a\Vert b)\notag\\
+ &=(a-b)(\ell(b)-\ell(b_0)),\label{three}
+\end{align}
+where $\ell(x)=\log(x/(1-x))$ is the logit. Pinsker's inequality gives $|a-b|\le\sqrt{d_j/2}$.
+
+Set $\Delta_0=|q_+-q_-|$. The Ising conditional logits differ by $4J_{ij}$, so $\Delta_0\le\tanh|J_{ij}|<1$: for a fixed difference $4|J_{ij}|$ between two logits, the difference of their logistic probabilities is maximized when the logits are symmetric about zero. For completeness the binary channel admits a common-row decomposition: subtract the coordinatewise minimum of its two rows, of total mass $1-\Delta_0$; the residual rows of mass $\Delta_0$ are distinct point masses. Convexity of relative entropy implies
+\[
+ d(b\Vert b_0)\le\Delta_0 d(p\Vert p_0).
+\]
+This also holds for $\Delta_0=0$. Hence
+\begin{equation}\label{lower}
+             d_i'\ge(1-\Delta_0)d(p\Vert p_0)
+                       \ge 2(1-\Delta_0)(p-p_0)^2.
+\end{equation}
+
+Relabel the input if necessary so $q_+\ge q_-$. The odds ratio of the conditional probabilities is $e^{4|J_{ij}|}$, so
+\[
+ \Delta_0=(e^{4|J_{ij}|}-1)q_-(1-q_+).
+\]
+For $s\in[0,1]$ put $r_s=q_-+s\Delta_0$. Since $r_s\ge q_-$ and $1-r_s\ge1-q_+$,
+\[
+ \left|\frac{d}{ds}\ell(r_s)\right|
+   =\frac{\Delta_0}{r_s(1-r_s)}\le e^{4|J_{ij}|}-1.
+\]
+The mean value estimate and~\eqref{lower} yield
+\[
+ |\ell(b)-\ell(b_0)|
+       \le (e^{4|J_{ij}|}-1)
+                  \sqrt{\frac{d_i'}{2(1-\Delta_0)}} .
+\]
+Inserting this in~\eqref{three} gives $d_i'-d_i\le C_{ij}\sqrt{d_i'd_j}$ by the bound on $\Delta_0$. For nonnegative $x,y,z$, $x^2-y^2\le xz$ implies $x\le y+z$ (when $x>y$, divide by $x+y$). This proves $\sqrt{d_i'}\le\sqrt{d_i}+C_{ij}\sqrt{d_j}$ for every outside configuration. Endpoints of the initial probabilities cause no difficulty, by continuity of binary relative entropy in the first argument as the reference lies in the interior.
+
+Finally the full defects $D_i,D_j,D_i'$ are the averages of these conditional defects against the common outside marginal $\nu_{-\{i,j\}}$, by the chain rule. Minkowski's inequality in the corresponding $L^2$ space gives~\eqref{localbound}.
+\end{proof}
+
+The special linear-in-$|J_{ij}|$ behavior of the coefficient as $J_{ij}\to0$ is the relevant refinement of the earlier entropy-defect approach. With zero coupling, the inequality is the usual nonincrease under commuting site updates. No two-site minimum marginal enters our estimate.
+
+\section{Deterministic sweep contraction and a field-independent warm start}
+Relabel the sites to make the order $1,\ldots,n$. Let $\nu_j=\nu_{j-1}P_j$ and $L_j=D_j(\nu_{j-1})$ with $\nu_0=\nu$. By~\eqref{reset},
+\[
+ \sum_jL_j=H(\nu_0)-H(\nu_n),\qquad D_i(\nu_i)=0 .
+\]
+Apply Lemma~\ref{local} successively for $j>i$ to obtain
+\[
+             \sqrt{D_i(\nu_n)}\le\sum_{j>i}C_{ij}\sqrt{L_j}.
+\]
+Let $C^+$ be the strictly upper triangular part of $C$. Entrywise domination gives $|C^+v|\le C|v|$ for every real vector $v$, so $\|C^+\|_{\op}\le\|C\|_{\op}$, even though $C^+$ need not be symmetric. Taking squared Euclidean norms and applying AT at the end of the sweep,
+\[
+ H(\nu_n)\le K\sum_iD_i(\nu_n)
+          \le K\|C\|_{\op}^2\bigl(H(\nu_0)-H(\nu_n)\bigr).
+\]
+This rearranges to~\eqref{factor}. If $\||J|\|_{\op}\le B$, every coupling is at most $B$ in absolute value. The continuous scalar function
+\[
+  c_B=\max_{0\le s\le B}\frac{e^{4s}-1}{2s\sqrt{1-\tanh s}},
+\]
+where the value at zero is $2$, is finite; entrywise $C\le c_B|J|$ and the same norm domination argument gives $A\le Kc_B^2B^2$. If $A=0$, the sweep has zero residual entropy. Otherwise iteration gives exponential entropy decay; the permutation can be different at each iteration. Conditional on an independent sequence of permutations the same deterministic bound applies, and convexity of relative entropy gives the bound for its mixture. No state-dependent order choice is claimed.
+
+To translate entropy to total variation without a bound on the smallest stationary probability, let $\pi$ be the product law with the same fields but no interactions, and $S=\sum_{i<j}|J_{ij}|$. The interaction exponent has absolute value at most $S$, so
+\[
+               e^{-2S}\pi(\sigma)\le\mu(\sigma)\le e^{2S}\pi(\sigma).
+\]
+For a site update, condition on any configuration of the past: the conditional probability of spin $x_i$ is at most $e^{2\sum_j|J_{ij}|}\pi_i(x_i)$. A fixed full sweep assigns each final spin exactly once, so successive multiplication of these conditional bounds gives the output law $\eta$ the domination
+\begin{equation}\label{warm}
+                  \eta(x)\le e^{4S}\pi(x)\le e^{6S}\mu(x).
+\end{equation}
+This holds from every initial configuration or distribution. Here
+$2S=\boldsymbol 1^T|J|\boldsymbol 1\le n B$, hence $H(\eta)\le6S\le3nB$. This is the weighted last-update argument of our companion~\cite{Wang}, following a warm-start mechanism used for lattice models by Goel~\cite{Goel}; it applies especially simply to a full sweep. After $k$ further sweeps the entropy is at most
+$3nB (A/(1+A))^k$. Using Pinsker and $(A/(1+A))^k\le e^{-k/(1+A)}$ (with $A=0$ handled directly), it suffices for the stated total-variation threshold to take
+\[
+          k=\left\lceil(1+A)\log\max\{1,3nB/(2\varepsilon^2)\}\right\rceil .
+\]
+For $B=0$ the model is product and one sweep is exact. This completes Theorem~\ref{main}.
+
+\section{Fast-gap ferromagnets and the two comparison arms}\label{ferro}
+We recall the input from the companion manuscript~\cite{Wang} and give its required consequence explicitly, so that the new deterministic estimate is separable from the already established random-scan analysis.
+
+\begin{lemma}[Prior gap-to-entropy estimate]\label{input}
+Assume $J\ge0$ entrywise, $\gamma_0\ge c/n$, and write $\Sigma_0=\Cov_{\mu_0}(\sigma)$. Let $b_c=\operatorname{arctanh}\sqrt{1-c}$, and $L(b)=\max_{0\le s\le b}s/\tanh s$ with continuous value $1$ at zero. Then $0<c\le1$,
+\[
+ \|\Sigma_0\|_{\op}\le1/c,\qquad
+ \max_{i,j}J_{ij}\le b_c,\qquad \|J\|_{\op}\le L(b_c)/c=:B_c.
+\]
+Every finite field has covariance operator norm bounded by $1/c$, and its law satisfies AT with constant $K_c=\exp((2B_c+1)/c)$.
+\end{lemma}
+\begin{proof}
+We reproduce only the relevant input. The random-scan Dirichlet form is $n^{-1}\sum_i\mu_0\Var(f\mid\sigma_{-i})$. Test the Poincar\'e inequality with a single spin to get $n\gamma_0\le1$, and with $f=a^T\sigma$ to obtain $c\,a^T\Sigma_0a\le\|a\|_2^2$. For distinct $i,j$, the conditional variance at site $i$ is no larger in expectation than conditioning only on site $j$. Spin-flip symmetry gives $\E[\sigma_i\mid\sigma_j]=\sigma_j\E(\sigma_i\sigma_j)$ at zero field, hence
+\[
+ c\le1-(\E_{\mu_0}\sigma_i\sigma_j)^2\le1-\tanh^2J_{ij},
+\]
+where the last inequality follows from Griffiths--Kelly--Sherman bond monotonicity~\cite{KS}. If $n=1$ the assertion about bonds is vacuous. All entries of $\Sigma_0$ are nonnegative and $J\le L(b_c)\Sigma_0$ entrywise; taking Euclidean norms by entrywise domination proves the claimed bound. Ding--Song--Sun~\cite[Corollary 1.3]{DSS}, combined with FKG nonnegativity and GKS monotonicity, gives
+\[
+ 0\le\Cov_{\mu_{uJ,v}}(\sigma_i,\sigma_j)\le(\Sigma_0)_{ij}
+        \qquad(0\le u\le1,\ v\in\R^n).
+\]
+In particular all such measures, and all their field tilts, have covariance norm at most $1/c$.
+
+For clarity the entropy estimate from this covariance control follows by the known localization argument~\cite{CE,CCP}; we recount it in the $\pm1$ spin normalization used here. Put $D=J+(B_c+1)I$ positive definite with $\|D\|_{\op}\le2B_c+1$. From a given field law $\mu_h$ run the finite-state stochastic localization
+\[
+ d\nu_t(\sigma)=\nu_t(\sigma)\langle\sigma-m_t,D^{1/2}dW_t\rangle,
+ \qquad m_t=\nu_t(\sigma),\quad 0\le t\le1 .
+\]
+It has normalized exponential weights proportional to
+$\mu_h(\sigma)\exp(-t\sigma^TD\sigma/2+y_t^T\sigma)$ where
+$dy_t=D^{1/2}dW_t+Dm_t\,dt$, initialized at zero. These formulas follow by It\^o's rule and define a process since the finite-state mean is bounded and smooth, globally Lipschitz in $y_t$. Each weight is a bounded martingale and $\E\nu_t=\mu_h$; at $t=1$ the law is product, and at intermediate times the couplings are $(1-t)J$, with random field. The extra diagonal quadratic forms are constant.
+
+For a law $\rho$ and reference $\nu$ with all linear tilt covariances bounded by $1/c$, the variational entropy inequality and the Hessian of $\log\nu(e^{v^T\sigma})$ give
+$\|\rho(\sigma)-\nu(\sigma)\|_2^2\le 2\KL(\rho\Vert\nu)/c$ (optimize the quadratic in $v$). For $f>0$, put $F_t=\nu_t(f)$ and $\rho_t=f\nu_t/F_t$. Then It\^o's formula for $F_t\log F_t$, and martingality of $\nu_t(f\log f)$, show that the drift of $\Ent_{\nu_t}f$ equals
+\[
+ -\tfrac12 F_t\|D^{1/2}(\rho_t(\sigma)-m_t)\|_2^2
+       \ge-\frac{2B_c+1}{c}\Ent_{\nu_t}f .
+\]
+On the finite state space the stochastic integrals are integrable martingales for positive $f$ bounded away from zero. Consequently $\E\Ent_{\nu_1}f\ge K_c^{-1}\Ent_{\mu_h}f$, and continuity extends to $f\ge0$.
+
+For a fixed site $i$, $e_{\nu,i}(f)=\nu(\Ent_{\nu(\cdot\mid\sigma_{-i})}f)$ is concave as a function of the reference measure $\nu$: subtract from $\nu(f\log f)$ the sum of perspectives $x\log(x/z)$ with $x=\nu(f\,1_{\{\sigma_{-i}=r\}})$, $z=\nu(\sigma_{-i}=r)$. Jensen and $\E\nu_1=\mu_h$ give $\E e_{\nu_1,i}(f)\le e_{\mu_h,i}(f)$. The product entropy tensorization at time one yields $\Ent_{\nu_1} f\le\sum_i e_{\nu_1,i}(f)$. Combining, $\Ent_{\mu_h} f\le K_c\sum_i e_{\mu_h,i}(f)$, which becomes AT when $f=d\nu/d\mu_h$. This is the earlier stochastic localization and entropy comparison mechanism, not a new ingredient of the sweep theorem.
+\end{proof}
+
+The systematic-scan assertion of Corollary~\ref{fast} now follows directly from Lemma~\ref{input} and Theorem~\ref{main}, since for a ferromagnet $|J|=J$. For completeness the random-scan upper bound is the prior result~\cite{Wang}. Indeed at each random update convexity of entropy,~\eqref{reset} and AT give contraction $1-1/(nK_c)$. To get the field-uniform warm start, run a coupon-collector length $T=\lceil n(\log n+\log(4/\varepsilon))\rceil$. With probability $\ge1-\varepsilon/4$ all sites have been updated. Fix any such schedule and order its last update times. At those times the event of obtaining the prescribed final spins $x$ is a sequence of conditional events with probabilities bounded as in~\eqref{warm}; all bounds are independent of the preceding update history. The same domination~\eqref{warm} follows for the law conditional on this schedule and hence for the mixture of schedules covering all sites. It gives entropy at most $3nB_c$, and the bad schedules cost at most $\varepsilon/4$ in total variation. Iterating the random-scan contraction for $O_{c,\varepsilon}(n\log(n+1))$ additional steps gives the asserted upper bound.
+
+We include a short direct random-scan lower bound in this covariance regime to justify the comparison also with arbitrary fields. The zero-field universal lower bound is classical (Ding--Peres~\cite{DP}); no novelty for that bound is claimed. Let $M(\sigma)=\sum_i\sigma_i$ and $m=\mu_h(M)$. By Lemma~\ref{input}, $\Var_{\mu_h} M\le n/c$. Suppose first $m\le0$. Couple a chain $X_t$ started all-plus with a stationary chain $Y_t$ via the same random sites and uniform heat-bath random variables. Ferromagnetic monotonicity gives $X_t\ge Y_t$ coordinatewise for every $t$. Independently of the site schedule, the initial $Y_0$ has at least $n/4$ negative spins with probability $1-O_c(1/n)$, by Chebyshev and $m\le0$. For any fixed set $E$ of at least $n/4$ such negative coordinates, let $N$ count those not updated by time $t=\lfloor n\log n/4\rfloor$. Conditional on $Y_0$ (hence on $E$) its expectation is $|E|(1-1/n)^t\ge c_0n^{3/4}$ for all sufficiently large $n$. Indicators of no update at two distinct sites have covariance $(1-2/n)^t-(1-1/n)^{2t}\le0$. Thus $\Var(N\mid Y_0)\le\E(N\mid Y_0)$ and $N\ge c_0n^{3/4}/2$ with probability tending to one. Every one of these untouched coordinates is $+1$ in $X_t$ and $-1$ in $Y_t$, so $M(X_t)-M(Y_t)\ge2N$. Since $Y_t$ is stationary, Chebyshev gives $|M(Y_t)-m|\le n^{2/3}$ with probability tending to one. It follows that $M(X_t)>m+n^{2/3}$ with probability tending to one, whereas the stationary probability of this event tends to zero. If $m>0$, use all-minus, untouched positive coordinates, and the reverse inequality. These estimates are uniform in the field and yield $t_{\rm mix}(P_h)\ge\lfloor n\log n/4\rfloor$ for sufficiently large $n$ depending only on $c$. For the finitely many smaller $n\ge2$, worst-start mixing requires at least one step, so constants can be enlarged. This establishes the claimed $\Theta_c(n\log n)$.
+
+Finally $t_{\rm mix}(P_{\alpha,h})\ge1$ because some starting state has stationary mass at most $2^{-n}$, together with the random-scan upper bound proving the lower comparison in the corollary. The systematic upper bound together with the random-scan lower bound gives the upper comparison. This proves Corollary~\ref{fast}. The argument does not imply any bound of these forms when the zero-field gap is $o(1/n)$.
+
+\section{A genuinely unbounded-degree example and scope}
+To illustrate why bounded operator norm is not the same as bounded row sum or bounded degree, take the star on $n$ vertices with edge coupling $\lambda/\sqrt{n-1}$ for a fixed $\lambda>0$. Then $\|J\|_{\op}=\lambda$, but the maximum degree is $n-1$ and the central weighted row sum is $\lambda\sqrt{n-1}$. At zero field let $q=\tanh(\lambda/\sqrt{n-1})$. Conditioning on the center gives independent leaves of mean $q$ times the center spin, so the center--leaf correlations are $q$ and distinct leaf--leaf correlations $q^2$. The zero-field covariance is bounded in operator norm by $1+\lambda+\lambda^2$: bound the cross center-leaf block by $\sqrt{n-1}\,q\le\lambda$ and the leaf block correction by $(n-1)q^2\le\lambda^2$. The localization argument in Lemma~\ref{input}, applied directly with these two norm bounds, yields uniform AT, and linearization of AT at density $1+\epsilon(f-\mu f)$ gives the variance tensorization with the same constant and thus the $\Omega(1/n)$ gap. The bound of Theorem~\ref{main} is therefore uniform for this sequence (and arbitrary subsequent fields), even though degree and weighted row sum grow, and conditional spin probabilities at the center can approach zero. This contrasts with the direct degree/marginal-based estimates of the earlier sweep theorems, without claiming that every unbounded-degree model satisfies our assumptions.
+
+\paragraph{Scope and AI use.} This article's new proof concerns the weighted two-site entropy inequality and its consequence for deterministic Ising sweeps. It is a refinement of the earlier entropy-defect scan method of Blanca--Rafid rather than a new generic AT-to-scan result; the zero-field gap input and random-scan upper bound are from our separate companion. The signed-interaction theorem requires AT as an assumption, not as a consequence of bounded $\||J|\|_{\op}$ alone. The result is about deterministic nonadaptive permutations and the stated fast-gap regime, not all temperatures or mixing-to-gap converses. Generative AI contributed substantively to developing the two-site binary entropy calculation, weighted accumulation argument, field-independent warm start and comparison proofs, as well as literature review, independent mathematical checking, drafting and compilation. No formal verification or independent human peer review is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BR} A. Blanca and M. T. Rafid, \emph{Optimal mixing of the systematic scan dynamics via approximate tensorization of entropy}, \href{https://arxiv.org/abs/2609.05750v1}{arXiv:2609.05750v1}, 4 September 2026.
+\bibitem{BZ} A. Blanca and X. Zhang, \emph{Rapid mixing of global Markov chains via spectral independence: the unbounded degree case}, Algorithmica \textbf{88} (2026), article 19. \href{https://doi.org/10.1007/s00453-025-01353-5}{doi:10.1007/s00453-025-01353-5}.
+\bibitem{CCP} P. Caputo, Z. Chen and D. Parisi, \emph{Factorizations of relative entropy using stochastic localization}, \href{https://arxiv.org/abs/2503.19419v1}{arXiv:2503.19419v1}, 2025, Lemmas 3.1, 3.2 and 3.5.
+\bibitem{CE} Y. Chen and R. Eldan, \emph{Localization schemes: A framework for proving mixing bounds for Markov chains}, \href{https://arxiv.org/abs/2203.04163v2}{arXiv:2203.04163v2}, 2022.
+\bibitem{DGJ} M. Dyer, L. A. Goldberg and M. Jerrum, \emph{Dobrushin conditions and systematic scan}, APPROX/RANDOM 2006, Lecture Notes in Computer Science \textbf{4110}, 327--338.
+\bibitem{DP} J. Ding and Y. Peres, \emph{Mixing time for the Ising model: A uniform lower bound for all graphs}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{47} (2011), 1020--1028; \href{https://arxiv.org/abs/0909.5162v2}{arXiv:0909.5162v2} (2013 appendix).
+\bibitem{DSS} J. Ding, J. Song and R. Sun, \emph{A new correlation inequality for Ising models with external fields}, Probab. Theory Related Fields \textbf{186} (2023), 477--492. \href{https://arxiv.org/abs/2107.09243}{arXiv:2107.09243}.
+\bibitem{Goel} D. Goel, \emph{Glauber dynamics for the critical 3D Ising model mixes in polynomial time}, \href{https://hexagonmath.org/pdf/2612.04548v1}{Hexagon 2612.04548v1}, December 2026, Section 2.4 and Remark 3.5.
+\bibitem{GM} J. Gaitonde and E. Mossel, \emph{Comparison theorems for the mixing times of systematic and random scan dynamics}, SODA 2026, 2575--2587. \href{https://doi.org/10.1137/1.9781611978971.93}{doi:10.1137/1.9781611978971.93}; \href{https://arxiv.org/abs/2410.11136v2}{arXiv:2410.11136v2}.
+\bibitem{KS} D. G. Kelly and S. Sherman, \emph{General Griffiths' inequalities on correlations in Ising ferromagnets}, J. Math. Phys. \textbf{9} (1968), 466--484.
+\bibitem{LPW09} D. A. Levin, Y. Peres and E. L. Wilmer, \emph{Markov Chains and Mixing Times}, AMS, 2009, Chapter 23, Question 5, p.~300.
+\bibitem{LP17} D. A. Levin and Y. Peres, with contributions by E. L. Wilmer, \emph{Markov Chains and Mixing Times}, second edition, AMS, 2017, Chapter 26, Question 3, p.~360. \href{https://pages.uoregon.edu/dlevin/MARKOV/markovmixing.pdf}{Author's edition}.
+\bibitem{Wang} Z. Wang, \emph{From a zero-field spectral gap to field-uniform entropy and mixing bounds for weighted ferromagnetic Ising models}, companion manuscript, December 2026 (unpublished; the needed input is reproduced here).
+\end{thebibliography}
+\end{document}

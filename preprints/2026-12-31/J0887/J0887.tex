@@ -1,0 +1,920 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Sharp terminal degree laws for the random degree-restricted hypergraph process},pdfauthor={Zhen Wang}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\lp}{\log n}
+\newcommand{\op}{o_{\mathbb P}}
+\title[Terminal degree laws for the \(d\)-process]{Sharp terminal degree laws for the random degree-restricted hypergraph process}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 31, 2026}
+\subjclass[2020]{05C80, 05C65, 60C05, 60J10}
+\keywords{Random \(d\)-process, hypergraph, unsaturated vertices, degree deficits, rare events}
+\begin{document}
+\begin{abstract}
+We determine the sharp asymptotic probability of every feasible
+terminal unsaturated degree vector in a random degree-restricted
+\(r\)-uniform hypergraph process, for fixed uniformity \(r\ge2\)
+and fixed degree cap \(d\ge2\), including the relaxed process that
+allows repeated edges but not repeated vertices within an edge.
+In particular the number of unsaturated vertices in the ordinary
+graph process has explicit equivalents for every feasible count,
+addressing Ruci\'nski--Wormald's Problem 8.1 (2023).
+The analysis separates finitely many prescribed exterior hits
+at diverging residual times from the final clique of unsaturated
+vertices and evaluates the resulting finite-state reference
+probability. For graphs the reference constant is a double
+factorial; in higher uniformity it is a convergent product.
+The zero-exterior-hit graph case for \(d\ge3\) is already
+covered by Vu-Le's December 2026 result on isolated components;
+the new formulas include general exterior degree vectors
+and higher uniformities.
+\end{abstract}
+\maketitle
+
+\section{Results}
+
+Throughout, \(r\ge2,d\ge2\) are fixed integers and all logarithms
+are natural. The \emph{simple \(r\)-uniform \(d\)-process} on
+\([n]=\{1,\ldots,n\}\) starts empty. At each step choose uniformly
+a missing \(r\)-set all of whose vertices have degree below \(d\)
+and add it; stop if none is eligible. In the relaxed process
+all such \(r\)-sets are eligible regardless of whether previously
+chosen. Multiplicities count toward degrees. Within each edge the
+vertices are distinct. A vertex is active or unsaturated when
+its degree is less than \(d\).
+
+For graphs (\(r=2\)), Ruci\'nski and Wormald \cite{RW} give
+a sharp equivalent for the probability of nonsaturation, where
+saturation means all degrees \(d\) except one degree \(d-1\) when
+\(dn\) is odd. They explicitly ask in \cite[Problem 8.1, p.~38 of
+the preprint]{RW} for the probabilities \(F_k\) of exactly \(k\)
+final unsaturated vertices, and discuss extension to hypergraphs.
+Their leading nonsaturation equivalents are
+\((d-1)/\log n\) when \(dn\) is even and
+\((d-1)(d-2)/(\log n)^2\) when \(dn\) is odd.
+For \(r\ge3\), Greenhill--Ruci\'nski--Wormald \cite{GRW}
+proved the qualitative saturation theorem and asymptotic
+equivalence of the simple and relaxed laws. Earlier graph
+work \cite{RWearly,RWtwo} and Hofstad's refinement \cite{Hofstad}
+provide related degree and stopping estimates.
+
+Vu-Le \cite[Proposition 2]{VuLe}, in December 2026,
+proved that for \(d\ge3\), \(1\le k\le d\) and \(d(n-k)\)
+even, a prescribed isolated complete graph \(K_k\) appears
+at termination with probability asymptotic to
+\[
+ (2k-1)!!\,((d-1)!)^k n^{-k}(\log n)^{-k(d-1)} .
+\]
+The graph case with no exterior hits in our main formula
+is exactly this assertion. We credit it explicitly.
+The proof below includes the general exterior-hit case,
+which is needed for the sharp count probabilities, and
+arbitrary fixed hypergraph uniformity.
+
+In the simple process the final active set \(S\), of size \(k\),
+induces a complete \(r\)-uniform hypergraph (empty if \(k<r\)).
+Otherwise a missing edge in \(S\) would still be eligible. Set
+\[
+ b_k=\binom{k-1}{r-1},\quad e_k=\binom{k}{r},\quad
+ q_k=d-1-b_k,
+\]
+with a binomial coefficient zero when its upper argument
+is a nonnegative integer less than the lower one.
+Necessarily \(b_k\le d-1\), so \(k\) is bounded in terms of \(r,d\).
+For a specified \(k\)-set \(S\) prescribe an external incident
+degree vector \(a=(a_x:x\in S)\), where \(0\le a_x\le q_k\)
+and \(A=\sum_{x\in S}a_x\).
+Let \(E_{S,a}\) be the event that \(S\) is the precise terminal
+active set with degrees \(b_k+a_x\); the complement is saturated.
+The total terminal degree deficit on this event is
+\[
+ D=k(d-b_k)-A.
+\]
+Thus \(D\equiv dn\pmod r\) is necessary.
+
+\begin{theorem}\label{thm:main}
+For fixed \(r,d,k\), with \(k\ge1\), and any fixed vector satisfying
+the constraints above, along \(n\to\infty\) with \(D\equiv dn\pmod r\),
+the simple process satisfies
+\begin{equation}\label{eq:main}
+ \Pp(E_{S,a})\sim
+ \frac{((d-1)!)^k C_{r,k}}{\prod_{x\in S}a_x!}
+ \,n^{-k}(\log n)^{-k(d-1)+A},
+\end{equation}
+where
+\begin{equation}\label{eq:constant}
+ C_{r,k}=k!\prod_{u=1}^{\infty}
+ \left(1-\frac{\binom{k}{r}}{\binom{ru+k}{r}}\right)^{-1}.
+\end{equation}
+The product converges to a finite positive constant. In particular
+\(C_{r,k}=k!\) for \(k<r\), and \(C_{2,k}=(2k-1)!!\).
+In the relaxed process the same formula holds for \(k<r\);
+\(k\ge r\) is impossible.
+\end{theorem}
+
+The equivalence establishes eventual positivity for every specified
+feasible vector. Impossible vectors have probability zero.
+Let \(\eta\) be the residue of \(dn\) modulo \(r\), fixed along
+a subsequence, and let \(\delta_k\in\{0,\ldots,r-1\}\) be congruent
+to \(\eta-k\) modulo \(r\).
+
+\begin{corollary}\label{cor:count}
+For \(k\ge1\) with \(q_k\ge0\) and \(\delta_k\le kq_k\),
+\begin{equation}\label{eq:count}
+ \begin{split}
+ \Pp(F_k)&\sim
+ \frac{C_{r,k}((d-1)!)^k}{k!}
+  (\log n)^{-kb_k-\delta_k}\\
+ &\quad{}\times
+ \sum_{\substack{0\le a_i\le q_k\\ \sum_i a_i=kq_k-\delta_k}}
+          \prod_{i=1}^k \frac{1}{a_i!}.
+ \end{split}
+\end{equation}
+All other positive counts are impossible in the simple model.
+The relaxed model requires in addition \(k<r\).
+For \(k=0\) the probability is zero if \(\eta\ne0\)
+and tends to one if \(\eta=0\).
+\end{corollary}
+\begin{proof}
+The exact active set and its labelled external vector are unique.
+Sum \eqref{eq:main} over the \(\binom nk\) sets and all finitely
+many feasible vectors. The largest admissible \(A\) is
+\(kq_k-\delta_k\), and smaller values have lower logarithmic order.
+For \(k=0\), use the parity restriction and saturation
+(which also follows from summing the positive-count formulas).
+\end{proof}
+
+For \(r=2\), let
+\[
+ B_{d,k}=\frac{(2k-1)!!}{k!}
+             \left(\frac{(d-1)!}{(d-k)!}\right)^k.
+\]
+Then \eqref{eq:count} for \(1\le k\le d\) specializes to
+\begin{equation}\label{eq:graphcounts}
+ \Pp(F_k)\sim
+ \begin{cases}
+ B_{d,k}(\log n)^{-k(k-1)},&dn\equiv k\pmod2,\\
+ k(d-k)B_{d,k}(\log n)^{-k(k-1)-1},
+       &dn\not\equiv k\pmod2,\quad k<d.
+ \end{cases}
+\end{equation}
+The missing parity case \(k=d\) is impossible. In particular,
+for \(k=2\) these constants in the two parities are
+\(3(d-1)^2/2\) and \(3(d-2)(d-1)^2\), respectively,
+when feasible. The \(k=1\) leading nonsaturation cases
+agree with \cite[Theorem 1.2]{RW}.
+
+\section{Exposure bounds and finite modifications}
+
+We give the estimates for the ordinary and relaxed processes
+together. Constants in \(O(\cdot)\) may depend on any fixed
+parameters (including a bound on the number of forced steps),
+but never on the positions of those steps.
+
+Write \(B=\lfloor dn/r\rfloor\), and let \(m=B-i\)
+be the remaining nominal steps before step \(i+1\).
+At reached residuals let \(u(m)\) be the active count and
+\(M(m)\) the number of eligible edges. Since total deficit is
+\(rm+\eta\),
+\begin{equation}\label{eq:basic}
+ \frac{rm}{d}\le u(m)\le rm+r-1,\qquad
+ \binom{u(m)}r-\frac{du(m)}r\le M(m)\le\binom{u(m)}r.
+\end{equation}
+The correction in the left edge bound is zero in the relaxed
+case. It otherwise subtracts at most the number of edges
+supported on active vertices, whose total incidences
+are at most \(du(m)\).
+For a fixed active vertex \(v\), at large \(m\) its probability
+of a hit at the next step is
+\[
+ \frac{r}{u(m)}\bigl(1+O(1/u(m))\bigr).
+\]
+Indeed its number of eligible incident edges differs
+from \(\binom{u(m)-1}{r-1}\) by at most \(d\).
+The joint probability of hitting any two specified active
+vertices is \(O(u(m)^{-2})\).
+In particular the process cannot stop at large residual.
+
+We will use an auxiliary process on \(N\) vertices in which
+a fixed number \(A_0\) of instantaneous \emph{forced increments}
+are inserted, each increasing the degrees of at most \(r-1\)
+distinct active vertices by one. The count and scheduled
+residuals of these operations are prescribed; their choices
+may depend on the history. Each prescribed operation is
+required to be valid, and invalid paths are killed.
+We only use operations at large residuals which have an eligible
+choice, choosing uniformly among available sets of the stipulated
+size, avoiding finitely many previous sets if needed.
+The planned number \(B'\) of ordinary edge steps is such that
+\(rB'\) plus the prescribed total forced increments equals
+\(dN\), or differs by a fixed bounded residue. In this case
+\eqref{eq:basic} for ordinary base steps remains valid with
+\(u\le rm+O(1)\) and \(u\ge rm/d\). Here and below a residual is
+measured solely in the remaining ordinary base steps.
+Write
+\[
+ H_N(m)=\sum_{j=m+1}^{B'}\frac r{u(j)}
+\]
+over reached ordinary steps, in which \(u(j)\) is measured
+immediately before that step, after any scheduled increments.
+The unmodified process has the same notation with \(N=n,B'=B\).
+
+\begin{lemma}[Early fluid estimate]\label{lem:fluid}
+Fix \(0<\alpha\le1/(100d)\), and set \(m_0=\lfloor
+N^{1-\alpha}\rfloor\). With probability \(1-\exp(-N^c)\)
+for some \(c>0\), simultaneously at all reached \(m\le m_0\),
+\begin{equation}\label{eq:earlylower}
+ H_N(m)\ge
+ \log N-\log(m+1)+(d-1)\log\log N-C.
+\end{equation}
+At \(m_0\), the numbers of vertices of degree at most \(j<d\)
+are bounded by \(C m_0/(\log N)^{d-1-j}\) on the same event.
+The estimate is uniform for the prescribed finite-increment
+processes above.
+\end{lemma}
+\begin{proof}
+Use the vector \(x=(x_0,\ldots,x_{d-1})\) of proportions
+currently of degree \(j\), with \(x_{-1}=0\).
+For each ordinary step its conditional expected change is
+\[
+ \E(\Delta x_j\mid\mathcal F)
+     = \frac r{u}(x_{j-1}-x_j)+O(u^{-2}).
+\]
+To see the error, sum the uniform single-vertex probability
+estimate over the respective degree classes, and divide by \(N\).
+Every degree increment changes two counts by at most one
+and an edge has \(r\) increments; hence each coordinate jump
+is \(O(1/N)\).
+The finite forced increments contribute \(O(1/N)\) in total to
+the drift-error comparison, whether or not their partners
+are deterministic.
+
+Let \(t=H_N(m)\) be the adapted time formed by accumulating
+steps \(r/u\); through residual \(m_0\),
+\[
+ t\le d\log(B'/m_0)+O(1)=d\alpha\log N+O(1),
+ \qquad \sum (r/u)^2=O(1/m_0).
+\]
+No stopping or invalid forced choice is possible in this range.
+The linear comparison differential system
+\(z_j'=z_{j-1}-z_j\), \(z_{-1}=0\), \(z(0)=(1,0,\ldots,0)\)
+has solution \(z_j(t)=e^{-t}t^j/j!\).
+The martingale differences from the conditional drifts have
+jumps \(O(1/N)\) for \(O(N)\) steps. Azuma's inequality and a
+union bound give maximal accumulated error at most \(N^{-1/3}\)
+in every coordinate except with probability
+\(\exp(-N^c)\). The explicit solution has bounded first and
+second derivatives. Therefore the comparison Euler truncation
+errors sum to \(O(1/m_0)\). Applying the integral or discrete
+Gronwall inequality with Lipschitz constant 2 in the maximal norm,
+\[
+ \max_{m\ge m_0,\,j<d}|x_j(m)-z_j(H_N(m))|
+  \le C\bigl(N^{-1/3}+m_0^{-1}+N^{-1}\bigr)e^{2H_N(m_0)} .
+\]
+The right side is \(o(N^{-\alpha}/(\log N)^d)\), since
+\(2d\alpha\le1/50\). Forced steps change neither the ordinary
+time nor this error bound. At a residual boundary one can
+use the state immediately after the preceding ordinary
+step, before any increments at that boundary; the two states
+differ by at most \(O(1/N)\).
+
+Total deficit at \(m_0\) equals \(rm_0+O(1)\), so the comparison
+implies, with \(t_0=H_N(m_0)\),
+\[
+ e^{-t_0}\sum_{j=0}^{d-1}(d-j)\frac{t_0^j}{j!}
+           =(1+o(1))\,rm_0/N .
+\]
+It follows that
+\(t_0=\log(N/m_0)+(d-1)\log\log N+O(1)\);
+in particular \(t_0\asymp\log N\). The same comparison gives
+the asserted low-degree bounds at \(m_0\).
+For later reached residuals \(r/u(j)\ge1/j-C/j^2\);
+harmonic summation proves \eqref{eq:earlylower}.
+\end{proof}
+
+The next elementary survival estimate will be used repeatedly.
+If a particular active vertex has degree \(j<d\) at
+residual \(l\), then conditionally on that state, the probability
+that it has degree at most \(j+h<d\) at a reached residual
+\(m\le l\) is at most
+\begin{equation}\label{eq:survival}
+ C\,\frac{m+1}{l}\bigl(1+\log(l/(m+1))\bigr)^h.
+\end{equation}
+This assumes boundedly many forced increments, and uses the
+uniform active count bounds. In fact along each history ending
+with the stated degree the vertex is active throughout.
+The conditional ordinary-hit probability at residual \(s\)
+lies between \(1/s-C/s^2\) and \(C/s\) when \(s\) is large.
+For every prescribed set of at most \(h\) ordinary hit steps,
+the product of the other factors is at most \(C(m+1)/l\),
+uniformly after excluding those finitely many positions.
+Multiply by \(C/s\) for each hit position and sum over the
+possible lists; the harmonic sum gives \eqref{eq:survival}.
+Boundedly many small residuals can be absorbed into \(C\).
+Forced increments only consume some of the available degree
+slots; they do not weaken the bounds on ordinary step
+probabilities in histories where the vertex is active.
+Thus the estimate holds also for the forced process, with
+an event requiring the target residual to be reached.
+This is the degree-hit schedule argument underlying
+related survival bounds in \cite[Lemma 2.1]{RW}.
+
+\section{The auxiliary late clock}
+
+For the rest of this section use \(N\) auxiliary base vertices
+and exactly \(B'=(dN-J)/r\) ordinary steps, where \(J\) is the
+fixed total number of forced degree increments. Assume all
+forced increments are prescribed at residuals in
+\([N^\epsilon,N^{1-\epsilon}]\), \(0<\epsilon<1/4\).
+Each operation selects a uniform eligible set of a prescribed
+size at most \(r-1\), excluding at most a fixed number of
+sets if needed. The base vertices then have remaining
+total deficit \(rm+O(1)\), exactly \(rm\) once all forces
+have taken place. We claim a precise asymptotic for the
+ordinary exposure, uniform in these finite schedules.
+
+Let \(h_R=\sum_{j=1}^R j^{-1}\), \(h_0=0\), and let \(\gamma\)
+be Euler's constant.
+
+\begin{lemma}\label{lem:clock}
+For each fixed integer \(R\ge0\), the base process completes
+regularly with probability tending to one and
+\begin{equation}\label{eq:clock}
+ H_N(R)=\log N+(d-1)\log\log N
+       -\log(r(d-1)!)+\gamma-h_R+\op(1).
+\end{equation}
+At each fixed positive late residual \(m\), with probability
+tending to one, exactly \(rm\) active base vertices remain,
+all of degree \(d-1\), and in the simple model no existing
+base edge is contained entirely within them. Moreover no
+partner of a forced increment is active at a fixed late
+positive residual, and at each prescribed central forced
+insertion \(u(m)/(rm)=1+\op(1)\).
+All assertions are uniform in the schedules.
+\end{lemma}
+\begin{proof}
+Let \(L=\lfloor(\log N)^b\rfloor\) for a fixed \(b>d+3\).
+Poissonize ordinary steps at rate \(u/r\), so the conditional
+holding mean is \(r/u\); forced operations are instantaneous
+at their scheduled residuals. Use a guard at \(u<L/d\).
+Before the guard, any active vertex's ordinary hit intensity
+is between \(1-C/L\) and \(1+C/L\), and the simultaneous hit
+intensity of two specified active vertices is at most \(C/L\).
+These follow from \eqref{eq:basic} and the single and pair
+hit estimates. The guard cannot be crossed before reaching
+residual \(L\).
+
+For precision in applying Poisson comparisons, continue each
+ordinary-hit counter with independent rate-one increments
+after its vertex saturates and continue all counters
+artificially after the guard. At most \(J\) vertices have
+ever received a forced increment. Apart from these vertices,
+the indicators of degree at most \(j<d\), continued after
+the guard by independent rate-one increments up to the cap,
+coincide with the corresponding completed ordinary-hit
+counter indicators. This uses the fact that a counter
+already at least \(d\) can never drop below \(d\).
+For the exceptional vertices the difference in any count
+is at most \(J\).
+
+For each single label, predictable thinning/augmentation
+of the bounded intensities compares the completed counter
+from below and above with Poisson counters of rates
+\(1-C/L\) and \(1+C/L\), respectively.
+For any pair of distinct labels the two exclusive hit
+intensities are at least \(1-C'/L\).
+They can be coupled with independent lower Poisson counters:
+construct the pair's two exclusive jump categories using
+independent Poisson random measures on time and rate
+marks, accept marks below the predictable category rates,
+and keep marks below the deterministic lower rate.
+The remaining category clocks and the conditional choice
+within each category produce the original process law.
+For a single label, the analogous construction with rate
+marks up to the deterministic upper rate gives the upper
+counter. This argument is needed only separately for
+each label or pair; no coupling of all lower counters
+simultaneously is asserted. Independent artificial
+continuation after individual saturation or guard exit
+preserves the bounds. These comparisons justify both first
+and second factorial moment bounds at deterministic times.
+
+Set
+\[
+ t_N=\log N+(d-1)\log\log N-\log(r(d-1)!L).
+\]
+At \(t_N+\delta\) for fixed real \(\delta\), the Poisson
+comparators of rates \(1+O(1/L)\) have lower tails,
+for \(j<d\), asymptotic to
+\(e^{-(t_N+\delta)}(t_N+\delta)^j/j!\).
+Indeed \(t_N/L=o(1)\). Multiplying by \(N\), the expected
+number of such completed counters is asymptotic to
+\[
+ \mu_j(\delta)=
+    rL e^{-\delta}\frac{(d-1)!}{j!(\log N)^{d-1-j}},
+\]
+which tends to infinity even for \(j=0\).
+The independent lower comparators for a pair give an
+upper bound on the probability that both counters
+are at most \(j\), asymptotic to \((\mu_j(\delta)/N)^2\).
+Thus the variance is \(o(\mu_j(\delta)^2)\), and these
+counts concentrate relatively. The bounded discrepancy
+from forced increments is negligible. The resulting
+total degree deficit at the deterministic time is
+\((1+\op(1))rL e^{-\delta}\), since
+\(\mu_{d-1}(\delta)\) dominates the smaller counts.
+
+The actual time of arrival at residual \(L\) is
+\(t_N+\op(1)\): compare the artificially continued
+monotone deficit at \(t_N-\delta\) and \(t_N+\delta\)
+for any fixed small \(\delta>0\).
+All forced operations occur before \(L\).
+The guard cannot have exited before \(L\), and the
+artificial deficit thereafter remains nonincreasing,
+so the comparison is valid even if artificial continuation
+has occurred. The deficit at \(L\) equals exactly \(rL\).
+Conditional on the ordinary accepted history, the
+waiting times through arrival at \(L\) are independent
+exponentials of their prescribed rates, with total variance
+\(\sum_{s>L} (r/u(s))^2=O(1/L)\).
+Hence \(H_N(L)=t_N+\op(1)\).
+Evaluating the monotone low-degree counts at \(t_N-1\)
+also shows that with probability tending to one there
+are at most \(CL/(\log N)^{d-1-j}\) base vertices of
+degree \(j\) at \(L\), simultaneously for \(0\le j\le d-2\).
+
+After \(L\) use \eqref{eq:survival} with
+\(h=d-2-j\) and this count guard at \(L\).
+Conditionally on the guarded state, the expected number
+\(Q(m)\) of vertices still of degree at most \(d-2\)
+at a reached residual \(m\le L\), counting zero if
+not reached, is at most
+\[
+ \sum_{j=0}^{d-2}
+ \frac{CL}{(\log N)^{d-1-j}}\,
+       \frac{m+1}{L}
+       (1+\log(L/(m+1)))^{d-2-j}
+ \le \frac{C(m+1)}{\log N}.
+\]
+For \(m\ge1\) before stopping, \(rm-u(m)\le(d-1)Q(m)\).
+Consequently the nonnegative difference
+\(r/u(m)-1/m=(rm-u(m))/(mu(m))\)
+on these steps has cumulative expectation
+\(O(\log L/\log N)=o(1)\) on the guarded histories.
+By Markov's inequality the cumulative difference is
+\(o_{\mathbb P}(1)\) on all reached steps.
+
+At \(L'=\lfloor\sqrt{\log N}\rfloor\), which is necessarily
+reached, \(Q(L')=0\) with probability tending to one.
+On this event all subsequent ordinary edges remove \(r\)
+active vertices. There are at most \(O(L')\) existing
+all-active base edges there. For any one of these edges,
+while its endpoints remain active, the conditional
+probability that none of its \(r\) endpoints is hit at
+residual \(s\) is at most \(1-r/s+C/s^2\), from the
+single-hit lower and joint-hit upper estimates.
+Its probability of persisting to a fixed sufficiently large
+residual \(R_0\) is at most \(C((R_0+1)/L')^r\).
+That residual is reached by \eqref{eq:basic}. A union bound
+gives no forbidden all-active edge at \(R_0\) with probability
+tending to one, since \(r\ge2\). Thereafter all active vertices
+can be partitioned by the chosen edges until regularity,
+and the absence of forbidden active edges persists.
+In the relaxed case the prohibition is immaterial.
+This proves regular completion and all fixed late-residual
+claims about base edges.
+The harmonic sum from \(L\) to \(R\), with
+the \(o_{\mathbb P}(1)\) excess above, gives
+\[
+ H_N(R)=t_N+h_L-h_R+\op(1),
+\]
+which is \eqref{eq:clock}.
+
+To treat the central insertions as well, start instead at
+\(m_0=N^{1-\alpha}\), where
+\(\alpha=\min(\epsilon/2,1/(100d))\), rounding to an
+integer. This is before all central forces.
+Lemma~\ref{lem:fluid} bounds the degree-\(j\) counts there.
+Use \eqref{eq:survival} from \(m_0\) to any specified central
+position; since \(\log(m_0/(m+1))=O(\log N)\), the same
+calculation bounds the expected low-degree counts at that
+position by \(C(m+1)/\log N\) on the early count guard.
+Bounded future increments do not change the upper or lower
+conditional ordinary-hit estimates used in survival.
+Since the total deficit there is \(rm+O(1)\), Markov's
+inequality gives \(u(m)/(rm)=1+\op(1)\). The same holds just
+before or after the finitely many instantaneous operations.
+Finally, a specified forced partner that is active just
+after its insertion at \(m\) can remain active at any fixed
+positive \(R\) only with probability at most
+\[
+ C\,\frac{R+1}{m}(1+\log(m/(R+1)))^{d-1}=o(1)
+\]
+by \eqref{eq:survival}; this bound holds conditionally on
+its degree and history at the insertion.
+A union bound handles all forced partners. The estimates
+use only \(J,\epsilon,r,d\) and the bounds on prescribed
+choices, so they are uniform.
+\end{proof}
+
+\section{Localization of histories}
+
+Fix \(S,a\) in Theorem~\ref{thm:main}. During every history on
+\(E_{S,a}\) all vertices of \(S\) are active. In the simple
+case there are exactly \(e_k\) distinct wholly marked edges.
+In the relaxed case \(k<r\), so \(e_k=0\).
+The number of external edges meeting \(S\) is at most \(A\);
+the sum of their marked incidences is exactly \(A\).
+Their positions and marked recipient sets, as well as the
+positions and identities of the wholly marked edges,
+constitute a category schedule. Its remaining steps
+are base-only. A schedule fixes a bounded total number of
+non-base steps; all full-process and raw base residuals
+on its histories differ by bounded additive amounts.
+The full-process stopping residual is \((D-\eta)/r\).
+
+We bound all schedules using path-likelihood normalization.
+At each step of any prescribed category, the auxiliary
+transition samples uniformly among edges in that category
+and kills the path if it is empty. The original path
+probability equals the auxiliary path probability multiplied
+by the product of category probabilities. This identity is
+valid even for a completed history subject to an additional
+test event, simply by summing over the auxiliary histories;
+it does not assume concentration conditional on rare events.
+
+On base-only steps, the logarithm of the category
+probability is at most \(-rk/u+O(u^{-2})\) at large
+residual: among all eligible sets, at least
+\(\binom{u}{r}-\binom{u-k}{r}-dk\) meet the \(k\)
+active marked vertices. In the relaxed case the forbidden
+edge correction is zero. Using \eqref{eq:earlylower}
+for the original unmodified process, with failure probability
+\(\exp(-n^c)\), the product of these factors over the
+base-only steps of each successful history is bounded by
+\[
+ C n^{-k}(\log n)^{-k(d-1)}.
+\]
+Here excluding the boundedly many special steps from the
+exposure sum alters it by only a bounded quantity;
+the squared inverse residual errors sum to \(O(1)\) and
+bounded residuals cost at most constants.
+
+For an external edge involving \(j\in\{1,\ldots,r-1\}\)
+specified marked vertices, its category probability at
+nominal residual \(s\) is at most \(C/(s+1)^j\).
+For a specified wholly marked edge the bound is
+\(C/(s+1)^r\). These follow from the binomial eligible
+edge count: at most \(\binom{u}{r-j}\) choices in the first
+case, and at most one in the latter.
+For large residual \(M\asymp u^r\), \(u\asymp s\);
+adjust constants for small reached residuals.
+
+Multiplying these bounds on each auxiliary history and
+summing over schedules bounds the total contribution of
+any prescribed collection of schedules; the global
+bad-fluid event in the original process is exponentially
+small and can be discarded before this sum.
+Single-recipient external positions have total weight
+\(O(\log n)\), whereas every group of at least two
+recipients has summable residual-position weights.
+If one such group occurs there are at most \(A-2\)
+single-recipient positions. Since the possible groupings,
+recipient orders, and wholly marked edge orders are finite
+in number, such histories contribute
+\[
+ o\bigl(n^{-k}(\log n)^{-k(d-1)+A}\bigr).
+\]
+Likewise the wholly marked edge positions have summable
+weights, and those with some position at residual greater
+than \(R\) contribute at most
+\(O(R^{1-r})n^{-k}(\log n)^{-k(d-1)+A}\).
+With all exterior edges single-recipient, the harmonic sum
+outside the central raw base window
+\([N^\epsilon,N^{1-\epsilon}]\), \(N=n-k\),
+is at most \(2\epsilon\log n+O(1)\).
+The difference of the two residuals by \(O(1)\) does not
+affect this estimate. Histories with a single-recipient
+position outside that window therefore contribute at most
+\(O(\epsilon)n^{-k}(\log n)^{-k(d-1)+A}\) plus a relative
+\(o(1)\) term. For two exterior positions tied at the same
+central raw base residual, their product weights have
+sum at most \(C\sum_{m\ge N^\epsilon}m^{-2}=O(N^{-\epsilon})\);
+this is negligible after the remaining harmonic sums.
+All estimates also cover \(A=0\) or \(e_k=0\), interpreting
+empty products as one and nonexistent restrictions as vacuous.
+
+Thus after normalization by \(n^k(\log n)^{k(d-1)-A}\)
+the omitted mass is at most
+\begin{equation}\label{eq:omitted}
+ O(R^{1-r})+O(\epsilon)+o(1).
+\end{equation}
+It suffices to compute histories with all \(A\) exterior
+hits at distinct central raw base residuals, in a
+prescribed recipient sequence, and all \(e_k\) internal
+edges at fixed bounded raw base residuals. The former
+necessarily precede the latter when \(n\) is large.
+
+\section{Exact likelihood for the localized histories}
+
+For such a fixed schedule the number of base-only edges is
+\[
+ B'=\frac{dN-(r-1)A}{r},\qquad N=n-k.
+\]
+This is an integer because \(D\equiv dn\pmod r\).
+Run the auxiliary base process with these \(B'\) ordinary
+edges and the \(A\) prescribed forced increments, each
+choosing uniformly an eligible \((r-1)\)-set of active
+base vertices to join its marked recipient. In the
+simple process at most \(d\) sets per recipient are
+excluded by previous edges. The positions are central
+and therefore all these choices exist.
+The wholly marked prescribed edges do not change the
+base state. All marked recipients remain active because
+their specified final degrees are less than \(d\).
+If the auxiliary base does not complete, kill the path.
+
+At a central exterior hit at base residual \(m\), the
+category probability is
+\[
+ \frac{\binom{u(m)}{r-1}+O(1)}
+      {\binom{u(m)+k}{r}+O(u(m))}
+       =\frac{r}{u(m)}(1+O(1/u(m))).
+\]
+By Lemma~\ref{lem:clock}, multiplication by \(m\)
+gives \(1+\op(1)\) uniformly for each such position.
+
+For base-only steps at raw residual \(j>R\), where \(R\)
+is fixed above the bounded internal-edge positions, the
+entire internal marked clique is still missing.
+The base eligible count is \(\binom{u(j)}r-O(u(j))\);
+the full eligible count is larger by the number of
+sets meeting \(S\), up to \(O(1)\) forbidden previously
+chosen crossing sets. Hence the logarithmic cost of
+a base step is \(rk/u(j)+O(u(j)^{-2})\).
+Summing, the base category product through arrival at
+\(R\) equals
+\[
+ \exp\{-k H_N(R)+O(1/R)\}.
+\]
+At the finitely many later residuals, Lemma~\ref{lem:clock}
+gives the exact reference state with probability tending
+to one: \(rj\) active base vertices each of deficit one,
+no forbidden all-active edge in the simple case, and
+no prior crossing edge with its base vertices still active.
+All marked vertices remain active.
+If \(c\) wholly marked edges remain to be inserted, let
+\[
+ M_j=\binom{rj}{r},\qquad
+ D_j=\binom{rj+k}{r}-\binom{k}{r}.
+\]
+At these reference states a base step has factor \(M_j/(D_j+c)\)
+and each particular prescribed marked edge factor \(1/(D_j+c)\).
+This holds in both models, since the relaxed model has \(k<r\)
+and no wholly marked edges.
+
+If there is at least one wholly marked edge, let
+\(u_0\) be the largest of its prescribed raw base residuals
+and write \(\Lambda_\sigma\) for the product of reference
+factors from that residual to the end for the fixed
+internal schedule \(\sigma\). In arriving at \(u_0\)
+from \(R\) no internal edge has occurred, so the reference
+product there telescopes:
+\begin{equation}\label{eq:telesc}
+ \prod_{j=u_0+1}^R\frac{\binom{rj}r}{\binom{rj+k}r}
+ =\frac{(ru_0+k)!}{(ru_0)!}\frac{(rR)!}{(rR+k)!}.
+\end{equation}
+Using \eqref{eq:clock}, multiply the whole likelihood
+by \(N^k(\log N)^{k(d-1)}\prod_{\rm exterior}m\).
+For \(N\to\infty\) then \(R\to\infty\), the normalized
+product converges in probability to
+\begin{equation}\label{eq:individual}
+ w(\sigma)=((d-1)!)^k\frac{(ru_0+k)!}{(ru_0)!}
+                                          \Lambda_\sigma .
+\end{equation}
+Indeed the early exposure factor has constant
+\((r(d-1)!)^k\exp(k(h_R-\gamma))\), which is
+asymptotic to \((r(d-1)! R)^k\);
+the last factorial ratio in \eqref{eq:telesc}
+is asymptotic to \((rR)^{-k}\).
+The \(O(1/R)\) error vanishes. Since \(R\) can be
+arbitrarily large above a fixed schedule, this establishes
+the asserted convergence for the normalized full product.
+If no wholly marked edges exist, the corresponding limit
+uses simply the full reference success probability from
+\(R\), computed below.
+
+For a fixed internal schedule, convergence also holds for
+normalized expectation, uniformly over central external
+schedules. Indeed Lemma~\ref{lem:fluid} applies to the
+auxiliary base with its finite forced increments and
+exponentially small failure probability. On its good
+exposure event the base likelihood through the fixed
+late cutoff has bound \(C N^{-k}(\log N)^{-k(d-1)}\).
+Each exterior probability is bounded by \(C/m\) and
+all fixed late factors by 1. Thus the normalized
+products are uniformly bounded on the good event.
+On its complement their unnormalized value is at most 1,
+whereas the normalization is bounded by a fixed polynomial
+in \(N\) times a power of its logarithm.
+The exponential failure bound makes the latter contribution
+negligible. Base paths failing regular completion have zero
+weight, and all other atypical late paths have probability
+\(o(1)\), whose normalized contribution tends to zero by
+the same boundedness argument. This supplies the
+uniform integrability required for the rare-event limit.
+
+There are \(A!/\prod_x a_x!\) possible marked recipient
+orders. The harmonic sum over chronologically ordered,
+distinct central residuals \(m_1>\cdots>m_A\) is
+\[
+ \sum_{N^\epsilon\le m_A<\cdots<m_1\le N^{1-\epsilon}}
+       \frac1{m_1\cdots m_A}
+ \sim\frac{((1-2\epsilon)\log N)^A}{A!};
+\]
+expand the \(A\)-fold product of the harmonic sum and
+remove tied positions by the inverse-square bound.
+Different schedules correspond to disjoint histories.
+Therefore summing the uniform expectation limit for
+fixed \(\sigma\) gives normalized mass
+\((1-2\epsilon)^A w(\sigma)/\prod_x a_x!+o(1)\).
+The bounded internal schedules are finite, and the
+tail bound \eqref{eq:omitted} allows extending their sum
+to all internal schedules, then letting \(\epsilon\) decrease
+to zero. It remains to evaluate the sum of reference weights.
+
+\section{Reference constant and final formulas}
+
+Start the reference process with \(rj\) active base vertices,
+each needing one edge, and all \(k\) marked vertices active.
+The number of missing wholly marked edges is \(c\).
+A crossing choice kills success; a base choice removes \(r\)
+base vertices; a wholly marked choice decreases \(c\).
+All marked vertices remain active. Let \(F_j(c)\) be the
+success probability of completing the base and the marked
+clique without crossing. Then \(F_0(c)=1\), and for \(j\ge1\),
+\[
+ F_j(c)=\frac{M_j F_{j-1}(c)+c F_j(c-1)}{D_j+c},
+\]
+where the second term is absent for \(c=0\).
+Induction on \(j\) and then on \(c\) shows that \(F_j(c)\)
+is independent of \(c\): writing \(F_j=M_jF_{j-1}/D_j\),
+the right side is \(F_j\) for every \(c\) if this
+holds for the previous states. Thus
+\begin{equation}\label{eq:Fref}
+ F_R=\prod_{j=1}^R
+        \frac{\binom{rj}{r}}{\binom{rj+k}{r}-\binom{k}{r}}
+ =\frac{(rR)!\,k!}{(rR+k)!}
+     \prod_{j=1}^R\left(1-
+        \frac{\binom{k}{r}}{\binom{rj+k}{r}}\right)^{-1}.
+\end{equation}
+The equality follows by factoring the denominator and
+telescoping as in \eqref{eq:telesc}. The product converges
+since the ratio is \(O(j^{-r})\), \(r\ge2\).
+
+Partition reference success from \(R\) by first wholly
+marked edge and the complete internal schedule.
+When \(e_k>0\) the sum with all such schedules starting
+at residual \(u_0\le R\) satisfies the exact identity
+\[
+ \sum_{\sigma:\,u_0\le R}
+    \frac{(ru_0+k)!}{(ru_0)!}\Lambda_\sigma
+   =\frac{(rR+k)!}{(rR)!}F_R.
+\]
+This follows by dividing the initial base factors out of
+each success probability using \eqref{eq:telesc}.
+If \(e_k=0\), use the empty schedule and the same
+right-hand side directly. By \eqref{eq:Fref} the limit
+is precisely \(C_{r,k}\). It follows from \eqref{eq:individual}
+that the sum of all internal weights is
+\(((d-1)!)^k C_{r,k}\). Combining this with the exterior
+schedule sum proves \eqref{eq:main}, since \(N=n-k\sim n\).
+
+For \(k<r\), the ratio involving \(\binom kr\) vanishes
+and \(C_{r,k}=k!\). For \(r=2\),
+\[
+ \frac{M_j}{D_j}=\frac{2j-1}{2j+2k-1},
+ \qquad F_R=\frac{(2k-1)!!(2R-1)!!}{(2R+2k-1)!!}.
+\]
+Thus \((2R)^k F_R\to(2k-1)!!\), giving the desired graph
+constant. In the graph no-exterior-hit case this is the
+same reference competition as in \cite[Proposition 2,
+Lemma 22 and Corollary 23]{VuLe}.
+
+\section{Consequences and scope}
+
+For fixed terminal deficits \(j_i=d-b_k-a_i\),
+\(1\le j_i\le d-b_k\), the exponent
+\(k(d-1)-A=D+k(b_k-1)\).
+Thus the probability of the unordered multiset of deficits
+\(j_1,\ldots,j_k\), all other vertices saturated, is
+asymptotic to
+\[
+ \frac{C_{r,k}((d-1)!)^k}
+ {\prod_j \mu(j)!\,\prod_{i=1}^k(d-b_k-j_i)!}
+          (\log n)^{-D-k(b_k-1)},
+\]
+where \(\mu(j)\) is the multiplicity of deficit \(j\), and
+\(D\equiv dn\pmod r\). This follows by summing over the
+\(\binom nk\) locations and \(k!/\prod_j\mu(j)!\)
+distinct vectors. The final number of missed edges
+relative to \(\lfloor dn/r\rfloor\) is
+\((D-\eta)/r\); the exact total-deficit probabilities
+are obtained by summing the finitely many feasible
+vectors and keeping the smallest logarithmic exponent.
+
+When \(r\ge3\), saturation in the degree-vector sense of
+\cite{GRW} requires exactly \(\eta\) deficits all equal to one.
+If \(\eta=0\), the leading nonsaturation probability is
+\((r-1)(d-1)/\log n\): the leading pattern is \(r-1\) active
+vertices, exactly one of deficit two and the others of deficit one.
+If \(\eta\ge2\), the leading nonsaturation probability is
+\((\eta-1)(d-1)/\log n\), coming from \(\eta-1\) active
+vertices, exactly one of deficit two and the others of deficit one.
+In this case the total deficit remains \(\eta\), so the edge
+count is maximal despite degree-vector nonsaturation.
+If \(\eta=1\) and \(r\ge3\), the leading nonsaturation
+pattern has \(k=r-1\) and \(\delta_k=2\);
+its exact coefficient is the finite sum in \eqref{eq:count}.
+These descriptions follow by minimizing \(kb_k+\delta_k\)
+over non-saturating feasible vectors: for \(k<r\) one has
+\(b_k=0\), and any \(k\ge r\) costs at least \(r\) powers
+in the logarithm. For \(k=\eta\) the next allowed total
+deficit has an additional \(r\) units, also costing at least
+\(r\) powers. In the graph case the old nonsaturation leading
+terms are recovered from the same vector calculation.
+
+For \(r\ge3\), the simple and relaxed laws have the same
+leading probability of every fixed feasible vector with
+\(k<r\), while positive counts \(k\ge r\) are impossible in
+the relaxed model. This is more precise than the qualitative
+equivalence in \cite{GRW}; we do not assert a total-variation
+equivalent for the full hypergraph laws.
+No statement for the linear-hypergraph process (which
+forbids multiple use of pairs of vertices in different
+edges), or varying \(r\) or \(d\), is made.
+
+\section*{Disclosure}
+This paper draws on private December 2026 research drafts.
+OpenAI language models contributed substantially to mathematical
+discovery and development (including the forced exterior-hit
+and late reference-clock analysis), verification of asymptotic
+estimates, literature comparison, and manuscript preparation.
+The mathematical proofs are ordinary proofs; we claim neither
+external peer review nor exhaustive priority verification.
+In particular the overlapping isolated-clique result of
+\cite{VuLe}, the original leading graph saturation terms in
+\cite{RW}, and the qualitative hypergraph theorem \cite{GRW}
+are explicitly credited. No separate numbered open problem
+is claimed for the hypergraph extension.
+
+\begin{thebibliography}{99}
+\bibitem{GRW}
+C. Greenhill, A. Ruci\'nski and N. C. Wormald,
+\emph{Random hypergraph processes with degree restrictions},
+Graphs Combin. \textbf{20} (2004), 319--332.
+\href{https://doi.org/10.1007/S00373-004-0571-2}
+{DOI:10.1007/S00373-004-0571-2}.
+
+\bibitem{Hofstad}
+J. Hofstad, \emph{Behaviour of the minimum degree throughout the
+\(d\)-process}, Combin. Probab. Comput.;
+\href{https://arxiv.org/abs/2308.16111}{arXiv:2308.16111}, 2023.
+
+\bibitem{RWearly}
+A. Ruci\'nski and N. C. Wormald,
+\emph{Random graph processes with degree restrictions},
+Combin. Probab. Comput. \textbf{1} (1992), 169--180.
+
+\bibitem{RWtwo}
+A. Ruci\'nski and N. C. Wormald,
+\emph{Random graph processes with maximum degree 2},
+Ann. Appl. Probab. \textbf{7} (1997), 183--199.
+
+\bibitem{RW}
+A. Ruci\'nski and N. Wormald,
+\emph{Sharper analysis of the random graph \(d\)-process via a
+balls-in-bins model}, Ann. Appl. Probab. \textbf{36} (2026),
+2097--2131.
+\href{https://doi.org/10.1214/25-AAP2274}{DOI:10.1214/25-AAP2274};
+\href{https://arxiv.org/abs/2311.04743v1}{arXiv:2311.04743v1},
+2023, Problem 8.1.
+
+\bibitem{VuLe}
+T.-A. Vu-Le,
+\emph{Disconnection in the random \(d\)-process and Wormald's cubic
+conjecture}, \href{https://hexagonmath.org/pdf/2612.11491v1}
+{Hexagon:2612.11491v1}, December 2026.
+\end{thebibliography}
+\end{document}

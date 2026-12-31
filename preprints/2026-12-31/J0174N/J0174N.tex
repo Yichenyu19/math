@@ -1,0 +1,314 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Hc}{H_{\mathrm c}}
+\newcommand{\RG}{R\Gamma_{\mathrm c}}
+\newcommand{\disc}{\operatorname{Disc}}
+\DeclareMathOperator{\inv}{inv}
+\title[Explicit constants for quadratic prime values]{Explicit field-size bounds for constant-coefficient quadratic prime values over function fields}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{11T55, 11N32, 14F20, 11R58}
+\keywords{Bateman--Horn asymptotic, function fields, reciprocal character sums, discriminant sheaf, Fourier transform}
+\begin{document}
+\begin{abstract}
+For each fixed odd prime power $q>10^{200}$ and each irreducible quadratic $F\in\F_q[X]$, we establish a Bateman--Horn asymptotic for the values $F(g)$ with monic $g\in\F_q[T]$ of degree $d\to\infty$, with a power saving $1/20000$ in the von Mangoldt sum. For $q>10^{240}$ the saving is $1/2000$. The proof uses a constant quadratic extension, additive reciprocal completion, a mixed Artin--Schreier and discriminant sheaf estimate in characteristic-two coefficients, and the affine-family estimates of Gou, Wang and Xu. Li and Li have announced the far more general separable system asymptotic with a larger explicit field-size threshold. Our contribution concerns explicit smaller thresholds and rates for the constant-coefficient quadratic subclass, and a distinct reciprocal completion argument.
+\end{abstract}
+\maketitle
+
+\section{Statement and scope}
+Write $R=\F_q[T]$, let $\M_d$ denote its monic degree-$d$ polynomials, and use the ordinary monic polynomial M\"obius and von Mangoldt functions $\mu,\Lambda$, extended to nonzero associates by monic normalization. An irreducible polynomial can likewise have any nonzero leading coefficient. Let the product over $P$ run over monic irreducibles of $R$, and set
+\begin{equation}\label{eq:E}
+ E_q=\prod_{\deg P\ \mathrm{even}}
+       \frac{1-2|P|^{-1}}{(1-|P|^{-1})^2}
+       \prod_{\deg P\ \mathrm{odd}}(1-|P|^{-2})^{-1},
+ \qquad |P|=q^{\deg P}.
+\end{equation}
+This product converges absolutely to a positive real number.
+
+\begin{theorem}\label{thm:main}
+Let $q$ be a fixed odd prime power, and $F\in\F_q[X]$ an irreducible quadratic. For either pair
+\[
+ (Q_0,\eta)=(10^{200},1/20000),
+       \qquad (Q_0,\eta)=(10^{240},1/2000)
+\]
+assume $q>Q_0$. Then as $d\to\infty$,
+\begin{align*}
+ \sum_{g\in\M_d}\Lambda(F(g))
+     &=2E_q q^d+O_q(q^{(1-\eta)d}),\\
+ \#\{g\in\M_d:F(g)\text{ is irreducible}\}
+     &=\frac{E_q q^d}{d}
+                    +O_q(q^{(1-\eta)d}/d).
+\end{align*}
+\end{theorem}
+
+The degree-ordered usual Bateman--Horn constant for a single quadratic is $E_q$, as verified below. In particular the theorem allows sufficiently large prime fields, independently of their characteristic. Sawin and Shusterman \cite[Theorem 1.2]{SS} proved a fixed-field result for general irreducible quadratic polynomials with polynomial coefficients for odd characteristic $p$ and $q>2^{1032}\exp(2p^4)$. Gou, Wang and Xu \cite[Theorems 1.5--1.6]{GWX} established linear binary-prime asymptotics in the range $q>10^{200}$ by a different discriminant argument. We use their geometric estimates essentially.
+
+Li and Li \cite[Theorem 1.1]{LL} subsequently announced a much more general fixed-field result for primitive irreducible separable systems, with explicit sufficient field size $(6r^2+2)^{6000r^5}$ and power-saving parameter $1/(1000r^4)$, where $r=\max(3,g)$ and $g$ is the sum of the degrees in the value variable. For a single quadratic, this gives $56^{1458000}$ and $1/81000$. Their scope includes variable coefficients and multiple polynomials. The theorem here is a quantitative refinement for a much narrower class, not a first solution of the general fixed-large-field problem. The proof uses \cite[Propositions 7.2--7.3]{GWX} and the cohomological inclusion-exclusion method of Das and Howe \cite{DH}; these are stated and applied below with their necessary hypotheses.
+
+By completing the square and translating $g$ by a field constant, it suffices to consider $F(g)=g^2-\delta$ for a nonsquare $\delta\in\F_q^\times$. We do so throughout.
+
+\section{Orientation of roots and completion}
+Set $s^2=\delta$ in the quadratic field extension, so $S=\F_{q^2}[T]=R[s]$, and complex conjugation in the following formulas means the nontrivial constant-field automorphism $s\mapsto-s$. For monic $C\in R$, let $r(C)$ be the number of residue classes $z$ modulo $C$ with $z^2=\delta$. A prime of $R$ splits in $S$ exactly when its degree is even. At split primes the two roots lift uniquely to each prime-power modulus.
+
+It follows by the Chinese remainder theorem that roots modulo $C$ are in bijection with primitive monic $A\in S$ with $A\overline A=C$, where primitive means $(A,\overline A)=1$. The orientation is $A\mid (z+s)$ and $\overline A\mid(z-s)$. The two congruences have a unique solution modulo $C$ fixed under conjugation. Thus $r(C)=0$ for odd $\deg C$ and
+\begin{equation}\label{eq:root}
+ \sum_{C\in\M_j} r(C)\le q^j
+\end{equation}
+for all $j$ (including $j=0$), since $A$ has degree $j/2$ and there are $q^j$ such monic polynomials over $\F_{q^2}$.
+
+Use the exact identity
+\[
+ \Lambda(F(g))=-\sum_{C\mid F(g)}\mu(C)\deg C
+\]
+with monic divisors. For $j=\deg C\le d$, there are $q^{d-j}$ monic arguments in every residue class. Let $\epsilon>0$ be chosen later and $J=\lfloor(1+\epsilon)d\rfloor$. In the middle range $d<j\le J$, take a fixed nontrivial additive character $\psi$ of $\F_q$, and write $e(u)$ for $\psi$ of the coefficient of $T^{-1}$ in a rational function's Laurent expansion. Nondegeneracy of the pairing $(h,z)\mapsto e(hz/C)$ follows by testing the leading term of a nonzero residue against a monomial. Additive orthogonality gives
+\[
+ \#\{g\in\M_d:g\equiv z\pmod C\}
+ =q^{d-j}\sum_{\deg h<j-d}e(hT^d/C)e(-hz/C).
+\]
+Indeed summing the $d$ free coefficients of $g$ eliminates all other dual residues. The monic phase $e(hT^d/C)$ depends only on the coefficient of $h$ of degree $j-d-1$, and hence is independent of $C$. For nonzero $h$ define
+\[
+ S_{j,h}=\sum_{C\in\M_j}\mu(C)
+                 \sum_{z^2=\delta\bmod C}e(-hz/C).
+\]
+If $j=2k$, write the corresponding $A=a+sb$, with $a$ monic of degree $k$, $\deg b<k$, $(a,b)=1$. For $k>0$, $b$ is nonzero. We have $C=a^2-\delta b^2$ and $z\equiv a\inv(b)\pmod C$. Additive reciprocity of inverses,
+\[
+ \frac{\inv(b)}{C}+\frac{\inv(C)}b
+                        \equiv\frac{1}{bC}\pmod R,
+\]
+reduces the phase to $e(h\inv(a)/b)e(-ha/(bC))$. The latter factor equals one for sufficiently large $k$, since $\deg h<j-d\le2\epsilon k$, with $\epsilon<1/2$. For constant $b$ the reciprocal phase modulo $b$ is interpreted as trivial and the same formula holds. We obtain the exact identity
+\begin{equation}\label{eq:recip}
+ S_{2k,h}=\sum_{0\ne b,\ \deg b<k}
+      \sum_{\substack{a\in\M_k\\ (a,b)=1}}
+                \mu(a^2-\delta b^2)e(h\inv(a)/b).
+\end{equation}
+Odd $j$ contribute zero. This is a reciprocal phase, not a linear phase in $a$.
+
+\section{The mixed reciprocal and discriminant sum}
+Fix parameters $0<\beta,\sigma<1$. Discard $b$ with $\deg b<\beta k$, or whose product of full repeated prime powers has degree greater than $\sigma k$. The number in the first class is $O_q(q^{\beta k})$. For the second class, a squarefull monic polynomial of degree $m$ has a unique representation $u^2v^3$ with $v$ squarefree, so its count is
+\[
+ O_q\left(\sum_{2a+3b=m}q^{a+b}\right)=O_q(q^{m/2}).
+\]
+Allowing the cofactor of degree $<k-m$ and any leading coefficient bounds the second class by $O_q(q^{(1-\sigma/2)k})$. Multiplying by $q^k$ bounds the discarded contribution in \eqref{eq:recip} by
+\begin{equation}\label{eq:bad}
+ O_q(q^{(2-\min(1-\beta,\sigma/2))k}).
+\end{equation}
+
+For the remaining $b$ let $D$ be the monic product of its repeated prime powers, together with its simple prime factors dividing $h$. Put
+\[
+ B=\deg b-\deg D,\qquad L=k-\deg D.
+\]
+Then $B\ge (\beta-\sigma-2\epsilon)k$ and $B\le L$. Slice the monic $a$ by their invertible residues modulo $D$, writing
+$a=a_0+Dv$, $v\in\F_q[T]_{<L}$. On each of these slices, work over $\overline{\F}_q$. The $B$ remaining simple roots $\xi$ of $b$ are distinct, each with $D(\xi)\ne0$, and the evaluation maps $a\mapsto a(\xi)$ are independent affine coordinates by interpolation. The condition $(a,b)=1$ defines an open $X$ isomorphic geometrically to $(\Gm)^B\times\A^{L-B}$.
+
+By partial fractions the reciprocal phase depends, up to a constant twist on a slice, on
+\begin{equation}\label{eq:phase}
+ \sum_\xi \frac{h(\xi)}{b'(\xi)a(\xi)} .
+\end{equation}
+Indeed the coefficient of $T^{-1}$ is the sum of residues; the primary factors in $D$ contribute a fixed quantity since the inverse modulo each is fixed. Every numerator in \eqref{eq:phase} is nonzero. The corresponding additive Artin--Schreier sheaf $\mathcal T$ is geometrically an external product of $B$ nontrivial reciprocal sheaves on $\Gm$, and a constant sheaf on $\A^{L-B}$. The construction descends over $\F_q$ because the original rational phase is defined there.
+
+Put $f_1=a+sb$ and $f_2=a-sb$. They are monic of degree $k$, and coprime on $X$. Let $U\subset X$ be the locus on which both are squarefree. The quadratic local system $\mathcal L$ associated to $\disc(f_1)\disc(f_2)$ is well defined on $U$ and descends, since conjugation interchanges the factors. By Pellet's formula, the summand $\mu(a^2-\delta b^2)$ agrees there with the trace of $\mathcal L$ (the total degree is even and the resultant contributes a square). It vanishes on $X\setminus U$.
+
+\begin{lemma}\label{lem:coh}
+Put $K=\lfloor B/4\rfloor$ and suppose $K\ge1$ and $2(K+1)\le L$. Then
+\[
+ \Hc^i(U,\mathcal T\otimes\mathcal L)=0
+                          \quad(i>2L-K),
+\]
+with characteristic-zero $2$-adic coefficients.
+\end{lemma}
+\begin{proof}
+Choose a finite extension of $\Q_2$ unramified and containing the $p$th roots of unity, where $p$ is the odd characteristic of $\F_q$. Write $\mathcal O$ for its integers and $\mathbf k$ for its residue field. The additive character has values in $\mathcal O^\times$ and remains nontrivial modulo two. We first use $\mathbf k$ coefficients.
+
+Extend $\mathcal T$ by zero from $X$ to $\A^L$, denoting the resulting constructible sheaf by $\mathcal F$. Its unnormalized compact-support Fourier transform is concentrated in complex degree $2L-B$. In fact the fiber of the one-dimensional transform for a reciprocal sheaf is
+$\RG(\Gm,\mathcal L_\psi(\alpha/x+\lambda x))$, $\alpha\ne0$. Its degree-zero compact cohomology is zero, and its degree-two compact cohomology is zero by duality because the simple pole at zero makes the character sheaf geometrically nontrivial for every $\lambda$. This uses only that the coefficient characteristic differs from $p$. The remaining cohomology lies in degree one. For a constant affine coordinate the Fourier transform is the skyscraper at zero in degree two, by additive orthogonality in compact cohomology. K\"unneth proves the asserted concentration also after an affine linear change of coordinates (translations only twist the transform).
+
+For any affine subspace $S_0=x_0+W\subset\A^L$ of codimension $c_0$, integrate the additive pairing over the annihilator $W^\perp$ of dimension $c_0$. On $S_0$ it gives a one-dimensional coefficient in degree $2c_0$ with Tate twist $-c_0$, and off $S_0$ it vanishes. Fubini and the projection formula therefore identify
+\[
+ \RG(S_0,\mathcal F|_{S_0})(-c_0)[-2c_0]
+ \cong \RG(W^\perp,\widehat{\mathcal F}|_{W^\perp}
+                          \otimes\mathcal L_\psi(-\lambda\cdot x_0)).
+\]
+(The Fourier transform here is unshifted.) The right side has cohomology only in degrees at most $2L-B+2c_0$, by its single sheaf degree and the cohomological dimension bound. Hence
+\begin{equation}\label{eq:affine}
+ \Hc^i(S_0,\mathcal F|_{S_0})=0\quad(i>2L-B)
+\end{equation}
+for every such subspace, regardless of its codimension.
+
+Let $Y=X\setminus U$. Mark repeated roots of either $f_i$; the marking morphism $Z\to Y$ is finite and surjective, since both $f_i$ are monic. On $X$ the two polynomials are coprime and neither has a root in common with $b$. A marked position thus determines its index $i$ uniquely. Let $I_j\to Y$ be the incidence of $j$ distinct unordered markings, with its ordering sign local system $o_j$. Given a configuration of marked positions and indices, the conditions $f_i(\xi)=f_i'(\xi)=0$ impose $2j$ independent affine linear constraints on $v$ when $2j\le L$. This is Hermite interpolation modulo the product of the $j$ squared linear factors; $D$ is invertible there. The fibers are affine subspaces intersected with $X$. Their compact cohomology with the restricted $\mathcal T$ vanishes above $2L-B$ by \eqref{eq:affine}. The configuration space has dimension $j$ (the choices of indices are finite). Compact-support Leray thus gives
+\begin{equation}\label{eq:Ij}
+ \Hc^i(I_j,p_j^*\mathcal T\otimes o_j)=0
+                                       \quad(i>2L-B+2j),
+\end{equation}
+for $1\le j\le K$. Here $p_j:I_j\to Y$; the sign system reduces to the constant system in characteristic two. Also, the incidence of $K+1$ marked roots has dimension at most $L-(K+1)$ by the same constraints. Its projection contains the locus of more than $K$ available markings. The closure of that locus in $Y$ has dimension at most $L-K-1$.
+
+For completeness, the precise cohomological inclusion-exclusion we use is the finite-marking case of \cite[Proposition 6.3.2, Theorem 6.4.1]{DH}, and the filtration in \cite[proof of Proposition 7.1]{GWX}. The augmentation $\mathbf k_Y\to\mathcal R_K$ for the nerve of nonzero effective cycles of degree at most $K$ in the finite fibers has graded terms
+$R(p_j)_!o_j[1-j]$, $1\le j\le K$. This holds also with our finite coefficient field: one may reduce the integral sign filtration from $\mathcal O$ by derived reduction, which commutes with the finite proper nerve maps and the compact-support pushforwards; the sign line is free. Equivalently it is the ordered-simplex filtration on the finite marking fibers. The augmentation cone vanishes on fibers with at most $K$ markings (the cycle poset retracts to the simplex with its full support as maximum) and has upper cohomological amplitude $K-1$ elsewhere, by the same filtration or the finite nerve. These assertions and proper base change show that the cone is supported on the above closed locus. Tensoring with the lisse sheaf $\mathcal T$ is exact and, by projection formula, gives the corresponding terms of \eqref{eq:Ij}. Therefore the augmentation computes compact cohomology in degrees at least $K+2(L-K-1)+1=2L-K-1$.
+
+By \eqref{eq:Ij}, the graded compact cohomology of the twisted nerve vanishes above
+\[
+ 2L-B+3j-1\le 2L-K-1.
+\]
+Consequently $\Hc^i(Y,\mathcal T)=0$ for $i\ge2L-K$. Together with \eqref{eq:affine} for $S_0=\A^L$, compact localization gives $\Hc^i(U,\mathcal T)=0$ for $i>2L-K$.
+
+The reduction of $\mathcal L$ modulo two is trivial. For the actual integral mixed sheaf $\mathcal E=\mathcal T_{\mathcal O}\otimes\mathcal L_{\mathcal O}$, use the short exact sequences
+\[
+ 0\longrightarrow\mathcal E/2^{r-1}\mathcal E
+  \xrightarrow{\ 2\ }\mathcal E/2^r\mathcal E
+  \longrightarrow\mathcal E/2\mathcal E\longrightarrow0.
+\]
+Induction gives the same vanishing in every finite quotient. The compact-support groups at each level are finite, so passage to the inverse limit (with the Mittag--Leffler condition) and inversion of two give the claimed vanishing.
+\end{proof}
+
+\begin{lemma}\label{lem:betti}
+The total dimension of compactly supported characteristic-zero $2$-adic cohomology of the mixed sheaf in Lemma~\ref{lem:coh} is $O_q(6^{6k})$.
+\end{lemma}
+\begin{proof}
+Present $U$ by adjoining for each of $f_1,f_2$ the coefficients of the unique Bezout inverse pair
+\[
+ A_i f_i+B_i f_i'=1,\qquad \deg A_i<k-1,\quad\deg B_i<k .
+\]
+There are $2k-1$ variables and equations per pair. They are polynomial of degree at most two in the coefficients of $v,A_i,B_i$. Coprimality with $b$ is imposed by adjoining the unique inverse $R_a$ modulo $b$, of degree less than $\deg b$, and its $\deg b$ coefficient equations. These graph coordinates are regular on their open domains. The additive phase is a linear functional of $R_a$, over the fixed field. A corresponding Artin--Schreier cover is defined by $z^p-z$ equal to this functional, with the appropriate constant factor in the additive character. For fixed $q$ this may entail $O_q(1)$ extra variables; encode the power $z^p$ by a binary squaring and multiplication chain with quadratic equations. The resulting cover is finite \'etale of $U$, and is a smooth affine complete intersection in an affine space of dimension
+\[
+  M\le L+4k-2+\deg b+O_q(1)\le6k+O_q(1)
+\]
+with all equation degrees at most two. The equation counts equal the codimension, because the added inverse and chain variables are uniquely determined and the final cover is finite \'etale.
+
+The mixed sheaf cohomology is an additive eigensummand of the compact cohomology on this cover with coefficients in the pullback of the quadratic discriminant sheaf. It suffices to bound the total Betti number for that quadratic system.
+
+We use the identical Euler--Lefschetz argument as in \cite[proof of Proposition 7.3]{GWX}. Let $Y_j$ be successive generic affine hyperplane sections of this smooth complete-intersection presentation, and let $\mathcal L_j$ denote the restricted quadratic system. The degree-two covering involution is free and has order prime to $p$. Its alternating compact cohomology trace is zero by \cite[Theorem 3.2]{DL}; thus its two eigenspaces have equal Euler characteristics, or
+$\chi_c(Y_j,\mathcal L_j)=\chi_c(Y_j,\Q_2)$.
+In dimension $d_j>0$ affine vanishing gives ordinary cohomology zero above $d_j$. Deligne weak Lefschetz, in the form \cite[Theorem 2.3.2]{WZ} applied to the shifted lisse sheaf, controls all degrees below $d_j$ by the next slice. Solving for the middle dimension using Euler characteristic yields
+\[
+ b_j\le |\chi_c(Y_j,\Q_2)|+2b_{j+1},
+ \qquad b_j=\sum_i\dim H^i(Y_j,\mathcal L_j).
+\]
+The same total Betti number is obtained by compact duality. In ambient dimension $M-j$, with positive codimension $c$, the degree-two complete-intersection bound \cite[Theorem 1.2.2]{WZ} gives
+\[
+ |\chi_c(Y_j,\Q_2)|\le\binom{M-j-1}{c-1}3^{M-j}
+                              \le\tfrac12 6^{M-j}.
+\]
+Empty slices contribute zero, and a zero-dimensional slice has total Betti number equal to its Euler characteristic. Iteration gives $b_0<6^M$. This applies to the tame involution on the Artin--Schreier cover, not to an Euler characteristic multiplication by the wild cover's degree. The desired eigensummand bound follows.
+\end{proof}
+
+By the trace formula, weight zero of our finite monodromy sheaf and Deligne's bound \cite{Del}, Lemmas~\ref{lem:coh} and \ref{lem:betti} give the per-slice estimate
+\[
+ \left|\sum_{a\text{ in slice}}\mu(a^2-\delta b^2)
+                      e(h\inv(a)/b)\right|
+       \ll_q 6^{6k}q^{L-K/2}.
+\]
+The sum excludes nonunits and may include nonsquarefree points with summand zero. There are at most $q^{\deg D}$ slices and $O_q(q^k)$ choices of $b$. Since
+$K/2\ge (\beta-\sigma-2\epsilon)k/8-1$,
+\begin{equation}\label{eq:middle}
+ |S_{2k,h}|\ll_q
+   q^{(2-\min(1-\beta,\sigma/2))k}
+   +6^{6k}q^{(2-(\beta-\sigma-2\epsilon)/8)k}.
+\end{equation}
+The conditions of Lemma~\ref{lem:coh} hold for all sufficiently large $k$ in both parameter choices used below, since $0<B\le L$ and $B$ grows linearly in $k$.
+
+\section{Long divisors}
+For $j>J$ fix the complementary monic divisor $C'=F(g)/C$ of degree $m=2d-j$, and an allowed root $r\pmod {C'}$. Put $L=d-m=j-d$ and write
+$g=r+C'(T^L+w)$, $\deg w<L$, with $r$ the reduced representative. Choose the oriented factor $A$ in $S$ with $C'=A\overline A$ and $A\mid(r+s)$. Then
+\[
+ f_1=(g+s)/A=\overline A w+b_1,\qquad
+ f_2=(g-s)/\overline A=Aw+b_2,\qquad C=f_1 f_2.
+\]
+Both $f_i$ are monic of degree $j/2$, with $\deg b_i=\deg a_i+L$, where $a_1=\overline A,a_2=A$. Their slopes are coprime, and
+$a_1b_2-a_2b_1=-2s$ is a nonzero constant. Thus the exact geometric hypotheses (7.10)--(7.11) of \cite[Proposition 7.2]{GWX} hold: the characteristic is odd, there are two families with coprime slopes, their determinant is a nonzero constant, and the degree inequality is equality. Their compact cohomological vanishing is above $2L-\max(0,\lfloor L/2\rfloor-5)$. The Betti estimate in their Proposition 7.3 proof is $6^{L+2j-2}$ (ambient dimension $L+2j-2$).
+
+Although the two factors are conjugate rather than individually defined over $\F_q$, their product discriminant sheaf and open squarefree locus descend. The geometric cohomological estimates are over the algebraic closure, and the descended product sheaf has weight zero and trace $\mu(C)$ on $\F_q$-points, again by Pellet's identity for the even degree product. We therefore apply the trace and weight bound to this descended sheaf; we do not apply the arithmetic product-of-M\"obius identity separately to the nonrational factors. It gives
+\[
+ \left|\sum_{w\in\F_q[T]_{<L}}\mu(C)\right|
+                   \ll_q 6^{L+2j}q^{3L/4}.
+\]
+There are at most $q^m$ pairs $(C',r)$ by \eqref{eq:root}. Setting $t=\log_q6$ and $j=d+L$ bounds the summed long contribution for fixed $j$, before its weight $j$, by
+\begin{equation}\label{eq:long}
+ \ll_q q^{d-L/4+(2d+3L)t}.
+\end{equation}
+Here $L>\epsilon d$ by the choice of $J$.
+
+\section{Rates and the main term}
+Take either of the following parameter tuples:
+\[
+\begin{array}{c|c|c|c|c}
+ Q_0&\epsilon&\beta&\sigma&\theta\\ \hline
+ 10^{200}&0.034&0.932&0.136&0.967\\
+ 10^{240}&0.030&0.870&0.130&0.969
+\end{array}
+\]
+Then \eqref{eq:middle} gives $|S_{j,h}|\ll_q q^{\theta j}$ uniformly for the nonzero dual residues in the middle range. Indeed in the first row the two savings in $j$ are at least $0.034$ and $0.728/16-3t>0.03382$, while in the second row they are at least $0.0325$ and $0.68/16-3t>0.03277$. The last inequality in each case uses $t<\log_{Q_0}6$. The $q^{j-d}$ dual residues cancel the prefactor $q^{d-j}$ from completion. Thus the total middle error, including the divisor weights, is
+$O_q(d^2q^{\theta(1+\epsilon)d})$.
+The exponents are $0.999878d$ and $0.99807d$, respectively.
+
+For the long error, the exponent in \eqref{eq:long} decreases with $L$ since $3t<1/4$. The saving at $L>\epsilon d$ is at least
+$\epsilon/4-(2+3\epsilon)t$, which exceeds $0.00032$ and $0.000723$ in the two rows. Polynomial losses from summing the divisor degrees and their weights can therefore be absorbed, giving $O_q(q^{(1-\eta)d})$ for both middle and long errors with the two claimed $\eta$.
+
+The remaining terms (all $j\le d$ and the zero dual mode for $d<j\le J$) yield
+\[
+ -q^d\sum_{j\le J}j q^{-j}\sum_{C\in\M_j}\mu(C)r(C).
+\]
+Let
+\[
+ H(z)=\prod_{\deg P\ \mathrm{even}}(1-2z^{\deg P}).
+\]
+Its Taylor coefficients at zero are the inner sums. The constant-field quadratic character is $\chi(P)=(-1)^{\deg P}$. Using
+$\zeta_q(z)=(1-qz)^{-1}$ and $L_\chi(z)=(1+qz)^{-1}$ gives
+\begin{align*}
+ H(z)&=(1-q^2z^2)E(z),\\
+ E(z)&=\prod_{\deg P\ \mathrm{even}}
+            \frac{1-2z^{\deg P}}{(1-z^{\deg P})^2}
+            \prod_{\deg P\ \mathrm{odd}}(1-z^{2\deg P})^{-1}.
+\end{align*}
+The latter product converges absolutely and locally uniformly for $|z|<q^{-1/2}$ since its local factors differ from one by $O(|z|^{2\deg P})$. It is positive at $z=1/q$, with $E(1/q)=E_q$. Cauchy's bound on $|z|=q^{-3/4}$ shows that extending the truncated weighted Taylor sum to infinity introduces $O_q(d q^{d-J/4})$, negligible in our range. The main term is therefore
+\[
+ -q^d zH'(z)|_{z=1/q}=2E_q q^d.
+\]
+Moreover the degree-ordered local factor for the quadratic gives
+\[
+ \frac12\prod_P\frac{1-r(P)/|P|}{1-1/|P|}
+ =\frac12 E_q\prod_P(1-\chi(P)/|P|)=E_q.
+\]
+The last product, interpreted by degree order, is $2$, either by the alternating degree sum and exponentially decaying corrections to prime counts, or its Abel continuation from $L_\chi(1/q)^{-1}=2$. This proves the Bateman--Horn constant.
+
+Finally $g^2-\delta$ cannot be a genuine square in $R$, because $(g-P)(g+P)=\delta$ would force $g,P$ constant. A proper prime power of degree $2d$ other than a square has exponent at least three and base degree at most $2d/3$; all such polynomials together number $O_q(dq^{2d/3})$. On monic arguments of positive degree $g\mapsto g^2-\delta$ is injective, since the characteristic is odd. Their total von Mangoldt contribution is at most $O_q(d^2q^{2d/3})$, which can be subsumed by the stated error. Dividing by $2d$ proves the prime-value count. Completing the square returns the claim for every constant-coefficient irreducible quadratic.
+
+\section*{AI-use and dependency statement}
+This manuscript is a focused extraction of an existing AI-assisted function-field research draft. OpenAI language models participated substantially in the reciprocal completion and mixed-coefficient cohomological argument, quantitative parameter selection, source and consistency checks, and English manuscript preparation. Its load-bearing external inputs include the 2026 preprints and the published cohomological bounds cited in the argument. It does not assert a new proof of the general Bateman--Horn conjecture, a result for integer polynomial primes, or independent human peer review or formal verification.
+
+\begin{thebibliography}{99}
+\bibitem{DH} R. Das and S. Howe,
+\emph{Cohomological and motivic inclusion-exclusion},
+Compos. Math. \textbf{160} (2024), 2228--2283.
+\href{https://arxiv.org/abs/2204.04165}{arXiv:2204.04165}.
+\bibitem{Del} P. Deligne, \emph{La conjecture de Weil. II},
+Publ. Math. Inst. Hautes Etudes Sci. \textbf{52} (1980), 137--252.
+\bibitem{DL} P. Deligne and G. Lusztig,
+\emph{Representations of reductive groups over finite fields},
+Ann. of Math. \textbf{103} (1976), 103--161.
+\bibitem{GWX} H. Gou, V. Y. Wang and M. W. Xu,
+\emph{Landau's problems through ratios of $L$-functions},
+\href{https://arxiv.org/abs/2611.18825v1}{arXiv:2611.18825v1} (13 November 2026), \S7, especially Propositions 7.1--7.3.
+\bibitem{LL} H. Li and J. Li,
+\emph{A uniform Bateman--Horn formula and M\"obius correlations over $\F_q[T]$},
+\href{https://hexagonmath.org/pdf/2612.02487v1}{Hexagon preprint 2612.02487v1} (2026).
+\bibitem{SS} W. Sawin and M. Shusterman,
+\emph{M\"obius cancellation on polynomial sequences and the quadratic Bateman--Horn conjecture over function fields},
+Invent. Math. \textbf{229} (2022), 751--927.
+\href{https://doi.org/10.1007/s00222-022-01115-y}{doi:10.1007/s00222-022-01115-y};
+\href{https://arxiv.org/abs/2008.09905}{arXiv:2008.09905}.
+\bibitem{WZ} D. Wan and D. Zhang,
+\emph{Betti number bounds for varieties and exponential sums},
+Adv. Math. \textbf{490} (2026), article 110852.
+\href{https://arxiv.org/abs/2501.12623v1}{arXiv:2501.12623v1} (theorem numbering as in this version).
+\end{thebibliography}
+\end{document}

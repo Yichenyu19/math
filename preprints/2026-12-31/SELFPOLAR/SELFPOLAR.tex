@@ -1,0 +1,776 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\EHZ}{c_{\mathrm{EHZ}}}
+\newcommand{\vertices}{\operatorname{vert}}
+\title[Self-polar polytopes]{Symplectically self-polar polytopes: counterexamples to rigidity and rational approximation}
+\author{Zhen Wang}
+\address{School of Mathematics,\newline China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 31, 2026}
+\subjclass[2020]{52B11, 52A20, 53D99}
+\keywords{Symplectic polarity, convex polytopes, tournament, Ekeland--Hofer--Zehnder capacity, rational approximation, symplectic reduction}
+\begin{document}
+\begin{abstract}
+We construct a family of symplectically self-polar polytopes in
+dimension $2n$, parametrized by real matrices $A$ with nonnegative
+entries and $A+A^T$ equal to the all-ones matrix. Every member has
+Ekeland--Hofer--Zehnder capacity $2+1/n$, the known sharp lower
+bound. Tournament matrices give a particularly simple vertex formula.
+Replacing a consecutive transitive triple by a directed cycle preserves
+volume but decreases the number of vertices, yielding in particular
+a $32$-vertex example in dimension six with the same volume as
+Berezovik's $36$-vertex iterated suspension. For every $n\ge3$ this
+disproves the vertex-number lower bound in his Conjecture 4.5 and both
+global rigidity assertions in Conjecture 4.6, the volume rigidity
+assertion being disproved without assuming the conjectured numerical
+volume bound. Independently, we prove that rational symplectically
+self-polar polytopes are Hausdorff dense in the space of self-polar
+bodies in each fixed even dimension. This establishes the density
+conclusion associated with Berezovik's Question 5.3 through a
+polyhedral lift and a fixed rational symplectic reduction.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For $x=(q,p)$ and $y=(u,v)$ in $\R^{2n}=\R^n_q\oplus\R^n_p$,
+write
+\[
+  \omega(x,y)=q\cdot v-p\cdot u=x^T Jy,\qquad
+  J=\begin{pmatrix}0&I\\-I&0\end{pmatrix}.
+\]
+If $K$ is a compact convex body with the origin in its interior,
+its symplectic polar and its ordinary polar are denoted by
+$K^\omega$ and $K^\circ$:
+\[
+ K^\omega=\{y:\omega(x,y)\le1\ \text{for every }x\in K\},
+ \qquad K^\omega=-JK^\circ.
+\]
+As $(K^\omega)^\omega=-K$, symplectic self-polarity $K=K^\omega$
+implies central symmetry. In the plane this is the normalized
+Radon-curve condition; see \cite{MS}. In higher dimension the topic
+has recently been explored in connection with Mahler's inequality
+and symplectic capacities \cite{BK,B}, outer billiards \cite{BB},
+and the topology of the space of self-polar bodies \cite{BC}.
+
+Berezovik \cite[Theorems 1.2 and 3.2]{B} constructs iterated
+hexagonal suspensions $P^{\ltimes n}$ with
+\[
+\begin{split}
+ \EHZ(P^{\ltimes n})&=2+1/n,\\
+ V_n:=\vol(P^{\ltimes n})&=
+ \frac{2^n}{n!}\frac{\Gamma(n+3/4)\Gamma(1/2)}
+ {\Gamma(n+1/2)\Gamma(3/4)},\\
+ N_n:=\#\vertices(P^{\ltimes n})&=5\cdot2^n-4 .
+\end{split}
+\]
+His Conjecture 4.5 proposes the lower bounds $V_n$ on the volume
+of a self-polar body and $N_n$ on the number of vertices of a
+self-polar polytope. Conjecture 4.6 proposes, independently for
+each of these two optimization problems, that every minimizer
+is a linear symplectomorphic image of $P^{\ltimes n}$. We establish
+the following negative result.
+
+\begin{theorem}\label{thm:counter}
+For every $n\ge3$ there exists a rational symplectically self-polar
+polytope $Y_n\subset\R^{2n}$ satisfying
+\[
+ \vol(Y_n)=V_n,\quad
+ \EHZ(Y_n)=2+1/n,\quad
+ \#\vertices(Y_n)<N_n .
+\]
+In particular the vertex-number clause of \cite[Conjecture 4.5]{B}
+is false. Both the volume-minimizer and vertex-minimizer clauses
+of \cite[Conjecture 4.6]{B} are false for every $n\ge3$.
+\end{theorem}
+
+The second part of the paper concerns approximation. Berezovik's
+Question 5.3 asks about finite termination of a specific algorithm
+for producing self-polar polytopes and notes that termination
+would imply their density. We prove that density, with an
+additional arithmetic property, by a different method.
+
+\begin{theorem}\label{thm:density}
+Let $n\ge1$ and let $X=X^\omega\subset\R^{2n}$ be a convex body.
+There are symplectically self-polar polytopes $X_i$ with all
+vertices in $\Q^{2n}$ and numbers $\delta_i\downarrow0$ such that
+\[
+ (1-\delta_i)X\ \subseteq\ X_i\ \subseteq\ (1+\delta_i)X .
+\]
+\end{theorem}
+
+We do not decide the numerical volume inequality in
+Conjecture 4.5, the centrally symmetric Viterbo inequality,
+or finite termination of the algorithm in Question 5.3.
+Our counterexamples extend the capacity-minimizing construction
+of \cite{B}; our approximation uses the symplectic-reduction
+principle of \cite[Lemma 4.1]{BK}, also proved in
+\cite[Lemma 2.1]{BC}. Neither result requires an unproved
+volume-product estimate.
+
+\section{A matrix family of minimal-capacity polytopes}
+Let $\mathbf 1_n$ denote the $n$-by-$n$ all-ones matrix,
+and put
+\[
+ \mathcal{A}_n=\{A=(a_{ij})\in\R^{n\times n}:\
+ a_{ij}\ge0,\ A+A^T=\mathbf 1_n\}.
+\]
+In particular $a_{ii}=1/2$ and $a_{ij}\le1$.
+For $A\in\mathcal{A}_n$ set
+\begin{equation}\label{eq:XA}
+ X_A=\left\{(q,p):\ \sum_{j=1}^n|p_j|\le1,\quad
+ |q_i|+\sum_{j=1}^n a_{ij}|p_j|\le1\quad(1\le i\le n)\right\}.
+\end{equation}
+It is an unconditional compact convex polytope with nonempty
+interior, and is rational if $A$ is rational.
+
+\begin{proposition}\label{prop:polar}
+For all $A\in\mathcal{A}_n$, one has $X_A=X_A^\omega$.
+\end{proposition}
+\begin{proof}
+For $(q,p),(u,v)\in X_A$, write $t=\sum_j|p_j|$ and
+$s=\sum_j|v_j|$. Then
+\[
+\begin{aligned}
+ |\omega((q,p),(u,v))|
+ &\le\sum_i\Bigl(1-\sum_j a_{ij}|p_j|\Bigr)|v_i|
+      +\sum_i\Bigl(1-\sum_j a_{ij}|v_j|\Bigr)|p_i|\\
+ &=t+s-\sum_{i,j}(a_{ij}+a_{ji})|v_i||p_j|\\
+ &=t+s-ts\le1 .
+\end{aligned}
+\]
+Thus $X_A\subseteq X_A^\omega$.
+
+Conversely, if $(u,v)$ violates $\sum_j|v_j|\le1$, the point
+$(q,0)$ with $q_j=\operatorname{sgn}v_j$ separates it in the
+symplectic pairing. If this first inequality holds but
+$|u_i|+\sum_j a_{ij}|v_j|>1$ for some $i$, choose
+\[
+ p=-\operatorname{sgn}(u_i)e_i,\qquad
+ q_j=(1-a_{ji})\operatorname{sgn}(v_j).
+\]
+Here an arbitrary sign in $\{1,-1\}$ is chosen when a coordinate
+vanishes. This $(q,p)$ belongs to $X_A$ and pairs with $(u,v)$
+to give $|u_i|+\sum_j a_{ij}|v_j|>1$. No exterior point is in
+$X_A^\omega$, giving the reverse inclusion.
+\end{proof}
+
+\begin{proposition}\label{prop:vertices}
+The vertices of $X_A$ are precisely the following:
+\begin{enumerate}
+\item $(q,0)$, with every $q_i\in\{-1,1\}$;
+\item $(q,\pm e_j)$, for each $j$, with every $q_i$ an endpoint
+of $[-(1-a_{ij}),1-a_{ij}]$.
+\end{enumerate}
+Zero-width intervals contribute one choice. Consequently
+\begin{equation}\label{eq:count}
+ \#\vertices(X_A)=2^n+2\sum_{j=1}^n
+ 2^{\#\{i:a_{ij}<1\}}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+In a fixed orthant of $p$, let $s_j=|p_j|$ and $t=\sum s_j$.
+The $q$-fiber is a box with half-widths
+\[
+ 1-\sum_j a_{ij}s_j=(1-t)+\sum_j s_j(1-a_{ij}).
+\]
+It is exactly the weighted Minkowski sum of the box at $p=0$
+with weight $1-t$ and the boxes at the signed coordinate
+vectors with weights $s_j$. This gives the convex-hull
+representation by the points listed above.
+
+Each signed coordinate vector is an exposed vertex of the
+projection of $X_A$ onto the $p$-space. Its fiber is thus an
+exposed face of $X_A$ and its box vertices are vertices.
+For $q\in\{-1,1\}^n$, the functional $(q',p')\mapsto q\cdot q'$
+uniquely attains its maximum $n$ at $(q,0)$: for $p'\ne0$ the
+sum of the fiber half-widths is strictly below $n$, since
+$a_{jj}=1/2$. Hence the whole list consists of vertices.
+\end{proof}
+
+\begin{theorem}\label{thm:cap}
+For every $A\in\mathcal{A}_n$,
+\[
+ \EHZ(X_A)=2+\frac1n .
+\]
+We use the normalization $\EHZ(B^{2n})=\pi$ for the unit ball.
+\end{theorem}
+\begin{proof}
+The lower bound is the Akopyan--Karasev inequality
+\cite{AK,BK}, in its self-polar form
+\cite[Theorem 1.1 and equation (1.2)]{B}.
+For the reverse inequality use the exact Haim--Kislev formula
+\cite{HK}, written for centrally symmetric self-polar polytopes
+in \cite[Corollary 3.8]{B}. If $w_1,\ldots,w_m$ represent the
+antipodal pairs of vertices, it states that
+\[
+ \frac1{\EHZ(K)}
+ =\max_{\substack{\sigma\in S_m,\ \gamma_i\in\R\\
+                       \sum_i|\gamma_i|=1}}
+       \sum_{r<s}\gamma_{\sigma(r)}\gamma_{\sigma(s)}
+       \omega(w_{\sigma(r)},w_{\sigma(s)}) .
+\]
+Indeed the normalized facet normals are the vertices of the
+ordinary polar, and the rotation relating ordinary and
+symplectic polars preserves symplectic pairings.
+
+Take $w_0=((1,\ldots,1),0)$ first. For each $i=1,\ldots,n$, take
+successively the two vertices with $p=e_i$ and $q_i=1/2,-1/2$.
+For both vertices, the remaining coordinates are given by
+\[
+  q_j=
+ \begin{cases}
+  -(1-a_{ji}) & j<i,\\
+   1-a_{ji} & j>i .
+ \end{cases}
+\]
+They are vertices by Proposition \ref{prop:vertices}; their
+antipodal pairs are distinct. The pairing within each successive
+two-element group is $1$. The first vertex pairs to $1$ with
+all later ones. For a vertex from group $i$ followed by one
+from group $j>i$, the pairing is
+$(1-a_{ji})+(1-a_{ij})=1$. Give all these vertices weight
+$1/(2n+1)$ and the remaining pairs weight zero. The formula yields
+\[
+ \frac1{\EHZ(X_A)}\ge
+ \frac{\binom{2n+1}{2}}{(2n+1)^2}=\frac{n}{2n+1}.
+\]
+Combining the two inequalities proves the claim.
+\end{proof}
+
+\section{Tournament vertices and equal-volume switching}
+When all off-diagonal entries are $0$ or $1$, $A$ specifies a
+tournament: orient $i\to j$ when $a_{ij}=1$. Write $d_j$ for
+the outdegree of vertex $j$. Then \eqref{eq:count} reads
+\begin{equation}\label{eq:tcount}
+ N(A)=2^n+4\sum_{j=1}^n 2^{d_j}.
+\end{equation}
+The transitive tournament gives outdegrees $0,1,\ldots,n-1$
+and therefore gives $N_n$. In fact its body is the original
+iterated suspension, as we now verify.
+
+\begin{lemma}\label{lem:trans}
+Let $A_T$ have $a_{ii}=1/2$, $a_{ij}=1$ when $j<i$, and
+$a_{ij}=0$ when $j>i$. Then $X_{A_T}$ is linearly
+symplectomorphic to $P^{\ltimes n}$.
+\end{lemma}
+\begin{proof}
+Berezovik's hexagon is $P=\conv\{\pm(1,1),\pm(1,0),
+\pm(0,1)\}$ in coordinates $(x,y)$, with marked point $e=(1,1)$.
+The change of coordinates
+\[
+ q=(x+y)/2,\qquad p=y-x
+\]
+has determinant $1$, takes $e$ to $(1,0)$, and rewrites the
+hexagon as $|p|\le1,\ |q|+|p|/2\le1$. By
+\cite[Definition 2.1]{B}, the suspension adds the condition
+$|p|+\|z\|_{P^{\ltimes(n-1)}}\le1$ on the remaining variables
+$z$. This says that $z\in (1-|p|)P^{\ltimes(n-1)}$.
+Induction gives $\sum_j|p_j|\le1$ and
+\[
+ |q_i|+\frac12|p_i|+\sum_{j<i}|p_j|\le1
+ \qquad (1\le i\le n),
+\]
+which are exactly the inequalities for $A_T$.
+\end{proof}
+
+In a transitive ordering choose a consecutive triple and reverse
+one of its internal edges to form a directed three-cycle. Its
+old outdegrees are $k,k+1,k+2$ for some $0\le k\le n-3$;
+the new ones all equal $k+1$. Outdegrees elsewhere do not
+change. Formula \eqref{eq:tcount} shows that the switch reduces
+the vertex count by $4\cdot 2^k$.
+
+\begin{proposition}\label{prop:mincount}
+The exact minimum of $\#\vertices(X_A)$ over $A\in\mathcal{A}_n$
+is
+\[
+ N_{\rm mat}(n)=
+ \begin{cases}
+ 2^n+4n\,2^{(n-1)/2}, &n\ \text{odd},\\
+ 2^n+2n(2^{n/2-1}+2^{n/2}), &n\ \text{even}.
+ \end{cases}
+\]
+In particular $N_{\rm mat}(n)/N_n\to1/5$ as $n\to\infty$.
+\end{proposition}
+\begin{proof}
+For every fractional off-diagonal pair $a_{ij},a_{ji}$, change
+it to either of the two opposite $0,1$ assignments. In
+\eqref{eq:count} this cannot increase any exponent: originally
+both entries contribute to it, and afterward only one does.
+Thus some minimizing tournament suffices.
+
+The integers $d_j$ sum to $n(n-1)/2$. For any integers
+$a<b-1$, replacing $(a,b)$ by $(a+1,b-1)$ strictly reduces
+$2^a+2^b$. Even if intermediate degree lists need not be
+tournament scores, this proves the lower estimate given by
+the balanced integer list. A regular tournament exists for odd
+$n$ by the cyclic orientation on residues modulo $n$ (orient
+$i\to j$ when $j-i$ is one of $1,\ldots,(n-1)/2$).
+For even $n$, remove one vertex from a regular tournament on
+$n+1$ vertices. Exactly half of the remaining vertices then
+have each of the two consecutive degrees. These constructions
+attain the balanced lower estimate. This proves the formula,
+and the limit follows by dividing by $5\cdot2^n-4$.
+\end{proof}
+
+\begin{proposition}\label{prop:vol}
+For every $A\in\mathcal{A}_n$,
+\begin{equation}\label{eq:vol}
+ \vol(X_A)=4^n\int_{\substack{p_i\ge0\\\sum_i p_i\le1}}
+              \prod_{i=1}^n(1-\sum_j a_{ij}p_j)\,dp.
+\end{equation}
+Replacing a consecutive transitive triple by a directed cycle
+in $A_T$ preserves this volume.
+\end{proposition}
+\begin{proof}
+The integral formula is Fubini applied to the $q$-boxes in
+\eqref{eq:XA}, using sign symmetry in $p$.
+
+For a consecutive triple in the order of Lemma \ref{lem:trans},
+write $x=(x_1,x_2,x_3)$ for its three $p$-coordinates and
+$t=x_1+x_2+x_3$. Fix the coordinates outside this triple, and
+then fix $t$. Every outside row factor depends only on these
+fixed quantities. The three internal factors take the form
+$b-(M x)_i$, $1\le i\le3$, with the common constant
+$b=1-\sum_{j\ \mathrm{before\ triple}}p_j$. The original
+and switched matrices are
+\[
+ T=\begin{pmatrix}
+ \frac12&0&0\\1&\frac12&0\\1&1&\frac12
+ \end{pmatrix},\qquad
+ C=\begin{pmatrix}
+ \frac12&1&0\\0&\frac12&1\\1&0&\frac12
+ \end{pmatrix}.
+\]
+For each $M=T,C$, integrate with coordinates $dx_1\,dx_2$
+and $x_3=t-x_1-x_2$ over the simplex $\Delta_t$.
+Direct expansion using
+\[
+ \int_{\Delta_t}x_1^{\alpha_1}x_2^{\alpha_2}x_3^{\alpha_3}\,
+ dx_1dx_2=\frac{\alpha_1!\alpha_2!\alpha_3!}
+ {(\alpha_1+\alpha_2+\alpha_3+2)!}\,
+ t^{\alpha_1+\alpha_2+\alpha_3+2}
+\]
+gives, with $e_r$ the degree-$r$ elementary symmetric polynomial,
+\[
+\begin{array}{c|cccc}
+ r&0&1&2&3\\ \hline
+ t^{-r-2}\int_{\Delta_t}e_r(Tx)&
+ \frac12&\frac34&\frac{11}{32}&\frac3{64}\\[2pt]
+ t^{-r-2}\int_{\Delta_t}e_r(Cx)&
+ \frac12&\frac34&\frac{11}{32}&\frac3{64}
+\end{array}
+\]
+for $t>0$. In detail, the coefficients are the sums over
+row sets $I$ of size $r$ and functions $j:I\to\{1,2,3\}$
+of the rational terms
+\[
+ \frac{\prod_{i\in I}m_{i,j(i)}
+       \prod_{\ell=1}^3 \#j^{-1}(\ell)!}{(r+2)!}.
+\]
+Consequently both integrals of the internal product equal
+\[
+ t^2\left(\frac12 b^3-\frac34 b^2t+
+ \frac{11}{32}bt^2-\frac3{64}t^3\right).
+\]
+The change of variables $(x_1,x_2,x_3)\mapsto(x_1,x_2,t)$
+has Jacobian one. Integrating over $t$ and the other coordinates
+therefore proves equality of the volumes.
+\end{proof}
+
+\begin{remark}
+Formula \eqref{eq:vol} is separately concave in each independent
+fractional entry $a_{ij}$, $i<j$, with $a_{ji}=1-a_{ij}$.
+Keeping other entries fixed, only two row factors vary and
+their product has quadratic coefficient $-p_i p_j\le0$.
+The remaining factors are nonnegative on the integration
+simplex. Thus a volume minimum in the matrix family is
+attained at a tournament. We do not determine the minimum
+over tournaments or the global minimum among all self-polar
+bodies.
+\end{remark}
+
+\begin{remark}
+For $n=3$, the cycle $C$ itself gives $32$ vertices and
+volume $77/30$, by integrating the preceding cubic expression
+with $b=1$, $0\le t\le1$, and multiplying by $4^3$.
+Its capacity is $7/3$. Under the inverse coordinate change
+$x_i=q_i-p_i/2$, $y_i=q_i+p_i/2$, every vertex has coordinates
+in $\{-1,0,1\}$. Indeed for $p=0$ all $q_i=\pm1$; for
+$p=\pm e_j$ the coordinate $q_j=\pm1/2$, and all other
+$q_i$ equal $0$ or $\pm1$. This is also a counterexample
+within the integer-coordinate class whose six-dimensional
+enumeration in \cite[Section 5.2]{B} was explicitly incomplete.
+\end{remark}
+
+\section{The two global rigidity assertions}
+The volume-minimizer statement requires an existence argument
+to exclude the possibility that no minimizer exists.
+
+\begin{lemma}\label{lem:attain}
+For every $n\ge1$, the infimum of $\vol(X)$ over
+symplectically self-polar bodies $X\subset\R^{2n}$ is attained.
+\end{lemma}
+\begin{proof}
+Put $d=2n$. By the symmetric form of John's ellipsoid theorem
+there is a centered ellipsoid $E$ with $E\subset X\subset\sqrt d E$.
+Taking symplectic polars and using $X^\omega=X$ gives
+$d^{-1/2}E^\omega\subset X\subset E^\omega$, whence
+\[
+ E\subset E^\omega\subset dE .
+\]
+By Williamson's theorem, a linear symplectomorphism sends
+$E$ to an ellipsoid with equal semiaxes $r_i$ in each
+conjugate coordinate plane. The polar semiaxes are $1/r_i$.
+The displayed inclusions imply $d^{-1/2}\le r_i\le1$, so
+the same map places $X$ between $d^{-1/2}B^{2n}$ and
+$\sqrt d B^{2n}$.
+
+Symplectic linear transformations preserve volume and
+self-polarity. A minimizing sequence can thus be chosen
+inside this uniformly bounded class with a common inner ball.
+Blaschke selection yields a Hausdorff-convergent subsequence;
+its limit contains the inner ball. Both volume and ordinary
+polarity are continuous on this class, and the symplectic
+polar is a fixed rotation of the ordinary polar. Hence the
+limit is self-polar and attains the infimum.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thm:counter}]
+For $n\ge3$, let $Y_n$ be obtained by the consecutive-triple
+switch in $X_{A_T}$. Lemma \ref{lem:trans},
+Proposition \ref{prop:vol} and Theorem \ref{thm:cap}
+give its volume and capacity; \eqref{eq:tcount} gives its
+strictly smaller vertex count. All matrix entries are rational.
+
+The nonempty set of possible vertex numbers among self-polar
+polytopes has a least element. As this element is below $N_n$,
+no vertex-number minimizer can be linearly symplectomorphic to
+$P^{\ltimes n}$. This disproves the second clause of Conjecture 4.6,
+as well as the vertex bound of Conjecture 4.5.
+
+Let $v_*$ be the attained global minimum of the volumes, as
+in Lemma \ref{lem:attain}. Since $P^{\ltimes n}$ is an admissible
+body, $v_*\le V_n$. If $v_*<V_n$, any minimizer already
+contradicts volume rigidity. If $v_*=V_n$, then $Y_n$ is
+itself a minimizer, and it cannot be linearly symplectomorphic
+to $P^{\ltimes n}$ because their vertex numbers differ.
+This disproves the first clause of Conjecture 4.6 in either
+case, without having to determine $v_*$.
+\end{proof}
+
+\section{Rational planar self-polar polygons}
+We next develop an approximation independent of the tournament
+construction. We start with a rational version of the familiar
+regular Radon polygons \cite{MS}.
+
+\begin{lemma}\label{lem:plane}
+There are unconditional, symplectically self-polar polygons
+$H_i$ in $\R^2$ with rational vertices, converging to the
+Euclidean unit disk $B^2$.
+\end{lemma}
+\begin{proof}
+For $k\ge1$, let $m=8k+2$ and let $H$ be a regular
+$m$-gon with its first vertex on the positive horizontal
+axis and circumradius $\rho=(\cos(\pi/m))^{-1/2}$.
+It is unconditional. Its ordinary polar has the same
+circumradius, with vertex directions shifted by $\pi/m$.
+This rotation is equivalent modulo $2\pi/m$ to rotation by
+$\pi/2$, since $m=4j+2$ with $j=2k$.
+Hence $H$ is symplectically self-polar. These $H$ tend to
+the disk as $k\to\infty$.
+
+For unconditional bodies one can work with the swapped
+dot product
+\[
+ B((a,b),(c,d))=ad+bc
+\]
+instead of the skew pairing, because reflection in either
+coordinate preserves the body. Denote the first-quadrant
+vertices, in increasing angular order, by
+\[
+ v_i=\rho(\cos(2\pi i/m),\sin(2\pi i/m)),
+ \qquad 0\le i\le2k.
+\]
+The last vertex is above the diagonal and below the
+vertical axis. For all nonnegative-quadrant vertex pairs,
+$B(v_i,v_j)\le1$, with equality precisely when $i+j=2k$
+or $i+j=2k+1$ (within the allowed indices). This follows
+from $\rho^2\sin(2\pi(i+j)/m)$ and the choice of $\rho$.
+In particular the supporting line of the edge
+$[v_i,v_{i+1}]$ is $B(\,\cdot\,,v_{2k-i})=1$
+for $0\le i<2k$, and the upper horizontal edge is dual
+to $v_0$.
+
+Choose rational $v'_0=(a,0)$, $a>0$, and
+$v'_1,\ldots,v'_{k-1}$ close to the corresponding vertices.
+Choose $v'_k$ rational close to $v_k$ on $2xy=1$, which
+is possible by taking positive rational $x$ and $y=1/(2x)$.
+For $i=0,\ldots,k-1$ define $v'_{2k-i}$ by
+\[
+ B(v'_i,v'_{2k-i})=1,\qquad
+ B(v'_{i+1},v'_{2k-i})=1 .
+\]
+The coefficient matrix of this linear system remains invertible
+by continuity, since successive regular vertices are linearly
+independent. Its solution is rational and close to $v_{2k-i}$.
+
+Let $H'$ be the convex hull of the coordinate-sign reflections
+of these $2k+1$ vertices. For sufficiently small perturbations,
+all the first-quadrant coordinates are positive except the
+zero coordinate of $v'_0$, all vertices remain extreme, and
+their boundary order and the reflected upper edge persist:
+these are strict conditions at the regular polygon, on a
+fixed finite set of points. In particular $H'$ contains
+the origin in its interior. The linear systems, their
+symmetric reversals under $B$, and $B(v'_k,v'_k)=1$
+preserve every previously tight vertex-pair constraint.
+All other first-quadrant constraints remain strictly below
+one. By unconditionality this shows that $H'$ is contained
+in its swapped polar.
+
+Conversely, every boundary edge in the first quadrant is
+supported by $B(\,\cdot\,,v'_{2k-i})=1$ for the appropriate
+$i$, or is the horizontal edge supported by
+$B(\,\cdot\,,v'_0)=1$ (since $(v'_{2k})_2=1/a$).
+Reflections give every remaining edge, with its dual vertex
+also in $H'$. The intersection of these half-spaces equals
+$H'$, proving equality with its swapped polar. Unconditionality
+then implies symplectic self-polarity. The perturbations can be
+chosen arbitrarily small for each $k$; taking them to zero
+along the sequence proves the lemma.
+\end{proof}
+
+\section{A polyhedral lift and rational reduction}
+Let $W=\R^{2n}$ with its original form $\omega$. Here the
+lifted ambient space is $W_q\oplus W_p$, with the canonical
+form
+\[
+ \Omega((q,p),(u,v))=q\cdot v-p\cdot u
+\]
+using the ordinary Euclidean scalar product of the
+$2n$-dimensional space $W$. For a centrally symmetric
+full-dimensional polytope $P\subset W$ containing zero in
+its interior, and an unconditional self-polar planar polygon
+$H$, set
+\begin{equation}\label{eq:lift}
+ Z(P,H)=\{(q,p):(\|q\|_P,\|p\|_{P^\circ})\in H\},
+\end{equation}
+where $\|\cdot\|_K$ denotes the norm with unit ball $K$.
+
+\begin{lemma}\label{lem:lift}
+The set $Z(P,H)$ is a full-dimensional centrally symmetric
+convex polytope with $Z(P,H)^\Omega=Z(P,H)$. If $P,H$
+are rational, so is $Z(P,H)$.
+\end{lemma}
+\begin{proof}
+Unconditionality makes $H$ downward closed in its positive
+quadrant: a nonnegative coordinate may be decreased
+while remaining in $H$. Its inequalities there have the
+form $\alpha s+\beta t\le1$, with $\alpha,\beta\ge0$,
+by taking absolute values of the normalized facet normals.
+Both norms in \eqref{eq:lift} are finite maxima of linear
+functionals, so the resulting inequalities are finite
+intersections of linear half-spaces. The lift is compact,
+and contains a neighborhood of zero. For rational $P,H$
+all these half-spaces can be chosen rational, because
+ordinary polarity preserves rational polytopes with interior
+origin. Central symmetry is immediate from the two norms.
+
+For any fixed $(u,v)$ and positive quadrant $(s,t)\in H$,
+the maximum of $q\cdot v-p\cdot u$ over
+$q\in sP$ and $p\in tP^\circ$ equals
+$s\|v\|_{P^\circ}+t\|u\|_P$. The union of these products
+over $(s,t)$ is $Z(P,H)$ by downward closure. Thus
+\[
+ \sup_{(q,p)\in Z(P,H)}\Omega((q,p),(u,v))
+ = h_H(\|v\|_{P^\circ},\|u\|_P),
+\]
+where $h_H$ is the ordinary support function. By self-polarity
+and unconditionality of $H$, its ordinary polar is the
+coordinate swap of $H$. Membership of $(u,v)$ in the
+symplectic polar of the lift is therefore equivalent to
+$(\|u\|_P,\|v\|_{P^\circ})\in H$, as asserted.
+\end{proof}
+
+We recall why linear symplectic reduction commutes with polarity.
+For an isotropic linear subspace $L$ of a symplectic vector
+space $(U,\Omega)$ write
+\[
+ R_L(B)=(B\cap L^{\perp_\Omega})/L
+ \quad\text{in } L^{\perp_\Omega}/L .
+\]
+The quotient symplectic form is induced by $\Omega$.
+The identity $R_L(B^\Omega)=R_L(B)^\omega$ is due to
+Berezovik--Karasev \cite[Lemma 4.1]{BK}; see also
+\cite[Lemma 2.1]{BC}. For completeness, one inclusion follows
+immediately from the pairing. For the reverse, a point of
+$R_L(B)^\omega$ defines a linear functional on $L^{\perp_\Omega}$
+via this pairing, vanishing on $L$ and dominated by the
+gauge of $B$. Hahn--Banach extends it to $U$ with the same
+domination. Nondegeneracy of $\Omega$ gives its unique
+representation as $\Omega(\,\cdot\,,b)$. Vanishing on $L$
+means $b\in L^{\perp_\Omega}$ and domination means
+$b\in B^\Omega$. Its quotient class is the prescribed
+point, proving equality. In particular reduction takes
+self-polar bodies to self-polar bodies.
+
+\begin{proof}[Proof of Theorem \ref{thm:density}]
+Use coordinates $(q,v)$ on the lift, with $p=Jv$ and the
+original matrix $J$ of $\omega$. Then
+\[
+ \Omega((q,v),(q',v'))=\omega(q,v')+\omega(v,q').
+\]
+The diagonal subspace
+$D=\{(x,x/2):x\in W\}$ and the antidiagonal subspace
+$D^-=\{(y,-y/2):y\in W\}$ are $\Omega$-orthogonal; their
+induced forms under the displayed identifications are
+$\omega$ and $-\omega$, respectively.
+
+Choose a fixed rational Lagrangian subspace
+$L_0\subset W$, for example the original position-coordinate
+subspace. Put $L=\{(y,-y/2):y\in L_0\}\subset D^-$.
+Then $L$ is isotropic and its $\Omega$-orthogonal space is
+$D\oplus L$. The quotient is identified symplectically with
+$W$ by the rational linear map
+\[
+ (q,v)=(x+y,(x-y)/2)\longmapsto x,\qquad y\in L_0 .
+\]
+In particular sections by this subspace and this quotient
+preserve rational polyhedrality in the chosen standard
+coordinates.
+
+Choose centrally symmetric rational polytopes $P_i$
+converging multiplicatively to $\sqrt 2 X$. Such polytopes
+are obtained, for example, by taking convex hulls of rational
+points close to finite symmetric nets of $\sqrt2 X$.
+Choose rational polygons $H_i$ as in Lemma \ref{lem:plane}.
+The limit lift is
+\[
+ Z_0=\{(q,v):\|q\|_X^2/2+2\|v\|_X^2\le1\},
+\]
+since $X^\circ=JX$ and $(\sqrt2 X)^\circ=JX/\sqrt2$.
+On $D\oplus L$ this condition becomes
+\[
+ \frac{\|x+y\|_X^2+\|x-y\|_X^2}{2}\le1,\qquad y\in L_0 .
+\]
+The triangle inequality followed by the quadratic-mean
+inequality implies $\|x\|_X\le1$. Conversely every
+$x\in X$ satisfies the condition with $y=0$.
+Thus $R_L(Z_0)=X$ exactly.
+
+Finally, take numbers $\eta_i,\varepsilon_i\to0$ such that
+\[
+\begin{split}
+ (1-\eta_i)\sqrt2X&\subset P_i\subset (1+\eta_i)\sqrt2X,\\
+ (1-\varepsilon_i)B^2&\subset H_i\subset(1+\varepsilon_i)B^2 .
+\end{split}
+\]
+Polarity reverses the first inclusions and reciprocates
+the dilations. For both components of the gauge pair in
+\eqref{eq:lift}, the ratio to the corresponding limit gauge
+therefore lies between positive numbers $l_i,u_i\to1$
+whenever the component is nonzero (and both vanish otherwise).
+Hence the Euclidean length of this gauge pair lies between
+$l_i$ and $u_i$ times the limit gauge-pair length. The disk
+inclusions give
+\[
+ \frac{1-\varepsilon_i}{u_i} Z_0
+ \subset Z(P_i,H_i)
+ \subset \frac{1+\varepsilon_i}{l_i}Z_0 ,
+\]
+where the middle body is expressed in $(q,v)$ coordinates.
+Sections and the quotient preserve these inclusions.
+Set $X_i=R_L(Z(P_i,H_i))$. Each $X_i$ is rational and
+self-polar by Lemma \ref{lem:lift} and the reduction identity.
+Enlarging the errors to a decreasing sequence tending to
+zero gives the desired inclusions.
+\end{proof}
+
+\begin{corollary}
+On the class of self-polar bodies in each fixed even
+dimension, the infimum and the supremum of volume or
+any normalized symplectic capacity coincide with the
+corresponding infimum and supremum restricted to rational
+self-polar polytopes.
+\end{corollary}
+\begin{proof}
+Apply Theorem \ref{thm:density} and the monotonicity and
+homogeneity of the invariants. In dimension $2n$ volume
+is homogeneous of degree $2n$, and a symplectic capacity
+is homogeneous of degree two under dilations.
+\end{proof}
+
+The corollary also applies to continuous combinations of these
+invariants wherever defined. By the equivalence established
+in \cite{BK}, the self-polar volume formulation associated
+with symmetric Mahler's inequality can therefore be tested
+on rational self-polar polytopes. This is an approximation
+statement, not a proof of a numerical volume inequality.
+
+\section*{AI use declaration}
+AI systems were used substantively in the development and
+verification of both constructions: in exploring matrix and
+tournament examples, deriving and checking the vertex count
+and exact simplex integrals, checking the capacity and
+symplectic-normalization arguments, constructing the rational
+planar perturbation and polyhedral lift, reviewing the
+literature and proof dependencies, and drafting and editing
+the manuscript. The proofs are presented in full; their
+validity does not depend on an AI assertion or on approximate
+computation. This preprint has not undergone independent
+human peer review or formal proof-assistant verification.
+
+\begin{thebibliography}{99}
+\bibitem{AK}
+A. Akopyan and R. Karasev,
+\emph{Estimating symplectic capacities from lengths of closed
+curves on the unit spheres}, arXiv:1801.00242 (2018).
+
+\bibitem{B}
+M. Berezovik, \emph{Symplectically self-polar polytopes of
+minimal capacity}, Ann. Math. Qu\'ebec \textbf{49} (2025),
+335--353. DOI: \href{https://doi.org/10.1007/s40316-025-00251-0}
+{10.1007/s40316-025-00251-0}.
+
+\bibitem{BC}
+M. Berezovik, \emph{Contractibility of Space of Symplectically
+Self-polar Convex Bodies}, arXiv:2608.13280v1 (2026).
+
+\bibitem{BB}
+M. Berezovik and M. Bialy, \emph{Outer billiards of
+symplectically self-polar convex bodies}, Math. Ann. (2026).
+DOI: \href{https://doi.org/10.1007/s00208-026-03400-0}
+{10.1007/s00208-026-03400-0}.
+
+\bibitem{BK}
+M. Berezovik and R. Karasev, \emph{Symplectic polarity and
+Mahler's conjecture}, Israel J. Math. \textbf{273} (2026),
+883--900. DOI:
+\href{https://doi.org/10.1007/s11856-025-2852-9}
+{10.1007/s11856-025-2852-9}; arXiv:2211.14630v3.
+
+\bibitem{HK}
+P. Haim-Kislev, \emph{On the symplectic size of convex polytopes},
+Geom. Funct. Anal. \textbf{29} (2019), 440--463.
+DOI: \href{https://doi.org/10.1007/s00039-019-00486-4}
+{10.1007/s00039-019-00486-4}.
+
+\bibitem{MS}
+H. Martini and K. J. Swanepoel, \emph{Antinorms and Radon curves},
+Aequationes Math. \textbf{72} (2006), 110--138.
+DOI: \href{https://doi.org/10.1007/s00010-006-2825-y}
+{10.1007/s00010-006-2825-y}.
+\end{thebibliography}
+\end{document}

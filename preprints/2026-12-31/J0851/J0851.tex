@@ -1,0 +1,424 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[letterpaper,margin=1.18in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\mix}{t_{\mathrm{mix}}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\title[Weighted diameter bounds for Markov chains]{Weighted diameter bounds from commuting permutations of Markov chains}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J10, 05C81, 60B15}
+\keywords{Mixing time, weighted diameter, commuting permutations, total variation, Cayley graph}
+\begin{document}
+\begin{abstract}
+We give an elementary bound for finite Markov chains having permutations
+that commute with the transition matrix and admit a positive uniform
+one-step minorization. If a permutation $g$ has minorization parameter
+$a_g$ against $(I+T_g)/2$, the total variation distance between the laws
+started at $x$ and $gx$ is at most $[a_g(t+1)]^{-1/2}$. By assigning
+length $a_g^{-1/2}$ to the corresponding edges, we obtain a mixing time
+bound in terms of the weighted diameter. The result does not require
+reversibility or non-negative Ollivier curvature, and need not depend
+on the smallest nonzero transition probability. For a regular graph
+whose every edge is realized by a globally admissible automorphism,
+the lazy walk satisfies a bound of $16dD^2$ at tolerance $1/4$.
+The latter order of magnitude is already known from the broader
+non-negative curvature theorem of M\"unch and Salez; our focus is the
+explicit commuting decomposition and its weighted variant.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+For simple random walk on a finite connected vertex-transitive graph
+of degree $d$ and diameter $D$, a diameter-squared upper bound
+of order $dD^2$ for the relaxation time is classical.
+Question~8 on p.~361 of Levin and Peres's second edition of
+\emph{Markov Chains and Mixing Times} \cite{LPW}, with contributions by
+Wilmer, asks for a bound of that order for the mixing time of the
+lazy walk. Earlier geometric bounds include the moderate-growth
+theory of Diaconis and Saloff-Coste \cite{DSC} and Hough's bound
+\cite[Theorem~1.4]{Hough} for walks with relatively small symmetric
+generating sets on prime cyclic groups.
+
+There is already a more general result directly relevant to this
+question. M\"unch and Salez \cite[Theorem~4]{MS} prove that a finite
+irreducible lazy Markov chain with non-negative Ollivier curvature
+satisfies
+\begin{equation}\label{eq:old}
+ \|P^t(x,\cdot)-P^t(y,\cdot)\|_{\TV}
+ \leq \operatorname{dist}(x,y)
+       \sqrt{\frac{10}{(t+1)P_{\min}}},
+\end{equation}
+where $\operatorname{dist}$ is the directed distance in the support
+of $P$ and $P_{\min}$ is its smallest positive entry.
+Their Corollary~1 gives $\mix(1/4)\leq160D^2/P_{\min}$.
+In their Example~1, conjugacy-invariant support suffices for
+non-negative curvature of a group walk, even without
+conjugacy-invariant probabilities. In particular the order
+$dD^2$ is already known for lazy simple walks on Cayley graphs
+with conjugacy-invariant generating sets. We make no claim
+to first establish that order, or to answer Question~8 for
+all transitive graphs.
+
+Here we exploit an additional algebraic structure: a small part
+of the transition kernel consisting of a hold and a permutation
+commutes with the full kernel. This makes an exact mixture
+decomposition possible. The scalar smoothing ingredient is classical:
+uniform-component extraction for sums of independent integer-valued
+variables, for example, occurs in P\'osfai's work on Mineka's inequality
+\cite{Posfai}. Here the extraction is at the operator level.
+An edge-dependent path bound follows;
+it can be applied even if only some transitions arise from
+permutations of this kind. Two examples distinguish the weighted
+bound from~\eqref{eq:old}: the first avoids the loss due to
+an arbitrarily rare transition, and the second has strictly
+negative curvature along an edge in the usual support distance.
+
+\section{The weighted estimate}
+Let $X$ be a nonempty finite set and let $P$ be an irreducible
+stochastic matrix on $X$, with stationary law $\pi$.
+Probability measures are row vectors; for a permutation $g$ of
+$X$, write $T_g(x,y)=\mathbf 1_{\{y=gx\}}$.
+Our convention is
+\[
+ \|\nu-\nu'\|_{\TV}=\tfrac12\sum_{z\in X}|\nu(z)-\nu'(z)|.
+\]
+For $0<\varepsilon<1$ set
+\[
+ \mix(\varepsilon)=\min\{t\in\mathbb Z_{\geq0}:
+          \max_x\|P^t(x,\cdot)-\pi\|_{\TV}\leq\varepsilon\}.
+\]
+We use $\mix(\varepsilon)=\infty$ if this set is empty.
+
+Let $\mathcal F$ be a family of permutations such that for each
+$g\in\mathcal F$ there is a number $0<a_g<1$ with
+\begin{equation}\label{eq:admissible}
+ T_gP=PT_g,\qquad
+ P\geq a_g R_g\quad\text{entrywise},\qquad
+ R_g=\tfrac12(I+T_g).
+\end{equation}
+Put an undirected edge of length $a_g^{-1/2}$ between $x$ and
+$gx$ whenever $gx\ne x$. Parallel edges are allowed and loops
+are omitted. Assume the resulting graph is connected, with
+weighted shortest-path metric $d_a$. Write
+\[
+ D_a=\max_{x,y}d_a(x,y),\qquad
+ M_a=\max_x\sum_y\pi(y)d_a(x,y).
+\]
+If $X$ is a singleton, both are zero. The same construction
+could instead use directed $g$-steps only, but allowing traversal
+backwards can improve the bound.
+
+\begin{theorem}\label{thm:main}
+Under \eqref{eq:admissible}, for every integer $t\geq0$ and
+every $x\in X$,
+\begin{equation}\label{eq:local}
+ \|P^t(x,\cdot)-P^t(gx,\cdot)\|_{\TV}
+ \leq
+ \min\left\{1,\sqrt{\frac{1-(1-a_g)^{t+1}}{a_g(t+1)}}\right\}
+ \qquad(g\in\mathcal F).
+\end{equation}
+Consequently,
+\begin{align}
+ \|P^t(x,\cdot)-P^t(y,\cdot)\|_{\TV}
+ &\leq \min\left\{1,\frac{d_a(x,y)}{\sqrt{t+1}}\right\},\label{eq:pair}\\
+ \max_x\|P^t(x,\cdot)-\pi\|_{\TV}
+ &\leq \min\left\{1,\frac{M_a}{\sqrt{t+1}}\right\}.\label{eq:stationary}
+\end{align}
+In particular,
+\[
+ \mix(\varepsilon)\leq
+ \max\{0,\lceil M_a^2/\varepsilon^2\rceil-1\}
+ \leq \max\{0,\lceil D_a^2/\varepsilon^2\rceil-1\}.
+\]
+\end{theorem}
+
+No mutual commutativity of the permutations is required; each
+commutes only with $P$. Likewise, we impose no condition that
+$P(x,x)\geq1/2$. The minorization does imply a positive holding
+probability, and~\eqref{eq:stationary} directly gives convergence.
+
+\begin{lemma}\label{lem:bin}
+If $B_k$ has the binomial distribution with parameters
+$k$ and $1/2$, then
+\[
+ \|\mathcal L(B_k)-\mathcal L(B_k+1)\|_{\TV}
+ =b_k:=2^{-k}\binom{k}{\lfloor k/2\rfloor}
+ \leq(k+1)^{-1/2}\qquad(k\geq0).
+\]
+\end{lemma}
+\begin{proof}
+Extend the binomial masses by zero outside their support.
+Unimodality shows that the sum of absolute differences of
+consecutive masses is twice their maximum, by telescoping
+on either side of a mode. For even $k=2m$ one has
+\[
+ b_{2m+2}=b_{2m}\frac{2m+1}{2m+2}.
+\]
+Since $b_0=1$ and $(2m+1)(2m+3)\leq(2m+2)^2$,
+induction gives $b_{2m}\leq(2m+1)^{-1/2}$.
+For the odd indices,
+$b_{2m+1}=b_{2m}(2m+1)/(2m+2)\leq(2m+2)^{-1/2}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Fix $g$ and abbreviate $a=a_g$, $R=R_g$.
+The matrix
+\[
+ K=\frac{P-aR}{1-a}
+\]
+is stochastic by the entrywise inequality and row sums.
+It commutes with $R$, because $P$ does.
+The ordinary binomial identity is therefore applicable:
+\begin{equation}\label{eq:split}
+ P^t=\sum_{k=0}^t\binom tk a^k(1-a)^{t-k}R^kK^{t-k}.
+\end{equation}
+The law $R^k(x,\cdot)$ is the pushforward of $B_k$ by
+$j\mapsto g^jx$. From $gx$, the corresponding law is the
+pushforward of $B_k+1$ by exactly the same map. This holds
+for all permutation cycles, including fixed points.
+Pushforward by a map, and then application of any stochastic
+kernel, contract total variation. Lemma~\ref{lem:bin} and
+the mixture \eqref{eq:split} thus give
+\begin{equation}\label{eq:exact}
+ \|P^t(x,\cdot)-P^t(gx,\cdot)\|_{\TV}
+ \leq \E[b_N],\qquad N\sim\operatorname{Bin}(t,a).
+\end{equation}
+This finite binomial expression is itself an explicit bound.
+By Cauchy--Schwarz and Lemma~\ref{lem:bin},
+\[
+ \E[b_N]\leq\E[(N+1)^{-1/2}]
+ \leq\big(\E[(N+1)^{-1}]\big)^{1/2}.
+\]
+Integrating the binomial generating function gives the identity
+\[
+ \E[(N+1)^{-1}]
+ =\int_0^1(1-a+as)^t\,ds
+ =\frac{1-(1-a)^{t+1}}{a(t+1)}.
+\]
+The distance also never exceeds $1$, proving~\eqref{eq:local}.
+
+Each edge contributes at most its length divided by
+$\sqrt{t+1}$ to the total variation distance between the
+two corresponding rows of $P^t$. This estimate is valid in
+either orientation by symmetry of total variation. Summing
+along a shortest weighted path proves~\eqref{eq:pair}. Finally
+stationarity gives $\pi=\sum_y\pi(y)P^t(y,\cdot)$; hence mixture
+convexity and~\eqref{eq:pair} give~\eqref{eq:stationary}.
+The claimed integer mixing time estimate follows immediately.
+\end{proof}
+
+The proof applies also to $P^r$ for any $r\geq1$ if the
+hypotheses of Theorem~\ref{thm:main} hold for that kernel.
+With its corresponding metric $d_a$, this gives
+\[
+ t_{\mathrm{mix},P}(\varepsilon)\leq
+ r\,\max\{0,\lceil D_a^2/\varepsilon^2\rceil-1\}.
+\]
+It does not, however, supply effective minorization parameters
+for powers of an arbitrary transitive walk.
+
+\section{Graph and group consequences}
+
+\begin{corollary}\label{cor:graph}
+Let $G$ be a finite connected simple $d$-regular undirected
+graph with diameter $D$, and $P$ its $1/2$-lazy simple
+random walk. Suppose every adjacent pair $x,y$ has an
+automorphism $g$ with $gx=y$ such that for every $z$,
+either $gz=z$ or $gz$ is adjacent to $z$. If $d\geq2$, then
+\[
+ \begin{gathered}
+ \|P^t(x,\cdot)-P^t(y,\cdot)\|_{\TV}
+ \leq\min\{1,\sqrt{d/(t+1)}\}\quad(x\sim y),\\
+ \mix(1/4)\leq16dD^2-1.
+ \end{gathered}
+\]
+\end{corollary}
+\begin{proof}
+The graph automorphism commutes with $P$. At any moved vertex,
+$P(z,gz)=1/(2d)$ and $P(z,z)=1/2$.
+At a fixed vertex, $R_g(z,z)=1$ and $P(z,z)=1/2\geq1/d$.
+Thus \eqref{eq:admissible} holds with $a_g=1/d$.
+Each edge of $G$ is in the weighted graph and every edge of
+the weighted graph is in $G$, with length $\sqrt d$.
+So $D_a=\sqrt d\,D$, and Theorem~\ref{thm:main} applies.
+\end{proof}
+If $d=1$, the connected graph is a single edge and its lazy
+walk is uniform after one step; for a singleton the mixing time
+is zero. The graph has non-negative Ollivier curvature: for adjacent $x,y$,
+take an admissible $g$ with $gx=y$ and couple $Z\sim P(x,\cdot)$
+with $gZ\sim P(y,\cdot)$, which has distance at most one.
+For $d\geq2$, the bound compares with the constant
+$320$ in the estimate $\mix(1/4)\leq320dD^2$ obtained by
+substituting $P_{\min}=1/(2d)$ in \cite[Corollary~1]{MS}.
+We do not claim that either constant is optimal.
+
+For a finite group $H$ and an inverse-closed generating set
+$S\subset H\setminus\{e\}$ with $hSh^{-1}=S$ for every $h\in H$,
+the Cayley graph with edges $x\sim xs$ satisfies the
+hypothesis: right multiplication by $s$ is globally admissible
+and is an automorphism because $s^{-1}Ss=S$.
+In particular, all finite Abelian Cayley graphs are covered.
+Here conjugacy-invariance of $S$, rather than the alternative
+graph-theoretic use of the term normal Cayley graph, is what is meant.
+
+More generally let $H$ act transitively on a finite set $X$.
+Suppose $\alpha$ is a conjugacy-invariant probability
+distribution on $H$ whose support generates $H$, and consider
+the transition matrix
+\begin{equation}\label{eq:schreier}
+ P(x,y)=\tfrac12\mathbf1_{\{x=y\}}
+     +\tfrac12\sum_{s\in H:\,sx=y}\alpha(s).
+\end{equation}
+For each $h\in H$, $T_hP=PT_h$ by conjugating the
+increments. For every nonidentity $s$ with $\alpha(s)>0$,
+\eqref{eq:admissible} holds with $a_s=\alpha(s)$
+if $\alpha(s)<1$. If $\alpha(s)=1$ one can take any
+$a_s<1$ and pass to the limit in \eqref{eq:local}.
+At fixed points of $s$, the diagonal receives both the
+explicit hold and its increment mass, so it is at least
+$\alpha(s)$. The resulting path metric weights the
+Schreier steps by $\alpha(s)^{-1/2}$, permitting loops,
+stabilizers and multiplicities. These walks may be directed.
+Their order-of-magnitude unweighted bound is also covered by
+\cite{MS}, since the group action preserves the support
+distance and supplies the distance-preserving increment
+coupling.
+
+The use of selected commuting permutations can also be
+valuable for non-normal walks. For an arbitrary right-increment
+walk on $H$ with increment law $\mu$, left multiplication
+$L_h$ commutes with $P$. If $\mu(e)>0$ and
+\[
+ m_h=\min_{z\in H}\mu(z^{-1}hz)>0
+ \quad (h\ne e),
+\]
+then one may use $a_h=2\min\{\mu(e),m_h\}$, provided
+$a_h<1$ (or take smaller $a_h$). This is because
+$P(x,hx)=\mu(x^{-1}hx)$ and $P(x,x)=\mu(e)$.
+A subset of such $h$ which generates $H$ suffices for the
+weighted bound. There is no requirement that the full
+support of $\mu$ be conjugacy-invariant.
+
+\section{Two comparisons}
+
+\begin{example}[Rare transitions need not enter the bound]
+Let $X=\mathbb Z/m\mathbb Z$, $m\geq5$, and use the
+increment distribution
+\[
+ \mu(0)=\tfrac12,\qquad
+ \mu(\pm1)=\tfrac14-\tfrac{\eta}{2},\qquad
+ \mu(\pm2)=\tfrac{\eta}{2},
+ \qquad 0<\eta<\tfrac14 .
+\]
+The translations by $\pm1$ suffice in Theorem~\ref{thm:main},
+with $a_{\pm1}=1/2-\eta>1/4$.
+Therefore $D_a\leq 2\lfloor m/2\rfloor$ and
+$\mix(1/4)\leq 16m^2$ uniformly in $\eta$.
+In contrast, the bound \eqref{eq:old} and its diameter
+corollary use $P_{\min}=\eta/2$ and a support diameter
+of order $m$, hence lose a factor of order $1/\eta$.
+This is a comparison of the estimates, not a claim that
+the chain's mixing was previously unknown.
+\end{example}
+
+\begin{example}[A lazy walk with negative curvature]\label{ex:negative}
+Let $H=S_4$, with permutation composition from right to left.
+Put $u=(123)$, $s=(34)$, and give positive mass to the
+identity, all six transpositions, and $u,u^{-1}$.
+Specifically, set
+\[
+ \mu(e)=\tfrac12,\qquad \mu(s)=\tfrac12-\delta,\qquad
+ \mu(h)=\tfrac{\delta}{7}
+\]
+for the seven remaining supported increments, and zero
+elsewhere, with $0<\delta<1/8$.
+The chain is irreducible, lazy and reversible, since the
+increment law is symmetric. The preceding left-translation
+construction applies to all transpositions, with
+$a_h=2\delta/7$. They generate $S_4$; indeed any permutation
+is a product of at most three transpositions, so
+$D_a\leq3\sqrt{7/(2\delta)}$.
+
+We check negative Ollivier curvature for the ordinary support
+metric $d$ of this right-increment walk. Clearly $d(e,u)=1$.
+For every coupling $(A,B)$ of the laws from $e$ and $u$,
+\[
+ \Prob(A\in\{e,s\})=1-\delta,\qquad
+ \Prob(B\in\{u,us\})=1-\delta.
+\]
+On their intersection the distance is at least $1$, since
+the two sets are disjoint. Moreover, the increments from
+$s$ to $u$ and from $s$ to $us$ are $s^{-1}u$ and
+$s^{-1}us$. The first is a four-cycle; the second is the
+three-cycle $(124)$, not $u$ or $u^{-1}$. Neither belongs
+to the support, so both distances are at least $2$.
+It follows that
+\begin{align*}
+ \E[d(A,B)]
+ &\geq\Prob(A\in\{e,s\},B\in\{u,us\})\\
+ &\quad+\Prob(A=s,B\in\{u,us\})\\
+ &\geq (1-2\delta)+(1/2-2\delta)>1.
+\end{align*}
+Thus the Wasserstein distance of these one-step laws
+strictly exceeds $d(e,u)$; the curvature is strictly
+negative on $(e,u)$. The support-distance hypothesis
+in \cite[Theorem~4]{MS} fails, yet our bound still applies.
+\end{example}
+
+These examples illustrate two different consequences of
+the commuting decomposition: selected minorization
+parameters replace a global minimum, and curvature of
+the entire support is unnecessary. The hypotheses remain
+strong. In a general Cayley graph, one orientation of
+translations preserves the kernel but need not move every
+vertex by an allowed step. In an arbitrary vertex-transitive
+graph one likewise cannot infer the uniform entrywise
+minorization merely from transitivity. We do not extend the
+conclusion to those cases.
+
+\newpage
+\section*{AI use declaration}
+This work was developed with substantial assistance from
+OpenAI language models, including construction and checking
+of the commuting-kernel argument, literature searches,
+refinement of the explicit constants and examples, and
+manuscript drafting and revision. The disclosure applies to
+the mathematical content, not merely its presentation.
+The author takes responsibility for the submitted content.
+No formal proof-assistant verification or external
+peer review is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{DSC}
+P. Diaconis and L. Saloff-Coste, \emph{Moderate growth and random walk
+on finite groups}, Geom. Funct. Anal. \textbf{4} (1994), 1--36.
+
+\bibitem{Hough}
+R. Hough, \emph{Mixing and cut-off in cycle walks},
+Electron. J. Probab. \textbf{22} (2017), paper no.~90, 1--49,
+\href{https://doi.org/10.1214/17-EJP108}{doi:10.1214/17-EJP108}.
+
+\bibitem{LPW}
+D. A. Levin and Y. Peres, \emph{Markov Chains and Mixing Times},
+2nd ed., with contributions by E. L. Wilmer,
+American Mathematical Society, Providence, RI, 2017.
+
+\bibitem{MS}
+F. M\"unch and J. Salez,
+\emph{Mixing time and expansion of non-negatively curved Markov chains},
+J. \'Ec. polytech. Math. \textbf{10} (2023), 575--590,
+\href{https://doi.org/10.5802/jep.226}{doi:10.5802/jep.226}.
+\bibitem{Posfai}
+A. P\'osfai, \emph{An extension of Mineka's coupling inequality},
+Electron. Commun. Probab. \textbf{14} (2009), 464--473.
+\end{thebibliography}
+\end{document}

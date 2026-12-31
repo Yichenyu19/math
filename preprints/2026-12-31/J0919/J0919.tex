@@ -1,0 +1,324 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\B}{\mathbb B}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ran}{\operatorname{ran}}
+\title[Equichordal sections of fixed volume]{Rigidity of equichordal sections of fixed-volume cuts}
+\author{Zhen Wang}
+\address{\parbox[t]{0.9\textwidth}{School of Mathematics\\ China University of Mining and Technology\\ Xuzhou, China}}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{52A20, 52A38, 53C45}
+\keywords{Equichordal section, floating body, section centroid, quantile envelope, convex body}
+\begin{document}
+\raggedbottom
+\begin{abstract}
+Let \(K\subset\R^d\), \(d\ge3\), be a convex body, and fix a volume \(\delta\) strictly between zero and the volume of \(K\). Suppose that every cutting hyperplane which cuts off volume \(\delta\) meets \(K\) in a \((d+1)\)-equichordal section about its centroid. We prove that \(K\) is a Euclidean ball, answering negatively a question of Ryabogin. No smoothness, symmetry or existence of a convex body supported by all the cutting hyperplanes is required. The section-wise equichordal constants need not be assumed equal: they become equal by differentiation of the cap centroid. The argument treats indefinite and singular derivatives of the (possibly nonconvex) quantile envelope and includes the half-volume case. With a common equichordal constant, the same rigidity holds for every real exponent \(p>1\). This is a sectionwise chord-power rigidity theorem, not a statement about ordinary floating equilibrium alone.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let \(K\) be a convex body, that is, a compact convex set with nonempty interior, in \(\R^d\), \(d\ge3\). Fix \(0<\delta<|K|\), where \(|K|\) denotes \(d\)-dimensional Lebesgue measure. For each unit vector \(n\in\Sph^{d-1}\), let
+\begin{equation}\label{eq:H}
+ H(n)=\{y:\ip n y=t(n)\},\qquad
+ |\{y\in K:\ip n y\le t(n)\}|=\delta .
+\end{equation}
+Write \(C(n)=K\cap H(n)\) and let \(x(n)\) be its centroid with respect to \((d-1)\)-dimensional volume. For any \(v\in \Sph^{d-1}\cap n^\perp\), set
+\[
+ A(n,v)=\max\{a\ge0:x(n)+av\in K\},\qquad
+ B(n,v)=A(n,-v).
+\]
+The section is \(p\)-equichordal about \(x(n)\) if \(A(n,v)^p+B(n,v)^p\) is independent of \(v\).
+
+In his work on floating bodies, Ryabogin \cite[Problem 1, p.\ 3 of the author's preprint]{RyFloat} asked whether a nonball convex body can have \((d+1)\)-equichordal sections about their centroids for every cut of some fixed non-half volume \(\delta\). His Corollary 1 explains the relevance of this pointwise condition to moments of inertia of the cutting sections. The same paper records the prior rigidity in the rotationally symmetric case, referring to his work on equichordal pairs \cite{RyPair}. The general ordinary floating-equilibrium question is different: it concerns averaged second moments, and nonspherical half-density examples were constructed by Ryabogin \cite{RyCounter}. For related results about the symmetric half-volume problem and isotropy of sections see Florentin, Sch\"utt, Werner and Zhang \cite{FSWZ}. 
+
+We prove the following.
+\begin{theorem}\label{thm:main}
+Let \(d\ge3\), \(K\subset\R^d\) be a convex body, and \(0<\delta<|K|\). Suppose that for each \(n\in\Sph^{d-1}\) there is a number \(\sigma(n)>0\) such that
+\begin{equation}\label{eq:pcondition}
+ A(n,v)^{d+1}+B(n,v)^{d+1}=2\sigma(n)^{d+1}
+ \quad\text{for every }v\in \Sph^{d-1}\cap n^\perp .
+\end{equation}
+Then \(K\) is a Euclidean ball.
+\end{theorem}
+\begin{corollary}\label{cor:p}
+Under the same dimensional and volume assumptions, let \(p>1\) and suppose that there is a single \(\sigma>0\) for which
+\[
+ A(n,v)^p+B(n,v)^p=2\sigma^p
+\]
+for every unit \(n\) and every unit \(v\perp n\). Then \(K\) is a Euclidean ball.
+\end{corollary}
+In particular the non-half-volume question in \cite{RyFloat} has a negative answer, even when the constant is allowed a priori to vary between sections. The case \(\delta=|K|/2\) is also included.
+
+An important distinction is that the hyperplanes \eqref{eq:H} need not be the supporting hyperplanes of any fixed inner convex body. Thus it would not suffice to solve the related nested-pair problem for lines tangent to a convex inner body \cite{RyPair}. The homogeneous extension of \(t\) nevertheless has gradient \(x(n)\), and its tangential derivative is symmetric almost everywhere, but it can be indefinite or singular. We justify all the weak differentiability facts below. The decisive step is a normal-variation identity for the two radii, with no assumption of definite sign for the envelope derivative.
+
+\section{Regularity of the volume cuts}
+Put \(m=d-1\). Integration on \(C(n)\) uses its induced Lebesgue measure. We first establish facts for an arbitrary convex body \(K\).
+
+\begin{lemma}\label{lem:regular}
+The function \(t\) is Lipschitz and \(C^1\) on the sphere, \(x\) is Lipschitz, and
+\begin{equation}\label{eq:dt}
+ Dt(n)[w]=\ip{x(n)}w,\qquad w\in n^\perp .
+\end{equation}
+The points \(x(n)\) lie in \(\operatorname{int}K\) at a uniformly positive distance from \(\partial K\). For almost every \(n\), the differential \(Q(n)=Dx(n):n^\perp\to\R^d\) exists, has image in \(n^\perp\), and is symmetric on \(n^\perp\). The two radial lengths \(A,B\) on the unit tangent sphere bundle are Lipschitz in local coordinates and uniformly bounded above and away from zero.
+\end{lemma}
+\begin{proof}
+For each \(n\), the distribution of \(\ip n y\) under uniform volume on \(K\) has no atoms and strictly increases between its support extrema. Every interior height gives a section of positive \(m\)-volume. This gives the unique \(t(n)\) strictly between the two support heights. If \(K\subset R\B^d\), changing \(n\) to \(n'\) changes every projection by at most \(R|n-n'|\). Comparison of the cumulative distributions gives
+\[
+ |t(n)-t(n')|\le R|n-n'|.
+\]
+
+Near a fixed normal, use smoothly varying rotations and the Lipschitz heights to transport all sections to a fixed affine plane. The corresponding transported bodies are locally Lipschitz in Hausdorff distance. Because the limiting cut meets the interior of the body, there is a common ball of radius \(r_0>0\) with center \(b_0\) in the fixed plane that is contained in every sufficiently nearby transported body. For two such bodies \(U,V\) at Hausdorff distance at most \(\varepsilon\),
+\[
+ U\subset V+\varepsilon\B^d
+ \subset b_0+(1+\varepsilon/r_0)(V-b_0);
+\]
+the same holds with the roles reversed. Intersect with the fixed plane, which contains \(b_0\) and is invariant under these homotheties. Their bounded sections are thus Hausdorff-close and their symmetric-difference volume is \(O(\varepsilon)\): for instance the part of the first section outside the second lies in the shell between the second section and its displayed dilate. Hence the section volumes and bounded coordinate first and second moments are locally Lipschitz after transport; rotations and translations preserve this conclusion for the untransported quantities. The section volumes are locally bounded below by the common ball's section volume. Thus \(x\) is locally Lipschitz, and compactness of the sphere gives a global bound. Since \(H(n)\) meets \(\operatorname{int}K\), the relative interior of \(C(n)\) is \(\operatorname{int}K\cap H(n)\), so its centroid belongs to \(\operatorname{int}K\). Compactness of the image of \(x\) gives the uniform interior margin.
+
+For the derivative formulas, introduce for variable height \(s\)
+\[
+ V(n,s)=\int_{K\cap\{\ip n y\le s\}}dy,\qquad
+ J(n,s)=\int_{K\cap\{\ip n y\le s\}}y\,dy .
+\]
+At an interior cut, in coordinates \(y=z+hn\), \(z\in n^\perp\), the fibers of \(K\) are intervals. For a nearby unit normal \(n'\) and height \(s'\), the threshold in the fiber is
+\[
+ \frac{s'-\ip{P_{n^\perp}n'}z}{\ip n{n'}} ,
+\]
+where \(P_{n^\perp}\) denotes orthogonal projection onto \(n^\perp\). Relative to \(s\), its change is
+\[
+ (s'-s)-\ip{n'-n}z
+ +O\bigl(|n'-n|^2+|s'-s|\,|n'-n|\bigr)
+\]
+uniformly over the bounded projection of \(K\). For almost every \(z\), either the old threshold lies in the interior of the fiber or it is outside the fiber. Indeed endpoints at the threshold project into the relative boundary of the section; this has \(m\)-measure zero. In a fiber with threshold interior, the signed volume change is its threshold change for sufficiently close parameters, and the first-moment change has first differential equal to the threshold change times \(z+sn\). In an outside fiber both differentials vanish. The changes in the integrals are bounded by a constant times the parameter increment, uniformly over the bounded set of \(z\)'s. Dominated convergence, applied to the first-order remainders divided by the size of the increment, gives the Fr\'echet differential formulas
+\begin{equation}\label{eq:cap}
+ dV=\int_{K\cap\{\ip n y=s\}} (ds-\ip w y)\,dy,\quad
+ dJ=\int_{K\cap\{\ip n y=s\}} y(ds-\ip w y)\,dy ,
+\end{equation}
+where \(w\in n^\perp\) is the tangent normal velocity. These derivatives are continuous by the same local section-moment comparison, now for variable \(n,s\). In particular \(V\) is \(C^1\) at interior cuts and \(\partial_s V=|K\cap\{\ip n y=s\}|_m>0\). The implicit-function theorem applied to \(V(n,t(n))=\delta\) proves \(t\in C^1\), and its derivative gives \eqref{eq:dt}. These are the classical cap variation formulas underlying Dupin's theorems (cf.\ \cite{RyFloat}); the fiber argument shows they apply without smoothness of \(K\).
+
+The equality \(x(n)\cdot n=t(n)\) and \eqref{eq:dt} imply \(Q(n)w\cdot n=0\) at points of differentiability. Symmetry also follows without comparing to a convex support function. In spherical coordinates \(n=n(u)\), write \(\partial_i=\partial/\partial u_i\); then \(\partial_i t=x\cdot\partial_i n\). Commutation of mixed weak derivatives, with \(\partial_{ij}n=\partial_{ji}n\), gives
+\[
+ \ip{\partial_i x}{\partial_j n}
+ =\ip{\partial_j x}{\partial_i n}\quad\text{almost everywhere}.
+\]
+Rademacher's theorem supplies the differential of \(x\) almost everywhere. Pairing with the coordinate tangent vectors proves symmetry. Equivalently, \(x\) is the gradient on the sphere of the degree-one homogeneous extension of \(t\); we have not assumed convexity of that extension.
+
+Finally, for an interior point \(x\) and unit vector \(v\), let \(r_K(x,v)=\max\{r\ge0:x+rv\in K\}\) and let \(h_K\) be the support function of \(K\). The support inequalities give
+\begin{equation}\label{eq:radial}
+ \frac{1}{r_K(x,v)}
+ =\max_{u\in\Sph^{d-1}}\frac{\ip u v}{h_K(u)-\ip u x}.
+\end{equation}
+The denominator is bounded uniformly away from zero for \(x\) in the image of \(x(n)\). The maximum is positive, and the radii themselves have uniform positive and finite bounds by the interior margin and boundedness of \(K\). The right side is Lipschitz in \(x,v\) on the region of interest (each term has the same Lipschitz bound), so the conclusion for \(A(n,v)=r_K(x(n),v)\) and \(B(n,v)=r_K(x(n),-v)\) follows.
+\end{proof}
+
+We also record a simple consequence of the tangent differential being scalar. 
+\begin{lemma}\label{lem:scalar}
+Let \(z:\Sph^{d-1}\to\R^d\) be locally Lipschitz, \(d\ge3\). If there is a locally essentially bounded function \(\lambda\) with \(Dz(n)[w]=\lambda(n)w\) for almost every \(n\) and every \(w\in n^\perp\), then \(\lambda\) is almost everywhere constant and
+\[
+ z(n)=a+r n
+\]
+for all \(n\), with \(a\in\R^d\) and \(r\in\R\) constant.
+\end{lemma}
+\begin{proof}
+In a spherical coordinate chart, \(\partial_i z=\lambda\partial_i n\). Commuting distributional derivatives for \(i\ne j\) gives
+\[
+ (\partial_i\lambda)\partial_j n-(\partial_j\lambda)\partial_i n=0.
+\]
+Multiply by the smooth dual tangent frame, obtaining \(\partial_i\lambda=\partial_j\lambda=0\). There are at least two coordinates, so all first distributional derivatives vanish. Hence \(\lambda\) is constant almost everywhere on each connected chart, and the constants match on overlaps. Connectedness gives \(\lambda=r\) globally. The local weak derivative of \(z-rn\) vanishes, so it is constant by local Lipschitz continuity and connectedness.
+\end{proof}
+
+\section{Constancy of the equichordal constants}
+For Theorem \ref{thm:main}, put \(p=m+2=d+1\). Let \(M(n)\) be the centered second-moment matrix of the section, as an operator on \(\R^d\):
+\[
+ M(n)=\int_{C(n)} (y-x(n))\otimes(y-x(n))\,dy.
+\]
+Polar integration in \(n^\perp\) around \(x(n)\) gives
+\[
+ M(n)=\frac1p\int_{\Sph^{d-1}\cap n^\perp} A(n,v)^p\,v\otimes v\,dS(v).
+\]
+The average of the integrands at the antipodal points \(v,-v\), using \eqref{eq:pcondition}, is \(\sigma(n)^p\,v\otimes v\). By rotational symmetry of the sphere in the section,
+\begin{equation}\label{eq:M}
+ M(n)=\kappa(n)P_{n^\perp},\qquad
+ \kappa(n)=\frac{|\Sph^{m-1}|}{mp}\sigma(n)^p.
+\end{equation}
+Here \(|\Sph^{m-1}|\) denotes its surface measure. The continuity of the section moments proved in Lemma \ref{lem:regular} shows that \(\kappa\) is continuous. Define the lower cap centroid
+\[
+ b(n)=\delta^{-1}J(n,t(n)).
+\]
+By \eqref{eq:cap} and \eqref{eq:dt} it is \(C^1\), and because \(\int_{C(n)}(y-x(n))dy=0\),
+\begin{align}
+ Db(n)[w]&=-\delta^{-1}
+  \int_{C(n)} y\,\ip{w}{y-x(n)}\,dy\notag\\
+ &=-\delta^{-1}M(n)w=-\delta^{-1}\kappa(n)w.\label{eq:db}
+\end{align}
+Lemma \ref{lem:scalar} applied to \(b\) shows that \(\kappa\) is constant; by continuity its constant value is attained at every \(n\). It is positive, so \(\sigma(n)\) is one common number \(\sigma>0\). This reduction is the reason for the special exponent \(d+1\) in Theorem \ref{thm:main}. For the rest of the proof we allow any fixed \(p>1\), provided the common constant is given.
+
+\section{An angular equation for the envelope derivative}
+Assume henceforth
+\begin{equation}\label{eq:constant}
+ A(n,v)^p+B(n,v)^p=2\sigma^p,\qquad p>1,\quad \sigma>0,
+\end{equation}
+on the unit tangent sphere bundle. By Lemma \ref{lem:regular} and Rademacher's theorem in bundle charts, for almost every \(n\) the differential \(Q(n)\) exists and all joint derivatives of \(A,B\) exist for almost every \(v\) in the angular sphere \(S_n=\Sph^{d-1}\cap n^\perp\). This is Fubini's theorem in smooth local trivializations; we call such normals good. In the following equations fix a good \(n\) and such a \(v\); abbreviate \(Q=Q(n)\), \(A=A(n,v)\), \(B=B(n,v)\). 
+
+At the two boundary endpoints \(x+Av\) and \(x-Bv\), choose any outer supporting normal vectors. Since \(x\) is interior, they have strictly positive and strictly negative pairing with \(v\), respectively. Rescale them so they have the forms
+\[
+ N_+=v+a+u n,\qquad N_-=-v+b+z n ,
+ \quad a,b\in n^\perp\cap v^\perp,\quad u,z\in\R.
+\]
+The derivative of any differentiable two-sided curve on \(\partial K\) is perpendicular to a supporting normal at its base point: the fixed supporting inequality on both sides of the parameter value gives zero first derivative. This observation replaces all boundary smoothness requirements.
+
+First vary \(v\) for fixed \(n\). If \(q\in n^\perp\cap v^\perp\) is the angular velocity, the respective derivatives are \(DA[q]\,v+Aq\) and \(-DB[q]\,v-Bq\). Pairing with the two supports gives
+\begin{equation}\label{eq:angdiff}
+ \nabla_v A=-Aa,\qquad \nabla_vB=Bb,\qquad A^p a=B^p b .
+\end{equation}
+The last equality is differentiation of \eqref{eq:constant}.
+
+Next vary \(n\) with tangent velocity \(w\in n^\perp\), choosing the parallel angular velocity so the ambient derivative of \(v\) is \(-\ip w v n\). For example this is achieved by parallel transport along a curve on the sphere with the given initial normal velocity. The derivative of \(x\) is \(Qw\) and the two moving endpoint curves give
+\begin{align*}
+ 0&=\ip{Qw}{v+a}+\dot A-Au\ip{w}{v},\\
+ 0&=\ip{Qw}{-v+b}+\dot B+Bz\ip{w}{v}.
+\end{align*}
+Multiply these formulas by \(A^{p-1}\) and \(B^{p-1}\), respectively, add, use the derivative of \eqref{eq:constant}, and use the symmetry of \(Q\). Substituting the last identity of \eqref{eq:angdiff} gives
+\begin{equation}\label{eq:Q}
+ \begin{aligned}
+ Q(\Delta v+D a)&=\alpha v,\quad \Delta=A^{p-1}-B^{p-1},\\
+ D&=A^{p-1}(1+A/B),\quad \alpha=A^p u-B^p z.
+ \end{aligned}
+\end{equation}
+In particular the only structural property of \(Q\) involved is symmetry. It need not be nonsingular or positive.
+
+Write, as a function of the first radius,
+\begin{equation}\label{eq:F}
+ B(A)=(2\sigma^p-A^p)^{1/p},\qquad
+ F(A)=\frac{A(A^{p-1}-B(A)^{p-1})}
+ {2 A^{p-1}(1+A/B(A))}.
+\end{equation}
+Both \(A,B\) belong to a uniform compact positive range, by Lemma \ref{lem:regular}. Thus we work on a compact interval lying strictly inside the domain \(0<A<(2\sigma^p)^{1/p}\). The function \(F\) is smooth there, has the sign of \(A-\sigma\), vanishes only when \(A=\sigma\), and satisfies
+\begin{equation}\label{eq:Fprime}
+ F'(\sigma)=(p-1)/2>0.
+\end{equation}
+The derivative follows at once from \(B(\sigma)=\sigma\) and \(B'(\sigma)=-1\).
+
+\begin{proposition}\label{prop:angular}
+For a good normal \(n\) as above, if \(Q(n)\ne0\) then \(A(n,v)=B(n,v)=\sigma\) for every \(v\in S_n\).
+\end{proposition}
+\begin{proof}
+The angular sphere \(S_n\) is connected because \(m=d-1\ge2\). The equations hold almost everywhere on it, and \(A\) is Lipschitz. We treat all possible nonzero symmetric matrices \(Q\).
+
+\emph{Invertible case.} Set \(S=Q^{-1}\) and \(k(v)=\ip v{Sv}\). Invert \eqref{eq:Q} and pair with \(v\) to get \(\Delta=\alpha k(v)\). Wherever \(k(v)\ne0\),
+\[
+ \Delta v+D a=\frac{\Delta}{k(v)}Sv.
+\]
+Use \eqref{eq:angdiff} and the formula for the spherical gradient \(\nabla_v k=2(Sv-k(v)v)\). This yields
+\begin{equation}\label{eq:grad}
+ \nabla_v A=-F(A)\nabla_v\log|k(v)|
+ \quad\text{a.e. on }\{k\ne0\}.
+\end{equation}
+
+If \(S\) is definite, \(k\) never vanishes and \(\nabla_v\log|k|\) is bounded on \(S_n\). The powered constraint and continuity give a zero of \(A-\sigma\): for any \(v\) on this connected sphere, the deviations at \(v\) and \(-v\) are either both zero or have opposite signs. Since \(F(\sigma)=0\), \eqref{eq:grad} yields \(|\nabla_v(A-\sigma)|\le C|A-\sigma|\) almost everywhere. The locally Lipschitz functions \(\log(|A-\sigma|+\varepsilon)\) have gradients bounded by \(C\), uniformly for \(\varepsilon>0\); hence their oscillations on the connected compact sphere are bounded by \(C\) times its geodesic diameter. At a zero their value is \(\log\varepsilon\), so letting \(\varepsilon\downarrow0\) proves \(A\equiv\sigma\).
+
+If \(S\) is indefinite, let \(\Omega\) be any connected component of \(\{k\ne0\}\). The same log-Lipschitz estimate on relatively compact local balls in \(\Omega\) shows that a zero of \(A-\sigma\) propagates through a neighborhood. Therefore the zero set, closed by continuity, is also relatively open on \(\Omega\), so either \(A=\sigma\) throughout \(\Omega\) or \(A-\sigma\) has a fixed strict sign. Suppose the latter. On that side of \(\sigma\) let \(G\) be a primitive of \(1/F\). By the chain rule for locally Lipschitz functions and \eqref{eq:grad},
+\[
+ \nabla_v\bigl(G(A(v))+\log|k(v)|\bigr)=0
+ \quad\text{a.e. in }\Omega.
+\]
+The expression is locally Lipschitz, and hence constant on \(\Omega\). But \(G(a)\to-\infty\) as \(a\to\sigma\) from either side by \eqref{eq:Fprime}; indeed the singularity is a positive multiple of \(\log|a-\sigma|\) plus a bounded term. On the compact admissible interval of \(A\) it is bounded above on that side. The indefinite quadratic form takes both signs, so every such component \(\Omega\) is a proper open subset of the connected sphere and has a boundary point with \(k=0\). (If a boundary point had \(k\ne0\), a sufficiently small connected neighborhood contained in \(\{k\ne0\}\) would belong to the component.) Along a sequence approaching that boundary within \(\Omega\), the identity \(G(A)+\log|k|=\mathrm{constant}\) would force \(G(A)\to+\infty\), a contradiction. Thus \(A=\sigma\) on every component. The zero set of a nonzero quadratic form has empty interior on the sphere, so continuity gives the conclusion also where \(k=0\).
+
+\emph{Nonzero singular case.} Now let \(E=\ran Q\), \(T=\ker Q\), nonzero orthogonal subspaces of \(n^\perp\). For almost every \(v\) with nonzero \(T\)-component, projection of \eqref{eq:Q} onto \(T\) forces \(\alpha=0\). Therefore \(\Delta v+D a\in T\), and \eqref{eq:angdiff} gives
+\begin{equation}\label{eq:proj}
+ P_E\nabla_v A=2F(A)P_Ev.
+\end{equation}
+The sphere outside the two proper subspace spheres admits meridian coordinates
+\[
+ v(t)=\sqrt{1-t^2}\,e_T+t e_E,\quad 0<t<1,\quad
+ e_T\in T\cap S_n,\quad e_E\in E\cap S_n .
+\]
+These coordinates have smooth positive volume density for \(0<t<1\) (with discrete unit spheres in one-dimensional subspaces). For almost every meridian the restriction of \(A\) is locally absolutely continuous, and \eqref{eq:proj} and the chain rule apply almost everywhere in \(t\). Since \(\nabla_v A\perp v\), \eqref{eq:proj} implies
+\[
+ \frac{dA}{dt}=\frac{2t}{1-t^2}F(A).
+\]
+Using \(\tau=-\log(1-t^2)\in(0,\infty)\) this becomes \(dA/d\tau=F(A)\). A solution with \(A(\tau_0)\ne\sigma\) must move away from \(\sigma\) for larger \(\tau\), by the sign of \(F\) (or uniqueness for this scalar smooth ODE). At such a positive distance from \(\sigma\), \(|F|\) is bounded below by a positive constant on the admissible compact range. Thus the solution cannot remain in this compact range as \(\tau\to\infty\). It follows that \(A=\sigma\) along almost every meridian. By continuity this holds on the whole sphere. Finally \eqref{eq:constant} forces \(B=\sigma\), which proves the proposition.
+\end{proof}
+
+\section{Scalar envelope and the conclusion}
+Define \(U\) to be the measurable set of good normals for which \(Q(n)\ne0\). Proposition \ref{prop:angular} gives \(A(n,v)=\sigma\) at every angular direction if \(n\in U\). In a smooth bundle chart, \(A\) is Lipschitz and constant on the corresponding set over \(U\). A Lipschitz function has zero differential almost everywhere on a level set (at density points, differentiability implies this in every coordinate direction). Thus for almost every good \(n\in U\), for almost every \(v\in S_n\), all the joint derivatives of \(A\) vanish. In particular in the first formula of \eqref{eq:angdiff}, \(a=0\), and the positive endpoint has supporting normal \(N_+=v+u n\). Use its normal-variation equation before \eqref{eq:Q}, now with \(\dot A=0\) and \(A=\sigma\):
+\[
+ \ip{Qw}v=\sigma u\ip{w}{v}\quad(w\in n^\perp),
+ \qquad\text{hence}\qquad Qv=\sigma u v .
+\]
+It follows that almost every direction in \(S_n\) is an eigenvector of \(Q\). A real symmetric nonscalar matrix has its eigenvectors in a finite union of proper linear subspaces, of spherical measure zero. Hence \(Q=\lambda(n)I\) on this set of normals. At almost every remaining normal \(Q=0\), so this equality holds almost everywhere on the sphere. The scalar coefficient is locally essentially bounded because \(x\) is Lipschitz. Lemma \ref{lem:scalar} applied to \(x\) gives
+\begin{equation}\label{eq:center}
+ x(n)=a_0+r n
+\end{equation}
+with \(a_0\in\R^d\), \(r\in\R\) constant; no positivity has been assumed.
+
+If \(r\ne0\), the actual differential in \eqref{eq:center} is invertible everywhere. Proposition \ref{prop:angular} and continuity imply
+\[
+ a_0+r n+\sigma v\in\partial K
+ \qquad (|n|=|v|=1,\ n\perp v)
+\]
+for all such pairs. These vectors cover precisely the sphere of radius \(R_*=\sqrt{r^2+\sigma^2}\) centered at \(a_0\): the length is fixed and rotations act transitively on its directions. The convex hull of these boundary points is the closed ball of that radius, hence the ball lies in \(K\). If \(K\) contained a point outside that ball, the radial segment from \(a_0\in\operatorname{int}K\) to it would have its intermediate radius-\(R_*\) point in the interior of \(K\), contrary to the boundary property. Thus \(K\) is exactly the ball.
+
+If \(r=0\), all cut planes pass through \(a_0\) because \(t(n)=x(n)\cdot n\). The two opposite cut directions give complementary halfspaces with equal prescribed volumes. Therefore \(\delta=|K|/2\), which already excludes this case for the native non-half-volume question. To complete the theorem for the half-volume case, \(a_0\in\operatorname{int}K\) is the centroid of every central section. Let \(\rho\) be the radial function of \(K\) about \(a_0\), positive and continuous. Polar integration of the first moment in each central section, of dimension \(m=d-1\), gives
+\begin{equation}\label{eq:Funk}
+ \int_{\Sph^{d-1}\cap n^\perp}\rho(v)^d v\,dS(v)=0
+ \qquad(n\in\Sph^{d-1}).
+\end{equation}
+The classical spherical Funk transform, integrating over equators, is injective on continuous even functions in dimension \(d\ge3\); see, for example, \cite[Proposition 6.1]{Quell}. It annihilates odd functions, and on even harmonics of degree \(2j\) its normalized multipliers are nonzero, namely
+\[
+ (-1)^j\frac{1\cdot3\cdots(2j-1)}
+ {(d-1)(d+1)\cdots(d+2j-3)}
+\]
+(with value \(1\) at \(j=0\)). Apply this injectivity to the even part of each coordinate function \(v_i\rho(v)^d\) in \eqref{eq:Funk}. We get
+\[
+ v_i\bigl(\rho(v)^d-\rho(-v)^d\bigr)=0,\qquad i=1,\ldots,d .
+\]
+At least one coordinate is nonzero at each \(v\), so \(\rho(v)=\rho(-v)\). Every \(v\) lies in a central cut; the powered relation \eqref{eq:constant} therefore gives \(\rho(v)^p+\rho(-v)^p=2\sigma^p\). It follows that \(\rho\equiv\sigma\), again proving that \(K\) is a ball.
+
+The above proof establishes Corollary \ref{cor:p} for every \(p>1\). Combining it with the constant reduction in Section 3 proves Theorem \ref{thm:main}. Round balls do have the specified property at every fixed volume, since each cut at that volume is a centered round section of the same radius.
+
+\section*{Scope and relation with nested pairs}
+The argument does not assume a Dupin floating hypersurface is the boundary of an inner convex body, or even that all cutting hyperplanes support one common body. The derivative \(Q=Dx\) can have either sign, and its singular and indefinite cases are essential to the proof as formulated. This separates the fixed-volume problem of \cite{RyFloat} from the nested convex-body pair problem of \cite{RyPair}, although normal differentiation and the resulting angular equation are natural common methods. The half-density nonspherical floating examples in \cite{RyCounter} do not satisfy the pointwise chord-power condition. Likewise the known results on isotropic sections and ordinary equilibrium \cite{RyFloat,FSWZ} concern weaker, averaged information. No claim about rigidity in the general equilibrium problem follows from this theorem.
+
+\section*{Acknowledgment and AI-use declaration}
+OpenAI language models provided substantial assistance with the research draft and mathematical argument, including the fixed-volume cap regularity and constant reduction, the symmetric indefinite and singular angular equations, and the weak scalar-envelope and half-volume conclusions. AI assistance was also used in reassessing these steps, comparing the original questions and related papers, and writing and typesetting the manuscript. The earlier rotational result and classical geometric and harmonic-analytic ingredients are cited explicitly. This manuscript does not claim formal verification or independent external refereeing.
+
+\begin{thebibliography}{9}
+\bibitem{FSWZ}
+D. I. Florentin, C. Sch\"utt, E. M. Werner and N. Zhang,
+Convex floating bodies of equilibrium,
+\emph{Proc. Amer. Math. Soc.} \textbf{150} (2022), 3037--3048.
+\href{https://doi.org/10.1090/proc/15697}{doi:10.1090/proc/15697}.
+\bibitem{Quell}
+M. Quellmalz,
+The Funk--Radon transform for hyperplane sections through a common point,
+\emph{Anal. Math. Phys.} \textbf{10} (2020), Article 38.
+\href{https://doi.org/10.1007/s13324-020-00383-2}{doi:10.1007/s13324-020-00383-2}.
+\bibitem{RyPair}
+D. Ryabogin,
+On an equichordal property of a pair of convex bodies,
+\emph{Discrete Comput. Geom.} \textbf{68} (2022), 881--901.
+\href{https://doi.org/10.1007/s00454-022-00382-z}{doi:10.1007/s00454-022-00382-z}.
+\bibitem{RyCounter}
+D. Ryabogin,
+A negative answer to Ulam's Problem 19 from the Scottish Book,
+\emph{Ann. of Math.} (2) \textbf{195} (2022), 1111--1150.
+\href{https://doi.org/10.4007/annals.2022.195.3.5}{doi:10.4007/annals.2022.195.3.5}.
+\bibitem{RyFloat}
+D. Ryabogin,
+On bodies floating in equilibrium in every orientation,
+\emph{Geom. Dedicata} \textbf{217} (2023), Article 70.
+\href{https://doi.org/10.1007/s10711-023-00807-w}{doi:10.1007/s10711-023-00807-w};
+\href{https://arxiv.org/abs/2010.09565}{arXiv:2010.09565},
+\href{https://www.math.kent.edu/~ryabogin/PW3.pdf}{author's manuscript}.
+\end{thebibliography}
+\end{document}
+

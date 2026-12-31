@@ -1,0 +1,387 @@
+\documentclass[11pt]{amsart}
+\usepackage[letterpaper,margin=1.16in]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\diver}{div}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title[Universal uniqueness for coupled elliptic equations]{Universal uniqueness for coupled elliptic Dirichlet equations: a Green-kernel rigidity theorem and counterexamples to Ramm's problem}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 31, 2026}
+\subjclass[2020]{35J47, 35J08, 47A55}
+\keywords{Elliptic systems, Green functions, uniqueness, multiplicative gauge, spectral perturbation}
+\begin{document}
+\begin{abstract}
+Consider the Dirichlet system $Lu+av=0$, $Mv-bu=0$ with two smooth strictly positive scalar elliptic self-adjoint operators on a bounded connected smooth domain of dimension at least two. We prove that uniqueness for every strictly positive smooth coupling pair $(a,b)$ is equivalent to an exact multiplicative congruence $M=h^{-1}Lh^{-1}$ with a positive smooth multiplier $h$. Equivalently, every pair of corresponding two-by-two cross minors of the Green kernels has nonnegative product. It suffices to test positive polynomial couplings. This answers negatively a question posed by Ramm in 2006 and 2009, and repeated for variable couplings in 2025. In particular, even arbitrarily close, isospectral constant diffusion matrices on a ball give counterexamples, with arbitrarily many distinct nonuniqueness scalings for a fixed operator pair. For analytic coefficients, the determinant test can be localized to any two interior patches. A separate isospectral construction shows that nonuniqueness can persist when one coupling is identically one and both elliptic operators have no potential, in every dimension at least two.
+\end{abstract}
+\maketitle
+
+\section{Introduction and main theorem}
+Ramm \cite[p.~2, Problem 2]{Ramm06} asked whether a system consisting of two real, strictly positive self-adjoint scalar second-order Dirichlet operators and strictly positive smooth couplings,
+\begin{equation}\label{eq:system}
+ Lu+av=0,\qquad Mv-bu=0,\qquad u|_{\partial D}=v|_{\partial D}=0,
+\end{equation}
+necessarily has only the zero solution in a bounded domain in $\R^n$, $n>1$, with smooth connected boundary. The question was repeated in \cite[Problem 2]{Ramm09}. The positive one-dimensional result is attributed there to L\'opez-G\'omez \cite{LG}; see also the earlier interval study \cite{LGP}. In 2025 Ramm proved uniqueness for constant positive couplings and explicitly asked about nonnegative continuous variable couplings \cite[Theorem 1 and the open question in Section 2]{Ramm25}. The constant-coupling case follows immediately from the energy identities, as does the case of a constant positive ratio $a/b$. The variable-coupling question is different.
+
+We characterize when the uniqueness property holds uniformly over all couplings for a \emph{fixed} operator pair. Our setting also allows domains with several boundary components. Throughout, $D\subset\R^n$ is bounded, connected and has $C^\infty$ boundary, $n\ge 2$. Consider
+\[
+ L=-\diver(A_L\nabla)+V_L,\qquad M=-\diver(A_M\nabla)+V_M
+\]
+on $L^2(D,dx)$ with Dirichlet domain $H^2(D)\cap H^1_0(D)$. The tensors $A_L,A_M$ are real symmetric, uniformly positive definite and $C^\infty(\overline D)$; $V_L,V_M$ are real and smooth up to the boundary. Both first Dirichlet eigenvalues are strictly positive. Their inverses are compact and have symmetric, strictly positive Green kernels $G_L,G_M$, smooth off the diagonal. For ordered two-tuples $X=(x_1,x_2)$ and $Y=(y_1,y_2)$ of pairwise distinct points in $D$, write
+\[
+ \Delta_L(X,Y)=\det(G_L(x_i,y_j))_{i,j=1}^2
+\]
+and likewise for $M$.
+
+\begin{theorem}\label{thm:main}
+The following conditions are equivalent.
+\begin{enumerate}
+\item For every strictly positive $a,b\in C^\infty(\overline D)$, \eqref{eq:system} has only the zero solution.
+\item The same assertion holds for real polynomial $a,b$ strictly positive on $\overline D$.
+\item For every four pairwise distinct interior points,
+\[
+                  \Delta_L(X,Y)\Delta_M(X,Y)\ge 0.
+\]
+\item There exists $h\in C^\infty(\overline D)$ with $\min_{\overline D}h>0$ such that
+\[
+                   M=h^{-1}Lh^{-1}.
+\]
+Here the identity holds for differential expressions and Dirichlet operators.
+\end{enumerate}
+In the last condition the multiplier is unique, necessarily
+\begin{equation}\label{eq:h}
+ h=\left(\frac{\det A_L}{\det A_M}\right)^{1/(2n)}.
+\end{equation}
+If the congruence fails, there are positive polynomial couplings for which a nonzero real solution is smooth up to the boundary.
+\end{theorem}
+
+In particular, when $A_L=A_M$, universal uniqueness holds exactly when $L=M$. Thus even two distinct constant nonnegative shifts of a single Dirichlet Laplacian, sharing all eigenfunctions, can fail uniqueness. If the principal tensors are not pointwise proportional, the congruence is impossible. These conclusions apply on any fixed smooth connected $D$, and not only on a specially chosen domain. The existence of counterexamples is sufficient for the negative answer to Ramm's problem in every dimension of its statement. Sections \ref{sec:examples}--\ref{sec:one} give more structured examples.
+
+For context, there are classical comparison and restricted positivity results for noncooperative systems, including \cite{MS}; they concern different hypotheses. For finite matrices, the corresponding all-minor compatibility criterion for products with positive diagonal matrices follows directly from Banaji--Pantea \cite[Lemma 2.27]{BP}. The rigidity step below is specifically differential: the paired two-by-two signs force a single multiplicative congruence of elliptic operators. It does not follow from the finite matrix criterion.
+
+\section{Localized Green matrices}\label{sec:local}
+We first establish the implication from opposite determinant signs to actual PDE solutions. Multiplication operators are denoted by their coefficient functions.
+
+\begin{lemma}\label{lem:local}
+Let $x_1,\ldots,x_m,y_1,\ldots,y_m$ be pairwise distinct interior points. Put
+\[
+ C_L=(G_L(x_i,y_j))_{i,j=1}^m,\qquad
+ C_M=(G_M(x_i,y_j))_{i,j=1}^m .
+\]
+If, for positive diagonal $W=\diag(\beta_1,\ldots,\beta_m)$, the real matrix
+\[
+             N=W^{1/2}C_L C_M^t W^{1/2}
+\]
+has $k$ distinct negative algebraically simple eigenvalues, then there exist real polynomial couplings $a,b>0$ on $\overline D$ such that $L^{-1}aM^{-1}b$ has at least $k$ such eigenvalues. For each negative eigenvalue $\lambda$, the positive rescaling $a\mapsto -a/\lambda$ yields a nonzero real smooth solution of \eqref{eq:system}.
+\end{lemma}
+
+\begin{proof}
+Choose nonnegative smooth bumps $a_j^\epsilon,b_i^\epsilon$ with supports in pairwise disjoint balls of radius $\epsilon$ about $y_j,x_i$, respectively, with masses $1$ and $\beta_i$, respectively. Initially put $a_\epsilon=\sum_j a_j^\epsilon$, $b_\epsilon=\sum_i b_i^\epsilon$. On complex $L^2(D)$ consider the compact real operator
+\[
+ T_\epsilon=b_\epsilon^{1/2}L^{-1}a_\epsilon M^{-1}b_\epsilon^{1/2}.
+\]
+Use isometries $J_X,J_Y:\C^m\to L^2(D)$ taking the coordinate vectors to $ (b_i^\epsilon/\beta_i)^{1/2}$ and $(a_j^\epsilon)^{1/2}$, respectively. By smoothness away from the diagonal,
+\begin{align*}
+ b_\epsilon^{1/2}L^{-1}a_\epsilon^{1/2}
+   &=J_X W^{1/2}C_L J_Y^*+o(1),\\
+ a_\epsilon^{1/2}M^{-1}b_\epsilon^{1/2}
+   &=J_Y C_M^t W^{1/2}J_X^*+o(1)
+\end{align*}
+in operator norm. Indeed, the square of the Hilbert--Schmidt error in the first line is bounded above by
+\[
+ \sum_{i,j}\beta_i\!
+ \sup_{\substack{|x-x_i|\le\epsilon\\|y-y_j|\le\epsilon}}
+ |G_L(x,y)-G_L(x_i,y_j)|^2,
+\]
+which tends to zero; the second line is identical using symmetry of $G_M$. Both approximations have bounded norms, so
+\begin{equation}\label{eq:rank}
+                \norm{T_\epsilon-J_X N J_X^*}\longrightarrow0.
+\end{equation}
+The kernels in the two factors are used only on separated supports, so no diagonal singularity is involved in any dimension.
+
+Each simple negative eigenvalue of $N$ has a small conjugation-invariant circle around it, disjoint from zero and other eigenvalues and lying in the open left half-plane. The resolvent of $J_XNJ_X^*$ on such a circle is uniformly bounded in $\epsilon$, since the operator is the direct sum of $N$ and zero on orthogonal subspaces. The Neumann expansion for the resolvent and \eqref{eq:rank} give norm convergence of the corresponding Riesz projections to the rank-one model projections. Projections at norm distance less than one have the same rank. Thus, for fixed sufficiently small $\epsilon$, exactly one eigenvalue counted with algebraic multiplicity lies in each circle. Since the operator is real, conjugation invariance makes these eigenvalues real and negative.
+
+For that fixed $\epsilon$, add small positive constants to the two bump sums, and uniformly approximate the resulting strictly positive functions by real polynomials on $\overline D$. The Stone--Weierstrass theorem permits arbitrarily small approximation error, in particular smaller than the new positive minima. The square-root map is uniformly continuous on bounded nonnegative functions in supremum norm. Consequently all these changes perturb $T_\epsilon$ by arbitrarily small operator norm and preserve the simple negative real eigenvalues in the specified circles. The final compression $T=b^{1/2}L^{-1}aM^{-1}b^{1/2}$ is similar to $K=L^{-1}aM^{-1}b$ because $b$ is bounded away from zero. If $Ku=\lambda u$, with $\lambda<0$, we may take a real nonzero eigenvector, replace $a$ by $-a/\lambda$, and set $v=M^{-1}bu$. Then $u=-L^{-1}av$, with the rescaled $a$, proves \eqref{eq:system}. Both unknowns lie in the Dirichlet domains; iterative elliptic regularity with smooth coefficients gives smoothness up to the boundary.
+\end{proof}
+
+If $\Delta_L\Delta_M<0$, the matrix $C_L C_M^t$ at those four points has negative determinant, so its two eigenvalues are real, nonzero, distinct and of opposite signs. Lemma \ref{lem:local} with $m=2$, $W=I$ proves that (2) in Theorem \ref{thm:main} implies (3).
+
+\section{Rigidity of the common determinant signs}\label{sec:rigid}
+We record explicitly the positivity and the singularity information we need. For either operator, say $L$, solve $Lw=0$ with boundary value $1$. The positive first eigenvalue and the G\r{a}rding inequality imply coercivity on $H^1_0(D)$ (combine the spectral $L^2$ lower bound with the gradient lower bound). Therefore the inhomogeneous Dirichlet problem has a unique smooth solution. Testing the equation with the negative part $w_-$, which belongs to $H^1_0(D)$, gives $w_-=0$. Harnack's inequality for nonnegative solutions and connectedness yield $w>0$ in $D$; smoothness on the compact closure and boundary value one give a positive minimum. Direct differentiation shows
+\[
+ L(wf)=w^{-1}[-\diver(w^2 A_L\nabla f)].
+\]
+Thus the Green kernel is $w(x)w(y)$ times the Dirichlet Green kernel for the positive divergence tensor $w^2A_L$. In particular it is positive off the diagonal. Smooth scalar divergence-form Green kernels have the near-pole bounds
+\begin{equation}\label{eq:pole}
+ G_L(x,y)\asymp_y
+ \begin{cases}
+ |x-y|^{2-n}, & n\ge3,\\
+ \log(1/|x-y|), & n=2
+ \end{cases}
+ \qquad (x\to y).
+\end{equation}
+Indeed, the frozen leading fundamental solution and lower-order remainder in Cao--Wan \cite[Theorems 1.2, 1.4 and Remark 1.5]{CW} give precisely these bounds for the divergence tensor. The same transform and bounds hold for $M$. We use only the zeroth-order estimates \eqref{eq:pole}, not derivatives of a remainder.
+
+\begin{lemma}[Green-gradient spanning]\label{lem:span}
+For any fixed $x\in D$, the vectors $\nabla_x\log G_L(x,y)$ for $y\in D\setminus\{x\}$ have full affine span in $\R^n$.
+\end{lemma}
+\begin{proof}
+Otherwise there are $e\ne0$ and $d\in\R$ such that
+$e\cdot\nabla_x G_L(x,y)=dG_L(x,y)$ for every $y\ne x$. Regard $G_L(x,\cdot)$ as a distribution in the second variable: pairing with a smooth compactly supported test $\varphi$ gives the smooth interior function $(L^{-1}\varphi)(x)$. Hence the derivative in $x$ is a distribution and
+\[
+ Q=\partial_{x,e}G_L(x,\cdot)-dG_L(x,\cdot)
+\]
+is supported at $x$. By symmetry and the fundamental identity in the second variable,
+\[
+                   L_yQ=-\partial_{y,e}\delta_x-d\delta_x.
+\]
+The right side is of exact order one. But if a nonzero point-supported distribution $Q$ has highest derivative order $j$ in its finite sum of derivatives of $\delta_x$, then $L_yQ$ has highest order exactly $j+2$: the polynomial of top coefficients is the product of the nonzero degree-$j$ coefficient polynomial and the frozen nonzero principal symbol of $L$ at $x$. The polynomial ring has no zero divisors. Derivatives hitting coefficients have lower order. This is impossible, as is $Q=0$. The same argument applies to $M$.
+\end{proof}
+
+Assume condition (3) in Theorem \ref{thm:main}. Fix $x$ in the interior and set, for $y\ne x$,
+\[
+ p_y=\nabla_x\log G_L(x,y),\qquad q_y=\nabla_x\log G_M(x,y).
+\]
+For distinct sources $y,z\ne x$, compare observations $x$ and $x+te$, for any $e\ne0$ and sufficiently small nonzero $t$. The determinant sign is the sign of the logarithmic cross ratio because all four entries are positive. Expanding as $t\to0$ yields
+\begin{equation}\label{eq:sign}
+ ((p_y-p_z)\cdot e)((q_y-q_z)\cdot e)\ge0
+                     \quad(e\in\R^n).
+\end{equation}
+Whenever $p_y-p_z\ne0$, relation \eqref{eq:sign} forces $q_y-q_z$ to be a nonnegative scalar multiple of $p_y-p_z$. Indeed the kernel hyperplane of the first linear form must be contained in the kernel of the second (otherwise perturb a point of the hyperplane slightly in the two opposite directions), and the sign fixes the scalar.
+
+By Lemma \ref{lem:span} there are three noncollinear $p$-values. The proportionality factors for the three sides of this triangle agree by linear independence of two sides and the identity that the oriented side vectors sum to zero. Denote the common scalar by $c(x)\ge0$. For any further $p_y$, there are two triangle vertices whose differences from $p_y$ are nonzero and linearly independent. This also holds when $p_y$ equals one of the vertices, using the other two. The two corresponding parallel-line conditions determine a unique $q_y$. Consequently for a vector $d(x)$,
+\begin{equation}\label{eq:affine}
+                         q_y=c(x)p_y+d(x)\quad (y\ne x).
+\end{equation}
+The full affine span for $M$ rules out $c(x)=0$. Both $c$ and $d$ are smooth locally: fix two source points with a nonzero $p$-difference at the base point and compute $c$ by the scalar product of their $q$- and $p$-differences divided by the squared length of the latter. The formula holds on a neighborhood away from these sources; then use any single source to recover $d$.
+
+For fixed distinct sources, \eqref{eq:affine} implies
+\[
+ \mathrm d\log\frac{G_M(x,y)}{G_M(x,z)}
+       =c(x)\,\mathrm d\log\frac{G_L(x,y)}{G_L(x,z)}
+                       \qquad (x\notin\{y,z\}).
+\]
+Exterior differentiation gives that $\mathrm dc$ wedges to zero with each such one-form. Their values span the full cotangent space at every interior point by Lemma \ref{lem:span}. Since $n\ge2$, $\mathrm dc=0$. Connectedness implies that $c$ is constant.
+
+Put $K(x,y)=G_M(x,y)/G_L(x,y)^c$ off the diagonal. For fixed distinct sources $y,z$, the two functions $\log K(\cdot,y)$ and $\log K(\cdot,z)$ have the same gradient on $D\setminus\{y,z\}$ by \eqref{eq:affine}. A connected open domain of dimension at least two remains path connected after removing finitely many points, as follows by small perturbations of polygonal paths. Thus their difference is constant. Fix a reference source $y_0$, set $f(x)=K(x,y_0)$ for $x\ne y_0$, and obtain
+\[
+ K(x,y)=f(x)g(y) \qquad (x,y\ne y_0,\ x\ne y)
+\]
+with $g(y)>0$. Symmetry gives $g/f$ constant. The factor $f$ extends positively and smoothly across $y_0$ using a second fixed reference source and the same factorization away from it. Absorbing the constant by a positive square root shows that for some smooth $h>0$ in $D$,
+\begin{equation}\label{eq:factor}
+                   G_M(x,y)=h(x)h(y)G_L(x,y)^c,\quad x\ne y.
+\end{equation}
+
+At a fixed interior pole the log of either Green kernel has leading divergent term $(n-2)\log(1/|x-y|)$ for $n\ge3$, or $\log\log(1/|x-y|)$ for $n=2$, by \eqref{eq:pole}. The two logarithms have ratio tending to one. The logarithms of the smooth positive factors in \eqref{eq:factor} stay bounded; hence $c=1$.
+
+For $\varphi\in C_c^\infty(D)$, the kernel identity with $c=1$ gives
+\[
+                    M^{-1}(h^{-1}L\varphi)=h\varphi .
+\]
+Here $h^{-1}L\varphi$ has compact support, so no boundary estimate on $h$ is needed at this step. The Green singularities are locally integrable; the identity follows by integrating the equality off the diagonal. Consequently $M(h\varphi)=h^{-1}L\varphi$. Equality on all such tests gives the differential expression identity $hMh=L$. Comparing principal symbols yields $A_M=h^{-2}A_L$, which proves \eqref{eq:h}; this formula extends $h$ smoothly and positively to $\overline D$. Multiplication by $h^{\pm1}$ preserves $H^2(D)\cap H^1_0(D)$, proving the Dirichlet operator identity in (4).
+
+Finally, if (4) holds, write $v=hw$. The equations become
+\[
+                      Lu=-ahw,\qquad Lw=bhu .
+\]
+Test the first with $w$ and the second with $u$. Self-adjointness yields $-\int_D ahw^2=\int_D bhu^2$, forcing $u=w=0$ and hence $v=0$. This proves (1); (1) trivially implies (2). Theorem \ref{thm:main} is established.
+
+\section{A local criterion for analytic coefficients}\label{sec:analytic}
+
+\begin{theorem}\label{thm:analytic}
+Suppose in addition that the coefficients of $L$ and $M$ are real analytic in $D$. Let $U,V$ be any two nonempty open relatively compact subsets of $D$, and $\eta>0$. If
+\[
+ \Delta_L((x_1,x_2),(y_1,y_2))\,
+ \Delta_M((x_1,x_2),(y_1,y_2))\ge0
+\]
+for every four distinct points with $x_1,x_2\in U$, $y_1,y_2\in V$ and $|x_1-x_2|<\eta$, then $M=h^{-1}Lh^{-1}$ as in Theorem \ref{thm:main}. Conversely, for a nongauge pair and any $\tau>0$, positive polynomial couplings giving nonuniqueness can be chosen with $a<\tau$ on $\overline D\setminus V$ and $b<\tau$ on $\overline D\setminus U$.
+\end{theorem}
+
+\begin{proof}
+Choose disjoint interior balls $U_0\subset U$, $V_0\subset V$, with $\operatorname{diam}(U_0)<\eta$. The set of distinct ordered pairs of points of $D$ is connected, by varying one point at a time along paths avoiding the other. Both Green kernels are jointly analytic there: the scalar elliptic operator $L_x+L_y$ has analytic coefficients and annihilates $G_L$ off the diagonal, and similarly for $M$. Fix $x\in U_0$. The vectors $p_y$ for $y\in V_0$ have full affine span; otherwise the identity $\partial_{x,e}G_L(x,y)=dG_L(x,y)$ on $V_0$ extends by analyticity to the connected punctured domain $D\setminus\{x\}$, contradicting Lemma \ref{lem:span}. The same is true of the vectors $q_y$. Thus the proof of \eqref{eq:sign}--\eqref{eq:affine} with these restricted source and observation sets gives a constant $c>0$ on $U_0$, and
+\[
+             \partial_{x_i}\partial_{y_j}
+             (\log G_M-c\log G_L)=0\qquad\text{on }U_0\times V_0.
+\]
+These mixed derivatives are analytic on the connected configuration space, so vanish everywhere there. This implies that $\nabla_x(\log G_M(x,y)-c\log G_L(x,y))$ is independent of $y$ for every fixed $x$, since $D\setminus\{x\}$ is connected. The factorization argument of Section \ref{sec:rigid} gives \eqref{eq:factor}, and the pole comparison and operator recovery give the gauge identity.
+
+For a nongauge pair, the contrapositive supplies four points of strict sign reversal in the prescribed patches, allowing the support balls of Lemma \ref{lem:local} to lie inside them. Fix the radii small enough that a simple negative eigenvalue is present. Let the positive backgrounds and polynomial approximation errors tend to zero. The negative eigenvalue tends to the original strictly negative value; the final positive rescaling of $a$ therefore stays bounded. Both asserted outside-patch estimates follow.
+\end{proof}
+
+The analyticity assumption is substantive for this local criterion. For example, one may change the Dirichlet Laplacian on a ball by volume-preserving pullback through a diffeomorphism supported in a small ball outside two fixed patches. If the deformation is not conformal there, its new principal matrix is not pointwise proportional to the old one. Yet on the patch product the two Green kernels agree exactly. Such a deformation is obtained by a smooth compactly supported divergence-free flow, agreeing with a nonzero shear in a smaller ball (take an antisymmetric potential with a smooth cutoff). The global theorem did not require analyticity.
+
+\section{Isospectral constant diffusions and many resonance scalings}\label{sec:examples}
+
+\begin{theorem}\label{thm:many}
+Let $n\ge2$, $D=B_1(0)\subset\R^n$, and $0<\rho<1$. Put
+\[
+ A_\pm=I\pm\rho(e_1e_2^t+e_2e_1^t),\qquad
+ L=-\diver(A_+\nabla),\quad M=-\diver(A_-\nabla).
+\]
+Then $L,M$ are strictly positive isospectral Dirichlet operators with constant coefficients. For any integer $k\ge1$ there exist positive polynomial $a,b$ on $\overline D$ such that $L^{-1}aM^{-1}b$ has at least $k$ distinct negative algebraically simple eigenvalues. In particular the fixed pair $a,b$ gives at least $k$ different positive numbers $s$ for which the system with couplings $sa,b$ is nonunique.
+\end{theorem}
+
+\begin{proof}
+Each matrix has eigenvalues $1\pm\rho$ and, when $n>2$, additional eigenvalues $1$. The reflection $J$ in $x_2=0$ preserves $D$, interchanges the two tensors by orthogonal conjugacy, and yields
+\[
+                         G_M(x,y)=G_L(Jx,Jy).
+\]
+Choose $k$ distinct interior centers $c_\ell$ on the reflection-fixed hyperplane. For a small $r>0$ choose the $2k$ observation points $x_{\ell,\pm}=c_\ell\pm re_1$ and source points $y_{\ell,\pm}=c_\ell\pm re_2$. All are pairwise distinct for small $r$, and $J$ fixes the observations and swaps the sources in each pair. Write $G$ for the $2k$-by-$2k$ cross matrix of $L$. The cross matrix of $M$ is $GP$, where $P$ is the symmetric permutation matrix of these $k$ transpositions.
+
+We verify that $G$ is invertible for sufficiently small $r$. In a neighborhood of each center the Green kernel is the constant-coefficient fundamental solution $\Gamma_{A_+}(x-y)$ minus a jointly smooth regular part. This follows by solving the Dirichlet problem with smooth boundary data for poles in that interior neighborhood (or making the linear change of coordinates to the Laplacian). The two squared anisotropic distances for $re_1-re_2$ and $re_1+re_2$ are respectively
+\[
+                            \frac{2r^2}{1-\rho},\qquad
+                            \frac{2r^2}{1+\rho}.
+\]
+For $n\ge3$, $\Gamma_A(w)$ is a positive constant times $(\det A)^{-1/2}(w^tA^{-1}w)^{(2-n)/2}$. The matrix $r^{n-2}G$ therefore converges to a block diagonal matrix with $k$ blocks of the form
+$\left(\begin{smallmatrix}d&o\\o&d\end{smallmatrix}\right)$, where $d,o$ are positive distinct numbers. Intercluster entries converge to zero after rescaling, because the distinct centers stay separated. Each limiting block is invertible.
+
+For $n=2$, the fundamental solution is
+$-(2\pi\sqrt{\det A})^{-1}\log\sqrt{w^tA^{-1}w}$.
+Within each cluster denote the two fundamental entries by $d_r,o_r$: their sum grows as a fixed positive multiple of $\log(1/r)$ and their difference is a fixed nonzero constant. Change each observation pair and each source pair to the orthonormal symmetric and antisymmetric coordinates. In every intracluster block the regular part tends to a constant matrix, so its entries involving an antisymmetric coordinate tend to zero. The same holds for every intercluster block by continuity, and its symmetric-symmetric entry stays bounded. Order all symmetric coordinates first and divide the first $k$ rows of the transformed matrix by $\log(1/r)$. The limit has positive diagonal symmetric-symmetric block, nonsingular diagonal antisymmetric-antisymmetric block, and zero mixed blocks. Hence $G$ is invertible in the planar case as well.
+
+Now $C=GPG^t$ is symmetric with exactly $k$ positive and $k$ negative eigenvalues by Sylvester's inertia theorem. For any positive diagonal $W$, the matrix $W^{1/2}CW^{1/2}$ has the same inertia. We may choose $W$ arbitrarily close to the identity so that all eigenvalues are simple. For clarity, let $S=W^{1/2}CW^{1/2}$ have a repeated nonzero eigenvalue $\lambda$ on eigenspace $E$ and let $\Pi_E$ be its orthogonal projection. For a diagonal $D_0$ the perturbation $S(t)=e^{tD_0/2}Se^{tD_0/2}$ has derivative $(D_0S+SD_0)/2$ at zero, whose compression to $E$ is $\lambda\Pi_E D_0\Pi_E$. Choose $D_0$ as a coordinate projection with nonzero compression. This compressed derivative has rank one and is not zero, so its eigenvalues are not all equal. The first-order perturbation of this isolated symmetric eigenvalue cluster consequently splits it into at least two groups for small nonzero $t$. To see this directly, transport its nearby spectral subspace to $E$ using the continuous spectral projections and orthonormalization; the resulting symmetric matrix is $\lambda I+t\lambda\Pi_E D_0\Pi_E+o(t)$. Previously distinct clusters stay separated. Iterating finitely often strictly increases the number of distinct eigenvalues until all are simple; the perturbations can be arbitrarily small and preserve positivity of $W$. Lemma \ref{lem:local}, with $m=2k$ and $C_M=GP$, completes the proof.
+\end{proof}
+
+The parameter $\rho$ may be chosen as small as desired. Thus Ramm's universal uniqueness fails even for constant diffusions arbitrarily close to the same Laplacian and with no lower-order terms. This is an existence statement about exceptional coupling choices, and the $k$ scalings need not correspond to a single system with a $k$-dimensional kernel.
+
+There is also an isospectral example with one operator exactly the Laplacian and the other agreeing with it near $\partial D$. Choose $0<t<1/2$ and a small $\delta>0$. Set $y_1=-te_1$, $y_2=te_1$, $x_1=-(t+\delta)e_1$, $x_2=(t+\delta)e_1$. For the ordinary Dirichlet Green kernel $G_L$ the determinant of the cross matrix is positive for small $\delta$: the diagonal entries diverge, while the off-diagonal entries remain bounded. Let $\phi$ rotate the $(x_1,x_2)$ coordinate plane by an angle depending smoothly only on the radius, equal to $\pi$ on the ball of radius $t+\delta/4$ and zero outside the ball of radius $t+\delta/2$. This smooth diffeomorphism preserves volume by the rotation of each sphere. It swaps the sources and fixes the observations. Writing $\mathcal U f=f\circ\phi$, set $M=\mathcal U L\mathcal U^{-1}$. The transformed coefficient tensor is $(D\phi)^{-1}(D\phi)^{-t}$, uniform positive and equal to $I$ near the boundary; the transformed Green kernel is $G_L(\phi(x),\phi(y))$. Thus the opposite signs follow by swapping columns, and Lemma \ref{lem:local} applies.
+
+\section{A single variable coupling suffices in every dimension}\label{sec:one}
+
+\begin{theorem}\label{thm:one}
+For every $n\ge2$ there is a bounded connected smooth convex domain $\Omega\subset\R^n$ and two isospectral strictly positive scalar Dirichlet divergence operators $L=-\Delta$, $M=-\diver(A\nabla)$ on $\Omega$, with smooth real symmetric uniformly positive $A$ and no potentials, for which \eqref{eq:system} admits a nonzero real smooth solution with $a\equiv1$ and positive smooth $b$. One may also choose $b$ to be a polynomial strictly positive on $\overline\Omega$. For $n=2$ one may take the unit disk.
+\end{theorem}
+
+\begin{proof}
+\emph{The planar construction.}
+Let $D_2$ be the unit disk and $L=-\Delta$ with Green kernel $G$. Fix distinct points $z_1,z_2$ of the interior. The functions $g_i=G(\cdot,z_i)$ belong to $L^2(D_2)$ because the singularity is logarithmic. Their Gram matrix $H$ is positive definite: a vanishing linear combination would, after applying $L$ in distributions, give the same vanishing combination of the distinct point masses. Moreover $z\mapsto G(\cdot,z)$ is continuous in $L^2(D_2)$ for interior $z$; in the explicit disk Green formula the translated logarithm is continuous in local $L^2$ and the regular term is smooth for poles in an interior compact set.
+
+There are smooth volume-preserving diffeomorphisms $\phi$ of $D_2$, equal to the identity outside compact sets $S$ with area tending to zero, that swap $z_1,z_2$. Here is a construction valid in all dimensions at least two. Use an unused intermediate point and move the first point to it, then the second to the former first position, then the intermediate point to the former second position. Each motion follows a smooth finite-length path $\gamma$ avoiding finitely many protected points and the boundary. If $w=\gamma'(t)$ and $X=x-\gamma(t)$, define
+\[
+ F_{ij}(t,x)=\chi(X)(w_i X_j-w_j X_i)/(n-1),\qquad
+ B_i(t,x)=\sum_j\partial_{x_j}F_{ij}(t,x),
+\]
+where $\chi$ is a smooth cutoff, one near $0$ and supported in a sufficiently thin ball. Antisymmetry gives $\diver B=0$, and $B(t,\gamma(t))=w$. The flow carries the specified point along the path, is volume-preserving, and fixes protected points and the boundary collar. As the support radius tends to zero, the union of finitely many path tubes has area tending to zero in dimension two. Composition gives the required swaps. The sets $S$ are invariant under the resulting maps because $\phi$ fixes their complements.
+
+For any $g\in L^2(D_2)$, volume preservation and the shrinking supports give
+\[
+                         \norm{g\circ\phi-g}_2^2
+                              \le4\int_S|g|^2\longrightarrow0.
+\]
+Let $M=\mathcal U L\mathcal U^{-1}$, $\mathcal Uf=f\circ\phi$. As above this is a divergence operator, strictly positive and isospectral to $L$. The product $L^{-1}M^{-1}$ has the kernel
+\[
+           K(x,y)=\int_{D_2}G(x,z)G(\phi(z),\phi(y))\,dz.
+\]
+It is continuous on interior compact products, including the diagonal, by $L^2$ continuity of Green sections and unitarity of $\mathcal U$. The integral kernel identity follows by composition of the Hilbert--Schmidt inverses (their kernels are square-integrable on the bounded disk). At the selected points
+\[
+            K(z_i,z_j)=\langle g_i,g_{3-j}\circ\phi\rangle_{L^2}.
+\]
+As the area of the support tends to zero, this two-by-two matrix tends to the column-swapped Gram matrix $H$, whose determinant is negative. Fix a smooth $\phi$ for which the evaluated matrix $N$ has negative determinant. Its simple negative eigenvalue supplies a spectral witness using only one multiplier: take $b_\epsilon$ as the sum of two disjoint nonnegative bumps of unit mass about $z_i$. The same Hilbert--Schmidt argument as in Lemma \ref{lem:local}, now using continuity of $K$ also on the diagonal blocks, gives
+\[
+             b_\epsilon^{1/2}L^{-1}M^{-1}b_\epsilon^{1/2}
+                        = J_Z N J_Z^*+o(1)
+\]
+in norm, where $J_Z$ is the isometry defined by the square roots of these two bumps. Fix a small enough $\epsilon$ and add a small positive constant to $b_\epsilon$ to obtain $b>0$ smooth on the closed disk. The Riesz projection argument preserves a simple negative real eigenvalue of the compression. We retain this $b$ and these two planar operators below.
+
+\emph{Product lifting and isolation.}
+For $n>2$, put $m=n-2$ and let $\mu_j$, listed with multiplicity, be the Dirichlet eigenvalues of the unit ball in $\R^m$ (an interval if $m=1$). Its first eigenvalue $\mu_1$ is simple and strictly below $\mu_2$. Define, for $s$ near zero or in the complex right half-plane,
+\[
+      T_s=b^{1/2}(L+s)^{-1}(M+s)^{-1}b^{1/2}.
+\]
+This is a norm-holomorphic compact operator family on $L^2(D_2)$. Denote the simple negative eigenvalue at $s=0$ by $\lambda_0$. Its analytic eigenvalue branch $\lambda(s)$ near zero follows by the analytic rank-one Riesz projection. On a sufficiently small real interval it remains simple, real and negative. It is not constant: if it were identically $\lambda_0$, the analytic Fredholm alternative on the right half-plane for $I-T_s/\lambda_0$ would make it noninvertible throughout that half-plane. This contradicts $\norm{T_s}\to0$ as real $s\to+\infty$, from positivity of both operators. Thus there is a first nonzero nonconstant Taylor coefficient $d_j s^j$ at zero, for an integer $j\ge1$.
+
+On the product $P=D_2\times B_R^m$, with $R=t^{-1/2}$, consider the ordinary Dirichlet Laplacian $L_P$ and the pullback $M_P$ by $\Phi=\phi\times\mathrm{Id}$. Their quadratic forms are the respective planar forms plus the transverse Laplacian form, with coefficient tensors $I$ and $A\oplus I$. The product Dirichlet form and eigenbasis in the transverse ball show that the full compression $b^{1/2}L_P^{-1}M_P^{-1}b^{1/2}$ is the orthogonal sum, including multiplicities, of $T_{\mu_i t}$, $i\ge1$. The multiplier $b$ depends only on the planar variable.
+
+Choose a small interval $0<t<t_0$ on which $\lambda(\mu_1t)$ is simple, analytic, nonzero and negative. For each $i\ge2$ the compact holomorphic family
+$I-T_{\mu_i t}/\lambda(\mu_1 t)$ on the connected right half-disk $|t|<t_0$ is not identically noninvertible. Indeed for sufficiently small positive $t$ depending on $i$, both shifts are close to zero. The only eigenvalue of the $i$th block near $\lambda_0$ is $\lambda(\mu_i t)$, and
+\[
+ \lambda(\mu_i t)-\lambda(\mu_1 t)
+                     = d_j(\mu_i^j-\mu_1^j)t^j+o(t^j)\ne0.
+\]
+The analytic Fredholm alternative implies that the exceptional real $t$ for that block form a countable set. Choose $t$ avoiding the union of these countable sets. Then $\lambda(\mu_1t)$ is an algebraically simple isolated negative eigenvalue of the full product compression: it is simple in the ground transverse eigenspace and absent from all other blocks, whose operator norms tend to zero as $i\to\infty$.
+
+\emph{Smooth rounding preserving the full spectrum conjugacy.}
+The product has corners, so fix this $R$, $\phi$ and $b$ and round it as follows. Put $s_x=|x|^2$, $s_y=|y|^2/R^2$. Let $\psi_\epsilon$ be the convolution of $|\cdot|$ with a symmetric nonnegative smooth probability mollifier of radius $\epsilon$. Then $\psi_\epsilon$ is convex, lies between $|s|$ and $|s|+\epsilon$, agrees with $|s|$ for $|s|\ge\epsilon$, and has $|\psi_\epsilon'|\le1$. Take
+\[
+ F_\epsilon=\tfrac12(s_x+s_y)+
+                     \psi_\epsilon\big(\tfrac12(s_x-s_y)\big),\qquad
+ \Omega_\epsilon=\{F_\epsilon<1\}.
+\]
+The smooth maximum in the two arguments is convex and nondecreasing in either, so $F_\epsilon$ is convex. The domain is contained in $P$ and exhausts its compact subsets as $\epsilon\to0$. Its boundary is smooth for small $\epsilon$ because the coefficients of $\nabla s_x,\nabla s_y$ are nonnegative and sum to one. When both $x,y$ are nonzero the gradient cannot vanish; if one is zero at the level $1$, the other squared-radius coordinate is at least $1-\epsilon$ and dominates the smooth maximum exactly, so its gradient is nonzero. In particular $\Omega_\epsilon$ is a smooth convex domain with connected boundary.
+
+The support $S$ of $\phi-\mathrm{Id}$ lies in some $s_x\le1-\delta$ for $\delta>0$. For small $\epsilon<\delta/4$, on $S$ the condition $F_\epsilon<1$ is exactly $s_y<1$: if $s_y\le1-\delta/2$ both coordinates are sufficiently small, while if $s_y>1-\delta/2$ the smoothed maximum is exactly $s_y$. Thus $\Phi$ preserves $\Omega_\epsilon$, since it maps $S$ to itself and fixes the complement in the planar coordinate. The Dirichlet Laplacian $L_\epsilon$ on $\Omega_\epsilon$ and its conjugate $M_\epsilon$ by the volume-preserving $\Phi$ have precisely the required smooth tensors and are isospectral.
+
+Regard the inverses on $L^2(P)$ by restriction and zero extension. They converge in operator norm to $L_P^{-1}, M_P^{-1}$. For $L_\epsilon^{-1}$, the common Poincar\'e inequality on $H^1_0(P)$ gives uniform $H^1_0(P)$ bounds for zero-extended solutions of unit-bounded right sides. Given any $\epsilon_\ell\to0$ and such right sides $f_\ell$, take a weakly convergent subsequence in $L^2(P)$ and, by Rellich compactness, a strongly convergent subsequence of solutions in $L^2(P)$. Testing the weak equations against any compactly supported smooth function of $P$ (eventually supported in $\Omega_{\epsilon_\ell}$) identifies the limit with the product Dirichlet solution for the weak limit of $f_\ell$. Compactness of $L_P^{-1}$ gives the same strong limit for the product solutions. A contradiction subsequence proves norm convergence. For $M_\epsilon^{-1}$ this follows by conjugating with the fixed unitary pullback on $P$, since both $P$ and $\Omega_\epsilon$ are invariant.
+
+Hence the rounded compressions converge in norm to the full product compression. The zero-extended rounded compression is the direct sum of the actual one and zero. Apply the rank-one real contour argument to the isolated algebraically simple negative eigenvalue selected above. For fixed sufficiently small $\epsilon$, the actual compression on the smooth $\Omega_\epsilon$ has a simple negative real eigenvalue.
+
+\emph{Final couplings.}
+In dimension two retain the disk; otherwise retain the chosen rounded product. In either case there is a fixed positive smooth $b$ with a simple negative real eigenvalue of $b^{1/2}L^{-1}M^{-1}b^{1/2}$. Uniform approximation by a strictly positive polynomial, if desired, preserves the eigenvalue by the same argument, including the positivity minimum. With $\lambda<0$ the resulting eigenvalue, replace $b$ by $-b/\lambda$ while keeping $a=1$. The new compression has eigenvalue $-1$. Its similarity to $L^{-1}M^{-1}b$ gives a nonzero real $u$ with $u=-L^{-1}M^{-1}bu$. Put $v=M^{-1}bu$. This solves \eqref{eq:system}, with smoothness from elliptic bootstrapping, as before.
+\end{proof}
+
+\section*{Scope and AI use declaration}
+The results concern real scalar smooth second-order self-adjoint positive Dirichlet operators in dimension $n\ge2$. They neither assert failure for every coupling nor contradict the positive constant-ratio or one-dimensional cases. No extension to rough coefficients, higher-order operators or systems with matrix-valued principal parts is claimed. The argument uses classical compact spectral perturbation, point-supported distributions, elliptic regularity and the cited Green-kernel asymptotics. No computer search or computational certificate is required.
+
+Generative AI substantially participated in the development and checking of these arguments, including the cross-Green concentration, distributional rigidity, examples, analytic localization, and the single-coupling product and rounding construction. AI assistance was also used for literature retrieval, adversarial proof review, and preparation of this manuscript. This is an ordinary mathematical proof; no formal verification or independent human peer review is claimed. 
+
+\begin{thebibliography}{99}
+\bibitem{BP}
+M.~Banaji and C.~Pantea,
+Some results on injectivity and multistationarity in chemical reaction networks,
+\emph{SIAM J. Appl. Dyn. Syst.} \textbf{15} (2016), 807--869.
+\href{https://doi.org/10.1137/15M1034441}{doi:10.1137/15M1034441}.
+
+\bibitem{CW}
+D.~Cao and J.~Wan,
+Expansion of Green's function and regularity of Robin's function for elliptic operators in divergence form,
+\href{https://arxiv.org/abs/2401.11486v1}{arXiv:2401.11486v1}, 2024.
+
+\bibitem{LG}
+J.~L\'opez-G\'omez,
+A bridge between operator theory and mathematical biology,
+in \emph{Operator Theory and Its Applications},
+Fields Inst. Commun., vol.~25, Amer. Math. Soc., Providence, RI, 2000, pp.~383--397.
+
+\bibitem{LGP}
+J.~L\'opez-G\'omez and R.~Pardo,
+Invertibility of linear non-cooperative elliptic systems with applications to the predator-prey model,
+\emph{Nonlinear Anal.},
+\href{https://doi.org/10.1016/S0362-546X(97)00248-4}{doi:10.1016/S0362-546X(97)00248-4}.
+
+\bibitem{MS}
+E.~Mitidieri and G.~Sweers,
+Weakly coupled elliptic systems and positivity,
+\emph{Math. Nachr.} \textbf{173} (1995).
+\href{https://doi.org/10.1002/mana.19951730115}{doi:10.1002/mana.19951730115}.
+
+\bibitem{Ramm06}
+A.~G.~Ramm,
+Three open problems in analysis,
+\href{https://arxiv.org/abs/math/0603631}{arXiv:math/0603631}, 2006.
+
+\bibitem{Ramm09}
+A.~G.~Ramm,
+Some open problems in analysis,
+\emph{Aust. J. Math. Anal. Appl.} \textbf{6} (2009), no.~1, Article 15, 1--4.
+\href{https://ajmaa.org/searchroot/files/pdf/v6n1/v6i1p15.pdf}{Full text}.
+
+\bibitem{Ramm25}
+A.~G.~Ramm,
+A uniqueness result for a coupled system of elliptic PDEs,
+\emph{Ann. Math. Phys.} \textbf{8} (2025), 71--72.
+\href{https://doi.org/10.17352/amp.000148}{doi:10.17352/amp.000148}.
+\end{thebibliography}
+\end{document}
+

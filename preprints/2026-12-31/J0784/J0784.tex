@@ -1,0 +1,828 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\PD}{\operatorname{PD}}
+\newcommand{\Beta}{\operatorname{Beta}}
+\newcommand{\Var}{\operatorname{Var}}
+\DeclareMathOperator{\GEM}{GEM}
+\title[Invariant odd cycles in random stable roommates]{Invariant odd cycles in random stable roommates: mass and cycle limits}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60C05, 05C80, 05A16, 91B68}
+\keywords{Stable roommates, invariant odd cycles, signed permutation sum, Poisson--Dirichlet, Rayleigh distribution}
+\begin{document}
+\begin{abstract}
+For independent uniform strict preferences on an even number $n$ of agents, let $M_n$ be the total number of agents in the invariant odd cycles of a stable permutation. We prove that $M_n/\sqrt n$ converges in law and in all fixed positive moments to the product of independent standard Rayleigh and arcsine random variables. Thus the mean on unsolvable instances is asymptotic to $\sqrt{\pi/8}\sqrt n$, refuting the order predicted by Mertens's Conjecture 2 (2005). The proof extends Young and Studebaker's recent signed all-even identity and common-kernel estimates to prescribed odd cycles; their solvability probability theorem is credited. We obtain a uniform local formula for the odd-cycle type without singletons, Poisson--Dirichlet ranked lengths, and a joint Gaussian count limit with explicit mean and variance corrections. Rare singleton cycles in the original model are controlled separately.
+\end{abstract}
+\maketitle
+
+\section{Model and results}
+There are $n$ agents, $n$ even, each independently ranking the other $n-1$
+agents in a uniform strict order. A stable matching is a partition into pairs
+having no blocking pair. A stable permutation is a permutation $\pi$ of the
+agents satisfying
+\begin{enumerate}
+\item each $v$ weakly prefers its predecessor $\pi^{-1}(v)$ to its
+successor $\pi(v)$;
+\item no two different agents each strictly prefer the other to their own
+successor.
+\end{enumerate}
+We allow an agent to rank itself last, so singleton cycles are permitted.
+We use the predecessor/successor convention of \cite{YS}; the inverse
+permutation gives the convention of \cite{Pittel}. Tan's theorem \cite{Tan}
+gives existence of a stable permutation, invariance of all directed odd
+cycles among stable permutations, and stability after replacing any even
+cycle by either of the two alternating matchings along its edges. Thus all
+odd cycles, including any singleton, are well-defined features of the
+instance. There can be at most one singleton, since any two would block
+each other. In the even model $M_n=0$ is equivalent to solvability.
+
+Let $\Lambda_n$ denote the invariant odd-cycle length multiset, $M_n$ its
+total length, and $C_n$ its number of cycles. If $M_n=0$, set its normalized
+length sequence equal to the zero sequence. Let $L_n$ be the odd-cycle
+lengths in decreasing order, divided by their total $M_n$, padded by zeros.
+
+\begin{theorem}\label{thm:mass}
+Let $R$ have density $re^{-r^2/2}$ on $r>0$ and $V$ independently have
+the arcsine law $\Beta(1/2,1/2)$. Then
+\[
+ \frac{M_n}{\sqrt n}\ \xrightarrow{\ d\ }\ X=RV.
+\]
+For every fixed $p>0$,
+\begin{equation}\label{eq:mom}
+ \lim_{n\to\infty}\E\left(\frac{M_n}{\sqrt n}\right)^p
+ =2^{p/2}\Gamma(1+p/2)
+           \frac{\mathrm B(p+1/2,1/2)}{\pi}.
+\end{equation}
+These limits also hold conditioned on unsolvability. In particular
+\[
+ \E(M_n\mid\text{unsolvable})\sim\sqrt{\pi/8}\sqrt n.
+\]
+\end{theorem}
+
+In \cite[Conjecture 2, Eq.~(9)]{Mertens}, Mertens predicted the order
+$\sqrt{n/\log n}$ for the last conditional expectation. Theorem~\ref{thm:mass}
+gives a negative answer. The earlier work of Pittel \cite{Pittel} gave a
+strong tail bound for the odd mass and estimates for expected numbers of
+stable partitions and odd cycles counted across partitions, not the
+probability law of the actual invariant odd-cycle type. Young and
+Studebaker \cite{YS} established the distinct solvability probability
+asymptotic
+\begin{equation}\label{eq:oldP}
+ \Prob(M_n=0)\sim C_*n^{-1/4},
+ \qquad C_*=\frac{e\,2^{1/4}\Gamma(3/4)}{\sqrt\pi}.
+\end{equation}
+Their result establishes the exponent in Mertens's Conjecture 1 with a
+different constant. Our use of their signed identity and kernel method is
+essential; \eqref{eq:oldP} is not a new claim.
+
+We give further statements describing the invariant cycle type. For a
+finite multiset $\lambda$ of odd lengths $\ell\ge3$, with multiplicities
+$c_\ell$, put
+\[
+ a_\lambda=\prod_{\ell\ge3,\ \ell\ {\rm odd}}
+                 \frac{1}{\ell^{c_\ell}c_\ell!},
+ \quad |\lambda|=\sum_\ell\ell c_\ell,\quad
+ a_m=\sum_{|\lambda|=m} a_\lambda.
+\]
+We include the empty multiset, $a_0=1$.
+
+\begin{theorem}\label{thm:local}
+There is an explicit nonnegative array $S_{n,i}$, defined in
+\eqref{eq:S} below, such that for each fixed $D<\infty$,
+uniformly over types $\lambda$ containing no singleton and with
+$|\lambda|=2i\le D\sqrt n$,
+\begin{equation}\label{eq:relative}
+ \Prob(\Lambda_n=\lambda)
+       =(1+o(1))e^{1/2}a_\lambda S_{n,i}.
+\end{equation}
+For $t$ in compact subintervals of $(0,\infty)$,
+\begin{equation}\label{eq:local}
+ \sqrt n\,\Prob\!\left(M_n=2\lfloor t\sqrt n\rfloor\right)
+       \longrightarrow h(t),
+ \quad
+ h(t)=\frac{4}{\pi\sqrt t}
+       \int_t^\infty\frac{u e^{-2u^2}}{\sqrt{u-t}}\dd u,
+\end{equation}
+uniformly. For $i=o(\sqrt n)$ with $a_{2i}>0$,
+\[
+   \Prob(M_n=2i)\sim a_{2i}C_*n^{-1/4}.
+\]
+The conditional type distribution at any $2i\le D\sqrt n$ with
+$a_{2i}>0$ is within $o(1)$ in total variation of the type distribution of
+a uniform permutation of $2i$ objects whose cycles are odd and of length
+at least three, uniformly over such $i$.
+\end{theorem}
+
+For masses not feasible in the model without a singleton, the actual
+probability is exponentially small, as explained in Section~\ref{sec:singleton}.
+In particular this proviso matters at mass four.
+
+\begin{theorem}\label{thm:pd}
+Jointly,
+\[
+ \left(\frac{M_n}{\sqrt n},\, L_n,\,
+      \frac{C_n-\frac14\log n}{\sqrt{\frac14\log n}}\right)
+ \ \xrightarrow{\ d\ }\ (X,L,Z),
+\]
+where $X$ is as in Theorem~\ref{thm:mass}, $L$ has the
+Poisson--Dirichlet law $\PD(0,1/2)$ in $\ell^1$, and $Z$ is standard
+normal. These three limiting variables are independent.
+\end{theorem}
+
+\begin{theorem}\label{thm:count}
+For every fixed real $w>0$,
+\begin{equation}\label{eq:tilt}
+ n^{-(w-1)/4}\E[w^{C_n}]\longrightarrow K(w),
+\end{equation}
+where
+\begin{equation}\label{eq:K}
+ K(w)=e^{1-w}2^{(w-1)/2}
+       \frac{\Gamma(1/2)}{\Gamma(w/2)}
+       \E[X^{(w-1)/2}].
+\end{equation}
+This convergence is locally uniform for complex $w$ near $1$.
+With $\gamma_{\!E}$ Euler's constant and
+$c_0=-1+\gamma_{\!E}/4+(3/4)\log 2$,
+\begin{align*}
+ \E C_n&=\tfrac14\log n+c_0+o(1),\\
+ \Var C_n&=\tfrac14\log n+c_0-\pi^2/32+o(1).
+\end{align*}
+All fixed moments of the standardized count converge to the corresponding
+normal moments.
+\end{theorem}
+
+\section{The singleton exception}\label{sec:singleton}
+Although complete preferences are assumed, a stable permutation
+can have a singleton. Odd cycles are invariant, so there is a common
+singleton event $B_n$. On $B_n$, resolve all long even cycles to
+transpositions. The resulting stable reduced partition has one fixed point,
+odd cycles of lengths at least three, and transpositions. Denote by $m$ the
+number of non-singleton odd vertices; $m$ is odd. Pittel
+\cite[Lemma~4.2 and Corollary~4.3]{Pittel}, using the inverse permutation
+convention, bounds the stability probability of any such reduced partition
+by
+\[
+       \frac{C e^{-\sqrt n}}{(n+m-2)!!}.
+\]
+In particular $\Prob(B_n)=O(n^2e^{-\sqrt n})$.
+We will need one weighted version, to keep subsequent count tilts valid
+even on such instances.
+
+Let
+\begin{equation}\label{eq:amw}
+ a_m(w)=[z^m]\exp\left(w\sum_{\ell\ge3,\ \ell\ {\rm odd}}
+                       \frac{z^\ell}{\ell}\right)
+       =[z^m]e^{-wz}(1+z)^{w/2}(1-z)^{-w/2}.
+\end{equation}
+For real $w>0$ these coefficients are nonnegative, and
+$a_m(1)=a_m$. Counting over a singleton, its remaining odd cycles and
+transpositions, the sum of $w^{\#\text{odd cycles}}$ over reduced
+permutations with these parameters is
+\[
+   \frac{w\,n!\,a_m(w)}
+        {2^{(n-1-m)/2}((n-1-m)/2)!}.
+\]
+Since each instance on $B_n$ has at least one such stable permutation,
+and all its odd cycles are invariant, summing the weighted probability
+bound gives
+\begin{equation}\label{eq:singleton}
+ \E[w^{C_n}\one_{B_n}]
+  \le Cw n e^{-\sqrt n}
+          \sum_{\substack{m\le n-1\\m\ {\rm odd}}}a_m(w).
+\end{equation}
+Here the factor after extracting $n$ and $e^{-\sqrt n}$ is bounded above
+by one: for $N=n-1$ odd it is
+\[
+ \frac{N!}{2^{(N-m)/2}((N-m)/2)!(N+m-1)!!}.
+\]
+It equals one at $m=1$ and its ratio when $m$ increases by two is
+$(N-m)/(N+m+1)\le1$. The coefficient estimate proved in
+Section~\ref{sec:count} bounds the right hand side of \eqref{eq:singleton}
+by a polynomial in $n$ times $e^{-\sqrt n}$, uniformly for $w$ in compact
+positive intervals. The same estimate controls absolute values for
+complex $w$ near one by replacing $w$ by $|w|$. Thus singleton events
+can be ignored in polynomially weighted asymptotics and in the fixed count
+tilts, but not in exact statements about individual instances. We retain
+the original model throughout.
+
+\section{The signed identity for prescribed odd cycles}
+We now prove the key refinement of the all-even signed identity
+\cite[Theorem~A.1]{YS}. For an individual stable permutation let
+$\ell_e(\pi)$ be the number of its even cycles of length at least four.
+
+\begin{lemma}\label{lem:signed}
+For every complete strict-preference instance $I$ and every odd type
+$\lambda$ with all lengths at least three,
+\[
+ \one\{\Lambda(I)=\lambda\}
+   =\sum_{\substack{\pi\ {\rm stable\ in}\ I\\
+                    \text{odd type of }\pi=\lambda}}
+                     (-1)^{\ell_e(\pi)}.
+\]
+The same equality holds with a prescribed labeled directed collection
+of odd cycles in place of $\lambda$.
+\end{lemma}
+\begin{proof}
+If no stable permutation has the prescribed odd cycles, the statement
+is immediate. Otherwise, their directed collection $\mathcal O$ is
+fixed by Tan's theorem. Delete their vertices, and denote the residual
+set by $W$ (of even size). For each $v\in W$, retain those residual
+agents ranked above every $o\in\mathcal O$ that strictly prefers $v$
+to its successor in $\mathcal O$. If there is no such $o$, no
+restriction is placed. Call a residual pair acceptable if both endpoints
+retained each other. Make a complete strict-preference instance on
+$W$ by listing acceptable agents first at each vertex in their original
+order, followed by the other residual agents in arbitrary strict order.
+
+For any stable permutation of the original instance, its residual
+cycle edges are acceptable: its successor at each residual vertex
+must pass the preceding threshold, as otherwise a cross-pair with
+$\mathcal O$ blocks. Its predecessor is weakly preferred to the successor,
+so the reverse endpoint also passes the threshold. Conversely an all-even
+stable permutation of the completed residual instance using only acceptable
+edges extends with $\mathcal O$ to a stable permutation of $I$.
+Cross-pairs cannot block by the threshold, pairs internal to
+$\mathcal O$ were already nonblocking, and residual pairs that are
+unacceptable have some endpoint preferring its acceptable assigned
+successor. Acceptable comparisons agree with the original preferences.
+The same argument in reverse shows that restriction preserves stability.
+
+To apply the completed-instance identity, we must show that every stable
+all-even residual permutation uses acceptable edges. There is a stable
+perfect matching $M$ using acceptable edges, obtained by resolving all
+long even cycles in an original stable permutation. Let $N$ be any stable
+perfect matching of the completed instance. On a nontrivial alternating
+cycle in $M\triangle N$, color each vertex by which of its two partners
+it prefers. Every $M$-edge has at most one endpoint preferring $M$, by
+stability of $N$. Every $N$-edge has at most one endpoint preferring $N$,
+by stability of $M$. The two colors cover the vertices disjointly, so
+both inequalities are equalities on the cycle. Each edge has exactly
+one endpoint of each color. An unacceptable edge of $N$ would have two
+endpoints preferring their acceptable partners in $M$, a contradiction.
+Common edges are acceptable. Thus every stable matching $N$ uses
+acceptable edges. Resolving each long even cycle of a stable all-even
+permutation, in either alternating way, shows that every cycle edge
+occurs in some stable matching and is therefore acceptable.
+
+We have a bijection of the stable all-even permutations of the completed
+residual instance with the original stable permutations, preserving
+$\ell_e$. The completed residual instance is solvable; its signed
+all-even sum is one by \cite[Theorem~A.1]{YS}. If $W$ is empty, the empty
+permutation contributes one as well. Summing for the prescribed type
+or directed configuration proves the assertion.
+\end{proof}
+
+This is an acceptable-pair reduction of the kind in
+\cite[Section~3]{GM}, followed by the exact signed count from \cite{YS}.
+It is an identity for the actual invariant odd cycles, not a law sampled
+with multiplicity according to the number of stable partitions.
+
+\section{Kernels and their common approximation}\label{sec:kernel}
+For a fixed-point-free permutation $\pi$ let $A$ be the set of its
+vertices on cycles of length at least three, write $r=|A|$, let $B$
+be the matching of its other vertices, and let $H$ be the simple
+undirected two-regular graph on $A$ obtained from the long cycles.
+The graph $H$ may contain odd cycles and has exactly $r$ edges.
+For each ordered pair $v\ne u$ use independent uniform scores in $[0,1]$
+with smaller score meaning higher preference. Condition on the
+successor scores $x_v$. The predecessor score at a long-cycle vertex
+is an independent score that must be smaller than $x_v$, giving a
+factor $x_v$. Edges in the cyclic neighbors cannot block under that
+condition; each other unordered pair contributes a factor $1-x_vx_u$.
+The conditional events use disjoint scores. Thus
+\begin{equation}\label{eq:pH}
+ p_\pi=\int_{[0,1]^n}
+       \prod_{v\in A}x_v
+       \prod_{\{u,v\}\notin B\cup H}(1-x_ux_v)\dd x,
+\end{equation}
+where each unordered pair in the product is distinct and contains no
+loop. This is the same conditioning as in \cite{Pittel,YS}.
+For even $r$ let $J_{n,r}=1/(n+r-1)!!$.
+
+\begin{lemma}\label{lem:kern}
+Uniformly over fixed-point-free permutations, $p_\pi\le C J_{n,r}$.
+For even $r\le\sqrt n\log n$, there are positive $b_{n,r}$ depending
+only on $n,r$ such that
+\begin{align}
+ |p_\pi-b_{n,r}|
+  &\le C J_{n,r}\left(\frac{r^2\log^8 n}{n^2}
+                      +e^{-c\log^2 n}\right),\label{eq:err1}\\
+ \left|\frac{b_{n,r}}{J_{n,r}}-e^{1/2}\right|
+  &\le C\left(n^{-1/2}+\frac rn+\frac{\log^8 n}{n}\right).
+  \label{eq:err2}
+\end{align}
+\end{lemma}
+\begin{proof}
+These are the estimates of \cite[Lemmas 3.1--3.3, Propositions
+4.1--4.2]{YS}, with their two-regular graph allowed to contain odd
+cycles. We give the details of that extension, since the stated
+propositions in \cite{YS} assume even cycles.
+
+Let $S=\sum_v x_v$, $q=\sum_v x_v^2$. For any excluded graph $D$
+of maximum degree two, $\sum_D x_vx_u\le q$ and
+$\sum_D x_v^2x_u^2\le\sum_v x_v^4\le q$ on the cube. Using
+$\log(1-z)\le-z-z^2/2$ gives
+\[
+ e^{S^2/2}\prod_{\{u,v\}\notin D}(1-x_ux_v)
+       \le \exp(9q/4-q^2/4)\le e^{81/16}.
+\]
+The reference density on the positive orthant proportional to
+$\prod_{v\in A}x_v e^{-S^2/2}$ has normalizer $J_{n,r}$, by the
+radial-simplex change of variables $x_v=S u_v$. Under its normalized
+law $\mu_{n,r}$, $S^2$ is chi-squared with $n+r$ degrees of freedom
+and $u$ is independent Dirichlet with parameters two on $A$ and one
+otherwise. These facts are also \cite[Lemma 3.1]{YS}. They prove
+the first bound. The region
+\[
+ G=\{S\le2\sqrt n,\ \max_v u_v\le\log^2 n/n\}
+\]
+has reference complement probability $O(e^{-c\log^2 n})$ uniformly;
+this follows by the chi-squared exponential tail and beta marginal
+tails, as in \cite[Lemma 3.2]{YS}. On $G$, $a=\max x_v\le
+2\log^2 n/\sqrt n$. Write $W(x)$ for the integrand with only the
+matching $B$ excluded. Since $ra^2=o(1)$,
+\[
+ \prod_{\{u,v\}\in H}(1-x_ux_v)^{-1}
+     =1+\sum_{\{u,v\}\in H}x_ux_v+O(r^2 a^4).
+\]
+The integral of $W x_ux_v$ on $G$ is identical for every two distinct
+vertices in $A$ by symmetry. Hence set
+$b_{n,r}=\int_G W(x)(1+r x_ux_v)\dd x$ for any such pair
+(the extra term absent for $r=0$). The expansion plus the upper
+kernel bound and cutoff prove \eqref{eq:err1}; evenness of individual
+cycles has not been used.
+
+For clarity, the leading approximation of this common term is the
+same as in \cite[Proposition 4.2]{YS}. Put
+$h_B=\sum_{\{u,v\}\in B}x_ux_v$. Expanding the matching-only kernel
+relative to the reference density yields on $G$
+\[
+  T_W=e^{S^2/2}\prod_{\{u,v\}\notin B}(1-x_ux_v),\qquad
+  \log T_W=q/2+h_B-q^2/4+O(\log^8 n/n).
+\]
+Indeed the diagonal and matching squared terms are bounded by
+$O(na^4+a^2q)$ and the cubic remainder by $O(a^2q^2)$, all within
+the displayed bound since $q\le aS$. The elementary Dirichlet
+moments \cite[Lemma 3.3]{YS} depend only on $A,B$ and give
+\begin{gather*}
+ \E_\mu q=2+O(r/n+1/n),\qquad
+ \E_\mu h_B=\tfrac12+O(r/n+1/n),\\
+ \Var_\mu q,\ \Var_\mu h_B=O(1/n).
+\end{gather*}
+As $h_B\le q/2$, the exponent $q/2+h_B-q^2/4$ is bounded
+above by one. Expanding around $q=2,h_B=1/2$ and using the
+moments bounds its mean absolute deviation from $1/2$ by
+$O(n^{-1/2}+r/n)$. Lipschitz comparison of exponentials below one,
+the cutoff error, and the Taylor error show that
+$\int_G W/J_{n,r}$ differs from $e^{1/2}$ by the bound in
+\eqref{eq:err2}. The additional linear term contributes $O(r/n)$
+because $\E_\mu x_ux_v=O(1/n)$. This proves \eqref{eq:err2}.
+\end{proof}
+
+\section{A positive approximation to the type law}\label{sec:approx}
+Define the coefficients for long even cycles
+\[
+ d_j=[z^j] e^{z/2}\sqrt{1-z},\qquad
+ v_j=[z^j] e^{-z/2}(1-z)^{-1/2}.
+\]
+These are the signed and unsigned counts divided by $(2j)!$ for
+permutations of $2j$ labels with even cycles of length at least four.
+We use \cite[Lemma 5.1]{YS}:
+\begin{gather}
+ d_0=1,\ d_1=0,\ d_j<0\ (j\ge2),\qquad
+ \sum_{j\ge2}|d_j|=1, \label{eq:d-sign}\\
+ |d_j|\sim \frac{e^{1/2}}{2\sqrt\pi}\,j^{-3/2},
+ \quad |d_j|\le Cj^{-3/2},\qquad
+ 0\le v_j\le C(j+1)^{-1/2}. \label{eq:d-est}
+\end{gather}
+The odd coefficients are
+\[
+ a_m=[z^m]\exp\left(\sum_{\ell\ge3,\ \ell\ {\rm odd}}
+                               z^\ell/\ell\right)
+    =[z^m]\frac{e^{-z}(1+z)}{\sqrt{1-z^2}}.
+\]
+In particular
+\begin{equation}\label{eq:a-est}
+ a_m\le C(m+1)^{-1/2},\qquad
+ a_m\sim e^{-1}\sqrt{2/\pi}\,m^{-1/2}.
+\end{equation}
+For either parity of $m$, this follows by convolution of the central
+binomial coefficients of $(1-z^2)^{-1/2}$ with the factorially
+summable coefficients of $e^{-z}(1+z)$. The sum of the latter
+coefficients in either parity is $1/e$, as seen by evaluating at
+$1$ and $-1$. Split at degree $m/2$ and apply Stirling's formula
+to obtain both the bound and asymptotic.
+
+For $0\le k\le n/2$ put
+\[
+ A_{n,k}=\prod_{h=0}^{k-1}\frac{n-2h}{n+2h+1},
+ \qquad A_{n,0}=1,
+\]
+and extend it by zero for larger $k$. This product is nonincreasing,
+\begin{equation}\label{eq:A-est}
+ A_{n,k}\le e^{-k^2/(4n)},\qquad
+ A_{n,\lfloor t\sqrt n\rfloor}\longrightarrow e^{-2t^2}
+\end{equation}
+uniformly for compact $t\ge0$: these are obtained by elementary
+logarithmic expansion (\cite[Lemma 5.1 and proof of Lemma 6.1]{YS}).
+If a type $\lambda$ has $2i$ odd vertices and there are $2j$ long
+even vertices, the number of such permutations, counted with sign, is
+\[
+   \frac{n!\,a_\lambda d_j}
+       {2^{(n-2i-2j)/2}((n-2i-2j)/2)!}.
+\]
+The unsigned version has $v_j$ in place of $d_j$. Multiplication
+by $J_{n,2(i+j)}$ reduces the factorial quotient exactly to
+$a_\lambda d_j A_{n,i+j}$, or $a_\lambda v_j A_{n,i+j}$.
+This is the ordinary directed-cycle enumeration, with both
+orientations included.
+
+Set
+\begin{align}
+ S_{n,i}&=\sum_{j\ge0}d_j A_{n,i+j}
+       =\sum_{j\ge2}|d_j|(A_{n,i}-A_{n,i+j}), \label{eq:S}\\
+ q_n(\lambda)&=e^{1/2}a_\lambda S_{n,i}. \label{eq:qtype}
+\end{align}
+These define a nonnegative finite measure on types without singletons.
+They are zero beyond $i>n/2$. We extend the measure by zero to types
+with a singleton. The second representation in \eqref{eq:S} follows
+from \eqref{eq:d-sign}, and is crucial.
+
+\begin{proposition}\label{prop:TV}
+For every fixed $p\ge0$,
+\[
+ \sum_{\lambda}(1+|\lambda|/\sqrt n)^p
+       |\Prob(\Lambda_n=\lambda)-q_n(\lambda)|\longrightarrow0 .
+\]
+\end{proposition}
+\begin{proof}
+The singleton contribution is $o(1)$ by the polynomial weight and
+Section~\ref{sec:singleton}. On other types take expectations in
+Lemma~\ref{lem:signed} and group permutations by $i,j$. First replace
+each stability probability by $b_{n,2(i+j)}$ for $2(i+j)\le\sqrt n\log n$,
+summing absolute errors in \eqref{eq:err1} with unsigned counts. At each
+$k=i+j$, the unsigned long-cycle coefficient (without $A_{n,k}$)
+is at most the coefficient of
+$\exp(\sum_{\ell\ge3}z^\ell/\ell)$ at $2k$, which is at most one
+by positive coefficientwise comparison with $(1-z)^{-1}$.
+Hence by \eqref{eq:A-est} the total first error is
+$O_p(n^{-1/2}\log^8 n)+O(e^{-c'\log^2 n})$; here the weighted sum
+of $k^2 e^{-k^2/(4n)}$ is $O_p(n^{3/2})$.
+The tail beyond the cutoff is smaller than any inverse power by
+the uniform kernel bound and the same unsigned counts.
+
+Next apply \eqref{eq:err2} \emph{after} grouping the common terms at
+each $\lambda,j$. On the cutoff its relative error is at most
+\[
+ \epsilon_n=C(n^{-1/2}\log n+\log^8 n/n).
+\]
+The sum of the absolute signed multipliers with the weight is
+bounded by
+\[
+ \sum_{i\ge0}a_{2i}(1+2i/\sqrt n)^p e^{-i^2/(4n)}
+                      \sum_j |d_j| = O_p(n^{1/4})
+\]
+using \eqref{eq:d-sign} and \eqref{eq:a-est}. Its product with
+$\epsilon_n$ tends to zero. Restoring the truncated scalar
+terms costs only the Gaussian tail by the unsigned counts.
+Combining these bounds gives the claim.
+\end{proof}
+
+\section{The mass density and local estimates}
+We next analyze the positive measure~\eqref{eq:qtype}. Along
+$i/\sqrt n\to t\in[0,\infty)$ we have
+\begin{equation}\label{eq:Slim}
+ n^{1/4}S_{n,i}\longrightarrow
+  \frac{e^{1/2}}{2\sqrt\pi}\int_0^\infty
+       s^{-3/2}\big(e^{-2t^2}-e^{-2(t+s)^2}\big)\dd s,
+\end{equation}
+uniformly on compact $t$-intervals, including zero. Indeed for any
+indices $i,j$ the product gives
+\begin{equation}\label{eq:diff}
+  0\le A_{n,i}-A_{n,i+j}
+       \le A_{n,i}\min(1,Cj(i+j)/n).
+\end{equation}
+For $i+j\le n/2$ this follows from $1-\prod(1-z_h)\le\sum z_h$,
+with $z_h=(4h+1)/(n+2h+1)$. If $i+j>n/2$ and $i\le n/2$, then
+$j(i+j)/n\ge1/2$; choose the constant accordingly.
+If $i>n/2$, both sides vanish. The asymptotics of \eqref{eq:d-est}
+and \eqref{eq:A-est} make the middle portion a Riemann sum on
+$\delta\sqrt n\le j\le T\sqrt n$. For $t$ in a fixed compact set,
+\eqref{eq:diff} gives an error $O(\sqrt\delta+\delta^{3/2})$
+after multiplying by $n^{1/4}$ near zero, and $\sum_{j>T\sqrt n}
+|d_j|$ gives $O(T^{-1/2})$ near infinity. These bounds prove
+\eqref{eq:Slim}. More generally split at $\sqrt n$ in
+\eqref{eq:diff} to obtain
+\begin{equation}\label{eq:Sbound}
+  S_{n,i}\le C n^{-1/4}(1+i/\sqrt n)e^{-i^2/(4n)}.
+\end{equation}
+
+The mass marginal of $q_n$ at $2i$ is $e^{1/2}a_{2i}S_{n,i}$.
+Using \eqref{eq:a-est} and \eqref{eq:Slim}, for $t>0$,
+\begin{equation}\label{eq:h}
+ \sqrt n\,q_n(M=2\lfloor t\sqrt n\rfloor)\longrightarrow
+ h(t)=\frac{1}{2\pi\sqrt t}\int_0^\infty
+       s^{-3/2}\big(e^{-2t^2}-e^{-2(t+s)^2}\big)\dd s.
+\end{equation}
+The convergence is uniform on positive compact intervals. The small-$i$
+part $i<\delta\sqrt n$ has total mass $O(\sqrt\delta+n^{-1/4})$
+by \eqref{eq:Sbound} and \eqref{eq:a-est}; the large-$i$ part
+$i>T\sqrt n$ has Gaussian tails, even after any fixed polynomial
+weight on $i/\sqrt n$. Thus Riemann summation shows convergence of
+$M/(2\sqrt n)$ under $q_n$ to density $h$, with convergence of every
+fixed positive moment.
+
+Integrating by parts in \eqref{eq:h}, its boundary terms vanish,
+and the expression equals the density in \eqref{eq:local}.
+For $U$ with density $4u e^{-2u^2}$ on $u>0$, and independent
+$V\sim\Beta(1/2,1/2)$, the density of $UV$ is precisely $h$:
+condition on $U=u$ and substitute $t=uv$. In particular $h$ integrates
+to one, and $2U$ is standard Rayleigh. Proposition~\ref{prop:TV}
+transfers both the law and moment convergence to $M_n/\sqrt n$.
+Taking the product of Rayleigh and beta moments yields
+\eqref{eq:mom}. The limiting law has no atom at zero, so
+$\Prob(M_n=0)\to0$. Conditioning on $M_n\ne0$ does not change the
+limits, since the zero event contributes no positive moment and its
+probability tends to zero. The case $p=1$ of \eqref{eq:mom} is
+$\sqrt{\pi/8}$. This proves Theorem~\ref{thm:mass}.
+
+\subsection{Relative estimates at a fixed type}
+Fix a type $\lambda$ without singleton, $|\lambda|=2i\le D\sqrt n$.
+The first error estimate in the proof of Proposition~\ref{prop:TV}
+at this individual type, using the unsigned coefficient $v_j$, is
+\[
+ a_\lambda O_D(n^{-3/4}\log^8 n)+a_\lambda O(e^{-c'\log^2 n}).
+\]
+Indeed the weighted sums needed here are
+$\sum_j(i+j)^2v_j A_{n,i+j}=O_D(n^{5/4})$ and
+$\sum_j v_j A_{n,i+j}=O(n^{1/4})$, by \eqref{eq:d-est},
+\eqref{eq:A-est}. The second error, already grouped by sign, is
+$a_\lambda O(\epsilon_n)$ using $\sum_j|d_j|=2$. The integral in
+\eqref{eq:Slim} is continuous and positive also at $t=0$.
+Hence $\inf_{i\le D\sqrt n}n^{1/4} S_{n,i}$ is bounded away
+from zero for sufficiently large $n$. Dividing these errors by
+\eqref{eq:qtype} proves \eqref{eq:relative} uniformly. The
+assertion also holds for a specified labeled configuration of the
+same type because relabeling makes all configurations equiprobable.
+
+Summing over all types at a given mass $2i$ without singleton
+gives $e^{1/2} a_{2i}S_{n,i}(1+o(1))$ for their probability.
+When $a_{2i}>0$ and $i\le D\sqrt n$, this is bounded below by
+$c_D n^{-1/2}$, using \eqref{eq:a-est} and the finite small
+indices. Therefore the singleton probability in
+Section~\ref{sec:singleton} is negligible relatively. For fixed
+positive compact intervals this proves the local limit
+\eqref{eq:local} from \eqref{eq:h}. At $i=o(\sqrt n)$ with
+$a_{2i}>0$, use \eqref{eq:Slim} at $t=0$. Integration by parts gives
+\[
+ \int_0^\infty s^{-3/2}(1-e^{-2s^2})\dd s
+     =2^{5/4}\Gamma(3/4)
+\]
+and hence $e^{1/2}S_{n,i}\sim C_*n^{-1/4}$, with the previously
+known constant \eqref{eq:oldP}. Finally \eqref{eq:relative}
+gives conditional type probabilities asymptotically
+$(1+o(1))a_\lambda/a_{2i}$ uniformly on these types, with
+the singleton types carrying a uniformly negligible conditional mass.
+This proves Theorem~\ref{thm:local}.
+
+\section{Poisson--Dirichlet lengths and the count CLT}\label{sec:pd}
+By Proposition~\ref{prop:TV} with $p=0$, it suffices for distributional
+statements to sample the normalized measure proportional to $q_n$,
+whose total mass tends to one. Conditional on total $m=2i$, its type
+law is exactly that of a uniform permutation of $m$ labels whose
+cycles are odd with length at least three. The mass tends to infinity
+in probability by Theorem~\ref{thm:mass}, and
+$\log M_n=\frac12\log n+O_{\Prob}(1)$ on nonempty masses
+under either law. We analyze that constrained permutation at size $m$,
+which may be of either parity when cycles are removed.
+
+Let $J_m$ be the length of the cycle containing a chosen uniform
+label. By choosing its other $j-1$ labels, ordering them in a cycle,
+and partitioning the rest,
+\[
+ \Prob(J_m=j)=\frac{a_{m-j}}{m a_m}
+                \quad (j\ge3\ {\rm odd}),
+\]
+where infeasible remainders contribute zero. Conditional on the
+cycle and its length, the remaining permutation is uniform with the
+same constraint on the remaining labels. By \eqref{eq:a-est}, along
+either parity,
+\[
+ J_m/m\ \xrightarrow{\ d\ }\ \Beta(1,1/2).
+\]
+Indeed in the bulk this is a Riemann sum on odd $j$ with density
+$\tfrac12(1-u)^{-1/2}$. The coefficient bound controls the
+two endpoints by $O(\delta)$ and $O(\sqrt\delta)$, including
+the possible $m-j=0$ term $O(m^{-1/2})$.
+Choosing a uniform remaining label repeatedly, the successive
+fractions of remaining mass converge jointly, for each fixed number
+of choices, to independent $\Beta(1,1/2)$ variables. This follows
+by induction from the conditional uniform permutation property and
+the fact that the residual size after finitely many choices tends
+to infinity in probability. The size-biased ordered normalized
+cycle lengths thus converge in finite-dimensional law to the stick
+break $\GEM(1/2)$, with successively independent beta fractions.
+The remaining mass after $k$ choices is bounded by one and has
+expectation converging to $(1/3)^k$. Markov's inequality gives
+tight tails in $\ell^1$ uniformly in the limit as $k\to\infty$.
+Hence full convergence in $\ell^1$ follows, and decreasing
+rearrangement, nonexpansive in $\ell^1$, yields $\PD(0,1/2)$.
+Conditional convergence is uniform for sufficiently large sizes;
+combined with the mass law it gives independence of the limiting
+ranked sequence and mass.
+
+We record the count CLT for a constrained permutation; the coefficient
+proof also needed for the original model's tilts follows in the
+next section. With $N_m$ the cycle count at size $m$,
+\[
+ \E[w^{N_m}]=a_m(w)/a_m(1),\qquad
+ a_m(w)\sim\frac{e^{-w}2^{w/2}}{\Gamma(w/2)}m^{w/2-1},
+\]
+uniformly for real $w$ near one by \eqref{eq:coeffw} below.
+Putting $w=\exp(s/\sqrt{\frac12\log m})$ yields convergence of
+the mgf for $(N_m-\frac12\log m)/\sqrt{\frac12\log m}$
+to $e^{s^2/2}$. Thus the standardized count is asymptotically normal.
+
+Independence of this normal limit from the stick break can be seen by
+exposing the first $k$ size-biased cycles. The conditional remaining
+count has the same CLT at the residual size $m'$, and
+$\log m'=\log m+O_{\Prob}(1)$ for fixed $k$, because the limiting
+residual proportion is positive almost surely. The $k$ removed
+cycles are negligible on the scale $\sqrt{\log m}$. Conditional
+convergence therefore gives independence of the normal limit from
+every finite initial segment of the stick break. The tight
+$\ell^1$ tails just established transfer this to the whole stick
+break and its decreasing rearrangement. Finally apply uniform
+conditional convergence over the random mass, using
+$\log m=\frac12\log n+O_{\Prob}(1)$ to replace count center and scale
+by $\frac14\log n$ and its square root. The singleton event has
+vanishing probability and the original law is transferred by
+Proposition~\ref{prop:TV}. This proves Theorem~\ref{thm:pd}.
+
+\section{Exponential count tilts and moments}\label{sec:count}
+We finish by proving the stronger count moment statements.
+For fixed $w>0$ and also locally uniformly for complex $w$ with
+$|w-1|\le 1/10$, the coefficients \eqref{eq:amw} satisfy
+\begin{equation}\label{eq:coeffw}
+ a_m(w)\sim\frac{e^{-w}2^{w/2}}{\Gamma(w/2)}\,m^{w/2-1},
+ \qquad |a_m(w)|\le C(m+1)^{\Re(w)/2-1}.
+\end{equation}
+For the real statement, the constant and convergence are uniform
+on compact subsets of $(0,\infty)$. To prove \eqref{eq:coeffw},
+write $b_l(w)$ for coefficients of $e^{-wz}(1+z)^{w/2}$.
+Uniformly over such parameter sets, they are absolutely summable,
+with $|b_l(w)|\le C(l+1)^{-1-\Re(w)/2}$ (from the binomial
+coefficient formula and factorial convolution). The coefficients
+of $(1-z)^{-w/2}$ are
+$\Gamma(k+w/2)/(\Gamma(w/2)\Gamma(k+1))$, asymptotic
+uniformly to $k^{w/2-1}/\Gamma(w/2)$. Splitting their
+convolution at $l=m/2$, dominated convergence on the first
+sum pays $\sum_l b_l(w)=e^{-w}2^{w/2}$, and the second
+sum is bounded in modulus by
+\[
+  C m^{-1-\Re(w)/2}
+     \sum_{k\le m/2}(k+1)^{\Re(w)/2-1}=O(m^{-1}),
+\]
+which is negligible. This proves \eqref{eq:coeffw}, and justifies the
+coefficient bounds used in \eqref{eq:singleton} and the constrained
+count CLT.
+
+We claim that the signed comparison of Proposition~\ref{prop:TV}
+also works for $w^{C_n}$ with error $o(n^{(\Re w-1)/4})$ on the
+above parameter sets. First, singleton terms are negligible by
+\eqref{eq:singleton}. For real $w\ge1$, the unsigned long-cycle
+EGF when each odd cycle receives weight $w$ is
+\[
+ e^{-wz-z^2/2}(1+z)^{(w-1)/2}(1-z)^{-(w+1)/2}.
+\]
+The first two factors before $(1-z)^{-(w+1)/2}$ have absolutely
+summable coefficients (the power of $1+z$ may also be zero or a
+nonnegative integer). Thus the coefficient of degree $r$ is
+$O_w((r+1)^{(w-1)/2})$. For $0<w<1$, the unweighted
+coefficient upper bound one suffices. In the first replacement
+\eqref{eq:err1} these estimates and the Gaussian product bound
+give total error
+\[
+ O_w(n^{(\max(w,1)-3)/4}\log^8 n)
+\]
+plus superpolynomially small tails. The second replacement
+\eqref{eq:err2}, grouping the signed coefficients first, is
+bounded by
+\[
+ O_w\big(\epsilon_n n^{w/4}\big),
+\]
+because $\sum_i a_{2i}(w)e^{-i^2/(4n)}=O_w(n^{w/4})$ by
+\eqref{eq:coeffw} and $\sum_j|d_j|=2$. Both bounds are
+$o(n^{(w-1)/4})$. For complex $w$ near one, bound both
+original comparison errors with $|w|$ in place of $w$. Their
+exponents relative to $(\Re w-1)/4$ are at most
+\[
+ -\tfrac12+\tfrac{\max(|w|,1)-\Re w}{4},
+ \qquad -\tfrac14+\tfrac{|w|-\Re w}{4},
+\]
+respectively (apart from logarithms), uniformly negative when
+$|w-1|\le1/10$. This verifies the claimed comparison. In particular
+\begin{equation}\label{eq:wq}
+ \E[w^{C_n}]=
+ e^{1/2}\sum_{i\ge0}a_{2i}(w)S_{n,i}
+       +o(n^{(\Re w-1)/4}).
+\end{equation}
+
+For the scalar sum in \eqref{eq:wq}, the asymptotic ratio
+from \eqref{eq:coeffw} is
+\[
+ \frac{a_{2i}(w)}{a_{2i}(1)}
+ \sim e^{1-w}2^{(w-1)/2}
+             \frac{\Gamma(1/2)}{\Gamma(w/2)}(2i)^{(w-1)/2}.
+\]
+It follows from the mass Riemann limit \eqref{eq:h} that the
+normalized sum in \eqref{eq:wq} tends to $K(w)$ in \eqref{eq:K}.
+To check that no boundary mass is lost by this ratio, use
+\eqref{eq:Sbound} and \eqref{eq:coeffw} directly: after
+normalizing, the part $i\le\delta\sqrt n$ is
+$O(\delta^{\Re(w)/2}+n^{-\Re(w)/4})$, and the large-$i$
+part has Gaussian tails. These estimates also give uniform convergence
+on compact real sets and on the complex disk in question.
+The complex Riemann sums can be taken with real logarithms for positive
+masses; the extremal real exponents on this disk give uniform integrable
+bounds. The moment formula $\E X^p=2^{p/2}\Gamma(1+p/2)
+\mathrm B(p+1/2,1/2)/\pi$ extends analytically to $\Re p>-1/2$.
+Thus $K$ is analytic near one with $K(1)=1$, and is nonvanishing in
+a smaller disk. This proves \eqref{eq:tilt}.
+
+Taking logarithms in a smaller complex neighborhood of $t=0$,
+locally uniformly there,
+\[
+ \log \E[e^{t C_n}]
+   =\tfrac14\log n\, (e^t-1)+\log K(e^t)+o(1).
+\]
+Cauchy differentiation controls mean and variance. For the constants
+one computes from the gamma-beta formula
+\[
+ \E\log X=-\gamma_{\!E}/2-\tfrac32\log 2,\qquad
+ \Var(\log X)=3\pi^2/8.
+\]
+Differentiating \eqref{eq:K} thus gives
+$(\log K)'(1)=c_0$ and $(\log K)''(1)=-\pi^2/32$.
+The displayed cumulant expansion proves the mean and variance estimates.
+Substitution of $t=s/\sqrt{(\log n)/4}$, with centering, gives
+uniform convergence of the analytic standardized mgf on a fixed complex
+neighborhood of $s=0$ to $e^{s^2/2}$. Its derivatives converge by
+Cauchy's formula, establishing convergence of every fixed moment.
+This completes Theorem~\ref{thm:count}.
+
+\begin{remark}
+The count is always even, since $n$ is even and even cycles contribute
+an even number of vertices. The complex asymptotic in
+Theorem~\ref{thm:count} is strictly local around $w=1$; it is not an
+assertion of global Poisson approximation.
+\end{remark}
+
+\section*{Acknowledgment and AI-use statement}
+This paper consolidates an existing AI-assisted research draft.
+OpenAI language models contributed substantively to the signed
+odd-type reduction, analytic approximations and limiting probability
+laws, source and adversarial proof checks, and manuscript writing.
+The explicit source dependencies on Tan, Pittel, and Young and
+Studebaker are essential. The proof of the distinct solvability
+probability asymptotic belongs to Young and Studebaker.
+This manuscript is an ordinary mathematical argument, not a
+formal verification or an assertion of completed independent human
+refereeing.
+
+\begin{thebibliography}{9}
+\bibitem{GM} F. Glitzner and D. F. Manlove,
+\emph{Structural and algorithmic results for stable cycles and partitions
+in the roommates problem},
+\href{https://arxiv.org/abs/2406.00437}{arXiv:2406.00437} (2024).
+\bibitem{Mertens} S. Mertens, \emph{Random stable matchings},
+J. Stat. Mech. Theory Exp. (2005), P10008.
+\href{https://doi.org/10.1088/1742-5468/2005/10/P10008}
+ {doi:10.1088/1742-5468/2005/10/P10008};
+\href{https://arxiv.org/abs/cond-mat/0509221}{cond-mat/0509221}.
+\bibitem{Pittel} B. Pittel, \emph{On random stable partitions},
+Internat. J. Game Theory \textbf{48} (2019).
+\href{https://doi.org/10.1007/s00182-018-0635-9}{doi:10.1007/s00182-018-0635-9};
+\href{https://arxiv.org/abs/1705.08340}{arXiv:1705.08340}
+(lemma numbering in the author manuscript).
+\bibitem{Tan} J. J. M. Tan,
+\emph{A necessary and sufficient condition for the existence of a complete
+stable matching}, J. Algorithms \textbf{12} (1991), 154--178.
+\bibitem{YS} C. Young and I. Studebaker,
+\emph{Sharp asymptotics for the solvability probability of random stable roommates},
+\href{https://arxiv.org/abs/2610.07741v1}{arXiv:2610.07741v1}
+(6 October 2026).
+\end{thebibliography}
+\end{document}

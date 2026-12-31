@@ -1,0 +1,408 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1.1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\capn}{\operatorname{cap}}
+\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\Hd}{\mathcal H_\rho}
+\newcommand{\harm}{\mathcal Z_\rho}
+\newcommand{\ess}{\text{essentially self-adjoint}}
+\newcommand{\av}{\frac{1}{|\mathbb S^{n-1}|}\int}
+\title[Weighted Laplacians and capacity]{Failure of a capacitary self-adjointness criterion for the weighted Laplacian}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{47B25, 35P05, 31B15, 34B20}
+\keywords{Essential self-adjointness, weighted Laplacian, Newtonian capacity, harmonic approximation, deficiency indices}
+\begin{document}
+\begin{abstract}
+Maz'ya asked whether infinite weighted mass outside every closed set of finite harmonic capacity is insufficient for essential self-adjointness of the weighted Laplacian, and requested a sharp sufficient condition. We give an explicit strictly positive bounded real-analytic weight in every dimension at least three satisfying the mass condition but yielding infinite deficiency indices. A second construction yields smooth weights equal to one outside a closed set of arbitrarily small Newtonian capacity and Lebesgue measure, again with infinite deficiency indices. The latter uses harmonic approximation on an inverted thin tube. We also give a sufficient condition in terms of spherical harmonic means, exact criteria for radial and single-coordinate weights, and a local Dirichlet exhaustion criterion for arbitrary smooth positive weights. The radial and single-coordinate criteria are stated with their precise scope.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Fix a dimension $n\geq 3$. For a strictly positive smooth function $\rho$ let
+\[
+ \Hd=L^2(\R^n,\rho\,dx),\qquad
+ S=-\rho^{-1}\Delta,\qquad \dom S=C_c^\infty(\R^n).
+\]
+Here and below self-adjointness means essential self-adjointness of this minimal operator unless an extension is expressly specified. Reversing the sign does not affect essential self-adjointness. Smoothness ensures that $S$ maps its domain into $\Hd$, is densely defined, and is nonnegative symmetric. We use Newtonian capacity with normalization
+\[
+ \capn(K)=\inf\left\{\int_{\R^n}|\nabla\phi|^2\,dx:
+   \phi\in C_c^\infty(\R^n),\ \phi\geq1\text{ near }K\right\}
+\]
+for compact $K$; for closed sets we use its usual extension by compact exhaustion.
+
+Problem 30 in Maz'ya's collection \cite[Section 5.9, p.~17]{Mazya2018} asks about the insufficiency of
+\begin{equation}\label{mass}
+ \int_{\R^n\setminus F}\rho(x)\,dx=\infty
+       \quad\text{for each closed }F\text{ of finite harmonic capacity}
+\end{equation}
+and requests a sharp sufficient condition. Maz'ya credits Eidus \cite{Eidus1990} for the necessary infinite-mass condition. Eidus's subsequent paper \cite[Section 4]{Eidus} treats polynomial lower bounds, finite total mass and infinitely many defect directions for rapidly decaying weights. Carlsson and Maz'ya \cite[Theorem 2, p.~112]{CarlssonMazya} establish the stronger necessary condition using Bessel capacity, whose finiteness is equivalent to that of the corresponding Riesz capacity for $n>2$ (see their Section 2); see also \cite{MazyaBook}. Our first two results concern the opposite phenomenon: the condition \eqref{mass} may hold despite an infinite-dimensional obstruction to self-adjointness.
+
+\begin{theorem}\label{explicit}
+For every $n\geq3$ the real-analytic weight
+\begin{equation}\label{rhoanalytic}
+ \rho(x)=(1+|x|^2)^{-n/2}\exp(-\exp(x_1))
+\end{equation}
+satisfies $0<\rho\leq1$, belongs to $L^p(\R^n)$ for all $p>1$, has infinite total mass, and satisfies
+\[
+ \int_F\rho\,dx\leq C_n\capn(F)
+\]
+for all closed $F$ of finite capacity. In particular it satisfies \eqref{mass}. Nevertheless both deficiency indices of $S$ are infinite.
+\end{theorem}
+
+\begin{theorem}\label{tube}
+For every $n\geq3$ and $\varepsilon>0$ there are a closed set $F$ and a smooth function $0<\rho\leq1$ on $\R^n$ such that
+\[
+ \capn(F)<\varepsilon,\qquad |F|<\varepsilon,\qquad
+ \rho=1\quad\text{on }\R^n\setminus F
+\]
+and both deficiency indices of $S$ are infinite. This weight also satisfies \eqref{mass}.
+\end{theorem}
+
+The second result shows that even equality with the constant weight off a set small in capacity and volume is insufficient. In particular the perturbation of the constant weight can be made arbitrarily small in any fixed finite $L^p$ norm.
+
+We prove the two constructions, then give three complementary criteria. The spherical harmonic-mean condition is sharp for radial weights and hence for any proposed universal sufficient condition expressed solely through the same radial profile at a prescribed center. The single-coordinate criterion follows from the classical Weyl alternative, with the measurable-fiber step needed to obtain actual global defects. The exhaustion criterion is necessary and sufficient for every smooth positive weight, but is not a simple geometric condition on a rough weight. We do not assert a complete geometric classification for general locally integrable weights in Maz'ya's question.
+
+\section{Harmonic functions and actual defect spaces}
+
+Define
+\[
+ \harm=\{h\in\Hd:\Delta h=0\text{ distributionally in }\R^n\}.
+\]
+Distributional solutions of the equations below are smooth by elliptic regularity. Write $S_F$ for the Friedrichs extension and $d_\pm(S)=\dim\ker(S^*\mp i)$.
+
+\begin{lemma}\label{defect}
+For every smooth positive $\rho$ on $\R^n$, $n\geq3$, the harmonic space $\harm$ injects linearly into $\ker(S^*+1)$. Moreover
+\[
+ \dim\ker(S^*+1)=d_+(S)=d_-(S),
+\]
+and $S$ is essentially self-adjoint if and only if $\ker(S^*+1)=0$.
+\end{lemma}
+\begin{proof}
+The nonnegative quadratic form of $S$ is $\int|\nabla f|^2\,dx$. Its Friedrichs form domain is the completion in the norm $(\|f\|_{\Hd}^2+\|\nabla f\|_2^2)^{1/2}$. The Euclidean homogeneous Sobolev inequality embeds this completion into $L^{2n/(n-2)}(\R^n)$: a form-Cauchy sequence converges in that space and in $\Hd$, and the two limits agree locally because $\rho$ has a positive local lower bound. Consequently $\ker S_F=0$. Indeed a function in that kernel has zero gradient and hence is constant, and a constant in $L^{2n/(n-2)}(\R^n)$ is zero.
+
+Testing against $C_c^\infty$ shows $\harm=\ker S^*$. If $h\in\harm$, set
+\[
+ u=h-(S_F+1)^{-1}h .
+\]
+Then $(S^*+1)u=0$. If $u=0$, then $h\in\dom S_F$ and $S_Fh=0$, so $h=0$.
+
+For each $z\in\C\setminus[0,\infty)$ the map
+\[
+ u\longmapsto u+(z+1)(S_F-z)^{-1}u
+\]
+sends $\ker(S^*+1)$ bijectively onto $\ker(S^*-z)$; its inverse is $v\mapsto v-(z+1)(S_F+1)^{-1}v$, as follows from the resolvent identity. Taking $z=\pm i$ proves the dimension assertion, and the usual deficiency criterion proves the equivalence.
+\end{proof}
+
+In particular a harmonic function in $\Hd$ is not merely a formal obstruction: Lemma~\ref{defect} gives an actual adjoint defect. A useful converse under a bounded Newtonian potential will give exact information for the explicit example.
+
+Let $\Gamma(x)=((n-2)|\mathbb S^{n-1}|)^{-1}|x|^{2-n}$, so $-\Delta\Gamma=\delta_0$.
+
+\begin{proposition}\label{transfer}
+If $M=\sup_x\int\Gamma(x-y)\rho(y)\,dy<\infty$, then
+\[
+ \ker(S^*+1)=(I+K)^{-1}\harm,\qquad
+ Kf(x)=\int\Gamma(x-y)f(y)\rho(y)\,dy .
+\]
+In particular essential self-adjointness is equivalent to $\harm=0$ under this additional hypothesis.
+\end{proposition}
+\begin{proof}
+Schur's bound for the symmetric kernel on $(\R^n,\rho\,dx)$ gives $\|K\|\leq M$. The operator $K$ is self-adjoint and nonnegative: first take smooth compactly supported $f$, write $v=\Gamma*(\rho f)$, and integrate by parts to get
+\[
+ (Kf,f)_{\Hd}=\int_{\R^n}|\nabla v|^2\,dx\geq0.
+\]
+Here the boundary term at infinity tends to zero by the decay of the Newtonian potential of a smooth compactly supported function. Density and boundedness give the result on $\Hd$. Thus $I+K$ is boundedly invertible. Also $-\Delta Kf=\rho f$ in distributions for every $f\in\Hd$, by local convergence from compactly supported smooth approximations.
+
+If $(S^*+1)u=0$, then $\Delta u=\rho u$, and $u+Ku$ is harmonic. Conversely if $h\in\harm$ and $u=(I+K)^{-1}h$, applying $\Delta$ gives $\Delta u=\rho u$. Testing against the domain of $S$ proves $(S^*+1)u=0$. This proves the asserted equality.
+\end{proof}
+
+\section{An explicit analytic counterexample}
+
+\begin{proof}[Proof of Theorem~\ref{explicit}]
+Put $w(x)=(1+|x|^2)^{-n/2}$ and $\rho=w\exp(-\exp x_1)$. The claimed positivity, analyticity, bound and $L^p$ integrability follow directly from the formula. On the half-space $x_1\leq0$ we have $\rho\geq e^{-1}w$. Integrating $w$ there in polar coordinates yields an infinite integral (its radial integrand is comparable to $r^{-1}$ for $r\geq1$).
+
+The Newtonian potential of $\rho$ is bounded above by that of $w$. Both $w$ and $\Gamma$ are radially decreasing. Their convolution attains its supremum at the origin: by writing both in layer-cake form, this follows from the fact that the overlap of two balls of given radii is no larger than their overlap when concentric. At the origin the potential is finite because
+\[
+ \int_0^\infty r^{2-n}(1+r^2)^{-n/2}r^{n-1}\,dr
+ =\int_0^\infty r(1+r^2)^{-n/2}\,dr<\infty
+\]
+for $n>2$. Thus the hypothesis of Proposition~\ref{transfer} holds.
+
+For a compact set $E$ let $\mu_E=\mathbf1_E\rho\,dx$. Its Newtonian energy is at most $M\mu_E(E)$. For any admissible test function in the capacity definition, Cauchy--Schwarz in the Dirichlet energy gives
+\[
+ \mu_E(E)^2\leq
+ \left(\int |\nabla\phi|^2\,dx\right)
+ \left(\iint\Gamma(x-y)\,d\mu_E(x)d\mu_E(y)\right).
+\]
+This energy inequality follows, for example, by integration against the Newtonian potential and approximation by smooth measures. Taking the infimum, then using the energy bound, gives $\mu_E(E)\leq M\capn(E)$ (also trivially true if $\mu_E(E)=0$). Apply this to $F\cap\overline B_R$ and let $R$ increase to infinity to obtain the stated bound for closed $F$. Infinite total mass now gives \eqref{mass}.
+
+For each distinct $a>0$ the function
+\[
+ h_a(x)=e^{a x_1}\cos(a x_2)
+\]
+is harmonic. Integrating over the last $n-1$ coordinates and discarding the cosine factor gives
+\begin{align*}
+ \|h_a\|_{\Hd}^2
+ &\leq C_n\int_\R e^{2as-e^s}(1+s^2)^{-1/2}\,ds<\infty,\\
+ \int_{\R^{n-1}}(1+s^2+|y|^2)^{-n/2}\,dy
+ &= C_n(1+s^2)^{-1/2}.
+\end{align*}
+Convergence at $-\infty$ uses $a>0$ and at $+\infty$ uses the double exponential. Any finite collection with distinct $a$ is independent, by restriction to $(x_1,0,\ldots,0)$. Lemma~\ref{defect} (or Proposition~\ref{transfer}) yields infinite deficiency indices.
+\end{proof}
+
+\section{A perturbation confined to a small-capacity tube}
+
+The harmonic approximation input is the uniform Runge theorem of Gauthier, Goldstein and Ow \cite{GGO}, in the form stated in Gardiner \cite[Theorem A, p.~70]{Gardiner}. If $\Omega$ is open in $\R^n$, $E$ is relatively closed in $\Omega$, and $\Omega^*\setminus E$ is connected and locally connected (where $\Omega^*$ is the one-point compactification), every function harmonic on a neighborhood of $E$ in $\Omega$ can be approximated uniformly on $E$ by a harmonic function on $\Omega$.
+
+Use coordinates $(t,y)\in\R\times\R^{n-1}$ and set $\delta(t)=e^{-t^3}$ for $t\geq2$. Let $U$ be a smoothly capped open tube about the positive $t$-axis, with
+\[
+ U\cap\{t\geq2\}=\{(t,y):t\geq2,\ |y|<\delta(t)\}.
+\]
+For concreteness one can take $t>1$, $|y|^2<f(t)e^{-2t^3}$, where $f>0$ for $t>1$, $f(1)=0$, $f'(1)>0$, and $f=1$ for $t\geq2$. In particular $U$ avoids the origin. Let $F_1,F_2$ be closed enlarged tubes with compact bases containing the cap, with $F_1\subset\operatorname{int}F_2$, and tail cross-sections of radii $2\delta(t)$ and $4\delta(t)$ respectively for $t\geq3$.
+
+\begin{lemma}\label{cap}
+The closed sets $F_1$ and $F_2$ have finite Newtonian capacity and finite Lebesgue measure.
+\end{lemma}
+\begin{proof}
+Volume follows from the integrability of $\delta(t)^{n-1}$. For capacity cover the tail of $F_2$ by cylinders $j\leq t\leq j+1$, $|y|\leq r_j=4e^{-j^3}$, for integers $j\geq3$; the initial part is compact. In dimensions $n\geq4$, take a cutoff in $t$ of support length bounded independently of $j$ and a scaled transverse cutoff of radius $2r_j$ to bound the cylinder capacity by
+\[
+ C_n(r_j^{n-3}+r_j^{n-1}).
+\]
+For $n=3$ the transverse variable is two-dimensional. Use a radial cutoff equal to one on $|y|\leq 2r_j$, equal to zero for $|y|\geq1$, and linear in $\log|y|$ between those radii. Its transverse Dirichlet integral is $O(1/|\log r_j|)$, and its squared $L^2$ norm is $O(|\log r_j|^{-2})$; this follows by integration in polar coordinates. Multiplication by the longitudinal cutoff therefore bounds the cylinder capacity by $C/|\log r_j|$. These piecewise smooth cutoffs can be approximated by smooth admissible cutoffs, using slightly larger radii. Both series converge. Subadditivity on compact sets and exhaustion of the closed tube give finite capacity.
+\end{proof}
+
+\begin{lemma}\label{functions}
+There are linearly independent real entire harmonic functions $H_j$, $j\geq1$, such that
+\[
+ \int_{\R^n\setminus F_1}|H_j(x)|^2\,dx<\infty
+ \qquad(j\geq1).
+\]
+\end{lemma}
+\begin{proof}
+Inversion $I(x)=x/|x|^2$ takes $U$ to an open bounded tube $U'$ tending to the missing origin in $\Omega=\R^n\setminus\{0\}$. Choose a closed ball $B\subset U'$ with positive radius and contained in its interior. Set $E=(\Omega\setminus U')\cup B$. The complement of $E$ in $\Omega^*$ is $(U'\setminus B)\cup\{*\}$. It is connected: $U'\setminus B$ is path-connected by detouring paths around the compact interior ball, and $*$ is a limit point because $U'$ tends to the origin. It is locally connected at points in $\Omega$; to check the added point, for sufficiently small $\eta>0$ the neighborhoods
+\[
+ \{*\}\cup\bigl(U'\cap\{|X|<\eta\}\bigr)
+\]
+form a connected neighborhood base, since $U'$ is bounded and $B$ is away from zero. Indeed in the preimage the tail condition is $t^2+|y|^2>\eta^{-2}$, and under the parametrization $y=\delta(t)z$, $|z|<1$, the quantity $t^2+\delta(t)^2|z|^2$ increases strictly with $t\geq3$. Each such tail is path-connected. This verifies the hypotheses of the uniform Runge theorem.
+
+Take a sequence $P_j$ of real harmonic polynomials orthonormal in $L^2(B)$, each orthogonal to constants. For instance take one nonzero homogeneous harmonic polynomial of each positive degree about the center of $B$ and normalize; orthogonality follows from spherical harmonic orthogonality. Choose $\eta_j>0$ with
+\[
+ \sum_j (2\eta_j |B|^{1/2})^2<1.
+\]
+The function equal to zero on $\Omega\setminus U'$ and equal to $P_j$ on $B$ is harmonic on a neighborhood of $E$ (the two pieces have disjoint neighborhoods). Hence there is a real harmonic $v_j$ on $\Omega$ satisfying
+\[
+ |v_j|<\eta_j \text{ on }\Omega\setminus U',
+ \qquad |v_j-P_j|<\eta_j\text{ on }B .
+\]
+Since $U'$ is bounded, $v_j$ is bounded near infinity. The exterior expansion of a bounded harmonic function in dimension $n\geq3$ gives $v_j(X)=c_j+O(|X|^{2-n})$ there, with $|c_j|\leq\eta_j$. Equivalently, this expansion follows by separation into spherical harmonics in the exterior of a ball. Kelvin inversion gives
+\[
+ h_j(x)=|x|^{2-n}\bigl(v_j(I(x))-c_j\bigr)
+\]
+harmonic away from zero and bounded near zero, so it extends harmonically across zero. For $x\notin U$ and $x\neq0$,
+\begin{equation}\label{ext}
+ |h_j(x)|\leq 2\eta_j |x|^{2-n}.
+\end{equation}
+The functions $h_j$ are independent: on $B$, the functions $v_j-c_j$ differ from the orthonormal $P_j$ by $L^2(B)$ errors at most $2\eta_j|B|^{1/2}$. For any finitely supported coefficient sequence $b$, the norm of the sum of those errors is at most
+$\|b\|_{\ell^2}(\sum_j(2\eta_j|B|^{1/2})^2)^{1/2}<\|b\|_{\ell^2}$. Thus no nonzero combination vanishes, and Kelvin inversion preserves independence.
+
+It remains to obtain square integrability of derivatives off the tube. Choose a smooth cutoff $\chi$ which is zero on $U$, one outside $F_1$, and in the tail interpolates as a smooth function of $|y|/\delta(t)$ between ratios 1 and 2. Its tail gradient satisfies
+\[
+ |\nabla_y\chi|\leq C\delta(t)^{-1},
+ \qquad |\partial_t\chi|\leq Ct^2,
+ \qquad \operatorname{supp}\nabla\chi
+      \subset\{\delta(t)\leq |y|\leq2\delta(t)\}.
+\]
+At the compact cap use a smooth cutoff zero on a neighborhood of the capped tube and equal to one off $F_1$; the tail and compact cutoffs can be joined over a compact transition. The enlarged compact base of $F_1$ may be chosen for this purpose.
+
+Apply the Caccioppoli estimate for harmonic $h_j$ with $\chi$ multiplied by a standard radial cutoff $\zeta_R$ equal to one on $B_R$ and zero outside $B_{2R}$. We obtain
+\[
+ \int \chi^2\zeta_R^2|\nabla h_j|^2
+ \leq 8\int |h_j|^2\bigl(\zeta_R^2|\nabla\chi|^2+
+                     \chi^2|\nabla\zeta_R|^2\bigr).
+\]
+The tail of the first integral on the right is bounded independently of $R$ by \eqref{ext} and a constant times
+\[
+ \int_3^\infty t^{4-2n}\bigl(\delta(t)^{n-3}
+                  +t^4\delta(t)^{n-1}\bigr)\,dt .
+\]
+It is finite even for $n=3$, when its first term is $t^{-2}$. The compact contribution is finite by smoothness. The second integral is $O(R^{2-n})$ for large $R$, by \eqref{ext} on the support of $\chi$ and the radial cutoff bound. Fatou's lemma gives $\int_{\R^n\setminus F_1}|\nabla h_j|^2<\infty$.
+
+Define $H_j=\partial_t h_j$. If a finite combination of $H_j$ vanishes, the corresponding combination of $h_j$ is independent of $t$. For each fixed $y$, it tends to zero as $t\to-\infty$ by \eqref{ext}, so it is identically zero. Independence of $h_j$ then proves independence of $H_j$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{tube}]
+Using the $H_j$ of Lemma~\ref{functions}, choose a smooth positive function $w_0\leq1$ such that $\int w_0|H_j|^2<\infty$ for each $j$. Here is an elementary construction: cover space by relatively compact open annuli (including an initial ball near zero) with bounded overlap and a smooth partition of unity $\{\psi_m\}_{m\geq1}$ indexed in order of increasing radius. On each support choose a positive constant $a_m\leq1$ so that
+\[
+ a_m\int\psi_m\sum_{j\leq m}|H_j|^2\,dx\leq2^{-m}.
+\]
+Then $w_0=\sum_m a_m\psi_m$ has all the required properties.
+
+Choose a smooth $\theta\in[0,1]$ equal to zero on $F_1$ and equal to one off $F_2$, possible because $F_1\subset\operatorname{int}F_2$ and the closed sets $F_1$ and $\R^n\setminus\operatorname{int}F_2$ are disjoint. Set $\rho=\theta+(1-\theta)w_0$. This weight is strictly positive, at most one, and equal to one outside $F_2$. Each $H_j$ belongs to $\Hd$ since $\theta=0$ on $F_1$, its unweighted norm outside $F_1$ is finite, and its $w_0$-weighted norm is finite globally. Lemma~\ref{defect} gives infinite deficiency indices.
+
+To make capacity and volume as small as desired, replace $\rho(x)$ by $\rho(x/\lambda)$ and $H_j(x)$ by $H_j(x/\lambda)$ with $\lambda>0$ sufficiently small, and take $F=\lambda F_2$. The scaled harmonic functions are still independent and in the weighted space; capacity and volume scale as $\lambda^{n-2}$ and $\lambda^n$, respectively.
+
+Finally the Sobolev inequality implies $|E|^{(n-2)/n}\leq C_n\capn(E)$ for compact $E$ and hence for closed $E$ by exhaustion. Any closed finite-capacity set has finite volume. Outside the union of any such set with $F$ the constructed weight is one, so its mass there is infinite. This proves \eqref{mass}.
+\end{proof}
+
+\section{Spherical harmonic means and radial weights}
+
+For a center $a\in\R^n$ define the harmonic mean of the weight on the sphere by
+\[
+ m_\rho(a,r)=
+ \left(\av_{\mathbb S^{n-1}}\rho(a+r\omega)^{-1}\,d\omega\right)^{-1}.
+\]
+
+\begin{theorem}\label{radial}
+Let $n\geq3$ and $\rho$ be smooth and strictly positive. If for some $a$,
+\begin{equation}\label{hm}
+ \int_1^\infty r^{n-1}m_\rho(a,r)\,dr=\infty,
+\end{equation}
+then $S$ is essentially self-adjoint. If $\rho$ is radial about some center, essential self-adjointness is equivalent to infinite total weighted mass.
+\end{theorem}
+\begin{proof}
+Suppose $u\in\ker(S^*+1)$. Then $\Delta u=\rho u$. The function $|u|$ is subharmonic. One proof uses $v_\epsilon=(|u|^2+\epsilon^2)^{1/2}$ and the identity $\Delta |u|^2=2|\nabla u|^2+2\rho|u|^2$ to deduce $\Delta v_\epsilon\geq0$, followed by local uniform convergence. Thus the spherical mean of $|u|$ about $a$ is nondecreasing in $r$. If $u\neq0$ that mean is positive at some radius and bounded below by a positive constant $c$ for all larger radii. Weighted Cauchy--Schwarz gives
+\[
+ \av_{\mathbb S^{n-1}}\rho(a+r\omega)|u(a+r\omega)|^2\,d\omega
+ \ \geq\ m_\rho(a,r)
+     \left(\av_{\mathbb S^{n-1}}|u(a+r\omega)|\,d\omega\right)^2.
+\]
+Condition \eqref{hm} forces $\|u\|_{\Hd}=\infty$, a contradiction. Apply Lemma~\ref{defect}.
+
+For a radial weight the harmonic mean equals the radial profile, so infinite mass implies \eqref{hm}. Finite mass puts the constant function in $\harm$, and Lemma~\ref{defect} rules out essential self-adjointness. 
+\end{proof}
+
+The proof absorbs the classical polynomial lower-bound case and the finite-mass obstruction of Eidus \cite[Section 4]{Eidus}. The exact radial threshold includes arbitrary smooth radial oscillations. Sharpness for conditions involving only a single radial harmonic-mean profile has the following precise interpretation. Every smooth positive spherical profile arising as $m_\rho(a,r)$ defines a smooth positive radial weight about $a$ (the spherical average of a smooth function of $a+r\omega$ extends smoothly and evenly across $r=0$, and here one then takes the reciprocal). If its integral in \eqref{hm} is finite, that radial realization is not essentially self-adjoint. Hence no universally sufficient condition on this profile alone can admit a profile failing \eqref{hm}. This does not assert necessity of \eqref{hm} for all anisotropic weights.
+
+\section{Single-coordinate weights}
+
+In this section $n\geq2$, and $\rho(x)=w(t)$ with $t=x_1$ and $w$ a smooth strictly positive function on $\R$. The Hilbert space and minimal operator are defined as before, including in dimension two.
+
+\begin{theorem}\label{product}
+The operator $S$ for the weight $w(t)$ is essentially self-adjoint if and only if for every $a>0$ both
+\begin{equation}\label{mom}
+ \int_0^\infty e^{at}w(t)\,dt=\infty,\qquad
+ \int_0^\infty e^{at}w(-t)\,dt=\infty .
+\end{equation}
+If the condition fails, both deficiency indices are infinite.
+\end{theorem}
+\begin{proof}
+Use the unitary partial Fourier transform in $y\in\R^{n-1}$. At frequency $\xi$ write $k=|\xi|$. For $z=\pm i$, the equation $(S^*-z)u=0$ becomes
+\begin{equation}\label{ode}
+ -v''(t)+k^2v(t)=zw(t)v(t)
+\end{equation}
+for almost every $\xi$, with $v\in L^2(w\,dt)$. The equivalence holds in both directions at the level of actual global defects: for $u\in\Hd$, its transform is in $L^2(d\xi\,w\,dt)$, and testing the distributional equation against products of compactly supported smooth $t$-tests and Schwartz functions in $y$ proves the fiber equations. The Schwartz tests are allowed by approximating them with compact cutoffs in $y$; on compact $t$-intervals the weight has positive upper and lower bounds. In Fourier variables one can first use compactly supported frequency tests; a countable dense family of $t$-tests gives the fiber ODE in distributions for almost every $\xi$. ODE regularity gives the classical equation. Conversely any measurable field of such solutions with finite total squared norm yields by inverse transformation a distributional solution, hence a genuine adjoint defect by testing against $C_c^\infty$.
+
+For $k>0$ the classical Weyl limit-point/limit-circle alternative \cite{Zettl} says that $+\infty$ is limit-circle if and only if both independent solutions at $z=0$ are square integrable at that end. They are $e^{kt}$ and $e^{-kt}$, so the condition is exactly finiteness of $\int_0^\infty e^{2kt}w(t)\,dt$. Likewise the condition at $-\infty$ is finiteness of $\int_0^\infty e^{2kt}w(-t)\,dt$. If \eqref{mom} holds then both ends are limit-point for every $k>0$, and the whole-line scalar minimal operator has no nonreal defect. The frequency $k=0$ has measure zero since $n\geq2$, proving sufficiency.
+
+If an integral in \eqref{mom} is finite for some $a>0$, then at least one endpoint is limit-circle for every $0<k<a/2$. For each of those frequencies and either choice $z=\pm i$, the whole-line scalar defect space is nonzero. We detail the passage to global defects to avoid assuming a measurable choice of normalized scalar solutions.
+
+Fix a compact annulus $A\subset\{\xi:0<|\xi|<a/2\}$ with positive measure. Let $Y_0(t,\xi),Y_1(t,\xi)$ be the fundamental solutions of \eqref{ode} with initial data $(1,0)$ and $(0,1)$ at $t=0$, continuous in $(t,\xi)$. For a positive integer $M$ consider the compact set of $(\xi,c)\in A\times\{c\in\C^2:|c|=1\}$ satisfying
+\[
+ \int_{-N}^N |c_0Y_0(t,\xi)+c_1Y_1(t,\xi)|^2w(t)\,dt\leq M
+                  \quad\text{for every integer }N\geq1 .
+\]
+Compactness follows from continuity of each finite-interval integral. Its projection $A_M$ onto $A$ is compact; the sets $A_M$ cover $A$ by the nonzero scalar defects. Choose $M$ with $|A_M|>0$. On $A_M$ a measurable coefficient vector can be selected from these compact nonempty fibers: cover the coefficient sphere by finitely many closed sets of diameter tending to zero, refine each chosen closed set at each stage by such a finite cover, and choose the first member intersecting the fiber. At every stage the projection of the compact restricted set is compact, so these choices are Borel; the nested sets converge to a point in the fiber. Denote the resulting nonzero solution by $v_\xi$. Its squared norm is at most $M$.
+
+For any $g\in L^2(A_M)$ the measurable field $\mathbf1_{A_M}(\xi)g(\xi)v_\xi(t)$ has finite total squared norm and satisfies \eqref{ode}. The assignment is injective since $v_\xi$ is nonzero on every chosen fiber. Since $L^2(A_M)$ is infinite-dimensional, there are infinitely many global defects for both $z=i$ and $z=-i$. The theorem follows.
+\end{proof}
+
+\section{A Dirichlet exhaustion test for arbitrary smooth weights}
+
+Here again $n\geq3$. The following criterion is useful even when a spherical-mean or single-coordinate test does not apply. It is an analytic exhaustion criterion rather than a purely geometric characterization.
+
+For $R>0$, let $\{Y_j\}_{j\geq1}$ be a real spherical harmonic basis on the unit sphere, and let $v_{R,j}$ solve the Dirichlet problem
+\[
+ (-\Delta+\rho)v_{R,j}=0\text{ in }B_R,\qquad
+ v_{R,j}(R\omega)=Y_j(\omega).
+\]
+For $x\in B_R$ and positive integer $N$ define the positive definite Gram matrix and evaluation column
+\[
+ G_{R,N}(i,j)=\int_{B_R}\rho v_{R,i}v_{R,j}\,dx,\qquad
+ b_{R,N}(x)=(v_{R,1}(x),\ldots,v_{R,N}(x))^{\mathsf T}.
+\]
+Positive definiteness follows by uniqueness and linear independence of the boundary functions. Put
+\begin{equation}\label{Q}
+ Q_R(x)=\sup_{N\geq1}b_{R,N}(x)^{\mathsf T}G_{R,N}^{-1}b_{R,N}(x).
+\end{equation}
+
+\begin{proposition}\label{gram}
+The quantity $Q_R(x)$ is finite for every $x\in B_R$, and is nonincreasing in $R>|x|$. The operator $S$ is essentially self-adjoint if and only if
+\[
+ \lim_{R\to\infty}Q_R(x)=0
+ \quad\text{for all }x\in D,
+\]
+where $D$ is any fixed dense subset of $\R^n$.
+\end{proposition}
+\begin{proof}
+For every $N$, the Gram expression is the maximal squared evaluation at $x$ of a solution in the span of the first $N$ functions, subject to squared weighted norm at most one. This follows from Cauchy--Schwarz in the inner product with Gram matrix $G_{R,N}$. On any small ball about $x$ compactly contained in $B_R$, the mean-value inequality for the subharmonic $|v|^2$ and a positive lower bound for $\rho$ bound this maximum uniformly in $N$.
+
+Every solution of $(-\Delta+\rho)v=0$ smooth on $\overline B_R$ can be uniformly approximated there by the finite-span solutions: approximate its smooth boundary trace uniformly by spherical harmonic polynomials and use the maximum principle for the equation. Consequently $Q_R(x)$ also equals the supremum of the squared evaluation subject to squared weighted norm at most one over such smooth solutions. Here and in \eqref{Q}, complex-valued solutions give the same maximum. Restricting a solution on a larger ball to a smaller ball preserves the bound on its norm and gives a smooth solution on the smaller closed ball. This proves monotonicity.
+
+If there is a nonzero $u\in\ker(S^*+1)$, then $u$ is smooth and solves the Dirichlet equation locally. Normalize $\|u\|_{\Hd}=1$ and choose $x\in D$ with $u(x)\neq0$. The restriction to $B_R$ gives $Q_R(x)\geq |u(x)|^2$ for all $R>|x|$.
+
+Conversely, if the limit at some $x\in D$ is positive, choose $R_j\to\infty$ and finite-span solutions $u_j$ on $B_{R_j}$ with norm at most one there and, after multiplication by a unit complex number, $u_j(x)\geq c>0$. On each fixed compact ball the unweighted local $L^2$ norms are uniformly bounded by the positive minimum of $\rho$. Interior elliptic estimates and compactness, applied on nested balls, give a subsequence converging locally smoothly to a solution $u$ on $\R^n$. Fatou's lemma gives $\|u\|_{\Hd}\leq1$. Also $u(x)\geq c$, so the limit is a nonzero defect. Lemma~\ref{defect} proves the claim.
+\end{proof}
+
+\section{Conclusion}
+Theorems~\ref{explicit} and \ref{tube} give negative answers to the sufficiency question in Maz'ya's Problem 30, with infinite deficiency indices and even when the weight is unaltered outside a closed set of arbitrarily small capacity and volume. Theorem~\ref{radial} provides a sharp radial-profile sufficient condition; Theorem~\ref{product} provides a necessary and sufficient test in a different, single-coordinate class. Proposition~\ref{gram} gives an exact analytic exhaustion criterion in the smooth setting. These results distinguish the capacitary mass condition from control of actual adjoint defects.
+
+\section*{AI-use declaration}
+Generative AI was used substantially in developing and checking the arguments, including the harmonic-defect reduction, the thin-tube construction, the reduction to scalar Weyl theory and the exhaustion criterion. It also assisted in locating and examining the cited literature and in rewriting and typesetting this manuscript. The proofs and hypotheses are presented explicitly to permit independent mathematical verification. This is an ordinary analytic proof, not a formally verified proof.
+
+\begin{thebibliography}{99}
+\bibitem{CarlssonMazya}
+A. Carlsson and V. Maz'ya,
+On approximation in weighted Sobolev spaces and self-adjointness,
+\emph{Math. Scand.} \textbf{74} (1994), 111--124.
+\href{https://doi.org/10.7146/math.scand.a-12483}{doi:10.7146/math.scand.a-12483}.
+
+\bibitem{Eidus1990}
+D. Eidus,
+The Cauchy problem for the non-linear filtration equation in an inhomogeneous medium,
+\emph{J. Differential Equations} \textbf{84} (1990), 309--318.
+
+\bibitem{Eidus}
+D. Eidus,
+The perturbed Laplace operator in a weighted $L^2$-space,
+\emph{J. Funct. Anal.} \textbf{100} (1991), 400--410.
+\href{https://doi.org/10.1016/0022-1236(91)90117-N}{doi:10.1016/0022-1236(91)90117-N}.
+
+\bibitem{Gardiner}
+S. J. Gardiner,
+Superharmonic extension and harmonic approximation,
+\emph{Ann. Inst. Fourier (Grenoble)} \textbf{44} (1994), 65--92.
+\href{https://www.numdam.org/article/AIF_1994__44_1_65_0.pdf}{Numdam full text}.
+
+\bibitem{GGO}
+P. M. Gauthier, M. Goldstein and W. H. Ow,
+Uniform approximation on closed sets by harmonic functions with Newtonian singularities,
+\emph{J. London Math. Soc.} (2) \textbf{28} (1983), 71--82.
+
+\bibitem{MazyaBook}
+V. Maz'ya,
+\emph{Sobolev Spaces with Applications to Elliptic Partial Differential Equations},
+2nd revised and augmented ed., Springer, Heidelberg, 2011, Section 17.1.
+
+\bibitem{Mazya2018}
+V. Maz'ya,
+Seventy Five (Thousand) Unsolved Problems in Analysis and Partial Differential Equations,
+\emph{Integral Equations Operator Theory} \textbf{90} (2018), article 25.
+\href{https://doi.org/10.1007/s00020-018-2460-8}{doi:10.1007/s00020-018-2460-8}.
+
+\bibitem{Zettl}
+A. Zettl,
+\emph{Sturm--Liouville Theory},
+Mathematical Surveys and Monographs, vol.~121, American Mathematical Society, Providence, RI, 2005.
+\end{thebibliography}
+\end{document}
+

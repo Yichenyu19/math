@@ -1,0 +1,366 @@
+\documentclass[10pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools}
+\IfFileExists{hyperref.sty}{\usepackage[hidelinks]{hyperref}}{\newcommand{\href}[2]{#2}\newcommand{\url}[1]{#1}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Qbar}{\overline{\Q}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Nm}{\operatorname{N}}
+\newcommand{\Disc}{\operatorname{disc}}
+\title[Uniform polynomial injections over number fields]{Optimal-order degree for uniform polynomial injections over number fields}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{11R06, 11G50, 11D75, 11C08}
+\keywords{Polynomial injection, bounded-degree number fields, projective height, multi-term abc, Vojta inequality}
+\date{December 31, 2026}
+\begin{document}
+\begin{abstract}
+Assuming a discriminant-explicit many-term \(abc\) inequality reported in the recent Alp\"oge--Anonymous--Claude project and Sernau's readable formal edition, for every fixed \(r\ge2\) and degree bound \(D\) we effectively construct a single diagonal form \(\sum_{j=0}^{r-1}c^jX_j^n\), with positive prime parameters \(c,n\) and \(n=O_r(D)\), injective on \(K^r\) simultaneously for every number field of degree at most \(D\). An elementary lower bound \(D+1\) for the degree of any such polynomial proves optimality in order. A second construction under the same inequality permits the fixed coefficients \(3^j\) for all sufficiently large eligible exponents. Independently, assuming effective bounded-degree Vojta, we give a quadratic-degree binary construction by bounding canonical-to-ambient degrees of curves in a diagonal collision surface. These are consequences of the stated arithmetic inputs, not proofs of those inputs or of the original small-exponent Zagier speculation.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Harvey Friedman's polynomial-storing problem asks for a polynomial in two rational variables inducing an injection \(\Q^2\to\Q\); Don Zagier suggested the particular form \(X^7+3Y^7\). Cornelissen \cite{Cornelissen} observed that a four-term \(abc\) inequality would imply injectivity of \(X^m+3Y^m\) for sufficiently large odd \(m\). Poonen \cite[Theorem 1.1]{Poonen} proved that weak Bombieri--Lang implies the existence of a polynomial injection for each number field separately, with a method using power substitutions and rational points on curves.
+
+Recent computationally checked proofs reported by Alp\"oge--Anonymous--Claude and Sernau include large-exponent injectivity for the fixed-coefficient form over \(\Q\); the readable edition \cite{Sernau} explicitly states the result for odd \(m\ge2^{2^{2^{324}}}\). That earlier conclusion does not reach \(m=7\). We address a different quantitative uniformity problem: find a single polynomial valid over every number field of bounded absolute degree, and control its total degree as a function of that bound.
+
+Let \(r\ge2\) and \(D\ge1\) be integers. We call \(F\in\Q[X_0,\ldots,X_{r-1}]\) a uniform injection for \(D,r\) if its evaluation map is injective on \(K^r\) for every number field \(K\) satisfying \([K:\Q]\le D\). The statement concerns two tuples lying in the same field \(K\), with one polynomial working for all such fields, and places no bound on their discriminants.
+
+\begin{theorem}\label{thm:linear}
+Assume the explicit many-term height inequality \textup{(A)} in Section~\ref{sec:abc}. For every fixed \(r\ge2\) there is a computable constant \(C_r\) and an algorithm which, given \(D\ge1\), outputs positive primes \(n,c\) with
+\[
+                         D<n\le C_rD
+\]
+such that
+\[
+                    F_{D,r}(X)=\sum_{j=0}^{r-1}c^j X_j^n
+\]
+is a uniform injection for \(D,r\). Conversely, every uniform injection for \(D,r\) has degree at least \(D+1\) in each variable, and thus total degree at least \(D+1\).
+\end{theorem}
+The qualitative optimal order \(\Theta_r(D)\) follows. The coefficient prime \(c\) can be very large, and no useful bound on coefficient size or running time is asserted. The upper bound is conditional on \textup{(A)}, whereas the lower bound is unconditional.
+
+\begin{theorem}\label{thm:fixed}
+Assume \textup{(A)}. Fix \(D\ge1\) and \(r\ge2\), and put \(M_D=(2D^2)!\). There is a computable integer \(N(D,r)\) such that for every \(m>N(D,r)\) with \(\gcd(m,M_D)=1\), the form
+\[
+                       \sum_{j=0}^{r-1}3^j X_j^m
+\]
+is a uniform injection for \(D,r\). The same conclusion holds on replacing \(M_D\) by \(\operatorname{lcm}\{q\ge1:\varphi(q)\le D\}\). Coprimality with the latter number is necessary for a pure \(m\)-th-power form to be a uniform injection.
+\end{theorem}
+
+Theorem~\ref{thm:fixed} preserves the coefficients for all exponents above a (generally very large) threshold; Theorem~\ref{thm:linear} instead varies a prime coefficient to obtain optimal degree order. Both use the exact many-term inequality with its potentially enormous discriminant coefficient, not an inequality with coefficient one. Their common mechanism is a height estimate in the field of definition of a projective collision block. In the linear-degree result a choice of coefficient gives a complementary local-to-global lower bound for the block's height.
+
+In Section~\ref{sec:vojta} we also prove a separate conditional construction of binary forms of degree \(O(D^2)\) using the effective bounded-degree Vojta inequality (EV) stated in \cite{Vojta}. Its premise and proof differ from \textup{(A)}. We do not claim that either arithmetic premise has been proved by the present paper. In particular, no new assertion of general Vojta, \(abc\), Hilbert's tenth problem, or \(X^7+3Y^7\) injectivity is made.
+
+\section{Arithmetic input and height estimates}\label{sec:abc}
+Let \(E\) be a number field of degree \(e\), and put
+\[
+                    d_E=\frac{\log|\Disc E|}{e}.
+\]
+Use the standard absolute logarithmic projective height \(h\). For a projective tuple \(T=(t_1:\cdots:t_s)\) with nonzero entries define the normalized truncated count
+\[
+ R(T)=\frac1e\sum_{\substack{\mathfrak p\ {\rm finite}\\
+      \exists i,j:\ \ord_{\mathfrak p}(t_i)\ne\ord_{\mathfrak p}(t_j)}}
+                             \log\Nm\mathfrak p .
+\]
+Here finite valuations are normalized to have value group \(\Z\). Both quantities \(h(T),R(T)\) are invariant under common nonzero scaling over the indicated field.
+
+We use as a premise the statement named \texttt{abc\_many\_terms\_explicit} in the file \path{src/Theorems/AbcManyTerms.lean} of Sernau's readable edition \cite{Sernau} of the Alp\"oge--Anonymous--Claude project.
+
+\medskip
+\noindent\textbf{(A)} For \(s=k+1\ge2\), nonzero \(t_i\in E\) with sum zero and no vanishing nonempty proper subsum, integers \(g\ge(k+5)^{k+5}\), \(\kappa\ge2^{2^{160}g^{19}}\), and \(\epsilon=1/g\), one has
+\begin{equation}\label{eq:abc}
+ (1-\epsilon)h(T)
+ \le\left(\binom{k}{2}+\epsilon\right)R(T)
+        +g\,2^\kappa\big((1+\log e)^\kappa+d_E\big).
+\end{equation}
+The verification files of Andrew Sutherland \cite{Sernau} display the precise formal statement and its reported machine checks. In our applications all the coordinates are nonzero, and we use its mathematical interpretation with absolute height and normalized truncated count as the assumption. The proof below remains a deduction relative to this statement. For \(s>4\) its radical exponent is not the sharper Browkin--Brzezi\'nski proposed exponent.
+
+We may fix throughout \(r\) the constants
+\begin{equation}\label{eq:constants}
+\begin{gathered}
+ g=(2r+4)^{2r+4},\quad \kappa=2^{2^{160}g^{19}},
+ \quad \epsilon=1/g,\\
+ B=\binom{2r-1}{2}+\epsilon,\quad L=g\,2^\kappa .
+\end{gathered}
+\end{equation}
+They work simultaneously for \(2\le s\le2r\), and do not depend on \(D\), \(n\), or \(c\).
+
+\begin{lemma}\label{lem:discr}
+For a projective tuple \(Q\) of at most \(2r\) coordinates whose field of definition \(E=\Q(Q)\) has degree \(e\le D\), there is an effectively computable constant \(C_{D,r}\) such that
+\[
+                       d_E\le 2(D-1)h(Q)+C_{D,r}.
+\]
+\end{lemma}
+\begin{proof}
+Normalize a nonzero coordinate to 1 and let the others be \(u_1,\ldots,u_\ell\) with \(\ell\le2r-1\). If \(e=1\) the claim is immediate. Otherwise each pair of embeddings of \(E\) into \(\Qbar\) differs on some \(u_i\). Therefore a primitive element may be chosen of the form
+\[
+             \alpha=\sum_{i=1}^{\ell} t^{i-1}u_i
+\]
+with an integer \(t\) between \(0\) and \((2r-2)\binom D2\): each pair of embeddings excludes at most \(\ell-1\) values. Its height satisfies \(h(\alpha)\le h(Q)+c_{D,r}\) by the elementary height estimate for this finite list of linear forms, with effectively bounded coefficient sums.
+
+Write the primitive minimal polynomial of \(\alpha\) as \(f(T)=a_0T^e+\cdots+a_e\in\Z[T]\), \(a_0>0\), with roots \(\alpha_j\). For \(1\le i<e\), the elements
+\[
+                   \omega_i=a_0\alpha^i+\cdots+a_{i-1}\alpha
+\]
+are integral: this is clear where \(\alpha\) is integral, and at a nonarchimedean valuation where it is not, divide \(f(\alpha)=0\) by \(\alpha^{e-i}\) to express \(\omega_i+a_i\) as a sum of integers times negative powers of \(\alpha\). The \(\Z\)-span of \(1,\omega_1,\ldots,\omega_{e-1}\) is a full-rank sublattice of \(\mathcal O_E\). Its discriminant is \(\Disc f\), since the triangular change from the powers of \(\alpha\) has determinant \(a_0^{e-1}\). Consequently \(|\Disc E|\le|\Disc f|\). The product of root differences gives
+\[
+ |\Disc f|
+ \le 2^{e(e-1)}\left(a_0\prod_j\max(1,|\alpha_j|)\right)^{2(e-1)}
+ =2^{e(e-1)}\exp(2e(e-1)h(\alpha)).
+\]
+This proves the lemma, and all constants in this proof are computable.
+\end{proof}
+
+\begin{lemma}\label{lem:height}
+Let \(Q=(q_1:\cdots:q_s)\) with all \(q_i\ne0\), \(s\le2r\), in a number field \(E\). For a positive rational prime \(c\), integer \(n\ge1\), signs and indices \(b_i=\pm c^{j_i}\) with \(0\le j_i<r\), let \(T=(b_i q_i^n)_i\). Then
+\begin{equation}\label{eq:heightbounds}
+  h(T)\ge n h(Q)-2(r-1)\log c,\qquad R(T)\le s h(Q)+\log c.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Use local absolute values with their degree weights in the height. Coordinatewise powering multiplies the local logarithmic maximum by \(n\); multiplication by the coefficients changes each maximum by at most \((r-1)|\log |c|_v|\). The weighted sum of the latter absolute logarithms is \(2\log c\). This proves the height inequality.
+
+At primes not above \(c\) the coefficients are units, so the supports of differing valuations for the two projective tuples coincide there. The aggregate normalized contribution of primes above \(c\) is at most \(\log c\), by \(\sum_{\mathfrak p\mid c} e_{\mathfrak p} f_{\mathfrak p}=e\) and \(e_{\mathfrak p}\ge1\). For each prime contributing to \(R(Q)\), some coordinate valuation exceeds the minimum coordinate valuation by at least one. Sum the nonnegative valuation differences for all coordinates and all finite primes: for each coordinate \(i\) this normalized sum is bounded by \(h(Q)\). Indeed adding all archimedean terms of \(\log\max_j|q_j|_v-\log|q_i|_v\) gives \(h(Q)\) by the product formula, and all those terms are nonnegative. Hence \(R(Q)\le s h(Q)\), proving the second assertion.
+\end{proof}
+
+\begin{proposition}\label{prop:block}
+Suppose a minimal vanishing block of nonzero terms has the form
+\[
+              \sum_{i=1}^{s} b_i q_i^n=0,\qquad
+              b_i=\pm c^{j_i},\quad 0\le j_i<r,
+\]
+with \(2\le s\le2r\), \(q_i\) belonging to a field of degree at most \(D\), and no vanishing nonempty proper subsum. Under \textup{(A)}, putting \(Q=(q_1:\cdots:q_s)\), we have
+\begin{equation}\label{eq:block}
+         ((1-\epsilon)n-A_r(D))h(Q)\le b_r\log c+H_{D,r},
+\end{equation}
+where
+\[
+\begin{aligned}
+ A_r(D)&=2rB+2L(D-1),\\
+ b_r&=2(r-1)(1-\epsilon)+B,\\
+ H_{D,r}&=L\big((1+\log D)^\kappa+C_{D,r}\big).
+\end{aligned}
+\]
+\end{proposition}
+\begin{proof}
+Use \(E=\Q(Q)\), which is a subfield of the ambient field, so \(e\le D\). Dividing the relation by \(q_1^n\) puts every term in \(E\) while preserving its vanishing subsums, projective height and normalized data in \(E\). Apply \eqref{eq:abc} there, not in an arbitrary larger field with uncontrolled discriminant. Lemmas~\ref{lem:discr} and \ref{lem:height}, \(s\le2r\) and \(e\le D\) give \eqref{eq:block}.
+\end{proof}
+
+\section{Optimal-order degree by a local-to-global estimate}
+We now choose the coefficient prime so that every nontrivial collision block forces a height lower bound proportional to \(\log c\).
+
+\begin{lemma}\label{lem:local}
+Let \(c,n\) be distinct primes, with \(n>rD\) and \(n-1>D\), such that the residue class of \(c\) modulo \(n\) generates \((\Z/n\Z)^\times\). Let \(K\) have degree at most \(D\). Suppose
+\begin{equation}\label{eq:rel}
+                \sum_{j\in J} c^j(u_j^n-v_j^n)=0
+\end{equation}
+where \(\varnothing\ne J\subseteq\{0,\ldots,r-1\}\), the pairs have entries in \(K\), and \(u_j-v_j\ne0\) for all \(j\in J\). Let \(Q\) be the projective tuple of its nonzero entries. Then
+\begin{equation}\label{eq:localheight}
+                         h(Q)\ge\frac{\log c}{r}-\log2.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Normalize the projective tuple in its field of definition \(E=\Q(Q)\); omitted entries are zero and the relation is homogeneous. Put \(e=[E:\Q]\le D\). At each finite prime \(\mathfrak p\mid c\) the residue field has cardinality \(c^{f_{\mathfrak p}}\), where \(f_{\mathfrak p}\le D<n-1\). Since \(c\bmod n\) has order \(n-1\), \(n\nmid c^{f_{\mathfrak p}}-1\). Primality of \(n\) implies that the \(n\)-th-power map on the residue field is injective (including zero).
+
+At this prime locally divide every coordinate by a coordinate of minimum valuation; all are now integral and some coordinate is a unit. The index \(j_0\) is the smallest used index containing a unit, and let \(a=\ord_{\mathfrak p}(c)\) be the ramification index. For earlier indices both entries have order at least 1 or are zero, so
+\[
+   \ord_{\mathfrak p}\big(c^j(u_j^n-v_j^n)\big)\ge ja+n
+                           \ge(j_0+1)a \quad(j<j_0),
+\]
+using \(n>rD\ge ra\). For \(j>j_0\) the same last bound follows from the coefficient and integrality. Equation \eqref{eq:rel} gives
+\[
+                       \ord_{\mathfrak p}(u_{j_0}^n-v_{j_0}^n)\ge a.
+\]
+Injectivity of powering on the residue field gives \(u_{j_0}\equiv v_{j_0}\pmod{\mathfrak p}\). Both are units, and the second factor in
+\[
+        u^n-v^n=(u-v)(u^{n-1}+u^{n-2}v+\cdots+v^{n-1})
+\]
+is a unit for this pair, since its reduction is \(n u^{n-1}\ne0\) in characteristic \(c\). Thus
+\begin{equation}\label{eq:localorder}
+                       \ord_{\mathfrak p}(u_{j_0}-v_{j_0})\ge a.
+\end{equation}
+
+The index selected may vary with \(\mathfrak p\). To aggregate, for every \(j\in J\) consider the normalized local logarithmic height expression
+\[
+          \lambda_{j,v}=\log\max_i |q_i|_v-\log|u_j-v_j|_v .
+\]
+Use a fixed global representative and the degree weights in the absolute height; common rescaling cancels in this expression. All finite-place terms are nonnegative. At archimedean places the unweighted expression is at least \(-\log2\), and the archimedean weights sum to 1. Summing \eqref{eq:localorder} over all \(\mathfrak p\mid c\) gives an aggregate contribution to the sum over all \(j\) of at least
+\[
+                    \frac1e\sum_{\mathfrak p\mid c}
+                          e_{\mathfrak p} f_{\mathfrak p}\log c
+                       =\log c.
+\]
+For each \(j\) the sum of its weighted expressions over all places is \(h(Q)\) by the product formula, since \(u_j-v_j\ne0\). Therefore \(|J|h(Q)\ge\log c-|J|\log2\). As \(|J|\le r\), the assertion follows. The full ramification index in \eqref{eq:localorder}, rather than only congruence modulo the residue field, is what gives the factor independent of \(D\).
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:linear}, upper bound]
+Fix constants \eqref{eq:constants} and \eqref{eq:block}. Choose a prime
+\[
+       n>\max\left\{rD,\ D+1,\
+                       \frac{A_r(D)+2r b_r+1}{1-\epsilon}\right\}.
+\]
+The displayed threshold has a computable linear-in-\(D\) upper bound with coefficient depending only on \(r\). Bertrand's postulate therefore permits choosing \(n\le C_rD\) with a computable \(C_r\). Put \(Q_0=(1-\epsilon)n-A_r(D)>2r b_r\). By \eqref{eq:block}, any minimal block satisfies
+\begin{equation}\label{eq:upper}
+                          h(Q)\le\frac{\log c}{2r}+\frac{H_{D,r}}{Q_0}.
+\end{equation}
+
+Choose a primitive root modulo \(n\) and take a prime \(c\) in that nonzero residue class with
+\[
+                       \log c>2r\left(\log2+\frac{H_{D,r}}{Q_0}\right).
+\]
+There are arbitrarily large such primes by Dirichlet's theorem. Compute a rational upper bound on the right-hand side and enumerate primes in the specified class above a sufficiently large integer. This procedure terminates (no complexity bound is claimed).
+
+Suppose \(F_{D,r}(x)=F_{D,r}(y)\) in a number field of degree at most \(D\). Discard groups with \(x_j=y_j\), and zero terms in the remaining signed relation. If \(x\ne y\), it has a nonempty minimal vanishing block of nonzero terms, with at most \(2r\) terms. In this block write a missing positive or negative term of an index as a zero partner, calling the entries \(u_j,v_j\). Their differences are all nonzero, because equal groups were removed at the start. The same minimal block satisfies Proposition~\ref{prop:block} and Lemma~\ref{lem:local}. Consequently
+\[
+    \frac{\log c}{r}-\log2\le h(Q)\le\frac{\log c}{2r}+\frac{H_{D,r}}{Q_0},
+\]
+contradicting the chosen coefficient. This excludes all collisions, including ones involving zero entries and proper vanishing subsums.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:linear}, lower bound]
+Let \(F\) be a uniform injection. Every individual variable has positive degree (otherwise even the rational-field map is not injective). If some variable has degree \(1\le m\le D\), specialize the other coordinates to rationals making the resulting polynomial \(f(T)\) nonconstant, possible because its leading coefficient is not identically zero. Choose a rational tuple \(y\) with at least one of those other coordinates differing from the specialized values; here \(r\ge2\) is essential. Set \(b=F(y)\in\Q\). The nonconstant polynomial \(f(T)-b\) has a root \(\alpha\) of degree at most \(m\le D\). The tuple with this root and the specialized other coordinates differs from \(y\) and has the same value in the field \(\Q(\alpha)\), a contradiction. Hence every variable degree is greater than \(D\), and total degree is at least \(D+1\).
+\end{proof}
+
+\begin{remark}
+The result permits large coefficients and estimates degree, not arithmetic height or search time. No polynomial can be injective on all number fields without a degree bound, by the lower-bound argument. To compare two tuples individually defined over fields of degree at most \(D\), use the theorem with \(D^2\) in place of \(D\) since their compositum has degree at most \(D^2\). If only the individual coordinates are of degree at most \(D\), a valid joint bound for two \(r\)-tuples is \(D^{2r}\).
+\end{remark}
+
+\section{Fixed diagonal coefficients and large exponents}
+We prove Theorem~\ref{thm:fixed} with the same arithmetic input, but a different use of the height bound.
+
+\begin{lemma}\label{lem:gap}
+There is an effectively computable \(\eta_D>0\) such that every nonzero algebraic number of degree at most \(D\) which is not a root of unity has height at least \(\eta_D\).
+\end{lemma}
+\begin{proof}
+For a root of unity of order \(q\) in such a field, \(\varphi(q)\le D\). The elementary inequality \(\varphi(q)\ge\sqrt{q/2}\), obtained by multiplying the prime-power ratios \(\varphi(p^a)/\sqrt{p^a}\ge1\) except \(p=2,a=1\), shows \(q\le2D^2\). Thus its order divides \(M_D\).
+
+Every algebraic number of degree at most \(D\) and height at most 1 is a root of a primitive integer polynomial with all coefficients bounded by \(2^D\exp D\), by the Mahler-measure formula and elementary symmetric polynomials. Enumerate the finitely many polynomials under an integer upper bound and all of their algebraic roots, retaining those of degree at most \(D\), discarding zero and roots of unity (test the equation \(T^{M_D}=1\) exactly). All remaining finitely many numbers have strictly positive height by Kronecker's theorem. Heights are computable reals; successive approximation gives a positive rational bound for their minimum, or use 1 if there are none. The minimum of this bound and 1 gives \(\eta_D\). The finite list may overcount numbers of height greater than 1, which does not harm the lower bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fixed}]
+Use \(c=3\) in Proposition~\ref{prop:block}. Choose a computable integer \(N(D,r)\) larger than
+\[
+         \frac{A_r(D)+(b_r\log3+H_{D,r})/\eta_D}{1-\epsilon}.
+\]
+For \(m>N(D,r)\), every minimal block of signed nonzero \(m\)-th-power terms with coefficients \(\pm3^j\) has \(h(Q)<\eta_D\). For any two of its nonzero underlying coordinates their ratio \(\alpha\) has height at most \(h(Q)\), so by Lemma~\ref{lem:gap} it is a root of unity. Each such ratio belongs to the field of degree at most \(D\) and its order divides \(M_D\).
+
+Suppose the two values of the claimed diagonal form agree in \(K\). Remove zero terms and partition the resulting vanishing signed sum into minimal nonempty vanishing blocks. In each block divide by the \(m\)-th power of one of its nonzero underlying coordinates. All the other powers then are roots of unity; the resulting equation has the form
+\[
+                          \sum_j3^j C_j=0
+\]
+where each \(C_j\) is an algebraic integer which is a sum of at most two signed roots of unity, of opposite signs when both terms occur. For every complex embedding, \(|\sigma(C_j)|\le2\). If some \(C_j\) is nonzero, let \(k\) be the largest such index. For every embedding \(\sigma\),
+\[
+              |\sigma(C_k)|\le2\sum_{j<k}3^{j-k}=1-3^{-k}<1 .
+\]
+But a nonzero algebraic integer has nonzero integer norm, which is incompatible with all conjugate absolute values strictly below 1. Thus every \(C_j=0\). A group containing only one term is impossible; if it contains both terms the two \(m\)-th powers agree. Their ratio is a root of unity and \(\gcd(m,M_D)=1\) forces it to equal one. Each nonzero coordinate is therefore matched to its equal partner, and coordinates absent from both sides are zero.
+
+The argument only needs that \(m\) be coprime to the orders of all roots of unity of degree at most \(D\), giving the improvement to the stated least common multiple. If this coprimality fails, choose an order \(q\) with \(\varphi(q)\le D\) and a nontrivial root of unity \(\zeta\in\Q(\zeta_q)\) whose order divides \(m\). Replacing any nonzero coordinate by its product with \(\zeta\) preserves its \(m\)-th power but changes the tuple, contradicting injectivity in that cyclotomic field. This proves necessity.
+\end{proof}
+
+\section{An alternative quadratic-degree binary construction from Vojta}\label{sec:vojta}
+For comparison we give an independent binary construction under the effective bounded-degree Vojta statement below. This uses neither the explicit many-term arithmetic inequality \textup{(A)} nor its constants.
+
+\medskip
+\noindent\textbf{(EV)} For a smooth projective geometrically integral \(X/k\) over a number field \(k\), ample line bundle \(A\), explicit finite height presentations of \(K_X,A\), integer \(b\ge1\) and rational \(\varepsilon>0\), an algorithm computes a proper closed \(k\)-subset \(Z\subsetneq X\) and an integer \(C\) such that for \(P\in (X\setminus Z)(\overline k)\) and \([k(P):k]\le b\),
+\[
+                    h_{K_X}(P)\le d_{k(P)}+\varepsilon h_A(P)+C.
+\]
+The discriminant is normalized by the absolute degree over \(\Q\). This is the empty-boundary projective specialization of the reported Theorem A in \cite{Vojta}. We assume it exactly as stated, including its effectiveness; we make no assertion here about the correctness of the reported proof of that arithmetic input.
+
+\begin{theorem}\label{thm:vojta}
+Under \textup{(EV)}, for every \(D\ge1\) there is an algorithm giving a uniform binary injection of degree \(np=O(D^2)\), for primes \(n>6D+18\), \(p>D+1\) chosen of order \(O(D)\). The polynomial has the form, up to a nonzero rational scalar,
+\[
+          F(X,Y)=(aX^p+bY^p)^n+2(cX^p+dY^p)^n,
+                  \qquad \begin{pmatrix}a&b\\c&d\end{pmatrix}\in\mathrm{GL}_2(\Q).
+\]
+Without the effectiveness clause in \textup{(EV)}, the corresponding existence assertion still follows.
+\end{theorem}
+\begin{proof}
+Put \(X_n=\{x^n+2y^n=z^n+2w^n\}\subset\Pp^3_\Q\) and let \(\Delta\) be the diagonal line. This is a smooth geometrically integral hypersurface, with canonical bundle \((n-4)H\) by adjunction (\(H=\mathcal O(1)\)); the degree-prime choice ensures smoothness in characteristic zero. We first show that the set of its off-diagonal points of absolute degree at most \(D\) is effectively finite.
+
+{\em Degenerate relations and curves.}
+Discard zero terms in the four-term equation. If a point has two remaining terms or the nonzero terms split into proper vanishing blocks, these blocks are pairs (a nonzero singleton cannot vanish). A pair from different coefficient groups forces an \(n\)-th root of \(2\), \(-2\), or their reciprocals in its field of definition, after inversion if necessary. This is impossible in degree at most \(D<n\), by Eisenstein for \(T^n\pm2\). A same-group pair forces equality of the underlying coordinates, since the field cannot contain a nontrivial \(n\)-th root of unity, whose degree would be \(n-1>D\). Thus all such degenerate points are diagonal. A geometric curve with a generically vanishing proper subsum of its nonzero terms has only diagonal points of degree at most \(D\) for the same reason: the pair identities persist at specialization, and when both specialized terms vanish they cause no extra possibilities.
+
+Take any geometrically integral curve \(Y\) in \(X_n\) not generically degenerate, and let \(C\) be its smooth normalization over \(\Qbar\) with \(\nu:C\to Y\subset\Pp^3\). Denote its genus by \(g_C\) and the degree of \(A=\nu^*H\) by \(\delta>0\). Discard identically zero coordinate sections of \(A\), leaving \(s\le4\) nonzero sections, with \(s\ge3\) since a two-term relation forces a constant ratio and hence a point. Trivialize by one such section and divide by the corresponding powered term in the equation, so the surviving terms are \(S\)-units in the function field of \(C\), where \(S\) is the union of zero sets of the \(s\) sections, of cardinality at most \(s\delta\le4\delta\). Their projective function-field height is \(n\delta\): the projective map given by the original sections has hyperplane degree \(\delta\), powering multiplies it by \(n\), and nonzero constant coefficients and common rescaling preserve this height.
+
+The Brownawell--Masser projective-height inequality \cite[Theorem B and the modified Corollary I]{BM} for a sum of \(s\) nonzero \(S\)-units with no vanishing proper subsum now gives
+\[
+      n\delta\le\binom{s-1}{2}(|S|+\max(0,2g_C-2))
+                     \le 3(4\delta+\max(0,2g_C-2)).
+\]
+It follows that
+\begin{equation}\label{eq:slope}
+               (2g_C-2)/\delta\ge n/3-4>2D+2 .
+\end{equation}
+The no-proper-subsum hypothesis is exactly the weakened hypothesis of their Theorem B, not the linear-independence hypothesis of Theorem A.
+
+{\em First height estimate.}
+Apply \textup{(EV)} to \(X_n\) over \(\Q\), with ample \(H\), bound \(D\), \(\varepsilon=1\), and the canonical height presentation \((n-4)h\) using products of the hyperplane sections. Outside the returned proper closed subset \(Z\), Lemma~\ref{lem:discr} yields
+\[
+                  (n-2D-3)h(P)\le C+C_{D,2}.
+\]
+This bounds the absolute heights of all relevant points outside \(Z\). One can enumerate a finite list containing all such points: in each projective chart, each normalized coordinate has height at most the bound and degree at most \(D\), so primitive integer minimal-polynomial coefficients are bounded effectively by the Mahler-measure formula. Enumerate all candidate tuples of roots, compute their joint field degrees and test the equation and off-diagonal condition algebraically. It causes no problem if some extra points of bounded degree on \(X_n\) are included.
+
+{\em Exceptional curves.}
+The exceptional set \(Z\) has dimension at most one. Obtain its geometric irreducible decomposition and include all isolated points, singular points of curve components, and intersections of distinct components in the finite list (retaining relevant degree and off-diagonal conditions). These are effective algebraic operations over finite number-field extensions. For each geometric curve component \(Y\), take its minimal field of definition \(k\), computable from the coefficients of the reduced Gr\"obner basis of its ideal in a fixed monomial order. Outside its intersections with conjugate components, any point \(P\) on \(Y\) satisfies \(k\subseteq\Q(P)\): each automorphism fixing \(P\) sends \(Y\) to a component containing \(P\), necessarily \(Y\), and therefore fixes its normalized ideal basis. At a nonsingular point \(P\), the normalization lift \(P'\) has \(k(P')=\Q(P)\). Thus the discriminant for the second application is that of the point's \emph{own} field, rather than an uncontrolled compositum.
+
+Generically degenerate components give no relevant off-diagonal points. For each other component construct its smooth projective normalization over \(k\). With \(A=\nu^*H\), let \(a_0=2D+1\) and \(L_0=K_C\otimes A^{-a_0}\). By \eqref{eq:slope}, \(\deg L_0>0\). We require the effective lower bound
+\begin{equation}\label{eq:heightlow}
+                         h_{K_C}(P')\ge a_0 h_A(P')-C_Y.
+\end{equation}
+To specify it without relying on an unspecified height error, choose \(l\ge2\) sufficiently large that \(L_0^{l-1}\) and \(L_0^l\) are globally generated; degree at least \(2g_C\) suffices. Compute generating sections by Riemann--Roch. Use the presentation
+\[
+                         K_C=(A^{a_0}\otimes L_0^l)\otimes
+                                                  (L_0^{l-1})^{-1}.
+\]
+Product sets of generating sections make the product heights exactly additive by the local maximum formula. The two product generating sets of the equal bundle \((L_0^l)^{l-1}=(L_0^{l-1})^l\) have computably bounded height difference. Here is an explicit way to see this: use the morphism defined by the union of the sets, and compute the projective image and its equations. Each subfamily has no common zero there. A homogeneous Nullstellensatz identity for a power of any coordinate of one family in the ideal of the other family modulo the image's ideal is obtainable by Gr\"obner basis membership, increasing the power until it exists. At each place the identity bounds the maximum of all coordinates by a computable multiplicative constant times the family's maximum; the constants equal 1 outside finitely many places. Reverse families and sum weighted logarithms. This obtains the computable bound on their height difference. In particular, writing \(U=h_{L_0^l}\), \(V=h_{L_0^{l-1}}\), we have \((l-1)U-lV\ge -C'\); hence \(U-V\ge U/l-C'/l\ge-C'/l\), as projective heights are nonnegative. This proves \eqref{eq:heightlow} for the chosen height presentation.
+
+Apply \textup{(EV)} over \(k\) to \(C\) with this presentation, ample \(A\), bound \(D\), \(\varepsilon=1\). The returned exceptional set is finite. For its complement, for the relevant points \(E=k(P')=\Q(P)\) we obtain
+\[
+ a_0h(P)-C_Y\le d_E+h(P)+C'_Y
+                   \le (2D-1)h(P)+C_{D,2}+C'_Y ,
+\]
+since \(h_A(P')=h(P)\) and Lemma~\ref{lem:discr} applies in the original projective embedding. Thus \(2h(P)\) is bounded effectively. Enumerate a finite list as before, and include the images of the finitely many excluded points returned by the second call. Repeating for every component yields a computable finite list \(T\) containing every degree-\(\le D\) point of \(X_n\setminus\Delta\). The qualitative version without effectiveness follows by the same estimates and Northcott finiteness with ordinary height errors.
+
+{\em One Hilbert pullback.}
+For each \(P\in T\) choose a nonzero coordinate pair and let \(r_P\in\Pp^1(\Q(P))\) be its ratio. For a generic M\"obius transformation \(M\) with four matrix parameters, \(U^p-M(r_P)\) is irreducible over the corresponding function field of parameters over \(k_P=\Q(P)\), by valuation 1 along its isolated numerator linear factor (the denominator factor is distinct). This includes \(r_P=\infty\) in the appropriate chart. Simultaneous Hilbert irreducibility over \(\Q\) supplies a rational invertible matrix \(M\) for which all these finitely many specialized polynomials remain irreducible over their respective \(k_P\), and all ratios are finite nonzero. The form with finite constant-field extension follows from ordinary Hilbert irreducibility by taking a primitive element of the finite extension of \(\Q\) of the generic parameter field of degree \(p[k_P:\Q]\), excluding denominators, and preserving that full degree on specialization. For the effective assertion, enumerate rational matrices and test these irreducibility conditions by factorization over the explicit number fields, terminating by existence.
+
+Let \(A_1=M^{-1}\) and put \(F(X,Y)=F_0(A_1(X^p,Y^p)^t)\), where \(F_0=X^n+2Y^n\). Applying \(A_1\) to both pairs of powered homogeneous coordinates is a finite rationally defined morphism of projective spaces. For a point \(Q\) of the new collision surface of degree at most \(D\), its image \(P\in X_n\) has degree at most \(D\). If \(P\notin\Delta\), it lies in \(T\) and the corresponding new coordinate ratio is a \(p\)-th root of \(M(r_P)\) in \(\Q(Q)\), an extension of \(k_P\) of degree at most \(D<p\). This contradicts the selected irreducibility. If \(P\in\Delta\), the two powered coordinate pairs agree because \(A_1\) is invertible, and the original pairs agree since \(\Q(Q)\) has no nontrivial \(p\)-th root of unity (degree \(p-1>D\)); equality of zero coordinates is automatic. Thus \(Q\) is diagonal. Nonzero affine collisions determine such projective points and the all-zero case is trivial. Clearing denominators yields the desired integral form, nonzero homogeneous of degree \(np\).
+\end{proof}
+
+\begin{remark}[A two-pullback variant]
+There is also an alternative existence proof under the qualitative version of \textup{(EV)}, without the Brownawell--Masser estimate. Begin with the same high-degree smooth collision surface and the first Vojta height bound; all points of degree at most \(D\) lie in a proper closed union of curves and points, after adding finitely many bounded-height points. As in Poonen's construction, one uses a common M\"obius transformation and pulls back the coordinate pairs by \(p\)-th powers, where \(p>4D+1\) is prime. Constant ratios on components and isolated points are handled by the simultaneous Hilbert irreducibility argument above, and their exceptional points where a whole coordinate pair vanishes form a finite set. On a component where both old ratio functions coincide and are nonconstant, the old coordinate pairs are proportional by an \(n\)-th root of unity, so the component is a trivial line. Low-degree points lying above such a line are on trivial lines for the new form, since their fields contain no nontrivial \(p\)-th roots of unity.
+
+For components with two nonconstant distinct ratio functions, one can choose the common M\"obius transformation so their new zero and pole supports are simple and pairwise disjoint: avoid critical values, values at coincidence points, and the image curve of the two ratios in \(\Pp^1\times\Pp^1\) for mixed prescribed values. These are nonempty open conditions, compatible with the finitely many Hilbert irreducibility tests. The cover adjoining \(p\)-th roots of both functions is a connected degree-\(p^2\) Kummer cover, by independence of their valuations modulo \(p\). Over a simple zero of one function there are \(p\) distinct fixed points of an inertia automorphism of order \(p\). A function of degree at most \(2D\) differs from its pullback by that automorphism by a function with at most \(4D\) poles counting multiplicity; since \(p>4D\), its zeros at the fixed points force equality, and descent through the quotient would make its degree divisible by \(p\), impossible. Thus these covers have geometric gonality \(>2D\), so by Frey's consequence of Faltings--Mordell--Lang \cite{Frey} they have finitely many points of relative degree at most \(D\) over a definition field. Low absolute-degree points in the pullback give such points after compositing with the definition field; the projective power map has finite fibers. Consequently the first pullback has only finitely many low-degree points off trivial lines, and a second Hilbert pullback removes those points. As \(n,p\) may be chosen prime with \(n-1,p-1>D\), no nontrivial root of unity of order dividing \(np^2\) can lie in a degree-\(\le D\) field, which finalizes injectivity. This yields degree \(O(D^3)\); the quadratic-degree proof above is stronger and additionally effective under \textup{(EV)}.
+\end{remark}
+
+\section*{AI-use declaration}
+Generative AI (OpenAI) contributed substantially to developing the mathematical constructions from existing research notes, in particular the discriminant-sensitive block estimates, the local-to-global valuation argument and the fixed-coefficient argument, checking the source assumptions and proofs, and drafting and editing the present paper. The named author is responsible for evaluating the claims before submission. The cited recent machine-checked inputs are external results; their mathematical interpretation is used as an explicit premise. This declaration does not certify independent human peer review or formal verification of the new deductions.
+
+\begin{thebibliography}{99}
+\bibitem{BM}
+W.~D.~Brownawell and D.~W.~Masser, \emph{Vanishing sums in function fields}, Math. Proc. Cambridge Philos. Soc. \textbf{100} (1986), 427--434, \href{https://doi.org/10.1017/S0305004100066184}{doi:10.1017/S0305004100066184}.
+\bibitem{Cornelissen}
+G.~Cornelissen, \emph{Stockage diophantien et hypoth\`ese abc g\'en\'eralis\'ee}, C. R. Acad. Sci. Paris S\'er. I Math. \textbf{328} (1999), 3--8, \href{https://doi.org/10.1016/S0764-4442(99)80002-0}{doi:10.1016/S0764-4442(99)80002-0}.
+\bibitem{Frey}
+G.~Frey, \emph{Curves with infinitely many points of fixed degree}, Israel J. Math. \textbf{85} (1994), 79--83.
+\bibitem{Poonen}
+B.~Poonen, \emph{Multivariable polynomial injections on rational numbers}, Acta Arith. \textbf{145} (2010), 123--127, arXiv:0902.3961v2, \href{https://doi.org/10.4064/aa145-2-2}{doi:10.4064/aa145-2-2}.
+\bibitem{Sernau}
+L.~Sernau, shorter Lean proofs of the Alp\"oge--Anonymous--Claude results, 2026; statements and verification report by A.~Sutherland, \url{https://math.mit.edu/~drew/abc-lean/index.html}. See \texttt{src/Theorems/AbcManyTerms.lean} and \texttt{injective\_pow\_add\_three\_mul\_pow}.
+\bibitem{Vojta}
+OpenAI, \emph{Vojta's conjecture and strong Bombieri--Lang}, preprint, December 11, 2026, Theorem A, \url{https://github.com/openai/math/tree/main/preprints/Vojtas-conjecture-and-strong-Bombieri-Lang-December-11-2026}.
+\end{thebibliography}
+\end{document}

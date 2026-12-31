@@ -1,0 +1,277 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype}
+\usepackage[margin=0.96in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\Om}{\Omega}
+\newcommand{\sine}{\eta}
+\title[Martin boundary of rotational cusps]{A conditioned-clock proof of Maz'ya's rotational cusp criterion and same-order Sobolev reconstruction}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology (Xuzhou, China)}
+\email{w1957474816@gmail.com}
+\date{31 December 2026}
+\subjclass[2020]{Primary 31B25; Secondary 35J05, 60J65}
+\keywords{Martin boundary, rotational cusp, conformal mapping, conditioned Brownian motion, spherical harmonics}
+\begin{document}
+\begin{abstract}
+We give a direct proof of the Martin-boundary criterion announced by Maz'ya in 1977 and revisited as Problem 46 in 2018. For the original thin rotational latitude geometry in dimension at least three, the fiber over the exceptional point is a singleton precisely when the indicated angular-clock integral diverges, and otherwise is a sphere of minimal points. The proof permits rotation only in a neighborhood of the exceptional point. Conformal straightening and uniformly controlled weighted strip crossings yield convergence of the entrance laws independently of transverse approach, and an energy argument ensures minimality. The convergent case is already covered on a truncated cusp by the general results of Aikawa--Murata and Murata; we include its direct proof alongside the divergent case and explicitly credit earlier graph-horn theorems. In the globally rotational case the same estimates yield the signed angular reconstruction in the original Sobolev order, improving the order-loss conclusion in the announcement. We do not assert a first proof of the previously established convergent case.
+\end{abstract}
+\maketitle
+
+\section{The criterion and its prior scope}
+Let $n\ge3$, $d=n-2$, and let $\Om\subset\R^n$ be a bounded connected open set with $C^2$ boundary away from $O=0\in\partial\Om$. In cylindrical coordinates write a point as $(x\alpha,y)$, where $x>0$, $y\in\R$ and $\alpha\in S^d$. Put $z=x+iy=re^{iu}$, $|u|<\pi/2$. We assume that for $0<r<r_0$ the domain is obtained by rotation of the meridian band
+\begin{equation}\label{band}
+         2|u-\Psi(r)|<\Theta(r),\qquad x=r\cos u>0.
+\end{equation}
+The positive width $\Theta$ and center latitude $\Psi$ are continuous to zero and $C^2$ away from zero. Set $D(r)=\pi-2|\Psi(r)|$. The hypotheses are the native ones from Maz'ya's 1977 paper~\cite{Maz77}:
+\begin{equation}\label{hyp}
+ \Theta/D\downarrow0\ (r\downarrow0),\qquad
+ r(|\Theta'|+|\Psi'|)=o(1),\qquad
+ r^2\Theta(|\Theta''|+|\Psi''|)=O(1).
+\end{equation}
+Here the first condition means the positive ratio is eventually monotone as indicated. Since the ratio tends to zero, the whole band lies strictly between the axes for sufficiently small $r$. Define
+\begin{equation}\label{I}
+ I=\int_0^{r_0}\frac{\Theta(r)}{D(r)^2}\,\frac{dr}{r},
+\end{equation}
+where the inlet $r_0$ may be decreased so that all asymptotic assumptions hold. We write $G$ for the positive Dirichlet Green function of $-\Delta$ on $\Om$. For a fixed reference point $Y_0\in\Om$, the Martin kernel with pole $X$ is $G(X,Y)/G(X,Y_0)$ as a function of $Y$.
+
+\begin{theorem}\label{top}
+Under~\eqref{band}--\eqref{hyp}, the following description holds.
+\begin{enumerate}
+\item If $I=\infty$, the Martin fiber over $O$ is a singleton, its point is minimal, and the Martin and Euclidean compactifications coincide.
+\item If $I<\infty$, the Martin fiber over $O$ is homeomorphic to $S^d$, every point is minimal, and convergence to the point $\varphi\in S^d$ is exactly convergence $r\to0$, $\alpha\to\varphi$, independently of the approach inside the meridian band. The Martin kernels depend continuously on $\varphi$.
+\end{enumerate}
+The rest of the Martin boundary is the ordinary smooth boundary, with minimal kernels given by normalized Poisson kernels. In particular positive harmonic functions have the corresponding unique Martin representations on this boundary. Global rotational symmetry is not required.
+\end{theorem}
+
+For the globally rotational case use an orthonormal real spherical harmonic basis $Y_{\ell,j}$ of degree $\ell$ on $S^d$, with eigenvalues $\lambda_\ell=\ell(\ell+d-1)$ and addition kernels $Z_\ell(\alpha,\beta)=\sum_jY_{\ell,j}(\alpha)Y_{\ell,j}(\beta)$. Denote by $g_\ell$ the conjugated meridian Green functions for
+\begin{equation}\label{modeop}
+               -\Delta_{x,y}+(c+\lambda_\ell)x^{-2},\qquad c=d(d-2)/4,
+\end{equation}
+with the Friedrichs behavior inherited from the full rotational Dirichlet form. The precise definition is given in Section~\ref{sec:angular}. Take an interior meridian reference point $z_0$ with $x_0>0$ and use the following limits:
+\begin{align}
+ l_\ell(z)&=\lim_{\zeta\to O}\frac{g_\ell(\zeta,z)}{g_0(\zeta,z)},\label{l}\\
+ m_\ell(z\mid z_0)&=\lim_{\zeta\to O}\frac{g_\ell(\zeta,z)}{g_\ell(\zeta,z_0)}.\label{m}
+\end{align}
+The variable $\zeta$ approaches through the meridian band. In the finite-$I$ case define the unnormalized positive exceptional kernel by
+\begin{equation}\label{Q}
+ Q_\varphi(z,\beta)=x^{-d/2}\sum_{\ell\ge0}Z_\ell(\varphi,\beta)
+                                l_\ell(z_0)m_\ell(z\mid z_0).
+\end{equation}
+
+\begin{theorem}[Angular reconstruction]\label{recon}
+Suppose in addition that $\Om$ is globally rotational and $I<\infty$. All limits in~\eqref{l}--\eqref{m} exist, $m_\ell>0$, $0<l_\ell\le1$, and $l_0=1$. There is a function $e(r)\to0$ such that
+\begin{equation}\label{lerror}
+                 0\le1-l_\ell(r,u)\le C\lambda_\ell e(r)
+\end{equation}
+uniformly across the full band and for every $\ell\ge1$. The series~\eqref{Q} is smooth in $\varphi$ on interior compacts and is an exceptional Martin kernel up to normalization. For every real $\gamma$ and every $F\in H^\gamma(S^d)$, there is a unique harmonic function $U$ on $\Om$ vanishing continuously on $\partial\Om\setminus\{O\}$ such that
+\begin{equation}\label{sob}
+       \frac{x^{d/2}U(z,\cdot)}{m_0(z\mid z_0)}\longrightarrow F
+                         \quad\text{in }H^\gamma(S^d)\quad(r\to0).
+\end{equation}
+It equals the distributional pairing $U(z,\beta)=\langle F(\varphi),Q_\varphi(z,\beta)\rangle$. Uniqueness holds even if the convergence in~\eqref{sob} is only in $H^{\gamma-\delta}$ for some $\delta>0$. The normalized reconstruction operators have norm at most one on $H^\gamma$ and their error as operators $H^\gamma\to H^{\gamma-\delta}$ is $O(e(r)^{\min(1,\delta/2)})$.
+\end{theorem}
+
+These statements address the principal assertions of Maz'ya's 1977 announcement~\cite[Theorems 1--3]{Maz77}. His 2018 list of open problems~\cite[Section 5.25, (5.21), Problem 46]{Maz18} expressly requests justification of the integral criterion and the Martin assertions. The theorem statements are therefore not new conjectures. There is important earlier progress. Ioffe--Pinsky~\cite[Theorem 1]{IP} gave a probabilistic sphere/singleton dichotomy for symmetric unbounded graph horns with monotonicity and curvature hypotheses. Murata~\cite[Theorem 1.3]{Mur05} gives it for asymmetric Lipschitz graph horns with decreasing relative width. Under inversion these provide related cusp cases, but the native latitude geometry does not require the inverted cylindrical coordinate to be monotone, or the inverted boundary to be a pair of Lipschitz graphs with monotone relative width. For instance, set $t=-\log r$ and $D(r)=e^{-t^2}$, $\Psi(r)=(\pi-D(r))/2$, $\Theta(r)=D(r)^2/t$ for $t$ large. The ratio $\Theta/D=e^{-t^2}/t$ decreases to zero; the logarithmic first derivatives tend to zero, and the second derivative condition holds by exponential decay. The clock integral is $\int^\infty dt/t=\infty$, but after inversion the cylindrical radius $x/r^2\asymp e^{t-t^2}$ tends to zero rather than infinity. This illustrates why the conditions of the graph-horn examples cannot just be read off from the native assumptions. Moreover Aikawa--Murata~\cite[Theorem 4]{AM}, extended in Murata~\cite[Theorem 6.2]{Mur05}, already gives the product Martin compactification for \emph{arbitrary} planar meridians $V\subset\{x>0\}$ with finite $\int_V x^{-2}\,dx\,dy$ (the original version requires regular boundary points). On the truncated native cusp this integral is comparable to~\eqref{I}, since $\cos u\asymp D(r)$ throughout the band. The meridian there is a Jordan domain. Thus the convergent case is covered locally by those results and the usual localization of the Martin boundary; we make no firstness claim for it. The present contribution is an alternative direct proof of both branches on the native geometry, including the unrestricted local-rotation setting, and the same-order signed Sobolev reconstruction, beyond the $H^{\gamma-\delta}$ convergence announced in~\cite[Theorem 3]{Maz77}. We credit the general skew-product framework of Murata~\cite{Mur02,Mur05} as well.
+
+\section{Straightening the meridian}\label{sec:straight}
+Set $t=-\log r$, $w(t)=\Theta(e^{-t})$, $p(t)=\Psi(e^{-t})$ and $D_t=\pi-2|p(t)|$. The logarithmic meridian band is
+\[
+ \mathcal D=\{(t,u):t>T,\ |u-p(t)|<w(t)/2\}.
+\]
+The hypotheses imply $w',p'\to0$ and $w(|w''|+|p''|)=O(1)$. Its boundary, consisting of two graphs, an inlet interval and the point at infinity, is a Jordan curve on the Riemann sphere. Indeed both graphs have bounded latitude, are disjoint for every finite $t$, and each has a unique endpoint at infinity. The Riemann map and Carath\'eodory correspondence give a conformal map $s+ih$ from $\mathcal D$ to $\{s>0,0<h<1\}$ that takes the inlet to $s=0$, the sides to $h=0,1$, and the tip to $s\to\infty$. Choose $h=1$ on the upper side, using the corresponding orientation. Then
+\begin{equation}\label{deriv}
+ h_u=(1+o(1))/w(t),\quad h_t=o(1/w(t)),\quad
+ h=\tfrac12+(u-p(t))/w(t)+o(1),
+\end{equation}
+uniformly including the sides.
+
+To justify~\eqref{deriv}, center at $(t_j,p(t_j))$ and scale by $w(t_j)$ for any $t_j\to\infty$. On each fixed rescaled horizontal compact interval the relative width tends to one, because $w'\to0$. The slopes of the two rescaled graphs tend to zero, and their second derivatives are uniformly bounded, by the hypotheses and this width comparison. They thus converge in $C^{1,\kappa}$ for every $0<\kappa<1$ to the lines at heights $\pm1/2$. The harmonic functions $0<h<1$ on these rescaled charts have constant Dirichlet data on the graphs. Local interior and boundary $C^{1,\kappa'}$ estimates on uniformly $C^{1,\kappa}$ charts (with $0<\kappa'<\kappa$) yield subsequential $C^1$ convergence on all compact sub-strips including the sides. The unique bounded harmonic function on the infinite straight strip with those data is $u+1/2$: subtract it and use killed vertical Brownian motion, whose exit time is almost surely finite, or the maximum principle on expanding rectangles with separated barriers. Consequently every subsequence has this limit. The estimates and comparability of normalized distance to a side follow, the latter by integrating $h_u$.
+
+Cauchy--Riemann gives $s_t=h_u$, $s_u=-h_t$. For $s_c(t)=s(t,p(t))$ we have $s_c'(t)\sim1/w(t)>0$, and along every section of fixed $t$, $|s-s_c(t)|=o(1)$. Thus on a section of fixed large $s$ the $t$-variable differs from $t_c(s)=s_c^{-1}(s)$ by $o(w(t_c(s)))$. More explicitly, integrating $s_c'\asymp1/w$ first shows that a change of $t$ equal to a fixed multiple of $w(t_c(s))$ changes $s_c$ by an amount bounded away from zero, using $w'\to0$; applying the same comparison to arbitrarily small multiples proves the assertion. Changes in $w$ and $D_t$ over such an interval are relatively $o(1)$, as $D_t\gg w(t)$ and $|D_{t'}-D_t|\le2|p(t')-p(t)|$. The same comparison works across intervals of bounded length in $s$.
+
+In physical meridian coordinates the modulus of the conformal inverse derivative is $(1+o(1))r w(t)$, by~\eqref{deriv}. Also $x=r\cos u\asymp rD_t$ uniformly in the band. Hence the coefficient
+\begin{equation}\label{a}
+ a(s,h)=\frac{|dz/d(s+ih)|^2}{x^2}\asymp b(s),\qquad
+ b(s)=\left(\frac{w(t_c(s))}{D_{t_c(s)}}\right)^2
+\end{equation}
+is uniformly comparable to a decreasing positive function tending to zero. In particular
+\begin{equation}\label{clockcrit}
+                         I=\infty\quad\Longleftrightarrow\quad
+                               \int^\infty b(s)\,ds=\infty.
+\end{equation}
+This follows by $ds_c/dt\sim1/w(t)$. We henceforth move the inlet to a sufficiently deep conformal cut and translate its coordinate to zero, continuing to denote the translated functions by $s,b,a$. Each fixed cut is transverse to the sides: the map is $C^1$ there including endpoints, with nonzero derivative by the boundary Hopf principle (or~\eqref{deriv} on the deep part). Rotating the cut gives a compact $C^1$ hypersurface with boundary in the smooth part of $\partial\Om$. On each fixed closed slab the inverse derivative and $x$ are bounded above and below away from zero. This will permit ordinary hypersurface trace estimates below.
+
+\section{Weighted strip crossings}\label{sec:clock}
+In the rotational tail the Laplacian is $\Delta_{x,y}+d x^{-1}\partial_x+x^{-2}\Delta_{S^d}$. Conjugating a harmonic function $U$ by $V=x^{d/2}U$ and straightening the meridian gives the equation
+\begin{equation}\label{eq}
+         (\partial_s^2+\partial_h^2+a\Delta_{S^d}-ca)V=0.
+\end{equation}
+The sign of the angular killing in a separated degree is therefore positive in the operator~\eqref{modeop}. Take independent Brownian coordinates $(S_t,H_t)$ with generator $\partial_s^2+\partial_h^2$, stopped when the vertical coordinate exits $(0,1)$ at time $\zeta_\partial$. Let $\tau_j$ be the first time the horizontal coordinate hits the lower cut $s=j$ and, on $\tau_j<\zeta_\partial$, define $A=\int_0^{\tau_j}a(S_t,H_t)\,dt$. Let $P^S_\tau$ denote the sphere heat semigroup with generator $\Delta_{S^d}$. The Feynman--Kac formula for bounded solutions of~\eqref{eq} with zero lateral data is
+\begin{equation}\label{FK}
+ (\mathcal P_{s,j}f)(h,\alpha)=
+ \E_{s,h}[\mathbf1_{\{\tau_j<\zeta_\partial\}}e^{-cA}
+                          (P^S_A f(H_{\tau_j},\cdot))(\alpha)].
+\end{equation}
+The independent sphere process evaluated at time $A$ yields precisely the angular term in~\eqref{eq}. This can be checked by It\^o's formula for the time-changed process. Even when $d=1$ and $c=-1/4$, choose the tail so that $|c|\sup a<\pi^2/4$. The vertical exit time has all exponential moments of rates less than $\pi^2$ (generator $\partial_h^2$), so the expression is finite. Stopping on an exhaustion, then letting time tend to infinity, proves the formula and uniqueness for bounded $V$; the remainder is bounded by a constant times $e^{|c|\sup a\,t}\Pp(\zeta_\partial>t)\to0$. In particular it applies to $V=x^{d/2}G((s,h,\alpha),Y)$ for any pole $Y$ exterior to the cut, since Green is bounded on the separated tail by the whole-space Newtonian bound. No rotational symmetry outside this tail is involved.
+
+Let $\eta(h)=\sin(\pi h)$. For a unit downward crossing from $k+1$ to $k$, $k\ge0$, denote by $K_\lambda(h,v)$ the terminal height density weighted by $e^{-(c+\lambda)A}$, $\lambda\ge0$, including the event $\tau_k<\zeta_\partial$. The dependence on $k$ is suppressed. The following uniform estimates also hold for crossing lengths between one and two, with $k+2$ in the upper confinement bound replaced by $k+3$ in that case.
+\begin{lemma}\label{block}
+There are constants independent of $k,h,v$ such that
+\begin{align}
+ C^{-1}\eta(h)\eta(v)&\le K_0(h,v)\le C\eta(h)\eta(v),\label{prod}\\
+ \E[e^{-cA}\tau_k;\ H_{\tau_k}\in dv,\tau_k<\zeta_\partial]/dv
+                     &\le C\eta(h)\eta(v),\label{moment}\\
+ K_\lambda(h,v)/K_0(h,v)&\le
+ e^{-c_1\min\{\lambda b(k+2),\sqrt{\lambda b(k+2)}\}}.\label{damp}
+\end{align}
+Under the normalized weighted crossing law, including any nonnegative terminal-height tilt of positive integral, the expected clock is at most $C b(k)$, and the clock is at least $c_2b(k+2)$ with probability at least $c_3>0$.
+\end{lemma}
+\begin{proof}
+The first passage time density of the horizontal Brownian coordinate over distance $L\in[1,2]$ is $L(4\pi t^3)^{-1/2}e^{-L^2/(4t)}$. The vertical killed kernel is
+\[
+ q(t,h,v)=2\sum_{j\ge1}e^{-j^2\pi^2t}\sin(j\pi h)\sin(j\pi v).
+\]
+Using $|\sin(j\pi h)|\le j\eta(h)$ gives $q\le C(1+t^{-N_0})e^{-\pi^2t/2}\eta(h)\eta(v)$ for some fixed $N_0$. For $1\le t\le2$ it has a matching positive lower bound $c_0\eta(h)\eta(v)$ by the leading term and the geometric Gaussian tail of the series. Upper and lower weights $e^{\pm |c|\sup a\,t}$ bound the true weight pathwise. Integrating against the independent horizontal first-passage law proves~\eqref{prod}--\eqref{moment}. The lower bound also holds restricted to paths staying between $k$ and $k+2$ until arrival at $k$ with time in $[1,2]$: the killed horizontal interval first-passage flux from the midpoint to the lower endpoint is positive and continuous for positive time. For $L\in[1,2]$ use the interval $[k,k+3]$, with the same uniform lower bound by compactness of starting offsets. This follows directly from the positive interval heat kernel and Hopf principle. The two sine factors cancel in the resulting conditional probability bound under any terminal tilt. Monotonicity and~\eqref{a} give $A\le Cb(k)\tau_k$, and on the confined event $A\ge c_2 b(k+2)$. This proves the clock claims and
+\begin{equation}\label{small}
+       K_\lambda/K_0\le1-c_3(1-e^{-c_2\lambda b(k+2)}).
+\end{equation}
+For large $\lambda b(k+2)$, let $\sigma$ be the first horizontal exit from the confining interval. Since $A\ge c_2b(k+2)\sigma$, the weighted height density is at most
+\[
+ C\eta(h)\eta(v)\E[(1+\sigma^{-N_0})e^{-c_2\lambda b(k+2)\sigma}].
+\]
+Indeed $\sigma\le\tau_k$ and the exponential vertical decay absorbs the possible negative $c$. The bound on the weight depends only on the horizontal path; hence the independent vertical kernel estimate can be integrated directly. The reflection principle gives $\Pp(\sigma<t)\le C e^{-c'/t}$ for $0<t<1$, uniformly for the admissible starting offsets. For $q_0=\lambda b(k+2)\ge1$, splitting at $q_0^{-1/2}$ and using this bound (or integration by parts in the distribution of $\sigma$) shows the expectation is at most $C'e^{-c'\sqrt{q_0}}$ after absorbing polynomial factors into the exponent. Divide by the lower bound~\eqref{prod} and combine with~\eqref{small} for bounded $q_0$ to obtain~\eqref{damp} with a possibly smaller constant.
+\end{proof}
+
+\section{The entrance measures}\label{sec:entrance}
+Let $p_0(s,h)=\mathcal P_{s,0}1>0$ (independent of angle). Normalize meridian paths reaching cut zero by the weight $e^{-cA}/p_0(s,h)$. This defines a probability measure, with transition densities from $k+1$ to $k$
+\[
+ Q_k(h,v)=K_0(h,v)\,p_0(k,v)/p_0(k+1,h).
+\]
+The strong Markov property gives this factorization. By~\eqref{prod}, all rows dominate a fixed positive multiple of the probability density proportional to $\eta(v)p_0(k,v)$, uniformly in $k$. Thus each step contracts total variation by a fixed factor strictly less than one. For each fixed cut $m$, the entrance laws of height from arbitrary $(s,h)$ with $s\to\infty$ converge in total variation, uniformly in $h$, to a probability law independent of $h$. Indeed, compare any two distant starts at a common cut $M>m$ and apply the shared kernels from $M$ down to $m$, with the initial distributions entirely arbitrary. The same statement holds for any fixed positive terminal tilt, replacing $p_0$ by the propagated tilt. This also explains why the estimates include tangential approaches arbitrarily close to either side.
+
+\begin{lemma}\label{entrance}
+For the normalized exit law including sphere diffusion, the terminal joint law on cut zero has a uniform-in-height weak limit $\mu_\varphi$ as $s\to\infty,\alpha\to\varphi$ if $I<\infty$, continuous in $\varphi$. Its expectation of any harmonic $Y_{\ell,j}$ of the sphere variable is $a_\ell Y_{\ell,j}(\varphi)$ with $a_\ell>0$ independent of $j,\varphi$. If $I=\infty$, the limit is independent of angle and is the product of the limiting height law and uniform sphere measure. Each limit has height density comparable to $\eta(v)$ and bounded joint density on cut zero, with uniformly bounded derivatives of each order in the sphere starting parameter in the finite case.
+\end{lemma}
+\begin{proof}
+The conditional clock estimate of Lemma~\ref{block}, including arbitrary terminal tilts, bounds the expected clock from a distant start to cut $m$ by $C\sum_{k\ge m} b(k)$, starting with a crossing of length in $[1,2]$ and absorbing that crossing into the bound. For $I<\infty$ this tends to zero with $m\to\infty$ by~\eqref{clockcrit}. In particular the total expected clock to zero is uniformly bounded. For a continuous terminal height test $B$, the expectation of $e^{-\lambda_\ell A}B(H_{\tau_0})$ has a uniform limit: split at $m$, ignore the clock before $m$ at error at most $\lambda_\ell\|B\|_\infty C\sum_{k\ge m} b(k)$, then use the total variation convergence at $m$. For $B=1$, Jensen implies a strictly positive limit $a_\ell\ge e^{-\lambda_\ell C\sum_{k\ge0}b(k)}>0$. Sphere heat evolution acts on $Y_{\ell,j}$ by the eigenvalue $e^{-\lambda_\ell A}$, proving convergence on products of height tests and spherical harmonics. Finite sums of these products approximate continuous functions on the closed cut uniformly. This gives the asserted uniform weak convergence and angular continuity. If $I=\infty$, for every fixed $\lambda>0$ multiplication of the pointwise ratios~\eqref{small} along the full crossings gives a bound tending uniformly to zero because $\sum b(k)=\infty$. Thus each nonconstant angular moment vanishes and the height law has its unique limit.
+
+For the density claims it suffices to use the last crossing from cut one to cut zero. The height estimates follow from~\eqref{prod}, even after mixing the arbitrary entrance-height law at one. The sphere heat kernel (and each derivative in its starting angle) is bounded by $C_j(1+A^{-M_j})$, by the spherical harmonic series and polynomial eigenfunction bounds on the compact sphere. The last crossing has $A\ge c b(2)\sigma$, with $\sigma$ the horizontal exit time used in Lemma~\ref{block}; it has every negative moment finite. Multiplying this bound by the independent vertical estimate as in that lemma bounds the joint weighted terminal density by $C_j\eta(h)\eta(v)$, uniformly in starting angle and height. Division by $p_0(1,h)\asymp\eta(h)$ gives the bounds under normalization. For the derivative claim in the finite case, one may also use the uniform degree bound~\eqref{damp} on this last crossing: the harmonic coefficients of every bounded terminal test decay exponentially in $\ell$, uniformly over earlier starting locations. The limits and their differentiated sphere series therefore converge locally uniformly in the parameter, with a bound in each derivative norm proportional to the test's supremum norm. The bounded density assertion follows by weak convergence of the normalized last-crossing laws, whose joint densities are uniformly bounded.
+\end{proof}
+
+\section{Identification and minimality of the Martin fiber}
+Choose the inlet cut $S$ exterior to a rotational tail, away from $Y_0$. For $Y$ exterior to this cut define the continuous bounded terminal data
+\[
+             f_Y(v,\beta)=x(v)^{d/2}G(Z(v,\beta),Y),
+\]
+where $Z$ is the physical cut parametrization. These data vanish at the lateral endpoints. By~\eqref{FK} and Lemma~\ref{entrance}, for finite $I$ and $\alpha\to\varphi$ we have
+\begin{equation}\label{limit}
+ \frac{x(s,h)^{d/2}G((s,h,\alpha),Y)}{p_0(s,h)}
+                 \longrightarrow F_\varphi(Y)=\int f_Y(v,\beta)\,d\mu_\varphi(v,\beta),
+\end{equation}
+with a single limiting function if $I=\infty$. The limit is positive, because the terminal height law has positive mass in the interior and the Green function is positive there. Divide by the analogous limit at $Y_0$. The resulting normalized ordinary Martin kernels converge on the exterior of the cut, and hence on every compact subset of $\Om$ by Harnack compactness and uniqueness of analytic continuation: any subsequential limit is positive harmonic on $\Om$ (the pole tends to the exceptional point) and agrees on the exterior open set. This also shows continuity of the parameter-to-kernel map, using compactness on arbitrary interior compacts and the continuity from the last section. These kernels vanish continuously at every ordinary boundary point. For any such point, take a deeper cut separated from its neighborhood and use~\eqref{limit} there and the smooth-boundary Green continuity, uniform on the separated compact cut. Changing the cut affects only the common normalization, by the limit characterization just proved.
+
+We must ensure injectivity and minimality, not merely construct candidate positive limits. Assume $I<\infty$ and let $\nu$ be a finite signed measure on $S^d$ with $\int F_\varphi(Y)\,d\nu(\varphi)=0$ for all $Y$ exterior to $S$. The limit formula identifies the left-hand side as the Green potential of the signed measure on the physical cut defined by
+\[
+ d\Lambda(Z(v,\beta))=x(v)^{d/2}\int d\mu_\varphi(v,\beta)\,d\nu(\varphi).
+\]
+The parametrization is nonsingular on this fixed cut, and Lemma~\ref{entrance} gives a bounded density with respect to hypersurface measure. In particular $\Lambda\in H^{-1}(\Om)$: extend an $H_0^1(\Om)$ function by zero to $\R^n$ and apply the usual local $H^1$ trace inequality on compact $C^1$ graph charts of the cut. The potential is the unique energy solution $W\in H_0^1(\Om)$ of $-\Delta W=\Lambda$, with the stated Green representation away from the cut, by approximating the measure or applying the Dirichlet resolvent. By assumption $W=0$ on the exterior open region. Its $H^1$ trace on the cut is therefore zero, since the traces from its two sides agree. Testing the equation with $W$ gives
+\[
+                        \int_\Om|\nabla W|^2=\int_S W\,d\Lambda=0.
+\]
+Hence $W=0$ and $\Lambda=0$. Divide out the bounded positive factor $x(v)^{d/2}$ and integrate over height against the sphere test $Y_{\ell,j}(\beta)$. By Lemma~\ref{entrance} the resulting moment equals $a_\ell\int Y_{\ell,j}(\varphi)\,d\nu(\varphi)$ with $a_\ell>0$, also for the constant degree. The density of spherical harmonics in continuous functions gives $\nu=0$. This proves injectivity for measures, also after normalizing each $F_\varphi$ by its positive continuous value at $Y_0$.
+
+At ordinary $C^2$ boundary points the local Poisson-kernel and boundary-gradient theorem identifies the Martin limit with the normalized inward normal derivative of Green; this limit is unique and is distinct from those at other ordinary points and at $O$. Since $\Om$ is bounded, every boundary sequence has a Euclidean subsequential limit. Those with limit $O$ have exactly the Martin limits described in~\eqref{limit}, by taking subsequences of the angle in the compact sphere. Compactness and the signed-measure injection show that in the finite case $\varphi\mapsto F_\varphi/F_\varphi(Y_0)$ is a homeomorphism of the sphere onto the whole exceptional fiber; angular convergence is also necessary by the same subsequence argument. In the divergent case the fiber is a singleton.
+
+We now justify minimality. We use the standard Martin representation theorem, with the representing measure supported on the minimal boundary~\cite{Martin,Helms}. For a positive harmonic function vanishing continuously on all ordinary boundary patches, its representing measure charges none of them. Here is one local verification of this familiar localization fact. Choose a relatively compact smooth patch and a smaller compact subpatch $E$ inside it. In a bounded smooth subdomain which agrees locally with $\Om$ near $E$, the Poisson kernel has the lower bound $c\operatorname{dist}(Y,\partial\Om)/|Y-\xi|^n$ for $Y$ on a nearby inward parallel patch and $\xi\in E$ close to $Y$; the constant is uniform on $E$. By Green domain monotonicity and inward normal derivatives this is also a lower bound for the unnormalized full-domain kernel. Its normalizing factor at $Y_0$ is bounded above on $E$ by smooth-boundary regularity. Integrating the normalized kernel on the inward parallel patch gives a uniform positive lower bound for $\xi\in E$ (integrate a surface disk of radius comparable to its inward displacement). The integral of the harmonic function there tends to zero by its continuous zero boundary data. Tonelli's theorem therefore forces the representing measure of $E$ to vanish. Exhaust the ordinary boundary by such patches. The same localization or the standard local smooth-boundary Martin theorem gives minimality of ordinary Poisson kernels.
+
+In the finite case apply the representation theorem to the positive normalized $F_\varphi$ itself. Its measure is supported on the minimal subset of the exceptional fiber. By the signed-measure injectivity just proved, its only representation among \emph{all} measures on the sphere is the point mass at $\varphi$. Consequently that point is minimal. In the singleton case the measure can be supported only at the single exceptional point, which must likewise be minimal. The asserted unique positive representations follow from the general theorem. In the singleton case the ordinary boundary identification plus the sequential characterizations at all points identify the two compactifications homeomorphically; the identification is the identity in $\Om$. This proves Theorem~\ref{top}.
+
+\section{The global angular modes}\label{sec:angular}
+Now assume global rotation. Orthogonal spherical harmonic decomposition of the Dirichlet resolvent yields~\eqref{modeop} and
+\begin{equation}\label{series}
+       G((\zeta,\alpha),(z,\beta))=(\xi x)^{-d/2}
+                 \sum_{\ell\ge0}g_\ell(\zeta,z)Z_\ell(\alpha,\beta),
+\end{equation}
+where $\xi=\operatorname{Re}\zeta$. This uses ordinary surface measure on $S^d$, so $Z_0=1/|S^d|$. To specify the axis behavior, start with the scalar meridian form in the measure $x^d dx\,dy$, consisting of Dirichlet energy plus the nonnegative angular potential $\lambda_\ell/x^2$, and conjugate by $x^{d/2}$. The Friedrichs realization inherited from smooth full-space functions is the desired one; no extra boundary condition at an interior rotation axis is imposed on the singular conjugated operator. Positivity of the scalar kernels and $0<g_\ell\le g_0$ follow from positive weighted heat semigroups and monotonicity under nonnegative added angular killing, or equivalently form comparison via the positivity-preserving resolvent. The inequality is valid for the inherited axis domains: cutoff near the axis and monotone Dirichlet exhaustion recover the weighted modes, since a line in $\R^n$, $n\ge3$, has zero local $H^1$ capacity (logarithmic cutoffs when $n=3$). Positivity also follows directly by the scalar strong maximum principle away from the axis, where the connected meridian interior permits paths. For points separated by an intermediate strip block, the series converges uniformly with angular derivatives by~\eqref{damp}, because $|Z_\ell(\alpha,\beta)|\le\dim(E_\ell)/|S^d|$ and angular derivatives grow polynomially with $\ell$.
+
+On the straightened tail the Green kernel $g_\ell$ has operator $-\partial_s^2-\partial_h^2+(c+\lambda_\ell)a$, with the global continuation to the rest of the meridian (planar conformal change preserves Green's delta normalization). Write
+\[
+                  q_\ell(z)=\lim_{\zeta\to O}g_\ell(\zeta,z)/p_0(s_\zeta,h_\zeta).
+\]
+On each compact target outside the chosen cut, these limits exist by the weighted terminal-height laws of Section~\ref{sec:entrance}, applied to the separated mode. For any other target, factor through a deeper cut; the normalized entrance law there, with its fixed propagated tilt, has the same clock dichotomy. Equivalently, the ratio of its base exit weight to $p_0$ has a positive finite limit, by the degree-zero convergence. Hence the limits exist at all meridian interior points. For finite $I$ they are positive. For any fixed terminal cut separated from the target, a closed central height interval has normalized exit probability bounded below by a positive constant, by the last-crossing estimate. Uniform boundedness of the expected clock then gives, by Markov, a positive uniform probability of that interval and clock at most a sufficiently large fixed number. The terminal degree-$\ell$ kernel has positive minimum on that interval, proving positivity of its weighted limit. For infinite $I$ the positive-degree limits vanish. In both cases $q_0>0$. For fixed $\ell$, the same Doeblin entrance argument with potential $(c+\lambda_\ell)a$ on a sufficiently deep tail (where its magnitude is small) gives the positive normalized ratio $m_\ell(z\mid z_0)$ in~\eqref{m}; the positivity and terminal convergence are exactly the degree-zero argument for this fixed potential. In the convergent case we have
+\begin{equation}\label{qratio}
+ \frac{q_\ell(z)}{q_0(z_0)}=l_\ell(z_0)m_\ell(z\mid z_0),\qquad
+ l_\ell(z)=q_\ell(z)/q_0(z),\qquad 0<l_\ell\le1.
+\end{equation}
+
+\begin{lemma}\label{adj}
+For $I<\infty$ there is a function $\epsilon(s)\to0$ such that
+\[
+                    0\le1-l_\ell(z)\le C\lambda_\ell\epsilon(s_z)
+\]
+for every $\ell\ge1$, uniformly in height $h_z$.
+\end{lemma}
+\begin{proof}
+Factor the source-to-target Green function at the cut $m=s_z+1$, one unit deeper than the target. In the hitting formula for $g_0$ the positive terminal tilt is $g_0((m,v),z)$. The expected total clock down to $m$, conditional on this tilt, is at most $C\sum_{k\ge0}b(m+k)$, uniformly in source and target heights and arbitrarily deep source. Ignoring the degree-$\ell$ attenuation before the cut thus costs at most $C\lambda_\ell\sum_{k\ge0}b(m+k)$ in relative error. It remains to compare $g_\ell((m,v),z)$ to $g_0((m,v),z)$ uniformly in both heights, and to control paths leaving the tail. We provide the details to avoid an assumption of global strip geometry.
+
+Let the inlet be fixed at zero and take $|c|\sup a\le\epsilon_0<\pi^2/4$. On the tail with zero inlet data the base Green kernel is squeezed between constant-potential Dirichlet strip kernels with potentials $\pm\epsilon_0$. The same comparison holds on rectangles. For horizontal separation one, the lower Green bound on a rectangle with one extra unit on either side of the two levels is $c\eta(v)\eta(h_z)$, by integrating its positive heat kernel over times in $[1,2]$. For separation $L\ge1$, the full strip Green kernel with potential $-\epsilon_0$ has upper bound $C e^{-\kappa L}\eta(h)\eta(v)$ with $\kappa>0$; indeed separation in the vertical eigenbasis gives terms proportional to $e^{-\sqrt{j^2\pi^2-\epsilon_0} L}/\sqrt{j^2\pi^2-\epsilon_0}$. Likewise the weighted first-hitting density of a cut a distance $L\ge1$ away is bounded by $C e^{-\kappa L}\eta(h)\eta(v)$, using its constant-potential sine series without the denominator. The comparisons use scalar Feynman--Kac, and hold uniformly in heights.
+
+For the base Green kernel on the full meridian, its correction to the zero-inlet strip kernel is the hitting integral at zero with terminal kernel $g_0((0,w),z)$. By symmetry and decomposition from $z$ to cut one, this terminal kernel is at most $C e^{-\kappa(s_z-1)}\eta(w)\eta(h_z)$. For that assertion the fixed adjacent-cut Green $g_0((0,w),(1,v))$ has upper bound $C\eta(w)\eta(v)$: both cuts are compact, separated in the physical coordinates, away from the rotation axis; the original Green is bounded on separated particles by the Newtonian bound and the zero lateral condition gives the two boundary-distance factors by applying local boundary gradient estimates in the two variables successively. Its degree-zero angular integral and the conjugation preserve this bound. Thus the correction to the adjacent-cut Green is bounded by $C e^{-\kappa s_z}\eta(v)\eta(h_z)$, relative to the lower bound above.
+
+Next restrict to the rectangle $(s_z-R,s_z+R)\times(0,1)$ for $R\ge4$, $s_z>R+2$. For the zero-inlet strip base kernel, the paths leaving this rectangle have contribution at most $C e^{-\kappa R}\eta(v)\eta(h_z)$ by Green decomposition at its vertical sides, the exponential hitting estimate and the exponential Green estimate back to the target. Both bounds are uniform in $R,s_z$ and heights. Including the just-estimated outer correction, the difference from the base rectangle Green has relative size $O(e^{-\kappa R}+e^{-\kappa s_z})$.
+
+In the rectangle, $a\le Cb(s_z-R)$ by~\eqref{a}. The base-minus-degree-$\ell$ Green difference, both with zero rectangle boundary, is at most
+\[
+                   C\lambda_\ell b(s_z-R)\eta(v)\eta(h_z).
+\]
+Indeed use $1-e^{-\lambda_\ell A}\le\lambda_\ell A$ under Feynman--Kac and integrate $\lambda_\ell\sup a\, t e^{\epsilon_0t}$ against the rectangle heat kernel. The horizontal separation one provides the Gaussian factor $t^{-1/2}e^{-1/(4t)}$ at small time and the vertical kernel provides the two sine factors and large-time exponential decay. The integral is bounded uniformly in $R$. The full degree-$\ell$ kernel dominates the killed rectangle kernel. Divide the combined error by the fixed lower bound and use $\lambda_\ell\ge1$ to obtain
+\[
+ 1-\frac{g_\ell((m,v),z)}{g_0((m,v),z)}
+   \le C\lambda_\ell\big(b(s_z-R)+e^{-\kappa R}+e^{-\kappa s_z}\big).
+\]
+Combining with the earlier conditional clock error and sending the source to the tip proves the lemma with $R=R(s_z)\to\infty$, $s_z-R(s_z)\to\infty$ (for example $R=s_z/2$ for large $s_z$), and the resulting decaying error function. The estimates are uniform over the full height range and all positive degrees.
+\end{proof}
+
+Since $s\to\infty$ uniformly along sections $r\to0$, Lemma~\ref{adj} gives~\eqref{lerror}, for example by taking a supremum of the error bound over the heights in each section and then taking a monotone decreasing envelope. The proof of the original angular-mixing scale also follows directly from Lemma~\ref{block}: along intervening unit blocks the ratio of degree $\ell\ge1$ to the base kernel is bounded by
+\begin{equation}\label{mix}
+  \exp\big(-c_4\sqrt{\lambda_\ell}\textstyle\sum_{\text{full intervening blocks }k} b(k+2)\big),
+\end{equation}
+using the positivity and domination $g_\ell\le g_0$ on the final cut, and $b\le1$. The shifted sums compare to the corresponding clock integral up to bounded endpoint loss. Since the multiplicities grow polynomially, whenever the sum is at least one the nonconstant angular remainder in the normalized series~\eqref{series} is bounded uniformly over the two angles by $C\exp(-c\sum b)$. In the divergent case this gives precisely the rotational Martin kernel $(x_0/x)^{d/2}m_0(z\mid z_0)$.
+
+For completeness the fixed-degree growth scale in the original announcement follows from elementary strip comparison. For every fixed $\ell$ and $\varepsilon>0$ the positive exit weight $p_\ell$ for potential $(c+\lambda_\ell)a$, on a sufficiently deep tail with fixed inlet, lies between positive multiples of $e^{-(\pi+\varepsilon)s}\eta(h)$ and $e^{-(\pi-\varepsilon)s}\eta(h)$ for large $s$, by comparison with the constant $\pm\delta$ potentials and their first sine solutions. To compare a normalized growing kernel with that exit weight, factor through the cut at $s_z+1$ and use the uniform two-sided adjacent-level sine-product bounds for this fixed potential on the deep tail. The latter follow as for degree zero, using the smallness of the fixed-degree potential there and the separated compact-cut Green estimates; alternatively the upper bound follows from the base upper bound. Since $p_\ell(s_z+1,v)$ has height profile comparable to $\eta(v)$ times its central value by the unit block estimate, division by the propagated exit normalization bounds $m_\ell(z\mid z_0)$ between constants times $\eta(h_z)e^{(\pi\pm\varepsilon)s_z}$. Now $s_z\sim\int^{t_z}dt/w(t)$ and $\eta(h_z)\asymp\cos(\pi(u-\Psi(r))/\Theta(r))$ by Section~\ref{sec:straight}. This recovers the claimed growth scale with arbitrary exponent margin. We do not use a literal absolute moving-target auxiliary convergence estimate from the announcement.
+
+\section{Signed reconstruction and uniqueness}
+For $I<\infty$,~\eqref{qratio}, the separated Green expansion and the large-degree damping from a fixed intervening block show that~\eqref{Q} is the limit of $\xi^{d/2}G((\zeta,\alpha),(z,\beta))/g_0(\zeta,z_0)$ as $\zeta\to O$, $\alpha\to\varphi$. All terms can be passed to the limit uniformly on compact interior target sets away from the axis: the fixed cut smoothing suppresses large $\ell$ exponentially, since each degree Green on the terminal cut is bounded above by the base Green and its height factor. By the Harnack and local elliptic estimates for Green, the corresponding limit is smooth and harmonic in the full domain, including at interior axial points. More explicitly one can choose a cut deeper than any prescribed target compact, and pair its normalized joint entrance law with $x(v)^{d/2}G(Z,Y)$; the sphere-parameter derivative bounds from Lemma~\ref{entrance} and separated Green estimates apply uniformly on that compact, including its axial points. This proves smooth dependence on the parameter and permits all interior target derivatives through local harmonic estimates. It also proves zero continuous ordinary boundary values of all parameter derivatives (use a separated deeper cut for that boundary patch). By the limit formula~\eqref{limit},~\eqref{Q} is a positive exceptional kernel normalized by a common reference factor, and normalizing at $Y_0=(z_0,\beta_0)$ gives $Q_\varphi(Y)/Q_\varphi(Y_0)$.
+
+For any distribution $F\in H^\gamma(S^d)$ the pairing with this smooth parameter kernel defines a harmonic function vanishing continuously on the ordinary boundary. The harmonic expansion and~\eqref{qratio} show that the normalized function in~\eqref{sob} is exactly the spherical multiplier operator with multipliers $l_\ell(z)$. Since these lie in $[0,1]$ and tend uniformly in height to one at each fixed degree by~\eqref{lerror}, dominated convergence in the Sobolev norm gives~\eqref{sob}, with no loss of order. The rate follows on each degree from
+\[
+ |1-l_\ell(z)|(1+\lambda_\ell)^{-\delta/2}
+    \le C\min(1,\lambda_\ell e(r))(1+\lambda_\ell)^{-\delta/2}
+    \le C_\delta e(r)^{\min(1,\delta/2)}.
+\]
+The constants are uniform across the band.
+
+For uniqueness subtract two candidates and fix its spherical coefficient of degree $\ell$ and index $j$. Denote that coefficient, after conjugation by $x^{d/2}$, by $v_{\ell,j}(z)$. The zero limiting Sobolev data, even in $H^{\gamma-\delta}$, imply $v_{\ell,j}/m_0\to0$ uniformly across the band, since each coefficient is continuous as a linear functional of that Sobolev space. In the finite case $q_\ell/m_0=l_\ell(z)q_0(z_0)\to q_0(z_0)>0$. For every $\epsilon>0$ we therefore have $|v_{\ell,j}|\le\epsilon q_\ell$ on all sufficiently deep cut surfaces. Undo the conjugation. Both coefficients solve the same scalar equation with generator $\Delta_{x,y}+d x^{-1}\partial_x-\lambda_\ell/x^2$; the comparator $x^{-d/2}q_\ell$ is positive away from the axis. On the truncated domain exterior to a deep cut the ordinary boundary values vanish. At any interior piece of the axis, both positive-degree coefficients extend continuously with value zero: each comes from a smooth harmonic function sampled over a sphere whose radius tends to zero, and harmonics of positive degree have zero average. For the comparator this follows by extracting its coefficient from the smooth limiting kernel~\eqref{Q}. Thus the maximum principle for the scalar meridian equation applies to the difference against the positive comparator, with zero data also at the axis. For complex coefficients, apply it to real parts after arbitrary phase rotations. A positive interior maximum away from the axis is excluded by the nonpositive zero-order term; the zero-order case can instead be treated on the full rotational truncated domain, where there is no axial singularity. These arguments apply on the bounded truncated domains by continuity on their boundary, including the cut edges. Consequently the inequality extends throughout the exterior. Sending the cut to the tip and then $\epsilon\to0$ gives $v_{\ell,j}=0$. All coefficients vanish, proving Theorem~\ref{recon}.
+
+\paragraph{Dimensional endpoint.} The argument uses $n\ge3$, the connected sphere $S^{n-2}$ and its heat semigroup. If rotation in the planar case is interpreted as reflection about the axis, the thin meridian band and its reflected copy form two separate approach components near the origin. Each straightens to one strip end and has one limiting Martin kernel; the two are distinct, by the same cut-energy injection using their disjoint cut arcs (or standard planar end theory). For a planar example with $\Psi=0$ and $\Theta(r)=1/\log(1/r)$ near zero, joined smoothly outside the two reflected tails into a connected domain,~\eqref{I} diverges but there are two Martin ends. Thus the higher-dimensional criterion is not stated in that reflection interpretation.
+
+\paragraph{AI use.} Generative AI was used substantively for mathematical development, including the rescaled conformal straightening, conditioned strip-crossing estimates, signed measure injection, angular Green comparison and Sobolev reconstruction. AI was also used for adversarial proof checking, source comparison and attribution, manuscript drafting, and compilation. These are ordinary proofs with named classical inputs; the manuscript has not undergone independent human peer review or full formal verification.
+
+\begin{thebibliography}{99}
+\bibitem{AM} H. Aikawa and M. Murata, \emph{Generalized Cranston--McConnell inequalities and Martin boundaries of unbounded domains}, J. Anal. Math. \textbf{69} (1996), 137--152. \href{https://www.isc.chubu.ac.jp/aikawa/research/AikawaPapers/gcmmb.pdf}{Author's copy}, Theorems 4--5.
+\bibitem{Helms} L. L. Helms, \emph{Introduction to Potential Theory}, Wiley-Interscience, New York, 1969.
+\bibitem{IP} D. Ioffe and R. Pinsky, \emph{Positive harmonic functions vanishing on the boundary for the Laplacian in unbounded horn-shaped domains}, Trans. Amer. Math. Soc. \textbf{342} (1994), 773--791.
+\bibitem{Martin} R. S. Martin, \emph{Minimal positive harmonic functions}, Trans. Amer. Math. Soc. \textbf{49} (1941), 137--172.
+\bibitem{Maz77} V. G. Maz'ya, \emph{On the relationship between the Martin and Euclidean topologies}, Dokl. Akad. Nauk SSSR \textbf{233} (1977), 27--30; English transl., Soviet Math. Dokl. \textbf{18} (1977), 283--286. \href{https://www.mathnet.ru/php/getFT.phtml?jrnid=dan&option_lang=rus&paperid=40320&what=fullt}{Russian original}.
+\bibitem{Maz18} V. Maz'ya, \emph{Seventy Five (Thousand) Unsolved Problems in Analysis and Partial Differential Equations}, Integral Equations Operator Theory \textbf{90} (2018), article 25. \href{https://doi.org/10.1007/s00020-018-2460-8}{doi:10.1007/s00020-018-2460-8}. Section 5.25, Problem 46.
+\bibitem{Mur02} M. Murata, \emph{Martin boundaries of elliptic skew products, semismall perturbations, and fundamental solutions of parabolic equations}, J. Funct. Anal. \textbf{194} (2002), 53--141.
+\bibitem{Mur05} M. Murata, \emph{Uniqueness theorems for parabolic equations and Martin boundaries for elliptic equations in skew product form}, J. Math. Soc. Japan \textbf{57} (2005), 387--413. \href{https://doi.org/10.2969/jmsj/1158242064}{doi:10.2969/jmsj/1158242064}. Theorems 1.3, 6.2.
+\end{thebibliography}
+\end{document}

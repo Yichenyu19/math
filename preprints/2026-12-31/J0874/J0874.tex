@@ -1,0 +1,662 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The bidual Schroeder-Bernstein problem and exact periods of iterated Banach duals},pdfauthor={Zhen Wang}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\D}{\mathcal D}
+\DeclareMathOperator{\Ind}{Ind}
+\DeclareMathOperator{\ind}{ind}
+\DeclareMathOperator{\ran}{ran}
+\title[Bidual Schr\"oder--Bernstein and higher-dual periods]{The bidual Schr\"oder--Bernstein problem and exact periods of iterated Banach duals}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 31, 2026}
+\subjclass[2020]{46B03, 46B10, 47A53, 46B28}
+\keywords{Banach space, bidual, quasi-reflexive space, Fredholm index, Schr\"oder--Bernstein problem, hereditarily indecomposable space}
+\begin{document}
+\begin{abstract}
+For every integer \(n\ge3\), over either the real or complex field,
+we construct a separable quasi-reflexive Banach space \(E\) with exact
+higher-dual isomorphism period \(n\): its \(i\)-th and \(j\)-th duals are
+isomorphic precisely when \(i\equiv j\pmod n\).
+The quasi-reflexive order is one for even \(n\) and two for odd \(n\).
+In particular there is an order-one space \(X\) such that \(X\) and
+\(X^{**}\) are mutually isomorphic to complemented subspaces of each other
+but are not isomorphic. This gives a negative answer to the question of
+Plichko and W\'ojtowicz (2003), and supplies all the periods asked about
+by Brooker (2012). The construction uses a quasi-reflexive space whose
+two initial duals have rigid Fredholm index, combined with the
+prescribed-index reflexive spaces of Gowers and Maurey. A defect-quotient
+argument controls the off-diagonal terms, including those needed
+for odd periods.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+
+All isomorphisms in this paper are bounded linear maps with bounded
+inverses, over a fixed scalar field \(\F=\R\) or \(\C\). Write
+\(X^{(0)}=X\) and \(X^{(j+1)}=(X^{(j)})^*\), and let
+\(J_X:X\to X^{**}\) be the canonical embedding.
+
+The general complemented Schr\"oder--Bernstein problem for Banach
+spaces was answered negatively by Gowers \cite{GowersSB}.
+A particular bidual version was raised by Plichko and W\'ojtowicz
+\cite[p.~313, closing remark]{PW}: if \(X\) and \(X^{**}\) are
+isomorphic to complemented subspaces of one another, must they
+be isomorphic? Their Theorem~1 gives a space whose bidual is
+complementably embedded in the space, but for which the reverse
+complemented embedding does not exist.
+Brooker \cite{Brooker2010} reiterated this question in 2010.
+In 2012 \cite{Brooker2012}, he also asked whether there exist
+an integer \(n\ge3\) and a Banach space isomorphic to its \(n\)-th
+dual but to none of the preceding positive-order duals.
+
+We prove the following two statements in one construction.
+
+\begin{theorem}\label{thm:SB}
+Over either scalar field there is a separable quasi-reflexive
+space \(X\) of order one with \(X\not\simeq X^{**}\). The canonical
+copy of \(X\) in \(X^{**}\) is complemented, and \(X^{**}\) is
+isomorphic to a complemented subspace of finite codimension in \(X\).
+\end{theorem}
+
+\begin{theorem}\label{thm:period}
+For each integer \(n\ge3\) and each scalar field there is a separable
+quasi-reflexive space \(E\) satisfying
+\[
+ E^{(i)}\simeq E^{(j)}
+       \quad\Longleftrightarrow\quad i\equiv j\pmod n
+       \qquad (i,j\ge0).
+\]
+Its quasi-reflexive order is one if \(n\) is even and two if
+\(n\) is odd. There is also a quasi-reflexive order-one example
+with exact period two.
+\end{theorem}
+
+The elementary periods one and two already occur for reflexive
+spaces (a Hilbert space, and \(\ell_p\) for \(1<p<\infty\),
+\(p\ne2\), respectively). James's classical nonreflexive space
+is isomorphic to its bidual \cite{James}; these earlier facts
+are not claimed as new.
+In contrast to the old reflexive examples, the canonical
+embeddings in our construction remain proper at every finite stage.
+
+The observations in the 2010 discussion already identify
+quasi-reflexive HI spaces not isomorphic to their biduals, and
+Beanland suggested a Jamesification route in 2012
+\cite{Brooker2010,Brooker2012}. Neither observation supplies the
+reverse complemented embedding or all the prescribed periods.
+Our proof relies on two established constructions, not on
+new proofs of them. The first is the quasi-reflexive HI space
+of Argyros--Deliyanni--Tolias \cite{ADT}, with its dual also HI.
+The second is the construction of Gowers--Maurey \cite{GM} with
+prescribed periodic Fredholm index. The new ingredient is to
+control Fredholm block matrices by their induced action on
+the finite-dimensional bidual defect.
+
+\section{Fredholm indices and the reflexive donor}
+
+For an operator \(T:A\to B\) with finite-dimensional kernel,
+closed range and finite-dimensional cokernel, use the
+convention
+\[
+ \ind T=\dim\ker T-\operatorname{codim}_B\ran T .
+\]
+Define \(\Ind(A)\) as the set of indices of Fredholm endomorphisms
+of \(A\). We use standard Fredholm index calculus:
+indices add under compositions and direct sums; taking
+adjoints negates the index; finite-rank and strictly singular
+perturbations preserve Fredholmness and index.
+An index-zero Fredholm endomorphism becomes invertible after
+a finite-rank perturbation: choose complements of its
+kernel and range, and add an isomorphism between the two
+equal-dimensional defect spaces. We also use the ideal
+property of strictly singular operators (closed under sums
+and under composition with bounded operators).
+
+\begin{lemma}\label{lem:W}
+For each integer \(m\ge1\), over either scalar field, there is a
+separable reflexive Banach space \(W_m\) with a bimonotone Schauder
+basis, such that
+\[
+ \Ind(W_m)=m\Z,\qquad W_m\simeq W_m\oplus\F^m .
+\]
+Moreover the basis satisfies the lower \(f\)-estimate
+\begin{equation}\label{eq:f}
+ \sum_{j=1}^r\|E_jx\|\le f(r)\|x\|,
+       \qquad f(r)=\log_2(r+1),
+\end{equation}
+for successive finite coordinate intervals \(E_1<\cdots<E_r\)
+and all \(x\in W_m\).
+\end{lemma}
+
+\begin{proof}
+We detail the \(m\)-shift version of the Gowers--Maurey
+construction. On \(c_{00}\) use the forward \(m\)-shift \(U\)
+and backward \(m\)-shift \(V\), with \(VU=I\), \(UV=I-P_m\),
+where \(P_m\) is the first-\(m\)-coordinate projection.
+The semigroup of spreads generated by \(U,V\) is closed
+under composition and formal adjoints and is contained in
+the proper full-shift semigroup in \cite[Section 3]{GM}.
+It is therefore a proper set in their terminology.
+
+By \cite[Theorem 5]{GM} the associated space \(W_m\) satisfies
+\eqref{eq:f}, \(U,V\) are contractions, and \(U\) is an isometry
+onto the tail of codimension \(m\). The space is reflexive
+(see the construction in Section~3 of \cite{GM}). Thus \(U,V\)
+are Fredholm with indices \(-m,m\), respectively. Their powers
+give all multiples of \(m\).
+
+For the reverse inclusion, recall the seminorm
+\(\vert\!\vert\!\vert\cdot\vert\!\vert\!\vert\) from \cite[Section 3]{GM}.
+By Theorem~5 every endomorphism of \(W_m\) is approximable
+arbitrarily closely for this seminorm by elements of the
+algebra generated by \(U,V\). Modulo finite-rank operators,
+each such element is of the form \(P(U)+Q(V)\), for polynomials
+\(P,Q\); this follows by reducing words using the two shift
+identities. Finite-rank operators have seminorm zero: the
+bounded successive test vectors in the defining seminorm
+are weakly null by reflexivity of the basis space.
+Consequently any Fredholm endomorphism \(T\) can be approximated
+in the seminorm by \(P(U)+Q(V)\). The small-seminorm implication
+in Section~3 of \cite{GM} and their Lemma~18 imply that a
+sufficiently close approximant is Fredholm of the same index.
+Their Lemma~17, including its real version by complexification,
+then gives an index divisible by \(\ind U=-m\).
+This proves the index assertion. The isometry \(U\) and the
+finite-dimensional complement of its range give the asserted
+isomorphism.
+
+This is exactly the larger-shift modification noted in
+\cite[Section 4.3, after Theorem 19]{GM}; no new
+operator-space construction is needed.
+\end{proof}
+
+Since \(W_m\) is reflexive, every endomorphism of \(W_m^*\)
+is the adjoint of one of \(W_m\) (under the canonical
+identification with the bidual). Hence
+\begin{equation}\label{eq:Wstar}
+ \Ind(W_m^*)=m\Z,\qquad W_m^*\simeq W_m^*\oplus\F^m.
+\end{equation}
+
+\section{A rigid order-one space and the defect quotient}
+
+For a Banach space \(A\), let
+\[
+ \D(A)=A^{**}/J_A(A).
+\]
+For a bounded map \(a:A\to B\), naturality of the canonical
+embeddings makes the induced map well-defined:
+\[
+ \D(a)[z]=[a^{**}z]\qquad (z\in A^{**}).
+\]
+The assignment is additive and respects compositions.
+If \(a\) is weakly compact, then \(\D(a)=0\) by
+the weak-compactness criterion for the second adjoint.
+This applies, in particular, to finite-rank operators and
+maps factoring through reflexive spaces.
+If \(a\) is Fredholm, a parametrix modulo finite-rank operators
+shows that \(\D(a)\) is an isomorphism.
+A space is quasi-reflexive of order \(d\) if \(\dim\D(A)=d<\infty\).
+
+The canonical embedding of \(A\) has a finite-dimensional
+complement in \(A^{**}\) when \(A\) is quasi-reflexive; thus
+\(A^{**}\simeq A\oplus\F^d\). Moreover
+\[
+ A^{***}=J_{A^*}(A^*)\oplus (J_A(A))^\perp,
+\]
+by the restriction map \(J_A^*:A^{***}\to A^*\).
+The annihilator is isomorphic to \(\D(A)^*\), so \(A^*\)
+has the same quasi-reflexive order. The defect of a finite
+direct sum is the direct sum of its defects.
+
+\begin{lemma}\label{lem:ssdefect}
+If \(A\) is quasi-reflexive of order one and \(s:A\to A\)
+is strictly singular, then \(\D(s)=0\).
+\end{lemma}
+\begin{proof}
+Otherwise \(\D(s)=\alpha I\) on the one-dimensional defect,
+with \(\alpha\ne0\). Then \(\alpha I_A-s\) is Fredholm
+of index zero, yet its induced defect map is zero, a
+contradiction.
+\end{proof}
+
+\begin{lemma}\label{lem:Y}
+Over either scalar field there is a separable quasi-reflexive
+space \(Y\) of order one such that the following hold for each
+\(A=Y,Y^*\):
+\begin{enumerate}
+\item Every endomorphism of \(A\) is scalar plus strictly singular;
+in particular a non-strictly-singular endomorphism is Fredholm
+of index zero.
+\item Every weakly compact endomorphism of \(A\) is strictly singular.
+\item \(A\) is indecomposable, i.e., does not split into two
+infinite-dimensional complemented summands.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take the real space \(Y=X_D\) of
+Argyros--Deliyanni--Tolias \cite[Theorem 1.4 and
+Proposition 4.18]{ADT}.
+It has a Schauder basis, is quasi-reflexive of order one,
+is HI, and its dual is HI. Here HI means hereditarily
+indecomposable. Its dual is separable as well (also explicit
+in their Proposition 4.18).
+On a real HI space every endomorphism is either strictly
+singular or Fredholm of index zero; see \cite[Introduction]{Ferenczi}.
+
+For an endomorphism \(a\) of either of these real spaces
+\(A\), write \(\D(a)=\alpha I\) on the one-dimensional
+defect. The operator \(a-\alpha I_A\) has zero
+induced defect, so is not Fredholm. By the HI dichotomy it
+is strictly singular. This establishes assertion~(1)
+over the real field.
+
+For the complex case, take the usual complexification
+\(Y_{\C}\) of this real \(Y\); its dual is canonically
+isomorphic to the complexification of the real dual, and
+its defect has complex dimension one. Every complex-linear
+endomorphism of a complexified real space is
+\(u_{\C}+iv_{\C}\), where \(u,v\) are bounded real-linear
+endomorphisms determined from its restriction to the real
+summand. If \(s\) is real strictly singular, \(s_{\C}\)
+is real strictly singular on the underlying real direct sum
+\(A\oplus A\): it acts by \(s\oplus s\), a sum of two
+compositions with coordinate inclusions and projections.
+By the ideal property it is also complex strictly singular.
+Thus the scalar-plus-strictly-singular conclusion transfers
+to the complexifications of both \(Y\) and its dual.
+This avoids appealing to an unverified complex HI construction.
+
+For either field an endomorphism of \(A\) which is weakly
+compact has zero defect and is therefore not Fredholm,
+so is strictly singular by~(1). Finally a projection with
+infinite-dimensional range and kernel is neither strictly
+singular nor Fredholm. This proves~(2) and~(3).
+\end{proof}
+
+\section{Even periods and the bidual counterexample}
+
+Fix \(m\ge1\), and set \(X_m=Y\oplus W_m\).
+All finite direct sums may carry their \(\ell_2\)-sum norm.
+We have \(\dim\D(X_m)=1\), hence
+\begin{equation}\label{eq:bideven}
+ X_m^{**}\simeq X_m\oplus\F .
+\end{equation}
+
+\begin{lemma}\label{lem:evenindex}
+For \(A=Y\) or \(Y^*\) and \(R=W_m\) or \(W_m^*\),
+\(\Ind(A\oplus R)=m\Z\). In particular the identity holds
+for \(X_m\) and \(X_m^*\).
+\end{lemma}
+\begin{proof}
+Write a Fredholm endomorphism of \(A\oplus R\) in block form
+\[
+ T=\begin{pmatrix}a&b\\ c&d\end{pmatrix}.
+\]
+The defect of \(R\) is zero and \(\D(T)=\D(a)\) is invertible.
+Lemma~\ref{lem:ssdefect} implies that \(a\) is not strictly
+singular, so by Lemma~\ref{lem:Y} it is Fredholm of index zero.
+Perturb the \(a\)-block by finite rank to make it invertible.
+This does not change the index of \(T\).
+Left and right multiplication by invertible triangular
+matrices gives
+\begin{equation}\label{eq:schur}
+ \begin{pmatrix} I&0\\ -ca^{-1}&I\end{pmatrix}
+ T
+ \begin{pmatrix} I&-a^{-1}b\\ 0&I\end{pmatrix}
+ =\begin{pmatrix} a&0\\0&d-ca^{-1}b\end{pmatrix}.
+\end{equation}
+Consequently \(d-ca^{-1}b\) is Fredholm on \(R\) and its
+index equals that of \(T\), which by
+Lemma~\ref{lem:W} and \eqref{eq:Wstar} lies in \(m\Z\).
+Conversely, act by the identity on \(A\) and by Fredholm
+operators on \(R\) of each index in \(m\Z\).
+\end{proof}
+
+We record the finite-dimensional augmentation test.
+If \(B\oplus\F^i\simeq B\oplus\F^j\), composing such an
+isomorphism with the inclusion of \(B\) at the source
+and the projection onto \(B\) at the target yields a
+Fredholm endomorphism of \(B\) of index \(j-i\).
+Conversely for the spaces \(B=X_m,X_m^*\) we already have
+\(B\simeq B\oplus\F^m\). Hence Lemma~\ref{lem:evenindex} gives
+\begin{equation}\label{eq:congr}
+ B\oplus\F^i\simeq B\oplus\F^j
+    \quad\Longleftrightarrow\quad i\equiv j\pmod m
+       \qquad (B=X_m,X_m^*).
+\end{equation}
+
+For \(m\ge2\), \eqref{eq:bideven} and \eqref{eq:congr}
+show \(X_m\not\simeq X_m^{**}\).
+The canonical copy of \(X_m\) in \(X_m^{**}\) has codimension one.
+Conversely, \(X_m^{**}\simeq X_m\oplus\F\) is isomorphic to
+a complemented subspace of \(X_m\oplus\F^m\simeq X_m\)
+of codimension \(m-1\).
+Taking \(m=2\) proves Theorem~\ref{thm:SB}, with codimension one
+in both directions.
+
+To distinguish the even from the odd duals, we need a further
+consequence of the one-dimensional defect.
+
+\begin{lemma}\label{lem:cross}
+There is no Fredholm operator between \(Y\) and \(Y^*\)
+in either direction. For any bounded \(a:Y\to Y^*\) and
+\(b:Y^*\to Y\), both \(ba\) and \(ab\) are strictly singular.
+\end{lemma}
+\begin{proof}
+If \(a:Y\to Y^*\) is Fredholm of index \(k\), then
+\(a^*:Y^{**}\to Y^*\) is Fredholm of index \(-k\), and
+\(a^*J_Y:Y\to Y^*\) has index \(-k-1\).
+A Fredholm parametrix \(b:Y^*\to Y\) of \(a\) has index
+\(-k\). The composition \(ba^*J_Y\) is a Fredholm
+endomorphism of \(Y\) of index \(-2k-1\), impossible by
+Lemma~\ref{lem:Y}. The opposite direction is ruled out
+by taking a Fredholm parametrix.
+
+Next suppose \(ba\) is not strictly singular. It is then Fredholm,
+so composing a parametrix of \(ba\) with \(b\) gives
+\(L:Y^*\to Y\) with \(La=I-F\), \(F\) finite rank.
+Choose a closed finite-codimensional subspace \(Y_0\subseteq\ker F\)
+and a projection \(P:Y\to Y_0\). Then \(a|_{Y_0}\) is bounded
+below and \(aPL\) is a bounded projection onto \(a(Y_0)\):
+for \(y\in Y_0\), \(aPLay=ay\). By indecomposability of \(Y^*\),
+the complemented infinite-dimensional range \(a(Y_0)\) has
+finite codimension. The range of \(a\) is its sum with a
+finite-dimensional space, hence closed and of finite codimension.
+The kernel is finite-dimensional because \(a\) is injective on
+\(Y_0\). Thus \(a\) is Fredholm, a contradiction.
+Interchanging the spaces proves the assertion about \(ab\).
+\end{proof}
+
+\begin{lemma}\label{lem:parity}
+If \(R,R'\) are arbitrary reflexive Banach spaces, there is
+no Fredholm operator from \(Y\oplus R\) to \(Y^*\oplus R'\).
+In particular these two spaces cannot be isomorphic.
+\end{lemma}
+\begin{proof}
+Suppose \(T:Y\oplus R\to Y^*\oplus R'\) is Fredholm and
+let \(S\) be a parametrix modulo finite rank.
+Let \(a:Y\to Y^*\) and \(a':Y^*\to Y\) be the first diagonal
+blocks of \(T,S\), respectively. Taking the first diagonal
+blocks of \(ST\) and \(TS\), the differences
+\(a'a-I_Y\) and \(aa'-I_{Y^*}\) are sums of finite-rank
+operators and operators factoring through reflexive spaces.
+Thus they are weakly compact, and strictly singular by
+Lemma~\ref{lem:Y}. Hence \(a'a\) and \(aa'\) are Fredholm.
+The former gives a finite-dimensional kernel for \(a\);
+the latter implies that its range contains a closed
+finite-codimensional subspace, and any superspace of such
+a subspace is closed and finite-codimensional.
+It follows that \(a\) is Fredholm, contrary to
+Lemma~\ref{lem:cross}.
+\end{proof}
+
+Iterating \eqref{eq:bideven} yields, for \(k\ge0\),
+\[
+ X_m^{(2k)}\simeq X_m\oplus\F^k,\qquad
+ X_m^{(2k+1)}\simeq X_m^*\oplus\F^k.
+\]
+Within each parity the isomorphism classes are precisely
+the residue classes of \(k\) modulo \(m\), by
+\eqref{eq:congr}. Lemma~\ref{lem:parity} excludes equality
+across the two parities. Thus
+\begin{equation}\label{eq:evenperiod}
+ X_m^{(i)}\simeq X_m^{(j)}
+     \quad\Longleftrightarrow\quad i\equiv j\pmod{2m}.
+\end{equation}
+This proves the even case of Theorem~\ref{thm:period}, including
+\(m=1\) for period two.
+
+\section{The reflexive summands for odd periods}
+
+To obtain a single exact odd period, we need the Fredholm
+index group of \(W_m\oplus W_m^*\). The required
+incomparability follows directly from
+Lemma~\ref{lem:W}.
+
+\begin{lemma}\label{lem:incomp}
+\(W_m\) and \(W_m^*\) are totally incomparable:
+no infinite-dimensional closed subspace of either is
+isomorphic to a subspace of the other.
+Consequently
+\[
+ \Ind(W_m\oplus W_m^*\oplus\F^q)=m\Z
+                  \qquad(q\ge0).
+\]
+\end{lemma}
+\begin{proof}
+Write \(W=W_m\) and \(f(r)=\log_2(r+1)\).
+If \(u_1,\ldots,u_r\) are successive nonzero block vectors
+in the basis of \(W\), then \eqref{eq:f} gives
+\[
+ \Big\|\sum_{j=1}^r u_j\Big\|\ge
+             \frac{\sum_{j=1}^r\|u_j\|}{f(r)} .
+\]
+For successive coordinate-block functionals \(v_j^*\) in
+the dual basis with \(\|v_j^*\|\le L\), one has
+\[
+ \Big\|\sum_{j=1}^r v_j^*\Big\|
+   \le L\sup_{\|x\|\le1}\sum_{j=1}^r\|E_j x\|
+   \le Lf(r),
+\]
+where \(E_j\) are the respective supporting intervals.
+The dual has the natural Schauder basis because \(W\)
+is reflexive.
+
+Suppose \(T:U\to W^*\) is bounded below on an
+infinite-dimensional subspace \(U\subset W\).
+Choose a summable sequence \(\epsilon_j>0\), all
+less than \(1/2\). Inductively choose normalized \(x_j\in U\)
+annihilating the previously used initial coordinates in
+\(W\) and such that \(Tx_j\) annihilates the previously
+used initial coordinates in \(W^*\). These are finitely
+many linear conditions, so such a choice is always
+possible in \(U\). Truncate the two tails far enough to
+approximate \(x_j,Tx_j\) by successive blocks \(u_j,v_j^*\),
+respectively, within \(\epsilon_j\).
+Putting \(K=\sum_j\epsilon_j\) and
+\(L=\|T\|+\sup_j\epsilon_j\), we obtain
+\[
+ \Big\|\sum_{j=1}^r x_j\Big\|\ge\frac{r-K}{f(r)}-K,
+ \qquad
+ \Big\|\sum_{j=1}^r Tx_j\Big\|\le L f(r)+K .
+\]
+Since \(r/f(r)^2\to\infty\), these inequalities contradict
+boundedness below of \(T\).
+Any embedding of a subspace of \(W^*\) into \(W\) would,
+by inversion on its image, give an embedding in the
+opposite direction, also impossible.
+
+All maps between \(W\) and \(W^*\) are therefore strictly
+singular. In any Fredholm endomorphism of \(W\oplus W^*\),
+remove both off-diagonal blocks, a strictly singular
+perturbation. The two remaining diagonal blocks are
+Fredholm and their indices lie in \(m\Z\) by
+\eqref{eq:Wstar} and Lemma~\ref{lem:W}. Conversely the
+\(W\)-block alone supplies all multiples of \(m\).
+Finally adjoining \(\F^q\) does not change this index group:
+compress a Fredholm endomorphism by the inclusion and
+projection of \(W\oplus W^*\); their indices \(-q\) and
+\(q\) cancel. Conversely extend Fredholm endomorphisms
+by the identity on the finite-dimensional summand.
+\end{proof}
+
+\section{All odd periods}
+
+Let \(m\ge3\) be odd and put \(r=(m-1)/2\).
+Define \(Z_m=X_m\oplus X_m^{(m)}\).
+By the preceding construction,
+\[
+ Z_m\simeq Y\oplus Y^*\oplus R_m,\qquad
+ R_m=W_m\oplus W_m^*\oplus\F^r.
+\]
+The space \(Z_m\) is separable and quasi-reflexive of order
+two. Its \(m\)-th dual is already isomorphic to itself:
+using the even period \eqref{eq:evenperiod},
+\begin{equation}\label{eq:oddcycle}
+ Z_m^{(m)}\simeq X_m^{(m)}\oplus X_m^{(2m)}
+        \simeq X_m^{(m)}\oplus X_m\simeq Z_m.
+\end{equation}
+It remains to exclude the possibility of a shorter period,
+which is not automatic from the period of \(X_m\).
+
+\begin{lemma}\label{lem:oddindex}
+For every odd \(m\ge3\), \(\Ind(Z_m)=m\Z\).
+\end{lemma}
+\begin{proof}
+View a Fredholm endomorphism \(T\) on the decomposition
+\(Y\oplus Y^*\oplus R_m\). Its invertible defect map is a
+two-by-two matrix on \(\D(Y)\oplus\D(Y^*)\),
+each summand one-dimensional.
+
+For any bounded maps \(a:Y\to Y^*\) and \(b:Y^*\to Y\),
+the induced maps \(\D(a)\), \(\D(b)\) cannot both be nonzero:
+otherwise their composition \(\D(ba)\) would be nonzero,
+contrary to Lemmas~\ref{lem:cross} and~\ref{lem:ssdefect}.
+In particular the two off-diagonal entries of the defect
+matrix of \(T\) cannot both be nonzero. Its invertibility
+then forces both diagonal entries to be nonzero.
+Thus the diagonal block on \(Y\), as well as the one on
+\(Y^*\), is non-strictly-singular and Fredholm of index
+zero by Lemma~\ref{lem:Y}.
+
+Perturb the first diagonal block on \(Y\) by finite rank
+to make it invertible; use the Schur elimination \eqref{eq:schur}
+relative to \(Y\oplus(Y^*\oplus R_m)\).
+The resulting Fredholm lower-right block has the same
+index as \(T\).
+Its diagonal component on \(Y^*\) differs from the original
+one by a map of the form \(c a^{-1}b\), with \(b:Y^*\to Y\),
+\(c:Y\to Y^*\), and \(a:Y\to Y\) invertible.
+This composition is strictly singular by
+Lemma~\ref{lem:cross}. Thus the new \(Y^*\)-diagonal
+block is still Fredholm of index zero.
+Perturb it by finite rank to make it invertible, and
+eliminate it in the same way. The resulting operator is
+Fredholm on \(R_m\), with index equal to that of \(T\).
+By Lemma~\ref{lem:incomp} that index belongs to \(m\Z\).
+Conversely each such index is attained by acting only
+on the \(W_m\)-summand.
+\end{proof}
+
+Since \(Z_m\) has quasi-reflexive order two, induction gives
+\[
+ Z_m^{(2k)}\simeq Z_m\oplus\F^{2k}\qquad(k\ge0).
+\]
+If \(Z_m\simeq Z_m^{(2k)}\), the augmentation test of Section~4
+and Lemma~\ref{lem:oddindex} imply \(m\mid2k\).
+As \(m\) is odd, \(m\mid k\). Hence no positive even iterate
+of order less than \(2m\) can coincide with \(Z_m\).
+If \(Z_m\simeq Z_m^{(j)}\) for any \(1\le j<m\), taking
+\(j\) further duals gives \(Z_m^{(j)}\simeq Z_m^{(2j)}\),
+so \(Z_m\simeq Z_m^{(2j)}\), a contradiction.
+Together with \eqref{eq:oddcycle}, this proves that the
+least positive period is \(m\).
+
+Finally all classes in the full higher-dual sequence are
+exactly the residue classes modulo \(m\). Indeed if
+\(Z_m^{(i)}\simeq Z_m^{(j)}\) and \(i<j\), choose \(k\ge0\)
+so that \(i+k\) is divisible by \(m\). Take \(k\) further
+duals of the isomorphism. By \eqref{eq:oddcycle} and
+its iterates one obtains \(Z_m\simeq Z_m^{(j-i)}\).
+Reducing \(j-i\) modulo \(m\), its remainder must be zero,
+by minimality of the period. The reverse implication
+follows at once from \eqref{eq:oddcycle}.
+This completes the odd case and hence
+Theorem~\ref{thm:period}.
+
+\section*{Scope and disclosure}
+
+The special bidual question is distinct from the already resolved
+general Schr\"oder--Bernstein problem \cite{GowersSB}.
+The adjacent question attributed to Galego in
+\cite[p.~313]{PW} concerning \(X^{**}\simeq X\oplus X^{**}\)
+when \(X\) is complemented in \(X^{**}\) is separate: any
+nonreflexive quasi-reflexive space has a finite positive
+defect order \(d\), while \(X\oplus X^{**}\) has order \(2d\).
+This immediate observation from classical quasi-reflexive
+theory, and its analogue for the third dual, are not new
+claims. The assertions here concern finite iterated duals
+and bounded linear isomorphism, not isometric isomorphism
+or transfinite duals.
+
+The construction draws on a private December 2026 research
+draft. OpenAI language models contributed substantively
+to mathematical discovery and development (including the
+finite-defect Fredholm argument and odd-period reduction),
+proof checking, verification of the cited donor results,
+literature comparison, and manuscript preparation.
+The proofs are ordinary mathematical proofs; neither external
+peer review, exhaustive priority certification nor
+machine formalization is claimed.
+
+\begin{thebibliography}{99}
+
+\bibitem{ADT}
+S. A. Argyros, I. Deliyanni, A. G. Tolias,
+\emph{Hereditarily indecomposable Banach algebras of diagonal operators},
+Israel J. Math. \textbf{181} (2011), 65--110.
+\href{https://doi.org/10.1007/s11856-011-0004-x}{DOI:10.1007/s11856-011-0004-x}.
+\href{https://arxiv.org/abs/0902.1646}{arXiv:0902.1646} (2009),
+Theorem 1.4 and Proposition 4.18.
+
+\bibitem{Brooker2010}
+P. Brooker, answer and discussion on \emph{Does taking the dual space stabilize?},
+MathOverflow, November 16, 2010.
+\href{https://mathoverflow.net/questions/46138/does-taking-the-dual-space-stabilize}
+{Discussion 46138}.
+
+\bibitem{Brooker2012}
+P. Brooker, comments on \emph{Does \(X\) embed in \(Y\), and \(Y\)
+embed in \(X\), always imply that \(X\) isomorphic onto \(Y\)?},
+MathOverflow, June 16 and 18, 2012.
+\href{https://mathoverflow.net/questions/99777/does-x-embed-in-y-and-y-embed-in-x-always-imply-that-x-isomorphic-o}
+{Discussion 99777}.
+
+\bibitem{Ferenczi}
+V. Ferenczi, \emph{Real hereditarily indecomposable Banach spaces
+and uniqueness of complex structure},
+Adv. Math. \textbf{213} (2007), 462--488;
+\href{https://arxiv.org/abs/math/0511166v2}{arXiv:math/0511166v2}.
+
+\bibitem{GowersSB}
+W. T. Gowers, \emph{A solution to the Schroeder--Bernstein problem
+for Banach spaces}, Bull. London Math. Soc. \textbf{28}
+(1996), 297--304.
+\href{https://doi.org/10.1112/blms/28.3.297}{DOI:10.1112/blms/28.3.297}.
+
+\bibitem{GM}
+W. T. Gowers and B. Maurey,
+\emph{Banach spaces with small spaces of operators},
+Math. Ann. \textbf{307} (1997), 543--568.
+\href{https://arxiv.org/abs/math/9407209}{arXiv:math/9407209}
+(1994), Theorem 5, Lemmas 17--18 and Section 4.3.
+
+\bibitem{James}
+R. C. James,
+\emph{A non-reflexive Banach space isometric with its second
+conjugate space}, Proc. Natl. Acad. Sci. USA \textbf{37}
+(1951), 174--177.
+\href{https://doi.org/10.1073/pnas.37.3.174}{DOI:10.1073/pnas.37.3.174}.
+
+\bibitem{PW}
+A. Plichko and M. W\'ojtowicz,
+\emph{Note on a Banach space having equal linear dimension with its
+second dual}, Extracta Math. \textbf{18} (2003), 311--314.
+\href{https://aplichko.orgfree.com/pdf/90.pdf}{Author copy}.
+\end{thebibliography}
+\end{document}

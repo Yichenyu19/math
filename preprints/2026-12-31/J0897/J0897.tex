@@ -1,0 +1,349 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,microtype}
+\usepackage[margin=0.96in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\raggedbottom
+\emergencystretch=2em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Sphere}{\mathbb S}
+\newcommand{\lc}{\operatorname{lcm}}
+\title[Cardinality and height of rational spherical designs]{Cardinality and height bounds for rational spherical designs}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology (Xuzhou, China)}
+\email{w1957474816@gmail.com}
+\date{31 December 2026}
+\subjclass[2020]{Primary 05B30; Secondary 11D72, 11R27, 41A55}
+\keywords{spherical design, rational points, $p$-adic valuation, height, equal-weight cubature}
+\begin{document}
+\begin{abstract}
+For fixed ambient dimension $d\ge2$, any rational equal-weight spherical $t$-design has at least $2^{2t/5-O_d(\log(t+2))}$ points, even allowing repetitions. In ambient dimensions three and four the coefficient of $t$ improves to $16/15$ and $13/10$, respectively. Thus rational designs never have the polynomial size order of real designs in fixed dimension. For $d\ge3$ a common coordinate denominator $D$ forces $\log N\ge t\log(t/(2+\log D))-O_d(t)$. More precisely, restricting all denominator primes to any fixed finite set forces $\log N\ge t\log t-O(t)$, irrespective of their exponents; this gives a negative answer to the exponential-size question of Cheng--Hu--Yu for one prime. Conversely we construct distinct rational designs of exact strength $t$ with $\log N\le2t\log t+O_d(t)$ and $\log D=O_d(t^2)$. Repetitions admit a deterministic polynomial-time construction in compressed multiplicity form. The method also yields analogous quantitative designs on orthogonal groups.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $\sigma$ be normalized area on $\Sphere^{d-1}\subset\R^d$. A finite list $(x_\alpha)_{\alpha=1}^N$ is a $t$-design if
+\[
+             \frac1N\sum_{\alpha=1}^N F(x_\alpha)=\int F\,d\sigma
+                    \qquad(\deg F\le t).
+\]
+Repeated points count with multiplicity. A rational design has all $x_\alpha\in\Q^d$. Its strength is exactly $t$ if it is not a $(t+1)$-design. Unless specified otherwise, our lower bounds hold for lists and our distinct-set constructions have exact strength. Logs are natural except $\log_2$.
+
+For real designs, the optimal cardinality has order $t^{d-1}$ in fixed $d$ by Delsarte--Goethals--Seidel~\cite{DGS} and Bondarenko--Radchenko--Viazovska~\cite{BRV}. Misawa--Sawa--\v Spiranec~\cite[Theorem 3.11]{MSS} established rational existence at arbitrary strength. Problem 5.8(ii) of that work asks whether any fixed $d\ge3$ retains the real size order, and more generally asks for the minimum growth rate; part (iii) asks for quantitative rational constructions. Part (i) asks separate finite-strength classification questions, which we do not address.
+
+\begin{theorem}\label{lower}
+For every fixed $d\ge2$ and every rational spherical $t$-design of $N$ points,
+\[
+                       \log_2N\ge \frac25t-O_d(\log(t+2)).
+\]
+For $d=3$ and $d=4$ the stronger bounds
+\[
+ \nu_2(N)\ge \frac{16}{15}t-O(\log(t+2)),\qquad
+ \nu_2(N)\ge \frac{13}{10}t-O(\log(t+2))
+\]
+hold, respectively.
+\end{theorem}
+On the circle a stronger bound already follows from Cheng--Hu--Yu~\cite[Theorem 2.14]{CHY}: $\log N\ge(1/2+o(1))t\log t$. Our universal estimate answers negatively the polynomial-order subquestion of Problem 5.8(ii) for every higher dimension. We do not determine the unrestricted growth rate in higher dimensions.
+
+\begin{theorem}\label{height}
+Let $d\ge3$ be fixed and $D\ge1$ be any common coordinate denominator, so $Dx_\alpha\in\Z^d$ for every $\alpha$. Then
+\begin{align}
+ \log N&\ge t\log t-t\sum_{\substack{p\mid D\\p\le t}}\frac{\log p}{p}-O_d(t),
+ \label{primebudget}\\
+ \log N&\ge t\log\frac{t}{2+\log D}-O_d(t). \label{heightbound}
+\end{align}
+In particular a polynomial bound on $D$ forces $\log N\ge t\log t-O_d(t\log\log(t+2))$. If the prime divisors of $D$ belong to a fixed finite set $\mathcal P$, then
+\[
+                        \log N\ge t\log t-O_{d,\mathcal P}(t).
+\]
+\end{theorem}
+The common-denominator distinction is essential: a bound on each point's individual denominator need not give a comparable bound on their least common multiple. Also the last conclusion of Theorem~\ref{height} is stronger than the preceding estimate when the allowed primes are fixed and exponents unbounded.
+
+\begin{corollary}\label{CHYquestion}
+The answer to Cheng--Hu--Yu's Problem 6.6 in~\cite[v2]{CHY} is negative for every dimension and odd prime in its range. In their notation, for designs on $\Sphere^s$ with $s\ge2$ and all coordinates in $\Z[1/p]$,
+\[
+                      \log N_{s,p}(t)\ge t\log t-O_{s,p}(t).
+\]
+In particular $N_{s,p}(t)$ cannot be bounded by $\exp(C_{s,p}t)$.
+\end{corollary}
+This follows directly from~\eqref{primebudget} with $d=s+1$ and $\mathcal P=\{p\}$. Their positive existence theorem~\cite[Theorem 1.10]{CHY} with size and denominator exponent bounded by $\exp(O_{s,p}(t^2\log(t+2)))$ and $O_{s,p}(t^2\log(t+2))$, respectively, is unaffected.
+
+\begin{theorem}\label{upper}
+For every fixed $d\ge2$ and every $t\ge1$ there is a set of distinct rational points on $\Sphere^{d-1}$ of exact design strength $t$ with
+\[
+                  \log N\le2t\log t+O_d(t),\qquad
+                  \log D=O_d(t^2).
+\]
+Explicit finite bounds are given below. With repetitions, such a design in compressed binary multiplicity form can be constructed deterministically in time polynomial in $t$ for fixed $d$.
+\end{theorem}
+The quantitative construction in~\cite[v2, Theorem 1.10]{CHY} imposes a one-prime denominator condition. Our construction improves the unrestricted size and common-height upper bound, but does not impose that arithmetic condition. The distinct-set conversion uses equal character sums and sunflowers, following the qualitative strategy in~\cite[Section 4.1, Lemma 4.5 and Proposition 4.6]{MSS}. We quantify the overhead and preserve failure at degree $t+1$.
+
+\section{A dyadic projection}
+For a prime $p$, let $\nu_p$ be normalized by $\nu_p(p)=1$, $\nu_p(0)=+\infty$, and let $\Z_{(p)}$ be the $p$-integral rationals. Gaussian separation of radius and direction gives
+\begin{equation}\label{mom}
+ \E(v\cdot X)^{2j}=|v|^{2j}\prod_{h=0}^{j-1}\frac{2h+1}{d+2h},
+                      \qquad X\sim\sigma.
+\end{equation}
+For $t\ge2$ let $L(x)=x_1+x_2$, $m=\min_\alpha\nu_2(L(x_\alpha))$, and $Y=2^{-m}L(X)$. The second moment $2/d$ implies $m$ is finite. All sample values $Y_\alpha$ are 2-integral and at least one is odd. For $\mu_j=\E Y^{2j}$, formula~\eqref{mom} gives
+\begin{equation}\label{slope}
+ \nu_2(\mu_j)=sj+O_d(\log(j+2)),\qquad
+ s=\begin{cases}1-2m& d\text{ odd},\\-1-2m& d\text{ even}.\end{cases}
+\end{equation}
+In even dimension $d=2a$, the denominator product is $2^j(j+a-1)!/(a-1)!$; its valuation is $2j+O_d(\log(j+2))$ by $\nu_2(n!)=n-s_2(n)$, with $s_2$ binary digit sum. For odd $d$ the denominator is odd. Thus $s$ is odd and the error in~\eqref{slope} is independent of $m$. If $s\le-1$, then $N\mu_{\lfloor t/2\rfloor}$ is 2-integral by the design equation, giving $\nu_2(N)\ge\lfloor t/2\rfloor-O_d(\log(t+2))$.
+
+For $s>0$ we need to count a subset, not assume divisibility of the total.
+\begin{lemma}\label{detector}
+For each integer $r\ge1$ there is a polynomial $U(y)=y^{8r}P(y^2)$ over $\Z_{(2)}$ of degree at most $10r-2$ satisfying
+\[
+ \nu_2\bigl(U(y)-\mathbf1_{\{y\text{ odd}\}}\bigr)
+                  \ge4r-s_2(2r)\qquad(y\in\Z_{(2)}).
+\]
+\end{lemma}
+\begin{proof}
+Set $F(z)=\prod_{h=0}^{r-1}(z-(2h+1))$. Its constant coefficient is a unit, so $z$ is invertible modulo $F$ over $\Z_{(2)}$, by writing $F(z)=F(0)+zG(z)$. Take $P$ of degree less than $r$ representing $z^{-4r}$ in the quotient by $F$. Then $z^{4r}P(z)-1$ is divisible by $F(z)$. For even $y$ the prefactor supplies the claimed valuation. For odd $y=2u+1$,
+\[
+                     F(y^2)=2^{2r}\prod_{h=0}^{r-1}(u-h)(u+h+1).
+\]
+These $2r$ factors other than the power of two are consecutive translates of a 2-integral rational. For each $a\ge1$, at least $\lfloor2r/2^a\rfloor$ lie in $2^a\Z_{(2)}$, by reduction mod $2^a$. Their product has valuation at least $\nu_2((2r)!)$. This proves the lemma.
+\end{proof}
+
+If $s\ge1$, take $r=\lfloor(t+2)/10\rfloor$, absorbing small $t$ into the constant. All powers in $U$ have even degree $2j$ with $4r\le j\le5r-1$. By~\eqref{slope}, $\nu_2(\E U(Y))\ge4r-O_d(\log(t+2))$. The design identity for $U(Y)$ and Lemma~\ref{detector} give the same lower bound for the valuation of the number $A$ of odd $Y_\alpha$. It is positive, so $N\ge A\ge2^{4r-O_d(\log(t+2))}$. This proves the first claim of Theorem~\ref{lower}, without any assumption on coordinate denominators.
+
+\section{Odd primes and denominator support}
+Fix $d\ge3$, an odd prime $p\nmid D$, and $p\le t-1$. The samples reduce to norm-one vectors in $\mathbb F_p^d$. For each nonzero isotropic $v\in\mathbb F_p^d$ (that is, $v\cdot v=0$), choose an integer lift $V$ and let $W=V\cdot X$. All sample $W$ are $p$-integral, and $p\mid|V|^2$. Formula~\eqref{mom} gives, uniformly for $1\le j\le t$,
+\[
+                  \nu_p(\E W^{2j})\ge j-O_d(1+\log_p t).
+\]
+Indeed the counts divisible by $p^a$ in the two length-$j$ progressions with common step two differ by at most one for each $a$, and all their terms are at most $d+2t$.
+
+Put $r=\lfloor t/(p+1)\rfloor$, and use an inverse $P(z)$ of $z^r$ modulo $(z^{(p-1)/2}-1)^r$ with $\deg P<r(p-1)/2$ over $\Z_{(p)}$ (the divisor has unit constant coefficient). The polynomial $W^{2r}P(W^2)$ has degree at most $r(p+1)-2$. At any $p$-integral argument it equals the indicator of unit arguments modulo $p^r$, by Fermat's theorem for units and the prefactor for nonunits. Its mean is divisible by $p^{r-O_d(1+\log_p t)}$. The design equation therefore implies that the number of points not orthogonal to $v$ modulo $p$ has at least this valuation.
+
+For a norm-one vector $x$, the number $C_p$ of nonzero isotropic vectors not orthogonal to it is independent of $x$ and positive. To verify independence, for two norm-one vectors $x,y$ at least one of $x-y,x+y$ has nonzero norm-square because the sum of their norm-squares is four; reflection in that vector sends $x$ to $y$ or $-y$. Positivity at $e_1$ follows from $v=(1,a,b,0,\ldots,0)$ with $a^2+b^2=-1$, since the sets of $(p+1)/2$ residues $a^2$ and $-1-b^2$ intersect. Summing all the counts over $v$ gives $NC_p$; since $1\le C_p\le p^d$, we obtain
+\begin{equation}\label{prime}
+   \nu_p(N)\ge \left\lfloor\frac{t}{p+1}\right\rfloor-O_d(1+\log_p t)
+                         \quad(p\nmid D,\ 3\le p\le t-1).
+\end{equation}
+Unlike the single nonempty subset used in the dyadic argument, these averaged counts constrain the total. The assumption $p\nmid D$ cannot simply be dropped.
+
+Summing~\eqref{prime} weighted by $\log p$ yields~\eqref{primebudget}, using $\pi(t)=O(t/\log t)$ and $\sum_{p\le t}(\log p)/p=\log t+O(1)$. These elementary estimates follow from the Chebyshev bound $\sum_{p\le t}\log p=O(t)$ (by the central binomial bound and dyadic summation), and the prime-power expansion of $\log(\lfloor t\rfloor!)$, replacing floors and higher prime powers at cost $O(t)$. Replacing $p+1$ by $p$ in the summation costs $O(t)$ since $\sum_p(\log p)/p^2<\infty$. The error terms in~\eqref{prime} also sum to $O_d(t)$ after multiplying by $\log p$. To get~\eqref{heightbound}, bound the excluded prime sum through $B=2+\log D$ by $\log B+O(1)$ and its tail by $(\log D)/B$, using $\sum_{p\mid D}\log p\le\log D$. This proves Theorem~\ref{height} and, retaining the prime support instead of its relaxed height bound, Corollary~\ref{CHYquestion}.
+
+\section{Stronger bounds for two low dimensions}
+For a polynomial $F$ of degree at most $t$ with nonzero spherical mean $I$, if $\nu_2(F(x))\ge b$ on every rational point, then
+\begin{equation}\label{mean}
+                             \nu_2(N)\ge b-\nu_2(I).
+\end{equation}
+For $u\in\Z_{(2)}$, products of consecutive translates give
+\[
+ \nu_2\!\left(\prod_{j=0}^{r-1}(u-j)\right)\ge\nu_2(r!),\qquad
+ \nu_2\!\left(\prod_{j=0}^{r-1}(u^2-j^2)\right)\ge\nu_2((2r-1)!).
+\]
+The second product is $u$ times a product of $2r-1$ consecutive translates.
+
+\subsection{Ambient dimension three}
+Write a point as $a/D$ in primitive integral form. The parity observation in~\cite[Proposition 5.7]{MSS} is that $D$ is odd and precisely one $a_i$ is odd. This follows by reducing $\sum a_i^2=D^2$ mod four. Permuting coordinates, write $x=(2A,2B,C)$ with $A,B,C\in\Z_{(2)}$ and $C$ odd. Mod eight, $A,B$ have the same parity. Consequently for
+\[
+                         P=(x_1x_2x_3)^2,\quad U=P/16=(ABC)^2,
+\]
+either $U\equiv1\pmod8$ or $U=16y^2$ for some $y\in\Z_{(2)}$. Gaussian moments show $\E P^r=[(2r-1)!!]^3/(6r+1)!!$ is a unit for $r\ge0$ (with the usual empty product). For $30l\le t$, test the degree-$30l$ polynomial
+\[
+ F=\prod_{j=0}^{3l-1}[P-16(1+8j)]
+            \prod_{j=0}^{2l-1}[P-16\cdot16 j^2].
+\]
+All $5l$ factors contribute four powers of two. In the first branch, the first product contributes at least another $9l+\nu_2((3l)!)$; in the second branch the second product contributes at least $8l+\nu_2((4l-1)!)$ more. The leading mean $\E P^{5l}$ is a unit and all other coefficients are multiples of $16$, so $\E F$ is a unit. Using~\eqref{mean} yields
+\[
+              \nu_2(N)\ge32l-\max\{s_2(3l),1+s_2(4l-1)\}.
+\]
+Floors and the digit sum estimate give the asserted coefficient $16/15$.
+
+\subsection{Ambient dimension four}
+In a primitive integral representation, odd $D$ implies exactly one odd numerator. For even $D$ all four numerators are odd, and $D=2D_0$ with $D_0$ odd by the equation mod eight. Put $P=(x_1^2-x_2^2)(x_3^2-x_4^2)$ and $U=P/4$. We claim $U$ is odd or divisible by four in $\Z_{(2)}$. For odd $D$ one difference is odd while the other is four times a difference of 2-integral squares. Such a difference is odd if the parities differ, and divisible by four otherwise. For even $D$, write $b_i=(a_i^2-1)/8$. Then $\sum_i b_i=(D_0^2-1)/2$ is divisible by four, hence $b_1-b_2$ and $b_3-b_4$ have the same parity, and
+\[
+                         U=(b_1-b_2)(b_3-b_4)/D_0^4.
+\]
+This proves the claim.
+
+Odd moments of $P$ vanish by exchanging coordinates. Under the uniform measure on $\Sphere^3$, $S=x_1^2+x_2^2$ is uniform on $[0,1]$, independently of two uniform angles $\phi,\psi$, by the independent Gaussian squared radii. Thus $P=S(1-S)\cos(2\phi)\cos(2\psi)$ and
+\[
+ I_r=\E P^{2r}=\frac{[(2r)!]^2}{(4r+1)!}
+                 \left(\frac{\binom{2r}{r}}{4^r}\right)^2,
+              \qquad \nu_2(I_r)=s_2(r)-4r.
+\]
+For $40l\le t$, use
+\[
+ F=\prod_{j=0}^{6l-1}[P-4(1+2j)]
+             \prod_{j=0}^{4l-1}[P-16j].
+\]
+Beyond two powers per factor, the two branches give at least $6l+\nu_2((6l)!)$ or $8l+\nu_2((4l)!)$ additional powers, respectively. The mean has the valuation of the leading term $I_{5l}$: odd moments vanish and $\nu_2(I_{5l-j})-\nu_2(I_{5l})\ge4j-s_2(j)>0$ for $1\le j\le5l$, by subadditivity of $s_2$. All coefficients are integral. Equation~\eqref{mean} gives
+\[
+                       \nu_2(N)\ge52l-\max\{s_2(6l),s_2(4l)\}-s_2(5l).
+\]
+Taking floors proves the $13/10$ coefficient and completes Theorem~\ref{lower}.
+
+\section{A positive homogeneous grid formula}
+We now construct designs. Define an auxiliary probability moment functional
+\[
+                 A(F)=\frac{\int F(x)|x_1|^{d-2}\,d\sigma(x)}
+                                {\int |x_1|^{d-2}\,d\sigma(x)}.
+\]
+For $v\ne0$, set $u_v=v/|v|$, $H_v=2u_vu_v^\top-I$. The first column of $H_X$ is uniform when $X$ has law $A$. Indeed $H_{-x}=H_x$, so use the hemisphere $x_1\ge0$. In coordinates $x=(\cos\phi,\sin\phi\,u)$, $0\le\phi\le\pi/2$, the weighted polar density is proportional to $(\cos\phi\sin\phi)^{d-2}$ and $u$ is uniform on $\Sphere^{d-2}$. The first column is $(\cos(2\phi),\sin(2\phi)\,u)$, the standard uniform polar law (for $d=2$ the transverse sphere consists of two signs). A polynomial of degree at most $t$ in matrix entries of $H_v$, multiplied by $|v|^{2t}$, is homogeneous of degree $2t$ in $v$.
+
+Use the explicit parameters
+\begin{gather*}
+ n=2t,\quad T=t+1,\quad J=n+d-2,\quad H=2^{20}d^4t,\\
+ r=\frac1{200J},\quad \Lambda=\{-H,\ldots,H\}^d,\quad M=(2H+1)^d.
+\end{gather*}
+Large constants are for convenience.
+
+\begin{lemma}\label{positive}
+There are weights $\lambda_v\ge(r/128)^{2d}/M$ for $v\in\Lambda\setminus\{0\}$ with sum one, such that
+\[
+            A(F)=\sum_{v\ne0}\lambda_v F(u_v)
+\]
+for every homogeneous polynomial $F$ of degree $n$.
+\end{lemma}
+\begin{proof}
+We give a quantitative positivity argument. Let $R(\theta)$ be a product in a fixed order of all $h=d(d-1)/2$ coordinate-plane rotations. For each $x$ a polynomial $Q(R(\theta)x)$ of degree at most $J$ has trigonometric degree at most $J$ in each angle. The Fejér kernels $\mathcal F_s(\theta)=\sin^2(s\theta/2)/(s\sin^2(\theta/2))$ for normalized circle measure give the de la Vallée Poussin kernel $V_J=2\mathcal F_{2J}-\mathcal F_J$ reproducing frequencies through $J$. One has $\|V'_J\|_1\le100J$: on $|\theta|\le1/s$ use the coefficient bound $|\mathcal F_s'|\le s^2$, and outside it use direct differentiation and $|\sin(\theta/2)|\ge|\theta|/\pi$ to bound by $\pi^2/\theta^2+\pi^3/(s|\theta|^3)$. Integration yields $\|\mathcal F_s'\|_1\le10s$.
+
+Convolving in angles of a subset $I$ with the differentiated kernels, rotation invariance of $\sigma$ at each fixed angle vector gives the mixed derivative bound
+\[
+      \int|\partial_I Q(R(\theta)x)|\,d\sigma(x)
+                                    \le (100J)^{|I|}\int |Q|\,d\sigma .
+\]
+The single-derivative sup norm bound is $100J\|Q\|_\infty$. Repeated fundamental theorems of calculus in the angle variables now yield
+\begin{equation}\label{osc}
+ \int\sup_{|\theta_i|\le\delta}|Q(R(\theta)x)-Q(x)|\,d\sigma(x)
+                    \le [(1+200\delta J)^h-1]\int|Q|\,d\sigma .
+\end{equation}
+Indeed, sum the mixed derivatives integrated over $[-\delta,\delta]^I$ for all nonempty $I$, other angles set to zero.
+
+Round $Hx$ coordinatewise to a nearest integer vector $v$. It is nonzero, $|u_v-x|\le d/H$, and their first coordinates do not have opposite strict signs. This displacement is realized by the fixed-order $R(\theta)$ with $|\theta_i|\le\delta=4d/H$. To check this, choose a pivot of magnitude at least $1/\sqrt d$ and adjust each other coordinate once by its plane with the pivot, when that plane occurs in the fixed order, setting all other angles to zero. At completed steps the absolute change in the sum of squared nonpivot coordinates is at most $2d^2/H<1/(4d)$, so pivot magnitude is at least $\sqrt{3}/(2\sqrt d)$. Over any angle interval of length $4d/H$ its magnitude stays above $1/(2\sqrt d)$; the derivative of the coordinate being adjusted therefore has constant sign and magnitude at least $1/(2\sqrt d)$. In either direction the needed adjustment, at most $\sqrt d/H$ by the norm rounding estimate $|u_v-x|\le\sqrt d/H$, is attained within this interval. The pivot retains its sign, and the final unit length forces its value. Since $J\le2dt$, $200\delta Jh\le800d^4t/H<1/8$, so the bracket in~\eqref{osc} is less than $1/4$.
+
+Suppose $F$ is nonnegative on grid directions. Apply~\eqref{osc} to $Q=x_1^{d-2}F$. Wherever $F(x)<0$, the sign rule for rounding implies $|Q(x)|\le|Q(u_v)-Q(x)|$, also when $Q=F$ for $d=2$. The negative part of $F$ in the measure defining $A$ is thus at most $A(|F|)/4$, giving $A(F)\ge A(|F|)/2$. On a cap of radius $r$ about an absolute maximizer of $|F|$, the sup derivative bound on a great circle implies $|F|\ge\|F\|_\infty/2$. This cap contains one of radius $r/8$ at distance at least $r/4$ from the first-coordinate equator (move $r/2$ toward a nearer signed pole if needed). There $|x_1|\ge r/16$, and normalized area is at least $(r/64)^{d-1}$ by the polar integral. Hence
+\[
+ A(F)\ge\tfrac14(r/16)^{d-2}(r/64)^{d-1}\|F\|_\infty
+                           \ge(r/128)^{2d}\|F\|_\infty .
+\]
+Subtract $(r/128)^{2d}M^{-1}\sum_{v\ne0}F(u_v)$ from $A(F)$. The resulting functional is nonnegative on every homogeneous polynomial nonnegative on the grid. By finite-dimensional separation of the finitely generated evaluation cone, this functional is a nonnegative combination of grid evaluations. Adding the subtracted weights proves the assertion, and the polynomial $|x|^n$ gives their sum.
+\end{proof}
+
+\section{Integerization by short relations}
+For $|\alpha|=t$, Gaussian integration with the auxiliary weight gives
+\begin{equation}\label{weightedmoment}
+ A(X^{2\alpha})=\frac{((d-1)/2)_{\alpha_1}\prod_{i=2}^d(1/2)_{\alpha_i}}{(d-1)_t},
+ \qquad (a)_j=\prod_{k=0}^{j-1}(a+k).
+\end{equation}
+Reflection kills any monomial with an odd exponent. Formula~\eqref{weightedmoment} follows by Gaussian integration of $X^{2\alpha}|X_1|^{d-2}$, separating Cartesian integrals and radial moments.
+
+Let $C_d=1$ if $d$ is odd, and for even $d$ let $C_d$ be the product of positive odd integers through $d-3$ (empty product one). Define
+\begin{equation}\label{B}
+ B_0=C_d4^t(d-1)_t t!\lc(1,\ldots,2t),\qquad
+ B=B_0\left\lceil\frac{4M^2 2^n(dH^2)^t(128/r)^{2d}}{B_0}\right\rceil.
+\end{equation}
+For $|\alpha|=t$,
+\[
+                         B_0 A(X^{2\alpha})/\prod_i(2\alpha_i)!\in\Z.
+\]
+Start from $(1/2)_a/(2a)!=1/(4^a a!)$. In even $d$ the first-coordinate adjustment multiplies it by $\prod_{j=0}^{(d-4)/2}(2a+2j+1)/(2j+1)$, denominator dividing $C_d$. For odd $d$ write $b=(d-1)/2$; $(b)_a=a!\binom{b+a-1}{a}$, so the adjustment is $4^a\binom{b+a-1}{a}/\binom{2a}{a}$. The central binomial divides $\lc(1,\ldots,2t)$: each summand $\lfloor2a/p^j\rfloor-2\lfloor a/p^j\rfloor$ in its prime valuation is zero or one, vanishing for $p^j>2t$. Finally $t!/\prod_i\alpha_i!$ is integral.
+
+\begin{lemma}\label{integer}
+There are integral $b_v\ge3M2^n$ for all $v\in\Lambda$ satisfying
+\begin{equation}\label{quadrature}
+                  \sum_{v\in\Lambda} b_vF(v)=BA(F)
+              \qquad(F\text{ homogeneous of degree }n).
+\end{equation}
+They are deterministically computable in polynomial time in $t$ for fixed $d$.
+\end{lemma}
+\begin{proof}
+First find a signed integral representation $c$. Extend the right side of~\eqref{quadrature} to polynomials of degree at most $n$ by acting on their degree-$n$ homogeneous part. The extended functional is integral on the tensor binomial basis $\prod_i\binom{X_i}{a_i}$, $|a|\le n$, by the preceding calculation. The corresponding expansion coefficients of a polynomial are mixed forward differences at the origin. Applying the integral functional to the expansion expresses it as integer-weighted evaluations on $\Lambda$.
+
+Lemma~\ref{positive} gives a real solution $x_v=B\lambda_v/|v|^n$ for $v\ne0$ and $x_0=B$. By~\eqref{B}, every coordinate is between $4M2^n$ and $B$. Consider these integral vectors of moves:
+\begin{itemize}
+\item all mixed forward differences of total order $n+1$ whose stencils fit in $\Lambda$;
+\item $e_{2v}-2^ne_v$ for $v\in\{0,\ldots,n\}^d$, with $e_v$ denoting the grid coordinate vector.
+\end{itemize}
+Each annihilates homogeneous degree-$n$ polynomials and has $\ell^1$ norm at most $2^{n+1}$. Conversely a grid function orthogonal to the first set agrees there with a polynomial of total degree at most $n$: its tensor Newton coefficients at the lower corner of the grid vanish in all higher total orders, being iterated differences of the stated stencils. Orthogonality to the second set then means $P(2v)=2^nP(v)$ on $\{0,\ldots,n\}^d$. Tensor interpolation gives $P(2X)=2^nP(X)$ identically, so only homogeneous degree $n$ survives. Thus the moves span the full real kernel of~\eqref{quadrature}.
+
+Write $x-c$ in a basis of moves, round all coefficients to nearest integers and add that integral combination to $c$. The change per coordinate from $x$ is at most $M2^n$ because at most $M$ basis moves occur. This gives $b$; no integral generation of the kernel is asserted. For computation use rational linear programming with~\eqref{quadrature} and the box $4M2^n\le x_v\le B$, whose feasibility is proved above. The grid, monomials and move list have polynomial size in $t$ for fixed $d$ and polynomial bit entries by~\eqref{weightedmoment}--\eqref{B}. Exact elimination, rational linear programming and rounding are therefore polynomial-time operations in this model.
+\end{proof}
+
+Give $H_v$ multiplicity $b_v|v|^n$ for $v\ne0$. These are positive integers and total $B$ by~\eqref{quadrature} for $|v|^n$. Homogenization shows that the finite matrix rule integrates through degree $t$ against the law of $H_X$ with $X\sim A$, hence first columns form a spherical $t$-design. To force exact strength, consider $z=y_1+iy_2$ for the first column $y$. The spherical mean of $z^{t+1}$ is zero. If its sample sum is zero, add the $(n+1)$-st forward-difference move along $v=(a,1,0,\ldots,0)$, $0\le a\le n+1$, to the $b_v$. This retains positivity and~\eqref{quadrature}. Here $z=(a+i)/(a-i)$, so the change in the sample sum is the difference of $(a+i)^{n+1}/(a-i)$. Its polynomial part has degree $n$ and its remainder is $(2i)^{n+1}/(a-i)$. The order-$h$ forward difference of $(a-i)^{-1}$ at zero equals $(-1)^h h!/\prod_{j=0}^h(j-i)$, nonzero. Thus at least one real component of the next complex moment fails. This also gives the promised compressed multiset algorithm.
+
+\section{From lists to distinct sets}
+First ensure all projected first columns $z=y_1+iy_2$ are nonzero. Put $W=2M+2T+1$, $A_*=dH^2(2W^2)^{d-2}$. Apply common rotations in planes $(1,j)$, $j=3,\ldots,d$, successively using rational parameters $u\in\{1/W,2/W,\ldots,1\}$ and entries $(1-u^2)/(1+u^2),2u/(1+u^2)$. If a corresponding pair is nonzero, making the new first coordinate zero excludes at most two parameters for each grid point, thus at most $2M$ parameters. Keeping the next complex moment nonzero excludes at most $2T$ more: after clearing the common denominator it is a polynomial of degree at most $2T$ in $u$ and has nonzero value at zero. At the end each point has nonzero first component or lies on the second axis; $d=2$ needs no sweep. Every point has denominator at most $A_*$, and a common denominator at most
+\[
+                         \lc(1,\ldots,dH^2)(2W^2)^{d-2}.
+\]
+The rotations are common, so preserve the lower moment identities.
+
+We quantify a tagging argument. Its sunflower mechanism is classical~\cite{ER} and already used qualitatively in~\cite{MSS}.
+\begin{lemma}\label{tags}
+Let $B\ge2$ be the number of occurrences, and their nonzero projected complex coordinates $z_i$ have denominators at most $A_*\ge1$ and Gaussian numerators of squared norm at most $2A_*^2$. Put
+\[
+ a=\lceil\log_2 B\rceil,\quad b=20+\lceil\log_2(2A_*^2+2+t+a)\rceil,\quad
+ m=8(a+10b),\quad k=1024T^2b,\quad Z=2^{2b}.
+\]
+There exist disjoint finite sets of rational unit complex numbers $\mathcal A_1,\ldots,\mathcal A_B$ of the same positive size at most $k$, with equal sums of powers $1,\ldots,T$, the common $T$-th sum nonzero. All products $z_i g$ ($g\in\mathcal A_i$) are distinct, and a common tag denominator is at most $(Z^{20}+1)^m$.
+\end{lemma}
+\begin{proof}
+We first show that for integer $Z\ge4$ the interval $(Z,Z^{20}+1]$ contains at least $Z$ primes $1$ mod four. Set $L=Z^{10}$. The log of $\prod_{j=1}^L(j^2+1)$ is at least $2L\log L-2L$. Every odd prime divisor is $1$ mod four; for every prime power there are at most two roots of $-1$ (use odd-prime simple-root lifting, and no roots mod four). Hence the contribution of prime $p$ to this log is at most $2L\log p/(p-1)+2\log(L^2+1)$. For $p\le Z$, the sum of $\log p/(p-1)$ is at most $4\log Z$, since $\log (Z!)\ge(Z/2)\sum_{p\le Z}(\log p)/p$. If fewer than $Z$ larger primes occurred, their sum would be at most $Z\log Z/(Z-1)\le2\log Z$, by monotonicity. The resulting total at most $12L\log Z+4Z\log(L^2+1)$ is less than $2L\log L-2L$ for $Z\ge4$, a contradiction.
+
+As $m\le Z$ and $Z>2A_*^2$, choose $m$ such primes $p_j$. Choose a Gaussian prime $\pi_j$ over each and take the $2^m$ subset products of $\pi_j/\overline{\pi_j}$. These are distinct by Gaussian prime valuations; all coordinate denominators divide $P=\prod_jp_j$, with $\log_2P\le41bm$. Each $z_i$ has zero valuation at those primes and their conjugates, so equality of two projected products forces equality of the tags. Keep the subset products in a most populated arc among $8T$ equal half-open arcs, calling the retained set $\mathcal U$. It has size at least $2^m/(8T)$ and $T$-th powers contained in an arc of angle at most $\pi/4$. Their sum on any nonempty subset is nonzero.
+
+For each $k$-subset of $\mathcal U$, record its sums of powers $1,\ldots,T$. There are at most $(2kP^T+1)^{2T}$ records by clearing denominators. Our parameters give $\log_2k\le3b$, $\log_2(8T)\le b$, and $|\mathcal U|\ge k$. Therefore
+\[
+ \log_2\frac{\binom{|\mathcal U|}{k}}{k!(B-1)^k}
+       \ge k[m-\log_2(8T)-2\log_2k-a]\ge km/2 .
+\]
+This exceeds $2T[\log_2(3k)+41Tbm]$, which bounds the logarithm of the number of records. Some fibre has more than $k!(B-1)^k$ sets, so the sunflower lemma~\cite{ER} gives $B$ sets with common pairwise intersection. For clarity, the elementary proof is induction on $k$: if a maximal disjoint subfamily has fewer than $B$ members, its union meets every set and has at most $k(B-1)$ elements. One element belongs to more than $(k-1)!(B-1)^{k-1}$ sets; delete it from these and apply induction. If a disjoint $B$-subfamily exists its core is empty. Remove the common core. Petals are disjoint of equal positive size and retain equality of the required sums. The arc property gives their nonzero last common sum. The Gaussian valuations prove the required distinctness of projected products, including cases of repeated original $z_i$.
+\end{proof}
+
+Rotate occurrence $i$ in the first two coordinates by all $g\in\mathcal A_i$. The resulting points are distinct by projected products. A polynomial of degree at most $t$ on such a rotated point is a Laurent polynomial of exponents between $-t$ and $t$ in $g$. Negative power sums agree across petals by conjugation. Thus the averages agree with those from one common tag distribution applied to every occurrence. A common rotation preserves $\sigma$, so the degree-$t$ identities hold. The next $z^T$ moment is the product of its previous nonzero average and the common nonzero $T$-th tag average. In particular the resulting design has exact strength.
+
+With the displayed parameters, we obtain the explicit finite bounds
+\begin{equation}\label{explicit}
+          N\le Bk,\qquad
+          D\le\lc(1,\ldots,dH^2)(2W^2)^{d-2}(Z^{20}+1)^m.
+\end{equation}
+The second is a numerical bound on a common denominator, not a divisibility assertion. All quantities are computable, and a finite search over tags, records and petals (or directly over rational lists within~\eqref{explicit}) gives an algorithm. We assert no efficient distinct-output algorithm. At fixed $d$ we have $\log B=2t\log t+O_d(t)$ by~\eqref{B} and $\log\lc(1,\ldots,s)=O(s)$ by the elementary prime-power bounds. Hence $a,m=O_d(t\log(2t))$, $b=O_d(\log(2t))$ and $k=O_d(t^2\log(2t))$. The tag denominator costs $O_d(t\log^2(2t))$ log units, and the original grid costs $O_d(t^2)$. These prove Theorem~\ref{upper}.
+
+\section{Orthogonal group designs}
+A matrix $t$-design integrates all polynomials of degree at most $t$ in matrix entries for normalized Haar measure. Exact strength again means failure at degree $t+1$.
+
+\begin{theorem}\label{groups}
+For fixed $d\ge2$, both $SO(d)$ and $O(d)$ have distinct rational matrix designs of exact strength $t$ with
+\[
+              \log N\le2(d-1)t\log t+O_d(t),\qquad
+              \log D=O_d(t^2).
+\]
+With repetitions a compressed multiplicity list is deterministically computable in polynomial time in $t$ at fixed $d$.
+\end{theorem}
+\begin{proof}
+Use the matrix multiset $H_v$ of Section 6 and multiply on the right by one fixed diagonal sign matrix fixing $e_1$ and making the determinant positive. Then apply the common rotation sweep of Section 7. These changes preserve polynomial degree. The corresponding continuous matrix law has uniform first column. The finite rule agrees through degree $t$ with that law, every first column has nonzero projection, and the next complex moment is nonzero.
+
+Multiply independently on the right by $\operatorname{diag}(1,U)$ with $U$ from the compressed multiset construction for $SO(d-1)$, inducting from $SO(1)=\{1\}$. In the continuous law, independent Haar stabilizer multiplication gives the invariant probability on the fibre at each first column. The mixture is Haar on $SO(d)$: left translations transport each invariant conditional law to the corresponding conditional law at the translated column, whose marginal is uniform. In the finite law, any degree-$t$ polynomial in the product has degree at most $t$ in each factor separately, so the independent finite substitutions preserve the required expectations. The stabilizer leaves the first column unchanged. For $O(d)$ mix equally this list and its right translate by $\operatorname{diag}(1,-1,1,\ldots,1)$, keeping the same first columns and covering both components.
+
+Before tagging, the recursion uses only the compressed (untagged) lists, hence polynomially many distinct entries for fixed $d$. Counts multiply over at most $d-1$ stages. Individual denominators grow by a polynomial factor per stage because each grid denominator and each rotation denominator is polynomial in $t$, with a fixed number of stages. Common denominators multiply across stages and still have $O_d(t^2)$ bits. Apply Lemma~\ref{tags} to the final number of occurrences using the first-column projections, rotating on the left as before. Laurent exponents through $t$ and Haar invariance give all matrix identities, and the first-column next moment remains nonzero. The tag overhead satisfies both estimates. The untagged recursion gives the claimed compressed computation.
+\end{proof}
+
+\section{Scope}
+Our lower bounds concern actual rational equal-weight designs and do not assume bounded height unless stated. The one-prime obstruction of Corollary~\ref{CHYquestion} retains the correct denominator-prime restriction. The unrestricted gap between $\exp(\Omega_d(t))$ and $\exp(O_d(t\log t))$ for higher dimensions is left open here. The lower bound of Cheng--Hu--Yu for the circle, the general qualitative existence results of Misawa--Sawa--\v Spiranec, and their character-sum distinctification technique are credited. Neither the precise cardinality spectrum nor its optimal asymptotics or a local-to-global equivalence is asserted.
+
+\paragraph{AI use.}
+Generative AI contributed substantively to the dyadic unit-detector and low-dimensional congruence arguments, the odd-prime count and denominator support estimate, the quantitative positive grid and short-kernel integerization method, and the nonvanishing distinctification via finite tags. AI was also used to check these deductions against the literature, identify the direct consequence for Problem 6.6, draft and compile this manuscript. No formal verification or independent human peer review is claimed.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{BRV} A. Bondarenko, D. Radchenko and M. Viazovska, \emph{Optimal asymptotic bounds for spherical designs}, Ann. of Math. \textbf{178} (2013), 443--452, \href{https://doi.org/10.4007/annals.2013.178.2.2}{doi:10.4007/annals.2013.178.2.2}.
+\bibitem{CHY} Z. Cheng, Y. Hu and D. Yu, \emph{Optimal rational spherical designs on the circle and explicit rational designs in higher dimensions}, \href{https://arxiv.org/abs/2611.10702v2}{arXiv:2611.10702v2}, 21 December 2026.
+\bibitem{CXX} Z. Cui, J. Xia and Z. Xiang, \emph{Rational designs}, Adv. Math. \textbf{352} (2019), 541--571, \href{https://doi.org/10.1016/j.aim.2019.06.012}{doi:10.1016/j.aim.2019.06.012}.
+\bibitem{DGS} P. Delsarte, J.-M. Goethals and J. J. Seidel, \emph{Spherical codes and designs}, Geom. Dedicata \textbf{6} (1977), 363--388.
+\bibitem{ER} P. Erd\H{o}s and R. Rado, \emph{Intersection theorems for systems of sets}, J. London Math. Soc. \textbf{35} (1960), 85--90.
+\bibitem{MSS} R. Misawa, M. Sawa and F. \v Spiranec, \emph{Rational designs and Prouhet--Tarry--Escott problems}, \href{https://arxiv.org/abs/2611.25516v1}{arXiv:2611.25516v1}, 19 November 2026.
+\end{thebibliography}
+\end{document}

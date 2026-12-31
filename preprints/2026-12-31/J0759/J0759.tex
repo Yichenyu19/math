@@ -1,0 +1,790 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\title[Weak refinability on Cantor space]{Weakly refinable but nonrefinable Cantor measures with arbitrarily regular densities}
+\author{Zhen Wang}
+\address{School of Mathematics,\newline China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{December 31, 2026}
+\subjclass[2020]{28C15, 37B05, 54H05}
+\keywords{Cantor space, refinable measures, clopen values, transportation matrices, modulus of continuity}
+\begin{document}
+\begin{abstract}
+We construct a full nonatomic probability measure on the
+Cantor space that is weakly refinable but not refinable,
+answering a question of Mauldin and Yingst. The construction
+preserves an obstruction detected by a signed rational-linear
+functional while satisfying all refinement requests on a
+partition basis. With respect to fair-coin measure, the example
+can be taken to have a strictly positive density arbitrarily
+close to the constant one in any prescribed modulus of
+continuity. This uses exceptionally accurate dyadic
+approximation of ratios of primitive integer-linear forms in
+independent real generators. We also give computable variants,
+including one with algebraic clopen masses for moduli strictly
+weaker than the Lipschitz modulus. On the middle-thirds Cantor
+set the density can be the restriction of a positive smooth
+function flat to every positive order on that set.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+Let $X$ be a Cantor space, and let $\mu$ be a full nonatomic
+Borel probability measure on $X$. Its set of clopen values is
+\[
+ S(\mu)=\{\mu(V):V\subset X\text{ clopen}\}.
+\]
+A clopen set $W$ is called \emph{refinable} if, whenever
+$\alpha_1,\ldots,\alpha_k\in S(\mu)$ sum to $\mu(W)$,
+there exists a clopen partition of $W$ with these masses.
+Zero entries can be realized by empty sets. The measure is
+refinable if every clopen is refinable. It is \emph{weakly
+refinable} if $X$ is refinable and every nonempty clopen is a
+finite disjoint union of refinable clopens, that is, there is a
+partition basis of refinable clopens containing $X$.
+
+Mauldin and Yingst ask in their 2007 manuscript
+\cite[Question 10]{MY} whether refinability and weak
+refinability are equivalent, conjecturing that they are not.
+They also establish equivalence for binary Bernoulli trial
+measures \cite[Theorem 11]{MY}; compare
+Dougherty--Mauldin--Yingst \cite[Theorem 11]{DMY}.
+The general question is explicitly left open by
+Akin--Dougherty--Mauldin--Yingst \cite[Definition 2.10 and
+the discussion before Theorem 2.14]{ADMY}. The analogous
+properties for ergodic invariant measures of stationary
+Bratteli diagrams are equivalent by
+Bezuglyi--Karpel \cite[Corollary 3.7]{BK}.
+Bezuglyi--Handelman \cite[Section 7]{BH} discuss the related
+distinction for traces on dimension groups. Our result concerns
+the original measure-theoretic question, not the latter trace
+formulations or the Bernoulli special case.
+
+Write $X=\{0,1\}^{\N}$, with fair-coin measure $\lambda$.
+For distinct $x,y$, use
+$d(x,y)=2^{-k}$ where $k\ge1$ is the first coordinate at
+which they differ. For a positive nondecreasing function
+$\omega:(0,1]\to(0,\infty)$ with
+$\lim_{h\downarrow0}\omega(h)=0$, let
+\[
+ [g]_\omega=\sup_{x\ne y}\frac{|g(x)-g(y)|}{\omega(d(x,y))},
+ \qquad
+ \|g\|_\omega=\|g\|_\infty+[g]_\omega .
+\]
+
+\begin{theorem}\label{thm:main}
+For every such modulus $\omega$ and every $\varepsilon>0$,
+there is a strictly positive continuous $f$ on $X$ with
+$\|f-1\|_\omega<\varepsilon$ such that $\mu=f\lambda$
+is a probability measure which is weakly refinable but not
+refinable. More precisely, there are nested finite clopen
+partitions generating the topology, every atom of every
+partition and $X$ itself refinable, and two atoms $A,B$ of the
+initial partition for which $A\cup B$ is not refinable.
+There are clopens $C,D$ with
+\[
+ \mu(C)+\mu(D)=\mu(A\cup B),\qquad
+ \mu(V)\ne\mu(C)\quad\text{for every clopen }V\subset A\cup B.
+\]
+If $\omega$ is computable, $f$ can be chosen computable, with
+each clopen mass given by a finite integer combination of
+$1$ and a fixed sequence of independent computable real
+generators (independence over $\Q$).
+\end{theorem}
+
+\begin{theorem}\label{thm:algebraic}
+If in addition $\omega(h)/h\to\infty$ as $h\downarrow0$,
+the conclusion of Theorem \ref{thm:main} holds with every
+clopen mass algebraic. For computable $\omega$, the density
+and the exact algebraic clopen masses are computable.
+\end{theorem}
+
+The two additional arithmetic assertions use different
+constructions. We do not assert algebraic clopen masses for
+an arbitrary modulus. Sections 2--3 give the common exact
+algebraic refinement mechanism; the remaining sections
+implement the geometry, convergence and effectivity.
+
+\section{Signed and exposing functionals}
+Choose $1,a,b,c$ linearly independent over $\Q$, with
+$a,b,c$ close to $1/8$. Set
+\[
+ d=a+b-c,\qquad e=1-2(a+b).
+\]
+The five numbers $a,b,c,d,e$ are positive, sum to one, and
+have precisely one independent rational relation
+$a+b=c+d$. Take initial clopen atoms $A,B,C,D,E$ of
+these respective masses. We shall protect
+$U=A\cup B$ from having a clopen submass equal to $c$.
+
+At each finite stage let $H\subset\R$ be the rational
+span of the current atom masses. All atoms of all previous
+partitions are \emph{designated} for subsequent refinement;
+their masses belong to $H$, since they are unions of
+current atoms. Designate $X$ as well. Initialize a
+rational-linear functional $L:H\to\R$ by
+\[
+ \begin{array}{c|rrrrr}
+ &a&b&c&d&e\\ \hline
+ L&1&1&-1&3&-10
+ \end{array}
+\]
+and functionals $F_A,F_B,F_D$ by
+\[
+ \begin{array}{c|rrrrr}
+ &a&b&c&d&e\\ \hline
+ F_A&0&2&1&1&1\\
+ F_B&2&0&1&1&1\\
+ F_D&1&1&2&0&1 .
+ \end{array}
+\]
+Each row respects the single relation, so defines a
+rational-linear functional. In particular $L(1)=-6$.
+
+The invariants to maintain, with all old functionals
+extended coherently, are these:
+\begin{enumerate}
+\item $L(r)\ge0$ for every current atom of mass $r$
+contained in $U$.
+\item For each designated set $W$ with $L(\mu(W))\ge0$,
+there is a rational-linear functional $F_W:H\to\R$ with
+$F_W(\mu(W))=0$, nonnegative on every current atom mass and
+strictly positive on every current atom mass $r$ satisfying
+$L(r)<0$.
+\end{enumerate}
+For (2), $W$ is an earlier partition atom; the root $X$
+always has negative $L$ and needs no such functional.
+Only finitely many functionals are needed at each finite
+stage. The initialization satisfies both requirements.
+
+\begin{lemma}[Elementary splitting]\label{lem:simple}
+Let $r>0$ be a current atom mass and let $p_1,\ldots,p_\ell>0$
+sum to one, with $\ell\ge2$. The atom can be replaced by
+positive masses arbitrarily close to $rp_i$, summing to $r$,
+with all invariants preserved. Every new child becomes
+designated.
+\end{lemma}
+\begin{proof}
+Choose the first $\ell-1$ masses $x_i$ so that they are
+rationally independent over $H$ and each other, sufficiently
+close to $rp_i$, and determine the last by subtraction.
+The enlarged space is
+$H'=H\oplus\bigoplus_{i<\ell}\Q x_i$.
+Extend each old functional $G$ (whether $L$ or $F_W$)
+by setting $G(x_i)=p_iG(r)$ for all children.
+The last value is forced by linearity. All signs and
+required strict inequalities persist. In particular
+$L$ is nonnegative on the descendants of a protected atom.
+For each child with nonnegative $L$, introduce its new
+exposing functional, taking the identity map on old $H$,
+giving zero to this child and strictly positive real
+values to its siblings totaling $r$. This extends uniquely
+since the only relation with the new variables determines
+the last child's value. It is positive on all unchanged
+atoms and all siblings; its named child has nonnegative
+$L$. Thus it satisfies (2).
+\end{proof}
+
+Choosing two nearly equal children each of mass less than
+$2r/3$ shows that finitely many elementary rounds can make
+the maximum current atom mass arbitrarily small.
+The extension argument never requires the value of a
+functional on a new mass to be close to the mass itself.
+
+\section{Fulfilling a refinement demand}
+\begin{lemma}[Free transport]\label{lem:free}
+Let $r_i>0$ ($1\le i\le m$) and $c_j>0$
+($1\le j\le n$) belong to a rational vector space
+$H\subset\R$ and have the same total $t>0$, with $m,n\ge2$.
+There is a positive real matrix $(x_{ij})$ with these
+margins, arbitrarily close to the matrix $(r_ic_j/t)$,
+whose entries $x_{ij}$ for $i<m,j<n$ are rationally
+independent over $H$ and each other. On the enlarged
+span, \emph{any} rational-linear functional $G$ on $H$
+can be extended with prescribed matrix of values $(g_{ij})$
+provided its margins are $G(r_i)$ and $G(c_j)$.
+\end{lemma}
+\begin{proof}
+Choose the free entries in arbitrarily small intervals
+about the positive product entries, avoiding the countable
+span of old and previously selected variables. Determine
+the last row and column from the prescribed margin
+equations. The corner equation is consistent because totals
+agree. All entries are positive and close to product
+if the free errors are sufficiently small (in fact the
+remaining errors are sums of free errors, with signs).
+The enlarged span is precisely
+$H\oplus\bigoplus_{i<m,j<n}\Q x_{ij}$, on which a
+functional extends by assigning the free values $g_{ij}$.
+The last row and column then have the required values
+by linearity.
+\end{proof}
+
+\begin{lemma}[Fulfilling one demand]\label{lem:demand}
+Suppose the stage invariants hold and $W$ is designated,
+including possibly $X$. Suppose finitely many positive
+masses of clopen unions from earlier stages sum to
+$t=\mu(W)$. One can fulfill the corresponding partition
+demand by a finite refinement preserving both invariants
+and designating every new atom.
+\end{lemma}
+\begin{proof}
+Apply elementary splits throughout $X$ to make every
+current atom mass strictly less than $t/3$. List the current
+atom masses within $W$ as $r_1,\ldots,r_m$. For each
+requested mass choose a clopen attaining it and express
+it as a union of current atoms. List all the individual
+masses in these unions as $c_1,\ldots,c_n$, keeping their
+grouping by request. Repetition is permitted: the
+chosen clopens need not be disjoint. Each list sums to
+$t$, and $r_i,c_j<t/3$, so $m,n\ge4$.
+Apply Lemma \ref{lem:free} and replace row atom $i$
+by children $x_{ij}$. Each column forms a union of
+children inside $W$ of exactly the prescribed column mass.
+Regroup the columns to fulfill the original demand.
+
+We now specify the functional extensions permitted by
+Lemma \ref{lem:free}. First consider $L$.
+If $L(t)\ge0$, the invariant for $F_W$ implies
+$F_W(r_i)=F_W(c_j)=0$: the nonnegative entries sum to
+$F_W(t)=0$ on each side. Consequently every
+$L(r_i),L(c_j)$ is nonnegative. Assign to $L$ the
+nonnegative product transport of these margins, or the
+zero matrix if their total is zero.
+
+If $L(t)<0$, there exists signed transport with negative
+cells occurring only where both margins are negative.
+Indeed, send all positive row margins to negative columns
+using nonnegative entries, and all positive column
+margins from negative rows, also nonnegatively. Each
+side has a negative group since the total is negative;
+distribute the respective positive amounts arbitrarily
+among that group. These allocations lie in disjoint
+blocks. The residual margins in the negative row and
+negative column groups are still strictly negative and
+have the same total. Fill their intersection by the
+negative of nonnegative product transport for the
+absolute residual margins, and put zero everywhere not yet
+assigned. This gives the asserted matrix. In both cases
+a new negative-$L$ child is possible only if both its row
+and its column have negative $L$. In particular, none
+occurs inside $U$, so (1) is preserved.
+
+For each old exposing functional $F_V$, both lists of
+margins are nonnegative and have equal total. Choose
+their product transport when this total is positive,
+and the zero matrix otherwise. If a new child's $L$ is
+negative, its two margins have negative $L$ and
+therefore strictly positive $F_V$, making the product
+entry strictly positive. Hence all old exposing
+functionals preserve (2), with their identities on
+old designated sets unchanged.
+
+For every new nonnegative-$L$ cell $(i_0,j_0)$, define
+its exposing functional to be the identity on old $H$
+and to have cell values forming a nonnegative transport
+matrix with actual margins $r_i,c_j$, zero at exactly
+$(i_0,j_0)$ and strictly positive elsewhere. To construct
+such a matrix, observe that $r_{i_0}+c_{j_0}<t$.
+Subtract a small positive $\delta$ from both margins
+for every allowed cell (all except the distinguished
+one), i.e. subtract the appropriate multiples of
+$\delta$ from each row and column total.
+For sufficiently small $\delta$ all residual margins
+are positive and the residual row $i_0$ plus residual
+column $j_0$ is smaller than the residual total.
+Allocate the distinguished row to other columns without
+exceeding their margins; their combined capacity
+exceeds the row margin. Independently allocate the
+distinguished column from other rows. The remaining
+submatrix has nonnegative margins with equal totals
+and is filled by product transport, or zeros if the
+total is zero. Add $\delta$ back to each allowed cell.
+The required zero and strict positivity follow.
+
+Lemma \ref{lem:free} extends this functional on the
+actual enlarged span. Its zero occurs at the named
+nonnegative-$L$ child; all other new children and all
+unchanged atoms have positive values. Therefore it
+satisfies (2) as well. All extensions are exact and
+independent of each other, so the completed refinement
+preserves every invariant.
+\end{proof}
+
+\section{Dyadic approximation with primitive weights}
+In the geometric implementation of the transport step,
+we wish to approximate a positive product split in both
+measure and cylinder size with exceptionally small error.
+The following lemma supplies all ratios needed in the
+construction.
+
+\begin{lemma}\label{lem:dyadic}
+Given positive numbers $\delta_N\to0$, there exists a
+sequence $(\xi_i)_{i\ge1}$ of real numbers such that
+$1,\xi_1,\xi_2,\ldots$ are rationally independent,
+every nonempty real open interval contains infinitely
+many $\xi_i$, and the following holds. For every finite
+tuple $x$ of distinct generators and every primitive
+integer vector $T$ (the gcd of its entries is one),
+if $t=T\cdot(1,x)>0$, for arbitrarily large $N$
+there is a vector $z'\in2^{-N}\Z^{1+\dim x}$ such that
+\[
+ T\cdot z'=1,\qquad
+ \left\|\frac{(1,x)}{t}-z'\right\|_\infty<\delta_N 2^{-N}.
+\tag{4.1}\label{eq:dyadic}
+\]
+For computable $(\delta_N)$ one can choose a
+computable sequence of generators.
+\end{lemma}
+\begin{proof}
+Fix a primitive vector $T$. The affine hyperplane
+$H_T=\{z:T\cdot z=1\}$ contains an integer point by
+B\'ezout's identity. Its direction space has a basis
+of integer vectors (scale a rational basis);
+hence dyadic points are dense in this hyperplane.
+The map
+\[
+ x\longmapsto z=\frac{(1,x)}{T\cdot(1,x)}
+\]
+is a homeomorphism from $t>0$ onto
+$H_T\cap\{z_0>0\}$, with inverse $x_j=z_j/z_0$.
+For each lower bound $M$ on $N$, the union of
+the relative open $\delta_N2^{-N}$-balls about
+exact dyadic $z'$ with $N\ge M$ is dense in
+this positive portion: each dyadic point can be
+represented at every sufficiently large denominator
+$2^N$. Pull this union back and include the open set
+$t<0$; the result is open dense in the space of tuples
+(the hyperplane $t=0$ has empty interior, or is empty
+in the constant primitive cases).
+
+In the complete metrizable product $\R^\N$ pull
+these sets back through all finite distinct-coordinate
+projections. Such projections are open surjections,
+so the pullbacks are open dense. Intersect over all
+primitive forms, all lower bounds $M$, and all finite
+tuples. Also intersect the open dense complements
+of nonzero rational affine relations in finitely
+many coordinates, and the open dense sets requiring
+one coordinate past each fixed index to belong to
+each rational open interval. Baire's theorem gives
+a sequence with the asserted properties.
+
+For computable $\delta_N$, the open dense sets have
+uniform effective enumerations by open rational
+cylinder boxes. For the projective condition, enumerate
+the dyadic vectors satisfying the exact integer equation
+and certify strict inequalities on rational boxes in the
+domain $t>0$ by interval estimates; also enumerate
+$t<0$. All other requirements have direct
+enumerations. To obtain a computable point, enumerate
+these requirements and recursively select rational
+cylinder boxes with closures inside the preceding box
+and the next effectively open dense set. At step $j$
+also require the bounded intervals of the first $j$
+coordinates to have lengths at most $2^{-j}$.
+The search for each box terminates by density: it suffices
+to enclose its closure in one enumerated cylinder,
+intersected with the preceding box. Previous finite
+constraints remain valid. The nested intervals determine
+a point of the intersection and yield computable
+approximations to every coordinate.
+\end{proof}
+
+In Theorem \ref{thm:main} choose these generators
+with
+\[
+ \delta_N=2^{-2N}\omega(2^{-2N}).
+\tag{4.2}\label{eq:delta}
+\]
+Choose $a,b,c$ as three distinct generators close to
+$1/8$. From now on use fresh generators themselves
+as free masses in Lemmas \ref{lem:simple} and
+\ref{lem:free}. Infinitely many in every interval
+and rational independence make these choices possible.
+All actual masses are integer combinations of $1$ and
+finitely many used generators: we solve the remaining
+weights by integer sums and differences.
+
+Furthermore every designated mass $t$ has a primitive
+integer coefficient vector on this basis. Initially
+$a,b,c,d$ have coefficients $\pm1$, $e$ has constant
+coefficient $1$, and the root is $1$. In an elementary
+split each free child is a new generator, and the
+last contains a coefficient $-1$ of a fresh generator.
+In a transport split each free cell is a fresh
+generator, the remaining noncorner entries have at least
+one coefficient $-1$ on a fresh generator, and the corner
+has coefficient $+1$ on every free variable. These
+claims use $m,n\ge2$. Enlarging the basis does not
+change old coefficients. Thus primitivity holds at
+every subsequent stage. It is essential here that
+product masses are approximation targets only; the
+actual independent free weights are not formed by
+multiplying or dividing old weights.
+
+\section{Realization by densities}
+We carry actual finite clopen partitions of $X$, with
+positive weights as above and the density $f_j$
+constant on each current atom $V$, equal to its assigned
+mass divided by $\lambda(V)$. Every refinement preserves
+these integrals on the old atoms. Choose a positive
+sequence $(\eta_j)$ with finite sum so small that
+\[
+ \|f_0-1\|_\omega+\sum_{j\ge0}\eta_j
+ <\min(\varepsilon,1/2).
+\tag{5.1}\label{eq:budget}
+\]
+Here $f_0$ is made sufficiently close to one by choosing
+initial $A,B,C,D$ to be four distinct depth-three
+cylinders and $E$ their complement, with masses
+$a,b,c,d$ as close to $1/8$ as needed.
+All functions on this fixed finite partition are
+constant on depth-three cylinders, so their modulus
+norm differences are bounded by their uniform norm
+differences times $1+2/\omega(2^{-3})$.
+
+The index $j$ counts each finite operation, including
+preparatory splits and the topological refinements.
+We enforce
+\[
+          \|f_{j+1}-f_j\|_\omega<\eta_j .
+\tag{5.2}\label{eq:increment}
+\]
+To see this for an elementary split, partition its
+clopen atom $V$ into prescribed nonempty clopen
+children $V_i$. Let $p_i=\lambda(V_i)/\lambda(V)$.
+Apply Lemma \ref{lem:simple} with weights arbitrarily
+near the proportional masses, choosing fresh generators
+as above. Both step functions are constant on cylinders
+of some fixed depth $D$; the norm of their difference
+is at most $(1+2/\omega(2^{-D}))$ times its uniform norm,
+which can be arbitrarily small. For preparatory splits
+choose two equally sized Haar clopens (bisect a
+sufficiently deep set of cylinders), taking assigned
+weights close enough to half the old weight so both
+are less than $2/3$ thereof. We can also refine the
+partitions to include any fixed finite prefix cover,
+by intersecting old atoms with its cylinders, and
+applying the same elementary splitting to each
+nontrivially split atom, with its own budget.
+
+For a transport step, after the elementary preparation
+of Lemma \ref{lem:demand}, write
+\[
+ t=T\cdot(1,x),\qquad c_j=C_j\cdot(1,x),
+\]
+using the finite tuple of previously used generators,
+where $T,C_j$ are integer vectors and $T$ is primitive.
+Independence gives $\sum_jC_j=T$ exactly.
+Apply Lemma \ref{lem:dyadic}. For arbitrarily large $N$
+the numbers
+\[
+ q_j=c_j/t,\qquad q'_j=C_j\cdot z'
+\]
+satisfy
+\[
+ q'_j\in2^{-N}\Z,\qquad \sum_jq'_j=1,\qquad
+ |q_j-q'_j|\le\|C_j\|_1\delta_N2^{-N}.
+\tag{5.3}\label{eq:ratios}
+\]
+For large $N$ they are all positive. Take a depth $M$
+large enough that all current atoms are unions of
+depth-$M$ cylinders. Within each depth-$M$ cylinder
+inside row atom $i$, group its $2^N$ suffix cylinders
+of depth $M+N$ into groups of sizes $2^Nq'_j$.
+These are positive integers summing to $2^N$.
+Taking the corresponding unions over the row yields
+actual clopen children $V_{ij}$ with
+$\lambda(V_{ij})=\lambda_i q'_j$, where
+$\lambda_i$ is the Haar mass of row atom $i$.
+
+By Lemma \ref{lem:free}, choose the actual child
+weights $x_{ij}$ with exact margins, using fresh
+generators for free weights and ensuring
+\[
+           |x_{ij}-r_i q_j|<\delta_N2^{-N}
+\]
+for every cell (choose the free errors smaller
+than $\delta_N2^{-N}/(mn+1)$).
+Apply all the signed and exposing functional
+assignments of Lemma \ref{lem:demand}; they concern
+only the exact margins and not the geometric cylinder
+sizes. The old density on row $i$ was $r_i/\lambda_i$.
+The new one on $V_{ij}$ satisfies
+\[
+ \left|\frac{x_{ij}}{\lambda_i q'_j}-
+                \frac{r_i}{\lambda_i}\right|
+ \le
+ \frac{|x_{ij}-r_iq_j|+r_i|q_j-q'_j|}
+      {\lambda_iq'_j}
+ \le C\delta_N2^{-N}.
+\]
+Here $C$ depends only on the fixed row and column
+data, not on $N$ for all sufficiently large successful
+approximations, since $q'_j\ge q_j/2$.
+The change vanishes outside $W$ and is constant on
+depth-$(M+N)$ cylinders. Consequently
+\[
+ \|f_{\rm new}-f_{\rm old}\|_\omega
+ \le C\delta_N2^{-N}
+       +\frac{2C\delta_N2^{-N}}{\omega(2^{-(M+N)})}.
+\tag{5.4}\label{eq:modbound}
+\]
+For $N\ge M$, monotonicity of $\omega$ and
+\eqref{eq:delta} bound the second term by $2C2^{-3N}$.
+Both terms tend to zero. We can therefore meet the
+prescribed budget \eqref{eq:increment} for every
+transport operation, however fast the modulus tends
+to zero.
+
+\section{Completion and effectivity}
+To supply all demands, keep the finite family of
+designated atoms and all previously seen clopen unions
+of partition atoms. They have discrete labels and all
+masses are preserved. At round $n$, take a snapshot of
+these data and process every not-yet-processed request
+with labels and list length bounded by $n$, whose
+positive masses sum to the designated mass; only
+finitely many requests qualify in the snapshot.
+The demands may specify $X$ as target.
+Use Lemma \ref{lem:demand}, the elementary preparations,
+and the geometric realization. At each round also
+refine to include the depth-$n$ cylinder cover.
+Use a successive budget for each individual operation
+as in \eqref{eq:budget}--\eqref{eq:increment}.
+All earlier masses and all earlier fulfilled partitions
+are preserved exactly. Every eligible finite request
+with eventually available labels is processed in some
+round. One can enumerate valid requests set
+theoretically; in the effective construction below
+validity is decidable by the rationally independent
+basis.
+
+By summability, $f_j$ converges uniformly to a
+continuous $f$ and $\|f-1\|_\omega<\varepsilon$
+by applying the triangle bound at every pair of
+points and taking the limit. Our budgets give $f>0$,
+and preservation of the total integral gives
+$\int f\,d\lambda=1$. In particular $\mu=f\lambda$
+is full and nonatomic. The integral on every old
+atom equals its prescribed mass, by passage to the
+uniform limit. Every clopen is a union of atoms
+of some completed partition, by compactness and
+the enforced cylinder cover refinements.
+
+Consider any demand in the definition of refinable
+for an old designated atom (or $X$). Every clopen
+mass in the demand has already occurred at a finite
+stage, and the designated set is present by some
+stage as well. Thus the demand was processed by
+the preceding schedule and the resulting clopens
+have exactly the required masses for the limit.
+This proves that the designated atoms and $X$ are
+refinable. The atoms form a partition basis, whence
+$\mu$ is weakly refinable.
+
+Nevertheless every clopen subset $V$ of $U=A\cup B$
+is a union of atoms of a sufficiently late partition
+lying in $U$. Its mass has $L(\mu(V))\ge0$, by the
+coherence of the functionals and invariant (1). But
+$L(\mu(C))=-1$ and
+$\mu(A\cup B)=\mu(C)+\mu(D)$ by the initial relation.
+Thus $U$ is not refinable, as claimed.
+
+When $\omega$ is computable choose a computable
+sequence of generators by Lemma \ref{lem:dyadic} and
+an effectively summable positive rational budget
+below the specified tolerance. The initial small
+choices can be made by certifying strict inequalities.
+The fresh generator searches terminate by the
+infinite recurrence in every real interval.
+All weights are finite integer coefficient vectors,
+so exact mass equality is decided by vector equality;
+strict positivity and strict approximation tests
+are semidecidable using computable reals.
+Successful approximations in \eqref{eq:dyadic}
+can be found by dovetailing $N$ and the dyadic vectors
+with the exact constraint until the strict inequality
+is certified, imposing arbitrarily large lower bounds
+on $N$. To enforce the budget one can also certify
+the finite step density's modulus bound directly,
+or search for an $N$ with the strict bound in
+\eqref{eq:modbound}. The bounds above ensure termination,
+with all required constants obtainable by positive
+lower and finite upper rational estimates on the
+fixed data. Thus the finite partitions, the weights
+and the step functions are computable. The effective
+uniform tail bound in \eqref{eq:budget} produces a
+computable density $f$. Any clopen given by a finite
+union of prefix cylinders is represented at a
+computably found finite stage; its exact mass is
+then the coefficient vector of that union.
+This proves Theorem \ref{thm:main}.
+
+\section{Algebraic clopen masses}
+We modify the construction to prove
+Theorem \ref{thm:algebraic}. Instead of the generic
+generators, choose all freely assigned masses
+(including $a,b,c$) of the form
+$q+s\sqrt p$, where $q,s$ are rational, $s\ne0$,
+and $p$ is a fresh prime. Such choices are possible
+in any open interval, and the new square root is
+independent over the span of one and the earlier
+prime square roots. Indeed in the multiquadratic
+field the sign of the fresh square root can be
+changed while fixing all other prime square roots,
+proving the claimed linear independence. All actual
+masses are rational-linear combinations of these
+square roots and one. In particular all masses
+are algebraic, and the algebraic steps in Sections
+2--3 are unchanged.
+
+The geometric elementary splits and topological mesh
+steps work as before. For a transport step fix
+the row Haar masses $\lambda_i$ and column ratios
+$q_j=c_j/t$. At common prefix depth $D$ sufficiently
+large, each row is a union of $2^D\lambda_i$ cylinders
+of equal Haar mass. Round the first $n-1$ desired counts
+$2^D\lambda_i q_j$ to integers and determine the last
+by the integer row total. For large $D$ all counts
+are positive. Let $\lambda_{ij}$ be the actual
+Haar mass of the resulting child. Then
+\[
+ |\lambda_{ij}-\lambda_iq_j|\le n2^{-D},
+ \qquad \lambda_{ij}\ge \lambda_iq_j/2 .
+\]
+Choose the free algebraic weights in sufficiently small
+intervals about product weights to ensure
+$|x_{ij}-r_iq_j|\le2^{-D}$ for all cells.
+All exact margin equations and exposing functionals
+remain feasible. Thus
+\[
+ \left|\frac{x_{ij}}{\lambda_{ij}}-
+                       \frac{r_i}{\lambda_i}\right|
+ \le \frac{|x_{ij}-r_iq_j|+
+          (r_i/\lambda_i)|\lambda_{ij}-\lambda_iq_j|}
+             {\lambda_{ij}}
+ \le C2^{-D}.
+\]
+The modulus norm of the increment is bounded by
+$C2^{-D}+2C2^{-D}/\omega(2^{-D})$, tending to zero
+by hypothesis. Each prescribed budget is therefore
+attainable. The same schedule and limit argument
+give the required full nonatomic weakly refinable
+but nonrefinable example. If $\omega$ is computable,
+every choice and bound can be certified by rational
+interval arithmetic with exact algebraic coefficient
+comparisons. This gives an effective sequence with
+the same uniform convergence modulus and exactly
+computable algebraic clopen masses.
+
+\section{Smooth densities on the ternary Cantor set}
+\begin{corollary}
+Let $K$ be the middle-thirds Cantor set, and $\lambda_K$
+its standard Cantor probability measure. There is a
+strictly positive $F\in C^\infty([0,1])$, with every
+positive-order derivative zero on $K$, such that
+$(F|_K)\lambda_K$ is a weakly refinable but
+nonrefinable probability measure. Moreover $F$ can be
+chosen uniformly arbitrarily close to one.
+\end{corollary}
+\begin{proof}
+Use Theorem \ref{thm:main} with
+$\omega(h)=\exp(-1/h^2)$ and carry the density to $K$
+by the binary-address homeomorphism. Write the
+resulting function on $K$ as $g$. When points first
+differ at coordinate $k$, their Euclidean distance
+is between $3^{-k}$ and $3^{-(k-1)}$, so the modulus
+bound implies
+$|g(x)-g(y)|\le C_m|x-y|^m$ for every positive integer
+$m$, with a constant uniform on $K$.
+
+Let $\psi:[0,1]\to[0,1]$ be a smooth nondecreasing
+interpolation between zero and one, flat at both
+endpoints. On every complementary gap $(a,b)$ of
+$K$ set
+\[
+ F(x)=g(a)+(g(b)-g(a))\psi((x-a)/(b-a)),
+\]
+and on $K$ set $F=g$. This preserves positivity and
+uniform closeness to one. For $j\ge1$, the derivative
+of order $j$ inside a gap of length $\ell=b-a$ is
+bounded by $C_j|g(b)-g(a)|\ell^{-j}$.
+More particularly, if $y$ is the nearest gap
+endpoint and $k$ any positive integer, flatness gives
+a bound
+\[
+ |D^jF(x)|\le C_{j,k}|g(b)-g(a)|
+                    \ell^{-j-k}|x-y|^k .
+\]
+For $j=0$ the analogous estimate applies to
+$|F(x)-g(y)|$. Because $g$ varies on $K$ more
+slowly than every positive power of distance,
+all the factors $|g(b)-g(a)|\ell^{-j-k}$
+are uniformly bounded over the gaps for fixed
+$j,k$. For a point $z\in K$ and nearby gap point
+$x$, its nearest endpoint $y$ satisfies
+$|x-y|\le|x-z|$ and $|y-z|\le2|x-z|$.
+The displayed estimates and the corresponding
+bounds for $g(y)-g(z)$ show by induction that each
+derivative extends continuously to zero on $K$
+and is differentiable there with derivative zero
+(use $k=2$ in the difference quotient). Thus
+$F$ is smooth and flat to all positive orders on $K$.
+The probability measure on $K$ is the homeomorphic
+image of the previous example, so preserves both
+refinability properties and the obstruction.
+\end{proof}
+
+\section*{AI use declaration}
+AI systems were used substantively to develop and check
+the signed and exposing functional construction,
+the transport and dyadic approximation arguments,
+the regularity and computability extensions, to verify
+the literature context, and to draft and revise this
+manuscript. No formal verification or independent
+human refereeing is claimed. The proofs do not
+depend on numerical experiments.
+
+\begin{thebibliography}{99}
+\bibitem{ADMY}
+E. Akin, R. Dougherty, R. D. Mauldin and A. Yingst,
+\emph{Which Bernoulli measures are good measures?},
+Colloq. Math. \textbf{110} (2008), 243--291.
+DOI: \href{https://doi.org/10.4064/cm110-2-2}{10.4064/cm110-2-2}.
+
+\bibitem{BH}
+S. Bezuglyi and D. Handelman,
+\emph{Measures on Cantor sets: the good, the ugly, the bad},
+Trans. Amer. Math. Soc. \textbf{366} (2014), 6247--6311.
+arXiv:1201.1953.
+
+\bibitem{BK}
+S. Bezuglyi and O. Karpel,
+\emph{Homeomorphic measures on stationary Bratteli diagrams},
+J. Funct. Anal. (2011), arXiv:1008.0850v2.
+
+\bibitem{DMY}
+R. Dougherty, R. D. Mauldin and A. Yingst,
+\emph{On homeomorphic Bernoulli measures on the Cantor space},
+Trans. Amer. Math. Soc. \textbf{359} (2007), 6155--6166.
+\href{https://sites.math.unt.edu/~mauldin/papers/no137.pdf}{Author version}.
+
+\bibitem{MY}
+R. D. Mauldin and A. Yingst,
+\emph{Homeomorphic Bernoulli trial measures and ergodic theory},
+Contemp. Math. \textbf{485} (2009), 131--142.
+\href{https://sites.math.unt.edu/~mauldin/papers/no146.pdf}
+{Author manuscript of September 4, 2007}.
+\end{thebibliography}
+\end{document}

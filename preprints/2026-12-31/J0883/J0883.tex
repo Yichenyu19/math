@@ -1,0 +1,343 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontFamily{OMX}{cmex}{}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<->cmex10}{}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\capw}{\operatorname{cap}}
+\title[The optimal weighted-capacity coefficient]{The optimal weighted-capacity coefficient in the Gelfond--Schnirelman method}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{11N05, 31A15, 11C08}
+\keywords{Weighted capacity, integer polynomials, Jacobi weights, Selberg integral, logarithmic potential}
+\begin{document}
+\begin{abstract}
+We determine the supremum in Pritsker's 2005 weighted-capacity problem, restated as Question 8.1 in the 2006 constructive function theory problem list. The classical symmetric Jacobi weight of Nair and Chudnovsky is globally optimal among all finite products of absolute values of nonzero integer polynomials raised to positive real powers. The optimal coefficient is $0.990359182177064\ldots<1$, and the maximizing weight is unique. We evaluate its energy using Selberg's integral and obtain a global upper certificate by the maximum principle and integer endpoint evaluations. We also prove a quantitative stability bound for the factor and exponent budgets, and a sharp geometric-mean inequality for integer polynomials in several variables under the associated product equilibrium measure.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+On $[0,1]$, consider admissible data
+\begin{equation}\label{eq:w}
+ \begin{gathered}
+ w(x)=\prod_{i=1}^k|Q_i(x)|^{\lambda_i},\quad 0\ne Q_i\in\Z[x],\\
+ \deg Q_i\le m_i,\quad \lambda_i>0,\quad A=\sum_i\lambda_i m_i.
+\end{gathered}
+\end{equation}
+For a probability measure $\mu$ on $[0,1]$, write
+\[
+ I(\mu)=\iint\log\frac1{|x-y|}\,d\mu(x)d\mu(y),\qquad
+ U^\mu(z)=-\int\log|z-x|\,d\mu(x).
+\]
+The weighted energy and capacity are
+\[
+ V_w=\inf_\mu\left(I(\mu)-2\int\log w\,d\mu\right),
+ \qquad c_w=\capw([0,1],w)=e^{-V_w}.
+\]
+The unique equilibrium measure and its support satisfy the classical weighted equilibrium relations (see \cite{ST,P1}).
+
+Pritsker's theorem \cite[Theorem 1.1]{P1} produces a lower bound for the integrated Chebyshev function using the coefficient
+\[
+ B(w)=\frac{-2\log c_w}{3+4A}=\frac{2V_w}{3+4A}.
+\]
+The dependence on the degree budgets in \eqref{eq:w} is understood. It is a generalization of the weighted Vandermonde approach of Nair and Chudnovsky \cite{N,C}, who used $w=x^\alpha(1-x)^\alpha$ with $\alpha\approx0.195$ and obtained the numerical coefficient $0.99035$. Pritsker \cite[Proposition 1.3]{P1} established the strict inequality $B(w)<1$ for each fixed admissible weight using Littlewood's oscillation theorem. He asked for the full supremum and its attainment in Problem 1.4, Eq.~(1.15) on p.~1084, repeated in \cite{P2} and in Question 8.1 of the 2006 problem list \cite[p.~520]{OP}. His numerical experiments with additional integer factors had not improved the original coefficient. The point left open was whether all such factors, including arbitrary degrees, could be excluded from improving the supremum.
+
+We prove their global exclusion. Define for $s>0$
+\begin{align}
+ J(s)={}&s^2\log s+(s+1)^2\log(s+1)\notag\\
+ &+2(s+1)^2\log2-\tfrac12(2s+1)^2\log(2s+1),\label{eq:J}\\
+ L(s)={}&s\log s+(s+1)\log(s+1)\notag\\
+ &+2(s+1)\log2-(2s+1)\log(2s+1),\label{eq:L}\\
+ D(s)={}&(3+4s)L(s)-2J(s).\label{eq:D}
+\end{align}
+\begin{theorem}\label{thm:main}
+There is a unique positive root $s_*$ of $D(s)=0$. For all the admissible data \eqref{eq:w},
+\[
+ \boxed{\sup_w B(w)=B_*:=L(s_*)=\frac{2J(s_*)}{3+4s_*}<1.}
+\]
+The supremum is attained by
+\[
+ w_*(x)=[x(1-x)]^{s_*/2}.
+\]
+This is the only maximizing weight function. Every maximizing representation uses only endpoint factors, unit constant content and exact degree budgets. Numerically,
+\[
+ s_*=0.391911620521776\ldots,\qquad B_*=0.990359182177064\ldots.
+\]
+\end{theorem}
+Thus the old Jacobi coefficient is already the best possible within the precise weighted-capacity class. The numerical improvement from retaining more digits is not the contribution here; it is the unrestricted mathematical upper bound and attainment. This does not address the larger class of multivariate Gelfond--Schnirelman constructions described in \cite[p.~1084]{P1}; see also the Hermite--Pad\'e perspective in \cite[\S15.6]{CDT}. We make no claim to a proof of the prime number theorem or to a general obstruction for all methods with multivariate integer polynomials.
+
+\section{The symmetric Jacobi energy}
+For $s>0$, let $w_s(x)=[x(1-x)]^{s/2}$ and write $J_0(s)=V_{w_s}$. By the explicit Jacobi equilibrium measure of \cite[Corollary 2.4, Eqs.~(2.14)--(2.16)]{P1}, the equilibrium $\mu_s$ has density
+\begin{equation}\label{eq:density}
+ \frac{d\mu_s(x)}{dx}=\frac{1+s}{\pi}
+ \frac{\sqrt{(x-a)(b-x)}}{x(1-x)},\qquad a\le x\le b,
+\end{equation}
+and zero outside, where
+\[
+ a=\frac{1-\sqrt{1-4\bigl(\frac{s/2}{1+s}\bigr)^2}}2,\qquad b=1-a.
+\]
+In particular $0<a<1/2<b<1$; the density is bounded and positive in $(a,b)$. It is symmetric. Its equilibrium relation is
+\begin{equation}\label{eq:euler}
+ U^{\mu_s}(x)=F_s+\tfrac s2\log[x(1-x)]\quad(x\in[a,b]),
+ \qquad F_s=I(\mu_s)-\int\log w_s\,d\mu_s.
+\end{equation}
+
+\begin{lemma}\label{lem:selberg}
+For $s>0$, $J_0(s)=J(s)$, $J'(s)=2L(s)$, and
+\[
+ L(s)=-\int\log x\,d\mu_s(x)=-\int\log(1-x)\,d\mu_s(x).
+\]
+\end{lemma}
+\begin{proof}
+The weighted Vandermonde partition function with squared Vandermonde is
+\[
+ Z_N=\int_{[0,1]^N}\prod_{i=1}^N[x_i(1-x_i)]^{s(N-1)}
+                 \prod_{i<j}|x_i-x_j|^2\,dx_1\cdots dx_N.
+\]
+The maximum of the integrand, to the power $1/[N(N-1)]$, converges to $c_{w_s}$ by weighted transfinite diameter (\cite[Eq.~(2.17)]{P1}). Hence
+\[
+\limsup_{N\to\infty} N^{-2}\log Z_N\le-J_0(s).
+\] For the reverse bound choose $C_s\ge\|d\mu_s/dx\|_\infty$. Lebesgue integration of the nonnegative integrand dominates $C_s^{-N}$ times integration against $\mu_s^{\otimes N}$. Its expected logarithm under this probability is $-N(N-1)J_0(s)$, and is finite because the density is bounded and the support avoids the endpoints. Jensen's inequality gives
+\[
+ \log Z_N\ge-N(N-1)J_0(s)-N\log C_s.
+\]
+It follows that $N^{-2}\log Z_N\to-J_0(s)$.
+
+Selberg's integral \cite[Eq.~(1.1)]{FW}, with parameters $A_N=B_N=s(N-1)+1$ and interaction parameter one, evaluates this function as
+\[
+ Z_N=\prod_{j=0}^{N-1}
+ \frac{\Gamma(A_N+j)^2\Gamma(j+2)}
+      {\Gamma(2A_N+N+j-1)}.
+\]
+Applying Stirling's formula, with $t=j/N$, gives
+\begin{equation}\label{eq:integral}
+ J_0(s)=\int_0^1 \bigl[(2s+1+t)\log(2s+1+t)
+                 -2(s+t)\log(s+t)-t\log t\bigr]dt.
+\end{equation}
+For precision, the arguments are $N(s+t)+O_s(1)$, $Nt+O(1)$ and $N(2s+1+t)+O_s(1)$; the total error from replacing each $\log\Gamma$ by the corresponding leading $x\log x-x$ term is $O_s(N\log N)$, including $j=0$ by $0\log0=0$. The $N^2\log N$ and linear $N^2$ coefficients are canceled by $\int_0^1(2t-1)dt=0$ (the finite sum residual contributes $O_s(N\log N)$). The remaining Riemann sum has continuous integrand on $[0,1]$. Evaluating \eqref{eq:integral} by the antiderivative $u^2\log u/2-u^2/4$ gives \eqref{eq:J}. Differentiate to obtain $J'(s)=2L(s)$, equivalently
+\[
+ L(s)=\int_0^1\log\frac{2s+1+t}{s+t}\,dt.
+\]
+The minimizing $\mu_s$ gives, for either sign of sufficiently small $h$,
+\[
+ J(s+h)\le J(s)-h\int\log[x(1-x)]\,d\mu_s(x).
+\]
+Differentiability implies equality of the slopes at $h=0$. Symmetry of $\mu_s$ yields the two asserted logarithmic means.
+\end{proof}
+
+The Jacobi coefficient $B_s=2J(s)/(3+4s)$ has derivative $4D(s)/(3+4s)^2$. The integral representation yields
+\[
+ L'(s)=\int_0^1\frac{t-1}{(2s+1+t)(s+t)}\,dt<0,
+ \qquad D'(s)=(3+4s)L'(s)<0.
+\]
+The limiting values $J(0+)=L(0+)=\log4$ imply $D(0+)=\log4>0$. At $s=1/2$ one obtains
+\[
+ J(1/2)=\tfrac94\log3,\quad
+ L(1/2)=\tfrac32\log3-\log2,\quad D(1/2)=\log(27/32)<0.
+\]
+Therefore the unique root $s_*\in(0,1/2)$ is the maximizer of the entire positive Jacobi family, and $B_*=L(s_*)=B_{s_*}$. In particular
+\begin{equation}\label{eq:positive}
+ B_*>B_{0+}=\tfrac23\log4>0.
+\end{equation}
+
+We include an exact elementary certificate for $B_*<1$ (independent of the historical fixed-weight result). At $s=3/8$ the formulas simplify to
+\begin{align*}
+ L(3/8)&=-\tfrac74\log7+\tfrac38\log3+\log2+\tfrac{11}8\log11,\\
+ D(3/8)&=-\tfrac{77}{16}\log7+\tfrac{45}{32}\log3
+          +3\log2+\tfrac{77}{32}\log11.
+\end{align*}
+For $q\in\{2,3,7,11\}$ put $v=(q-1)/(q+1)$. The positive series for $\log q$ gives rational bounds
+\[
+ T_q=2\sum_{j=0}^{99}\frac{v^{2j+1}}{2j+1}
+ <\log q<T_q+\frac{2v^{201}}{201(1-v^2)}.
+\]
+Substitution using lower or upper endpoints according to coefficient sign gives the strict rational inequalities
+\[
+ \frac{9968}{10000}<L(3/8)<\frac{997}{1000},\qquad
+ \frac{296}{10000}<D(3/8)<\frac{297}{10000}.
+\]
+The attached exact rational script reproduces these inequalities; they can also be checked directly by finite rational arithmetic. Hence $s_*>3/8$ and $B_*<L(3/8)<1$.
+
+For the rest of the paper put $\nu=\mu_{s_*}$ and $\alpha_*=s_*/2\in(0,1/4)$. Since $J(s_*)=I(\nu)+2s_*B_*$ and $2J(s_*)=(3+4s_*)B_*$, we have
+\begin{equation}\label{eq:constants}
+ I(\nu)=\tfrac32B_*,\qquad F_*=(\tfrac32+s_*)B_*.
+\end{equation}
+
+\section{The arithmetic upper certificate}
+\begin{lemma}\label{lem:potential}
+For $z\in\C\setminus\{0,1\}$,
+\[
+ U^\nu(z)+\tfrac12\log|z(z-1)|\le M,
+ \qquad M=\max\{0,F_*-(\alpha_*+\tfrac12)\log4\}<B_*.
+\]
+\end{lemma}
+\begin{proof}
+Let $G(z)$ denote the left-hand side. On the support $[a,b]$ relation \eqref{eq:euler} gives
+\[
+ G(x)=F_*+(\alpha_*+\tfrac12)\log[x(1-x)]
+      \le F_*-(\alpha_*+\tfrac12)\log4.
+\]
+On $(0,a)$ the logarithmic potential increases as $x$ increases towards $a$, because its distance to every point of the support decreases; $x(1-x)$ also increases there. The interval $(b,1)$ is symmetric. Thus $G\le M$ on $(0,1)$. The function is harmonic off $[0,1]$, continuous up to the remaining real boundary away from $0,1$ (bounded density), tends to $-\infty$ at the endpoints, and tends to zero at infinity, since $\nu$ is a probability. The maximum principle on truncated complements of $[0,1]$ with small endpoint disks removed proves the claimed global bound.
+
+By \eqref{eq:constants} and $0<B_*<1$,
+\begin{align*}
+ F_*-(\alpha_*+\tfrac12)\log4-B_*
+ &=(\tfrac12+2\alpha_*)B_*-(\alpha_*+\tfrac12)\log4\\
+ &<(\tfrac12+2\alpha_*)-(\alpha_*+\tfrac12)\log4<0.
+\end{align*}
+The last affine expression increases in $\alpha_*$ and at $1/4$ equals $1-\tfrac34\log4<0$; the latter follows from $\log2>2/3$ by its positive series. In particular the maximum with zero is still strictly less than $B_*$.
+\end{proof}
+
+\begin{lemma}\label{lem:polynomial}
+If $R\in\C[x]$ has degree $r$ and $R(0)R(1)\ne0$, then
+\begin{equation}\label{eq:complex}
+ -\int\log|R(x)|\,d\nu(x)\le
+ rM-\tfrac12\log|R(0)R(1)|.
+\end{equation}
+In particular if $R\in\Z[x]$, the right-hand side is at most $rM$.
+\end{lemma}
+\begin{proof}
+Write $R(x)=c\prod_{j=1}^r(x-z_j)$ with roots counted with multiplicity. The sums of $\log|z_j|$ and $\log|1-z_j|$ equal $\log|R(0)|-\log|c|$ and $\log|R(1)|-\log|c|$, respectively. Thus summing the inequality of Lemma \ref{lem:potential} cancels the leading-coefficient term exactly and gives \eqref{eq:complex}. The logarithms are integrable because the density is bounded. For integer coefficients the nonzero endpoint evaluations are integers and have magnitude at least one. The formula also holds with degree zero.
+\end{proof}
+
+For any nonzero integer $Q$, factor its powers of $x$ and $1-x$ by integral division, leaving an integer polynomial $R$ with no roots at the endpoints. For positive residual degree, Lemma \ref{lem:polynomial} supplies the strict margin $M<B_*$. For residual degree zero, the constant is an integer, with nonpositive negative logarithmic mean and equality only for magnitude one. The endpoint logarithmic means are both $B_*$ by Lemma \ref{lem:selberg}. Consequently
+\begin{equation}\label{eq:dual}
+ -\int\log|Q|\,d\nu\le m B_*\qquad(m\ge\deg Q),
+\end{equation}
+strict if a nonendpoint factor of positive degree, nonunit content, or excess degree budget is present. More precisely the content can first be factored out by Gauss's lemma; the log-content term then subtracts from the bound. The argument covers arbitrary complex roots and arbitrary degrees and heights.
+
+\begin{proof}[Proof of Theorem \ref{thm:main}]
+Test the weighted energy of \eqref{eq:w} at the single probability $\nu$. By \eqref{eq:constants} and \eqref{eq:dual},
+\[
+ V_w\le I(\nu)+2\sum_i\lambda_i\left(-\int\log|Q_i|\,d\nu\right)
+ \le (\tfrac32+2A)B_*.
+\]
+This proves $B(w)\le B_*$. The weight $w_*$ is admissible with $A=s_*$ and realizes equality by Lemma \ref{lem:selberg}.
+
+If equality holds, strictness in \eqref{eq:dual} requires unit-content endpoint products and exact degree budgets for every factor of positive weight. Thus $w=x^p(1-x)^q$ with $p,q\ge0$. Equality in the energy test implies that $\nu$ is its minimizing measure also. The weighted equilibrium relation holds on the interior of the support of $\nu$ (the usual quasi-everywhere formulation suffices by continuity there). Subtracting the two relations shows
+\[
+ (p-\alpha_*)\log x+(q-\alpha_*)\log(1-x)
+\]
+is constant on $(a,b)$. Differentiation there implies $p=q=\alpha_*$. Factors of degree zero and unit magnitude, where permitted with zero budget, have no effect. This proves uniqueness in the claimed sense.
+\end{proof}
+
+\section{Stability of maximizing weights}
+For each admissible representation factor
+\[
+ Q_i=c_i x^{u_i}(1-x)^{v_i}R_i,
+\]
+where $c_i\in\Z\setminus\{0\}$ is the signed content, $u_i,v_i$ are nonnegative integers, and $R_i$ is a primitive integer polynomial with nonzero endpoint evaluations (of unit magnitude if constant). Define the nonnegative quantities
+\begin{align*}
+ p&=\sum_i\lambda_i u_i, & q&=\sum_i\lambda_i v_i,\qquad
+ r=\sum_i\lambda_i\deg R_i,\\
+ z_0&=\sum_i\lambda_i(m_i-\deg Q_i),&
+ h&=\sum_i\lambda_i\log|c_i|.
+\end{align*}
+Then $A=p+q+r+z_0$. The energy test at $\nu$ already gives
+\begin{equation}\label{eq:gap}
+ B_*-B(w)\ge\frac{4[(B_*-M)r+B_*z_0+h]}{3+4A}.
+\end{equation}
+
+\begin{theorem}\label{thm:stability}
+For every sequence of admissible data with $B(w_j)\to B_*$, the budgets $A_j$ eventually belong to a compact subinterval of $(0,\infty)$, and
+\[
+ p_j\to\alpha_*,\quad q_j\to\alpha_*,
+ \quad r_j\to0,\quad z_{0,j}\to0,\quad h_j\to0.
+\]
+Moreover there exist constants $c,\epsilon>0$ such that whenever $B(w)>B_*-\epsilon$,
+\[
+ B_*-B(w)\ge c\bigl[(p-\alpha_*)^2+(q-\alpha_*)^2+r+z_0+h\bigr].
+\]
+These constants do not depend on the degrees, heights or number of factors.
+\end{theorem}
+\begin{proof}
+Suppose first that a maximizing subsequence has $A_j\to\infty$. By \eqref{eq:gap}, $(r_j+z_{0,j})/(3+4A_j)\to0$, so $p_j+q_j\sim A_j$. Let $\rho$ be uniform probability on $[2/5,3/5]$. Its endpoint negative-logarithmic means are at most $\log(5/2)$; its potential is bounded above by a finite constant $C_\rho$ on the plane, because its density is bounded and the potential tends to $-\infty$ at infinity. A residual integer polynomial has negative-logarithmic mean at most $C_\rho\deg R_i$, by factoring its roots and using a leading coefficient of magnitude at least one. Dropping the nonpositive content contribution to the energy and testing at $\rho$ gives
+\[
+ B(w_j)\le
+ \frac{2I(\rho)+4(p_j+q_j)\log(5/2)+4C_\rho r_j}{3+4A_j}.
+\]
+The limsup is at most $\log(5/2)<(2/3)\log4<B_*$, where the first inequality is equivalent to $(5/2)^3<16$, contradicting maximality. If $A_j\to0$, test instead at the unweighted arcsine equilibrium probability of $[0,1]$, with energy $\log4$ and potential bounded above by $\log4$ on the plane. Its logarithmic moments for each polynomial are finite, also for roots at the endpoints. The root factorization with integer leading coefficient gives
+\[
+ B(w_j)\le\frac{2\log4+4A_j\log4}{3+4A_j}\longrightarrow
+ \tfrac23\log4<B_*.
+\]
+Both contradictions show uniform compactness of the budgets in a sufficiently small near-optimal neighborhood, and \eqref{eq:gap} gives $r_j,z_{0,j},h_j\to0$ for maximizing sequences.
+
+We now construct a local energy witness to distinguish endpoint exponents. Choose two signed smooth densities $\eta_1,\eta_2$ supported in a compact interval $K\subset(a,b)$, both of integral zero, for which
+\[
+ H=\begin{pmatrix}
+ \int\log x\,d\eta_1&\int\log(1-x)\,d\eta_1\\
+ \int\log x\,d\eta_2&\int\log(1-x)\,d\eta_2
+ \end{pmatrix}
+\]
+is invertible. To construct these, the two displayed log functions are linearly independent modulo constants on any interval: differentiating a proposed constant linear combination gives this directly. Choose three interior points so that the two difference vectors of the logs relative to the first point span $\R^2$. Approximate their Dirac masses by smooth probability bumps, and subtract the first bump from each of the other two. Sufficiently small supports preserve invertibility.
+
+For sufficiently small $|t|$, where $t=(t_1,t_2)$, the signed perturbation $\nu_t=\nu+t_1\eta_1+t_2\eta_2$ is a probability, since the density \eqref{eq:density} has a positive lower bound on $K$. Each signed potential $U^{\eta_i}$ is bounded in absolute value on the plane: bounded compact densities give continuity, and zero total mass implies decay to zero at infinity. Thus, after restricting $|t|$ by a fixed constant, $G_t(\zeta)=U^{\nu_t}(\zeta)+(1/2)\log|\zeta(\zeta-1)|$ is everywhere bounded above by $M+\delta_0$, where $\delta_0=(B_*-M)/2>0$. Lemma \ref{lem:polynomial}'s factorization proof, using $\nu_t$, then gives uniformly for every residual integer polynomial
+\[
+ -\int\log|R|\,d\nu_t\le (M+\delta_0)\deg R.
+\]
+For the endpoint part, write $v=(p-\alpha_*,q-\alpha_*)^T$ and $\eta_t=t_1\eta_1+t_2\eta_2$. The exact energy expansion gives
+\begin{align*}
+ I(\nu_t)-2\int(p\log x+q\log(1-x))\,d\nu_t
+ ={}&I(\nu)+2(p+q)B_*\\
+ &-2t^THv+I(\eta_t).
+\end{align*}
+Here $I(\eta_t)$ is the logarithmic energy of a signed measure, finite by its bounded compact density; the weighted equilibrium relation for $\nu$ on $K$ and zero integrals of the perturbations cancel the first variation at $\alpha_*$. We have $|I(\eta_t)|\le C|t|^2$ for a fixed finite $C$. Taking $t=\gamma Hv$ for a sufficiently small fixed $\gamma>0$ and sufficiently small $|v|$ gives a net gain at least $c_1|v|^2$ below the unperturbed endpoint energy, by invertibility of $H$. The residual, content and budget terms then give
+\[
+ B_*-B(w)\ge
+ \frac{2c_1|v|^2+4\delta_0r+4B_*z_0+4h}{3+4A}.
+\]
+
+It remains to justify using small $|v|$ for all sufficiently near-optimal data. Otherwise by compactness of budgets and the preceding vanishing of the other penalties, choose a maximizing subsequence with $v_j\to v_\infty\ne0$. The same expansion with a single perturbation $t=\gamma Hv_\infty$ for sufficiently small positive $\gamma$ gives a fixed strictly negative endpoint gain at the limit and hence for all sufficiently late indices. The residual margin and bounded budget then give a positive limiting deficit, a contradiction. Therefore $v_j\to0$ along all maximizing sequences. The compact budget bound and the displayed small-$|v|$ inequality give the claimed uniform stability after shrinking the near-optimal neighborhood.
+\end{proof}
+This is a necessary rigidity statement for effective degrees and weighted content. It does not assert uniform convergence of the functions $w_j$ at zeros of residual factors whose exponents tend to zero.
+
+\section{A product-measure consequence}
+The same arithmetic certifying measure gives a multivariate geometric-mean statement for separate-coordinate degree budgets.
+
+\begin{theorem}\label{thm:tensor}
+Let $P\ne0$ belong to $\Z[x_1,\ldots,x_d]$, and let $m_j$ be its degree in the $j$th variable. Then
+\[
+ -\int_{[0,1]^d}\log|P|\,d\nu^{\otimes d}\le B_*\sum_{j=1}^d m_j.
+\]
+Equality holds precisely for polynomials of the form
+\[
+ P=\pm\prod_{j=1}^d x_j^{u_j}(1-x_j)^{v_j}
+ \quad(u_j,v_j\text{ nonnegative integers}).
+\]
+\end{theorem}
+\begin{proof}
+First all logarithms of nonzero multivariate polynomials are integrable for the product probability. Indeed their positive parts are bounded on the compact cube. Induct on the number of variables: for almost every specialization of the remaining variables the leading coefficient as a polynomial in $x_1$ is nonzero (the zero set of a nonzero real polynomial has Lebesgue measure zero, and the measure is absolutely continuous). Factoring the specialized polynomial and applying the finite upper bound of $U^\nu$ gives its negative log mean at most $m_1\sup U^\nu-\log|c(x')|$, where $c(x')$ is the nonzero leading coefficient polynomial. The induction hypothesis and Tonelli's theorem for the negative part (using the bounded positive part) give integrability.
+
+Now factor out maximal powers of $x_1$ and $(1-x_1)$ by integral division, obtaining $P=x_1^u(1-x_1)^vS$. The integer polynomials $S(0,x')$ and $S(1,x')$ are both nonzero and of degrees at most $m_j$ in the remaining variables. For almost every $x'$ these endpoint evaluations are nonzero, and the specialized degree of $S$ is $r=m_1-u-v$. Using \eqref{eq:complex} and then the induction hypothesis on the two endpoint polynomials,
+\begin{align*}
+ -\int\log|P|\,d\nu^{\otimes d}
+ &\le (u+v)B_*+rM+B_*\sum_{j=2}^d m_j\\
+ &\le B_*\sum_{j=1}^d m_j.
+\end{align*}
+Strictness holds if $r>0$. In equality cases $r=0$, so $S$ is independent of $x_1$, and equality reduces to the corresponding statement in $d-1$ variables. In zero dimensions the constant integer has negative log mean zero only for magnitude one. Conversely every stated endpoint product attains equality by the endpoint means. This completes the induction.
+\end{proof}
+
+In particular $\|P\|_{[0,1]^d}\ge\exp(-B_*\sum_jm_j)$ by comparison of the supremum with the geometric mean. The theorem is sharp for the geometric-mean functional under this fixed product measure. It does not optimize all possible denominator arguments, degree notions or measures for the multivariate prime number method.
+
+\section*{AI use declaration}
+OpenAI language models contributed substantively to the underlying mathematical research, including the Selberg energy computation, the potential certificate and resultant argument, and the stability and product-measure extensions. They also assisted in checking the cited sources, reviewing the proof, constructing and running the exact rational sign certificate, and preparing the English exposition and \LaTeX. Classical results used in the proof are explicitly cited. No formal-proof verification or independent human refereeing is claimed.
+
+\begin{thebibliography}{99}
+\bibitem{OP} L. Baratchart, A. Mart\'inez-Finkelshtein, D. Jim\'enez, D.~S. Lubinsky, H.~N. Mhaskar, I. Pritsker, M. Putinar, N. Stylianopoulos, V. Totik, P. Varj\'u and Y. Xu, \emph{Open problems in constructive function theory}, Electron. Trans. Numer. Anal. \textbf{25} (2006), 511--525.
+\bibitem{CDT} F. Calegari, V. Dimitrov and Y. Tang, \emph{The linear independence of $1$, $\zeta(2)$, and $L(2,\chi_{-3})$}, \href{https://arxiv.org/abs/2408.15403}{arXiv:2408.15403}.
+\bibitem{C} G.~V. Chudnovsky, \emph{Number theoretic applications of polynomials with rational coefficients defined by extremality conditions}, in Arithmetic and Geometry, Vol. I (M. Artin and J. Tate, eds.), Birkh\"auser, Boston, 1983, pp. 61--105.
+\bibitem{FW} P.~J. Forrester and S.~O. Warnaar, \emph{The importance of the Selberg integral}, Bull. Amer. Math. Soc. \textbf{45} (2008), 489--534.
+\bibitem{N} M. Nair, \emph{A new method in elementary prime number theory}, J. London Math. Soc. (2) \textbf{25} (1982), 385--391.
+\bibitem{P1} I.~E. Pritsker, \emph{The Gelfond--Schnirelman method in prime number theory}, Canad. J. Math. \textbf{57} (2005), 1080--1101. \href{https://doi.org/10.4153/CJM-2005-041-8}{doi:10.4153/CJM-2005-041-8}; \href{https://arxiv.org/abs/1307.5361}{arXiv:1307.5361}.
+\bibitem{P2} I.~E. Pritsker, \emph{Distribution of primes and a weighted energy problem}, Electron. Trans. Numer. Anal. \textbf{25} (2006), 259--277.
+\bibitem{ST} E.~B. Saff and V. Totik, \emph{Logarithmic potentials with external fields}, Grundlehren Math. Wiss. 316, Springer, Berlin, 1997.
+\end{thebibliography}
+\end{document}
