@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**469 preprints / 469 篇预印本** · **469 Zenodo DOI links / 469 条 Zenodo DOI 链接** (2026-12-31).
+**470 preprints / 470 篇预印本** · **470 Zenodo DOI links / 470 条 Zenodo DOI 链接** (2026-12-31).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -477,3 +477,4 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | MFX573 | Convex bodies of constant two- and three-dimensional brightness in four dimensions | [10.5281/zenodo.25821908](https://doi.org/10.5281/zenodo.25821908) | [Paper and sources](2026-12-31/MFX573/README.md) |
 | MFX624 | An affine quermassintegral comparison between order one and codimension two | [10.5281/zenodo.25821914](https://doi.org/10.5281/zenodo.25821914) | [Paper and sources](2026-12-31/MFX624/README.md) |
 | MFX617FULL | The sharp dimension threshold for Lutwak's first affine quermassintegral comparison | [10.5281/zenodo.25822336](https://doi.org/10.5281/zenodo.25822336) | [Paper and sources](2026-12-31/MFX617FULL/README.md) |
+| MFX564 | The centrally symmetric Grünbaum equipartition problem in dimension five | [10.5281/zenodo.25823449](https://doi.org/10.5281/zenodo.25823449) | [Paper and sources](2026-12-31/MFX564/README.md) |
