@@ -1,0 +1,444 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Zhen Wang},pdftitle={A multiplicity-weighted likely intersection bound for arithmetic tori}}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\Gm}{\mathbb G_m}
+\newcommand{\Spec}{\operatorname{Spec}}
+\newcommand{\htop}{\operatorname{ht}}
+\newcommand{\length}{\operatorname{length}}
+\newcommand{\divisor}{\operatorname{div}}
+\newcommand{\mult}{\operatorname{mult}}
+\newcommand{\p}{\mathcal P}
+\newcommand{\m}{\mathcal M}
+\title[Multiplicity-weighted arithmetic intersections]{A multiplicity-weighted likely intersection bound for arithmetic tori}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology (Xuzhou, China)}
+\email{w1957474816@gmail.com}
+\date{December 31, 2026}
+\subjclass[2020]{Primary 11G50; Secondary 14G40, 13H15}
+\keywords{Arithmetic intersections, split tori, multiplicity, arithmetic B\'ezout, Hilbert--Samuel multiplicity}
+\begin{document}
+\begin{abstract}
+We prove the Likely Intersection Bound with scheme-theoretic
+multiplicities conjectured by Campagna and Dill. For a fixed integral
+subscheme of an arithmetic torus, the weighted size of its vertical
+intersection components with a flat subgroup scheme is bounded
+polynomially in the subgroup's exponent complexity. We remove the
+dimension restriction and obtain a stronger componentwise estimate
+whose exponent is the codimension of the component in the fixed
+subscheme. The key ingredients are a uniform reverse Lech inequality
+on the fixed coordinate ring and an arithmetic B\'ezout argument
+that retains the divisor-cycle multiplicities through different
+successive cuts on different branches. No Cohen--Macaulay hypothesis
+on the fixed subscheme is required.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $K$ be a number field, $\OO_K$ its ring of integers, and
+$T=\mathbb G_{m,\OO_K}^n$, embedded in $\PP^n_{\OO_K}$ by
+$(x_1,\ldots,x_n)\mapsto[1:x_1:\cdots:x_n]$. Fix an integral closed
+subscheme $V\subset T$ that dominates $\Spec\OO_K$ and put
+$d=\dim V$, its total Krull dimension. Let $H\subset T$ be an
+arbitrary flat closed subgroup scheme. We use the complexity $C(H)$
+of Campagna and Dill \cite[Def.~3.3]{CD}: it is the least bound
+on the absolute values of the coordinates of a finite family of
+exponent vectors whose equations
+\[
+ x^a-1=x_1^{a_1}\cdots x_n^{a_n}-1=0
+\]
+define $H$ as a scheme. This is the equivalent row-vector description
+of their definition by kernels of endomorphisms. In particular
+$C(H)=0$ precisely for $H=T$. Write $B=\max(1,C(H))$ and
+$c=n-\dim H_K$, the generic codimension of $H$.
+
+For an integral closed subscheme $W\subset T$, let $h(W)$ and
+$\deg W$ mean the Bost--Gillet--Soul\'e height and degree of its
+schematic projective closure, with the conventions of
+\cite[\S4.3]{CD}. In particular the degree of a horizontal $W$
+is its generic degree, while that of a vertical $W$ is its degree
+over the residue field of the base prime. Put
+\[
+ S(W)=h(W)+\deg W.
+\]
+These two terms are nonnegative, and for a vertical $W$ over a
+nonzero prime $\p\subset\OO_K$ we have
+$h(W)=(\deg W)\log N\p$, where $N\p=\#(\OO_K/\p)$.
+
+Write $R=\OO(V)$ and $I=I_HR$. For every minimal prime
+$P\in\operatorname{Min}(R/I)$, also viewed as a prime of $R$, let
+$Z_P=\Spec(R/P)$ and
+\[
+ r_P=\htop_R(P),\qquad
+ m_P=\length_{R_P}(R_P/IR_P).
+\]
+Thus $m_P$ is the multiplicity of the original (possibly nonreduced)
+intersection at its component $Z_P$.
+
+\begin{theorem}\label{thm:main}
+There exist constants $A=A(n,K)\ge1$ and $L=L(V)\ge1$, independent
+of $H$, such that
+\begin{equation}\label{eq:main}
+ \sum_{P\in\operatorname{Min}(R/I)}
+       \frac{m_P S(Z_P)}{(AB)^{r_P}}\le L S(V).
+\end{equation}
+In particular, with $C$ depending only on $n,K,V$,
+\begin{equation}\label{eq:global}
+ \sum_{P\in\operatorname{Min}(R/I)}m_P S(Z_P)
+     \le C B^{\min(d,c)}.
+\end{equation}
+If the intersection is empty the sums are zero.
+\end{theorem}
+
+\begin{corollary}\label{cor:LIB}
+For all such $H$,
+\[
+ \sum_{\substack{P\in\operatorname{Min}(R/I)\\ Z_P\ {\rm vertical}}}
+       m_P(\deg Z_P)\log N(Z_P)
+ \le C' C(H)^d
+\]
+for a constant $C'$ depending only on $n,K,V$. Here $N(Z_P)$ is
+the cardinality of the residue field of the base prime of $Z_P$.
+\end{corollary}
+Corollary~\ref{cor:LIB} proves Conjectures~1.3 and~4.6 of
+\cite{CD}, which ask for the same exponent under the additional
+restriction $\dim H+\dim V\le n+1$. Their Theorem~4.4 gives the
+corresponding reduced-component bound. The difficulty with
+retaining multiplicities is that colength in a singular local ring
+need not equal its Hilbert--Samuel multiplicity. The present result
+uses a uniform comparison to overcome this difficulty. It is a
+polynomial upper bound; it does not assert the arbitrarily small
+leading coefficient required in their Unlikely Intersection Bound,
+Conjecture~5.1.
+
+\section{Two local multiplicity estimates}
+We first record the uniform estimate needed for the one fixed
+arithmetic variety.
+
+\begin{lemma}\label{lem:uniform}
+Suppose $R$ is an integral domain finitely generated over
+$\OO_K$. There is a constant $L_R\ge1$ such that for every prime
+$P$ and every $PR_P$-primary ideal $J$ of $R_P$,
+\begin{equation}\label{eq:colength}
+ \length_{R_P}(R_P/J)\le L_R e(J,R_P),
+\end{equation}
+where $e$ is Hilbert--Samuel multiplicity, taken in the local
+dimension. In dimension zero the field case has both sides equal
+to $1$ before multiplication by $L_R$.
+\end{lemma}
+\begin{proof}
+We apply the global form of the reverse Lech inequality in
+Klein--Ma--Quy--Smirnov--Yao \cite[Remark~2.6 and Appendix A]{KMQSY}.
+To meet their infinite-residue-field hypothesis simultaneously
+at all primes, adjoin a variable $t$ and put
+\[
+ R'=S^{-1}R[t],\qquad
+ S=\langle t^j-t:j=2,3,\ldots\rangle_{\rm mult}.
+\]
+Every residue field of $R'$ is infinite, since in a finite field
+of cardinality $q$ the element $t^q-t$ would vanish. The ring $R'$
+is a Noetherian domain and hence locally equidimensional. It is
+a quotient of a localization of a polynomial ring of finite
+dimension over the regular ring $\OO_K$. The latter localization
+is regular, in particular Gorenstein. Moreover $R'$ has the
+uniform Artin--Rees property by Huneke \cite[Thm.~4.12]{Huneke},
+as it is essentially of finite type over $\ZZ$ (see also the
+opening of \cite[Appendix A]{KMQSY}). The global reverse Lech
+estimate therefore gives a single constant on all localizations
+of $R'$.
+
+For a prime $P$ of $R$, the prime $P[t]$ is disjoint from $S$, as
+the polynomials $t^j-t$ are monic. Its extension $P'$ to $R'$ gives
+a flat local homomorphism
+$R_P\to R'_{P'}$ with maximal ideal $PR'_{P'}$ and residue
+extension $\kappa(P)\subset\kappa(P)(t)$.
+Base change preserves lengths of finite-length modules:
+a composition series base changes to a composition series with
+the new residue field as its simple factors. Consequently
+$\length(R_P/J^k)=\length(R'_{P'}/J^kR'_{P'})$ for all $k\ge1$.
+Their Hilbert--Samuel polynomials, and hence multiplicities,
+agree. Restricting the uniform estimate on $R'$ proves
+\eqref{eq:colength}.
+\end{proof}
+
+\begin{lemma}\label{lem:propagation}
+Let $(D,\m)$ be a catenary Noetherian local domain of positive
+dimension $r$, let $J$ be $\m$-primary, and let $0\ne f\in J$.
+Then
+\begin{equation}\label{eq:propagation}
+ e(J,D)\le
+ \sum_{Q\in\operatorname{Min}(D/(f))}
+       \length_{D_Q}(D_Q/fD_Q)\,e(J,D/Q).
+\end{equation}
+Here the primes in the sum are viewed as primes of $D$.
+\end{lemma}
+\begin{proof}
+All minimal primes of $(f)$ have height one by the principal
+ideal theorem, and catenarity gives
+$\dim(D/Q)=r-1$. Multiplication by $f$ yields
+\[
+ \length(D/(J^k,f))
+  =\length(D/J^k)-\length(D/(J^k:f)).
+\]
+Since $(J^k:f)\supset J^{k-1}$, the right side is at least
+$\length(D/J^k)-\length(D/J^{k-1})$. Comparing the leading
+coefficients in degree $r-1$ (including the constant case $r=1$)
+gives $e(J,D/(f))\ge e(J,D)$. Now the associativity formula
+for multiplicity, applied to the equidimensional support of
+$D/(f)$, identifies $e(J,D/(f))$ with the sum in
+\eqref{eq:propagation}. This also proves the lemma when $D/Q$
+is a field and the corresponding ideal is zero.
+\end{proof}
+
+No regularity of $D$ is used here beyond the stated dimension
+condition. In particular the coefficients in \eqref{eq:propagation}
+are the actual multiplicities of the effective Cartier divisor of
+$f$, not multiplicities of a reduced hypersurface.
+
+\section{A weighted arithmetic hypersurface cut}
+\begin{lemma}\label{lem:cut}
+There exists $A=A(n,K)\ge1$ with the following property.
+Let $W\subset T$ be any integral closed subscheme.
+Suppose that $f=x^a-1$ is nonzero on $W$ and
+$\max_i|a_i|\le B$ with $B\ge1$. For each integral component
+$U$ of its zero locus on $W$, write
+\[
+ \nu(W,U)=\length_{\OO_{W,\eta_U}}
+                    (\OO_{W,\eta_U}/(f)).
+\]
+Then
+\begin{equation}\label{eq:cut}
+ \sum_U\nu(W,U)S(U)\le AB S(W).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $a_i=a_i^+-a_i^-$ for nonnegative parts, and set
+$b_\pm=\sum_i a_i^\pm$ and $D=\max(b_+,b_-)$. Since $f$ is nonzero,
+$a\ne0$ and $1\le D\le nB$. Clearing a unit on the torus and
+homogenizing gives the section
+\[
+ F=X_0^{D-b_+}\prod_{i=1}^nX_i^{a_i^+}
+      -X_0^{D-b_-}\prod_{i=1}^nX_i^{a_i^-}
+       \quad\text{of }\OO_{\PP^n}(D).
+\]
+On the integral schematic closure $\overline W$ it is a nonzero
+section, and its effective Cartier divisor has coefficients
+$\nu(W,U)$ along the components meeting the torus. In fact
+localization on the torus and multiplication by a unit preserve
+the defining length. Extra boundary components may be discarded
+in upper bounds, because all heights and degrees are nonnegative.
+
+If $W$ is vertical over $\p$, ordinary projective B\'ezout for the
+proper hypersurface divisor gives
+\[
+ \sum_U \nu(W,U)\deg U\le D\deg W.
+\]
+All children have the same base prime. Multiplying by
+$1+\log N\p$ proves \eqref{eq:cut} in this case. If $W$ has
+dimension zero, the zero locus of a nonzero function is empty,
+so the asserted bound is automatic.
+
+Now suppose $W$ is horizontal, of total dimension $r\ge1$.
+Let $\overline M$ be the hermitian $\OO(1)$ with Fubini--Study
+metric, as in \cite[\S4]{BGS}. Denote by $[E]$ the full effective
+divisor cycle of $F|_{\overline W}$, including its vertical
+components. The arithmetic divisor height identity is
+\[
+ h([E])=D h(W)+
+ \frac12\sum_{\sigma:K\hookrightarrow\mathbb C}
+      \int_{\overline W_\sigma(\mathbb C)}
+         \log\|F\|_\sigma^2\,c_1(\overline M_\sigma)^{r-1}.
+\]
+Indeed the arithmetic divisor with Green function
+$-\log\|F\|^2$ represents the first arithmetic Chern class of
+$\overline M^{\otimes D}$ on the cycle $[\overline W]$.
+Pairing with $r-1$ copies of $\widehat c_1(\overline M)$ and
+taking arithmetic degree gives the identity (the cycle height
+and intersection conventions are those of \cite[\S\S2,4.1]{BGS}).
+This calculation is with cycles; it does not require $\overline
+W$ to be nonsingular. The log norm is locally integrable on the
+complex fibers since the section is not identically zero there
+on any irreducible component. Indeed the generic fiber is
+integral over $K$, and its geometric components are conjugate.
+The volume of each full complex fiber, counted with its
+cycle coefficients, is $\deg W$.
+On a homogeneous representative of Euclidean norm $1$, each
+of the two degree-$D$ monomials has absolute value at most $1$.
+Thus $\log\|F\|_\sigma\le\log2$ and
+\begin{equation}\label{eq:heightcut}
+ \sum_U\nu(W,U)h(U)
+ \le h([E])\le D h(W)+[K:\QQ](\log2)\deg W.
+\end{equation}
+
+For clarity, the same upper bound up to a constant times $D\deg W$
+also follows from the full weighted arithmetic B\'ezout theorem
+\cite[Thm.~4.2.3]{BGS}: factor the primitive homogeneous $F$ over
+$K$ and take the horizontal closures with the factor
+multiplicities. There is no ambient vertical divisor since the
+two monomials are distinct and have unit coefficients. Their
+weighted total degree is $D$ and their weighted total height
+is $O_{n,K}(D)$ by the product-height identity used in the
+proof of \cite[Prop.~4.11]{CD}, which is additive also for
+repeated factors. Intersections with $\overline W$ are proper
+Cartier intersections, so the factor multiplicities and the
+positive divisor coefficients are retained.
+
+The horizontal components of $[E]$ have total weighted generic
+degree at most $D\deg W$, again by ordinary B\'ezout on the
+generic fiber. For every vertical component $U$ we have
+$\deg U\le h(U)/\log2$. Together with \eqref{eq:heightcut} this yields
+\[
+ \sum_U\nu(W,U)S(U)
+ \le D\deg W+
+       (1+1/\log2)\bigl(Dh(W)+[K:\QQ](\log2)\deg W\bigr).
+\]
+Since $D\le nB$, this proves \eqref{eq:cut} with a constant
+independent of the branch $W$, the prime, and the choice of $a$.
+\end{proof}
+
+\section{The normalized tree and its component multiplicities}
+Choose a finite generating family $f_i=x^{a_i}-1$ for the ideal
+of $H$ with $\max_j|(a_i)_j|\le B$. Use their restrictions to
+$V$ to define the following finite weighted tree, whose nodes
+are integral closed subschemes of $V$. Start at $V$ with weight
+$1$ and depth $0$. If an integral node $W$ is contained in the
+intersection $V\cap H$ set-theoretically, mark it as a leaf.
+Since $W$ is reduced, this is equivalent to all $f_i$ vanishing
+identically on $W$. Otherwise choose any one $f_i$ that is
+nonzero on $W$. For each integral component $U$ of its zero
+locus create a child with positive integer weight
+\[
+ w(U)=w(W)\nu(W,U).
+\]
+Its depth is one more than that of $W$. The weights and depths
+belong to occurrences in the tree: the same integral subscheme
+can occur on separate branches. A cut with empty zero locus
+produces no children and contributes no terminal component.
+Every nonempty cut drops dimension, so there are at most $d$
+cuts on any path.
+
+By Lemma~\ref{lem:cut} the sum of normalized sizes of the
+children of any cut node is at most its normalized size:
+\[
+ \sum_{U\ {\rm child\ of}\ W}
+      \frac{w(U)S(U)}{(AB)^{\operatorname{depth}(U)}}
+ \le \frac{w(W)S(W)}{(AB)^{\operatorname{depth}(W)}}.
+\]
+Summing from the root down to the marked leaves, discarding empty
+branches, gives
+\begin{equation}\label{eq:tree}
+ \sum_{W\ {\rm leaf}}
+      \frac{w(W)S(W)}{(AB)^{\operatorname{depth}(W)}}\le S(V).
+\end{equation}
+
+Fix now a minimal prime $P$ over $I$ in $R$. At a node whose
+prime is $Q\subset P$, localize at $P$ and put
+$D=(R/Q)_P$ and $J=ID$. The local ring $D$ is a domain, and
+$J$ has radical the maximal ideal since $P$ is minimal over $I$.
+If $Q\ne P$, then $I$ is not contained in $Q$, so the node is
+not a marked leaf. The globally chosen equation is a nonzero
+element of $J$ in $D$, by injectivity of localization of a
+domain. Its local minimal primes correspond precisely to the
+child primes contained in $P$; localization preserves the
+Cartier coefficients in Lemma~\ref{lem:propagation}.
+It follows that the sum of the local quantities
+\[
+ w(U)\,e(J_U,D_U)
+\]
+over these child occurrences is at least $w(W)e(J,D)$.
+Here $D_U$ and $J_U$ are the corresponding quotient localization
+and its induced ideal at the child. This is just
+\eqref{eq:propagation} at the node.
+
+The rings in question are catenary, being localizations of
+quotients of our fixed finite-type arithmetic ring. Thus every
+local cut along a path through $P$ drops local dimension by
+exactly one. A marked leaf through $P$ must have prime $P$,
+by minimality; its localized ring is the field $\kappa(P)$,
+its induced ideal is zero, and its multiplicity is $1$.
+Consequently each occurrence of $Z_P$ at a leaf has depth
+$r_P=\dim R_P$, and the successive local lower bounds imply
+\begin{equation}\label{eq:samuel}
+ e(IR_P,R_P)\le\sum_{W\ {\rm leaf},\,W=Z_P}w(W).
+\end{equation}
+This includes the case $I=0$, when the root is the single
+component.
+
+On the original fixed ring, Lemma~\ref{lem:uniform} now gives
+\[
+ m_P\le L_R e(IR_P,R_P)
+       \le L_R\sum_{W\ {\rm leaf},\,W=Z_P}w(W).
+\]
+Multiplying by the component's normalized size and summing over
+the distinct minimal primes gives \eqref{eq:main} from
+\eqref{eq:tree}. All leaf sizes are nonnegative, so additional
+leaves contained in the intersection but not minimal components
+can be discarded. This argument needs no uniform local constant
+on the varying child rings.
+
+To prove \eqref{eq:global}, let $\Lambda\subset\ZZ^n$ be the
+lattice generated by the defining exponent vectors. By the Smith
+normal form its rank is $c=n-\dim H_K$. A $\ZZ$-basis of
+$\Lambda$ defines the same subgroup scheme even over the finite
+residue fields: the identities
+\[
+ x^{u+v}-1=x^u(x^v-1)+(x^u-1),\qquad
+ x^{-u}-1=-x^{-u}(x^u-1)
+\]
+show that the binomials of any lattice generating set generate
+the same Laurent ideal. Thus $I$ admits $c$ generators.
+No bound on the complexity of this basis is required; it is not
+used for the tree cuts. By the generalized principal ideal
+theorem, $r_P\le c$, and trivially $r_P\le d$.
+Multiplying \eqref{eq:main} by $(AB)^{\min(d,c)}$ therefore
+proves \eqref{eq:global}. This completes Theorem~\ref{thm:main}.
+
+Finally if $H=T$, then $V\cap H=V$ is horizontal and the vertical
+sum is zero. Otherwise $B=C(H)\ge1$, and
+$\min(d,c)\le d$ yields Corollary~\ref{cor:LIB} by the vertical
+height formula. In fact \eqref{eq:main} bounds the total weighted
+size of all components of a prescribed codimension $r$ by
+$O_{n,K,V}(B^r)$, simultaneously for each $r$.
+
+\section*{AI use declaration}
+AI assistants contributed to the development of the argument,
+including the link to the reverse Lech theorem, the branchwise
+propagation of Hilbert--Samuel multiplicities, and the normalized
+codimension estimate. They also checked the hypotheses of the
+cited results, worked through the vertical and nonreduced
+intersection cases, and drafted and typeset this manuscript.
+These checks are not a proof-assistant formalization or
+independent human peer review.
+
+\begin{thebibliography}{9}
+\bibitem{BGS}
+J.-B. Bost, H. Gillet and C. Soul\'e,
+\emph{Heights of projective varieties and positive Green forms},
+J. Amer. Math. Soc. \textbf{7} (1994), 903--1027.
+\href{https://doi.org/10.1090/S0894-0347-1994-1260106-X}{doi:10.1090/S0894-0347-1994-1260106-X}.
+\bibitem{CD}
+F. Campagna and G. A. Dill, with an appendix in collaboration
+with R. Wilms, \emph{Arithmetic unlikely intersections in powers
+of the multiplicative group}, preprint (2026),
+\href{https://arxiv.org/abs/2607.15741}{arXiv:2607.15741v1}.
+\bibitem{Huneke}
+C. Huneke, \emph{Uniform bounds in Noetherian rings},
+Invent. Math. \textbf{107} (1992), 203--223.
+\href{https://doi.org/10.1007/BF01231887}{doi:10.1007/BF01231887}.
+\bibitem{KMQSY}
+P. Klein, L. Ma, P. H. Quy, I. Smirnov and Y. Yao,
+\emph{Lech's inequality, the St\"uckrad--Vogel conjecture, and
+uniform behavior of Koszul homology}, Adv. Math. \textbf{347}
+(2019), 442--472.
+\href{https://arxiv.org/abs/1808.01051v2}{arXiv:1808.01051v2}.
+\end{thebibliography}
+\end{document}
