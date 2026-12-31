@@ -4,16 +4,20 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**497 preprints / 497 篇预印本** · **497 Zenodo DOI links / 497 条 Zenodo DOI 链接** (2026-12-31).
+**505 preprints / 505 篇预印本** · **505 Zenodo DOI links / 505 条 Zenodo DOI 链接** (2026-12-31).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
 | AMCRA-P2 | An l1 dichotomy for projective Banach lattices | [10.5281/zenodo.25778116](https://doi.org/10.5281/zenodo.25778116) | [Paper and sources](2026-12-29/AMCRA-P2/README.md) |
 | BEH5 | Individual Betti bounds for cyclic quotients in height five | [10.5281/zenodo.25825976](https://doi.org/10.5281/zenodo.25825976) | [Paper and sources](2026-12-31/BEH5/README.md) |
+| BLLMAX | Positive local maxima of Rogers-Brascamp-Lieb-Luttinger functionals on convex bodies and confined stability | [10.5281/zenodo.25828938](https://doi.org/10.5281/zenodo.25828938) | [Paper and sources](2026-12-31/BLLMAX/README.md) |
 | BUSERALLP | Sharp reverse Cheeger inequalities for log-concave probabilities and higher Neumann p-variational levels | [10.5281/zenodo.25825990](https://doi.org/10.5281/zenodo.25825990) | [Paper and sources](2026-12-31/BUSERALLP/README.md) |
 | BVSTAB | From sharp Petty projection stability to affine Sobolev stability on BV | [10.5281/zenodo.25827107](https://doi.org/10.5281/zenodo.25827107) | [Paper and sources](2026-12-31/BVSTAB/README.md) |
+| CPLOG | Arithmetic in the full principal-unit logarithm on Cp | [10.5281/zenodo.25828898](https://doi.org/10.5281/zenodo.25828898) | [Paper and sources](2026-12-31/CPLOG/README.md) |
+| FHKL | A quadratic counterexample to the sharp total L1 influence bound on the discrete cube | [10.5281/zenodo.25828894](https://doi.org/10.5281/zenodo.25828894) | [Paper and sources](2026-12-31/FHKL/README.md) |
 | FP-Q5.5 | Failure of affine log-concavity for the first nonzero Neumann eigenvalue | [10.5281/zenodo.25739729](https://doi.org/10.5281/zenodo.25739729) | [Paper and sources](2026-12-29/FP-Q5.5/README.md) |
 | GAUSS1801 | A sharp five-exponent window for Gauss's transformation of indefinite binary quadratic forms | [10.5281/zenodo.25826663](https://doi.org/10.5281/zenodo.25826663) | [Paper and sources](2026-12-31/GAUSS1801/README.md) |
+| HEATSTAB | Sharp fixed-time stability for Brownian heat content and mass concentration | [10.5281/zenodo.25828942](https://doi.org/10.5281/zenodo.25828942) | [Paper and sources](2026-12-31/HEATSTAB/README.md) |
 | J0001 | Invariant pure states of amenable Bernoulli quantum shifts: sparse sentinels, local purification, and a prime-algebra criterion | [10.5281/zenodo.25742313](https://doi.org/10.5281/zenodo.25742313) | [Paper and sources](2026-12-29/J0001/README.md) |
 | J0002 | Nonergodic consistent flows with stationary Galton–Watson law | [10.5281/zenodo.25744711](https://doi.org/10.5281/zenodo.25744711) | [Paper and sources](2026-12-29/J0002/README.md) |
 | J0003 | Amenability of compact gauge groups in the uniform topology in covering dimension two | [10.5281/zenodo.25742323](https://doi.org/10.5281/zenodo.25742323) | [Paper and sources](2026-12-29/J0003/README.md) |
@@ -501,7 +505,11 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | MULTIVDC | A local criterion for power-saving signed van der Corput witnesses on multivariate polynomial spectra | [10.5281/zenodo.25825984](https://doi.org/10.5281/zenodo.25825984) | [Paper and sources](2026-12-31/MULTIVDC/README.md) |
 | NOETHER2 | Unramified differential forms in characteristic two and sparse Brauer-symbol criteria | [10.5281/zenodo.25826692](https://doi.org/10.5281/zenodo.25826692) | [Paper and sources](2026-12-31/NOETHER2/README.md) |
 | NPFK | Small concentric holes and the Faber-Krahn problem for the normalized p-Laplacian | [10.5281/zenodo.25826667](https://doi.org/10.5281/zenodo.25826667) | [Paper and sources](2026-12-31/NPFK/README.md) |
+| PETTY2D | The exact exponent threshold for the planar direct Lp projection inequality | [10.5281/zenodo.25828910](https://doi.org/10.5281/zenodo.25828910) | [Paper and sources](2026-12-31/PETTY2D/README.md) |
 | POLYLOG | Bounded-degree rigidity and power-saving level-set estimates for finite polylogarithms | [10.5281/zenodo.25827101](https://doi.org/10.5281/zenodo.25827101) | [Paper and sources](2026-12-31/POLYLOG/README.md) |
+| QENT12 | A twelve-party lift of the first Matus family and nonpolyhedrality of the quantum entropy cone | [10.5281/zenodo.25828929](https://doi.org/10.5281/zenodo.25828929) | [Paper and sources](2026-12-31/QENT12/README.md) |
+| QSEQ | Quasilength of parameter ideals via perfectoid normalized length | [10.5281/zenodo.25828891](https://doi.org/10.5281/zenodo.25828891) | [Paper and sources](2026-12-31/QSEQ/README.md) |
 | RIEMANN1855 | Strict curvature of streamlines in Riemann's model of Nobili's rings | [10.5281/zenodo.25825955](https://doi.org/10.5281/zenodo.25825955) | [Paper and sources](2026-12-31/RIEMANN1855/README.md) |
 | RIEMANN1861 | A real-variable proof of uniqueness for Riemann's S-type ellipsoid energy | [10.5281/zenodo.25825966](https://doi.org/10.5281/zenodo.25825966) | [Paper and sources](2026-12-31/RIEMANN1861/README.md) |
+| VITERBOPROD | The Ekeland-Hofer-Zehnder volume bound for affine products of Euclidean balls | [10.5281/zenodo.25828916](https://doi.org/10.5281/zenodo.25828916) | [Paper and sources](2026-12-31/VITERBOPROD/README.md) |
 | WHREAL | The exact two-copy maximum output norm of the Werner-Holevo channel at every real order | [10.5281/zenodo.25826678](https://doi.org/10.5281/zenodo.25826678) | [Paper and sources](2026-12-31/WHREAL/README.md) |

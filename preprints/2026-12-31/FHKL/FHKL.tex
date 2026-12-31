@@ -1,0 +1,93 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,booktabs,microtype}
+\usepackage[margin=0.92in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\Inf}{I_1}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cube}[1]{\{-1,1\}^{#1}}
+\title[A quadratic counterexample for total influence]{A quadratic counterexample to the sharp total $L^1$ influence bound on the discrete cube}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology (Xuzhou, China)}
+\email{w1957474816@gmail.com}
+\date{December 31, 2026}
+\keywords{Discrete cube, total influence, Fourier degree, homogeneous Walsh polynomial}
+\subjclass[2020]{Primary 05D40; Secondary 42C10}
+\begin{document}
+\begin{abstract}
+We construct a three-valued quadratic polynomial on five signs with supremum norm one and total $L^1$ influence $25/12$. This disproves the conjecture of Ba\v{c}kurs and Bavarian, restated by Filmus, Hatami, Keller and Lifshitz, that total $L^1$ influence is at most the Fourier degree. Subtracting two copies on independent variables gives a homogeneous quadratic example with the same influence. Substituting block parities yields homogeneous degree-$d$ examples with influence $25d/24$ for every positive even $d$. The existence of a universal linear upper bound with a larger constant is not decided here.
+\end{abstract}
+\maketitle
+
+\section{The conjecture}
+Let $x^{(i)}$ be $x$ with its $i$th sign flipped. Equip the discrete cube with uniform probability and put
+\[
+  D_i f(x)=\frac{f(x)-f(x^{(i)})}{2},\qquad
+  \Inf(f)=\sum_i \E|D_i f|.
+\]
+The degree of $f$ is the maximum support size in its unique multilinear Walsh expansion. In the first version of their work, Ba\v{c}kurs and Bavarian~\cite[\S6]{BB1} proposed the following inequality, later stated explicitly by Filmus, Hatami, Keller and Lifshitz~\cite[\S\S1,4]{FHKL}:
+\begin{equation}\label{conj}
+    \Inf(f)\leq \deg f \qquad (f:\cube{n}\to[-1,1]).
+\end{equation}
+The revised Ba\v{c}kurs--Bavarian paper~\cite{BB} discusses the weaker possibility of an $O(d)$ bound in degree $d$. The general upper bound of~\cite{FHKL} is $d^2$; for homogeneous functions they prove $O(d\log d)$. Our example concerns the constant one in~\eqref{conj} and is compatible with both results.
+
+For Boolean-valued $f$ the inequality follows from Parseval: $|D_i f|=(D_i f)^2$ at every vertex, and $\sum_i\E(D_i f)^2=\sum_S |S|\widehat f(S)^2\leq \deg(f)\,\E f^2$. Thus a counterexample must use the freedom of a real-valued range. Degree one is also impossible: for $f=a_0+\sum_i a_i x_i$ the influence is $\sum_i|a_i|\le\|f\|_\infty$. Degree two is therefore the first possible degree.
+
+\section{A quadratic on a pentagon}
+\begin{theorem}\label{seed}
+Index five coordinates by $\mathbb Z/5\mathbb Z$ and write $A(x)=\sum_i x_i x_{i+1}$ and $B(x)=\sum_i x_i x_{i+2}$. The polynomial
+\[
+                  f(x)=\frac{-1-2A(x)+B(x)}6
+\]
+has $\|f\|_\infty=1$, $\deg f=2$, and $\Inf(f)=25/12$.
+\end{theorem}
+
+\begin{proof}
+The edges in $A$ and the diagonals in $B$ form two edge-disjoint five-cycles; each unordered pair of indices occurs just once. Simultaneous sign reversal leaves both sums unchanged. The minority signs thus form one of the four configurations in the table:
+\[
+\begin{array}{lrrrr}
+\toprule
+\text{Minority signs}&\text{Multiplicity}& A&B&6f\\
+\midrule
+\text{None} &2&5&5&-6\\
+\text{One} &10&1&1&-2\\
+\text{Two adjacent} &10&1&-3&-6\\
+\text{Two nonadjacent} &10&-3&1&6\\
+\bottomrule
+\end{array}
+\]
+Indeed, the sum on a given cycle is five minus twice the number of edges crossing the cut between the two signs. The table gives the range $\{-1,-1/3,1\}$. All ten quadratic coefficients are nonzero, so the degree is two.
+
+Fix $i$ and write $U=x_{i-1}+x_{i+1}$ and $V=x_{i-2}+x_{i+2}$. These are independent, each with probabilities $1/4,1/2,1/4$ at $-2,0,2$. Only terms involving $x_i$ change sign under a flip, giving
+\[
+             D_i f(x)=\tfrac16 x_i(-2U+V).
+\]
+When $U=0$, the conditional mean absolute value of $-2U+V$ is $\E|V|=1$. When $U=\pm2$ it is $4$, since $|V|\leq2$ and $\E V=0$. Hence $\E|D_i f|=(1/2+2)/6=5/12$. There are five such coordinates.
+\end{proof}
+
+\section{Homogeneous examples in arbitrarily large degree}
+\begin{corollary}
+For each $m\ge1$ there is a homogeneous function $H_m:\cube{10m}\to[-1,1]$ of degree $2m$ with $\Inf(H_m)=25m/12$. In particular, a uniform inequality $\Inf(h)\le \deg(h)+K$ cannot hold, even for homogeneous $h$.
+\end{corollary}
+\begin{proof}
+On disjoint five-coordinate blocks take $H(x,y)=(f(x)-f(y))/2$. Its range lies in $[-1,1]$, both endpoints are attained, and its constant term cancels. Its nonzero Walsh coefficients all have support size two, the two sets of supports lying in disjoint blocks. Each of its ten coordinate influences is half that of a coordinate of $f$, namely $5/24$.
+
+Replace each of the ten signs of $H$ by the product of $m$ fresh signs on its own block. The block products are independent uniform signs, and flipping any one input flips exactly the product on its block. Thus each of the $10m$ coordinates still has influence $5/24$. Distinct quadratic Walsh supports lift to distinct supports of size $2m$ without cancellation. Finally, $\Inf(H_m)-2m=m/12$.
+\end{proof}
+
+For odd degrees there is a direct variant of the five-coordinate construction. Substitute block products of lengths $m+1,m,m,m,m$ into $f$, for $m\ge1$. Every pair of blocks occurs with a nonzero coefficient. The degree is therefore $2m+1$, while the influence is $5(5m+1)/12$. Its excess over the degree is $(m-7)/12$, strictly positive for every odd degree at least $17$. These unequal-block examples are not homogeneous.
+
+\paragraph{Scope.} The examples impose $C\ge25/24$ in any estimate $\Inf(f)\le C\deg(f)$ but do not determine the optimal constant or exclude its finiteness. A different quantity is $\max_x\sum_i |D_i f(x)|$. Murakami~\cite[Theorem~1.10 and \S11]{M} determined the asymptotic size of the homogeneous pointwise constant and explicitly distinguished it from averaged influence. A large derivative at one vertex alone does not contradict~\eqref{conj}.
+
+\paragraph{AI involvement and verification.} The construction and its mathematical development involved AI assistance, including a finite search for the five-cycle coefficients and the extension to homogeneous functions. OpenAI tools were used to reconstruct the proof from the original research notes, check the source formulations, and draft this text. A separate exact-arithmetic computation from the five-cycle formula enumerated both cubes and recovered their full Walsh spectra and coordinate influences; the supplied script reproduces that check. The proof above does not rely on the search or the script. No proof-assistant formalization or external peer review is claimed.
+
+\begin{thebibliography}{9}
+\bibitem{BB1} A. Ba\v{c}kurs and M. Bavarian, \emph{On the sum of $L^1$ influences}, first preprint version (19 February 2013), \href{https://arxiv.org/pdf/1302.4625v1}{arXiv:1302.4625v1}.
+\bibitem{BB} A. Ba\v{c}kurs and M. Bavarian, \emph{On the sum of $L^1$ influences}, 29th Conference on Computational Complexity, IEEE, 2014, 132--143. \href{https://doi.org/10.1109/CCC.2014.21}{doi:10.1109/CCC.2014.21}.
+\bibitem{FHKL} Y. Filmus, H. Hatami, N. Keller and N. Lifshitz, \emph{On the sum of the $L_1$ influences of bounded functions}, Israel J. Math. \textbf{214} (2016), 167--192. \href{https://doi.org/10.1007/s11856-016-1355-0}{doi:10.1007/s11856-016-1355-0}.
+\bibitem{M} T. Murakami, \emph{Exact asymptotics of Markov constants for homogeneous polynomials on real normed spaces}, \href{https://hexagonmath.org/2612.01017v2}{Hexagon:2612.01017v2} (2026).
+\end{thebibliography}
+\end{document}
+
