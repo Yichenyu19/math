@@ -4,11 +4,12 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**632 preprints / 632 篇预印本** · **626 Zenodo DOI links / 626 条 Zenodo DOI 链接** (2027-01-01).
+**636 preprints / 636 篇预印本** · **626 Zenodo DOI links / 626 条 Zenodo DOI 链接** (2027-01-01).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
 | ABREUAFFINE | Counterexamples to the Li–Jia conjecture and complete affine maximal type graphs | [10.5281/zenodo.25832439](https://doi.org/10.5281/zenodo.25832439) | [Paper and sources](2026-12-31/ABREUAFFINE/README.md) |
+| AHRENS1929 | Ahrens's quarter-turn queens conjecture and the exponential order of the symmetric count | — | [Paper and sources](2027-01-01/AHRENS1929/README.md) |
 | AMCRA-P2 | An l1 dichotomy for projective Banach lattices | [10.5281/zenodo.25778116](https://doi.org/10.5281/zenodo.25778116) | [Paper and sources](2026-12-29/AMCRA-P2/README.md) |
 | ARITHLIB | A multiplicity-weighted likely intersection bound for arithmetic tori | [10.5281/zenodo.25829901](https://doi.org/10.5281/zenodo.25829901) | [Paper and sources](2026-12-31/ARITHLIB/README.md) |
 | BAREKETSTRONG | The reverse Faber–Krahn inequality at uniform strong Robin coupling on convex domains | [10.5281/zenodo.25859329](https://doi.org/10.5281/zenodo.25859329) | [Paper and sources](2027-01-01/BAREKETSTRONG/README.md) |
@@ -37,6 +38,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | GHGTDETECT | Uniform finite-power tests for the generalized Hodge and Tate conjectures | [10.5281/zenodo.25859124](https://doi.org/10.5281/zenodo.25859124) | [Paper and sources](2027-01-01/GHGTDETECT/README.md) |
 | GOELQ75 | Genus-independent existential quantifier bounds for prime-field polynomials on curves | [10.5281/zenodo.25832459](https://doi.org/10.5281/zenodo.25832459) | [Paper and sources](2026-12-31/GOELQ75/README.md) |
 | GTKATO | Harmonic charts and weighted Ricci lower bounds for metrics with absolute Kato curvature measures | [10.5281/zenodo.25857891](https://doi.org/10.5281/zenodo.25857891) | [Paper and sources](2027-01-01/GTKATO/README.md) |
+| HALFFSIG | The equality case of the non-Gorenstein F-signature bound | — | [Paper and sources](2027-01-01/HALFFSIG/README.md) |
 | HEATSTAB | Sharp fixed-time stability for Brownian heat content and mass concentration | [10.5281/zenodo.25828942](https://doi.org/10.5281/zenodo.25828942) | [Paper and sources](2026-12-31/HEATSTAB/README.md) |
 | HILALICOFORMAL | A signed Euler polynomial and the Hilali inequality for coformal elliptic spaces | [10.5281/zenodo.25858910](https://doi.org/10.5281/zenodo.25858910) | [Paper and sources](2027-01-01/HILALICOFORMAL/README.md) |
 | HUNEKEPRIME | Prime ideals realizing prescribed symbolic containments, with applications to Huneke's question and uniform resurgence | [10.5281/zenodo.25859385](https://doi.org/10.5281/zenodo.25859385) | [Paper and sources](2026-12-31/HUNEKEPRIME/README.md) |
@@ -626,6 +628,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | SIMPLEXMOM | Sharp moments of random simplices under a second-moment constraint: the Eisenberg-Sullivan conjecture and a planar transition | [10.5281/zenodo.25830876](https://doi.org/10.5281/zenodo.25830876) | [Paper and sources](2026-12-31/SIMPLEXMOM/README.md) |
 | SOLAMORALES | Counterexamples to the one-dimensional classification and periodic unimodality conjectures for the fractional Laplacian | — | [Paper and sources](2027-01-01/SOLAMORALES/README.md) |
 | SPECTRALPMT | The sharp strong-spectral positive mass threshold with arbitrary ends and a rough compact core | [10.5281/zenodo.25857884](https://doi.org/10.5281/zenodo.25857884) | [Paper and sources](2027-01-01/SPECTRALPMT/README.md) |
+| SYLOWCLOSURE | Normal covers of low degree and homological rigidity of prime-to-p Sylow closures | — | [Paper and sources](2027-01-01/SYLOWCLOSURE/README.md) |
 | TALAGRAND | Two sums suffice for solid-set convexification in Gaussian and product log-concave spaces | [10.5281/zenodo.25836911](https://doi.org/10.5281/zenodo.25836911) | [Paper and sources](2026-12-31/TALAGRAND/README.md) |
 | TOPCOHOM | Annihilators of highest local cohomology in domains | [10.5281/zenodo.25858833](https://doi.org/10.5281/zenodo.25858833) | [Paper and sources](2027-01-01/TOPCOHOM/README.md) |
 | TZEINERTIA | Weighted inertia, Shannon capacity and Lovász theta: separations in both directions | [10.5281/zenodo.25858883](https://doi.org/10.5281/zenodo.25858883) | [Paper and sources](2027-01-01/TZEINERTIA/README.md) |
@@ -636,6 +639,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | VITERBOPROD | The Ekeland-Hofer-Zehnder volume bound for affine products of Euclidean balls | [10.5281/zenodo.25829951](https://doi.org/10.5281/zenodo.25829951) | [Paper and sources](2026-12-31/VITERBOPROD/README.md) |
 | WEIGHTEDBP | The weighted Busemann–Petty problem for powers and radial densities | [10.5281/zenodo.25858895](https://doi.org/10.5281/zenodo.25858895) | [Paper and sources](2027-01-01/WEIGHTEDBP/README.md) |
 | WEIGHTEDBUBBLES | Weighted multi-bubbles and curvature comparison for Euclidean surface tensions | [10.5281/zenodo.25832448](https://doi.org/10.5281/zenodo.25832448) | [Paper and sources](2026-12-31/WEIGHTEDBUBBLES/README.md) |
+| WEIGHTEDEKR | The exact phase transition for weighted intersecting families of subspaces | — | [Paper and sources](2027-01-01/WEIGHTEDEKR/README.md) |
 | WEIGHTEDTOMOGRAPHY | Logarithmically many projections for weighted sparse measures, transport stability, and the exact three-atom problem | [10.5281/zenodo.25859136](https://doi.org/10.5281/zenodo.25859136) | [Paper and sources](2027-01-01/WEIGHTEDTOMOGRAPHY/README.md) |
 | WHREAL | The exact two-copy maximum output norm of the Werner-Holevo channel at every real order | [10.5281/zenodo.25826678](https://doi.org/10.5281/zenodo.25826678) | [Paper and sources](2026-12-31/WHREAL/README.md) |
 | WIENERCHAOS | Sharp moments on Wiener chaos for large real exponents and neighborhoods of even integers | [10.5281/zenodo.25837941](https://doi.org/10.5281/zenodo.25837941) | [Paper and sources](2026-12-31/WIENERCHAOS/README.md) |

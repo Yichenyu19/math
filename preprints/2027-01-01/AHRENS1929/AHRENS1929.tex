@@ -1,0 +1,342 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref,booktabs}
+\addtolength{\textheight}{.3in}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\title[Quarter-turn symmetric queens]{Ahrens's quarter-turn queens conjecture and the exponential order of the symmetric count}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{05D40, 05C70, 05C65, 11P99}
+\keywords{Queens problem, quarter-turn symmetry, rainbow matching, integer pairing, hypergraph matching}
+\begin{document}
+\begin{abstract}
+We prove the existence of a nonattacking $n$-queens configuration invariant under rotation by $90^\circ$ for every admissible $n$, namely $n\equiv0,1\pmod4$ except $8$ and $9$. The odd-board branch is an application of Huff's 1973 theorem on pairings of consecutive integers. The even-board branch follows from an explicit six-family arithmetic construction with a bounded append block, together with a complete set of finite positive certificates. This settles the existence conjecture attributed to Ahrens in 1929. We also prove that the number $a(n)$ of quarter-turn invariant configurations satisfies $\log a(4k)=k\log k+O(k)$ and $\log a(4k+1)=k\log k+O(k)$. For this, we adapt the reflecting-queens weight function of Dai--Kelly, reserve-color augmentation, and a counting theorem for near-perfect hypergraph matchings, using exact degree regularization and a bounded-loss projection. The finer exponential constant in the count is not determined.
+\end{abstract}
+\maketitle
+
+\section{Introduction}
+A nonattacking $n$-queens configuration consists of $n$ squares of the ordinary $n\times n$ chessboard, with no two in a common row, column, or diagonal. We consider configurations invariant under rotation by $90^\circ$, denoted $C_4$-symmetric, and count them on the labeled board. This symmetry problem is distinct from the ordinary $n$-queens existence theorem, from half-turn symmetry, and from toroidal queens.
+
+In his 1929 commentary on Gauss's letters, Ahrens \cite[pp. 28--29]{Ahrens}, referring to his 1921 book, asked whether quarter-turn symmetric configurations exist for every $n\equiv0,1\pmod4$ apart from $8$ and $9$. The question has recently been restated in \cite[Question 1, Section 18]{FOQ}, together with an asymptotic counting problem (Question 2). Toroidal constructions of quarter-turn symmetric configurations \cite{Klove} cannot cover even boards. Finite enumerations and the classical divisibility property of the count (see Ahrens \cite{Ahrens10}) do not by themselves imply existence for all admissible sizes.
+
+\begin{theorem}\label{existence}
+A quarter-turn invariant nonattacking $n$-queens configuration exists if and only if $n\equiv0,1\pmod4$ and $n\notin\{8,9\}$, for positive integers $n$.
+\end{theorem}
+
+The odd-board part follows from Huff's theorem \cite{Huff}; the new construction is for even boards. Let $a(n)$ be the number of these configurations.
+
+\begin{theorem}\label{count}
+As $k\to\infty$, for $c=0,1$,
+\[
+ \boxed{\quad\log a(4k+c)=k\log k+O(k).\quad}
+\]
+Equivalently, absolute constants $C_1,C_2>0$ satisfy
+\[
+ (C_1 k)^k\leq a(4k+c)\leq(C_2 k)^k
+\]
+for both values of $c$ and all sufficiently large $k$. The same order holds for $a(4k+c)/2^k$.
+\end{theorem}
+
+Theorem~\ref{count} gives an exponential-order estimate and in particular determines the coefficient of $n\log n$ to be $1/4$. It does not determine the constant in an expression of the form $\log a(4k+c)=k\log k-\gamma_c k+o(k)$, or the existence of such a constant. Our counting argument uses the weighting of Dai--Kelly \cite[Lemma 3.2]{DK} for the reflecting queens problem, the reserve-color augmentation and counting ideas of Glock--Munh\'a Correia--Sudakov \cite[Sections 3 and 5]{GMS}, and the near-perfect matching counting theorem of Glock et al.\ \cite[Theorem 3.5]{GJKKL}. We distinguish those results from the arithmetic construction and the regularization/projection argument below.
+
+\section{Exact pairing reduction}
+\begin{lemma}\label{pair}
+For $k\geq1$, the quarter-turn symmetric configurations on the $4k$ board correspond to partitions of $[2k]$ into pairs $(a_i,b_i)$ with $a_i<b_i$, such that the $2k$ positive labels
+\[
+ b_i-a_i,\qquad a_i+b_i-1\quad(1\leq i\leq k)
+\]
+are all distinct, together with an independent choice of one of two orientations for each pair. On the $4k+1$ board, replace $a_i+b_i-1$ by $a_i+b_i$.
+\end{lemma}
+\begin{proof}
+Center the board at the origin. For an even board the coordinate magnitudes are $a-1/2$, $a\in[2k]$. Every quarter-turn orbit has four elements, and can be represented by a point $(x,y)$ in the positive quadrant, with its orbit
+\[
+ (x,y),\ (-y,x),\ (-x,-y),\ (y,-x).
+\]
+The magnitudes $x,y$ cannot be equal, for then rows or columns repeat. Write the unordered pair of their indices as $\{a,b\}$ with $a<b$. The orbit uses exactly the four rows and columns with magnitudes $a-1/2,b-1/2$. Distinct orbits must use disjoint magnitudes and hence the $k$ pairs partition $[2k]$. The sums and differences of the coordinates in either diagonal direction of the four-point orbit form the set
+\[
+ \{\pm(b-a),\ \pm(a+b-1)\}.
+\]
+These four values are distinct. Thus all diagonal collisions, in each direction, are avoided precisely by distinctness of the indicated positive labels. Reversing the positive-quadrant coordinates preserves these two diagonal sets and the row/column sets, and gives a different orbit. These are exactly the two choices of orientation.
+
+For odd boards the center square is the only orbit of size one, so it is forced when there are $4k+1$ queens. No other queen may lie on an axis (or a diagonal through the center). The remaining coordinate magnitudes are now the integers $1,\ldots,2k$. Repeating the same calculation gives the unshifted sum condition.
+\end{proof}
+
+For board sizes not congruent to $0,1\pmod4$, the orbit-size condition already proves impossibility: every orbit has size four except for the center when $n$ is odd. At $n=1$ the sole square works, and for $k=1$ the only pair $(1,2)$ meets both label conditions. For $k=2$, the pairings of $[4]$ are
+\[
+ \{(1,2),(3,4)\},\quad \{(1,3),(2,4)\},\quad
+ \{(1,4),(2,3)\}.
+\]
+The first two repeat a difference, and the third repeats a sum, in either convention. Thus $8$ and $9$ are impossible.
+
+For the remaining odd sizes, Huff \cite{Huff} established that for every integer $k\geq3$ one can partition $[2k]$ into ordered pairs $(a,b)$ with $a<b$ for which all the sums $b+a$ and differences $b-a$ are distinct. This answers the pairing question of Shen and Shen, as noted also in \cite[Section 1.1]{DK}; it is exactly the odd-board condition. Hence Theorem~\ref{existence} reduces to the even case.
+
+\section{A six-family even-board construction}
+Let $t\equiv2\pmod4$, $t\geq2$. For each $i=0,\ldots,t-1$, take the following six pairs:
+\[
+\begin{array}{c|cc}
+ &a&b\\\hline
+ A&i+1&9t+3i+1\\
+ B&t+3i+1&6t-i\\
+ C&t+3i+2&5t-i\\
+ D&t+3i+3&8t+i+1\\
+ E&6t+i+1&12t-3i\\
+ F&7t+i+1&12t-3i-1
+\end{array}
+\]
+All satisfy $a<b$, as is also clear from the positive differences below. These $6t$ pairs partition $[12t]$. Indeed, the first entries of $A$ fill $[1,t]$, those of $B,C,D$ fill $[t+1,4t]$ in three residue classes modulo three. The second entries of $C,B$ fill $[4t+1,5t]$ and $[5t+1,6t]$. The first entries of $E,F$ fill $[6t+1,7t]$ and $[7t+1,8t]$, and the second entries of $D$ fill $[8t+1,9t]$. The second entries of $A,E,F$ fill $[9t+1,12t]$ in three residue classes modulo three.
+
+Writing $[u,v]_h$ for the arithmetic progression from $u$ to $v$ with step $h$, direct addition and subtraction give the following table:
+\[
+\begin{array}{c|cc}
+ &b-a&a+b-1\\\hline
+ A &[9t,11t-2]_2 &[9t+1,13t-3]_4\\
+ B &[t+3,5t-1]_4 &[7t,9t-2]_2\\
+ C &[2,4t-2]_4 &[6t+1,8t-1]_2\\
+ D &[5t,7t-2]_2 &[9t+3,13t-1]_4\\
+ E &[2t+3,6t-1]_4 &[16t+2,18t]_2\\
+ F &[t+2,5t-2]_4 &[17t+1,19t-1]_2
+\end{array}
+\]
+To see that all twelve progressions are disjoint, separate even and odd labels. The even progressions from the differences of $C$ and $F$ have respective residues $2,0$ modulo four and end at or below $5t-2$. The remaining even progressions are in the four disjoint intervals
+\[
+ [5t,7t-2],\quad[7t,9t-2],\quad[9t,11t-2],\quad
+ [16t+2,18t].
+\]
+The odd progressions from the differences of $B$ and $E$ have residues $1,3$ modulo four and end no later than $6t-1$. The shifted sums of $C$ fill an odd progression in $[6t+1,8t-1]$. The shifted sums of $A,D$ have residues $3,1$ modulo four and are confined above $8t-1$ and at or below $13t-1$. The last odd progression, the shifted sums of $F$, starts at $17t+1$. This proves disjointness in every case.
+
+The construction gives pairings for $k=6t$ with $t\equiv2\pmod4$, and it leaves useful unused small labels:
+\begin{enumerate}
+\item Every label is at most $19t-1$.
+\item Every label smaller than $t+2$ is congruent to $2$ modulo four (it must be a difference from family $C$).
+\end{enumerate}
+We next use these properties to cover all residues.
+
+\section{Bounded append blocks and the finite witnesses}
+The supplementary certificate file \texttt{append\_certificates\_r5-28.txt} provides for each $r\in[5,28]\cap\Z$ a partition of $[2r]$ into pairs $(a,b)$ with $a<b$, satisfying:
+\begin{itemize}
+\item the $r$ differences $b-a$ are distinct and none is congruent to $2$ modulo four;
+\item the $r$ shifted sums $a+b-1$ are distinct.
+\end{itemize}
+The sums need not avoid the differences inside this small block. For example for $r=5$, take
+\[
+ (1,5),(2,10),(3,6),(4,9),(7,8).
+\]
+Their differences are $4,8,3,5,1$ and their shifted sums are $5,11,8,12,14$.
+
+Given $k\geq352$, choose the unique $r\in[5,28]\cap\Z$ with
+$r\equiv k-12\pmod{24}$, and put $t=(k-r)/6$. Then $t\equiv2\pmod4$ and $t\geq54$. Use the $6t$ template pairs on $[12t]$ and the translated append pairs $(12t+a,12t+b)$ for the given $r$. This partitions $[2k]$. Each append difference is unchanged, at most $2r-1\leq55$, and hence smaller than $t+2$. It avoids all small template labels because it is not congruent to $2$ modulo four. Each append shifted sum has increased by $24t$, so is at least $24t+2$, larger than every template label and every append difference. Distinctness among append differences and among append sums is part of the certificate. Hence all labels in this pairing are distinct.
+
+It remains to check $3\leq k\leq351$. The seven supplementary text files named
+\[
+\begin{gathered}
+ \texttt{certificates\_k3-150.txt},\
+ \texttt{certificates\_k151-195.txt},\\
+ \texttt{certificates\_k196-230.txt},\
+ \texttt{certificates\_k231-270.txt},\\
+ \texttt{certificates\_k271-305.txt},\
+ \texttt{certificates\_k306-335.txt},\\
+ \texttt{certificates\_k336-351.txt}
+\end{gathered}
+\]
+contain one concrete pairing certificate for every such $k$. In all eight files, a line of the form $k:b_1,\ldots,b_k$ represents the pairs $(a_i,b_i)$, where $a_i$ is the least element of $[2k]$ not used in an earlier pair. Thus the finite witnesses are explicit integer data, not outcomes asserted from a search's completeness. The accompanying independent \texttt{verify.py} checks the range and uniqueness of record indices, decodes each certificate, checks the partition and both label sets, and for the 349 finite full-board cases checks the actual rows, columns, quarter-turn invariance, and both diagonal directions directly in doubled centered coordinates. It also checks the 24 append certificates. All 373 witnesses pass these checks. The verifier uses only Python's standard library and performs no search. The infinite argument of Section 3 and the append argument are purely arithmetic.
+
+The finite checks together with $k=1,2$, the infinite construction, and the odd case proved from Huff's theorem finish Theorem~\ref{existence}.
+
+\section{Counting: a weighted cross-pair graph}
+We now prove Theorem~\ref{count}. Let $q=1$ for the $4k$ board and $q=0$ for the $4k+1$ board. Use a complete bipartite graph with sides $A,B$, each indexed by $[k]$, and assign to edge $(i,j)$ the two colors
+\begin{equation}\label{colors}
+ d=k+j-i,\qquad s=k+i+j-q.
+\end{equation}
+This represents the pair $(i,k+j)$, a special type of pairing in Lemma~\ref{pair}. We call a matching rainbow if no color occurs twice in its edges. The two colors in any edge are distinct, with $d<s$. A perfect rainbow matching therefore produces a quarter-turn symmetric configuration, injectively if one fixes an orientation for every pair.
+
+The coloring is $2$-bounded: each color occurs in at most two edges at any fixed vertex, and any unordered pair of colors determines at most one edge, by solving \eqref{colors} with the smaller label as $d$. The number of possible colors is $O(k)$, and every color occurs in $O(k)$ edges.
+
+We use the $3$-by-$3$ block weighting of Dai--Kelly \cite[Lemma 3.2]{DK}. In normalized coordinates $x=i/(k+1)$, $y=j/(k+1)$, divide each axis into thirds and use weights given by the matrix
+\[
+ \frac1{48}
+ \begin{pmatrix}
+ 43&34&43\\
+ 41&38&41\\
+ 36&48&36
+ \end{pmatrix}.
+\]
+Assign boundary points to the middle third. The row and column weight sums are $5k/6+O(1)$ since each matrix row and column sums to $5/2$ before multiplication by the grid third-size. All weights lie in $[17/24,1]$.
+
+Here is a direct check of the needed color bound, including the shifted convention. Denote the step function on the unit square by $w(x,y)$. For a real label $z$ in normalized coordinates, the total continuous length-weight of both lines, measured in the first coordinate, is
+\[
+ L(z)=\int_{\{x:0\le x,x+z\le1\}} w(x,x+z)\,dx
+      +\int_{\{x:0\le x,z-x\le1\}} w(x,z-x)\,dx .
+\]
+This continuous piecewise linear function has breakpoints only at the multiples of $1/3$ between $-1$ and $2$, because the line intersections with the nine rectangles have endpoints affine in $z$. Direct evaluation at those breakpoints gives
+\[
+\begin{array}{c|rrrrrrrrrr}
+ 3z&-3&-2&-1&0&1&2&3&4&5&6\\\hline
+ 144L(z)&0&36&89&117&118&118&117&89&36&0 .
+\end{array}
+\]
+For example, at $z=1/3$ the line $y=x+1/3$ traverses the top-middle and middle-right blocks for lengths $1/3$ each, and the line $x+y=1/3$ traverses the top-left block for length $1/3$, giving $(34+41+43)/144$. Each of the remaining entries follows by the same rectangle intersection formula. Thus $L(z)\leq59/72$.
+
+For a given label $\lambda$ in \eqref{colors}, set $z=(\lambda-k)/(k+1)$. The difference line is $y-x=z$ and the shifted sum line is $y+x=z+q/(k+1)$. The length of the intersection of the latter line with each fixed rectangle changes by $O(1/k)$ under this shift, since both endpoints are maxima/minima of affine functions with slopes bounded by one. On each rectangle the discrete line weight differs from $(k+1)$ times the corresponding integral by $O(1)$ (the first coordinate ranges over an interval of consecutive grid points). Hence each color class has total weight at most $59k/72+O(1)$ uniformly for both $q$. This is the unshifted weight estimate of \cite{DK}, with a bounded adjustment for the even shift.
+
+Sample edges independently with these probabilities. Chernoff and Hoeffding bounds, and a union bound over vertices and colors, give a graph $G$ with
+\[
+ d_G(v)=(5/6+o(1))k\quad\text{uniformly},\qquad
+ d_G(\lambda)\leq(59/72+o(1))k.
+\]
+Furthermore, for every fixed $\sigma>0$ we can simultaneously require
+\begin{equation}\label{densecut}
+ e_G(S,T)\geq (17/48)|S||T|
+       \qquad(|S|,|T|\geq\sigma k).
+\end{equation}
+Indeed each such cut has $\Omega_\sigma(k^2)$ edges before sampling, each edge probability at least $17/24$; its failure probability is $\exp(-\Omega_\sigma(k^2))$. A union bound over at most $4^k$ cuts suffices.
+
+\section{Reserve colors and bounded-loss completion}
+Split the colors independently into six pools labeled $0,1,\ldots,5$, with probabilities $\rho_0=1-\theta$ and $\rho_i=\theta/5$ for $i\geq1$. Fix a sufficiently small constant $\theta>0$, for example $1/500$, so that
+\[
+ d_*=(5/6)\rho_0^2>59/72 .
+\]
+Let $G_i$ consist of the edges of $G$ for which both colors have label $i$. These subgraphs use disjoint color pools. The incident-edge indicators for any fixed vertex and $G_i$ have dependency graph of maximum degree two: each edge has two colors and each can occur in at most one other edge incident with that vertex. Partition into three independent vertex classes of this dependency graph and apply Hoeffding to obtain
+\[
+ d_{G_i}(v)=(5\rho_i^2/6+o(1))k
+\]
+uniformly over all $v,i$ with high probability. Every color degree of $G_0$ is at most $(59/72+o(1))k$.
+
+We also require cut concentration in the color split. Below is a bounded-color adaptation of \cite[Lemma 3.4]{GMS}. For a cut $S',T'$ of sizes $a,b$, let $Z(S',T')$ count unordered distinct pairs of edges in the cut sharing a color. Remove at most $Z(S',T')$ edges to obtain pairwise color-disjoint edges; their membership indicators in $G_i$ are independent Bernoulli variables with mean $\rho_i^2$. Hoeffding and a union bound over the at most $k^{a+b}$ sets of each size give simultaneously for all cuts and all six pools, with probability $1-o(1)$,
+\[
+ |e_{G_i}(S',T')-\rho_i^2e_G(S',T')|
+ \leq Z(S',T')+2\sqrt{(a+b)ab\log k}.
+\]
+For a general cut $S,T$, partition its two sides randomly into $r=\lceil k^{3/5}\rceil$ groups each. There are $O(k^3)$ pairs of distinct edges sharing a color in the full graph, of which at most $O(k^2)$ share a vertex by $2$-boundedness. A nonincident pair lands in the same block with probability $r^{-2}$, and an incident pair with probability $r^{-1}$. The expected sum of $Z$ over blocks is therefore $O(k^3/r^2+k^2/r)=O(k^{9/5})$. Some partition attains that bound. Summing the simultaneous estimates over this partition, the square-root errors have total at most
+\[
+ 2\sqrt{\log k}\left(|T|\sqrt{r|S|}+|S|\sqrt{r|T|}\right)
+ =O(k^{9/5}\sqrt{\log k})
+\]
+by Cauchy--Schwarz. Thus, uniformly over all cuts,
+\[
+ e_{G_i}(S,T)=\rho_i^2e_G(S,T)+o(k^2).
+\]
+In particular, choose $h>0$ small enough that every reserve $G_i$, $i\geq1$, has minimum degree at least $hk$. Choose $\sigma=h/4<1/4$ at the start of \eqref{densecut}. There is an absolute $c_*>0$ such that every $G_i$, including $G_0$, satisfies
+\begin{equation}\label{splitdense}
+ e_{G_i}(S,T)\geq c_*|S||T|
+       \qquad(|S|,|T|\geq\sigma k).
+\end{equation}
+Fix a color split with all these properties.
+
+\begin{lemma}\label{completion}
+There is an absolute constant $\delta_0>0$ such that any rainbow matching $M_0\subset G_0$ of size $k-t$, where $0\leq t\leq\delta_0 k$, can be completed to a rainbow perfect matching using at most $t$ augmentations, each deleting at most four matching edges. Consequently the final matching contains all but at most $4t$ edges of $M_0$.
+\end{lemma}
+\begin{proof}
+As in the five-reserve augmentation mechanism of \cite[Section 3]{GMS}, take the current rainbow matching $M$ after at most $t$ augmentations. At most $5t$ of its edges are from reserves. Remove from every reserve all edges containing a color already used by $M$; at most $10t$ colors are forbidden there. By $2$-boundedness this deletes at most $20t$ edges incident with any vertex. For sufficiently small $\delta_0$, the remaining reserve graphs have minimum degree at least $hk/2$ and an edge between any sets of sizes at least $\sigma k$ on the two sides, by \eqref{splitdense}. For the latter statement choose $20\delta_0<c_*\sigma/2$.
+
+Fix an unmatched $a\in A$ and $b\in B$. Use reserve $G_1$ to find all matched neighbors of $a$, at least $hk/2-t\geq\sigma k$, and let $A_2$ be their matching partners. The remaining $G_3$-neighborhood of $A_2$ misses fewer than $\sigma k$ vertices of $B$ by the cut property. Discard unmatched vertices from this neighborhood and let $A_4$ be the matching partners of the resulting set. Then $|A_4|\geq(1-\sigma-\delta_0)k$. Starting at $b$, use $G_2$ and then $G_4$ symmetrically to obtain a set $B_4$ of the same lower size bound. A remaining $G_5$ edge connects $A_4$ and $B_4$. Following the partner edges back gives an alternating walk between $a$ and $b$ with five new reserve edges (one from each color pool) and four matching edges.
+
+Every new edge has colors disjoint from those already used and from the other new edges. If a vertex repeats on the walk, remove the intervening closed segment; its length is even by bipartiteness, so alternation is preserved. Repeating gives a simple augmenting path with at most five new edges and four deletions and no color conflict. This increases size by one. Iterate until perfect.
+\end{proof}
+
+For a fixed deficit $t\leq\delta_0 k$, deterministically complete each $M_0$ (choose the first path in a fixed ordering). Given its final perfect matching, at most
+\begin{equation}\label{preimage}
+ 2^k(4t+1)k^{8t}
+\end{equation}
+sources of that deficit can map to it: choose the subset of the final edges present in the source and at most $4t$ additional edges from the universal $k^2$ edges. If $t=0$ the displayed bound also suffices.
+
+\section{Exact degree regularization}
+We now use a counting theorem for almost-perfect hypergraph matchings and project its outputs back to the cross-pair graph. A key point is that no dummy edges will touch row or column vertices.
+
+Choose a small fixed $\xi>0$ such that $D=\lfloor(d_*-\xi)k\rfloor$ still exceeds every color degree of $G_0$ for large $k$; also $D\geq\sigma k$. There is a $D$-regular spanning bipartite subgraph $F\subset G_0$. To verify this, the integral bipartite flow criterion asks for
+\[
+ e_{G_0}(S,T)\geq D(|S|+|T|-k)
+ \quad(S\subset A,\ T\subset B).
+\]
+If $r=|S|+|T|-k\leq0$ the condition is trivial. If $|S|\leq D$, use
+\[
+ e_{G_0}(S,T)\geq d_{\min}|S|-(k-|T|)|S|\geq Dr
+\]
+since $d_{\min}\geq D$; similarly for $|T|\leq D$. In the other cases the two sets have linear size, so \eqref{splitdense} gives $e_{G_0}(S,T)\geq c' k^2$ with a fixed $c'>0$. If $r\leq\zeta k$ for sufficiently small fixed $\zeta>0$, this proves the criterion. For $r\geq\zeta k$, use the uniform degrees:
+\[
+ e_{G_0}(S,T)\geq d_{\min}|S|-d_{\max}(k-|T|)
+              =d_*kr-o(k^2)\geq Dr.
+\]
+This proves existence of $F$ by max-flow min-cut.
+
+Form a $4$-uniform hypergraph $\mathcal H$ with vertices $A,B$ and the integer colors, one hyperedge for each edge of $F$ together with its two colors. Its pair-codegrees are at most two; all rows and columns have degree exactly $D$ and all color degrees are at most $D$. Write $n_0=|V(\mathcal H)|=O(k)$.
+
+By Bertrand's postulate, take a prime $\ell\in[\max(D,5),2\max(D,5)]$, and set $L=4\ell$. Make $L$ disjoint copies of $\mathcal H$, labeled by $j\in\{0,1,2,3\}$ and $b\in\F_\ell$. For every original color vertex $v$, let $r_v=D-\deg_\mathcal H(v)\leq D$. Choose any $r_v$ distinct elements $a\in\F_\ell$; for each chosen $a$ and every $b\in\F_\ell$ add the dummy edge
+\[
+ \{v_{0,b},\,v_{1,b+a},\,v_{2,b+2a},\,v_{3,b+3a}\}.
+\]
+For a fixed $a$ these edges form a perfect matching of the copies of $v$. Each pair of vertices in distinct $j$-parts can occur in at most one dummy edge: two coordinates determine $a,b$ uniquely since $\ell>3$. Pair-codegrees for dummy edges are thus at most one, and no pair is counted in both the original and dummy contributions, since dummy edges use copies of just one color. No dummy edge contains a row or column vertex.
+
+The resulting hypergraph $\mathcal H^+$ has $N=Ln_0=O(k^2)$ vertices, is exactly $D$-regular and $4$-uniform, and has pair-codegrees at most two. Here $D=\Theta(k)$. These facts also cover zero-degree color vertices, if any were included.
+
+\section{Counting and projection}
+We invoke Glock--Joos--Kim--K\"uhn--Lichev \cite[Theorem 3.5]{GJKKL} with the empty conflict system. In the special case needed here, for a fixed sufficiently small $\varepsilon>0$, a $4$-uniform exactly $D$-regular hypergraph on $N\leq\exp(D^{\varepsilon^3})$ vertices with pair-codegrees at most $D^{1-\varepsilon}$ has at least
+\[
+ \left(\frac{(1-D^{-\varepsilon^4})D}{e^3}\right)^m,\qquad
+ m=\left\lfloor(1-D^{-\varepsilon^3})N/4\right\rfloor ,
+\]
+matchings of size $m$ (with integer rounding understood). For $\mathcal H^+$ every hypothesis holds for all sufficiently large $k$: $D=\Theta(k)$, $N=O(k^2)$, regularity is exact, and pair-codegrees are bounded. Hence if $\mathcal Z$ is the set of such matchings in $\mathcal H^+$,
+\begin{equation}\label{lower}
+ |\mathcal Z|\geq D^m\exp(-O(N)).
+\end{equation}
+
+For a matching in $\mathcal Z$, restrict to the original edges in each copy to obtain a list of rainbow partial matchings $M_i$, $i\in[L]$, of $F$. Put $t_i=k-|M_i|$. Each missing row or column is uncovered by the whole augmented matching, because no dummy edge touches it. Since exactly $4m$ vertices are covered, with $\mu=D^{-\varepsilon^3}$ we have
+\begin{equation}\label{deficit}
+ \sum_{i=1}^L t_i\leq(\mu N+4)/2=:T .
+\end{equation}
+Let $P_k$ denote the number of perfect rainbow matchings in the full cross-pair graph defined by \eqref{colors}. In particular $P_k\geq1$ for sufficiently large $k$: a matching in $\mathcal Z$ exists by \eqref{lower}, and its average deficit per copy is $O(\mu k)=o(k)$, so some copy can be completed by Lemma~\ref{completion}.
+
+We bound the number of possible projection lists. First specify each size, and whether its deficit exceeds $\delta_0 k$, using at most $[2(k+1)]^L$ choices. For a good copy ($t_i\leq\delta_0 k$), Lemma~\ref{completion} and \eqref{preimage} bound the number of its projections by $P_k 2^k(4t_i+1)k^{8t_i}$. There are at most $T/(\delta_0 k)$ bad copies by \eqref{deficit}, and each has at most $(k+1)k^{2k}$ partial matchings by selecting up to $k$ edges from $k^2$ possibilities. We can multiply this last bound by $P_k\geq1$ without harm. Thus the total number of lists is at most
+\begin{equation}\label{lists}
+ P_k^L\exp(O(N)+O(T\log k)).
+\end{equation}
+Here $N=\Theta(Lk)$ since $n_0=\Theta(k)$, and $\delta_0$ is fixed.
+
+Given the projection list, a matching in $\mathcal Z$ contains
+\[
+ s=m-\sum_{i=1}^L|M_i|\leq m-Lk+T
+\]
+dummy edges (discard lists that cannot occur). The total available dummy edges are at most $DN/4$, the total number of edges of the regular hypergraph. For $s>0$ the number of possible choices is bounded by
+\[
+ \binom{DN/4}{s}\leq \left(\frac{eDN}{4s}\right)^s
+ \leq D^s\exp(O(N)),
+\]
+where the last inequality follows from $s\log(eN/(4s))=O(N)$ uniformly for $s\leq N/4$. The same bound holds for $s=0$. Matching constraints only reduce the count. Combining with \eqref{lists} gives
+\[
+ |\mathcal Z|
+ \leq P_k^L D^{m-Lk+T}\exp(O(N)+O(T\log k)).
+\]
+Comparison with \eqref{lower}, followed by taking logarithms, gives
+\[
+ L\log P_k\geq(Lk-T)\log D-O(N)-O(T\log k).
+\]
+Since $N/L=n_0=O(k)$, $T/L=O(\mu k+1/L)$, $\mu\log k\to0$ and $\log D=\log k+O(1)$, division by $L$ proves
+\[
+ \log P_k\geq k\log k-O(k).
+\]
+Each cross perfect matching produces a different quarter-turn configuration by Lemma~\ref{pair}, proving the lower bound in Theorem~\ref{count}. The upper bound comes directly from that lemma: there are $(2k-1)!!$ pairings and exactly $2^k$ choices of orientation for each valid pairing, so
+\[
+ a(4k+c)\leq2^k(2k-1)!!=\frac{(2k)!}{k!}.
+\]
+Stirling's formula gives the required $k\log k+O(k)$. Subtracting $k\log2$ leaves the same estimate for the scaled count.
+
+\section*{AI-use declaration}
+Generative AI was used substantially to develop the arithmetic construction, find finite witnesses, analyze the counting argument, check proofs and source comparisons, and prepare this manuscript. The finite witnesses and an independent standard-library verifier are included; the search process is not used as a proof of completeness. This is a mathematical proof draft and has not undergone external review or Lean formalization. No absolute priority or sharp exponential constant is asserted.
+
+\begin{thebibliography}{99}
+\bibitem{Ahrens} W. Ahrens, editorial commentary on Gauss's letters about the queens problem, in C. F. Gauss, \emph{Werke}, vol. XII, 1929, pp. 28--29.
+\bibitem{Ahrens10} W. Ahrens, \emph{Mathematische Unterhaltungen und Spiele}, second ed., vol. I, 1910, pp. 249--258.
+\bibitem{DK} T. Dai and T. Kelly, On the existence of reflecting $n$-queens configurations, Forum Math. Sigma \textbf{13} (2025), e169. doi:10.1017/fms.2025.10097.
+\bibitem{FOQ} F. Alderliefste (coord.), \emph{Forgotten Open Questions II: Twenty More Problems from Classical Works, al-Battani to Ernst Steinitz}, December 2026, Section 18, pp. 37--38. Hexagon:2612.08091v1.
+\bibitem{GJKKL} S. Glock, F. Joos, J. Kim, M. K\"uhn, and L. Lichev, Conflict-free hypergraph matchings, J. Lond. Math. Soc. \textbf{109} (2024), e12899. arXiv:2205.05564.
+\bibitem{GMS} S. Glock, D. Munh\'a Correia, and B. Sudakov, The $n$-queens completion problem, Res. Math. Sci. \textbf{9} (2022), 41. arXiv:2111.11402.
+\bibitem{Huff} G. B. Huff, On pairings of the first $2n$ natural numbers, Acta Arith. \textbf{23} (1973), 117--126. doi:10.4064/aa-23-2-117-126.
+\bibitem{Klove} T. Kl{\o}ve, The modular $n$-queen problem II, Discrete Math. \textbf{36} (1981), 33--48.
+\end{thebibliography}
+\end{document}
