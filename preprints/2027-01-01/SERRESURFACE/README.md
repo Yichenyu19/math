@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [SERRESURFACE.pdf](SERRESURFACE.pdf) · [SERRESURFACE.tex](SERRESURFACE.tex)
 
-**Zenodo DOI pending verification.** This is the public GitHub preprint.
+[Zenodo DOI 10.5281/zenodo.25859341](https://doi.org/10.5281/zenodo.25859341)
 
 One-sided resolution of complementary-dimensional subschemes with one surface and the stated normal determinant and lci conditions gives an exact correction formula and strict positivity precisely when the strict transforms meet; includes specified ramified mixed-characteristic cases. This is a restricted case, not the unrestricted Serre–Skalit conjecture. Research preprint; internally reviewed, not externally peer reviewed or Lean verified.
 

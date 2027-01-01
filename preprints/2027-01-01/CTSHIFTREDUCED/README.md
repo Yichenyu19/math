@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [CTSHIFTREDUCED.pdf](CTSHIFTREDUCED.pdf) · [CTSHIFTREDUCED.tex](CTSHIFTREDUCED.tex)
 
-**Zenodo DOI pending verification.** This is the public GitHub preprint.
+[Zenodo DOI 10.5281/zenodo.25859325](https://doi.org/10.5281/zenodo.25859325)
 
 A negative answer to Chow and Technau Question 1.24 for a residual set of irrational shifts and a dense set of shifts of irrationality exponent exactly two. In each construction a single positive approximation function defeats every power cutoff, while the ordinary totient sum converges. Does not claim the bounded partial-quotient case or an almost-everywhere statement. Research preprint; internally reviewed, not externally peer reviewed or Lean verified.
 

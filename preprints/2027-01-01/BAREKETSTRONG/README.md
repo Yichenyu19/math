@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [BAREKETSTRONG.pdf](BAREKETSTRONG.pdf) · [BAREKETSTRONG.tex](BAREKETSTRONG.tex)
 
-**Zenodo DOI pending verification.** This is the public GitHub preprint.
+[Zenodo DOI 10.5281/zenodo.25859329](https://doi.org/10.5281/zenodo.25859329)
 
 For every dimension at least two, the ball uniquely maximizes the first attractive Robin eigenvalue among bounded convex domains of prescribed volume at sufficiently strong dimension-uniform coupling, including nonsmooth convex domains. The intermediate regime and arbitrary nonconvex domains are not addressed. Research preprint; internally reviewed, not externally peer reviewed or Lean verified.
 
