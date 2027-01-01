@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [J1928.pdf](J1928.pdf) · [J1928.tex](J1928.tex)
 
-Zenodo DOI: pending independent verification.
+Zenodo DOI: [10.5281/zenodo.25862218](https://doi.org/10.5281/zenodo.25862218).
 
 Using Tanaka's quantitative sign estimate for the Bergman kernel of a nonsmooth convex domain in $\mathbb C^2$, we give an explicit sufficient smoothing parameter and construct a bounded strongly convex domain with a rational-coefficient real polynomial defining function whose Bergman kernel has an interior zero. This supplies both alternatives of Question 2 in Tanaka's December 2026 preprint. The original convex-domain existence result is due to Tanaka. Research preprint; generative AI substantially assisted the research and manuscript preparation; internally reviewed and not externally peer reviewed or certified by Lean.
 

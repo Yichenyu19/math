@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [J1551.pdf](J1551.pdf) · [J1551.tex](J1551.tex) · [J1551-exact-certificate.py](J1551-exact-certificate.py)
 
-Zenodo DOI: pending independent verification.
+Zenodo DOI: [10.5281/zenodo.25861109](https://doi.org/10.5281/zenodo.25861109).
 
 We construct a complete unbranched minimal immersion of a projective plane with six punctures into \(\R^3\), each of its six ends individually embedded and planar. This answers the even-end existence question of Hirsch, Kusner and M\"ader-Baumdicker. The recently reported numerical examples in Kusner's atlas are acknowledged. The proof gives an exact rational determinant sign certificate, exclusion of common spinor zeros, and a global rational Weierstrass primitive. Research preprint; generative AI substantially assisted the research and manuscript preparation; internally reviewed and not externally peer reviewed or certified by Lean.
 

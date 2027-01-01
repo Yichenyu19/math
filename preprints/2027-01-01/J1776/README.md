@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [J1776.pdf](J1776.pdf) · [J1776.tex](J1776.tex)
 
-Zenodo DOI: pending independent verification.
+Zenodo DOI: [10.5281/zenodo.25861616](https://doi.org/10.5281/zenodo.25861616).
 
 Niemiec asked whether the Gurari\u{\i}-type subnormed pseudovector groups $\mathrm{PV}\mathbb G_1(0)$ and $\mathrm{PV}\mathbb G_\infty(0)$ exist. We prove nonexistence for both diameters and every permitted exponent. A fixed singly generated pseudovector group admits uncountably many pairwise uniformly separated relative distance types, each realized in a two-generated extension with a bounded subnorm and Lipschitz scalar orbits. Research preprint; generative AI substantially assisted the research and manuscript preparation; internally reviewed and not externally peer reviewed or certified by Lean.
 

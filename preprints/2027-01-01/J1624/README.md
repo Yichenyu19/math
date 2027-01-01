@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [J1624.pdf](J1624.pdf) · [J1624.tex](J1624.tex)
 
-Zenodo DOI: pending independent verification.
+Zenodo DOI: [10.5281/zenodo.25861450](https://doi.org/10.5281/zenodo.25861450).
 
 We prove that $(p+p^2)/2$ is a standard $p$-function whenever $p$ is, answering the question in Kingman's 2006 survey, Section 6, equation (6.9). More generally, an increasing convex function with a convex quasi-arithmetic mean preserves regenerative $p$-functions. The proof is an entrywise preservation theorem for inverses of finite upper-triangular doubly substochastic return kernels. Research preprint; generative AI substantially assisted the research and manuscript preparation; internally reviewed and not externally peer reviewed or certified by Lean.
 

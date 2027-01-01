@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [J1962.pdf](J1962.pdf) · [J1962.tex](J1962.tex)
 
-Zenodo DOI: pending independent verification.
+Zenodo DOI: [10.5281/zenodo.25862226](https://doi.org/10.5281/zenodo.25862226).
 
 We construct finite simple connected graphs on $n$ vertices along an unbounded sequence for which the ratio of expected pair-average uniform-spanning-tree distance to graph pair-average distance is at least $c n^{3/4}(\log n)^{-3/4}$. This gives an explicit logarithmic-loss refinement of the power-with-arbitrary-loss example recorded in the 2015 Warwick open problems list. Research preprint; generative AI substantially assisted the research and manuscript preparation; internally reviewed and not externally peer reviewed or certified by Lean.
 

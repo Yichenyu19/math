@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [J0986.pdf](J0986.pdf) · [J0986.tex](J0986.tex)
 
-Zenodo DOI: pending independent verification.
+Zenodo DOI: [10.5281/zenodo.25861226](https://doi.org/10.5281/zenodo.25861226).
 
 For symmetric probability measures on arbitrary discrete groups we strengthen Tao's polynomial-growth subgroup inverse theorem by a uniform sharp anticoncentration bound without exponent loss. The input from group theory is the absolute polynomial-ball bound of Tessera and Tointon, combined with an elementary Nash recurrence. A lazification argument controls all times even without any holding mass. Research preprint; generative AI substantially assisted the research and manuscript preparation; internally reviewed and not externally peer reviewed or certified by Lean.
 

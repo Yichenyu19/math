@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [J1888.pdf](J1888.pdf) · [J1888.tex](J1888.tex)
 
-Zenodo DOI: pending independent verification.
+Zenodo DOI: [10.5281/zenodo.25861114](https://doi.org/10.5281/zenodo.25861114).
 
 Using the three-dimensional Petty projection-volume theorem of Chen, Feng, Li, Xi and Xu, we establish Schneider's higher-order difference-body conjecture for all three-dimensional convex bodies and all orders $m\ge2$. A Fourier inequality for centered spherical measures compares the determinant-weighted solid-angle coefficient with the projection-body volume. This treats nonsymmetric bodies; the Petty theorem is an explicit external preprint dependency. Research preprint; generative AI substantially assisted the research and manuscript preparation; internally reviewed and not externally peer reviewed or certified by Lean.
 

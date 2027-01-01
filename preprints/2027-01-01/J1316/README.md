@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [J1316.pdf](J1316.pdf) · [J1316.tex](J1316.tex)
 
-Zenodo DOI: pending independent verification.
+Zenodo DOI: [10.5281/zenodo.25861356](https://doi.org/10.5281/zenodo.25861356).
 
 In dimensions five and six there are origin-symmetric smooth convex bodies of positive curvature arbitrarily \(C^2\)-close to the Euclidean ball, with equal volume and strictly smaller area of every central hyperplane section. This answers negatively the fixed-ball comparison question associated with Busemann–Petty Problem 4 and yields counterexamples with a ball comparator to the all-dilation question for radial measures. This is not an identification of the minimizing body. Research preprint; generative AI substantially assisted the research and manuscript preparation; internally reviewed and not externally peer reviewed or certified by Lean.
 

@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [J1768.pdf](J1768.pdf) · [J1768.tex](J1768.tex)
 
-Zenodo DOI: pending independent verification.
+Zenodo DOI: [10.5281/zenodo.25861595](https://doi.org/10.5281/zenodo.25861595).
 
 On a single standard atomless $L^\infty$ space we construct positive contractions $0\leq R\leq T$ such that every positive power of $T$ is exactly narrow, whereas every positive power of $R$ fails narrowness with a uniform lower bound on full signs. The one-step test-kernel construction is classical; the new ingredient is preserving the test coordinate under iteration. Research preprint; generative AI substantially assisted the research and manuscript preparation; internally reviewed and not externally peer reviewed or certified by Lean.
 

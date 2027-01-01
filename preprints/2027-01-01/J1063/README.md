@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [J1063.pdf](J1063.pdf) · [J1063.tex](J1063.tex)
 
-Zenodo DOI: pending independent verification.
+Zenodo DOI: [10.5281/zenodo.25861286](https://doi.org/10.5281/zenodo.25861286).
 
 Using the theorem of Milman, Shabelman and Yehudayoff classifying homothetic two-cycles of the intersection-body operator, we exclude all other periodic orbits modulo linear equivalence. We also show that for every origin-symmetric convex body, all iterates in John position converge uniformly in radial functions to the Euclidean ball. The new step is a monotone scale- and affine-invariant alternating H\"older energy. Research preprint; generative AI substantially assisted the research and manuscript preparation; internally reviewed and not externally peer reviewed or certified by Lean.
 
