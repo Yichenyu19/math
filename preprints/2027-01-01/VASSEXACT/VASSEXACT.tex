@@ -1,0 +1,198 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\im}{im}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\N}{\mathbf N}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\C}{\mathbf C}
+\newcommand{\cl}[1]{\overline{#1}}
+\title[Exact VASS reachability with group weights]{Computing algebraic closures of exact VASS reachability traces with invertible matrix weights}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 68Q45; Secondary 20G15, 14Q20}
+\keywords{Vector addition systems, exact reachability, matrix groups, Zariski closure, semilinear constraints}
+\begin{document}
+\begin{abstract}
+We prove that the matrix-image Zariski closure of the exact reachability language of a vector addition system with states is computable for invertible rational or algebraic matrix weights, in arbitrary counter and matrix dimensions. First we give a semilinear path-group theorem: finite tuples of graph paths with joint Presburger edge-count constraints have computable image closure, by replacing positive paths in suitable strongly connected pieces with signed paths satisfying an affine lattice constraint. Second, perfect marked witness graph sequences in the classical KLMST decomposition admit a density refinement: any fixed pseudo-run satisfying their characteristic equations can be embedded in a synchronized family of legal runs. The additional powers can be erased in the matrix-group closure. Together the two statements yield an exact-endpoint closure algorithm, with no singular-matrix assertion.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+A vector addition system with states (VASS) is a finite directed control graph, each transition of which is labeled with an integer vector \(a\in\Z^d\). A configuration is a control state and a vector in \(\N^d\); a transition adds \(a\) provided all counters remain nonnegative. For specified initial and final configurations, the exact reachability language consists of all transition words having a legal run between those configurations. We stress that the final vector must be attained exactly, rather than dominated.
+
+Ait El Manssour, Naraghi, Shirmohammadi and Worrell \cite{Ait} computed the algebraic image closures of one-dimensional coverability and reachability languages, with arbitrary matrix weights. In their Section 1.4 they propose the analogous higher-dimensional problems. We solve the exact reachability question for invertible weights, including all counter dimensions. We do not claim an algorithm for exact reachability with arbitrary singular matrices; the latter require a different erasure mechanism.
+
+\begin{theorem}\label{th:reach}
+For any finite-dimensional standard VASS, any exact initial and final configurations and any matrix morphism assigning invertible rational or algebraic matrices to transitions, one can effectively compute the Zariski closure of the image of its exact reachability language. This applies in arbitrary counter and matrix dimension.
+\end{theorem}
+The algebraic closure may first be computed relative to \(\GL_n\); taking its closure in the affine matrix space is effective by elimination. The result extends to additional finite-state trace constraints by a control product.
+
+Here is a useful language theorem, independent of VASS legality, used in the proof. Let \(G_j\) be finitely many finite directed graphs with prescribed initial and terminal vertices \(s_j,t_j\); parallel edges are distinct. A path tuple \(p=(p_j)_j\) consists of a directed path in each graph between its designated endpoints. Its joint edge-count vector \(c(p)\) tags edges by graph index. Fix a semilinear set \(S\) of such vectors (equivalently an effective Presburger-definable constraint), and a matrix-group weighting of each graph in some \(\GL_{n_j}\).
+
+\begin{theorem}\label{th:path}
+Suppose the edge weights are rational or algebraic. Then the joint Zariski closure of
+\[
+ \{(\varphi_j(p_j))_j:p_j:s_j\to t_j,\ c(p)\in S\}
+\]
+in the product of the matrix groups is effectively computable. Any fixed polynomial or regular group assembly of these values has computable image closure. The underlying signed-lattice replacement and finite coset description hold for arbitrary algebraic-group weights, without an effectivity assertion over noneffective fields.
+\end{theorem}
+
+We use classical matrix-group closure algorithms \cite{HOPW,DJK}. In particular the constructible-generated group closure algorithm \cite[Theorem 7]{HOPW} suffices for the effectivity statements over algebraic numbers, without any assumed algorithm over arbitrary finitely generated transcendental fields.
+
+\section{Cyclic recurrence and reduction of path constraints}
+For each element \(g\) of an algebraic group, the identity lies in the Zariski closure of every positive tail \(\{g^n:n\ge N\}\). The closures form a descending chain of closed subsets of a Noetherian space. At stabilization, translation by \(g\) carries the stabilized set to itself, hence its inverse translation also does. Since some power is in this set, the identity is. The same property holds in compact Hausdorff groups with their ordinary topology, using the finite translate cover of a sufficiently small identity neighborhood to find differences of arbitrarily widely spaced powers. It holds in any finite product of these groups. As a result, finitely many additional powers with one synchronized exponent \(n\to\infty\) can be erased simultaneously in the corresponding closure, even if their bases do not occur in the original word. Invertibility is essential here.
+
+We begin the proof of Theorem~\ref{th:path} with a finite combinatorial reduction. Throughout, \(\partial\) is the edge-incidence map, taking an edge to its terminal vertex minus its initial vertex. Intersect the semilinear constraint with all required flow equations \(\partial z_j=[t_j]-[s_j]\). Decompose the result effectively into finitely many linear sets
+\[
+ C=c+\sum_{\ell=1}^m\N h_\ell,\qquad c,h_\ell\in\N^{E},
+\]
+where \(E\) is the tagged edge set. Every \(h_\ell\) is a circulation in each graph (subtract the flow for \(c\) from that for \(c+h_\ell\)). Put \(h=\sum_\ell h_\ell\).
+
+For each graph call edges with \(h(e)>0\) variable and the others fixed. A fixed edge has exactly \(c(e)\) occurrences. Every edge of positive support of a nonnegative circulation belongs to a strongly connected component of its support graph: in the condensation DAG, summing the flow equations over a source component shows there are no outgoing positive edges, and inductively the same is true for all components. Enumerate all orders of the finitely many fixed-edge occurrences. A directed path counted by \(C\) decomposes at those occurrences into an ordered tuple of subpaths through the variable-edge graph; discard infeasible endpoint pairs and restrict each subpath to its common strongly connected component (including isolated vertices). Tag each of the new subpaths separately. The induced joint count constraint is Presburger: sums of their counts plus all prescribed fixed edges must belong to \(C\), and each subpath has its own flow equations. This decomposition is exact at the path level. Conversely concatenating the prescribed subpaths and fixed edges gives the original paths and counts. All fixed-edge weights are remembered for the final assembly.
+
+Decompose the new joint constraints into finitely many linear sets and repeat if some tagged graph still has fixed edges. In each repetition, a nontrivially split graph with \(r>0\) allowed edges is replaced by finitely many graphs each with fewer than \(r\) allowed edges. Graphs that have full variable support but contain separate components can be restricted to the component of the endpoints and the constraint intersected with zero counts on omitted edges, again decreasing the number of allowed edges if the restriction is nontrivial. Recompute the linear decomposition after any such constraint change. A well-founded multiset order on the numbers of edges in the current subpath graphs proves termination along each branch: replacing one number by finitely many strictly smaller ones decreases the ordinal sum, in decreasing order, of the powers \(\omega^r\), ignoring zero entries. Each step has finite branching, hence the entire tree of cases is finite by K\"onig's lemma. Empty graphs contribute just empty paths when their endpoints agree and empty cases otherwise, with zero edge counts.
+
+It follows that it suffices to treat finitely many joint count problems satisfying:
+\begin{enumerate}
+\item every nonempty graph is strongly connected;
+\item the joint count condition is a single linear set \(c+\sum_\ell \N h_\ell\);
+\item \(h=\sum_\ell h_\ell\) is a strictly positive circulation on every allowed edge.
+\end{enumerate}
+Fixed intervening weights, constants and concatenation maps are part of the final assembly. In particular we never discard a dependency between the counts of distinct subpaths.
+
+\section{Signed paths and lattice completion}
+Work in such a terminal case and put \(\Lambda=\sum_\ell\Z h_\ell\). A signed path is a formal composable word in edges and their inverses. It has signed counts in \(\Z^E\) and is evaluated in the matrix group using the inverse weights for inverse letters. Let \(P\) denote the original tuples of positive directed paths with count in \(c+\sum_\ell\N h_\ell\), and \(Q\) the tuples of signed paths with the same designated endpoints and signed count in \(c+\Lambda\).
+
+\begin{lemma}\label{lem:signed}
+The joint group-image closures of \(P\) and \(Q\) are equal, in the Zariski topology and, for compact group weights, in the ordinary topology.
+\end{lemma}
+\begin{proof}
+Since \(P\subseteq Q\), it suffices to approximate the image of a fixed signed tuple \(q\) whose signed count is \(z\in c+\Lambda\). Fix spellings for all its paths. For each inverse occurrence \(e^{-1}\), choose a directed return path \(r_e\) from the head of \(e\) to its tail, possible by strong connectivity. For \(t\ge1\) replace that occurrence by
+\[
+       r_e(e r_e)^{t-1}.
+\]
+It is a directed path between the correct endpoints and increases the signed count by \(t\) times the nonnegative circulation \(c(e r_e)\). Let \(C_j\) be the sum of these circulation corrections in graph \(j\), and \(C\) their joint vector. Choose a single integer \(N\) large enough that \(Nh_j-C_j\) has strictly positive count on every allowed edge of each nonempty graph. This vector is an integer circulation. The directed multigraph with these edge multiplicities is strongly connected and balanced, so has an Euler circuit \(\delta_j\) based at \(t_j\), with that prescribed count. Append \(\delta_j^t\) to the modified path in graph \(j\). Empty graphs need no modification.
+
+The resulting tuple has exact counts \(z+tC+t(Nh-C)=z+tNh\). Since \(z=c+\sum k_\ell h_\ell\) with \(k_\ell\in\Z\), it lies in the desired linear set for all sufficiently large \(t\). Its paths are all directed and have the prescribed endpoints. In evaluating the inverse replacements, write \(r_e(e r_e)^{t-1}=r_e(e r_e)^{-1}(e r_e)^t\) in the free path groupoid. The first two factors equal \(e^{-1}\), and all additional factors are powers with common exponent \(t\), including the \(\delta_j^t\). Cyclic recurrence in a product group followed by the continuous multiplication map therefore puts the original tuple evaluation in the closure of \(\varphi(P)\).
+\end{proof}
+This argument preserves the full semilinear correlation, not only the growth directions. The correction is exactly \(tNh\).
+
+\section{Coset computation}
+For each nonempty directed graph choose a spanning tree of the underlying undirected graph and a signed base path \(b_j:s_j\to t_j\). The based free path group \(F_j\) at \(s_j\) has one free generator for each non-tree edge, obtained by traversing tree paths and that edge. Its abelianization is naturally the lattice of integral circulations via signed counts. Indeed the count vectors of fundamental loops give a basis: any integral circulation can be reduced to a tree-supported one by subtracting the indicated multiples; every tree-supported circulation is zero by repeatedly removing leaves. Both this isomorphism and lifts of integral circulations are effective by integer linear algebra.
+
+Every signed path from \(s_j\) to \(t_j\), taken modulo inverse cancellation, is \(f_jb_j\) for a unique \(f_j\in F_j\). Write \(F=\prod_j F_j\), \(\operatorname{ab}:F\to C_{\mathrm{int}}\) for the product abelianization to the tagged circulation lattice, and \(\Phi:F\to\prod_j\GL_{n_j}\) for the loop evaluation homomorphism. The signed-count constraint on \(f=(f_j)_j\) is
+\[
+ \operatorname{ab}(f)\in a+\Lambda,\qquad
+ a=c-(c(b_j))_j\in C_{\mathrm{int}} .
+\]
+The membership \(a\in C_{\mathrm{int}}\) follows from the flow equations. Choose a free-group lift \(f_0\) of \(a\), and lifts \(\ell_1,\ldots,\ell_s\) of an integral lattice basis of \(\Lambda\), computed using Hermite or Smith normal form. The permissible loop group coset is precisely \(f_0 P_\Lambda\), where \(P_\Lambda=\operatorname{ab}^{-1}(\Lambda)\). This subgroup is generated by the lifts \(\ell_i\) and \(\ker(\operatorname{ab})=[F,F]=\prod_j[F_j,F_j]\), since multiplying any member by a suitable inverse product of lifts trivializes its abelianization.
+
+Let \(H=\cl{\Phi(F)}^{\rm Zar}\), computable by the standard finite matrix-group generator algorithm (or \cite[Theorem 7]{HOPW}). We explain explicitly how to compute \(D=\cl{\Phi([F,F])}^{\rm Zar}\), without relying on a component-chain bound. The commutator map \(H\times H\to H\), \((x,y)\mapsto xyx^{-1}y^{-1}\), is regular. Since \(\Phi(F)\) is Zariski dense in \(H\), its Cartesian square is Zariski dense in \(H\times H\) (fix either coordinate successively in polynomial identities). Thus the closure of its commutator images contains the commutator images on all of \(H\times H\). Conversely the latter clearly contain commutators of \(\Phi(F)\). Taking the closed group generated by either gives \(D\), since \(\Phi([F,F])\) is generated by all these commutators from \(\Phi(F)\). The image of the commutator map is an effective constructible set by algebraic elimination and Chevalley's theorem; its generated closed group is computable by \cite[Theorem 7]{HOPW}. All computations can use algebraic-number coefficients, with the product of matrix groups embedded block diagonally in one general linear group.
+
+The subgroup \(H_\Lambda=\cl{\Phi(P_\Lambda)}^{\rm Zar}\) is then the closed group generated by \(D\) and the finitely many \(\Phi(\ell_i)\), again effective by the same theorem. Since translations in a group are continuous isomorphisms, the required joint closure in this case is the coset
+\begin{equation}\label{eq:coset}
+ \Phi(f_0)\,H_\Lambda\,(\varphi_j(b_j))_j .
+\end{equation}
+By Lemma~\ref{lem:signed} this is the closure of the actual positive paths of the specified linear count condition. The finite reduction of Section 2 gives the complete answer: take the closure of the image by the corresponding regular assembly map of the finitely many resulting cosets, hence use algebraic elimination. This is valid because for a continuous map \(f\), the closure of \(f(\cl{Z})\) equals the closure of \(f(Z)\). Theorem~\ref{th:path} follows.
+
+For compact group weights, replace the algebraic closures in this structural argument by compact topological closures. Products of compact sets are compact, and commutator maps continuous, so the same finite coset calculation is exact. For orthogonal/unitary matrices with algebraic entries this is effective: after realification every closed subgroup of the compact ambient matrix group is real algebraic relative to it. In detail, a point outside a closed subgroup is separated from that subgroup by a continuous subgroup-invariant function; polynomial approximation on the compact ambient group followed by Haar averaging gives an invariant polynomial separating the cosets. Thus Euclidean subgroup closure is its complex Zariski closure intersected with the real orthogonal group. For step \(D\) the constructible commutator image of the complex Zariski closure of \(\Phi(F)\) computes its complex closure, exactly as above, and intersecting with the compact group recovers the closed subgroup. The same applies to \(H_\Lambda\). The output cosets and their products are compact semialgebraic sets, and their images under the assembled word maps are computed by real elimination. No effective presentation of an arbitrary compact group is needed for the structural equality, and none is claimed in that generality.
+
+\section{Perfect witness graphs for exact VAS runs}
+We now prove Theorem~\ref{th:reach}. We recall precisely the imported KLMST decomposition in Leroux--Schmitz \cite[Sections 6.2.4, 7.3 and 8]{LS}. An ordinary VAS has no control states; actions are additive vectors on nonnegative integer counters. Their effective decomposition of runs from \(x\) to \(y\) gives finitely many perfect marked witness graph sequences, with the \emph{actual} runs equal to the union of their denoted run sets (their equations (24), (27), and termination in Section 8). This is stronger than just the ideal-decomposition identity for the downward closure. We use perfectness in their Definition 7.2 and pumpability in Section 6.2.4. The necessary parts of the data are as follows.
+
+A witness graph \(G_j\) is a finite strongly connected directed graph with distinguished vertex \(s_j\). Its vertices are partial configurations with the same set of finite coordinates \(F_j\), and each edge labeled by a VAS action respects exactly those coordinates. Other coordinates have value \(\omega\). A marked graph specifies extra finite entry and exit coordinates at \(s_j\); let \(F_j^{\rm in},F_j^{\rm out}\supseteq F_j\) be their specified sets. A graph sequence consists of these marked graphs \(j=0,\ldots,k\) connected by fixed bridge actions \(a_1,\ldots,a_k\). Its run language \(\Omega\) has a concrete cycle in each graph from its distinguished vertex to itself, with concrete nonnegative vectors \(x_j,y_j\) agreeing with the markings and satisfying \(x_j=y_{j-1}+a_j\), \(x_0=x,y_k=y\). All cycle words must be genuine legal runs from \(x_j\) to \(y_j\) and bridge transitions legal.
+
+The characteristic linear system is formed by variables \(x_j,y_j\), and the nonnegative integer circulation \(w_j\) of edge counts in each graph. If \(\Delta(w_j)\) denotes its action displacement, the equations require
+\begin{equation}\label{eq:char}
+ y_j=x_j+\Delta(w_j),\quad x_j=y_{j-1}+a_j\ (j\ge1),\quad
+ x_0=x,\quad y_k=y
+\end{equation}
+and all finite marking constraints. The system need not guarantee internal feasibility on untracked coordinates. Perfectness provides:
+\begin{enumerate}
+\item A fixed forward cycle \(\alpha_j\) at \(s_j\) executable on the finitely specified entry coordinates, with nonnegative displacement there, and strictly positive displacement on \(F_j^{\rm in}\setminus F_j\). A fixed backward cycle \(\beta_j\) at \(s_j\) has the corresponding feasibility and strictly positive backward displacement on \(F_j^{\rm out}\setminus F_j\). Being graph cycles, their net displacements vanish on graph-finite coordinates.
+\item Every variable of an \(\omega\)-marked endpoint, and every edge-count variable, is unbounded among solutions of \eqref{eq:char} and the marking/circulation equations.
+\end{enumerate}
+Both are exact consequences of \cite[Definition 7.2 and Section 6.2.4]{LS}; their Lemma 7.3 also describes families of cofinal runs with several powered cycles. We prove a density refinement for an \emph{arbitrary specified} central word, rather than infer it from their nonemptiness or downward-closure statements.
+
+To pass from finite-control VASS to VAS, include a one-hot state token and one additional transient token place for each distinct transition \(t\). Encode its action as two actions: the first consumes the source token and creates the transient token for \(t\) while changing ordinary counters; the second consumes that transient token and creates the target token. These actions are distinguished even for parallel transitions and self-loops. Initial and final token vectors are fixed one-hot values. The only allowed action from a transient token is its second action; hence exact runs correspond to original paths in the VASS. Give the first action the original weight and the second the identity. Finite-state word constraints can first be inserted into the VASS control, so the reduction also handles them.
+
+\section{Balanced pumping of an arbitrary pseudo-run}
+Fix one perfect sequence. Let \(\mathcal P\) be the set of cycle-word tuples \(p_j\) at the distinguished vertices, with some nonnegative endpoint vectors obeying \eqref{eq:char} and the markings, using their actual cycle counts as the circulation variables. The cycles may be infeasible on hidden counter coordinates; call them pseudo-runs. Concatenate the prescribed bridge words when evaluating. We have \(\Omega\subseteq\mathcal P\).
+
+\begin{lemma}\label{lem:balanced}
+For every algebraic group weighting the Zariski closure of \(\Omega\) equals that of \(\mathcal P\). The equality holds with compact topological closure for compact group weights.
+\end{lemma}
+\begin{proof}
+Take any fixed pseudo-run with endpoint vectors \(x_j,y_j\) and central cycles \(p_j\). First obtain one nonnegative integer homogeneous solution \((u_j,w_j,v_j)_j\) of the characteristic equations, strictly positive in every variable that is unbounded among their nonnegative solutions and zero in all fixed variables. Indeed, for each specified unbounded coordinate of a system \(Az=b,\ z\in\N^r\), choose solution vectors whose values in that coordinate strictly increase. Dickson's lemma gives an ordered pair of these vectors; their difference is a nonnegative homogeneous vector positive in that coordinate. Sum the finitely many such differences. If there are no required positive coordinates the zero vector suffices. In the present situation this gives
+\[
+ v_j=u_j+\Delta(w_j),\qquad u_j=v_{j-1}\ (j\ge1),\qquad
+ u_0=0,\ v_k=0 .
+\]
+Each \(w_j\) is a circulation positive on every edge of a nonempty graph; \(u_j,v_j\) are positive in the respective \(\omega\)-marked coordinates and zero in the fixed-marked ones.
+
+Let \(a_j^+=\Delta(\alpha_j)\), \(a_j^-=\Delta(\beta_j)\) for the forward and backward pumps from perfectness. Their edge-count vectors \(A_j,B_j\) are circulations. Choose a single integer \(K\) large enough that for every \(j\):
+\begin{itemize}
+\item \(K w_j-A_j-B_j\) is positive on every edge of each nonempty graph;
+\item \(K u_{j,i}>|a^+_{j,i}|+1\) on entry-\(\omega\) coordinates;
+\item \(K v_{j,i}>|a^-_{j,i}|+1\) on exit-\(\omega\) coordinates.
+\end{itemize}
+The residual circulation is positive; choose an Euler circuit \(\sigma_j\) at the distinguished vertex of \(G_j\) with exactly those counts. For an empty graph use empty cycles. Then
+\begin{equation}\label{eq:euler}
+ \Delta(\sigma_j)=K(v_j-u_j)-a^+_j-a^-_j .
+\end{equation}
+
+For integers \(n\ge1\), propose the \(j\)-th segment
+\[
+ \alpha_j^n\,\sigma_j^n\,p_j\,\beta_j^n
+\]
+with new entry \(X_j(n)=x_j+nK u_j\) and exit \(Y_j(n)=y_j+nK v_j\). The total displacement computed from \eqref{eq:euler} is exactly \(Y_j(n)-X_j(n)\); the bridge conditions hold by the homogeneous equations. The first entry and last exit do not change, and all finite markings are preserved. We check genuine legality for every sufficiently large \(n\).
+
+Forward repetitions of \(\alpha_j\) are executable on entry-finite coordinates by pumpability and nonnegative net displacement there. On the entry-\(\omega\) coordinates \(nK u_j\) dominates any possible negative linear drift from \(n\) copies of the word, and the prefix deficits within one fixed copy are bounded independently of \(n\). Thus the forward powers are legal. At their end the vector is
+\[
+ P_j(n)=x_j+n(Ku_j+a^+_j).
+\]
+Its linear coefficient is strictly positive on every graph-\(\omega\) coordinate: for entry-\(\omega\) this is the chosen bound on \(K\), and on entry-finite but graph-\(\omega\) it is the strict pumpability property. Finite graph coordinates match \(s_j\).
+
+Likewise, executing \(\beta_j^n\) \emph{backwards} from \(Y_j(n)\) is legal, by backward pumpability on exit-finite coordinates and the same drift/prefix argument on exit-\(\omega\) coordinates. Its forward starting vector is
+\[
+ Q_j(n)=y_j+n(Kv_j-a^-_j),
+\]
+which has strictly positive linear coefficient on every graph-\(\omega\) coordinate and exact graph-finite values.
+
+Between these two ends, \(\sigma_j^n\) starting at \(P_j(n)\) has final vector \(Q_j(n)-\Delta(p_j)\) by \eqref{eq:euler}. Both endpoints in graph-\(\omega\) coordinates grow linearly with positive coefficient. Whole-copy boundary values of \(\sigma_j^n\) interpolate linearly between those endpoints. The within-copy prefix deficits are fixed constants, so for large \(n\) every prefix stays nonnegative. Finite graph coordinates, throughout, are checked by the graph. At the end of these cycles the fixed word \(p_j\) likewise becomes executable despite its possible hidden counter deficits, because the growing hidden buffers dominate all its finitely many prefix deficits. It ends exactly at \(Q_j(n)\), from which \(\beta_j^n\) is already known legal. Taking the maximum of finitely many thresholds verifies the entire concatenation, with actual nonnegative bridge endpoints and the exact original initial and final vectors. Thus it belongs to \(\Omega\) for all sufficiently large \(n\).
+
+The additional cycle weights \(\varphi(\alpha_j)^n,\varphi(\sigma_j)^n,\varphi(\beta_j)^n\) have synchronized exponent \(n\). Cyclic recurrence in their product group gives the identity tuple in the tail closure. Applying the multiplication map interleaving these variables with fixed central words \(p_j\) and bridge actions puts the original pseudo-run's image in the closure of the genuine runs. Conversely actual runs are pseudo-runs, yielding equality.
+\end{proof}
+The reason no analogous conclusion follows here for singular matrices is that these added cycles may not occur anywhere in the prescribed central words. Invertible cyclic recurrence permits their full erasure, whereas a local identity of a stable singular factor does not generally do so.
+
+\section{Closure algorithm and acceptance consequences}
+For each perfect sequence produced by the effective KLMST decomposition, the cycle tuples of the pseudo-runs obey precisely a joint Presburger edge-count condition: existentially quantify their nonnegative endpoint vectors in \eqref{eq:char} and the marking equations. The cycles are directed paths between equal prescribed endpoints in the finite witness graphs. Apply Theorem~\ref{th:path} and concatenate the fixed bridge weights. Lemma~\ref{lem:balanced} gives the exact genuine-run closure for this sequence. Their finite union gives the entire exact reachability closure by the actual-run decomposition. The construction uses only established algorithms and effective elementary finite or Presburger operations, not a test for actual membership of a matrix in the original image. Eliminate the determinant-inverse coordinates to recover affine matrix closure if desired. This completes Theorem~\ref{th:reach}.
+
+For semilinear target sets, express each linear component as \(b+\sum_\ell\N h_\ell\) with nonnegative vectors. Add an identity-weighted terminal verification phase, nondeterministically choosing the component and subtracting its period vectors in any order, then subtracting \(b\) and requiring the unique final zero counter vector. A legal verifying path implies exactly the specified semilinear relation; conversely all intermediate values of one chosen decomposition are nonnegative because each removed vector is nonnegative. The same method generates semilinear initial sets with identity-weighted additions in a prefixed phase. Hence the theorem covers these more general endpoints too.
+
+\begin{corollary}
+For unitary or orthogonal matrix weights with algebraic entries, the Euclidean closure of the exact VASS reachability language image is effectively compact semialgebraic. In particular strict-cutpoint acceptance of a measure-once quantum finite automaton restricted to that language is decidable.
+\end{corollary}
+\begin{proof}
+The signed-path coset construction and balanced pump density were both proved in the compact topology. The effective computation of those compact cosets and their images was given in Section 4. The probability of acceptance is continuous polynomial in real matrix coordinates, so existence of acceptance probability strictly exceeding a specified real-algebraic cutpoint on the language is equivalent to existence on its compact closure. Real-closed-field quantifier elimination decides the latter condition. No equality or weak-cutpoint result follows merely from density.
+\end{proof}
+
+\section*{Scope and AI disclosure}
+The contributions are the joint semilinear path-group closure theorem and exact reachability closure for arbitrary-dimensional ordinary additive VASS with invertible weights. The original one-dimensional results and the classical perfect-sequence construction are explicitly attributed. Our algorithmic claims are made over rational/algebraic matrix entries, not an arbitrary noneffective field. The cyclic density argument is algebraic and remains valid over arbitrary fields as a statement of closure identity. We do not solve singular exact reachability, systems with zero tests, or general context-free singular matrix closure. The key arguments, proof checking and exposition were developed with substantial AI assistance; this manuscript has not been formally verified or externally refereed, and no exhaustive historical priority claim is made.
+
+\begin{thebibliography}{9}
+\bibitem{Ait} R. Ait El Manssour, M. Naraghi, M. Shirmohammadi, J. Worrell, Algebraic closure of matrix sets recognized by 1-VASS, SODA 2026, 5211--5240, \href{https://arxiv.org/abs/2507.09373v1}{arXiv:2507.09373v1}, Section 1.4.
+\bibitem{LS} J. Leroux and S. Schmitz, Reachability in vector addition systems demystified, \href{https://arxiv.org/abs/1503.00745}{arXiv:1503.00745v1} (2015), Sections 6.2.4, 7.3 and 8.
+\bibitem{HOPW} E. Hrushovski, J. Ouaknine, A. Pouly, J. Worrell, Polynomial invariants for affine programs, LICS 2018, \href{https://arxiv.org/abs/1802.01810}{arXiv:1802.01810}, Theorem 7.
+\bibitem{DJK} H. Derksen, E. Jeandel and P. Koiran, Quantum automata and algebraic groups, J. Symbolic Comput. \textbf{39} (2005), 357--371.
+\end{thebibliography}
+\end{document}
+

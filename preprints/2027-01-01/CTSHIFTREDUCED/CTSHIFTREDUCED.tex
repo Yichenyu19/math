@@ -1,0 +1,646 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\T}{\mathbb R/\mathbb Z}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\lcm}{lcm}
+\title[Counterexamples to the shift-reduced dichotomy]{Counterexamples to the shift-reduced\\ inhomogeneous Duffin--Schaeffer dichotomy}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{11J83, 11J70, 11K60, 11N13}
+\keywords{Inhomogeneous approximation, shift-reduced fractions, continued fractions, Bohr sets, Duffin--Schaeffer counterexamples}
+\begin{document}
+\begin{abstract}
+Chow and Technau asked whether the full-measure versus zero-measure
+dichotomy for an inhomogeneous approximation problem can be restored by
+defining reduction using a sufficiently recent continued-fraction
+convergent of the shift. We give a negative answer to their Question
+1.24. More precisely, there is a residual set of irrational shifts
+and also a dense set of shifts of irrationality exponent exactly two
+for which one strictly positive approximation function has a null
+unrestricted limsup set but a divergent shift-reduced totient sum
+for every power cutoff exponent in $(0,1)$. The ordinary totient
+sum converges in both constructions. The residual construction
+also defeats any prescribed countable collection of convergent
+cutoffs which tend to infinity with the row index at each fixed
+positive tolerance. The argument combines elementary clustered
+approximation blocks with control of the divisibility of
+continued-fraction denominators; the second construction uses
+equidistribution along the primes and bounded-digit modular steering.
+\end{abstract}
+\maketitle
+
+\section{The question and the results}
+
+Write $\norm{u}$ for the distance from a real number $u$ to $\Z$,
+and let $\lambda$ denote normalized Lebesgue measure on $\T$.
+For $\gamma\in\R\setminus\mathbb Q$, denote its continued-fraction
+convergents by $p_t/q_t$, with $q_0=1$, and for $0<\eta<1$ put
+\[
+ t(n,\eta)=\max\{t:q_t\le n^\eta\}.
+\]
+Following Chow--Technau \cite[Definition 1.20]{CT}, call a pair
+$(a,n)\in\Z\times\N$ \emph{shift-reduced} at exponent $\eta$ if
+\[
+ \gcd(q_{t(n,\eta)}a+p_{t(n,\eta)},n)=1.
+\]
+Its admissible residue count is
+\[
+ \varphi_{\gamma,\eta}(n)
+ =\#\{a\bmod n:\gcd(q_{t(n,\eta)}a+p_{t(n,\eta)},n)=1\}.
+\]
+Given $\Psi:\N\to(0,1/2)$, let
+\begin{align*}
+ W(\Psi;\gamma)&=\{x\in\T:\norm{nx-\gamma}<\Psi(n)
+                      \text{ for infinitely many }n\},\\
+ W_\eta(\Psi;\gamma)&=\{x\in\T: |nx-\gamma-a|<\Psi(n)\\[-2pt]
+ &\qquad\quad\text{for infinitely many shift-reduced }(a,n)\}.
+\end{align*}
+The last set is well-defined on $\T$ since replacing $x$ by $x+k$
+adds $nk$ to $a$. It agrees up to endpoints with the set in
+\cite[Question 1.24]{CT}.
+
+In their monograph, Chow and Technau ask whether, for every shift
+$\gamma$ and positive $\Psi$, there is some $\eta\in(0,1)$ such that
+$W_\eta(\Psi;\gamma)$ has measure one or zero according to whether
+$\sum_n\varphi_{\gamma,\eta}(n)\Psi(n)/n$ diverges or converges.
+Their definition also covers rational shifts; only irrational shifts
+are needed here. The choice of $\eta$ may depend on both $\gamma$
+and $\Psi$. Their Theorem 1.26 gives a positive answer for certain
+structured multiplicative approximation functions. Their convergence
+alternative holds generally: each row on $\T$ is covered by
+$\varphi_{\gamma,\eta}(n)$ arcs of length $2\Psi(n)/n$, so the
+first Borel--Cantelli lemma applies if the sum is finite.
+
+\begin{theorem}\label{thm:main}
+There is a residual set of irrational $\gamma\in\R$, and also a dense
+set of irrational $\gamma\in\R$ with irrationality exponent exactly
+$2$, for which there exists a single function
+$\Psi:\N\to(0,1/2)$ satisfying
+\begin{align}
+ \lambda(W(\Psi;\gamma))&=0,\label{eq:null}\\
+ \sum_{n=1}^\infty\frac{\varphi(n)}n\Psi(n)&<\infty,\label{eq:ord}\\
+ \sum_{n=1}^\infty\frac{\varphi_{\gamma,\eta}(n)}n\Psi(n)&=\infty
+                             &&\text{for every }0<\eta<1.
+                             \label{eq:ad}
+\end{align}
+The residual set can be chosen to consist of Liouville numbers.
+\end{theorem}
+Because $W_\eta\subset W$, these examples refute the divergence
+alternative simultaneously for all exponents in Question 1.24.
+In particular, no choice of $\eta$ depending on the shift and
+approximation function can repair that alternative in general.
+
+For the residual construction there is a further extension. A
+\emph{cutoff rule} $F$ is a finite-valued function
+$F:\N\times(0,1/2)\to[1,\infty)$. For a given $\Psi$ choose the
+last convergent with denominator at most $F(n,\Psi(n))$ and denote
+the resulting count by $\varphi_{\gamma,F,\Psi}(n)$.
+
+\begin{theorem}\label{thm:cutoff}
+For every prescribed countable family $(F_i)_{i\ge1}$ of cutoff
+rules such that
+\[
+        \lim_{n\to\infty} F_i(n,u)=\infty
+        \qquad (i\ge1,\ 0<u<1/2),
+\]
+there is a residual set of Liouville shifts $\gamma$ for which
+one and the same $\Psi$ satisfies \eqref{eq:null}--\eqref{eq:ad}
+and, additionally,
+\[
+ \sum_n\frac{\varphi_{\gamma,F_i,\Psi}(n)}n\Psi(n)=\infty
+                      \qquad(i\ge1).
+\]
+\end{theorem}
+The family is fixed before the construction of the shifts. No
+uniformity over uncountably many cutoff rules, or over rules
+depending on $\gamma$, is asserted in Theorem \ref{thm:cutoff}.
+The power cutoffs, in contrast, are handled for all $\eta$ at once.
+
+\smallskip
+\noindent\textbf{Relation to earlier results.}
+The original (homogeneous) Duffin--Schaeffer conjecture is a theorem
+of Koukoulopoulos and Maynard \cite{KM}. For inhomogeneous
+approximation, Ram\'irez \cite{Ram} constructed counterexamples
+with a divergent unweighted approximation sum. More recent
+constructions of Chow, Hauke, Pollington and Ram\'irez
+\cite{CHPR}, and Hesseling and Ram\'irez \cite{HR}, give further
+unrestricted counterexamples, using in particular clustering of
+approximation rows and primes in Bohr sets. We use these familiar
+ideas together with a different requirement: all the primes
+dividing a block of row indices must divide the convergent
+denominator actually selected by the reduction rule.
+
+The inhomogeneous conjecture using ordinary coprimality
+$\gcd(a,n)=1$ is distinct from Question 1.24. Recent
+counterexamples of Hauke-Treuer, Maynard and Pollington \cite{HMP}
+cover all nonzero rational shifts and certain Liouville shifts;
+He and Liao \cite{HL} construct a residual set of shifts.
+Hauke-Treuer's subsequent preprint \cite{HT} treats every nonzero
+shift for ordinary coprimality. These counterexamples have
+divergent ordinary totient sums and concern the ordinarily
+reduced set. Our counterexamples have convergent ordinary totient
+sums, divergent \emph{adapted} counts, and null unrestricted sets,
+so they do not follow from those results. In particular,
+they do not contradict the unrestricted weak inhomogeneous
+Duffin--Schaeffer theorem announced in \cite{OAI}, which has the
+ordinary totient sum as its divergence hypothesis. Earlier
+positive theorems in \cite{BHV} concern rational shifts or
+additional hypotheses involving the approximation of the shift.
+We do not change the structured-function theorem of Chow and
+Technau.
+
+\section{Preliminaries}
+
+For a convergent $U/D$ and row index $n$, the number of residues
+$a\bmod n$ with $\gcd(Da+U,n)=1$ is
+\begin{equation}
+ n\prod_{\substack{p\mid n\\p\nmid D}}(1-1/p).
+ \label{eq:count}
+\end{equation}
+Indeed, $\gcd(U,D)=1$. A prime divisor of $D$ never divides
+$Da+U$; each other prime $p$ excludes exactly one residue class
+modulo $p$. The Chinese remainder theorem gives \eqref{eq:count}.
+In particular, if $\rad(n)\mid D$, all residues are admissible.
+
+We use the standard continued-fraction recurrences. If consecutive
+denominators are $C,B$, with $B>1$, appending a digit $a\ge1$ gives
+next denominator $aB+C$; $\gcd(B,C)=1$. If $A/B$ is followed by
+a convergent of denominator $D$, every irrational in the
+corresponding continued-fraction cylinder satisfies
+\begin{equation}
+              |\gamma-A/B|<1/(BD).\label{eq:cf}
+\end{equation}
+An irrational number has irrationality exponent
+\begin{equation}
+ \mu(\gamma)=1+\limsup_{t\to\infty}\frac{\log q_{t+1}}{\log q_t}.
+ \label{eq:mu}
+\end{equation}
+Here $\mu(\gamma)$ is the supremum of $\nu$ with
+$|\gamma-a/b|<b^{-\nu}$ for infinitely many reduced rational $a/b$.
+Formula \eqref{eq:mu} follows from the usual two-sided convergent
+error bounds
+$(q_t(q_t+q_{t+1}))^{-1}<|\gamma-p_t/q_t|<(q_tq_{t+1})^{-1}$
+and Legendre's criterion that a reduced fraction with error
+less than $1/(2b^2)$ is a convergent. These facts about simple
+continued fractions are classical; see, for example, \cite{Khinchin}.
+
+We will use two classical prime-distribution results. For any
+integer $B\ge2$ the reciprocal sum of primes $p\equiv1\bmod B$
+diverges, by Mertens' theorem in arithmetic progressions
+\cite{Williams}. Also, if $\theta$ is irrational and $0<u<1/2$,
+then
+\begin{equation}
+ \sum_{\substack{p>2\ {\rm prime}\\\norm{p\theta}<u}}\frac1p
+                         =\infty .\label{eq:bohr}
+\end{equation}
+In fact, Vinogradov's prime equidistribution theorem \cite{Vin}
+gives proportion $2u$ among primes in the limit, and partial
+summation with the prime number theorem implies \eqref{eq:bohr}.
+See \cite[Section 1.3]{HR} for the relation to Bohr sets. Only
+ordinary one-dimensional prime equidistribution is needed here.
+
+\begin{lemma}[Assembly]\label{lem:assembly}
+Suppose finite nonempty blocks $\mathcal N_j\subset\N$ are strictly
+increasing and disjoint. On block $\mathcal N_j$ let
+$0<\psi_j(n)<1/2$ be assigned, and suppose
+\[
+ \lambda\left(\bigcup_{n\in\mathcal N_j}
+             \{x:\norm{nx-\gamma}<\psi_j(n)\}\right)\le\varepsilon_j,
+ \qquad
+ \sum_{n\in\mathcal N_j}\frac{\varphi(n)}n\psi_j(n)
+ \le\varepsilon_j
+\]
+with $\sum_j\varepsilon_j<\infty$. Define $\Psi$ by the block
+values and by $\Psi(n)=2^{-n-2}$ off the blocks. Then
+\eqref{eq:null} and \eqref{eq:ord} hold. Any fixed reduction
+rule whose weighted sum on infinitely many blocks is at least
+one has divergent full weighted sum.
+\end{lemma}
+\begin{proof}
+Off the blocks the row measures sum to at most
+$2\sum_n2^{-n-2}<\infty$. The union measures of the blocks are
+summable by assumption. Since each block is finite, the set of
+points lying in infinitely many rows is contained in the union
+of the two null limsup sets furnished by Borel--Cantelli.
+The bound on the ordinary sum follows from
+$\varphi(n)/n\le1$ and the block bounds. Divergence of each
+indicated sum follows by adding its block contributions.
+\end{proof}
+
+\section{Residual Liouville counterexamples}
+
+We prove Theorem \ref{thm:cutoff}, with the family possibly empty.
+Fix an integer $j\ge2$ and set $\varepsilon=2^{-j-4}$. Start with
+any finite continued-fraction prefix ending in $A/B$, $B>1$,
+and denote the previous denominator by $C$. Choose a nonempty
+finite set $\mathcal P$ of odd primes congruent to $1$ modulo
+$B$, putting $\Pi=\prod_{p\in\mathcal P}p$, such that
+\begin{equation}
+      \frac{\varepsilon}{4}
+      \prod_{p\in\mathcal P}(1+1/p)\ge1.
+      \label{eq:many}
+\end{equation}
+This is possible by divergence of the prime reciprocal sum.
+Since $B$ is coprime to $\Pi$, choose a new digit $a$ with
+$aB+C\equiv0\bmod\Pi$ and large enough that
+\[
+      D:=aB+C>\max\{j,B^j,4\Pi/(B\varepsilon)\}.
+\]
+The fraction of denominator $D$ will be denoted $U/D$.
+
+For each divisor $d\mid\Pi$ set $u_d=\varepsilon d/(4\Pi)$.
+Choose an integer $H\ge j$ sufficiently large that
+\[
+        F_i(n,u_d)\ge D\quad
+        (1\le i\le j,\ d\mid\Pi,\ n\ge D^H)
+\]
+for all the rules present. The hypothesis on each cutoff, and
+the finiteness of the collection of pairs $(i,d)$, justify this
+choice. If there is no additional cutoff rule, take $H=j$.
+Put $M=D^H$ and form the block
+\begin{equation}
+ \mathcal N=\{Md:d\mid\Pi\},\qquad \psi(Md)=u_d.
+ \label{eq:resblock}
+\end{equation}
+Extend the prefix by one more digit, making its denominator $E$
+strictly exceed $M\Pi$ and every number $F_i(Md,u_d)$ appearing
+in the finite collection above. All further continuations of
+this extended prefix have the following properties.
+
+First, for $\eta\in[1/j,1)$ and $n\in\mathcal N$,
+\[
+ D\le M^{1/j}\le n^\eta\le n\le M\Pi<E.
+\]
+Consequently $U/D$ is the convergent used throughout the block
+by every such exponent, and also by each of the first $j$
+additional cutoff rules. All prime divisors of $Md$ divide
+$D$, since $\Pi\mid D$. Formula \eqref{eq:count} makes every
+residue admissible. The adapted weighted sum on this block is
+therefore
+\begin{equation}
+ \sum_{d\mid\Pi}\psi(Md)
+   =\frac{\varepsilon}{4}
+          \prod_{p\in\mathcal P}(1+1/p)\ge1.\label{eq:mass}
+\end{equation}
+The ordinary weighted sum is much smaller. In fact,
+$\rad(Md)=\rad(D)$, so
+\begin{align}
+ \sum_{d\mid\Pi}\frac{\varphi(Md)}{Md}\psi(Md)
+ &\le\frac{\varepsilon}{4}
+          \prod_{p\in\mathcal P}(1-1/p)(1+1/p) \notag\\
+ &\le \frac{\varepsilon}{4}.\label{eq:small}
+\end{align}
+
+Second, \eqref{eq:cf} gives
+$|\gamma-A/B|<\varepsilon/(4\Pi)$. For $n=Md$,
+write $e=\Pi/d$. Because $e\equiv1\bmod B$, the numbers
+$e A/B$ and $A/B$ have the same fractional part. Hence
+\[
+ \norm{Md x-\gamma}<u_d
+ \ \Longrightarrow\
+ \norm{M\Pi x-A/B}<e u_d+e|\gamma-A/B|\le\varepsilon/2 .
+\]
+Multiplication by $M\Pi$ preserves normalized Haar measure
+on $\T$. Thus the union of the unrestricted rows in
+\eqref{eq:resblock} has measure at most $\varepsilon$.
+
+For every $j\ge2$ let $\mathcal U_j$ be the union of the
+interiors of all continued-fraction cylinders obtainable by
+this construction (over all starting prefixes). These are
+open dense subsets of $\R$. Indeed, cylinders of finite
+prefixes with denominator $B>1$ form a neighborhood basis
+at irrational points, and the construction always produces
+a subcylinder. Every irrational point of a produced
+cylinder has the indicated prefix and enjoys the block
+bounds. Removing the rationals, the intersection
+$\bigcap_{j\ge2}\mathcal U_j$ is residual. For each irrational
+$\gamma$ in this intersection, pick one witnessing block for
+some $j_1\ge2$. Inductively choose $j_{k+1}$ strictly larger
+than $j_k$ and the largest row index of the preceding block,
+then choose a witnessing block for $\gamma\in\mathcal U_{j_{k+1}}$.
+Its smallest row index is greater than $j_{k+1}$. The blocks
+are thus strictly increasing, and their errors $\varepsilon$
+are summable.
+
+Use Lemma \ref{lem:assembly}. Any fixed power exponent $\eta>0$
+is at least $1/j_k$ for all sufficiently large $k$. Each
+fixed additional cutoff rule is likewise covered at all
+sufficiently late stages. By \eqref{eq:mass} their respective
+series diverge. The ordinary series converges by
+\eqref{eq:small}. Finally, the witnessing convergent $A/B$
+satisfies
+\[
+             |\gamma-A/B|<B^{-j_k-1}.
+\]
+The denominators $B$ tend to infinity: for an individual
+irrational $\gamma$, there are only finitely many convergents
+with $B$ bounded, and their next denominators $D$ are fixed,
+whereas $D>j_k$. Thus $\gamma$ is Liouville. This proves
+Theorem \ref{thm:cutoff}, and the residual assertion of
+Theorem \ref{thm:main}.
+
+\section{Counterexamples with irrationality exponent two}
+
+A different block construction allows small logarithmic gaps
+between consecutive convergent denominators. The key point is
+that a prescribed squarefree modulus can be forced into a
+convergent denominator using only digits $1$ and $2$.
+
+\begin{lemma}[Modular steering]\label{lem:steer}
+Starting with any finite continued-fraction prefix, and given
+a squarefree positive integer $L$, one can append a finite
+word of digits $1,2$ such that its last denominator $D$ is
+a multiple of $L$. Moreover $D$ can be taken arbitrarily large.
+\end{lemma}
+\begin{proof}
+The current pair of denominators $(b,c)$ is primitive, and
+appending a digit $d$ acts on the column vector by
+$M_d=\left(\begin{smallmatrix}d&1\\1&0\end{smallmatrix}\right)$.
+In the finite group $\operatorname{GL}_2(\Z/L\Z)$,
+each inverse of $M_1,M_2$ is a positive power of the
+matrix itself. The group they generate contains
+\[
+ U=M_2 M_1^{-1}=\begin{pmatrix}1&1\\0&1\end{pmatrix},
+ \qquad
+ V=M_1^{-1}M_2=\begin{pmatrix}1&0\\1&1\end{pmatrix}.
+\]
+For each prime $p\mid L$, choose $t_p$ so that $b+t_pc\not\equiv
+0\bmod p$: if $c=0$ modulo $p$ this is automatic, and otherwise
+only one value is forbidden. The Chinese remainder theorem
+gives a common $t$ modulo $L$. Apply $U^t$ to obtain $(b',c)$
+with $b'$ a unit modulo $L$. Next apply
+$V^{(1-c)(b')^{-1}}$ to obtain $(b',1)$ and finally
+$U^{-b'}$ to obtain $(0,1)$. All these group actions are products
+of the two positive generators, so they can be implemented
+by a finite sequence of digits $1,2$ (in the order of action).
+
+Once the state is $(0,1)$ modulo $L$, repetition of digit $1$
+a multiple of the finite order of $M_1$ modulo $L$ preserves
+that state while the integer denominators grow without bound.
+The case $L=1$ is immediate.
+\end{proof}
+
+\begin{lemma}[Bohr block with small logarithmic gap]\label{lem:smallgap}
+Fix a finite prefix with last denominator greater than one,
+an upper threshold $T\ge1$, $0<\varepsilon<1/8$,
+$0<\delta\le1/2$, and $0<\alpha\le\beta\le1$ with
+$\beta/\alpha\le1+\delta$. There is an extended prefix
+obtained by appending digits $1,2$ and then a single positive
+digit, together with a finite block $\mathcal N$ of row
+indices greater than $T$ and values $0<\psi(n)<1/2$, such
+that for every irrational continuation $\gamma$:
+\begin{enumerate}
+\item the union of unrestricted block rows has measure
+at most $\varepsilon$;
+\item the ordinary weighted sum on the block is at most
+$\varepsilon$;
+\item for each $\eta\in[\alpha,\beta]\cap(0,1)$ the last
+convergent selected at every row is the same, and
+$\varphi_{\gamma,\eta}(n)=n$ throughout the block, with
+$\sum_{n\in\mathcal N}\psi(n)\ge1$;
+\item denoting the last two denominators by $D,E$, the gap
+satisfies
+\[
+        \frac{\log E}{\log D}\le1+5\delta.
+\]
+The penultimate denominator $D$ can be chosen arbitrarily large.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Take an irrational $\theta$ extending the initial prefix
+by an infinite string of digits $1$. By \eqref{eq:bohr},
+choose a finite set $\mathcal P$ of odd primes satisfying
+$\norm{p\theta}<\varepsilon/8$ and
+\[
+             S:=\sum_{p\in\mathcal P}1/p\ge 4/\varepsilon.
+\]
+Write $\Pi=\prod_{p\in\mathcal P}p$. Extend the given prefix
+by sufficiently many digits $1$ that its cylinder lies
+within distance $\varepsilon/(8\max\mathcal P)$ of $\theta$.
+On this entire cylinder,
+\begin{equation}
+               \norm{p\gamma}<\varepsilon/4
+                             \quad(p\in\mathcal P).\label{eq:close}
+\end{equation}
+Apply Lemma \ref{lem:steer} with $L=2\Pi$ to append digits
+$1,2$ and reach a denominator $D$ divisible by $2\Pi$ and
+satisfying $D>T$ and
+$\max\{\Pi,2\}\le D^\delta$. We may increase $D$ beyond any
+prescribed threshold.
+
+Let $M$ be the smallest power of two at least $D^{1/\alpha}$,
+so that $D^{1/\alpha}\le M<2D^{1/\alpha}$. Define
+\begin{equation}
+    \mathcal N=\{M\Pi/p:p\in\mathcal P\},\qquad
+    \psi(M\Pi/p)=\frac{\varepsilon}{4p}.\label{eq:bohrblock}
+\end{equation}
+The previous denominator before $D$ is some $C$ with
+$0<C<D$. Appending one last digit produces a denominator
+of the form $aD+C$; take it in
+\[
+              D^{1+4\delta}\le E<D^{1+4\delta}+D.
+\]
+For each $n\in\mathcal N$ and $\eta\in[\alpha,\beta]$,
+\[
+ D\le M^\alpha\le n^\eta
+        \le(M\Pi)^\beta
+        < 2^\beta D^{\beta/\alpha+\delta\beta}
+        \le D^{1+3\delta}<E.
+\]
+Indeed $\beta\le1$, $\beta/\alpha\le1+\delta$ and
+$2\le D^\delta$. Also $E<2D^{1+4\delta}\le D^{1+5\delta}$.
+Thus the selected denominator is $D$ and the logarithmic gap
+bound holds. Each $n$ exceeds $T$ and has radical dividing
+$D$. Formula \eqref{eq:count} proves the full admissibility
+claim and the adapted block contribution is
+$\varepsilon S/4\ge1$.
+
+For the ordinary weighted contribution, observe that
+$M$ is a positive power of two and $\Pi$ is odd squarefree.
+We have
+\begin{align*}
+ \sum_{p\in\mathcal P}
+  \frac{\varphi(M\Pi/p)}{M\Pi/p}\,\frac{\varepsilon}{4p}
+ &=\frac{\varepsilon}{8}
+     \prod_{r\in\mathcal P}(1-1/r)
+         \sum_{p\in\mathcal P}\frac1{p-1}\\
+ &\le\frac{3\varepsilon}{16} S e^{-S}\le\varepsilon .
+\end{align*}
+Here $p\ge3$, and $1-1/r\le e^{-1/r}$.
+
+Finally, by multiplying each row condition by its omitted
+prime $p$ and using \eqref{eq:close}, one obtains
+\[
+ \norm{(M\Pi/p)x-\gamma}<\varepsilon/(4p)
+       \ \Longrightarrow\
+ \norm{M\Pi x}<\varepsilon/2.
+\]
+The same containing set works for all rows of the block
+and has measure $\varepsilon$. All properties persist
+under the remaining continued-fraction extensions.
+\end{proof}
+
+\begin{proof}[Proof of the exponent-two case]
+Begin with an arbitrary continued-fraction cylinder whose last
+denominator exceeds one. At round $m\ge2$, set $\delta=1/m$
+and cover $[1/m,1]$ by finitely many closed subintervals
+$[\alpha,\beta]$ with $\beta/\alpha\le1+1/m$. This can be
+done by making a geometric subdivision, cutting off the
+last endpoint at $1$. For each interval append a prefix
+and a block by Lemma \ref{lem:smallgap}. Enumerate the
+resulting blocks in chronological order by $j$, use
+$\varepsilon_j=2^{-j-4}$, and take $T$ greater than all
+previous row indices. At each application choose $D$ also
+so large that $D^{4/m}\ge m$.
+
+The infinite sequence of digits determines an irrational
+$\gamma$ in the starting cylinder. The finite block bounds
+pass to this shift. Define $\Psi$ by Lemma \ref{lem:assembly}.
+The null-set and ordinary convergence assertions follow from that lemma.
+For any fixed $0<\eta<1$ the number $\eta$ belongs to at
+least one interval in every sufficiently late round. Each
+such block contributes at least one to the corresponding
+adapted weighted sum. This proves \eqref{eq:ad} for all
+$\eta$ simultaneously.
+
+At all appended digits of size $1$ or $2$, the consecutive
+denominators obey $q_{t+1}\le3q_t$. At the one other digit
+per block, Lemma \ref{lem:smallgap} gives the bound
+$\log q_{t+1}/\log q_t\le1+5/m$. Each round contains
+finitely many steps. As $m\to\infty$ and $q_t\to\infty$,
+these estimates imply
+\[
+            \limsup_{t\to\infty}
+                  \frac{\log q_{t+1}}{\log q_t}=1,
+\]
+the reverse inequality being automatic from eventual
+strict increase of denominators. Formula \eqref{eq:mu}
+therefore yields $\mu(\gamma)=2$.
+The additional size choice $D^{4/m}\ge m$ also makes the
+ratios $E/D\ge m$ along selected blocks, so the constructed
+digits are unbounded. In particular, this construction
+does not yield badly approximable shifts. The initial
+cylinder was arbitrary, which establishes density.
+\end{proof}
+
+\section{Limits of the conclusions}
+
+The obstruction is that the adapted totient can equal $n$
+on an entire cluster, even where the clustering makes the
+unrestricted measure very small. Controlling the
+cutoff denominator, rather than merely selecting some
+convergent after the construction, is essential to the
+counterexample.
+
+The results do not decide whether the dichotomy holds for
+a fixed badly approximable shift, or for almost every
+shift. For example, if the partial quotients of a shift
+are bounded by $A$, the rows using a particular denominator
+$D$ at a fixed exponent $\eta$ lie in
+\[
+      D^{1/\eta}\le n<((A+1)D)^{1/\eta}.
+\]
+For a single block of the form \eqref{eq:bohrblock}
+using that denominator, all omitted primes lie in an
+interval of multiplicative ratio at most $(A+1)^{1/\eta}$.
+The reciprocal mass of such primes is bounded uniformly
+for fixed $A,\eta$: even the corresponding sum over all
+positive integers is bounded by $1+\eta^{-1}\log(A+1)$.
+Thus this particular single-denominator construction cannot
+produce arbitrarily large reciprocal mass with summably
+small $\varepsilon$. This is a limitation of the method,
+not a positive theorem for bounded partial quotients.
+Likewise the additional-cutoff result does not cover rules
+that stay bounded at fixed tolerance, such as
+$F(n,u)=\min\{n,u^{-1}\}$. Whether a different reduction
+rule can give a sharp measure dichotomy remains a separate
+question.
+
+\section*{AI-use declaration}
+AI tools contributed substantially to the development of the
+counterexample constructions, proof expansion, adversarial
+checking, literature comparison, and preparation of this
+manuscript. The proofs are written in conventional mathematical
+form for independent verification. This work has not been
+formally verified or externally peer reviewed.
+
+\begin{thebibliography}{99}
+\bibitem{BHV}
+V.~Beresnevich, M.~Hauke and S.~Velani,
+\emph{Borel--Cantelli, zero-one laws and inhomogeneous
+Duffin--Schaeffer}, preprint (2024),
+\href{https://arxiv.org/abs/2406.19198}{arXiv:2406.19198}.
+\bibitem{CHPR}
+S.~Chow, M.~Hauke, A.~Pollington and F.~A.~Ram\'irez,
+\emph{General Duffin--Schaeffer-type counterexamples in diophantine
+approximation}, preprint (2025),
+\href{https://arxiv.org/abs/2504.16565}{arXiv:2504.16565}.
+\bibitem{CT}
+S.~Chow and N.~Technau,
+\emph{Littlewood and Duffin--Schaeffer-type problems in diophantine
+approximation}, Mem. Amer. Math. Soc. \textbf{296} (2024),
+no.~1475, v+74 pp.,
+\href{https://doi.org/10.1090/memo/1475}{doi:10.1090/memo/1475};
+\href{https://arxiv.org/abs/2010.09069v2}{arXiv:2010.09069v2}.
+\bibitem{HT}
+M.~Hauke-Treuer,
+\emph{A complete disproof of the inhomogeneous Duffin--Schaeffer
+conjecture}, preprint (December 23, 2026),
+\href{https://arxiv.org/abs/2612.38673v1}{arXiv:2612.38673v1}.
+\bibitem{HMP}
+M.~Hauke-Treuer, J.~Maynard and A.~Pollington,
+\emph{Counterexamples to the inhomogeneous Duffin--Schaeffer
+conjecture}, preprint (2026),
+\href{https://arxiv.org/abs/2609.30921}{arXiv:2609.30921}.
+\bibitem{HL}
+Y.~He and L.~Liao,
+\emph{Counterexamples to the inhomogeneous Duffin--Schaeffer
+conjecture for a residual set of shifts}, preprint (2026),
+\href{https://arxiv.org/abs/2609.30870v2}{arXiv:2609.30870v2}.
+\bibitem{HR}
+S.~M.~Hesseling and F.~A.~Ram\'irez,
+\emph{Duffin--Schaeffer examples, real residue systems, and
+Bohr-set primes}, preprint (2026),
+\href{https://arxiv.org/abs/2602.23511v2}{arXiv:2602.23511v2}.
+\bibitem{Khinchin}
+A.~Ya.~Khinchin,
+\emph{Continued Fractions}, University of Chicago Press, 1964.
+\bibitem{KM}
+D.~Koukoulopoulos and J.~Maynard,
+\emph{On the Duffin--Schaeffer conjecture},
+Ann. of Math. (2) \textbf{192} (2020), 251--307.
+\bibitem{OAI}
+OpenAI,
+\emph{The weak inhomogeneous Duffin--Schaeffer conjecture},
+preprint (September 25, 2026),
+\href{https://github.com/openai/math/tree/main/preprints/The-weak-inhomogeneous-Duffin-Schaeffer-conjecture-September-25-2026}{public preprint repository}.
+\bibitem{Ram}
+F.~A.~Ram\'irez,
+\emph{Counterexamples, covering systems, and zero-one laws for
+inhomogeneous approximation}, Int. J. Number Theory
+\textbf{13} (2017), 633--654,
+\href{https://arxiv.org/abs/1508.04406}{arXiv:1508.04406}.
+\bibitem{Vin}
+I.~M.~Vinogradov,
+\emph{Some theorems concerning the theory of primes},
+Mat. Sb. \textbf{2(44)} (1937), 179--195.
+\bibitem{Williams}
+K.~S.~Williams,
+\emph{Mertens' theorem for arithmetic progressions},
+J. Number Theory \textbf{6} (1974), 353--359,
+\href{https://doi.org/10.1016/0022-314X(74)90032-8}{doi:10.1016/0022-314X(74)90032-8}.
+\end{thebibliography}
+\end{document}

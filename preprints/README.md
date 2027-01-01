@@ -4,13 +4,14 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**622 preprints / 622 篇预印本** · **622 Zenodo DOI links / 622 条 Zenodo DOI 链接** (2027-01-01).
+**626 preprints / 626 篇预印本** · **622 Zenodo DOI links / 622 条 Zenodo DOI 链接** (2027-01-01).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
 | ABREUAFFINE | Counterexamples to the Li–Jia conjecture and complete affine maximal type graphs | [10.5281/zenodo.25832439](https://doi.org/10.5281/zenodo.25832439) | [Paper and sources](2026-12-31/ABREUAFFINE/README.md) |
 | AMCRA-P2 | An l1 dichotomy for projective Banach lattices | [10.5281/zenodo.25778116](https://doi.org/10.5281/zenodo.25778116) | [Paper and sources](2026-12-29/AMCRA-P2/README.md) |
 | ARITHLIB | A multiplicity-weighted likely intersection bound for arithmetic tori | [10.5281/zenodo.25829901](https://doi.org/10.5281/zenodo.25829901) | [Paper and sources](2026-12-31/ARITHLIB/README.md) |
+| BAREKETSTRONG | The reverse Faber–Krahn inequality at uniform strong Robin coupling on convex domains | — | [Paper and sources](2027-01-01/BAREKETSTRONG/README.md) |
 | BEH5 | Individual Betti bounds for cyclic quotients in height five | [10.5281/zenodo.25825976](https://doi.org/10.5281/zenodo.25825976) | [Paper and sources](2026-12-31/BEH5/README.md) |
 | BEZIVINAMBIGUITY | Bézivin rational series and finite ambiguity in all characteristics | [10.5281/zenodo.25859126](https://doi.org/10.5281/zenodo.25859126) | [Paper and sources](2027-01-01/BEZIVINAMBIGUITY/README.md) |
 | BICYCLERIGIDITY | Global near-half compactness and arithmetic rigidity for planar bicycle curves | [10.5281/zenodo.25858897](https://doi.org/10.5281/zenodo.25858897) | [Paper and sources](2027-01-01/BICYCLERIGIDITY/README.md) |
@@ -21,6 +22,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | CHRISTFOURIER | Ellipsoids are not local maximizers of Fourier indicator moments near exponent two | [10.5281/zenodo.25836923](https://doi.org/10.5281/zenodo.25836923) | [Paper and sources](2026-12-31/CHRISTFOURIER/README.md) |
 | COVARSIGN | Covariogram sign rigidity in arbitrary dimension and uniqueness under smoothness or strict convexity | [10.5281/zenodo.25831682](https://doi.org/10.5281/zenodo.25831682) | [Paper and sources](2026-12-31/COVARSIGN/README.md) |
 | CPLOG | Arithmetic in the full principal-unit logarithm on Cp | [10.5281/zenodo.25828898](https://doi.org/10.5281/zenodo.25828898) | [Paper and sources](2026-12-31/CPLOG/README.md) |
+| CTSHIFTREDUCED | Counterexamples to the shift-reduced inhomogeneous Duffin–Schaeffer dichotomy | — | [Paper and sources](2027-01-01/CTSHIFTREDUCED/README.md) |
 | CUBICCOVER | Normal cubic covers with prescribed trace kernel and homological tests for local rings | [10.5281/zenodo.25858835](https://doi.org/10.5281/zenodo.25858835) | [Paper and sources](2027-01-01/CUBICCOVER/README.md) |
 | DEMAILLYRADICAL | The generalized Demailly inequality for geometrically reduced homogeneous ideals | [10.5281/zenodo.25858904](https://doi.org/10.5281/zenodo.25858904) | [Paper and sources](2027-01-01/DEMAILLYRADICAL/README.md) |
 | FALCONERNORM | The Falconer bound for curved and stratified convex norms | [10.5281/zenodo.25831777](https://doi.org/10.5281/zenodo.25831777) | [Paper and sources](2026-12-31/FALCONERNORM/README.md) |
@@ -613,6 +615,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | ROBINEXTENSIONS | Planar cap limits and failure of positive-Robin spectral comparisons on convex domains | [10.5281/zenodo.25858889](https://doi.org/10.5281/zenodo.25858889) | [Paper and sources](2027-01-01/ROBINEXTENSIONS/README.md) |
 | SAFFARIVAUGHAN | Two conjectural extensions of Saffari and Vaughan: paired Dickman limit laws at logarithmic-power cutoffs | [10.5281/zenodo.25829877](https://doi.org/10.5281/zenodo.25829877) | [Paper and sources](2026-12-31/SAFFARIVAUGHAN/README.md) |
 | SELFPOLAR | Symplectically self-polar polytopes: counterexamples to rigidity and rational approximation | [10.5281/zenodo.25836987](https://doi.org/10.5281/zenodo.25836987) | [Paper and sources](2026-12-31/SELFPOLAR/README.md) |
+| SERRESURFACE | A one-sided surface resolution formula for the product bound on local intersection multiplicity | — | [Paper and sources](2027-01-01/SERRESURFACE/README.md) |
 | SHANNON45 | Fourth and fifth derivatives of Shannon entropy power under log-concavity | [10.5281/zenodo.25857902](https://doi.org/10.5281/zenodo.25857902) | [Paper and sources](2027-01-01/SHANNON45/README.md) |
 | SHANNONDISCRETE | Sign changes of every higher entropy-power derivative for uniformly separated discrete inputs | [10.5281/zenodo.25857908](https://doi.org/10.5281/zenodo.25857908) | [Paper and sources](2027-01-01/SHANNONDISCRETE/README.md) |
 | SIMPLEXMOM | Sharp moments of random simplices under a second-moment constraint: the Eisenberg-Sullivan conjecture and a planar transition | [10.5281/zenodo.25830876](https://doi.org/10.5281/zenodo.25830876) | [Paper and sources](2026-12-31/SIMPLEXMOM/README.md) |
@@ -623,6 +626,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | UNIFORMINJECTION | Optimal-order degree for uniform polynomial injections over number fields | [10.5281/zenodo.25837457](https://doi.org/10.5281/zenodo.25837457) | [Paper and sources](2026-12-31/UNIFORMINJECTION/README.md) |
 | UNIFORMIZATION | Tame and arithmetic restrictions of automorphic functions and compact convex uniformizations | [10.5281/zenodo.25832483](https://doi.org/10.5281/zenodo.25832483) | [Paper and sources](2026-12-31/UNIFORMIZATION/README.md) |
 | VASSCOVER | Uniform finite-state approximation of VASS coverability traces for algebraic matrix closure | [10.5281/zenodo.25859134](https://doi.org/10.5281/zenodo.25859134) | [Paper and sources](2027-01-01/VASSCOVER/README.md) |
+| VASSEXACT | Computing algebraic closures of exact VASS reachability traces with invertible matrix weights | — | [Paper and sources](2027-01-01/VASSEXACT/README.md) |
 | VITERBOPROD | The Ekeland-Hofer-Zehnder volume bound for affine products of Euclidean balls | [10.5281/zenodo.25829951](https://doi.org/10.5281/zenodo.25829951) | [Paper and sources](2026-12-31/VITERBOPROD/README.md) |
 | WEIGHTEDBP | The weighted Busemann–Petty problem for powers and radial densities | [10.5281/zenodo.25858895](https://doi.org/10.5281/zenodo.25858895) | [Paper and sources](2027-01-01/WEIGHTEDBP/README.md) |
 | WEIGHTEDBUBBLES | Weighted multi-bubbles and curvature comparison for Euclidean surface tensions | [10.5281/zenodo.25832448](https://doi.org/10.5281/zenodo.25832448) | [Paper and sources](2026-12-31/WEIGHTEDBUBBLES/README.md) |
