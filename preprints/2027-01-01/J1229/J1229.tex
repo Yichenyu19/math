@@ -1,0 +1,204 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newcommand{\ind}{\mathbf{1}}
+\title{Recurrence of Markov chain traces without a stationary measure}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{60J10, 60J45, 05C81}
+\keywords{Markov chain, trace, recurrence, expected conductance, stationary extension}
+\begin{document}
+\sloppy
+\begin{abstract}
+The trace-recurrence theorem of Benjamini and Hermon
+assumes an irreducible transient Markov chain admitting
+a stationary measure. We remove both assumptions on
+the original chain, including for the deterministic
+network of expected traversal counts. The reduction first
+kills the given chain with uniformly controlled loss of
+Green occupation, then adds one auxiliary ray supplying
+a stationary inflow. This also gives an explicit proof
+of the unrestricted random trace statement previously
+stated in the literature.
+\end{abstract}
+\maketitle
+\section{Result}
+For a time-homogeneous countable-state Markov chain $X$
+started at $o$, let $N(x,y)$ count its traversals of the
+undirected edge $\{x,y\}$, in either direction. The random
+trace graph has vertex set the visited states and edge
+set the traversed edges. In the expected-count network
+put conductance $c(x,y)=\mathbb E_oN(x,y)$ on each
+edge with positive expectation. Holding loops may be
+dropped throughout, as they do not affect electrical
+recurrence.
+
+\begin{thm}\label{thm:main}
+Suppose almost surely each state has only finitely many
+visits. Then (i) the random unweighted trace is almost
+surely recurrent for simple random walk; (ii) the
+random trace weighted by traversal counts is almost
+surely recurrent; and (iii) the deterministic
+expected-count network on accessible states is recurrent.
+\end{thm}
+Benjamini--Hermon \cite[Theorem 1]{BH} proved precisely the
+three conclusions under irreducibility and the existence
+of a stationary measure. Their theorem allows a
+non-locally-finite support graph, provided finite incident
+conductances in the networks. Their Remark 1.1 and Section
+8 discuss weakening stationarity. We give a full reduction
+to that theorem for arbitrary chains satisfying the
+stated transience hypothesis. For historical clarity,
+Halberstam--Hutchcroft \cite[Remark 4]{HH} already state
+the unqualified count-weighted random-trace assertion,
+attributing it to earlier work. Our claim here is the
+explicit all-three-arm proof, including deterministic
+expected counts, without the two auxiliary hypotheses,
+not the first statement of random-trace recurrence.
+
+\section{Small killing and uniform Green comparison}
+Restrict to the states accessible from $o$ (a forward-closed
+set $V$). Put
+\[
+  G(x,y)=\sum_{n\ge0}P^n(x,y),\quad
+  g(y)=G(o,y),\quad h_x=\mathbb P_o(T_x<\infty)>0 .
+\]
+Each accessible state is transient: if its return
+probability were one then hitting it would give infinitely
+many visits with positive probability. Consequently all
+$G(x,y)$ are finite, and $g(y)$ is strictly positive.
+The hitting-time decomposition gives
+\[
+                        g(y)\ge h_xG(x,y). \tag{1}
+\]
+Fix $0<\delta<1/2$. Choose strictly positive $\epsilon_x\le1/2$
+so that
+\[
+                \sum_{x\in V}\frac{g(x)\epsilon_x}{h_x}<\delta.
+                \tag{2}
+\]
+This is possible by enumerating $V$ and taking a small
+summable sequence times $h_x/g(x)$.
+Independently kill the chain before each departure from $x$
+with probability $\epsilon_x$. The killed kernel is
+$K(x,y)=(1-\epsilon_x)P(x,y)$. Write
+\[
+       \mu(y)=\sum_{n\ge0} K^n(o,y),\qquad
+       L=\sum_x\mu(x)\epsilon_x.
+\]
+The last quantity is the probability of ever being killed.
+We have $0<\mu(y)\le g(y)$, $\mu=\delta_o+\mu K$, and
+$L<\delta$ by (2). Moreover
+\begin{equation}
+               \mu(y)\ge(1-\delta)g(y)\quad(y\in V).
+               \label{eq:compare}
+\end{equation}
+To verify this, couple killed and original paths. Conditional
+on the first kill occurring at $x$ before departing, the
+expected subsequent visits removed at $y$ equal
+$(PG)(x,y)=G(x,y)-\ind_{\{x=y\}}$, since the visit at the
+killing state is counted. Tonelli, (1) and (2) give
+\[
+ g(y)-\mu(y)
+ =\sum_x\mu(x)\epsilon_x(PG)(x,y)
+ \le \sum_xg(x)\epsilon_xG(x,y)
+ <\delta g(y).
+\]
+This proves the pointwise comparison.
+
+\section{A stationary extension}
+Adjoin a disjoint infinite ray $s_0,s_1,\ldots$.
+For a constant $A>0$ define directed edge flows by
+\[
+\begin{array}{ll}
+F(x,y)=\mu(x)K(x,y),&x,y\in V,\\
+F(x,s_0)=\mu(x)\epsilon_x,&x\in V,\\
+F(s_0,o)=1,&\\
+F(s_j,s_{j+1})=A,\quad F(s_{j+1},s_j)=A+1-L,&j\ge0,
+\end{array}
+\]
+all other flows being zero. Let $\pi(v)=\sum_wF(v,w)$
+and $Q(v,w)=F(v,w)/\pi(v)$. These row sums are finite
+and positive. At each original state the inflow equals
+$(\mu K)(x)+\ind_{\{x=o\}}=\mu(x)$, its outflow.
+The incoming total at $s_0$ is $L+(A+1-L)=A+1$,
+matching the outgoing total. At every other ray state
+the incoming and outgoing totals equal $2A+1-L$.
+It follows that $\pi Q=\pi$, so $Q$ has a stationary
+measure. It is irreducible: each original accessible
+state reaches $s_0$ with positive probability, $s_0$
+reaches $o$ and the whole ray, and $o$ reaches all
+old states along original positive-probability paths.
+
+From $o$, couple $Q$ with the original path until the first
+kill transition to $s_0$. With probability $1-L>0$ this
+transition never occurs; on that event the entire path
+agrees with the original path and visits $o$ only finitely
+often almost surely. Irreducibility of $Q$ implies it is
+transient. Thus \cite[Theorem 1]{BH} applies to $Q$.
+
+\section{Transfer of the conclusions}
+On the no-kill event the two path traces and traversal
+counts coincide forever. The count-weighted trace of $Q$
+is almost surely recurrent by the cited theorem, so
+the probability of a transient original count-weighted
+trace is at most $L<\delta$. Send $\delta\downarrow0$
+over a countable sequence of these constructions.
+The unweighted trace is recurrent by Rayleigh monotonicity.
+
+For original directed edges the expected number of
+$x\to y$ transitions of $Q$ before the first kill equals
+\[
+      \mu(x)(1-\epsilon_x)P(x,y)
+                \ge\tfrac12(1-\delta)g(x)P(x,y)
+\]
+by \eqref{eq:compare}. The total expected-count network
+of $Q$ therefore dominates, edgewise on $V$, the
+expected-count network of the original chain after
+multiplying all its conductances by $\tfrac12(1-\delta)$.
+The full expected-count network of $Q$ is recurrent
+by the cited theorem. Its subnetwork on $V$ with
+these smaller conductances is recurrent by Rayleigh
+monotonicity. Scaling by a constant does not affect
+recurrence, proving (iii). The original incident
+conductance sums are finite by $g=\delta_o+gP$:
+\[
+          \sum_y\big(g(x)P(x,y)+g(y)P(y,x)\big)
+              =2g(x)-\ind_{\{x=o\}}.
+\]
+The support graph is connected on the accessible states.
+These observations justify electrical monotonicity
+even if infinitely many neighbors are possible. Each
+vertex of the actual random trace has only finitely
+many incident traversals under the hypothesis. This
+establishes all parts of Theorem \ref{thm:main}.\qed
+
+The construction supplies an irreducible stationary
+transient extension that realizes the entire original
+path with arbitrarily high probability and preserves
+every killed Green occupation multiplicatively.
+No stationary measure is asserted for the original
+chain, and no extension to non-Markov or
+time-inhomogeneous trajectories is claimed.
+
+\section*{AI-use declaration}
+AI tools contributed substantially to proof development,
+checking, literature comparisons and manuscript preparation.
+This work has not been formally verified or externally
+peer reviewed.
+\begin{thebibliography}{9}
+\bibitem{BH} I.~Benjamini and J.~Hermon,
+\emph{Recurrence of Markov chain traces},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{56}
+(2020), 734--759, \href{https://arxiv.org/abs/1711.03479v4}{arXiv:1711.03479v4}.
+\bibitem{HH} N.~Halberstam and T.~Hutchcroft,
+\emph{Proof of the Diaconis--Freedman conjecture on
+partially-exchangeable processes},
+\href{https://arxiv.org/abs/2405.20276}{arXiv:2405.20276}, 2024.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,88 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Id}{Id}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\newcommand{\aideclaration}{\section*{AI involvement} Generative AI contributed substantially to the development, checking, and drafting of the proof. This manuscript reports an internal mathematical review, not external peer review or formal verification.}
+
+\title[Attractive heat-bath dynamics]{Sharp coupon-collector lower bounds for attractive heat-bath dynamics}
+\subjclass[2020]{60J10,82B20,82C20}
+\emergencystretch=2em
+\begin{document}
+\begin{abstract}
+We prove a universal lower bound with sharp leading constant one half for random-scan ferromagnetic Ising heat-bath mixing with arbitrary external fields. More generally, for a full-support attractive ordered product Gibbs distribution with independently sampled blocks of size at most \(b\), the mixing time is at least \((n/(2b))(\log(n/b)-\log\log(n/b))-O(n/b)\). This answers the arbitrary-field arm of the question raised by Ding and Peres.
+\end{abstract}
+\maketitle
+\section{Statement}
+Ding and Peres \cite[final Remark, p.~10 of the revised preprint]{DP} ask about general external fields, Potts systems and proper colorings. The zero-field sharp leading constant \(1/2\) is already established in their appendix. Our result settles the arbitrary-field ferromagnetic Ising arm and extends to ordered attractive block updates; it makes no claim about Potts models or proper colorings without this order.
+
+\begin{theorem}\label{thm}
+Let \(\mu\) be a full-support probability on a product of \(n\) finite linearly ordered sets, each with at least two elements. Independently at each discrete step sample a block \(A\) from a fixed distribution, with \(|A|\le b\) and every coordinate included with positive probability. Heat-bath update that block. Assume each block update admits a coupling preserving coordinatewise order for any two ordered initial configurations. Write \(N=n/b\). For all sufficiently large \(N\) the worst-start total variation mixing time satisfies
+\[
+t_{\rm mix}(1/4)\ge\frac N2(\log N-\log\log N)-C N
+\]
+with absolute \(C\). In particular for ferromagnetic Ising heat-bath dynamics with arbitrary real external fields this applies to all such random block scans. For single-site uniform scan the leading constant \(1/2\) is sharp.
+\end{theorem}
+For the Ising assertion, inside a given block condition on two ordered exterior configurations. The conditional single-site probabilities of the upper spin increase in neighbors and the exterior since the couplings are nonnegative. Couple two conditional chains by common sites and uniforms, starting at the respective minimal configurations. Their order persists and, by full support and finiteness, a stationary limit couples the two block conditional distributions in order. This supplies the hypothesis.
+
+\section{Proof}
+Each heat-bath kernel is a conditional expectation projection on \(L^2(\mu)\), so their average \(P\) is self-adjoint positive semidefinite. Full support and positive inclusion render the chain irreducible. Let \(\tau\) be the reciprocal spectral gap. The standard eigenfunction test gives \(t_{\rm mix}(1/4)\ge(\tau-1)\log2\): a nonconstant eigenfunction normalized to supremum norm one has mean zero and discrepancy \((1-1/\tau)^t\) from a maximizing initial state, hence TV at least half this power. Thus if \(\tau\ge N\log N\), the claimed inequality follows for large \(N\). Otherwise put \(D^2=nb\log N\).
+
+Choose for each coordinate an increasing function \(F_i\) with minimum \(-1\) and maximum \(+1\); write \(S_B=\sum_{i\in B}F_i\) for any deterministic coordinate set \(B\). Its heat-bath Dirichlet form is the average conditional variance given the exterior, at most \(b^2\) since only \(b\) terms can vary in a sampled block and the range is at most \(2b\). By the spectral Poincar\'e inequality
+\begin{equation}\label{variance}
+\Var_\mu S_B\le\tau b^2\le D^2.
+\end{equation}
+
+Let \(B_t\) be the set of coordinates not touched by the first \(t\) independent block choices. If \(p_i\) denotes inclusion probability in a step, then \(\sum_i p_i\le b\), and Jensen gives (for integer \(t\ge1\))
+\[
+\E|B_t|=\sum_i(1-p_i)^t\ge n(1-1/N)^t.
+\]
+Put \(m_i=\mu F_i\) and \(W_s(B)=\sum_{i\in B}(1-s m_i)\) for signs \(s=\pm1\). Since \(W_+(B)+W_-(B)=2|B|\), choose a deterministic sign with \(\E W_s(B_t)\ge\E|B_t|\). Replacing one block choice in the schedule can change the untouched set by at most \(2b\) coordinates, each term bounded by two. Efron--Stein yields
+\[
+\Var W_s(B_t)\le 8 b^2t .
+\]
+Take
+\[
+t=\left\lfloor \frac N2(\log N-\log\log N)-8N\right\rfloor.
+\]
+For sufficiently large \(N\), \(t\ge1\), \(8b^2t\le4D^2\), and
+\[
+\E W_s(B_t)\ge n(1-1/N)^t=(e^8+o(1))D.
+\]
+These estimates are uniform in all other parameters.
+
+Couple \(X\), started at the maximal configuration if \(s=+1\) and the minimal one if \(s=-1\), to \(Z\), started from \(\mu\), by the same independent block schedule and the order-preserving update coupling. Each deterministic block heat bath preserves \(\mu\), hence conditional on the entire schedule \(Z_t\) has law \(\mu\). On untouched coordinates \(F_i(X_t)=s\), and on other coordinates \(sF_i(X_t)\ge sF_i(Z_t)\). For \(V\) the full coordinate set this gives
+\begin{align*}
+s\big(S_V(X_t)-\mu S_V\big)
+\ge{}&s\big(S_V(Z_t)-\mu S_V\big)+W_s(B_t)\\
+&-s\big(S_{B_t}(Z_t)-\mu S_{B_t}\big).
+\end{align*}
+By \eqref{variance}, the first and last fluctuation have second moments at most \(D^2\), also for the last one conditional on the schedule. The variance of \(W_s\) is at most \(4D^2\), and its mean exceeds \(100D\) for large \(N\). Chebyshev's inequality gives with probability at least \(1-1/100-1/100-4/100\) that the first and last absolute fluctuations are at most \(10D\), and \(W_s\ge\E W_s-10D\). In particular \(s(S_V(X_t)-\mu S_V)>10D\) with probability at least \(.94\), whereas under \(\mu\) the event has probability at most \(.01\). Total variation exceeds \(1/4\), proving Theorem \ref{thm}.
+
+For sharpness of the coefficient in the single-site case, take independent fair binary coordinates. The Walsh basis has eigenvalues \(1-|S|/n\) for subsets \(S\). By Parseval the squared \(L^2\) discrepancy from any deterministic start after \(t\) steps is
+\[
+\sum_{k=1}^n\binom nk(1-k/n)^{2t}\le(1+e^{-2t/n})^n-1.
+\]
+At \(t=(n/2)\log n+c n\) a sufficiently large constant \(c\) makes half the square root of this bound at most \(1/4\). Thus the leading constant cannot be raised uniformly.
+
+\aideclaration
+\begin{thebibliography}{9}
+\bibitem{DP} J. Ding and Y. Peres, \emph{Mixing time for the Ising model: a uniform lower bound for all graphs}, Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{47} (2011), 1020--1028; revised preprint (with appendix), \href{https://arxiv.org/abs/0909.5162}{arXiv:0909.5162v2}.
+\end{thebibliography}
+\end{document}

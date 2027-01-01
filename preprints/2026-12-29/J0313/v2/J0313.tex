@@ -1,0 +1,978 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\MCap}{\operatorname{Cap}}
+\title[Finite modifications and multiple random-walk collisions]{Finite modification invariance of multiple random-walk collisions and time-kernel powers}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{60J10, 60J35, 05C81}
+\keywords{Random walk, collision property, finite perturbation, Green kernel, recurrence, Martin capacity}
+\date{January 1, 2027 (version 2)}
+\begin{document}
+\begin{abstract}
+Barlow, Peres and Sousi asked whether adding finitely
+many vertices and edges can change the collision property
+of a graph. Montgomery gave a negative example in the
+transient unbounded-degree case and asked the corresponding
+question for recurrent bounded-degree graphs. We prove that
+the recurrent collision property is invariant under arbitrary
+finite modifications, without a uniform degree bound and
+even when a modification changes bipartiteness.
+The result holds separately for synchronous discrete-time
+walks and independent constant-speed continuous-time walks.
+Our main estimate is uniform comparability of the Green
+kernels of the pair chains restricted to common diagonal states,
+obtained from real root resolvent comparison and a
+parity-sensitive spectral convolution argument.
+The Martin-capacity theorem then gives uniform comparison
+of the probabilities of infinitely many collisions even
+in the transient case. This last result does not imply
+invariance of probability one in the presence of
+Montgomery's parity obstruction.
+In version 2 we extend the uniform comparison to all real time-kernel powers $1<p<\infty$ and the collision results to any finite number of walkers, including finite conductance modifications.
+\end{abstract}
+\maketitle
+
+\section{Introduction and statements}
+Throughout, graphs are infinite, connected, undirected,
+locally finite and simple, with no loops.
+Local finiteness ensures countability and positive finite
+degree at every vertex; no common bound on the degrees is
+assumed. Simple random walk on \(G=(V,E)\) has transition
+kernel
+\[
+ P(x,y)=\frac{\mathbf1_{\{\{x,y\}\in E\}}}{\deg_G(x)}.
+\]
+Write \(p_n(x,y)=P^n(x,y)\).
+In discrete time a collision is an integer time when
+two independent copies \(X,Y\) occupy the same vertex.
+In continuous time we use independent rate-one exponential
+clocks, with each jump given by \(P\); the kernel is
+\(p_t^{\rm ct}(x,y)=e^{t(P-I)}(x,y)\). Here infinitely
+many collisions means meetings at unbounded times,
+equivalently infinitely many entries into the diagonal
+of the pair process. This avoids counting the uncountably
+many times within a single interval of positive holding
+length. The equivalence holds since the joint process is
+nonexplosive, leaves the diagonal on each jump while
+on it, and does not stay there forever.
+
+A graph has the infinite (respectively finite) collision
+property when two walks from a common starting vertex
+collide infinitely (respectively finitely) often almost surely
+for every such starting vertex. For recurrent graphs these
+are the only two possibilities, by the zero--one law
+\cite[Proposition~2.1]{BPS}. For transient graphs of
+unbounded degree, mixed probabilities are possible.
+The distinction between recurrence and the collision property
+was illustrated by the comb example and transient example of
+Krishnapur and Peres \cite{KP}.
+
+In \cite[\S6, Question~7, p.~945]{BPS}, Barlow, Peres
+and Sousi, crediting Zhen-Qing Chen, asked whether the
+collision property is unchanged by adding finitely many
+vertices and edges to a graph. Their introduction places
+the problem in the recurrent setting, though the question
+itself does not repeat the recurrence qualifier.
+For the unrestricted reading, a prior counterexample is
+given in Montgomery's 2013 dissertation
+\cite[Definition~3.8, Claim~3.9 and Remark~3.10]{Mont}:
+a transient unbounded-degree graph whose infinite-collision
+event in discrete time has probability one becomes a
+graph with probability strictly between zero and one after
+one parity-breaking edge is added to the transient graph
+of Krishnapur and Peres \cite{KP}.
+Montgomery then explicitly asked whether the probability
+is invariant for connected recurrent bounded-degree graphs
+on the same vertex set differing by just one edge
+\cite[Question~3.45, p.~123]{Mont}.
+We answer this recurrent question affirmatively in full,
+including unbounded degrees.
+
+Two graphs will be called finite modifications of one
+another if, after identifying the common vertices, their
+vertex sets and edge sets have finite symmetric differences.
+In particular, one can be obtained from the other by
+adding finitely many vertices and edges, or more
+generally by a finite set of additions and deletions.
+Both graphs in our statements are assumed connected.
+Since their union is connected and locally finite,
+it suffices for comparisons to prove the case of additions.
+
+\begin{theorem}[Collision invariance]\label{main}
+Let \(G,G'\) be finite modifications of one another.
+If \(G\) is recurrent, then \(G'\) is recurrent and
+they have the same collision property in synchronous
+discrete time. They also have the same collision
+property in constant-speed continuous time, considered
+separately. No degree bound or bipartiteness
+assumption is required.
+\end{theorem}
+
+Our main technical statement concerns Green kernels
+even when the single walks are transient.
+Define
+\[
+ K_G(x,y)=\sum_{n\ge0}p_n(x,y)^2,\qquad
+ K_G^{\rm ct}(x,y)=\int_0^\infty p_t^{\rm ct}(x,y)^2\dd t .
+\]
+These are extended nonnegative quantities.
+
+\begin{theorem}[Uniform diagonal Green comparison]\label{green}
+For any two graphs \(G,G'\) as above, there are
+constants \(0<c\le C<\infty\), depending on the
+graphs and finite modification but not on the common
+vertices \(x,y\), such that
+\begin{equation}\label{maincomp}
+\begin{aligned}
+ cK_G(x,y)&\le K_{G'}(x,y)\le CK_G(x,y),\\
+ cK_G^{\rm ct}(x,y)&\le K_{G'}^{\rm ct}(x,y)
+                    \le CK_G^{\rm ct}(x,y).
+\end{aligned}
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Comparison of collision events]\label{prob}
+For a set \(A\) of common vertices, consider the events
+that two walks from a common starting vertex ever
+collide in \(A\), or collide in \(A\) infinitely often.
+For each event, its probabilities on \(G\) and \(G'\)
+are bounded by positive constant multiples of one another,
+uniformly in \(A\) and the common starting vertex.
+This holds in each of the two time models separately.
+In particular the probability of infinitely many
+collisions (anywhere in the respective graph) is positive
+in one graph exactly when it is positive in the other.
+In particular the almost-sure finite collision property is
+invariant for all the graphs considered here.
+\end{corollary}
+
+The difference between positivity and probability one
+in the transient unbounded-degree case is essential.
+We also obtain the following probability-one invariance.
+
+\begin{theorem}\label{one}
+For finite modifications of connected graphs, the
+probability-one infinite collision property is invariant
+in constant-speed continuous time, also for transient
+graphs. In synchronous discrete time, a finite addition
+preserving bipartiteness or nonbipartiteness preserves
+the probability-one infinite collision property.
+More generally the latter conclusion extends to transient
+finite modifications whose same-start pair communicating
+classes agree on the common exterior states.
+\end{theorem}
+
+Theorem~\ref{one} does not assert probability-one
+invariance for general transient discrete-time
+parity-breaking modifications. Such an assertion would
+contradict Montgomery's example.
+
+\section{Finite core and real root resolvents}
+We first reduce to \(G\subset G'\) with finitely many
+added vertices and edges. Choose a finite set \(F\subset V\)
+containing a reference vertex \(r\) and every old endpoint
+of every added edge; set \(F'=F\cup(V'\setminus V)\).
+The common exterior \(V\setminus F=V'\setminus F'\)
+has the same transitions and transitions into the old
+core in both graphs. No new vertex is adjacent to
+the common exterior. Write \(\pi(x)=\deg_G(x)\),
+\(\pi'(x)=\deg_{G'}(x)\).
+The ratios \(\pi'/\pi\) on common vertices are uniformly
+bounded above and below by positive constants.
+
+As an operator on \(\ell^2(\pi)\), \(P\) is a
+self-adjoint contraction by reversibility and Jensen's
+inequality. Its Dirichlet form is
+\[
+ \cE(f)=\langle f,(I-P)f\rangle_{\pi}
+       =\sum_{\{u,v\}\in E}|f(u)-f(v)|^2 .
+\]
+For \(0\le z<1\), let
+\[
+ D(z)=\sum_{n\ge0} z^n p_n(r,r).
+\]
+The root resolvent has the exact variational formula
+\begin{equation}\label{var}
+ D(z)=\frac{\pi(r)}
+   {\inf_{f(r)=1,\ f\text{ finitely supported}}
+      \bigl[z\cE(f)+(1-z)\|f\|_{\ell^2(\pi)}^2\bigr]} .
+\end{equation}
+Indeed, \(I-zP\) is strictly positive and invertible
+on \(\ell^2(\pi)\); Cauchy--Schwarz in the
+corresponding energy inner product, with equality
+for a multiple of the resolvent of the root indicator,
+gives the constrained infimum. Finite support is a
+form core because this operator is bounded.
+The indicator of \(r\) has squared norm \(\pi(r)\),
+which gives the numerator in \eqref{var}.
+Similarly,
+\begin{equation}\label{varct}
+\begin{aligned}
+ D^{\rm ct}(s)&=\int_0^\infty e^{-st}p_t^{\rm ct}(r,r)\dd t\\
+ &=\frac{\pi(r)}
+  {\inf_{f(r)=1,\ f\text{ finitely supported}}
+          [\cE(f)+s\|f\|_{\ell^2(\pi)}^2]},\quad s>0 .
+\end{aligned}
+\end{equation}
+This time the strictly positive bounded operator is
+\(I-P+sI\).
+
+\begin{lemma}\label{res}
+There are constants \(0<c_0\le C_0<\infty\) such that,
+for all \(z\in[0,1)\) and all \(s>0\), respectively,
+\[
+ c_0D(z)\le D'(z)\le C_0D(z),\qquad
+ c_0D^{\rm ct}(s)\le D^{\prime{\rm ct}}(s)
+                                  \le C_0D^{\rm ct}(s).
+\]
+\end{lemma}
+\begin{proof}
+Restrict any new finitely supported trial vector to
+old vertices; neither its old energy nor its old
+mass norm is greater than the corresponding new quantity.
+Conversely, extend any old finitely supported trial
+vector by giving every new vertex the value \(f(r)\).
+For each new edge, the difference of the assigned
+endpoint values can be expressed as \(f(a)-f(b)\)
+for a pair of old core vertices (including possibly \(r\)).
+Choose a fixed old path from \(a\) to \(b\).
+Its length times the old energy bounds this
+squared difference by Cauchy--Schwarz.
+Because only finitely many such paths are needed,
+the extended energy is at most a constant times
+the old energy. The extended mass is likewise at
+most a constant times the old mass: old degrees
+change on only finitely many sites, and new vertex
+values all equal \(f(r)\).
+This compares each of the two terms in the variational
+denominators of \eqref{var} and \eqref{varct} by fixed
+factors. The reference masses \(\pi(r),\pi'(r)\) are
+fixed positive numbers. The result follows.
+\end{proof}
+
+In particular by monotone convergence as \(z\uparrow1\),
+the single walks are either both recurrent or both
+transient. This is the usual finite-change recurrence
+invariance, recovered here without a degree bound.
+
+\section{Root convolution: discrete time}
+All convolution sequences below are on \(\N_0\),
+with value zero at negative indices.
+Let \(h_n=p_n(r,r)\), including \(h_0=1\).
+The normalized spectral measure of \(P\) at the root
+indicator is a probability measure \(\nu\) on \([-1,1]\)
+satisfying
+\[
+ h_n=\int_{[-1,1]}\lambda^n\dd\nu(\lambda)
+     =h_n^++(-1)^nh_n^- ,
+\]
+where
+\[
+ h_n^+=\int_{[0,1]}\lambda^n\dd\nu(\lambda),
+ \qquad
+ h_n^-=\int_{[-1,0)}|\lambda|^n\dd\nu(\lambda).
+\]
+We take the zeroth power to be one at zero as well.
+Both \(h^+\) and \(h^-\) are nonnegative and nonincreasing.
+Define the proxy \(g=h^++\delta_0\) and the analytic
+functions on the open unit disk
+\[
+ H_\pm(w)=\sum_{n\ge0} h_n^\pm w^n,\qquad
+ \mathcal G(w)=1+H_+(w).
+\]
+We use the same notation with primes for \(G'\).
+For a sequence \(a\) and \(0<q<1\), denote its discounted
+norm by \(\|a\|_{2,q}=(\sum_n q^{2n}|a_n|^2)^{1/2}\).
+
+\begin{lemma}[Positive proxy and convolution]\label{proxy}
+For every nonnegative sequence \(J\) with finite sum
+and \(1/2\le q<1\),
+\[
+ \|J*h\|_{2,q}\asymp\|J*g\|_{2,q},\qquad
+ \|J*h^-\|_{2,q}\le C_1\|J*g\|_{2,q}.
+\]
+The constants are absolute.
+Also, for all \(\theta\in[-\pi,\pi]\), putting
+\(u=q/(1+|\theta|)\), we have
+\begin{equation}\label{complexproxy}
+ |\mathcal G(qe^{i\theta})|
+      \asymp \frac{D(u)}{1+|\theta|}.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Let \(a\) equal \(h^+\) at even indices and zero at odd
+indices. Since \(h_{2n}=h_{2n}^++h_{2n}^-\) and \(h\)
+is everywhere nonnegative, we have \(h\ge a\) as well
+as \(h\ge\delta_0\). Nonincrease of \(h^+\) gives
+\(h^+\le a+Sa\), where \(S\) is the one-step time shift.
+For nonnegative \(J\), the triangle inequality and
+\(\|Sb\|_{2,q}=q\|b\|_{2,q}\) now give
+\begin{equation}\label{proxylo}
+ \|J*g\|_{2,q}\le3\|J*h\|_{2,q}.
+\end{equation}
+
+For \(0\le\lambda\le1\) we have
+\[
+ |1-qe^{i\theta}\lambda|\asymp 1-q\lambda+|\theta|
+       \qquad(-\pi\le\theta\le\pi).
+\]
+To verify this, square the left side and use
+\[
+ |1-qe^{i\theta}\lambda|^2
+  =(1-q\lambda)^2+2q\lambda(1-\cos\theta).
+\]
+If \(q\lambda\ge1/2\), then \(1-\cos\theta\asymp\theta^2\);
+if \(q\lambda<1/2\), the term \(1-q\lambda\) is
+bounded below by \(1/2\) and \(|\theta|\) is bounded.
+For a fixed \(\theta\), all reciprocals
+\((1-qe^{i\theta}\lambda)^{-1}\), \(\lambda\in[0,1]\),
+lie in the same closed quadrant with nonnegative real
+part (and imaginary parts of the same sign).
+Hence the absolute value of their integral against
+a positive measure is comparable to the integral of
+their absolute values: rotate that quadrant by
+\(\pi/4\) to bound its projection along the bisector.
+Using the pushed-forward spectral measures of
+the positive and negative parts, this proves
+\begin{equation}\label{Hcomp}
+ |H_\pm(qe^{i\theta})|
+       \asymp\frac{H_\pm(u)}{1+|\theta|}.
+\end{equation}
+The same argument with the additional constant \(1\),
+using \(1\le1+|\theta|\le1+\pi\), gives the analogue
+for \(1+H_+\).
+
+Crucially, since \(h_n\ge0\) for every \(n\),
+the actual real root resolvents satisfy \(D(-u)\le D(u)\),
+where \(D\) at negative arguments is understood by
+its absolutely convergent series. The spectral formulas
+on the real axis now imply
+\begin{equation}\label{negative}
+ H_-(u)\le D(-u)\le D(u)\le H_+(u)+1 .
+\end{equation}
+The first inequality retains the negative spectrum's
+contribution to \(D(-u)\), and the last uses
+that the negative spectrum's contribution to \(D(u)\)
+is at most its total mass, hence at most one.
+All the integrands in the real resolvents are positive.
+In particular no gap away from the spectral endpoint
+\(-1\) is assumed.
+
+It follows from \eqref{Hcomp} and \eqref{negative} that
+\[
+ |H_-(qe^{i\theta})|\le C_1|\mathcal G(qe^{i\theta})|.
+\]
+Multiply the inequality by the modulus of
+\(\sum_n J_n q^n e^{in\theta}\) and apply the Fourier
+series Plancherel theorem. The discounted sequences
+are summable, so convolution corresponds exactly to
+multiplication. We obtain the asserted upper bound
+for \(J*h^-\). Since \(h\le h^++h^-\) and \(h^+\le g\),
+this also gives the reverse of \eqref{proxylo} up to
+an absolute constant.
+
+Finally \(H_+(u)\le D(u)\le1+H_+(u)\) and \(D(u)\ge1\)
+for \(u\ge0\), because the coefficients \(h_n\) are
+nonnegative and \(h_0=1\). Thus \(1+H_+(u)\asymp D(u)\).
+Its analogue in \eqref{Hcomp} proves
+\eqref{complexproxy}.
+\end{proof}
+
+\begin{lemma}[Root convolution comparison]\label{rootconv}
+For all nonnegative summable \(J\),
+\[
+ \|J*h\|_{2,q}\asymp\|J*h'\|_{2,q}
+                  \quad(1/2\le q<1),
+\]
+uniformly in \(q,J\). The same comparison holds
+for the undiscounted \(\ell^2\)-norms, including
+infinite norms.
+\end{lemma}
+\begin{proof}
+Lemma~\ref{proxy}, equation \eqref{complexproxy},
+and the real comparison of Lemma~\ref{res} imply
+\(|\mathcal G(qe^{i\theta})|\asymp
+ |\mathcal G'(qe^{i\theta})|\) pointwise.
+Multiply by the same discounted Fourier transform of
+\(J\) and apply Plancherel to the proxies, then
+Lemma~\ref{proxy} to the original kernels.
+Let \(q\uparrow1\) and use monotone convergence of
+the squared discounted norms.
+\end{proof}
+
+\section{Core kernels and exact hitting factorization}
+For \(a,b\in F\), fix old paths from \(a\) to \(r\)
+and from \(b\) to \(r\), of lengths \(L_a,L_b\).
+They and their reversals have positive path probabilities.
+In each graph, writing \(L_{ab}=L_a+L_b\), path
+concatenation and the Markov property give, in the old
+graph for example,
+\begin{equation}\label{path}
+ p_{n+L_{ab}}(a,b)\ge c_{ab}h_n,\qquad
+ p_n(a,b)\le C_{ab} h_{n+L_{ab}} .
+\end{equation}
+The same holds with primes and positive constants.
+Since \(F\) is finite all needed constants can be
+chosen uniformly in \(a,b\in F\).
+The lower inequality gives a lower bound for the
+convolution norm of \(p_\cdot(a,b)\) by that of \(h\),
+because shifting a sequence right by \(L_{ab}\)
+preserves its undiscounted \(\ell^2\)-norm.
+For the upper bound use
+\(h_{n+L_{ab}}\le h_n^++h_n^-\), by nonincrease of the
+nonnegative spectral parts. Lemma~\ref{proxy} and
+monotone convergence of discounts bound the latter
+convolution norms by that of \(h\).
+Together with Lemma~\ref{rootconv}, this proves
+\begin{equation}\label{coreconv}
+ \|J*p_\cdot(a,b)\|_2
+ \asymp\|J*h\|_2
+ \asymp\|J*h'\|_2
+ \asymp\|J*p'_\cdot(a,b)\|_2
+\end{equation}
+for every nonnegative summable \(J\), uniformly over the
+finite core. No condition on the parity of the paths
+has been used.
+
+Let \(x,y\in V\) be any old vertices.
+For \(x\notin F\), write \(\mathcal H_x^a\) for the
+first entrance time measure of \(F\) at vertex \(a\in F\):
+\[
+ \mathcal H_x^a(m)
+       =\Prob_x(\tau_F=m,\ X_{\tau_F}=a).
+\]
+For \(x\in F\) put \(\mathcal H_x^a=\delta_0\) when
+\(a=x\), and zero otherwise. These subprobability
+measures coincide in the two graphs, where in
+\(G'\) the entrance set is \(F'\): from the common
+exterior, entry into \(F'\) must occur at an old core
+vertex, and the transitions up to and including this
+entry are the same. Let \(k_n(x,y)\) be the transition
+kernel killed on entering \(F\) (and zero when either
+endpoint belongs to \(F\)); use \(F'\) in \(G'\).
+This killed kernel is also identical on the old vertices.
+
+By strong Markov and reversibility there is an exact
+first--last core hit decomposition
+\begin{equation}\label{factor}
+ p_n(x,y)=k_n(x,y)+
+ \sum_{a,b\in F}\frac{\pi(y)}{\pi(b)}
+   \left(\mathcal H_x^a*p_\cdot(a,b)*\mathcal H_y^b\right)_n .
+\end{equation}
+Indeed, first condition on the first entrance of
+the core starting from \(x\), yielding the killed
+term plus the convolution of \(\mathcal H_x^a\)
+with \(p_\cdot(a,y)\).
+For the latter factor, apply reversibility to get
+\(p_m(a,y)=(\pi(y)/\pi(a))p_m(y,a)\).
+Then condition on first entrance from \(y\) at \(b\)
+and reverse \(p_\ell(b,a)=(\pi(a)/\pi(b))p_\ell(a,b)\).
+This proves \eqref{factor}, including endpoints in
+the core by the time-zero convention.
+The same formula holds for \(p'_n\), with only the
+coefficients \(\pi'(y)/\pi'(b)\) and the central
+kernels \(p'_\cdot(a,b)\) changed.
+
+Apply \eqref{coreconv} to the nonnegative finite sequence
+measure \(J=\mathcal H_x^a*\mathcal H_y^b\) for each pair.
+Since \(\pi'/\pi\) on common vertices is uniformly
+bounded above and below, the corresponding term norms in
+\eqref{factor} for the two graphs compare by fixed
+factors. The killed kernel agrees. Every term is
+nonnegative, so the norm of each individual term is
+bounded above by the norm of the sum, whereas the norm
+of the sum is bounded by the sum of its individual norms.
+As there are \(1+|F|^2\) terms, all uniformly comparable
+across the two formulas, this proves the discrete part
+of \eqref{maincomp}, after squaring. All statements
+hold also if one of the norms is infinite.
+
+\section{Continuous-time Green comparison}
+For this part only, write \(h(t)=p_t^{\rm ct}(r,r)\),
+a nonnegative nonincreasing function. The root
+spectral probability measure \(\nu_0\) of \(I-P\)
+is on \([0,2]\), and
+\[
+ h(t)=\int_{[0,2]}e^{-\lambda t}\dd\nu_0(\lambda).
+\]
+For \(\varepsilon>0,\ \omega\in\R\) we have
+\begin{align*}
+ \left|\int_0^\infty e^{-(\varepsilon+i\omega)t}
+          h(t)\dd t\right|
+ &=\left|\int_{[0,2]}\frac{\dd\nu_0(\lambda)}
+               {\varepsilon+\lambda+i\omega}\right|\\
+ &\asymp D^{\rm ct}(\varepsilon+|\omega|).
+\end{align*}
+The estimate follows because the reciprocals occur in
+one quadrant and their absolute denominator is
+comparable to \(\varepsilon+\lambda+|\omega|\).
+This also holds in the new graph. Lemma~\ref{res} and
+the Fourier Plancherel theorem on \(\R\) therefore imply
+\begin{equation}\label{ctconv}
+ \|e^{-\varepsilon t}(J*h)(t)\|_{L^2(\dd t)}
+ \asymp
+ \|e^{-\varepsilon t}(J*h')(t)\|_{L^2(\dd t)}
+\end{equation}
+for all finite nonnegative measures \(J\) on \([0,\infty)\).
+Here we extend functions by zero to negative times.
+Discounted root kernels belong to \(L^1\cap L^2\);
+the discounted measures are finite, so the Fourier
+transform and convolution identities apply. Letting
+\(\varepsilon\downarrow0\) yields the undiscounted
+comparison by monotone convergence.
+
+For any \(a,b\in F\), fixed positive time transitions
+along paths between \(a,r\) and \(b,r\) have positive
+probability (by the Poisson representation). Thus for
+some fixed \(T>0\), the semigroup property gives
+\[
+ p_{t+T}^{\rm ct}(a,b)\ge c_{ab}h(t),\qquad
+ p_t^{\rm ct}(a,b)\le C_{ab}h(t+T)\le C_{ab}h(t).
+\]
+A corresponding estimate holds in \(G'\). The lower
+bound shifts the convolution by a fixed time, which
+preserves its \(L^2([0,\infty))\)-norm. This gives
+the continuous analogue of \eqref{coreconv}.
+The exact factorization \eqref{factor} remains valid
+for the continuous kernels with entrance time measures,
+by the strong Markov property and reversibility.
+Their equality across the two graphs and the same
+nonnegative-term norm comparison prove the
+continuous part of \eqref{maincomp}.
+
+Together these arguments prove Theorem~\ref{green}
+for additions. For general finite modifications,
+apply the estimates from each graph to their
+finite-edge union, which is still connected and locally
+finite; restrict to common vertices and compose
+the comparisons. Recurrence of the two individual
+walks is invariant by the same union argument.
+
+\section{From Green kernels to collision probabilities}
+In synchronous discrete time the pair chain
+\(Z_n=(X_n,Y_n)\) has Green kernel between diagonal
+states \((x,x)\) and \((y,y)\) exactly \(K_G(x,y)\).
+In constant-speed continuous time, use the embedded
+jump chain of the pair process. The total jump
+rate is constantly two, at each jump one coordinate
+is chosen by a fair coin and is updated by \(P\),
+and the holding times are independent of this
+embedded chain. At any \(t\) the two coordinates
+have independent transition kernels \(p_t^{\rm ct}\).
+Expected time occupation at a diagonal state
+therefore equals \(K_G^{\rm ct}(x,y)\), and is also
+one half of the ordinary Green kernel of the embedded
+chain at the corresponding pair of states.
+Thus its diagonal Green kernel is \(2K_G^{\rm ct}(x,y)\).
+In either case every diagonal state lies in the
+communicating class of any starting diagonal state:
+follow the same old path simultaneously in discrete
+time, or alternatingly in continuous time.
+
+Fix any common starting vertex \(r_0\).
+If the pair class is recurrent on one graph, its
+root diagonal Green kernel is infinite; by
+Theorem~\ref{green}, the modified pair class is
+also recurrent. In this case all nonempty common
+diagonal subsets are visited infinitely often
+almost surely in both graphs.
+Otherwise both pair classes are transient.
+For either time model denote the pair Green on diagonal
+states by \(\mathcal K(x,y)\), using its correct factor
+two in the embedded continuous-time case.
+All its values on diagonal states in the class
+are positive and finite. The Martin kernel restricted
+to common diagonal states is
+\[
+ M((x,x),(y,y))=\frac{\mathcal K(x,y)}{\mathcal K(r_0,y)} .
+\]
+By Theorem~\ref{green} it is comparable uniformly to the
+new graph's Martin kernel on all common diagonal states,
+with constants independent of \(r_0\).
+
+For clarity recall the Martin-capacity estimates of
+Benjamini, Pemantle and Peres \cite[Theorem~2.2]{BPP}.
+For a transient countable-state chain started at
+\(\rho\), its Martin kernel is
+\(M(z,w)=\mathcal G(z,w)/\mathcal G(\rho,w)\)
+on the communicating class, where \(\mathcal G\)
+is the chain Green function.
+For a subset \(\Lambda\) let
+\[
+\begin{aligned}
+ \MCap_M(\Lambda)&=\left[\inf_\mu
+       \sum_{z,w\in\Lambda}M(z,w)\mu(z)\mu(w)\right]^{-1},\\
+ \MCap_M^{(\infty)}(\Lambda)
+       &=\inf_{F_0\text{ finite}}\MCap_M(\Lambda\setminus F_0).
+\end{aligned}
+\]
+Here the infimum inside brackets is taken over probability
+measures on \(\Lambda\), with \(1/\infty=0\) and empty
+capacity zero. The ever-hit probability of \(\Lambda\)
+is between one half and one times \(\MCap_M(\Lambda)\),
+and the infinite-visit probability is between one half
+and one times \(\MCap_M^{(\infty)}(\Lambda)\).
+The use of these estimates to compare collision probabilities
+from pair Green kernels was also developed recently in
+Astoquillca \cite[Theorem~2.4 and Lemma~2.5]{Asto},
+for the different problem of time parametrization.
+
+If two nonnegative Martin kernels are bounded by fixed
+positive multiples of one another on \(\Lambda\times\Lambda\),
+their energies of each probability measure are so
+bounded, and therefore their capacities, including
+their asymptotic capacities, are comparable by fixed
+positive multiples.
+Apply this to the common subset
+\(\Lambda=\{(x,x):x\in A\}\), in the two pair classes.
+This gives the ever-hit and infinite-visit comparisons
+of Corollary~\ref{prob} in the pair-transient case,
+uniformly in \(A,r_0\). For the full diagonal,
+the two graphs differ by only finitely many noncommon
+diagonal states; in a transient pair class every finite
+set is visited only finitely often almost surely.
+Thus removing these different states does not affect
+the infinite-visit probability. Taking \(A=V\cap V'\)
+proves the remaining assertion of Corollary~\ref{prob}.
+For starting vertices not shared by the graphs,
+positivity of the infinite-collision event propagates
+to or from a shared reference start by reaching the
+diagonal state along finite positive-probability
+pair paths and using the Markov property.
+
+\section{The recurrent zero--one upgrade}
+If the marginal walk is recurrent, so is the marginal
+walk of the finite modification by Lemma~\ref{res}.
+In discrete time, \cite[Proposition~2.1]{BPS} gives
+the zero--one law for infinite collisions and its
+propagation between all common-state starts.
+Together with Corollary~\ref{prob}, this proves the
+discrete-time assertion of Theorem~\ref{main}.
+
+The continuous-time recurrent zero--one argument is the
+same tail principle; we include the details to cover
+locally finite graphs without a uniform degree bound.
+The constant-speed walk has bounded rate and is
+nonexplosive. Start it at any fixed reference state.
+The excursions between successive returns to that
+state after departing it, including the holding time
+at the start of each excursion, are independent and
+identically distributed by the strong Markov property.
+Each excursion has finite duration almost surely by
+recurrence. We record both each excursion path and its
+duration; these data determine the trajectory.
+A finite permutation of the excursion sequence changes
+the path only on a bounded time interval, because the
+total duration of the permuted initial block is unchanged.
+Any event in the path tail sigma-field is invariant under
+all finite permutations, so is trivial by the
+Hewitt--Savage zero--one law. This continuous-time
+recurrence argument also appears in
+\cite[proof of Proposition~2.1]{Asto}.
+
+For two independent walks, the joint tail sigma-field
+is trivial if the two ordinary path tails are trivial.
+Indeed, for tensor product random variables,
+conditional expectation on the joint future of the
+two paths factors into the product of the two
+conditional expectations on their own futures.
+The reverse martingale convergence theorem and triviality
+of the individual tails yield a constant limit.
+Tensor product variables span a dense class in \(L^2\)
+of the independent paths, so the same conclusion
+holds for every joint bounded random variable by
+the \(L^2\) contractions of the conditional expectations.
+Consequently the joint tail is trivial.
+The event of infinitely many meetings is a joint
+tail event, and its probability is thus zero or one.
+Both graphs are recurrent and Corollary~\ref{prob}
+compares positivity; hence they have the same
+constant-speed continuous-time collision property.
+This completes Theorem~\ref{main}.
+
+\section{Probability-one invariance in the transient case}
+The preceding arguments already prove the recurrent
+part of Theorem~\ref{one}. Suppose the individual
+walks are transient, hence so are those on the
+modified graph. Each walk visits its finite modification
+core only finitely often almost surely.
+
+First consider constant-speed continuous time.
+The embedded asynchronous pair chain is irreducible:
+one can move its coordinates in turn along any
+specified finite paths. If the pair on \(G\) has
+infinitely many collisions almost surely from one
+common start, it has this property from every pair
+of starting states in \(G\), since any such state can
+be reached from the first start with positive probability.
+This uses the Markov property and the invariance of
+the event under deleting an initial finite time interval.
+
+Use a common exterior obtained by removing all
+modified vertices and all endpoints of modified edges,
+and if necessary also a reference vertex. The exterior
+transition laws, killed upon leaving the exterior,
+agree for both graphs. On \(G'\), almost surely
+there is some integer time after which neither walk
+visits the core again. For any fixed integer time
+and any fixed pair of exterior positions, the
+conditional probability of the future event that
+both paths avoid their core forever and do not
+collide infinitely often is identical in \(G\) and
+\(G'\). This is because the killed exterior laws
+are identical, including the exit probabilities,
+so the restrictions of the path laws to never
+exiting are equal. In \(G\) this probability is
+zero by the just established probability-one event
+from every pair of starting states.
+Take the countable union over these integer times
+and pair positions to prove the probability-one event
+in \(G'\). The reverse implication is symmetric.
+This argument works for any finite modification
+of the two graphs.
+
+In synchronous discrete time the same exterior argument
+works whenever the same-start pair classes agree on
+the common exterior pairs. To see why this includes
+all finite additions preserving bipartiteness or
+nonbipartiteness, recall the communicating classes
+of the synchronous pair of an undirected connected
+graph. If the graph is bipartite, from the diagonal
+one can reach exactly those pairs that have the
+same bipartite color. Indeed, two paths from the
+start to vertices of that color have the same parity,
+and can be given equal lengths by backtracking.
+If the graph is nonbipartite, an odd closed walk
+can also adjust the parity of one path, so all
+pairs are in the same class. For bipartite
+finite additions the old coloring is the restriction
+of the new coloring up to exchange of the two colors,
+by connectedness of the old graph. Hence the same-start
+class relation agrees on exterior pairs. These arguments
+prove the discrete-time assertion of Theorem~\ref{one}
+with the stated restrictions.
+
+\begin{remark}
+For transient bounded-degree graphs, the finite
+collision property is already a consequence of
+reversibility, as noted in \cite[Remark~1.2]{BPS}.
+For walks started at \(r\), reversibility gives
+\(p_{2n}(r,r)=\pi(r)\sum_y p_n(r,y)^2/\pi(y)\).
+Hence the expected number of discrete collisions is at most
+\[
+ \frac{\sup_y\pi(y)}{\pi(r)}\sum_{n\ge0}p_{2n}(r,r)<\infty .
+\]
+The continuous-time version follows identically using
+\(p_{2t}^{\rm ct}\) in the occupation integral and the
+rate-two embedded pair chain (cf.~\cite[Proposition~2.1]{Asto}).
+Finite modifications of a bounded-degree graph still
+have bounded degree. Thus all locally finite
+bounded-degree graphs, recurrent or transient,
+have invariant collision property under finite changes,
+even if bipartiteness changes.
+\end{remark}
+
+\section{All time-kernel powers and any number of walkers}
+The comparison of Theorem~\ref{green} can be strengthened to all real powers strictly between one and infinity. The previous squared-kernel proof is retained above; here a positive maximal-function argument replaces its Fourier $L^2$ step. This also permits finite modifications of locally finite connected conductance networks, with positive finite conductances on edges, and normalized conductance random walks.
+\begin{theorem}\label{th:allpowers}
+Let $G,G'$ be finite modifications, as above, including finitely many changes of positive edge conductances in the weighted case, with kernels $p_n,p_n'$ and $p_t^{\rm ct},p_t^{{\rm ct}\prime}$ for the normalized walks. For each $1<p<\infty$ there exist finite constants $c_p,C_p>0$, uniform in common vertices $x,y$, such that
+\[
+ c_p\sum_{n\ge0}p_n(x,y)^p
+ \le\sum_{n\ge0}p_n'(x,y)^p
+ \le C_p\sum_{n\ge0}p_n(x,y)^p.
+\]
+The same holds with time integrals for the constant-speed continuous-time kernels. Extended infinite values are allowed.
+\end{theorem}
+\begin{lemma}\label{lem:major}
+Let $f,g$ be nonnegative decreasing sequences on the nonnegative integers with $\sum_{s=0}^R f(s)\le C\sum_{s=0}^R g(s)$ for every $R$. Extend by zero to negative indices. For every finite nonnegative measure $J$ on the nonnegative integers,
+\[
+ \|J*f\|_p\le C A_{p'}\|J*g\|_p,
+\]
+where $A_{p'}$ is the norm of the uncentered Hardy--Littlewood maximal operator on $\ell^{p'}$, $p'=p/(p-1)$. The analogous continuous-time statement holds for monotone densities on the positive half-line, with integrals in the hypothesis and the real-line maximal operator.
+\end{lemma}
+\begin{proof}
+For a nonnegative finite-support test $\phi$ with $\|\phi\|_{p'}\le1$, put
+\[
+ \Phi(s)=\sum_x J(x)\phi(x+s),\qquad
+ B(s)=\sup_{R\ge s}\frac1{R+1}\sum_{t=0}^R\Phi(t).
+\]
+The decreasing function $B$ has prefix sums dominating those of $\Phi$ (every $B(s)$ for $s\le R$ is at least the average over $[0,R]$). Also $B(s)\le\sum_xJ(x)\mathcal M\phi(x+s)$, since $[x,x+R]$ contains $x+s$. Summation by parts against decreasing $f$ and then the prefix hypothesis against decreasing $B$ give
+\[
+ \sum_s f(s)\Phi(s)\le\sum_s f(s)B(s)
+ \le C\sum_s g(s)B(s)\le C\langle J*g,\mathcal M\phi\rangle.
+\]
+Truncation or layer-cake justifies these inequalities for infinite quantities; the sets defined by superlevel thresholds of a decreasing sequence are initial intervals. Apply H\"older and dual testing. On the real half-line replace prefix averages by $R^{-1}\int_0^R\Phi(t)\dd t$ for $R>0$, sums by integrals, and test with bounded compact-support nonnegative functions. The same layer-cake argument and maximal inequality apply.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{th:allpowers}]
+If $a_n$ is decreasing and nonnegative, elementary tail bounding shows
+\[
+ \sum_{n=0}^Ra_n\asymp\sum_{n\ge0}e^{-n/(R+1)}a_n.
+\]
+The lower estimate uses $e^{-n/(R+1)}\ge e^{-1}$ on the prefix, the upper follows by bounding the tail by a geometric series times $a_R\le (R+1)^{-1}\sum_{n=0}^Ra_n$. Similarly $\int_0^Ta(t)\dd t\asymp\int_0^\infty e^{-t/T}a(t)\dd t$ for nonnegative decreasing $a$. Hence comparability of discounted transforms for all positive real discounts implies comparability of monotone prefix sums.
+
+Fix a common root $r$ and finite common core $F$ containing all common vertices incident to changes. The real discounted resolvent comparison from the preceding sections is valid also for normalized conductance walks: the reversible mass $\pi(x)$ is the sum of incident conductances, and the same constrained minimization
+\[
+ D_G(z)=\frac{\pi(r)}{\inf_{u(r)=1}
+ [z\cE_G(u)+(1-z)\|u\|_{\ell^2(\pi)}^2]}
+\]
+holds for $0\le z<1$; in continuous time use $\cE_G(u)+s\|u\|^2$. For finite edge additions bound new gradient terms by fixed old finite paths, extending new vertices by value one at the root. Mass changes on old common vertices are bounded by a fixed ratio, and mass of added vertices is bounded by a constant times the old root mass term. Restricting trial functions gives the reverse inequality. Finite positive conductance changes on fixed support give uniform ratios of forms and masses. An arbitrary finite modification follows by comparison through the graph union and, if necessary, finite changes on common support. Thus root resolvents are comparable uniformly over all real discounts, and marginal recurrence is preserved.
+
+For discrete root probabilities $h_n=p_n(r,r)$ the root spectral representation on $[-1,1]$ gives $h_n=h_n^++(-1)^nh_n^-$, with each $h_n^\pm$ nonnegative decreasing (the zero spectral mass may be assigned to the positive part). Set $g_n=h_n^++\mathbf1_{n=0}$ and $H_\pm(z)=\sum z^nh_n^\pm$. Positivity of the spectral transform and of the actual sequence yield
+\[
+ H_-(z)\le D_G(-z)\le D_G(z)\le H_+(z)+1,
+ \qquad H_+(z)+1\asymp D_G(z),\quad 0\le z<1.
+\]
+For the last comparison use $H_+(z)\le D_G(z)$, since the negative spectral part contributes positively to $D_G(z)$, and $D_G(z)\ge1$. Prefix domination and Lemma~\ref{lem:major} now give for every finite positive $J$,
+\[
+ \|J*h^-\|_p\lesssim_p\|J*g\|_p,\qquad
+ \|J*g\|_p\asymp_p\|J*g'\|_p,
+\]
+where $g'$ is the corresponding proxy in $G'$. Since $h\le h^++h^-$ this gives the upper convolution bound. For the reverse let $\widetilde h$ equal $h^+$ on even indices and zero on odd ones. Pointwise $h\ge\widetilde h$, $h\ge\delta_0$, and monotonicity gives $h^+\le\widetilde h+S\widetilde h$ for the right shift $S$. Convolution commutes with the shift and the full time norm is shift invariant, so $\|J*g\|_p\le3\|J*h\|_p$. We conclude that $\|J*h\|_p\asymp_p\|J*h'\|_p$. The continuous-time root kernel is decreasing by spectral representation, so discounted Laplace comparison and Lemma~\ref{lem:major} give this result directly.
+
+For any $a,b\in F$ fixed paths to and from the root give $p_{n+L}(a,b)\ge c h_n$ and $p_n(a,b)\le C h_{n+L'}$, with constants and path lengths depending on these two vertices. In the upper bound $h_{n+L'}\le h_n^++h_n^-$; in the lower bound convolution and the right shift preserve the norm. Thus $\|J*p_\cdot(a,b)\|_p\asymp_p\|J*h\|_p$ uniformly over this finite core. Continuous time uses any fixed positive time to traverse paths and monotonicity of the root kernel, with the same shift estimate.
+
+Finally, the exact first-hit factorization proved above applies verbatim (with reversible masses):
+\[
+ p_t(x,y)=k_t(x,y)+\sum_{a,b\in F}\frac{\pi(y)}{\pi(b)}
+ (H_x^a*p_\cdot(a,b)*H_y^b)(t).
+\]
+Here the killed kernel and first entrance measures are common, and mass ratios across graphs are bounded uniformly, since only finitely many common masses change. Every nonnegative summand has its time norm comparable by the preceding convolution estimates for $J=H_x^a*H_y^b$. Positivity bounds each term's norm by that of the sum, and the triangle inequality bounds the sum by the total of the finitely many norms. This proves the assertion after raising to the $p$th power.
+\end{proof}
+\begin{theorem}\label{th:k}
+For every integer $k\ge2$, the probability of infinitely many simultaneous $k$-way collisions of independent walks started at a common vertex is zero in one graph precisely if it is zero in the other. If the marginal graphs are recurrent, the probability is zero or one and the values agree. For transient graphs the probability-one conclusion holds in continuous time, and in discrete time when both graphs are bipartite or both are nonbipartite. This does not assert equality of nontrivial probabilities or probability-one invariance under a transient parity-changing modification.
+\end{theorem}
+\begin{proof}
+On $k$-fold diagonal states the product-chain Green function is $\sum_n p_n(x,y)^k$, and for the continuous-time rate-$k$ embedded jump chain it is $k\int_0^\infty p_t(x,y)^k\dd t$. All diagonal states communicate since the coordinates can take the same path synchronously (or one after another in continuous time). If this class is recurrent the infinite visits are automatic, and comparison preserves recurrence. Otherwise the asymptotic Martin-capacity criterion \cite[Theorem~2.2]{BPP} identifies positive probability of infinitely many visits with positive asymptotic diagonal capacity. The comparison from Theorem~\ref{th:allpowers} includes root denominators, so the Martin kernels are comparable and deleting finitely many noncommon diagonal states does not affect asymptotic capacity.
+
+For recurrent marginals, each coordinate has trivial chronological tail: its successive complete excursions from its start are iid and a finite permutation changes only a finite initial segment of the chronological path, because the total duration of the permuted excursions is unchanged. In continuous time include the independent holding times in excursions. The Hewitt--Savage law yields triviality. The independent joint chronological tail is trivial as well: conditional expectations onto the product of coordinate future sigma-fields factor for tensor functions, and convergence extends to all square-integrable events by density. The infinite collision event belongs to that tail, giving the zero--one conclusion.
+
+For transient marginals every coordinate eventually avoids a fixed finite modification core. If infinite collisions have probability one from a diagonal state in the original communicating class, then they do from every state in that class. Condition at deterministic times after the last visit to the core; the future laws killed on entering the core coincide in the two graphs. In continuous time the product is irreducible; for nonbipartite discrete graphs the full finite product is irreducible (adjust finite walk lengths by odd closed walks and length-two backtracks). For bipartite graphs the diagonal class comprises precisely vectors with all colors equal. For the bipartite case, the two colorings can differ by separate signs on distinct exterior components. Call an exterior component escapable if a single walk from some vertex has positive probability to avoid the core forever. This property is unchanged by the modification, and it propagates to every vertex of that component by following a finite path inside it. An escapable component is infinite (a finite component has almost sure eventual exit to the core) and contains both colors. If there were two escapable components, one could select a $k$-tuple of vertices belonging to the old diagonal parity class but occupying both components. Independence gives positive probability that all coordinates avoid the core forever, making a common collision impossible, contrary to the old probability-one hypothesis. Thus at most one exterior component is escapable. Any vector in the new diagonal parity class with positive probability of no further core visits must lie entirely in that component. On this connected component the two bipartite colorings differ by one global sign, and hence the vector also belongs to the old diagonal class. Its conditional no-core future law is common, so infinite collisions still hold almost surely there. Taking the union over deterministic times after last core departure now proves probability-one transfer in both directions.
+\end{proof}
+
+\section{Scope and historical context}
+Our proof establishes an affirmative resolution of the
+recurrent finite-modification question of Barlow, Peres
+and Sousi and in particular of Montgomery's
+Question~3.45.
+An important earlier partial result is Montgomery's
+Theorem~3.19 and Corollary~3.20 in \cite{Mont},
+which establish stability under rough isometries,
+including finite changes, of the Barlow--Peres--Sousi
+sufficient Green-function criterion for infinite collisions
+on recurrent bounded-degree graphs. Montgomery explicitly
+left open the finite-change question for general
+recurrent bounded-degree graphs after those results.
+Our argument uses the Green kernel of the pair chain
+itself and does not require the sufficient criterion.
+It does not presume uniform heat-kernel
+comparability at individual discrete times, which would
+be incompatible with certain changes of parity. Instead,
+the root resolvent comparison is transferred through
+the spectral positive proxy and the common core hitting
+measures to the squared transition-kernel time norms.
+
+The unrestricted probability-one collision
+statement in discrete time is false, by the explicit
+transient example already given in
+\cite[Claim~3.9 and Remark~3.10]{Mont}. When an added
+edge changes bipartiteness, the walks may leave the
+modification core for the last time with different
+parities in the old exterior; no subsequent collision is
+then possible. Our stronger zero-versus-positive
+invariance for every graph pair is consistent with this
+example, because it changes probability one to a
+probability strictly between zero and one.
+
+Recent work of Astoquillca \cite[Theorem~1.1]{Asto}
+proves equality of discrete- and constant-speed
+continuous-time collision properties on a \emph{single}
+bounded-degree graph, resolving the time-medium issue
+raised in Montgomery's Question~3.46 in that setting.
+The proof there also uses a Green comparison for pair
+chains followed by Martin-capacity comparison.
+These are distinct comparisons: we change the graph
+at fixed time model and allow unbounded degrees.
+Other recent work, such as Astoquillca and
+Martinez-Ar\'evalo \cite{AM}, addresses collision
+properties under unimodular random graph hypotheses.
+We make no claim of absolute priority for the
+Martin-capacity criterion or the individual marginal
+recurrence and zero--one facts, nor do we claim
+equivalence of the two time models without further
+hypotheses. The transfer of collision properties here
+is obtained separately for the two models.
+
+\newpage
+\section*{AI-use declaration}
+Generative AI was substantially involved in developing
+the finite-core and spectral-convolution proof strategy,
+deriving and checking the estimates, locating and
+evaluating primary sources, and drafting and revising
+this manuscript. Its contribution went beyond language
+editing. No AI system is listed as an author.
+This privately prepared mathematical manuscript has
+been internally checked but has not undergone external
+peer review or formal proof-assistant verification.
+The human author is responsible for evaluating the
+mathematical arguments and citations, accepting
+responsibility for the assertions, and deciding whether
+and how to disseminate the manuscript.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{Asto}
+J. Astoquillca,
+\emph{Collision properties in discrete and continuous time
+on bounded-degree graphs}, preprint, 2026.
+\href{https://arxiv.org/abs/2608.23989v1}{arXiv:2608.23989v1}.
+
+\bibitem{AM}
+J. Astoquillca and C. Martinez-Ar\'evalo,
+\emph{Collisions of random walks in unimodular random graphs:
+applications to the random geometric graph and long-range
+percolation}, preprint, 2026.
+\href{https://arxiv.org/abs/2607.04002}{arXiv:2607.04002}.
+
+\bibitem{BPS}
+M. T. Barlow, Y. Peres, and P. Sousi,
+\emph{Collisions of random walks},
+Ann. Inst. Henri Poincar\'e Probab. Stat. \textbf{48}
+(2012), 922--946.
+\href{https://doi.org/10.1214/12-AIHP481}{DOI: 10.1214/12-AIHP481};
+\href{https://arxiv.org/abs/1003.3255}{arXiv:1003.3255}.
+
+\bibitem{BPP}
+I. Benjamini, R. Pemantle, and Y. Peres,
+\emph{Martin capacity for Markov chains},
+Ann. Probab. \textbf{23} (1995), 1332--1346.
+\href{https://doi.org/10.1214/aop/1176988187}{DOI: 10.1214/aop/1176988187};
+\href{https://arxiv.org/abs/math/0404054}{arXiv:math/0404054}.
+
+\bibitem{KP}
+M. Krishnapur and Y. Peres,
+\emph{Recurrent graphs where two independent random walks
+collide finitely often}, Electron. Commun. Probab. \textbf{9}
+(2004), 72--81.
+\href{https://doi.org/10.1214/ECP.v9-1111}{DOI: 10.1214/ECP.v9-1111}.
+
+\bibitem{Mont}
+A. Montgomery, \emph{Topics in random walks},
+Ph.D. dissertation, University of Oregon, 2013.
+\href{https://scholarsbank.uoregon.edu/server/api/core/bitstreams/ca318a30-1308-4b36-b0e3-2ef9184c5b55/content}{University repository}.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,64 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\addtolength{\textheight}{25mm}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\title[Laminar coverings of small cuts]{Laminar covering of small cuts from a spanning-tree packing}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\begin{abstract}
+We derive the laminar covering conjecture of Klein, Olver and Yeoh from a packing-preserving sparsification proposition in the prior strong thin tree manuscript. Early termination of the sparsification is the key: every sufficiently small cut is a fundamental cut of at least one of a bounded number of spanning trees. The constructive companion proposition yields a polynomial-time implicit covering.
+\end{abstract}
+\maketitle
+For a finite undirected multigraph $G$ with at least two vertices, write $\delta_G(A)$ for the edges across a nonempty proper shore $A$. Count parallel edges separately and represent each cut by the shore not containing a fixed root $v$. Laminar shores are nested or disjoint.
+
+\begin{theorem}[Transfer to Klein--Olver--Yeoh, Conjecture 1.2]
+Assume the packing-preserving sparsification proposition of \cite[Proposition 6.2]{OAI}. For every $\epsilon>0$ there is an integer $F(\epsilon)$ such that if $G$ contains $t\ge1$ edge-disjoint spanning trees, the cuts satisfying
+\[
+|\delta_G(A)|\le (2-\epsilon)t
+\]
+can be partitioned into at most $F(\epsilon)$ laminar families. No further edge-connectivity assumption is needed.
+\end{theorem}
+\begin{proof}
+If $\epsilon\ge2$, there are no target cuts. Otherwise the cited proposition states that for all sufficiently large integers $s$ and any graph $H$ containing $s$ pairwise edge-disjoint spanning trees, there is a spanning subgraph $H'$ containing
+\[
+s'=\lfloor (1-4s^{-1/16})s/2\rfloor
+\]
+pairwise edge-disjoint spanning trees, with $5s/16\le s'\le s/2$ and
+\[
+|\delta_{H'}(A)|\le\frac{s'}{s}(1+15s^{-1/16})|\delta_H(A)|
+\]
+simultaneously for all cuts. These are equations (6.2)--(6.4) of that proposition. Importantly the input is a tree packing, not $2s$-edge-connectivity.
+
+Choose an integer $R$ above the absolute threshold of this proposition, with $R\ge4$ and
+\[
+C_R=\exp\left(\frac{15R^{-1/16}}{1-2^{-1/16}}\right)
+ <\frac{2}{2-\epsilon}.
+\]
+Starting with $H_0=G$, $s_0=t$, run the proposition only while $s_i\ge R$. Denote by $H_{i+1}$ the resulting subgraph and by $s_{i+1}$ the guaranteed packing size. At the first stop $j$, we have $1\le s_j<R$. This includes the case $t<R$, with no applications. Since $s_{i+1}\le s_i/2$, we have $s_i\ge 2^{j-1-i}R$ for $i<j$. Multiplying the simultaneous inequalities gives
+\[
+|\delta_{H_j}(A)|\le \frac{s_j}{t}
+ \prod_{i<j}(1+15s_i^{-1/16})|\delta_G(A)|
+ \le C_R\frac{s_j}{t}|\delta_G(A)|.
+\]
+The last inequality follows from $1+x\le e^x$ and the geometric series. For every target cut this is strictly less than $2s_j$.
+
+Choose $s_j$ pairwise edge-disjoint spanning trees in $H_j$. Every cut meets every tree at least once. Since the cut has fewer than $2s_j$ edges in $H_j$, some tree crosses it exactly once. Fix the root $v$ in every tree. Its cuts crossed exactly once are precisely its descendant subtrees: deleting the crossing edge leaves exactly two components and the nonroot shore is the one not containing $v$. These shores are laminar. Assign each target cut to the first tree crossing it exactly once. This yields at most $s_j<R$ laminar families and proves the assertion with $F(\epsilon)=R$.
+\end{proof}
+For fixed $\epsilon$ the conclusion is algorithmic, using the constructive companion \cite[ Lemma 6.1]{OAIC}: its guaranteed packing size satisfies $s/4\le s'\le s/2$, and the simultaneous multiplicative cut ratio divided by $s'/s$ is at most $1+C_1s^{-1/16}$ for an absolute constant $C_1$. Use the same proof with 15 replaced by $C_1$. There are $O(\log t)$ rounds in the explicit input multigraph, each polynomial time by the cited lemma; a final tree packing is obtainable by ordinary matroid union. Output the bounded list of rooted trees, giving a polynomial-size implicit covering without enumerating cuts. Membership in the target family and the first witnessing tree is testable by counting crossing edges.
+
+\paragraph{Priority and limitation.}
+This is \cite[Conjecture 1.2]{KOY}, without the extra connectivity hypothesis of their covering lemma. Our proof is an early-stop consequence of the credited sparsification. Recent partial bounds $\epsilon>1/2$ and $\epsilon=1/2$ appear in the December 2026 Transoperability notes \cite{T}. We do not claim to solve the strong thin tree conjecture itself, proportional cut splitting, or the results for splitting graph connectivity. The donor statements were checked in the full released-TeX conversions, not independently in the pinned PDFs.
+
+\paragraph{AI disclosure.} AI systems materially assisted mathematical exploration, proof checking, literature comparison and drafting. No external peer review is asserted.
+\begin{thebibliography}{9}
+\bibitem{KOY} N. Klein, N. Olver and Z. S. Yeoh, \emph{Removing spanning trees better than Nash-Williams}, arXiv:2612.02321v1 (2026).
+\bibitem{OAI} OpenAI, \emph{The strong thin tree conjecture}, Sept. 23, 2026, Prop. 6.2. Released manuscript, commit fd4aeeb; \href{https://wcook04.github.io/plectis-atlas/papers/The-strong-thin-tree-conjecture-September-23-2026.html}{full TeX conversion}.
+\bibitem{OAIC} OpenAI, \emph{A polynomial-time construction of strong thin trees}, Sept. 23, 2026, Lemma 6.1; \href{https://wcook04.github.io/plectis-atlas/papers/A-polynomial-time-construction-of-strong-thin-trees-September-23-2026.html}{full TeX conversion}.
+\bibitem{T} Transoperability, research notes \href{https://www.transoperability.com/research/207/}{207}, \href{https://www.transoperability.com/research/204/}{204}, and \href{https://www.transoperability.com/research/755/}{755}, December 2026.
+\end{thebibliography}
+\end{document}

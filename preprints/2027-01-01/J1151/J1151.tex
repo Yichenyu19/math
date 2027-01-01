@@ -1,0 +1,81 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\title[A negative answer to Open Problem 4.30]{A negative answer to Aldous--Fill's Open Problem 4.30 on cubic Cayley graphs}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+The relaxation time alone does not control the uniform Berry--Esseen approximation for time-integrated observables of reversible Markov chains. We exhibit simple cubic Cayley graphs with uniform stationary distribution and unit jump rate, and centered sign observables, for which the ratio of observation time to relaxation time diverges but the asymptotically standardized integral converges in probability to zero. This answers Open Problem 4.30 of Aldous and Fill negatively. For general finite reversible chains of exit rate at most one, the worst-case uniform time scale is quadratic in the relaxation time: we prove its sharpness, including finite positive critical ratios, using an independent six-state construction and the existing upper bound of Lezaud.
+\end{abstract}
+\maketitle
+\section{Statement and a variance estimate}
+Let $X$ be a finite irreducible reversible continuous-time chain, started in its stationary distribution $\pi$, with negative generator $A$, relaxation time $\tau=\lambda_2(A)^{-1}$ (smallest positive eigenvalue), and real observable $g$ of mean zero and variance one. Define
+\[
+ S_t=\int_0^t g(X_s)\,ds,\qquad \sigma^2=2\langle g,A^{-1}g\rangle_\pi.
+\]
+The inverse is on mean-zero vectors. Integration of stationary spectral covariances identifies $\sigma^2$ as the asymptotic variance rate. In particular for every mean-zero $f\ne0$,
+\begin{equation}\label{var} \sigma^2\ge \frac{2\langle g,f\rangle_\pi^2}{\langle f,Af\rangle_\pi}.\end{equation}
+Open Problem 4.30 of Aldous--Fill \cite[p.~137]{AF} asks whether the Kolmogorov distance from $S_t/(\sigma\sqrt t)$ to a standard normal is bounded by a function of $\|g\|_\infty,t/\tau$ that vanishes as its second argument goes to infinity. Lezaud's later upper estimate \cite[Theorem~3.1]{L} includes the variance parameter $\sigma$; it does not give the proposed conclusion.
+\begin{theorem}\label{main}
+There is a sequence of finite simple cubic Cayley graphs, their stationary unit-rate continuous-time simple random walks, centered observables $g$ taking only the values $\pm1$, and times $t$ with $t/\tau\to\infty$, such that $S_t/(\sigma\sqrt t)\to0$ in probability. The Kolmogorov distances tend to $1/2$. The same assertion holds for the corresponding lazy discrete-time chains, with their discrete-time asymptotic variances.
+\end{theorem}
+\begin{proof}
+For even $N$ tending to infinity take $G_N=(\mathbb Z/N\mathbb Z)^2\rtimes\mathbb Z_2$, with inversion action, and generators $(0,1),(e_1,1),(e_2,1)$. They are distinct involutions generating $G_N$. First run each edge at rate one. At a jump from $(x,\varepsilon)$ the spatial increment is $(-1)^\varepsilon a$ with $a$ uniform on $\{0,e_1,e_2\}$, and the parity flips. The stationary distribution is uniform. The Fourier block of the jump transition matrix at frequency $\theta=2\pi k/N$ has eigenvalues $\pm |1+e^{i\theta_1}+e^{i\theta_2}|/3$. The positive branch equals one only at zero, has deficit comparable to $|\theta|^2$ near zero, and has a positive deficit away from zero. Consequently $\tau\asymp N^2$.
+
+Put $L=\lfloor N^{3/4}\rfloor$. Let $A_+,A_-$ consist of the square torus balls of radius $L$ about $0$ and $(N/2,0)$, respectively, with both parity layers. Define $g=+1$ on $A_+$, $g=-1$ on $A_-$ and $g=F:=(-1)^\varepsilon$ elsewhere. The boxes have equal cardinalities and the remaining pairs cancel, so $\E g=0$ and $g^2=1$. As a test function $f$ use the difference of spatial tents $\max(0,1-d_\infty(x,u)/L)$ about the two centers. Then $f$ has mean zero,
+\[
+ \langle g,f\rangle_\pi\ge cL^2/N^2,\qquad
+ \langle f,Af\rangle_\pi\le C/N^2 .
+\]
+Indeed the tents have height at least $1/2$ on the inner half squares, and at most $O(L^2)$ affected vertices have edge differences at most $1/L$. By \eqref{var}, $\sigma^2\ge cL^4/N^2\to\infty$.
+
+Let $A=A_+\cup A_-$ and $A'$ be the union of the corresponding doubled boxes. Uniformly from every point of $A$ and every $C_0L^2\le u\le N^2$,
+\begin{equation}\label{occupation}
+ \Pp_y(X_u\in A')\ge cL^2/u.
+\end{equation}
+To see this, the jump count is Poisson of mean $3u$ independently of generator choices. Its probability of even parity and lying in $[u,5u]$ is bounded below: parity is even with probability $(1+e^{-6u})/2$, and the range has probability tending to one. Over each successive pair of jumps the spatial increment in the lattice lift has the law of $a-b$ for independent uniform $a,b$ as above (the initial sign is immaterial). The pair increments are independent. This bounded aperiodic lattice law generates $\mathbb Z^2$ and has positive definite covariance. For $j$ equal to half the jump count the local central limit theorem gives $\Pp(\sum_{i=1}^j(a_i-b_i)=z)\ge c/j$ uniformly on $|z|_\infty\le\sqrt j$ for large $j$. Choose $C_0\ge2$ and sum over $|z|_\infty\le L$. Such a displacement lies in the doubled box after reduction modulo $N$, proving \eqref{occupation}.
+
+Integrating \eqref{occupation} shows that the expected occupation of $A'$ during $N^2$ units after starting in $A$ is at least $cL^2\log(N/L)$. The strong Markov property at the first hitting time $T_A$, together with stationarity on the deterministic interval $[0,t+N^2]$, gives
+\[
+ \Pp_\pi(T_A\le t)cL^2\log(N/L)\le(t+N^2)\pi(A').
+\]
+Since $\pi(A')=O(L^2/N^2)$, at $t=N^2\sqrt{\log N}$ the hitting probability tends to zero, while $t/\tau\to\infty$. Off the hitting event $S_t=\int_0^tF(X_s)\,ds$. The parity covariance is $e^{-6u}$, so this last integral has variance at most $t/3$. Dividing by $\sigma\sqrt t$ proves concentration at zero. Scaling all edge rates by $1/3$ and the time by $3$ leaves both the time ratio and standardized law unchanged.
+
+For the lazy transition matrix $P_\ell=(I+P)/2$, its nonnegative spectrum gives the discrete variance rate $\langle g,(I+P_\ell)(I-P_\ell)^{-1}g\rangle\ge\langle g,(I-P_\ell)^{-1}g\rangle$. The same tents therefore give divergence of this variance. The count of nonlazy moves in $u$ discrete steps is binomial $(u,1/2)$, and its probability of even parity and lying between $u/4$ and $3u/4$ stays bounded below. Thus the occupation proof applies with a sum over integer times and a larger $C_0$. The parity eigenvalue of $P_\ell$ is zero, giving variance exactly $t$ for its $t$-step sum. The same conclusion follows. For any random variables concentrating at zero, their Kolmogorov distances to the continuous standard normal distribution tend to $1/2$, by squeezing outside and inside $[-\eta,\eta]$ and then letting $\eta\downarrow0$.
+\end{proof}
+\section{Sharp general time scale under bounded rates}
+\begin{theorem}
+Fix $b\ge1$. Over all finite stationary reversible chains of maximum exit rate at most one and standardized observables with $\|g\|_\infty\le b$, $t/\tau^2\to\infty$ guarantees the uniform normal approximation. Along every sequence $\tau=n\to\infty$ with $t/\tau^2$ bounded, there exist such chains and sign observables for which normal convergence fails.
+\end{theorem}
+\begin{proof}
+The rate bound gives $A\le2I$ by the squared-difference inequality in the Dirichlet form, hence $\sigma^2\ge1$. The stationary specialization of Lezaud \cite[Theorem~3.1]{L} gives a bound $26b\tau/(\sigma\sqrt t)+\pi^{-1}e^{-t/\tau}$ (here the $\pi$ in the numerical coefficient is the circle constant). This tends to zero under the indicated scale.
+
+For sharpness take independent processes $F,Y$, with $F$ a fair sign refreshed at rate one, and $Y$ refreshed at rate $1/n$ to $0,+,-$ with probabilities $1-\epsilon,\epsilon/2,\epsilon/2$. The product has six states, gap $1/n$, and maximum exit rate at most $1/2+1/n\le1$. Set $g=F$ when $Y=0$ and $g=\pm1$ when $Y=\pm$. Writing $m(Y)=1_{Y=+}-1_{Y=-}$ and $h(Y)=1_{Y=0}$, the components $m,(1-\epsilon)F,(h-1+\epsilon)F$ are orthogonal generator eigenvectors, giving
+\[
+ \sigma^2=2\epsilon n+2(1-\epsilon)^2+
+ \frac{2\epsilon(1-\epsilon)}{1+1/n}.
+\]
+If $t/n\to\infty$ but $t/n^2\to0$, let $a=\min(\sqrt{n^2/t},\sqrt n)$ and $\epsilon=a/n$. The probability of any rare mark during $[0,t]$ is at most $\epsilon+\epsilon t/n\to0$, while $\sigma^2\ge2a\to\infty$. As before, the variance of the fast sign integral is at most $2t$, so the standardized variable collapses. If $t/n$ stays bounded along a subsequence, the two-state sign refreshed at rate $1/n$ gives a standardized integral supported in a fixed bounded interval.
+
+For $t/n^2\to c\in(0,\infty)$ take $\epsilon=\alpha/n$, fixed $\alpha>0$. Rare refresh times form a Poisson process of rate $\alpha/n^2$, independently of zero refreshes of rate $(1-\alpha/n)/n$. The rare count converges to $\operatorname{Pois}(\alpha c)$. Conditional on a fixed count, the scaled locations are uniform order statistics, and with probability tending to one their gaps from each other and the endpoints are much larger than $n$. The next zero-refresh waiting times divided by $n$ converge jointly to independent mean-one exponentials: restrict the zero process to disjoint windows of size $\delta n^2/3$ after locations separated by $\delta n^2$, then let $\delta\downarrow0$. Thus the signed integral of $m$ divided by $n$ converges to $\sum_{j=1}^{K}\xi_j E_j$ for independent fair signs, independent unit exponentials and $K\sim\operatorname{Pois}(\alpha c)$. The initial rare state has vanishing probability. The fast integral divided by $n$ converges by its usual stationary CLT to $Z\sim N(0,2c)$ independently. The removed fast contribution while $Y\ne0$ has conditional variance at most twice the length of that set, with expectation $2t\epsilon=O(n)$, so disappears after division by $n$.
+Hence the standardized limit is
+\[
+ (Z+\textstyle\sum_{j=1}^{K}\xi_jE_j)/\sqrt{2c(1+\alpha)}.
+\]
+Its characteristic function is $\exp[-u^2/(2(1+\alpha))+
+\alpha c((1+u^2/(2c(1+\alpha)))^{-1}-1)]$, different from $e^{-u^2/2}$ for $u\ne0$. The critical ratio therefore also fails. Subsequence extraction covers any bounded ratio sequence.
+\end{proof}
+\subsection*{Scope and disclosure}
+The negative result concerns the exact gap-only normalization of Open Problem 4.30, not the existence of classical chain-dependent central limit theorems. The quadratic upper estimate is credited to Lezaud; its sharpness construction here is only claimed for the general bounded-rate class. AI systems substantially assisted the research, proof development, internal checking and preparation. No external refereeing or absolute priority is asserted.
+\begin{thebibliography}{9}
+\bibitem{AF} D. Aldous and J. A. Fill, \emph{Reversible Markov Chains and Random Walks on Graphs}, unfinished monograph, Chapter 4 dated 1994, recompiled 2014, Open Problem 4.30. \url{https://www.stat.berkeley.edu/users/aldous/RWG/book.pdf}.
+\bibitem{L} P. Lezaud, Chernoff and Berry--Ess\'een inequalities for Markov processes, \emph{ESAIM Probab. Statist.} \textbf{5} (2001), 183--201.
+\end{thebibliography}
+\end{document}

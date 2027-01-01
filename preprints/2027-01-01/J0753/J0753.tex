@@ -1,0 +1,154 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage[hmargin=28mm,vmargin=27mm]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\title{The weak Lebesgue property is a three-space property}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\begin{document}
+
+\begin{abstract}
+We prove that the weak Lebesgue property of Banach spaces is preserved
+by extensions, without density, reflexivity or separability hypotheses.
+This answers the question posed by Mart\'inez-Cervantes in 2015.
+The key is a null-supported Riemann-integrable function encoding all
+local quotient-small convex differences of a given integrable function.
+\end{abstract}
+\maketitle
+
+A Banach space has the weak Lebesgue property (WLP) if every norm
+Riemann-integrable function from $[0,1]$ to that space is weakly
+continuous almost everywhere. Mart\'inez-Cervantes \cite[Theorem 2.17
+and preceding question]{MC} asks whether WLP is a three-space property,
+and establishes the special case of a reflexive kernel of density less
+than $\operatorname{cov}(\mathcal M)$. Here Riemann integrability means
+convergence of all tagged mesh sums in norm.
+
+\begin{theorem}
+If $Y$ is any closed subspace of a real or complex Banach space $X$
+and both $Y$ and $X/Y$ have WLP, then $X$ has WLP.
+\end{theorem}
+
+\begin{lemma}\label{coding}
+Let $f:[0,1]\to X$ be norm Riemann integrable. For every dyadic cell
+$I_{k,j}=[j2^{-k},(j+1)2^{-k}]$, $k\geq1$, choose a compact
+null Cantor set $C_{k,j}$ strictly inside it, with all these sets
+pairwise disjoint. Suppose $g:[0,1]\to Y$ vanishes off their union,
+and for $t\in C_{k,j}$ satisfies
+\[
+ \dist\big(g(t),\conv(f(I_{k,j})-f(I_{k,j}))\big)<2^{-k}.
+\]
+Then $g$ is norm Riemann integrable into $Y$ with integral zero.
+\end{lemma}
+\begin{proof}
+The Cantor sets can be chosen successively in increasing levels:
+each cell has an open subinterval disjoint from the finitely many
+earlier compact nowhere dense sets. Each has continuum cardinality.
+Put $M=\sup_t\|f(t)\|$. Then $\|g\|_\infty\leq2M+1$.
+For fixed level $K$, let $e_K$ be the supremum of the norms of
+differences of two actual tagged $f$-sums on the level-$K$ partition.
+Riemann integrability gives $e_K\to0$.
+If $v_j\in\conv(f(I_{K,j})-f(I_{K,j}))$, then
+\[
+ \left\|\sum_j2^{-K}v_j\right\|\leq e_K.
+\]
+Indeed, expanding the product of the finite convex coefficients
+expresses this vector as a convex combination of differences of
+two actual tagged sums.
+
+Consider an arbitrary fine tagged partition with mesh $\delta$.
+Discard cells crossing a level-$K$ boundary in positive length
+(total length at most $2^K\delta$) and cells whose tag belongs
+to a Cantor set of level $k<K$. The latter cells lie in the
+$\delta$-neighborhood of a finite union of compact null sets,
+so their total length tends uniformly to zero as $\delta\to0$.
+Any remaining nonzero tag lies strictly inside its fine dyadic
+cell of level $k\geq K$ and hence in a level-$K$ cell
+containing the partition interval. Its coded vector can be
+approximated within $2^{-k}$ by the coarse difference hull.
+The total weights of each coarse group are at most $2^{-K}$;
+pad with the zero difference (which lies in that hull) to
+obtain exactly a level-$K$ convexified sum. Its norm is at most
+$e_K$, and total approximation error at most $2^{-K}$.
+The discarded terms cost $o_\delta(1)$ for fixed $K$ by boundedness.
+Consequently every tagged sum has norm at most
+$e_K+2^{-K}+o_\delta(1)$. Taking $\delta\to0$ then $K\to\infty$
+proves the claim in the inherited norm of $Y$.
+\end{proof}
+
+\begin{proof}[Proof of the theorem]
+Let $q:X\to X/Y$ be the quotient and let $f:[0,1]\to X$
+be Riemann integrable. The quotient function is Riemann integrable,
+so there is a conull set where $qf$ is weakly continuous in the
+full domain. We build one function $g$ as in Lemma~\ref{coding}.
+
+In each $I_{k,j}$ take the family of all finite rational convex
+combinations $v$ of differences $f(s)-f(u)$, $s,u\in I_{k,j}$,
+such that $\|qv\|<2^{-k-1}$. There are at most continuum many
+such vectors, since they are parametrized by finite tuples of real
+arguments and rational coefficients. For each choose $y_v\in Y$
+with $\|y_v-v\|<2^{-k}$ and assign it to a distinct tag in
+$C_{k,j}$. Put $g=0$ on all unused points. By Lemma~\ref{coding}
+this is Riemann integrable with integral zero.
+
+Fix $t$ where $qf$ is weakly continuous, off the null union of
+the coding sets and off the countable dyadic endpoints. If $f$
+is not weakly continuous at $t$, there exist a bounded real scalar
+functional $\psi$ of norm at most one, $a>0$ and $s_i\to t$
+such that $\psi(f(s_i)-f(t))\geq a$ for every $i$, after passing
+to a subsequence and choosing sign. For complex spaces use real
+parts of complex functionals, which induce the same weak topology.
+The quotients of these differences converge weakly to zero.
+For each $k$, all sufficiently late $s_i$ belong to the same
+level-$k$ cell as $t$. Mazur's lemma gives a convex combination
+of that tail with quotient norm less than $2^{-k-2}$.
+Approximating the coefficients by nonnegative rationals summing to
+one (boundedness controls the error) gives one of our coded vectors
+$v_k$ with quotient norm less than $2^{-k-1}$. Its scalar value
+remains at least $a$ by convexity. At its assigned tag $z_k$
+we have
+\[
+ |z_k-t|\leq2^{-k},\qquad
+ \psi(g(z_k))\geq a-2^{-k},\qquad g(t)=0.
+\]
+This detects a weak discontinuity of $g$ at $t$, with a functional
+restricted to $Y$. Thus every weak discontinuity of $f$ outside the
+specified null set is a weak discontinuity of the single
+$Y$-valued Riemann-integrable function $g$.
+The WLP of $Y$ implies that these points are null. Hence $X$
+has WLP.
+\end{proof}
+\begin{remark}
+Taking $Y=X$ and the zero quotient also shows that WLP can be tested
+using only Riemann-integrable functions of integral zero supported
+on a countable union of compact null Cantor sets. No separability
+of the target space or continuous section of the quotient was used.
+This is independent of the classical norm Lebesgue property
+three-space argument cited in \cite{MC}.
+\end{remark}
+\section*{AI assistance}
+Generative AI contributed substantially to the null Cantor coding
+construction, the convexified tagged-sum estimates and quotient
+lifting argument, and assisted with proof checking, literature
+checking and preparation. The author directs the research and is
+responsible for its review. The manuscript has not been externally
+peer reviewed or formally verified.
+\begin{thebibliography}{9}
+\bibitem{MC} G. Mart\'inez-Cervantes, \emph{Riemann integrability versus weak continuity},
+J. Math. Anal. Appl. \textbf{438} (2016), 840--855,
+\href{https://doi.org/10.1016/j.jmaa.2016.01.054}{doi:10.1016/j.jmaa.2016.01.054},
+\href{https://arxiv.org/abs/1510.08801}{arXiv:1510.08801}.
+\end{thebibliography}
+
+\end{document}

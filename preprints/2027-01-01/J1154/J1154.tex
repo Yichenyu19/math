@@ -1,0 +1,91 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Id}{Id}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\newcommand{\aideclaration}{\section*{AI involvement} Generative AI contributed substantially to the development, checking, and drafting of the proof. This manuscript reports an internal mathematical review, not external peer review or formal verification.}
+
+\title[Stationary hitting times]{Dependence of a stationary hitting time on its initial state}
+\subjclass[2020]{60J27,60J28,60J10}
+\emergencystretch=2em
+\begin{document}
+\begin{abstract}
+For finite irreducible reversible continuous-time Markov chains, the maximal-correlation suggestion of Aldous's 2010 Open Problem 2 fails even when the starting distribution is conditioned off the target. For the joint-law total variation from independence we instead prove the optimal universal order \(\delta\log(1/\delta)\), where \(\delta\) is the ratio of relaxation time to mean stationary hitting time.
+\end{abstract}
+\maketitle
+\section{Statement}
+Aldous \cite[slides 8--9]{Aldous} asks for a dependence bound between the initial state and the stationary hitting time in terms of the relaxation time divided by the mean hitting time, proposing maximal Pearson correlation as an example. Here \(T=\inf\{t\ge0:X_t\in A\}\), the chain starts from its stationary law \(\pi\), \(A\) is nonempty and proper, \(M=\E_\pi T\), and \(t_{\rm rel}\) denotes the reciprocal spectral gap.
+\begin{theorem}
+In the above finite reversible setting the maximal correlation need not tend to zero as \(\delta=t_{\rm rel}/M\to0\), even conditioned on \(X_0\notin A\). In contrast,
+\[
+\beta=d_{\rm TV}(\mathcal L_\pi(X_0,T),\pi\otimes\mathcal L_\pi(T))
+\le C\delta\log(e/\delta)\qquad(0<\delta\le1)
+\]
+for an absolute \(C\). This order is optimal as \(\delta\downarrow0\), already for singleton targets on bounded-degree regular expanders.
+\end{theorem}
+\begin{proof}[Maximal correlation]
+Without conditioning, \(1_{X_0\in A}=1_{T=0}\) almost surely. To remove that atom let the three states be \(b,y,a\), \(A=\{a\}\), with \(\pi=(1-2\varepsilon,\varepsilon,\varepsilon)\). The nonzero off-diagonal rates are
+\[
+q(y,b)=1,\quad q(b,y)=\varepsilon/(1-2\varepsilon),\quad q(y,a)=q(a,y)=L.
+\]
+The chain is reversible irreducible and its Dirichlet form is \(\varepsilon(f_y-f_b)^2+\varepsilon L(f_y-f_a)^2\). Expansion of variance over the three pairs and \((f_b-f_a)^2\le2(f_b-f_y)^2+2(f_y-f_a)^2\) give \(t_{\rm rel}\le3\) for \(L\ge1\). But \(M\ge(1-2\varepsilon)^2/\varepsilon\). Condition on \(X_0\ne a\), put \(F=1_{X_0=y}, G=1_{T\le u}\), \(u=L^{-1/2}\), and \(p=\varepsilon/(1-\varepsilon)\). From \(y\), hitting \(a\) by the first jump before \(u\) has probability \(L(1-e^{-(1+L)u})/(1+L)\to1\). From \(b\), the probability of hitting by \(u\) is at most \(\varepsilon u/(1-2\varepsilon)\). Taking \(L=\varepsilon^{-2}\) gives \(\Pp(F\ne G)=o(p)\) and \(\E G=p+o(p)\), so \(\Cov(F,G)=p+o(p)\) and both variances are \(p+o(p)\). Their correlation tends to one.
+\end{proof}
+
+\section{Joint total variation}
+Let \(H\) be minus the generator on \(L^2(\pi)\), \(\gamma=1/t_{\rm rel}\), \(B=A^c\), and \(K\) the compression of \(H\) to functions zero on \(A\). It is positive definite by irreducibility. Write \(\lambda>0\) for its lowest eigenvalue and choose a nonnegative unit eigenvector \(u\), extended by zero. Such a vector exists by the Dirichlet form inequality for absolute values. By min--max, the remaining eigenvalues of \(K\) are at least \(\gamma\). The stationary mean is
+\[
+M=\langle1_B,K^{-1}1_B\rangle\le1/\lambda,
+\]
+so \(\lambda/\gamma\le\delta\). Put \(a=\pi u\) and \(r=1_B-au\). Poincar\'e gives \(1-a^2\le\lambda/\gamma\le\delta\); hence \(\|r\|_2^2=\pi(B)-a^2\le\delta\) and \(\pi(A)\le\delta\).
+
+For the full Markov semigroup \(P_v\), nonnegativity gives \(P_vu\ge e^{-\lambda v}u\) by counting trajectories not hitting \(A\). Since \(\pi P_vu=a\), it follows that
+\[
+\|u-P_vu\|_1\le2a(1-e^{-\lambda v}),\qquad
+\|P_vu-a\|_1\le e^{-\gamma v}\sqrt{\delta}.
+\]
+The latter follows from the spectral gap. Thus
+\[
+\|au-1\|_1\le2\lambda v+e^{-\gamma v}\sqrt\delta+\delta.
+\]
+For \(0<\delta<e^{-1}\) choose \(v=\gamma^{-1}\log(1/\delta)\), so this is \(O(\delta\log(1/\delta))\).
+
+The law of \((X_0,T)\) has atom on \(A\times\{0\}\), of mass \(\pi(A)\), and for \(t>0\) has density with respect to \(\pi\otimes dt\) equal to \(K e^{-tK}1_B\), extended by zero. On \([v,\infty)\) this is \(a\lambda e^{-\lambda t}u+K e^{-tK}r\), where \(\|K e^{-tK}r\|_1\le\gamma e^{-\gamma t}\sqrt\delta\) since \(t\ge1/\gamma\). The remainder's integrated norm is at most \(\delta^{3/2}\). On \([0,v]\), the true mass (including the atom) is at most
+\[
+1-a^2 e^{-\lambda v}\le\delta+\lambda v,
+\]
+using the survival spectral expansion. The independent law \(\pi\otimes\operatorname{Exp}(\lambda)\) has mass at most \(\lambda v\) there. The comparison on the late interval uses \(\|au-1\|_1\) above. Summing the bounds shows that the joint law is within \(O(\delta\log(1/\delta))\) of this independent exponential product. Marginalization and the triangle inequality now give the asserted estimate for \(\beta\). The range \(\delta\ge e^{-1}\) follows from \(\beta\le1\).
+
+\section{Sharpness}
+Use continuous-time rate-one simple random walk on a sequence of fixed-degree regular expander graphs with \(n\to\infty\), gap \(\gamma\) bounded below, and singleton target \(z\). Such graph families exist \cite{HLW}. The killed lowest eigenvalue satisfies \(\lambda\ge\gamma/n\): for a function zero at \(z\), Cauchy--Schwarz gives \((\pi f)^2\le(1-1/n)\|f\|_2^2\), so the variance is at least \(\|f\|_2^2/n\). Thus \(M\le n/\gamma\). On the other hand the expected number of transitions into \(z\) in time \(t\), under stationarity, equals \(t/n\), so \(\Pp_\pi(T\le t)\le(1+t)/n\) and \(M\ge c n\). In particular \(\delta\asymp1/n\).
+
+Let \(t=c_0\log n\) with \(c_0>0\) sufficiently small, and \(F=\{x:d(x,z)>\lceil2t\rceil\}\). The degree bound makes \(\pi(F)=1-o(1)\). From the leading eigencoefficient and nonnegative spectral weights, the stationary probability of hitting by \(t\) is at least \(a^2(1-e^{-\lambda t})\ge c t/n\), because \(a^2\ge1-\delta\), \(\lambda\ge\gamma/n\), and \(\lambda\le1/M\). Therefore the independent product puts mass at least \(c' t/n\) on \(F\times[0,t]\).
+
+For the actual joint law, starting in \(F\) and hitting requires an entry jump into \(z\). The jump compensator and reversibility give
+\[
+\Pp_\pi(X_0\in F,T\le t)
+ \le\sum_{y\sim z}q(y,z)\pi(y)\int_0^t\Pp_y(X_s\in F)\,ds .
+\]
+From a neighbor, at least \(\lceil2t\rceil\) jumps are needed to enter \(F\). The rate-one Poisson tail at time \(t\) tends to zero. Since \(\sum_{y\sim z}\pi(y)q(y,z)=1/n\), the right side is \(o(t/n)\). Their difference bounds \(\beta\) from below by \(c''\log n/n\), completing sharpness. Conditioning away the atom changes each comparable law by \(O(1/n)\), so the same sharp order holds for the conditional examples as well.
+
+\aideclaration
+\begin{thebibliography}{9}
+\bibitem{Aldous} D. Aldous, \emph{Mixing times and hitting times}, January 12, 2010, slides 8--9. \url{https://www.stat.berkeley.edu/~aldous/Talks/MChitting.pdf}.
+\bibitem{HLW} S. Hoory, N. Linial and A. Wigderson, \emph{Expander graphs and their applications}, Bull. Amer. Math. Soc. \textbf{43} (2006), 439--561.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,64 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\title[Average distortion of uniform spanning trees]{A near-power lower bound for average distortion of uniform spanning trees}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{1 January 2027}
+\subjclass[2020]{60C05,05C12,05C80}
+\keywords{Uniform spanning tree, average distance, effective resistance}
+\begin{document}
+\begin{abstract}
+We construct finite simple connected graphs on $n$ vertices along an unbounded sequence for which the ratio of expected pair-average uniform-spanning-tree distance to graph pair-average distance is at least $c n^{3/4}(\log n)^{-3/4}$. This gives an explicit logarithmic-loss refinement of the power-with-arbitrary-loss example recorded in the 2015 Warwick open problems list.
+\end{abstract}
+\maketitle
+\section{Statement}
+For a finite connected graph $G$, write $d_G$ for graph distance and $T$ for its uniform spanning tree. Set
+\[
+ B_G=\frac{\sum_{u<v}\mathbb E d_T(u,v)}{\sum_{u<v}d_G(u,v)}.
+\]
+Wagner's question in \cite[Question~2, pp.~1--2]{W} asks for the maximum possible size of this ratio. His proposed square-root upper bound was already refuted by Cs\'oka at the 2015 workshop, where a lower bound $n^{3/4-\epsilon}$ was reported. We give the following explicit refinement of the stated bound.
+\begin{theorem}
+There is an absolute $c>0$ and an infinite sequence of connected unweighted simple graphs $G_n$ on $n\to\infty$ vertices with
+\[
+ B_{G_n}\ge c n^{3/4}(\log n)^{-3/4}.
+\]
+\end{theorem}
+No matching upper bound is proved and no priority over unpublished details of Cs\'oka's construction is asserted.
+\section{Chain with shortcuts}
+Let $L=2^r$, and choose $m=\lceil C L\rceil$ for a sufficiently large absolute $C$. Join successive terminals $x_0,\ldots,x_L$ by complete graphs on $m$ vertices, with disjoint private vertices otherwise. In this chain the resistance between $x_i,x_j$ is $2|i-j|/m$ by series addition. Add a binary median-recursion tree on the terminals (omit existing edges), and the direct edge $x_0x_L$ when absent. Call the added edges shortcuts, with span $s(e)=|i-j|$. The median-recursion tree gives terminal graph distances $O(\log L)$; omitted edges are already present. At depth $a$, there are $O(2^a)$ edges each of span $O(1+L/2^a)$, so
+\[
+ \sum_{e\text{ shortcut}}s(e)^2=O(L^2).
+\]
+An edge in the uniform spanning tree occurs with probability its unit-conductance effective resistance (Kirchhoff's formula). By Rayleigh monotonicity the probability for a shortcut is at most $2s(e)/m$. Therefore the total included shortcut span $S_T$ satisfies
+\[
+ \mathbb E S_T\le(2/m)\sum_e s(e)^2\le L/4
+\]
+by the choice of $C$.
+
+Inside each clique the restriction of $T$ is either a spanning tree connecting its two terminals, or a two-component forest with one terminal in each component: no component without a terminal is possible because private vertices have no external edges. Contract a connecting clique to a single terminal base edge, and drop the forests separating their terminals. Together with the recorded shortcuts, these base edges form a spanning tree on the terminal set. Conditional on this macro tree, all internal clique forests are independent and uniform in their respective classes: each choice of these internal forests produces exactly one global tree with that macro tree.
+
+The distance between two fixed distinct vertices in a uniform tree on $K_m$ has distribution
+\[
+ \mathbb P(d_T(x,y)=j)=\frac{(j+1)(m-2)_{j-1}}{m^j},
+ \qquad 1\le j\le m-1 ,
+\]
+where $(m-2)_{j-1}$ is a falling factorial. Choose and order intermediate vertices of the path, then count extensions of that prescribed path by the weighted Cayley formula, giving $(j+1)m^{m-j-2}$ extensions. For $j$ in a fixed interval $[c_1\sqrt m,c_2\sqrt m]$ with $0<c_1<c_2$, the product $(m-2)_{j-1}/m^{j-1}$ is bounded below by a positive constant (sum logarithms, noting $j^2=O(m)$). Summing probabilities on this interval yields expected distance at least $c\sqrt m$.
+
+In the macro path from $x_0$ to $x_L$ the sum of spans is at least $L$. Thus at least $(L-S_T)_+$ base edges are used. Each represents a crossing of a connecting uniform complete-graph tree. Conditional expectation and then the shortcut-span estimate give
+\[
+ \mathbb E d_T(x_0,x_L)\ge c\sqrt m\,\mathbb E(L-S_T)_+
+ \ge c' L\sqrt m.
+\]
+\section{Conversion to pair-average distortion}
+The core has $n_0=Lm-L+1\asymp L^2$ vertices. Attach $N=\lceil n_0\log(L+1)\rceil$ vertices of degree one at each of $x_0,x_L$. Their edges occur in every spanning tree, so the core uniform spanning tree law is unchanged. A positive fraction of all pairs consist of one leaf at each endpoint, and for these pairs the expected tree distance is at least $cL\sqrt m\asymp L^{3/2}$. Thus the pair-average numerator distance is at least a constant times $L^{3/2}$.
+
+For pairs of leaves the graph distance is at most three, because of the direct shortcut. Any pair involving a core vertex has graph distance $O(1+\log L)$, using terminal-tree distances and one step from each private clique vertex to its terminal. Their proportion is at most $2n_0/(n_0+2N)=O(1/\log L)$. Hence the graph pair-average distance is $O(1)$, whereas the number of vertices is $n=n_0+2N\asymp L^2\log L$. Combining gives the theorem.
+\section*{AI assistance}
+AI tools contributed substantively to the construction, checking and manuscript preparation. No external peer review or proof-assistant verification is claimed.
+\begin{thebibliography}{9}
+\bibitem{W} J. Sylvester (ed.), Open problems from Random walks on graphs and potential theory, University of Warwick, 18--22 May 2015, Question~2, \href{https://warwick.ac.uk/fac/sci/maths/research/events/2014-15/nonsymposium/random/Openprobs.pdf}{workshop report}.
+\end{thebibliography}
+\end{document}

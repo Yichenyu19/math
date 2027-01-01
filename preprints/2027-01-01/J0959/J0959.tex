@@ -1,0 +1,78 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Id}{Id}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\newcommand{\aideclaration}{\section*{AI involvement} Generative AI contributed substantially to the development, checking, and drafting of the proof. This manuscript reports an internal mathematical review, not external peer review or formal verification.}
+
+\title[Monotone Bernoulli factors]{A classification of finite-alphabet monotone Bernoulli factors over free groups}
+\subjclass[2020]{37A35,37A50,60G10}
+\emergencystretch=2em
+\begin{document}
+\begin{abstract}
+We classify coordinatewise monotone factors between Bernoulli shifts of finite ordered alphabets over free groups of rank at least two. Stochastic domination alone is insufficient, answering the literal question of Soo and Wilkens negatively; the precise obstruction is deterministic source symbols conditional on their equality-cut cells when a target conditional law is nondegenerate. All other pairs admit finitary factors. The construction uses a monotone finite-word coupling with two equal-weight rows having the same conditional output law and then the sparse-bit amplification from Soo and Wilkens.
+\end{abstract}
+\maketitle
+\section{Criterion}
+On a finite ordered alphabet \(\{0,\ldots,N-1\}\), let \(p,q\) be probabilities, and write \(F_p(j)=\sum_{i\le j}p_i\). We seek a left-equivariant factor from \(p^G\) to \(q^G\) with output coordinate at most its input coordinate. Soo and Wilkens \cite[Question 1, p.~12 of the preprint]{SW} ask whether weak stochastic domination \(F_p(j)\le F_q(j)\) and nontrivial source suffice when \(G=F_r\), \(r\ge2\). Their theorem treats the binary model and their sparse-bit amplifier is a crucial ingredient here.
+
+Call \(j\) an equality cut if \(F_p(j)=F_q(j)\), including \(-1,N-1\). Consecutive cuts partition the alphabet into cells, each of equal total \(p\)- and \(q\)-mass. Discard cells of zero mass and let \(p_c,q_c\) be the conditional laws of the positive cells.
+\begin{theorem}
+If \(G\) is a countable group containing a rank-two free subgroup, a coordinatewise monotone equivariant factor exists if and only if \(p\) stochastically dominates \(q\) and either some \(p_c\) is nondegenerate or every \(q_c\) is deterministic. Whenever it exists there is a finitary such factor.
+\end{theorem}
+For necessity, if \(Y\le X\) and \(j\) is an equality cut, the event \(\{X_g\le j\}\) is contained in \(\{Y_g\le j\}\) with equal probability. Thus the entire cell-label trajectory is preserved almost surely. If every \(p_c\) is deterministic this trajectory specifies the source, whereas under \(q^G\) the target symbols conditional on it are independent with laws \(q_c\). Any nondegenerate positive-mass \(q_c\) contradicts deterministic factor measurability. In particular \(p=(0,1/2,1/2)\), \(q=(1/4,1/4,1/2)\) is a counterexample to the literal question. If every \(q_c\) is deterministic, send each source symbol to the unique target symbol of its cell; domination ensures monotonicity.
+
+\section{Merged rows in a finite coupling}
+Suppose one positive-mass conditional source law \(P=p_c\) is nondegenerate and put \(Q=q_c\). Internal cuts in this cell have strict domination. Choose adjacent positive support atoms \(a<b\) of \(P\) and put \(D=F_Q(a)-F_P(a)>0\), now using conditional cumulative probabilities within the cell. In any one-site monotone coupling \((S,T)\) of \(P,Q\),
+\[
+\Pp(S\ge b,T\le a)=D,\qquad
+\Pp(S\ge a,T\le a)=P(a)+D
+\]
+because \(P\) has no support between \(a\) and \(b\) and \(T\le S\).
+
+For large integer \(m\ge2\) use words \(x=(b,a,\ldots,a)\), \(x'=(a,b,a,\ldots,a)\), \(z=(a,\ldots,a)\). The first two have equal mass \(w=P(b)P(a)^{m-1}>0\) under \(P^m\). Move both masses to \(z\), forming a virtual probability \(\nu\). It still dominates \(Q^m\) on the coordinatewise ordered finite product. Indeed for an upward set \(U\), a loss can occur only if \(z\notin U\) and \(x\in U\) or \(x'\in U\), and the loss is at most \(2w\). In the ordinary independent monotone product coupling, if \(x\in U\) the event \(S\ge x,T\le z\) (with vector notation) has probability exactly \(D(P(a)+D)^{m-1}\), and forces \(S\in U,T\notin U\). The same holds with \(x'\). Taking \(m\) large makes this gap exceed \(2w\). Thus the upward-set criterion holds. The finite Strassen theorem gives a monotone coupling of \(\nu,Q^m\). Split its \(z\)-row in proportion to the masses from \(z,x,x'\); all target words in that row are at most \(z\), hence at most each source word. We obtain a genuine monotone coupling \(\gamma\) of \(P^m,Q^m\) in which the equal-mass words \(x,x'\) have identical conditional target distributions. This does not require either row to be concentrated on one word, the difficulty identified in \cite[after Question 1]{SW}.
+
+\section{Masked independent bits}
+Work first in a free group with fixed distinct free generators \(A,B\). The cosets \(g\langle A\rangle\) form oriented lines \(g\mapsto gA\), invariant under left translation. We select disjoint finite jobs consisting of \(m\) sites in the chosen cell. A job is special if its raw word is \(x\) or \(x'\); its first site is an active vertex carrying the bit distinguishing the two.
+
+If the cell process is nonconstant, choose another positive-mass cell as delimiter. Between consecutive delimiter vertices select the first \(m\) occurrences of the chosen cell when there are at least \(m\). Conditional on the full cell trajectory, selected words are independent with law \(P^m\), as are the remaining individual conditional symbols. Delimiters appear in both directions almost surely. A delimiter followed immediately by a word \(x\) and another delimiter certifies activity by a finite pattern of positive probability.
+
+If there is just one positive-mass cell, choose the unbordered marker word \(b^M a\), \(M>m\), on the oriented lines. Select as jobs precisely the gaps of length \(m\) between consecutive marker occurrences. Replacing any chosen word by any supported word of length \(m\) preserves all marker occurrences: overlapping the two adjacent unbordered markers is impossible, and the gap is shorter than a marker. Therefore conditional on full marker geometry and all symbols outside the chosen short gaps, the gap words are independent \(P^m\). More explicitly for a fixed finite list of chosen gaps, conditioning on all sites outside their union makes the event specifying their geometry and the entire marker pattern invariant under every supported filling; independence gives the product law, and conditioning on the indicated coarser information preserves it. Exhausting finite lists gives the assertion. Markers exist in both directions almost surely; the pattern marker--\(x\)--marker certifies an active vertex.
+
+In both cases let \(Z\) record the geometry, chosen jobs, their special status and the entire raw configuration except that special words are masked to \(z\). Conditional on \(Z\), active bits are independent fair bits. This follows either from the stated conditional product word laws or directly by swapping \(x,x'\) in any finite collection of identified special jobs: the swaps preserve \(Z\), have equal original masses, and flip the corresponding bits. The geometry and each local masked test are finitary. Each positive or negative half-line of either generator has infinitely many actives almost surely, since the fixed positive-probability activity certificate has disjoint supports for sufficiently separated translates along each line, and there are countably many lines.
+
+\section{Amplification and output law}
+Use the sparse-bit Ornstein--Weiss amplification from \cite[Section 3]{SW}. On active vertices let \(\alpha(v),\beta(v)\) be the first active vertices ahead on the \(A\)- and \(B\)-lines. The compressed undirected graph is a forest: a simple cycle spells nonzero powers of the two free generators, and adjacent opposite powers of the same generator would backtrack between consecutive actives. After combining consecutive same-direction powers a nonempty reduced word cannot be the identity. Thus the edge differences
+\[
+\xi_v\oplus\xi_{\alpha(v)},\qquad \xi_v\oplus\xi_{\beta(v)}
+\]
+form independent fair bits over all these edges, conditional on \(Z\), by full row rank of the incidence matrix of every finite forest. Retain one track and iterate the construction on the other track with the same geometry, giving countably many independent bits per active vertex, conditional on \(Z\).
+
+Allocate a distinct stream to every physical site \(g\) by finding the nearest forward active vertex \(v=gA^k\), allowing \(k=0\), and assigning a disjoint substream at \(v\) indexed by \(k\). Distinct sites give distinct \((v,k)\). The streams are independent fair conditional on the entire \(Z\). Every requested finite bit requires finitely many searches almost surely. They generate independent uniform labels conditionally on the masked data; a categorical draw from a finite probability table uses finitely many bits almost surely by stopping when the binary cylinder avoids the finitely many cumulative cutpoints.
+
+At each selected job use its initial site's stream to sample the conditional target word row of \(\gamma\); at a special job use the common row for \(x,x'\), which depends only on masked data. At every other site use its own stream for an ordinary one-site monotone coupling of the appropriate conditional cell laws. This constructs the result measurably from \(Z\) and the streams. Their conditional law is precisely that of auxiliary independent uniforms. To identify the output, imagine those auxiliary uniforms instead. In the nonconstant-cell case, conditional on the cell labels the raw words have product laws and are independent of all remaining raw symbols. The target word marginal of \(\gamma\) is \(Q^m\); the remaining target symbols have corresponding one-site conditional laws. Thus conditional on cell labels all target symbols are independent with prescribed laws, yielding \(q^G\).
+
+In the one-cell case compare the auxiliary procedure to independent ordinary monotone couplings at all sites. Conditional on marker geometry and raw symbols outside the selected short gaps, the baseline output in these gaps has independent \(Q^m\) laws, exactly as under the modified procedure. The outside coupling is unchanged and independent conditional on that information. Hence the output has the baseline law \(q^G\). This avoids assuming long marker-gap fillers have unconditional product law.
+
+Monotonicity follows from the couplings, including the shared special row. Every step is left-equivariant and uses finite certifying observations almost surely (including marker searches and quantile draws). This proves finitary coding on an invariant conull domain. On its invariant complement define the output identically zero if an everywhere-defined monotone map is desired. For a countable group containing the free subgroup, run the construction on each left coset of it, using the same generators and rules; the cosets are independently labeled and permuted by left translations. The classification follows.
+\aideclaration
+\begin{thebibliography}{9}
+\bibitem{SW} T. Soo and A. Wilkens, \emph{Equivariant thinning over a free group}, Ergodic Theory Dynam. Systems \textbf{40} (2020), 1057--1067, \href{https://arxiv.org/abs/1702.05168}{arXiv:1702.05168v2}.
+\end{thebibliography}
+\end{document}

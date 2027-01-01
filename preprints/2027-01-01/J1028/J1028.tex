@@ -1,0 +1,108 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\title[Noncontiguity of random star processes]{Noncontiguity of the random star process: a refutation of Wormald's Conjecture 6.4}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+We disprove Wormald's 1999 conjecture of contiguity between random star $d$-process graphs and uniform $d$-regular graphs, already at degrees $d=5,6,7$. The vertices never chosen as centers form an independent set. Its asymptotic size is calculated by a finite sequence of linear phase equations and certified using exact rational bounds for Taylor polynomials and root brackets. For $d=7$ a configuration-model first moment excludes an independent set of this size from the uniform model; for $d=5,6$ we use the established replica bounds of Lelarge and Oulamara. Thus total variation distance tends to one in these three fixed degrees.
+\end{abstract}
+\maketitle
+\section{The process and its phase equations}
+Wormald \cite[Conjecture 6.4, p.~49]{W} conjectured contiguity of the uniform $d$-regular graph and the star-process law conditioned on $d$-regular completion. This is distinct from Conjecture 6.3 concerning the ordinary degree-restricted process. The star process starts from $n$ isolated vertices; as long as the minimum degree $k<d$, it chooses a uniform minimum-degree vertex and joins it to $q=d-k$ uniformly chosen distinct other unsaturated vertices. Every existing edge has one saturated endpoint (its center), so the unsaturated vertices form an independent set; there are no already adjacent active partners. For fixed degrees, regular completion has probability tending to one when $dn$ is even, by \cite{RW}. Related phase and connectivity analysis appears in \cite{GRW}.
+\begin{theorem}
+For each $d\in\{5,6,7\}$, along sizes with $dn$ even, there are events whose probability tends to one in the conditioned star process and tends to zero in the uniform simple $d$-regular model. Consequently their total variation distance tends to one.
+\end{theorem}
+In fact the vertices never chosen as centers (including those organically saturated as partners) form an independent set. We compute their limiting fraction.
+
+Let $x_j$ be the proportion of vertices of degree $j$ never previously chosen as centers, $j=0,\ldots,d$, and $t$ the fraction previously chosen as centers. At minimum-degree phase $k$, write $q=d-k$, $A=\sum_{j=k}^{d-1}x_j$. Each center step increases $t$ by $1/n$. The expected number of partners at degree $j$ equals $q(nx_j-\mathbf1_{j=k})/(nA-1)$. On any region $A\ge a_0>0$ the drift per unit $t$ differs uniformly by $O(1/n)$ from
+\[
+ \frac{dx_j}{dt}=\frac qA(x_{j-1}-x_j)-\mathbf1_{j=k}\quad(k\le j<d),
+ \qquad\frac{dx_d}{dt}=\frac qA x_{d-1},
+\]
+where $x_{k-1}=0$ and other inactive coordinates are fixed. Introduce phase-local time $s$ by $dt/ds=A/q$. The system for $y=(x_0,\ldots,x_d,t)$ becomes the linear equation $dy/ds=B_k y$ with
+\[
+ x_k'=-x_k-A/q,quad
+ x_j'=x_{j-1}-x_j\ (k<j<d),\quad
+ x_d'=x_{d-1},\quad t'=A/q.
+\]
+Its initial state in phase zero is $(1,0,\ldots,0)$. Each phase follows $e^{sB_k}y$ to the first zero of $x_k$, starting the next from that endpoint. At phase $d-1$ all active vertices have deficit one; they pair away exactly, since the remaining deficit count is even. The limiting proportion of never-centers therefore is
+\begin{equation}\label{star} a_\star=1-t-x_{d-1}/2 \end{equation}
+using the state at the end of phase $d-2$.
+
+\subsection{Justification of the fluid limit at boundaries}
+Normalized state increments are $O_d(1/n)$; on a region $A\ge a_0>0$ the drift is Lipschitz on a fixed neighborhood of the bounded state set and its conditional error is $O(1/n)$. The cumulative centered noise over at most $n$ steps is $o_{\mathbb P}(1)$ uniformly by the $L^2$ martingale maximal inequality applied to bounded increments (expected squared maximum $O_d(1/n)$). Euler-discretization error is also $O(1/n)$ cumulatively on bounded-time intervals. Discrete Gronwall yields uniform convergence in probability up to a stop at exit from the region or from the phase. Suppose the deterministic trajectory has a positive active-mass lower bound and positive $x_k$ until its first transversal zero, as verified below. At any fixed physical time just before that zero the stochastic trajectory cannot have stopped early with high probability and is close to the deterministic state. Thereafter at most $nx_k$ more steps occur in that phase, since every step decreases the degree-$k$ count by at least one. Thus the endpoint state and time converge in probability by letting the pre-endpoint distance tend to zero. Induction over the fixed number of phases is valid also with convergent random initial states. Active mass stays bounded below near each endpoint by its positive deterministic value and the bounded increments. This proves convergence of the independent-set fraction to \eqref{star}; conditioning on regular completion does not change a high-probability conclusion.
+
+\section{Exact root certification}
+For a phase $q=d-k\ge2$, let $A_0(s)$ be the active mass under the pure unit-birth system on $k,\ldots,d-1$ absorbed at $d$, starting at the phase's initial state. Variation of constants gives
+\[
+ A(s)=A_0(s)-q^{-1}\int_0^s A(v)H_q(s-v)\,dv,
+ \qquad H_q(u)=\mathbb P(\operatorname{Pois}(u)<q).
+\]
+As long as $A\ge0$, $A\le A_0\le A(0)$, hence $A(s)\ge A_0(s)-A(0)s/q$. The root brackets in the supplied exact checker lie in the following guarded ranges.
+\begin{itemize}
+\item Phase zero has $s<d/2$, and $A_0(s)\ge1-s/d$ by Markov's inequality for the Poisson number of births. Thus $A(s)\ge1-2s/d>0$.
+\item Intermediate phases $q\ge3$ have $s<1$, so the no-birth event gives $A_0(s)\ge e^{-s} A(0)$ and $A(s)>0$ since $e<3$.
+\item For $q=2$ the checker verifies $x_k(0)>A(0)/3$ and $s<19/20$. Then $A_0(s)=e^{-s}(A(0)+sx_k(0))$, whence
+\[
+ A(s)\ge A(0)\left[\tfrac4{11}(1+s/3)-s/2\right]>0
+\]
+on the indicated interval, using $e<11/4$.
+\end{itemize}
+These arguments apply up to any hypothesized first zero of $A$ and exclude it throughout the bracket ranges. The identity $(e^sx_k)'=-e^sA/q$ gives strict decrease there, so opposite endpoint signs and positive initial $x_k$ certify the unique first root; the crossing is transversal since $A>0$. Other active coordinates are nonnegative before this first root by the driven triangular birth equations. The physical-time change is strictly increasing.
+
+We specify the finite computation in full mathematical terms. For every phase $\|B_k\|_\infty\le2$. When $s\in[0,b]$, $b=3$ for phase zero and $b=1$ for others, take $C=3^{2b}$, so $\|e^{sB_k}\|_\infty\le C$. Maintain approximate rational initial state $y$ with maximum-coordinate error $E$ and true norm less than two. Approximate the exponential by the degree-100 Taylor polynomial $T_{100}$. The error on the true trajectory is bounded by
+\[
+ e=C E+2C\frac{(2b)^{101}}{101!}.
+\]
+For fixed rational trial midpoint $r$ and half-width $h$, require $T_{100}( (r-h)B_k)y$ to have coordinate $k>e$ and at $r+h$ coordinate $k<-e$. This brackets the true first zero by the positivity argument. For the true trajectory $\|\frac{d}{ds}e^{sB_k}y_{\rm true}\|_\infty\le4C$, so the approximate endpoint $T_{100}(rB_k)y$ differs from the true one by at most $e+4Ch$. Round to denominator $10^{60}$ and set exhausted coordinate $k$ exactly zero, increasing the error bound by at most $10^{-60}$. Iterating proves the exact certificate; the final error for \eqref{star} is at most $3E/2$.
+
+The accompanying \texttt{verify\_star.py} contains all rational root brackets, independently evaluated by Horner's rule, the row-norm and positivity guards, initial and final errors and logarithm certification below. No floating-point quantity is used in assertions. The certified bounds are
+\[
+ a_\star(5)>0.3794,\qquad a_\star(6)>0.35967,\qquad
+ 0.34270<a_\star(7)<0.34271.
+\]
+They are strict rational inequalities, not merely numerical solutions of the phase ODE.
+
+\section{Uniform-model comparison}
+For a fixed $m$-subset of vertices in the $d$-regular configuration model with $dn$ half-edges, $m<n/2$, the probability it is independent is
+\[
+ \frac{(d(n-m))!}{(d(n-2m))!}
+ \frac{(d(n-2m)-1)!!}{(dn-1)!!}.
+\]
+This counts the injective assignment of outside partners to its $dm$ half-edges and then pairs the rest. For $m=\lceil an\rceil$ with $0<a<1/2$, Stirling's formula gives the expected number $\exp(n[H(a)-dI(a)]+o(n))$, where
+\[
+ \begin{aligned} H(a)&=-a\log a-(1-a)\log(1-a),\\ I(a)&=\tfrac12(1-2a)\log(1-2a)-(1-a)\log(1-a).\end{aligned}
+\]
+At $d=7$, $a=.342$, the checker verifies $dI(a)-H(a)>.01$. Thus by Markov's inequality the uniform pairing model has no independent set of size $\lceil .342n\rceil$ with probability tending to one exponentially. Conditioning on simplicity preserves this (the simplicity probability tends to a positive constant for each fixed degree). The star process instead has such a set with probability tending to one by the certified phase limit.
+
+For $d=5,6$, use the rigorous replica bound of Lelarge--Oulamara \cite[Theorem~2 and its hard-core application, pp.~9--10]{LO}. The limiting expected independence ratio $\alpha_d^*$ in the pairing model satisfies for $\beta>1$, $p\in[0,1]$,
+\[
+\begin{aligned}
+\Phi_d(\beta,p,\alpha_d^*)&\ge0,\\
+\Phi_d(\beta,p,a)&=\log(1+(\beta-1)(1-p)^d)\\
+&\quad-\tfrac d2\log(1-p^2(1-1/\beta))-a\log\beta.
+\end{aligned}
+\]
+The checker verifies $\Phi_5(12.9,.4879,.37935)<0$ and $\Phi_6(13.96,.4426,.356)<0$, hence $\alpha_5^*<.37935$ and $\alpha_6^*<.356$. The finite log inequalities here and in the first moment are obtained by truncating
+\[
+ \log x=2\sum_{j\ge0}\frac{z^{2j+1}}{2j+1},\qquad z=(x-1)/(x+1),
+\]
+at index 100 with absolute remainder at most $2|z|^{203}/(203(1-z^2))$.
+
+Sequentially expose the pairing. Alternative choices of a partner couple by a switch of two pairs, changing the independence number by at most two: after a switch, deletion of at most one vertex per newly added edge restores any old independent set, and vice versa. The Doob martingale differences are therefore bounded by two, and bounded-differences concentration gives an exponentially small upper tail for any fixed positive linear departure from the expected independence number. Conditioning on simplicity preserves this result. Choose any thresholds strictly between the certified pairing-model upper ratios and the certified star lower ratios; their independent-set events distinguish the laws. This finishes the theorem.
+
+\subsection*{Scope and disclosure}
+The ordinary $d$-process Conjecture 6.3 was addressed by the recent distinct work \cite{HM}; this manuscript concerns C6.4 only. We do not identify the least failing degree and make no assertion for degrees three or four or all higher degrees. The $d=5,6$ numerical thresholds require the credited replica theorem; $d=7$ does not. Generative AI substantially assisted the research, proof development, mathematical computations and audit, and preparation. The exact arithmetic script is not a formal proof of the analytic reduction. No external refereeing or absolute priority is asserted.
+\begin{thebibliography}{9}
+\bibitem{W} N. C. Wormald, Models of random regular graphs, in \emph{Surveys in Combinatorics, 1999}, Cambridge Univ. Press, pp. 239--298, Conjecture 6.4, p.~49 of author manuscript.
+\bibitem{RW} H. D. Robalewska and N. C. Wormald, Random star processes, \emph{Combin. Probab. Comput.} \textbf{9} (2000), 33--43.
+\bibitem{GRW} C. Greenhill, A. Ruci\'nski and N. C. Wormald, Connectedness of the degree bounded star process, 2004, author manuscript \url{https://users.monash.edu.au/~nwormald/papers/starcon.pdf}.
+\bibitem{LO} M. Lelarge and M. Oulamara, Replica bounds by combinatorial interpolation for diluted spin systems, arXiv:1708.02457v2.
+\bibitem{HM} V. Harangi and K. M\'arton, An excess of cycles in the random $d$-process, arXiv:2612.10804 (2026).
+\end{thebibliography}
+\end{document}

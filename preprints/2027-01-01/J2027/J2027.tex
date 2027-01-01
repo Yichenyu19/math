@@ -1,0 +1,148 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\title[The exact rainbow percolation threshold]{The exact critical parameter and discontinuous transition of rainbow percolation}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\begin{abstract}
+We determine the phase transition of the continuum rainbow percolation model introduced by Gracar and Lees. For a marked Poisson process of intensity $\lambda$ in $\mathbb R\times(0,1)$, with an edge between $(x,t)$ and $(y,s)$ exactly when $\max(t,s)|x-y|\le\beta$, the critical product is $\lambda\beta=2$. Below two every connected component is finite almost surely. At and above two there is a unique infinite component, and the typical-vertex percolation probability is already strictly positive at the critical value. A killed logarithmic record process gives an exact critical survival formula and two-sided crossing estimates. Multiscale capped cuts isolate arbitrarily large finite intervals below criticality, while a first-cut Palm argument bounds the probability of local cuts at criticality, forcing percolation at equality.
+\end{abstract}
+\maketitle
+\section{Model and main result}
+Gracar and Lees \cite{GL} introduced rainbow percolation and proved nonpercolation for $\lambda\beta<1$ and percolation for $\lambda\beta\ge31$. Their Remark 1.1(v) leaves equality at the lower bound and asks whether the transition has a density jump. Their numerical appendix suggests a critical parameter near two. We determine it rigorously including the endpoint.
+
+Dilation reduces the position intensity to one and replaces $\lambda\beta$ by $b$. A point of uniform independent mark $t\in(0,1)$ receives radius $R=b/t$, with density $bR^{-2}$ for $R\ge b$. An edge exists exactly when the distance is at most both endpoint radii. Edges sharing a mark are dependent, and no independent-edge approximation is used.
+\begin{theorem}\label{main}
+At intensity one, all components are finite almost surely if $b<2$. If $b\ge2$, almost surely exactly one infinite component exists. Its Palm percolation probability $\theta(b)$ is strictly positive already at $b=2$. Consequently the critical parameter is two and the typical-vertex density jumps from zero on approaching it from below.
+\end{theorem}
+\section{A killed logarithmic record process}
+About a deterministic cut $y$, let $u=|x-y|$ and $v=R-u$ on each side. A left--right pair with these coordinates and $(u',v')$ is adjacent if and only if $v\ge u'$ and $v'\ge u$. For $L>r\ge\max(2,b)$ restrict both sides to $[r,L]^2$ in $(u,v)$; there the intensity is $b\,du\,dv/(u+v)^2$. Let $q_b(L/r)$ be the probability of no compatible pair in these rectangles.
+
+Enlarge the left rectangle to $u\in[0,\infty),v\in[r,L]$, and the right rectangle to $u'\in[r,L],v'\in[0,\infty)$. Each of the four added strips has mass at most $b\log2$: for example the integrals for a small and large strip reduce respectively to
+\[
+ b\int_r^L(1/s-1/(s+r))\,ds,qquad b\int_r^L\frac{ds}{L+s}.
+\]
+Their void event is independent of the original rectangles. If $S_b(T)$ denotes the enlarged no-pair probability with $T=\log(L/r)$, then
+\begin{equation}\label{rec}
+ S_b(T)\le q_b(e^T)\le 2^{4b}S_b(T).
+\end{equation}
+
+Scan the left excess $v$ downwards from $L$ to $r$; at level $s=Le^{-t}$ let $H$ be the minimum left distance among previously encountered points, or infinity if there are none. A right point at distance $s$ is compatible with a previously seen left point exactly when its excess is at least $H$. Conditional on the left scan, these right obstructions kill with intensity $b/(s+H)$ per unit distance. Put $w=H/(H+s)$ with $w=1$ for $H=\infty$. In logarithmic time left arrivals occur at rate $b$ by the intensity change of variables $s\,du/(u+s)^2=d(u/(u+s))$; a prospective arrival gives a uniform reset parameter $U\in[0,1]$, replacing $w$ by $\min(w,U)$. Between arrivals $w'=w(1-w)$, while killing rate is $b(1-w)$. The process starts alive at $w=1$. Its generator, setting the function to zero at death, is
+\[
+ \mathcal L f(w)=w(1-w)f'(w)+b\int_0^w(f(z)-f(w))\,dz-b(1-w)f(w).
+\]
+For $M(t)=\E[w_t;\text{alive}]$ and $S_b(t)=\Pp(\text{alive})$, the bounded drift and rates give
+\[
+\begin{aligned}
+M'&=(1-b)M+(b/2-1)\E[w_t^2;\text{alive}],\\
+S_b'&=-b S_b+bM,\qquad M(0)=S_b(0)=1.
+\end{aligned}
+\]
+As $0\le w^2\le w$, comparison and integration yield
+\begin{equation}\label{surv}
+ \begin{cases}
+ S_b(T)\ge 2e^{-bT/2}-e^{-bT},&b<2,\\
+ S_2(T)=2e^{-T}-e^{-2T},&b=2,\\
+ S_b(T)\le 2e^{-bT/2}-e^{-bT},&b>2.
+ \end{cases}
+\end{equation}
+This comparison uses the actual dependent-mark process; the right part is independent as a marked Poisson point process, not as a collection of edges.
+
+We will also use a sufficient capped shell event on $r\le u<L$ on both sides: all radii satisfy $R<u+L$, and no opposite-side pair in these shells is adjacent. The cap void condition is independent of the rectangles for the noncrossing test: an opposite-shell edge requires $v,v'\ge r$, and after the cap both are less than $L$. The independent cap-failure intensity on both sides is $2b\log(2L/(L+r))$. Hence the probability, written $p_b(L/r)$, satisfies
+\begin{equation}\label{cap}
+ p_b(D)=\left(\frac{D+1}{2D}\right)^{2b}q_b(D)\quad(D=L/r).
+\end{equation}
+The cap in this event additionally excludes any edge from its vertices to a point on the opposite side whose distance from the cut is at least $L$.
+
+\section{Subcritical nonpercolation by independent annuli}
+Fix $0<b<2$ and set $r_0\ge\max(2,b)$. By \eqref{rec}--\eqref{cap}, one can choose a fixed $D>2$ so that $Dp_b(D)>1$: indeed
+\[
+ p=p_b(D)\ge2^{-2b}(2D^{-b/2}-D^{-b}).
+\]
+Also $p<1$ because the cap-failure intensity is positive. Let $\alpha=-\log p/\log D\in(0,1)$.
+
+For any deterministic $x$ and $S=r_0D^J$, call its truncated cut good if the interval $|z-x|<r_0$ is empty and all $J$ matching shells about $x$ of successive distance ranges $[r_0D^j,r_0D^{j+1})$ satisfy their capped shell events. This depends solely on the points within distance $S$ and has probability $e^{-2r_0}p^J$ by independence and scaling of the disjoint shells. It forbids every edge spanning $x$ with both endpoints within distance $S$: if the endpoints are in the same shell its crossing condition applies, while if they are in distinct shells the closer endpoint's cap excludes the longer edge.
+
+We need a uniform positive chance of finding a good cut in a spatial window whose length is comparable to $S$. For two deterministic candidate positions $x,y$ a distance $s=|x-y|$ apart, consider the first full sequence of $J$ shell tests at $x$ and the inner shell tests at $y$ with outer radius
+\[
+ T=\min(S,r_0D^{\lfloor\log_D(s/(4r_0))\rfloor}),
+\]
+provided $s\ge4r_0$. The second family lies within $s/4$ of $y$; viewed from $x$ its points have distances in $[3s/4,5s/4]$. Since $D>2$, it intersects at most two of the first-cut shell supports. Drop those tests at $x$, and also ignore the central voids for an upper bound. The remaining two families use disjoint spatial regions and hence are independent. On candidate windows with length $O(S)$ we have $T\ge c_Ds$ (the minimum with $S$ does not decrease below a constant multiple of $s$). With constants depending on fixed parameters and the length comparison, this proves
+\[
+ \Pp(x,y\text{ both good})\le C p^J(1+s)^{-\alpha}.
+\]
+For $s<4r_0$ the bound follows from the single-cut probability after increasing $C$. For a candidate interval of length comparable to $S$, count its deterministic integer good cuts by $X$. Then
+\[
+ \E X\asymp S p^J\asymp S^{1-\alpha},\qquad
+ \E X^2\le C S p^J\left(1+\sum_{s\le C S}(1+s)^{-\alpha}\right)
+ \le C' S^{2-2\alpha}.
+\]
+The second-moment inequality gives $\Pp(X>0)\ge c_0>0$ uniformly for large $S$.
+
+We now convert such local cuts to genuinely isolating pairs, without asserting that a fixed global cut has any positive probability. Take $R_k=2^{k^2}$ and let $S_k$ be the largest $r_0D^J\le R_k/8$. Thus $R_k/(8D)<S_k\le R_k/8$. Define disjoint spatial annuli
+\[
+ \mathcal A_k=\{2R_{k-1}<|z|\le2R_k\}.
+\]
+For all sufficiently large $k$ the cut tests within distance $S_k$ of integer candidates in $[R_k,R_k+R_k/8]$ and its negative reflection are entirely in $\mathcal A_k$, with the two candidate regions of dependence disjoint. Their lengths are comparable to $S_k$ with fixed factors. Each side has, by the preceding second-moment estimate, probability at least $c_0$ of containing a good cut. In the same annulus additionally require every radius at most $S_k$. This event has probability
+\[
+ \exp(-|\mathcal A_k|b/S_k)\ge\exp(-32bD)
+\]
+for large $k$. Both cut-existence events and this cap condition are decreasing under the addition of marked Poisson points. The Poisson association inequality (for decreasing events as well as increasing; see \cite[Theorem 20.4]{LP}) therefore shows that the conjunction has probability at least $c_0^2e^{-32bD}>0$. The conjunctions are independent for different $k$, since only disjoint annuli are involved. Almost surely infinitely many occur.
+
+The probability that some point of the older inner region $|z|\le2R_{k-1}$ has radius exceeding $S_k$ is at most $4bR_{k-1}/S_k$, summable in $k$. Hence almost surely for all sufficiently large $k$ this older inner region also has every radius at most $S_k$. At each of the infinitely many successful large annuli, choose the two good cuts $x_-<0<x_+$ in the designated candidate intervals. All vertices between them have radius at most $S_k$ by the inner and annular caps. Any edge from an internal vertex to the exterior across one cut must then have length at most $S_k$, so both endpoints would lie within distance $S_k$ of that cut. The good cut test explicitly excludes it. Thus the entire interval between the cuts is isolated from its complement, and contains finitely many points. These isolated intervals contain $[-R_k,R_k]$ for arbitrarily large $k$, so every vertex belongs to a finite component. This proves the strictly subcritical part.
+
+\section{Critical local cuts and Palm renewal}
+Set $b=2$. Equations \eqref{rec}--\eqref{cap} give constants $c,C>0$ with
+\begin{equation}\label{crit} c/D\le p_2(D)\le q_2(D)\le C/D\qquad(D\ge1).\end{equation}
+If an unrestricted cut in a finite window has no edge crossing it, it in particular has no compatible pair in any symmetric active rectangle contained in that window. This is the upper-bound use of \eqref{crit}. The lower-bound use is the sufficient capped event, with its exclusion of edges to farther opposite points.
+
+In a fresh Poisson process on a right interval $(x,w)$, for $y=x+s$ with $s\ge4$ and $w-y\ge s$, there is no crossing edge within that interval with probability at least $c'/s$. Require the central void $|z-y|<2$ and the capped shell $2\le |z-y|<s$, independently costing $e^{-4}$ and $p_2(s/2)$. The entire left portion lies within the shell or void, and the cap blocks any edges to right points beyond it.
+
+\begin{lemma}\label{gap}
+For sufficiently large $g$, let $W=[l,l+g/4]$, $A=[l+g/10,l+3g/20]$. The probability that there exists a vertex $x\in A$ with no edge between $W\cap(-\infty,x]$ and $W\cap(x,\infty)$, in the graph induced by all points of $W$, is at most $C/\log g$. The reflected statement for the cut immediately before a vertex also holds.
+\end{lemma}
+\begin{proof}
+Write $B=[l+g/10,l+g/5]$ and count the successful cuts at deterministic integer positions in $B$ by $N$. Each has probability at most $C/g$, using the upper bound of \eqref{crit} on the symmetric rectangle of scales $2,g/20$ inside $W$. Thus $\E N\le C_0$.
+
+If any candidate vertex cut succeeds there is exactly one leftmost such vertex. Consider an inserted marked Palm point at a fixed $x\in A$ and condition on the entire configuration up to and including $x$. The process to its right in $W$ is originally independent. Success of the cut after $x$ is exactly absence of right points from the deterministic set of marks and positions adjacent to any of the specified left points. This forbidden set has finite measure in the bounded window. Conditional on its being empty, the right process is a Poisson process restricted to its complement, dominated under point deletion by the unrestricted fresh process.
+
+On success at $x$, all earlier candidate cuts are successful or not solely according to the graph induced by the left configuration up to $x$, since there is no edge from that left part to points beyond $x$. Thus the predicate that $x$ is the first successful vertex imposes only a left-measurable condition in addition to the forbidden-region void; no extra constraint biases the right process.
+
+For every deterministic integer $y=x+s$ with $4\le s\le g/20$, we have $y\in B$ and distance at least $s$ to the right endpoint of $W$. On the successful cut at $x$, success at $y$ is determined solely by the right-induced graph. It is a decreasing event, so the conditional thinning and the fresh-process estimate above give conditional probability at least $c'/s$. Summing these deterministic integer tests gives conditional mean of $N$ at least $c_1\log g$, uniformly in the inserted $x$, its mark and the left configuration whenever its left predicate holds and success is imposed.
+
+To formalize the integration over the first point, use marked Mecke: if $F$ is the event of at least one successful candidate vertex, then
+\[
+ \E[N1_F]=\E\sum_{x\in\Pi\cap A}N1_{\{x\text{ first}\}}
+ =\int_A dx\int \nu(dR)\,\E^{x,R}[N1_{\{x\text{ first}\}}],
+\]
+where $\nu$ is the radius law. The same integral without $N$ equals $\Pp(F)$. The preceding conditional bound therefore gives $C_0\ge\E[N1_F]\ge c_1(\log g)\Pp(F)$, proving the lemma. Reflection proves the before-vertex version.
+\end{proof}
+\section{Critical percolation, uniqueness, and the jump}
+The mutual-radius rule has a simple deterministic feature: if $a<b<c<d$ are positions and edges $(a,c),(b,d)$ exist, then the radii at $b,c$ are each at least $c-b$, so $(b,c)$ is also an edge. Consequently the hull of any finite connected component $C$ with extremes $a<b$ is isolated: no edge can join any vertex in $[a,b]$ to a vertex outside. This holds even for a vertex $z$ belonging to a different component in $(a,b)$. Indeed a path in $C$ from $a$ to $b$ has an edge spanning $z$ strictly; an edge from $z$ past either endpoint of $[a,b]$ interleaves it and would merge the components. Edges from the actual endpoints or other vertices of $C$ to the exterior are already impossible.
+
+Consider any true finite component hull covering zero with span between $g$ and $2g$. Its endpoints lie in $[-2g,2g]$, at distance at least $g$. Cover this deterministic interval by at most 81 cells of length $g/20$. For each candidate cell choose the window of width $g/4$ in Lemma~\ref{gap}, or its reflection for before-vertex tests. For two cells hosting the endpoints, these windows are disjoint, since their separation is at least $g-2g/20$ and the padding is at most $g/10$ on each side. Each window excludes the opposite endpoint. By isolation of the true hull, the cut before its left endpoint and the cut after its right endpoint must both succeed in their respective windows. These necessary local events have probabilities $O(1/\log g)$ by Lemma~\ref{gap} and are independent in disjoint deterministic windows. A bounded union over pairs of cells gives
+\[
+ \Pp(\text{some finite hull covers 0 with span in }[g,2g])
+ \le C_2/(\log g)^2.
+\]
+Take $g=2^k$. Borel--Cantelli shows that almost surely finite component hulls covering zero have bounded span.
+
+Yet at $r_j=4^j$, require a left point in $[-2r_j,-r_j]$ and a right point in $[r_j,2r_j]$, each with radius at least $4r_j$. For every large $j$ each qualifying count has Poisson mean $1/2$, so the event has fixed positive probability and the events are independent from shell to shell. Each such pair is adjacent and spans zero at length at least $2r_j$. Almost surely arbitrarily long edges span zero. If all components were finite their hulls would contradict the bounded-span conclusion. Thus critical $b=2$ percolates almost surely; monotone coupling of radii proves this for every $b\ge2$.
+
+To see uniqueness, by stationarity no infinite component is bounded on one side: if bounded below, each of its vertices could send unit mass to its leftmost vertex, by a translation-covariant mass transport. Outgoing intensity is at most one, while the receiver would receive infinite mass. The stationary mass-transport identity excludes any positive density of such leftmost vertices, and if one existed with positive probability some bounded interval would have a positive expected count. The same applies to the rightmost vertex. Hence all infinite components are unbounded on both sides. If two were distinct, a path in one between points to either side of a vertex $z$ of the other has an edge $(s,t)$ spanning $z$. A path in the other from $z$ to a point outside $(s,t)$ has a first exiting edge, which interleaves $(s,t)$ (its endpoints cannot be $s,t$). The deterministic merging rule contradicts distinctness.
+
+Finally, the stationary intensity of vertices in infinite components is the Palm probability $\theta(b)$ by the Mecke formula, since total intensity is one. Almost sure existence of an infinite component implies that some integer unit interval contains such a vertex with positive probability; stationarity gives its expected count strictly positive. Thus $\theta(2)>0$. Below criticality it is zero, proving the jump. This completes Theorem~\ref{main}.
+\subsection*{Scope and disclosure}
+The result concerns the precise dependent-mark continuum model, not its pinned discrete skeleton, other kernels or independent-edge long-range percolation. We do not determine the numerical size of the density jump. Generative AI substantially assisted derivation of the record process, multiscale cuts, Palm renewal and other proofs, internal checking and manuscript preparation. No external refereeing or absolute priority is asserted.
+\begin{thebibliography}{9}
+\bibitem{GL} P. Gracar and B. Lees, Rainbow percolation, arXiv:2608.12954v2 (2026), Theorems 1--2 and Remark 1.1(v).
+\bibitem{LP} G. Last and M. Penrose, \emph{Lectures on the Poisson Process}, Cambridge University Press, 2017, Theorem 20.4.
+\end{thebibliography}
+\end{document}

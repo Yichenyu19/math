@@ -1,0 +1,39 @@
+\documentclass[11pt,reqno]{amsart}\usepackage[a4paper,hmargin=28mm,vmargin=27mm]{geometry}\usepackage{amsmath,amssymb,amsthm}\usepackage[hidelinks]{hyperref}\newtheorem{theorem}{Theorem}\newtheorem{lemma}{Lemma}\emergencystretch=2em\raggedbottom
+\title{A finite transitive counterexample to hard-core sufficiency for one-dependent coloring}\author{Zhen Wang}\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}\email{w1957474816@gmail.com}\date{January 1, 2027}\subjclass[2020]{60G35,05C31,05C15}
+\begin{document}\begin{abstract}On the connected vertex-transitive graph $K_{35,35}$, an automorphism-invariant one-dependent hard-core process of marginal density $1/51$ exists, but no automorphism-invariant one-dependent proper $51$-coloring exists, even without color-name symmetry. This gives a negative example for the sufficiency question of Holroyd and Liggett. The proof uses an exact occupancy calculation and a bound on nonuniform color marginals.\end{abstract}\maketitle
+\section{Statement}
+Holroyd and Liggett \cite[Open Problem (viii)]{HL} ask which transitive graphs have the property that a one-dependent hard-core process of uniform density $1/q$ implies an automorphism-invariant one-dependent $q$-coloring. Both processes are understood to be one-dependent in graph distance: restrictions to any two vertex subsets at distance greater than one are independent. A hard-core process takes values in $\{0,1\}$ with no adjacent occupied vertices. An invariant proper coloring gives such a process at some color of marginal at least $1/q$ and hence density $1/q$ by independent thinning, so necessity is immediate. Sufficiency holds for the integer line by \cite{HL}; their question asks for the graphs on which it holds. The following example excludes some finite transitive graphs, without purporting to classify them all.
+\begin{theorem}On the complete bipartite graph $K_{35,35}$ there exists an automorphism-invariant one-dependent hard-core process with marginal density $1/51$, but no automorphism-invariant one-dependent proper coloring using at most $51$ names.\end{theorem}
+\section{Hard-core threshold}
+\begin{lemma}For $K_{m,m}$, the exact maximum uniform density of an invariant one-dependent hard-core process is $r_m=1-2^{-1/m}$.\end{lemma}
+\begin{proof}Put $t=1-(1-p)^m$ for $p\le r_m$. Activate the left side alone with probability $t$, the right side alone with probability $t$, and neither with probability $1-2t$. On an active side place independent Bernoulli-$p$ occupations conditioned on at least one occupied vertex. Its marginal on each entire side is the unconditioned Bernoulli product (its all-zero probability is $1-t$), and the process is hard-core and invariant. Any nonempty pair of vertex sets at distance greater than one has to be contained disjointly in one side; hence the process is one-dependent. Conversely one-dependence forces the entire array on either side to be independent, by induction isolating a singleton from all remaining vertices. The two events of a nonempty occupied side each have probability $t$, and are disjoint. Necessarily $2t\le1$.
+\end{proof}
+For $m=35$, $p=1/51$ is permitted because $2\cdot50^{35}>51^{35}$. We give exact reproducible integer comparisons below.
+\section{A coloring obstruction}
+Suppose an invariant one-dependent proper coloring with at most $51$ names exists. Add unused names to obtain a probability vector $a=(a_j)_{j=1}^{51}$ for the color of any vertex, which exists by transitivity. The entire array on each side is iid with law $a$ by the same singleton induction. For any name $j$, appearance of that name on each side has probability $1-(1-a_j)^{35}$. The two events are disjoint by properness of the coloring, so $a_j\le r_{35}$ for all $j$. In particular it is not necessary to assume the common marginal vector is uniform.
+
+For $u=(1/51,\ldots,1/51)$, the strict comparison
+\[
+ 2\cdot624999^{35}<637500^{35}
+\]
+implies $51r_{35}-1<1/12500$, by substituting the upper bound $12501/637500$ for $r_{35}$. Thus
+\[
+ \|a-u\|_{\rm TV}=\sum_{a_j>1/51}(a_j-1/51)<1/12500,
+ \qquad \|a^{\otimes35}-u^{\otimes35}\|_{\rm TV}<7/2500.
+\]
+The second inequality follows by independently coupling each sample optimally and using a union bound.
+
+Let $K$ be the number of distinct names among $35$ iid uniform draws from $51$ names. Its exact probability of being at least $26$ equals $N/D$, with
+\begin{align*}
+ N&=292756772978230933653540887753569586456504231817904128000000,\\
+ D&=582044464728811047300946490608585390702735701651150569614251.
+\end{align*}
+Here $D=51^{35}$ and $2500N>1257D$. Consequently $\Pr(K\ge26)>1/2+7/2500$. By the total-variation bound each side of the proposed coloring has probability strictly greater than $1/2$ of containing at least $26$ distinct names. These two events are disjoint: the palettes are disjoint in every proper coloring, and $26+26>51$. This contradiction proves the theorem.
+\section{Exact certificate}
+For alphabet size $q$ and word length $m$, the number of words occupying exactly $k$ labels is the number of choices of the occupied set times the number of surjections onto it. By inclusion--exclusion this is
+\[
+ C(m,k)={q\choose k}\sum_{j=0}^k(-1)^j{k\choose j}(k-j)^m.
+\]
+For $m=35,q=51$ sum over $k\ge26$ to obtain $N$, and over all $k$ to verify $D$. This and the three comparisons are finite exact integer calculations, independently reproducible by the accompanying short Python script using unbounded integers. Alternatively the standard recurrence $C(m+1,k)=k C(m,k)+(q-k+1)C(m,k-1)$, $C(0,0)=1$, verifies the same numbers. No floating point approximation is used. The example is finite, connected and vertex-transitive in the graph class of \cite{HL}; no assertion is made about the optimal palette on general infinite transitive graphs.
+\section*{AI-use disclosure}OpenAI language-model assistance materially contributed to the counterexample design, proof and exact certificate auditing, literature comparison, and manuscript preparation. The proof is not formally verified in Lean and no external referee approval is claimed.
+\begin{thebibliography}{1}\bibitem{HL} A. E. Holroyd and T. M. Liggett, \emph{Finitely dependent coloring}, Forum Math. Pi \textbf{4} (2016), e9, arXiv:1403.2448v4.\end{thebibliography}\end{document}

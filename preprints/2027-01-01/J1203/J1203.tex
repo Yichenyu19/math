@@ -1,0 +1,120 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,hyperref}
+\raggedbottom\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\title{Exact branching numbers for trees without small forts}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{05C05,60K35,60J80}
+\begin{document}
+\begin{abstract}
+Balogh, Peres and Pete asked for sharp bounds on the least branching number of an infinite tree having no $(k-1)$-fort of size at most $N$. We determine this infimum exactly for every integer $k\ge2$ and $N\ge1$, without imposing a degree bound. A finite substitution matrix gives an attained algebraic value, with explicit scalar equations depending on the parity of $N$. In particular the gap from $k$ is of order $k^{-N/2}$ with sharp parity-dependent leading constants. The lower bound uses a Perron-vector flow on truncated minimal attached-fort sizes.
+\end{abstract}
+\maketitle
+\section{The extremal function}
+Let $T$ be an infinite locally finite tree. A nonempty connected set $F$ is a $j$-fort when each vertex of $F$ has at most $j$ neighbors outside $F$. Write $\Gamma_j(N)$ for the trees without $j$-fort of at most $N$ vertices, and $\gamma_j(N)=\inf_{T\in\Gamma_j(N)}\operatorname{br}(T)$, where $\operatorname{br}$ is the branching number. Balogh, Peres and Pete \cite[proof of Theorem 1.1 and Section 5]{BPP} asked about sharpness of their logarithmic estimate on $\gamma_{k-1}(N)$. In particular for $k=2$ their preprint Eq.\ (5.1) gives a lower bound $2-c/\log N$ and upper bound $2-2^{-(1+o(1))N/2}$, with the upper construction greedy sparse degree-two vertices in a degree-three tree. Our exact answer works for all degrees and all integral thresholds.
+
+\begin{theorem}\label{main}
+For $k\ge2$, $\gamma_{k-1}(1)=k-1$. If $N=2m\ge2$, then
+\[
+ \gamma_{k-1}(2m)=\sqrt{k x},\qquad
+ (k-1)\sum_{j=1}^m x^{-j}=1,
+\]
+where $x$ is the unique positive root. If $N=2m+1\ge3$, then
+\[
+ \gamma_{k-1}(2m+1)=\lambda,\qquad
+ \lambda-k+1=(k-1)\sum_{j=1}^m(\lambda^2/k)^{-j},
+\]
+where $\lambda$ is the unique root greater than $k-1$. Each infimum is attained by a tree of maximum degree at most $k+1$. Moreover as $m\to\infty$ for fixed $k$,
+\[
+\begin{aligned}
+ k-\gamma_{k-1}(2m)&\sim\frac{k-1}{2}\,k^{-m},\\
+ k-\gamma_{k-1}(2m+1)&\sim\frac{k-1}{k+1}\,k^{-m}.
+\end{aligned}
+\]
+\end{theorem}
+No classification of all extremizers is asserted. This concerns the small-forts extremal problem, not the separate amenability questions of \cite{BPP}.
+
+\section{Local labels and realizability}
+Fix $N\ge2$ and root $T$ at $o$. For a nonroot vertex $v$, let $A(v)$ be the minimum size of a finite connected subtree of its descendants containing $v$ in which every included vertex excludes at most $k-1$ children. Define $A(v)=\infty$ if no such finite subtree exists. This is an attached certificate: at the top vertex its parent is regarded as included in a prospective fort. Set $a(v)=\min(N,A(v))$. For a vertex with $d$ children, sort the child labels $a_1\le\cdots\le a_d$. Then
+\begin{equation}\label{rec}
+ a(v)=\min\left(N,1+\sum_{i=1}^{\max(d-k+1,0)}a_i\right).
+\end{equation}
+Indeed at least $d-k+1$ child subtrees must be included, and they may be chosen independently; choosing the smallest attached sizes minimizes the total. Truncation at $N$ commutes with the truncated sum, including infinite sizes. A genuine fort with shallowest vertex $v$ excludes its parent, and hence must include at least $d-k+2$ children. Absence of genuine forts of size at most $N$ implies
+\begin{equation}\label{safe}
+ d\ge k-1,\qquad \sum_{i=1}^{d-k+2}a_i\ge N.
+\end{equation}
+The first condition follows from the singleton fort when $d\le k-2$. For the second, the true minimum size of a fort with that top vertex is one plus the corresponding smallest sum of untruncated child sizes. The integer threshold implies the sum is at least $N$, and truncation preserves that condition.
+
+Conversely, if a rooted tree has labels in $[1,N]\cap\mathbb Z$ satisfying \eqref{rec} and \eqref{safe} for every nonroot vertex, those labels are the true truncated sizes. In fact, induction on the size of a finite attached certificate gives that its size is at least the label: every included child label is at most its actual subtree size by induction, and the sum in \eqref{rec} is no greater than that of the chosen children. If a vertex label is less than $N$, the sum in \eqref{rec} is untruncated and every child used in it has strictly smaller label; induction on that label constructs a finite attached certificate of exactly that size. This proves the claim, including label $N$ where only a lower bound for the untruncated size is needed. Then \eqref{safe} forbids every genuine fort of size at most $N$ whose shallowest vertex is not the root.
+
+\section{An explicit substitution}
+Use states $1,\ldots,N$ with the following offspring policy. A state-$1$ vertex has $k-1$ children, all of state $N$. For a state $i+1$ with $1\le i<N$, assign one child of state $i$ and $k-1$ children of state $\max(i,N-i)$. Let $P_N$ be the integer matrix with these rows. Its types are strongly connected because all types $>1$ can descend one state and state $1$ reaches $N$. Every row has sum $k$, except the first with sum $k-1$. Its Perron root $\lambda$ satisfies $k-1<\lambda<k$. All rows satisfy \eqref{rec} and \eqref{safe}: the first row has label $1$ and all children of label $N$; the other rows need the one smallest child for the attached certificate and the two smallest for a genuine fort, with $i+\max(i,N-i)\ge N$.
+
+Construct this substitution tree below a root with $k+1$ state-$N$ children. At the root a genuine fort needs at least two attached certificates, each of size at least $N$. Thus it creates no fort of size at most $N$, and the preceding realization argument excludes all other small forts. The tree has maximum degree $k+1$. Its level growth is at most $C\lambda^n$ by the positive Perron vector (or the Perron--Frobenius theorem). For any $\beta>\lambda$, level edge cutsets have total capacity tending to zero at capacities $\beta^{-|e|}$, so $\operatorname{br}(T)\le\lambda$ by the standard flow or cutset characterization \cite{Lyons,BPP}.
+
+\section{The Perron vector is a universal lower-bound weight}
+Let $w_1,\ldots,w_N$ denote a strictly positive right Perron vector of $P_N$, normalized by $w_N=1$, and $q=\lambda/k$. It satisfies
+\begin{equation}\label{pf}
+ w_1=(k-1)/\lambda,\qquad
+ \lambda w_{i+1}=w_i+(k-1)w_{\max(i,N-i)}.
+\end{equation}
+For $i\ge\lceil N/2\rceil$ the recurrence gives $w_{i+1}=w_i/q$, so
+$w_a=q^{N-a}$ for $a\ge\lceil N/2\rceil$. Write $m=\lfloor N/2\rfloor$. For $i\le m$, $N-i\ge\lceil N/2\rceil$ and hence $\lambda w_{i+1}=w_i+(k-1)q^i$. These equations imply increasing weights: for $2\le i\le m$,
+\[
+ \lambda(w_{i+1}-w_i)=(w_i-w_{i-1})+(k-1)(q^i-q^{i-1}).
+\]
+At $i=m$ the last low difference is positive: for even $N$, $w_{m+1}=w_m/q$; for odd $N$, $(\lambda-k+1)w_{m+1}=w_m$ with $0<\lambda-k+1<1$. Backwards induction gives positivity of every low difference, and the high recurrence gives the rest. In particular
+\begin{equation}\label{bounds}
+ \begin{aligned}(k-1)/k&\le w_1\le w_a\le1,\\
+ w_2&=\frac{w_1+(k-1)q}{\lambda}
+ =(k-1)(\lambda^{-2}+k^{-1})\ge1-k^{-2}.\end{aligned}
+\end{equation}
+
+For every competing tree in $\Gamma_{k-1}(N)$, we show that its actual local labels satisfy
+\begin{equation}\label{ineq}
+ \sum_{i=1}^d w_{a_i}\ge\lambda w_{a(v)}
+\end{equation}
+at every nonroot vertex, with no restriction on $d$.
+\begin{itemize}
+\item If $d=k-1$, \eqref{rec} gives $a(v)=1$ and \eqref{safe} gives every child state $N$. Equality holds.
+\item If $d=k$, let $i=a_1$. The parent state is $\min(N,i+1)$ and all other children have state at least $\max(i,N-i)$ by \eqref{safe}. For $i<N$ apply exactly the corresponding row of \eqref{pf}. For $i=N$ all children have state $N$, giving sum $k>\lambda$. Thus the inequality also handles truncation.
+\item If $d\ge k+2$, the sum is at least $(k+2)(k-1)/\lambda>\lambda$, since $(k+2)(k-1)\ge k^2>\lambda^2$.
+\item If $d=k+1$ and $a_2\ge2$, \eqref{bounds} gives sum at least
+\[
+ w_1+k w_2\ge (k-1)/k+k(1-k^{-2})=k+(k-2)/k\ge k.
+\]
+If $a_1=a_2=1$ and $N\ge4$, \eqref{safe} requires every remaining child to have state at least $N-2$. Since $2w_1\ge1\ge w_2$, the sum is at least $w_2+(k-1)w_{N-2}=\lambda w_3$ by the row for state $3$ (including $N=4$ when the two child labels coincide). This gives \eqref{ineq} as the parent state is $3$. For $N=2,3$, the parent has state $N$ and the sum is at least $(k+1)w_1=(k^2-1)/\lambda$. It remains to note that $\lambda^2\le k^2-1$ in these two cases. For $N=2$, \eqref{pf} gives $\lambda^2=k(k-1)$. For $N=3$, it gives $(\lambda-k+1)\lambda^2/k=k-1$. The function on the left increases for $\lambda>k-1$, and at $\lambda_0=\sqrt{k^2-1}$ it is at least $k-1$, because $\lambda_0\ge k-1/(k+1)$ and hence $\lambda_0-k+1\ge k/(k+1)$. This settles the remaining two cases.
+\end{itemize}
+
+The inequality supplies a flow on the competing tree: fix a child $v_0$ of the root and split an initial unit mass at $v_0$ among children in proportion to their weights. Since each child-weight sum is at least $\lambda$ times the parent weight, mass at a descendant $v$ of distance $j$ from $v_0$ is at most $\lambda^{-j}w_{a(v)}/w_{a(v_0)}$. By \eqref{bounds}, rescale the unit mass by $(k-1)/(k\lambda)>0$ and send that mass through $ov_0$. Every edge then carries mass at most $\lambda^{-|e|}$, and conservation holds, with zero flow on the other root branches. There are no terminal nonroot vertices by \eqref{safe}. Thus $\operatorname{br}(T)\ge\lambda$ by the branching-number flow characterization. Combining with the substitution construction shows
+\[
+ \gamma_{k-1}(N)=\rho(P_N)\qquad(N\ge2).
+\]
+For $N=1$, absence of singleton forts gives degree at least $k$ at every vertex; every nonroot vertex has at least $k-1$ children. An elementary equal-splitting flow gives $\operatorname{br}(T)\ge k-1$, attained by the infinite $k$-regular tree.
+
+\section{Scalar equations and asymptotics}
+Put $x=\lambda q=\lambda^2/k$. Solving the low recursion \eqref{pf} up to $m$ gives
+\[
+ w_m=(k-1)\lambda^{-m}\sum_{j=0}^{m-1}x^j .
+\]
+For $N=2m$, $w_m=q^m$ yields $x^m=(k-1)\sum_{j=0}^{m-1}x^j$, equivalent to the first equation in Theorem \ref{main}, whose right side is strictly decreasing from infinity to zero. For $N=2m+1$, $w_{m+1}=q^m$ and $(\lambda-k+1)w_{m+1}=w_m$ yield the second equation; the left side is strictly increasing and the right decreasing for $\lambda>k-1$, so its positive root in this range is unique.
+
+For the even equation, $x$ increases to $k$: the finite sum at any $1<x_0<k$ eventually exceeds one, and at $k$ is less than one. For large $m$ we therefore have $x>1$, and the geometric sum gives $(k-x)x^m=k-1$. In particular $k-x=O(x_0^{-m})$ with a fixed $x_0>1$, so $m(k-x)\to0$ and $x^{-m}\sim k^{-m}$. The identity $k-\lambda=(k-x)/(1+\sqrt{x/k})$ yields the even asymptotic.
+
+For the odd equation, at any fixed $\lambda_0<k$ sufficiently close to $k$ the infinite sum exceeds $\lambda_0-k+1$, since $x_0=\lambda_0^2/k<k$; at $k$ the finite sum is smaller than $1$. Hence $\lambda\to k$. With $\delta=k-\lambda$ and $x=k-2\delta+\delta^2/k$, the odd equation becomes
+\[
+ (1-\delta)(x-1)=(k-1)(1-x^{-m}).
+\]
+Expansion gives $(k+1)\delta+O(\delta^2)=(k-1)x^{-m}$. Thus $\delta=O(x_0^{-m})$ for any fixed $1<x_0<k$ and all large $m$, and $x^{-m}\sim k^{-m}$. This proves the odd asymptotic and Theorem \ref{main}.
+
+\section*{AI-use declaration}
+AI substantially assisted the development and checking of the attached-certificate recursion, Perron vector flow, parity equations, literature review and manuscript writing. No external peer review or formal verification is claimed.
+\begin{thebibliography}{99}
+\bibitem{BPP} J. Balogh, Y. Peres and G. Pete, \emph{Bootstrap percolation on infinite trees and non-amenable groups}, Combin. Probab. Comput. \textbf{15} (2006), 715--730, \href{https://doi.org/10.1017/S0963548306007619}{doi:10.1017/S0963548306007619}; arXiv:math/0311125v3.
+\bibitem{Lyons} R. Lyons, \emph{Random walks and percolation on trees}, Ann. Probab. \textbf{18} (1990), 931--958.
+\end{thebibliography}
+\end{document}

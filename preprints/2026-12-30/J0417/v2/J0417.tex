@@ -1,0 +1,565 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Geometric convergence of centroid iterations in dimensions three, four and five and a polar iteration theorem},pdfauthor={Zhen Wang},pdfsubject={Convex geometry and geometric iteration}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\E}{\mathbb E}
+\newcommand{\BM}{d_{\mathrm{BM}}}
+\newcommand{\vol}{\operatorname{vol}}
+\title[Convergence of centroid iterations]{Geometric convergence of centroid iterations in dimensions three, four and five and a polar iteration theorem}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\subjclass[2020]{52A20, 52A40, 37B25}
+\keywords{Centroid bodies, Banach--Mazur distance, cosine transform, polar centroid iteration, exact arithmetic certificate}
+\date{January 1, 2027}
+\setlength{\emergencystretch}{3em}
+\begin{document}
+\begin{abstract}
+We establish uniform geometric convergence to the ellipsoid class, in Banach--Mazur distance, for ordinary centroid-body iteration in dimensions \(3,4,5\). A universal first-step moment bound places the iterates in a quantitatively pinched affine region. In dimension three an explicit degree-two cosine kernel subtraction yields a direct contraction; in dimensions four and five a moment comparison with an ellipsoid reduces the contraction to finite inequalities certified by exact integer arithmetic. The accompanying checkers use outward-rounded interval arithmetic and Bernstein coefficients, respectively. For the distinct volume-normalized polar \(L_p\) centroid operator, \(1\le p<\infty\), we give a uniform convergence theorem in every dimension at least three, using the fixed-two classification of Milman, Shabelman and Yehudayoff and the alternating minimization of a symmetric bilinear moment functional. All convergence assertions concern the affine shape class, not convergence of a particular volume-normalized trajectory to a Euclidean ball.
+ Version 2 also establishes global and uniform projection--centroid composition dynamics for finite $p\ge1$, and the sharp local ordinary $L_p$ centroid root rate $|p-2|/(n+p+2)$ in every dimension $n\ge2$.
+\end{abstract}
+\maketitle
+\raggedbottom
+
+\section{Introduction}
+
+Let \(K\subset\R^d\) be a convex body, meaning a compact convex set with nonempty interior, and let \(|K|\) denote volume. The ordinary centroid body \(\Gamma K\) is determined by its support function
+\begin{equation}\label{Gamma}
+ h_{\Gamma K}(u)=\frac1{|K|}\int_K |u\cdot x|\,dx,\qquad
+ u\in\Sph^{d-1}.
+\end{equation}
+It is origin-symmetric and full-dimensional, and
+\(\Gamma(AK)=A\Gamma K\) for every \(A\in GL(d)\).
+Write \(B=B_2^d\) for the Euclidean unit ball, and for an origin-symmetric body define
+\[
+ q(K)=\BM(K,B)=\inf\{q\ge1:B\subset AK\subset q B
+                               \text{ for some }A\in GL(d)\}.
+\]
+In particular \(q(K)=1\) exactly for centered ellipsoids. The map \(\Gamma\) is homogeneous of degree one, so normalization by any positive dilations along an iteration has no effect on \(q\).
+
+The iteration question asks whether \(q(\Gamma^mK)\to1\) as \(m\to\infty\). It is attributed in the problem record motivating this manuscript to Question 15 of the 2010 AIM workshop on Mahler's conjecture and duality in convex geometry \cite{AIM}. The exact question page could not be independently retrieved during the present source review, so the problem-number attribution is recorded with that limitation. The theorem below states the precise iteration problem being addressed independently of that attribution. In particular, it is the ordinary centroid operator \eqref{Gamma}, not a polar centroid or intersection body operator.
+
+Reuter \cite{Reuter} proved local fixed-point uniqueness near the ellipsoids, including for the ordinary centroid operator. Chen \cite{Chen}, in a November 2026 preprint, states a global classification of the ordinary fixed points \(\Gamma K=cK\) as centered ellipsoids in every dimension. The identification of fixed points up to dilation alone does not establish convergence of iteration. We use neither classification as a proof input.
+
+\begin{theorem}\label{ordinary}
+In each of the dimensions \(d=3,4,5\), let
+\[
+ Q_d=\sqrt{\frac{3(d+1)}{2(d+2)}} ,\qquad
+ \theta_3=\theta_4=\frac9{10},\quad \theta_5=\frac{99}{100}.
+\]
+Then every origin-symmetric convex body \(K\subset\R^d\) satisfies
+\begin{equation}\label{rate}
+ q(\Gamma^m K)-1\le
+        \theta_d^{\,m-1}(Q_d-1),\qquad m\ge1.
+\end{equation}
+For arbitrary convex bodies the bound holds with \(m-1\) replaced by \(m-2\) for \(m\ge2\), because the first centroid body is symmetric.
+\end{theorem}
+The proof in dimension three is elementary apart from classical moment and spherical integration facts. For dimensions four and five it uses the explicit finite exact-arithmetic certificates described in Sections \ref{dim4}--\ref{dim5}, with complete runnable checkers in the accompanying supplementary files. Thus the estimates in those two dimensions are computer-assisted, with no floating-point sign assumptions. We make no assertion about the ordinary iteration in \(d\ge6\).
+
+There is a different iteration problem for the polar \(L_p\) centroid body. For \(1\le p<\infty\), use the gauge
+\[
+ \|y\|_{\Gamma_p^*K}=
+       \left(\frac1{|K|}\int_K|x\cdot y|^p\,dx\right)^{1/p}.
+\]
+For volume-one bodies write \(T(K)=|\Gamma_p^*K|^{-1/d}\Gamma_p^*K\).
+The fixed-two classification in \cite[Section 9, equation (9.3)]{MSY}
+says that \((\Gamma_p^*)^2 K=cK\) if and only if \(K\) is a centered ellipsoid. Here and below the normalization in that source may differ by a dilation, which does not affect the fixed-two equation up to dilation. This is a published result for a different operator than \eqref{Gamma}. As a dynamical consequence we prove:
+
+\begin{theorem}\label{polar}
+For every fixed \(d\ge3\) and \(1\le p<\infty\), the volume-normalized polar \(L_p\) centroid iteration satisfies
+\[
+ \lim_{m\to\infty}\ \sup_{\substack{K=-K\\ |K|=1}}
+                   \bigl(q(T^mK)-1\bigr)=0 .
+\]
+\end{theorem}
+No quantitative geometric rate is asserted in this theorem. The result concerns the Banach--Mazur class only: actual normalized ellipsoids can alternate between two distinct shapes in fixed coordinates, as explained in Section \ref{polarproof}. It is not an ordinary centroid-iteration result.
+
+\section{A universal first-step pinching bound}\label{step}
+
+The following classical moment comparison is also stated by Chen \cite[Lemma 2.1]{Chen}; we include its short proof from Berwald's inequality and section concavity, and do not rely on the fixed-point classification in that work.
+
+\begin{lemma}\label{moments}
+If \(X\) is uniform in an origin-symmetric convex body \(K\subset\R^d\), and \(Y=u\cdot X\), then
+\[
+ \sqrt{\frac{d+2}{2(d+1)}}(\E Y^2)^{1/2}
+       \le \E|Y|\le \frac{\sqrt3}{2}(\E Y^2)^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+On the half-body \(K\cap\{u\cdot x\ge0\}\), apply the normalized Berwald inequality \cite{Berwald} to the nonnegative affine function \(x\mapsto u\cdot x\), at exponents one and two. Symmetry identifies the resulting first and second means with \(\E|Y|\) and \(\E Y^2\). The inequality is
+\[
+ (d+1)\E|Y|
+ \ge\left(\frac{(d+1)(d+2)}2\,\E Y^2\right)^{1/2}.
+\]
+For the upper bound the marginal density of \(Y\) is even and nonincreasing on the positive half-line by Brunn's section concavity (the \((d-1)\)-st root of section volume is concave). The layer-cake formula expresses such a density as a probability mixture of uniform densities on intervals \([-S,S]\), with a nonnegative mixing variable \(S\). In this representation \(\E|Y|=\E S/2\) and \(\E Y^2=\E S^2/3\). The desired inequality follows by Cauchy--Schwarz.
+\end{proof}
+
+Put \(K\) into inertia position, that is, make a linear change of variables so that \(X\) has covariance \(\tau I\) for some \(\tau>0\). This is possible because \(K\) is full-dimensional and symmetric. Lemma~\ref{moments} bounds the support function of \(\Gamma K\) for every unit \(u\) between
+\[
+ \sqrt{\tau(d+2)/(2(d+1))}
+       \quad\text{and}\quad \sqrt{3\tau}/2.
+\]
+The ordering of support functions is equivalent to containment of the convex bodies. Taking the ratio of these two ball radii, and using affine covariance, proves:
+\begin{equation}\label{Q}
+ q(\Gamma K)\le Q_d .
+\end{equation}
+This holds for every origin-symmetric starting body, without a fixed-point assumption. We next prove contraction on explicit regions slightly larger than those in \eqref{Q}.
+
+\section{An elementary contraction in dimension three}\label{dim3}
+
+Suppose \(B\subset K\subset qB\) in \(\R^3\), where \(1\le q\le11/10\), and write \(r=\rho_K\) for the radial function of \(K\). Set \(f=r^4,\ \delta=q^4-1\), so \(1\le f\le1+\delta\). With \(\sigma\) the spherical probability measure on \(\Sph^2\), use the normalized cosine transform
+\[
+ Cf(u)=2\int_{\Sph^2}|u\cdot v|f(v)\,d\sigma(v).
+\]
+Thus \(C1=1\). Polar integration in \eqref{Gamma} shows that \(h_{\Gamma K}\) equals a positive scalar times \(Cf\); the scalar is irrelevant to the Banach--Mazur comparison.
+
+Write \(Cf=c+Q+e\), where \(c=\int f\,d\sigma\ge1\), \(Q\) is the spherical harmonic of degree two in \(Cf\), and \(e\) is the remainder. The degree-two spherical projection has the zonal reproducing kernel \(5(3t^2-1)/2\). The eigenvalue of \(C\) on it is \(1/4\) (equivalently \(2\int_0^1 t(3t^2-1)/2\,dt=1/4\)). Consequently
+\[
+ Q(u)=\int_{\Sph^2}\frac58(3(u\cdot v)^2-1)f(v)\,d\sigma(v),
+\]
+and \(Q\) is a trace-free quadratic form restricted to the sphere. For fixed \(u\), \(|u\cdot v|\) is uniformly distributed on \([0,1]\). Both the degree-two kernel and the remainder kernel have integral zero, so the range bound on \(f\) gives
+\begin{align*}
+ \|Q\|_\infty&\le \frac{\delta}{2}
+   \int_0^1\left|\tfrac58(3t^2-1)\right|dt
+       =\frac{\delta}{2}\frac{5}{6\sqrt3}\le\frac{\delta}{4},\\
+ \|e\|_\infty&\le \frac{\delta}{2}
+   \int_0^1\left|2t-\tfrac38-\tfrac{15}8t^2\right|dt
+       =\frac{\delta}{2}\frac{19\sqrt{19}}{675}\le\frac{\delta}{16}.
+\end{align*}
+For the second integral, the roots of the quadratic are
+\((8\pm\sqrt{19})/15\), and its integral on \([0,1]\) is zero, so integrating over the middle interval and doubling gives the stated value.
+
+Define a centered ellipsoid \(E\) by
+\[
+ h_E(u)=\sqrt{c^2+2cQ(u)} .
+\]
+The expression under the square root is a positive definite quadratic form on unit vectors, since \(c\ge1\) and \(\delta\le4641/10000<1/2\). Write \(x=Q(u)/c\), so \(|x|\le\delta/4\). Elementary estimates give
+\[
+ \sqrt{1+2x}\ge\sqrt{1-\delta/2}\ge7/8,\qquad
+ 1+x+\sqrt{1+2x}\ge7/4.
+\]
+The identity
+\[
+ 0\le1+x-\sqrt{1+2x}
+       =\frac{x^2}{1+x+\sqrt{1+2x}}
+\]
+therefore implies
+\[
+ \left|\frac{Cf(u)}{h_E(u)}-1\right|
+   \le \varepsilon:=\frac{\delta/16+\delta^2/28}{7/8}
+        \le \frac9{98}\delta<\frac1{20}.
+\]
+Since there is a positive scalar between \(Cf\) and \(h_{\Gamma K}\), support-function containment yields
+\[
+ q(\Gamma K)-1\le\frac{2\varepsilon}{1-\varepsilon}
+                    \le\frac{40}{19}\frac9{98}\delta.
+\]
+For \(q>1\),
+\[
+ \frac{\delta}{q-1}=1+q+q^2+q^3\le\frac{4641}{1000}.
+\]
+The rational product \(\frac{40}{19}\frac9{98}\frac{4641}{1000}\) is less than \(9/10\). Hence \(\Gamma\) contracts the excess over the ellipsoid class by the factor \(9/10\) on this entire pinched region.
+
+For a general origin-symmetric \(K\) with \(q(K)\le11/10\), first choose an optimal linear sandwich \(B\subset AK\subset q(K)B\). The infimum in the definition of \(q(K)\) is attained: in a sequence of such sandwiches with bounded ratio, the linear maps and their inverses are bounded because \(K\) is bounded and contains a centered ball, and one can take a convergent subsequence. Affine covariance gives the same contraction for \(K\). When \(q(K)=1\), \(\Gamma K\) is an ellipsoid by covariance and rotational invariance on \(B\). In dimension three \eqref{Q} places every first iterate in this contraction region, since \(Q_3=\sqrt{6/5}<11/10\). Induction proves \eqref{rate}.
+
+\section{A two-threshold reduction in dimensions four and five}\label{reduction}
+
+For \(d\in\{4,5\}\) suppose \(B\subset K\subset qB\), put \(q=1+t\), and define
+\[
+ f=\rho_K^{d+1},\qquad
+ D_d(t)=\sum_{j=0}^d(1+t)^j,\qquad
+ \delta=q^{d+1}-1=tD_d(t).
+\]
+Then \(1\le f\le1+\delta\). Normalize the cosine transform by
+\[
+ C_d f(u)=b_d^{-1}\int_{\Sph^{d-1}}|u\cdot v| f(v)\,d\sigma(v),
+ \qquad b_d=\int_{\Sph^{d-1}}|u\cdot v|\,d\sigma(v),
+\]
+where \(\sigma\) is spherical probability. Again \(h_{\Gamma K}\) is a constant positive multiple of \(C_df\). For constants \(a,b\) with \(a+b/d=1,\ b>0\), consider the ellipsoid candidate
+\begin{equation}\label{ell}
+ h_E(u)^2=c\int_{\Sph^{d-1}}\bigl(a+b(u\cdot v)^2\bigr)f(v)\,d\sigma(v),
+ \qquad c=\int_{\Sph^{d-1}}f\,d\sigma .
+\end{equation}
+For our choices below \(a<0\) and \(1+a\delta>0\). The integral in \eqref{ell} is at least \(1+a\delta>0\), since its kernel has mean one and is bounded below by \(a\). Thus \eqref{ell} is a positive definite quadratic form.
+
+For a fixed unit \(u\), let \(\nu\) be the distribution of \(x=|u\cdot v|\in[0,1]\) under \(\sigma\). Write \(F(x)\) for the conditional average of \(f\) at that latitude, so \(1\le F\le1+\delta\). With weights
+\[
+ w_0=1,\qquad w_1=x/b_d,\qquad w_2=a+b x^2
+\]
+of \(\nu\)-mean one, set \(M_i=\int w_i F\,d\nu\), \(i=0,1,2\). All denominators below are positive by the preceding bound. Then
+\begin{equation}\label{quot}
+ \mathcal R(F)=\frac{C_df(u)}{h_E(u)}
+                  =\frac{M_1}{\sqrt{M_0M_2}}.
+\end{equation}
+
+\begin{lemma}\label{threshold}
+Over all measurable \(F:[0,1]\to[1,1+\delta]\) with \(\delta>0\), a maximum of \(\mathcal R\) in \eqref{quot} is attained by a function equal to \(1+\delta\) on an interval and \(1\) elsewhere. A minimum is attained by a function equal to \(1+\delta\) on the complement of an interval and \(1\) on the interval. Empty or full intervals are allowed.
+\end{lemma}
+\begin{proof}
+The admissible set is weak-* compact in \(L^\infty(\nu)\), the three moments are continuous, and the denominators are positive uniformly, so extrema exist. The variation of \(\log\mathcal R\) at an extremizer in a direction \(\Delta F\) is the integral of \(\Delta F\) against
+\[
+ P(x)=w_1(x)/M_1-w_0(x)/(2M_0)-w_2(x)/(2M_2).
+\]
+This is a concave quadratic polynomial with strictly negative quadratic coefficient. At a maximum, the variational inequality forces \(F=1+\delta\) almost everywhere on its positive set and \(F=1\) almost everywhere on its negative set. Indeed otherwise a perturbation towards the allowed endpoint supported where the derivative has the appropriate sign increases the objective. The zero set is finite and \(\nu\) has a density, so it has no effect. A concave quadratic has its positive set in one interval. At a minimum the roles are reversed. The result uses no monotonicity of the latitude averages of the original \(f\).
+\end{proof}
+
+For either threshold pattern, write \(m_i\) for the integral of \(w_i\) over the high-value set. We have \(M_i=1+tD_d m_i\).
+Expanding numerator and denominator in \eqref{quot} gives
+\begin{equation}\label{H}
+ H=\frac{\mathcal R(F)^2-1}{t}
+    =\frac{D_d(2m_1-m_0-m_2)
+             +tD_d^2(m_1^2-m_0m_2)}
+           {(1+tD_d m_0)(1+tD_d m_2)}.
+\end{equation}
+The final expression is well-defined also at \(t=0\), which is otherwise trivial. Thus to bound the ratio uniformly we need an upper bound on \(H\) for the interval pattern and a lower bound on \(H\) for the complement pattern. We give the exact certificates separately.
+
+\section{Dimension four: an integer interval certificate}\label{dim4}
+
+Take \(a=-1/5,\ b=24/5\) and allow \(0\le t\le3/25\); by \eqref{Q}, \(Q_4=\sqrt{5/4}<28/25\). We have \(\delta<1\), so \eqref{ell} is positive definite. The density of \(\nu\) in \(x\) is \((4/\pi)\sqrt{1-x^2}\) and \(b_4=4/(3\pi)\), so \(w_1(x)=(3\pi/4)x\). Use \(x=\sin(\pi s/2)\), \(0\le s\le1\). The cumulative integrals of \(1,w_1,x^2\) against this distribution, in the parameter \(s\), are respectively
+\[
+ A_0(s)=s+\frac{\sin(\pi s)}{\pi},\qquad
+ A_1(s)=1-\cos^3(\pi s/2),\qquad
+ A_r(s)=\frac{s}4-\frac{\sin(2\pi s)}{8\pi}.
+\]
+All are nondecreasing as integrals of nonnegative weights; their values at one are \(1,1,1/4\).
+For an interval \([l,r]\subset[0,1]\) in the \(s\)-variable, put
+\begin{align*}
+ m_0&=A_0(r)-A_0(l), & m_1&=A_1(r)-A_1(l),\\
+ m_r&=A_r(r)-A_r(l), & m_2&=-m_0/5+(24/5)m_r .
+\end{align*}
+For the complement subtract the first three moments from their totals \(1,1,1/4\).
+Here the subscript of \(m_r,A_r\) denotes the raw squared moment, not the variable endpoint.
+
+\begin{lemma}[Exact interval certificate]\label{d4certificate}
+For \(0\le t\le3/25\) and \(0\le l\le r\le1\), the expression \eqref{H} with \(d=4\) is at most \(4/5\) in the interval case and at least \(-4/5\) in the complement case.
+\end{lemma}
+
+The proof uses the exact arithmetic checker \texttt{certificates/d4.js}, included with the source. Its complete mathematical certification procedure is as follows.
+
+Represent intervals by integer endpoints in units of \(10^{-15}\); addition, multiplication, division by a positive interval, and all rational constants use outward-rounded integer arithmetic. The starting interval for \(\pi\) is
+\[
+ [3141592653589790,\ 3141592653589800]\cdot 10^{-15}.
+\]
+Its validity is checked exactly with Machin's identity
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\)
+and the alternating power series: for each arctangent the sum through index \(20\) bounds it from above, and subtracting the next term bounds it from below. Sine and cosine values are bounded using their Taylor polynomials through index \(25\) and one unit of \(10^{-15}\) on either side for the analytic remainder, justified by the exact inequality \(7^{51}/51!<10^{-15}\) for arguments of magnitude at most \(2\pi<7\). These calculations use integer operations only. In particular every rounding in the evaluation of the trigonometric polynomial is also outward.
+
+The checker starts with the full unit cube for the variables \((z,l,r)\), \(t=(3/25)z\), and bisects boxes with dyadic endpoints on a grid with denominator \(2^{20}\). A box strictly violating \(l\le r\) is vacuous. For every other box, the monotone cumulative integrals bound the differences on the entire feasible part of the box; intersect the resulting bounds with the exact nonnegative moment ranges. This works even for a box intersecting but not contained in \(l\le r\). In the complement case subtract from the exact totals. Form interval enclosures of
+\[
+ d_i=1+tD_4m_i\quad(i=0,2),\quad
+ N=D_4(2m_1-m_0-m_2)+tD_4^2(m_1^2-m_0m_2).
+\]
+A box passes only when the lower endpoints of \(d_0,d_2\) are strictly positive and the lower endpoint of
+\((4/5)d_0d_2-N\) (interval)
+or
+\((4/5)d_0d_2+N\) (complement)
+is nonnegative. If it fails this enclosure test, it is bisected along the prescribed longest weighted side. Every split exactly covers the parent box. Termination with all boxes passed proves the lemma, by sign preservation after multiplying by the positive denominator.
+
+The following counts are obtained by executing the included exact-integer checker, which has been replayed independently in preparing this revision:
+\[
+ \begin{array}{c|r|r|r}
+ \text{case}&\text{nodes}&\text{leaves}&\text{max depth}\\\hline
+ \text{interval}&364949&182475&24\\
+ \text{complement}&374067&187034&24 .
+ \end{array}
+\]
+Both the rational \(\pi\) bound and the Taylor remainder test return true. The leaf tests include only certified boxes and vacuous boxes; no floating point sign decision is used. Together with the exhaustive subdivisions this proves Lemma~\ref{d4certificate}.
+
+By Lemmas \ref{threshold} and \ref{d4certificate},
+\[
+ 1-\frac45t\le\mathcal R(F)^2\le1+\frac45t
+\]
+for every admissible latitude function. Consequently the ellipsoid of \eqref{ell} gives the sandwich
+\[
+ q(\Gamma K)\le\sqrt{\frac{1+(4/5)t}{1-(4/5)t}}
+                     \le1+\frac9{10}t .
+\]
+The last inequality follows on squaring: after division of the positive difference by \(t>0\), it reduces to
+\[
+ \frac15-\frac{63}{100}t-\frac{81}{125}t^2\ge0,\qquad
+ 0\le t\le\frac3{25},
+\]
+which is immediate at the endpoint by its monotonicity. The \(t=0\) case is equality. Together with \eqref{Q} and affine covariance, this proves \eqref{rate} in dimension four.
+
+\section{Dimension five: a rational Bernstein certificate}\label{dim5}
+
+Take \(a=-9/50,\ b=59/10\), and \(0\le t\le67/500\), since \(Q_5=\sqrt{9/7}<567/500\). We have \(\delta<2\), which suffices for positivity of \eqref{ell}. The density of \(\nu\) in \(x=|u\cdot v|\) is \((3/2)(1-x^2)\) and \(b_5=3/8\).
+Thus \(w_1=(8/3)x\) and \(w_2=-9/50+(59/10)x^2\). The cumulative integrals of \(w_0,w_1,w_2\), multiplied by 100, are the polynomials
+\begin{align*}
+ P_0(x)&=150x-50x^3,\\ P_1(x)&=200x^2-100x^4,\\ P_2(x)&=-27x+304x^3-177x^5.
+\end{align*}
+They are all equal to 100 at \(x=1\). For the interval \([l,r]\), let \(m_i=[P_i(r)-P_i(l)]/100\); for the complement subtract these values from one.
+
+\begin{lemma}[Exact Bernstein certificate]\label{d5certificate}
+For \(0\le t\le67/500\), \(0\le l\le r\le1\), the expression \eqref{H} with \(d=5\) satisfies
+\[
+ H\le \frac{47}{50}-\frac25t
+          \quad\text{in the interval case},\qquad
+ H\ge-\frac{47}{50}
+          \quad\text{in the complement case}.
+\]
+\end{lemma}
+
+We prove this certificate with the exact Bernstein checker in the source archive, \texttt{certificates/d5.js}. Here all expressions are rational polynomials before the final comparison, and no interval trigonometry is needed. Put
+\[
+ t=\frac{67}{500}z,\qquad r=l+(1-l)y,\qquad
+       (z,l,y)\in[0,1]^3 .
+\]
+These variables cover the entire desired domain. Define \(D_*=500^5D_5(t)\), \(A=100\cdot 500^6\), \(m_i^*=100m_i\) (for either pattern), and
+\[
+ d_i=A+67zD_*m_i^* \quad(i=0,2).
+\]
+Then the denominator of \eqref{H} multiplied by \(A^2\) is \(d_0d_2\); its numerator multiplied by \(A^2\) is
+\begin{align*}
+ N={}&100\cdot500^7D_*(2m_1^*-m_0^*-m_2^*)\\
+    &+67\cdot500\,zD_*^2\bigl((m_1^*)^2-m_0^*m_2^*\bigr).
+\end{align*}
+The denominator is strictly positive by the preceding moment estimates, and the desired two comparisons are exactly the integer polynomial inequalities
+\begin{align}
+ (2350-134z)d_0d_2-2500N&\ge0
+                         &&\text{(interval)},\label{poly1}\\
+ 2350d_0d_2+2500N&\ge0
+                         &&\text{(complement)}.\label{poly2}
+\end{align}
+
+For a polynomial in three variables on the unit cube, its tensor Bernstein expansion has the form
+\[
+ \sum_{i,j,k} c_{ijk}
+       B_i^{d_0}(z) B_j^{d_1}(l) B_k^{d_2}(y),
+ \qquad B_i^n(x)=\binom ni x^i(1-x)^{n-i},
+\]
+where here \(d_0,d_1,d_2\) denote the coordinate degrees (not the moment denominators). The basis is nonnegative, so nonnegative coefficients certify nonnegativity on the cube. The checker constructs all integer power coefficients by exact polynomial arithmetic. It converts to tensor Bernstein coefficients using
+\[
+ x^m=\sum_{i=m}^n
+           \frac{\binom i m}{\binom n m}B_i^n(x)
+\]
+and clears denominators on each axis by multiplying by the factorial of the axis degree. If the resulting coefficients are not all nonnegative, it bisects one axis at the midpoint using the de Casteljau averaging algorithm; sums instead of divisions and multiplication by the appropriate power of two clear all the midpoint denominators by a common positive scale. The two subboxes cover the entire box. Repetition certifies each polynomial by a finite cover. The actual exact check of \eqref{poly1}--\eqref{poly2}, as independently replayed, reports:
+\[
+ \begin{array}{c|c|r|r|r}
+ \text{case}&\text{degrees}&\text{nodes}&\text{leaves}
+                       &\text{max depth}\\\hline
+ \text{interval}&(13,8,8)&47&24&9\\
+ \text{complement}&(12,8,8)&61&31&9 .
+ \end{array}
+\]
+In both cases the checker additionally confirms nonnegative denominator Bernstein coefficients at the root. Together with the known strict positivity of the denominator, the two verified polynomial inequalities prove Lemma~\ref{d5certificate}.
+
+Return to \eqref{quot}. Lemma~\ref{threshold} and the bounds just certified give
+\[
+ 1-\tfrac{47}{50}t\le\mathcal R(F)^2
+        \le1+\bigl(\tfrac{47}{50}-\tfrac25t\bigr)t .
+\]
+Using the corresponding support ordering and putting
+\(L=47/50,\ U=47/50-(2/5)t\), we obtain
+\[
+ q(\Gamma K)\le\sqrt{\frac{1+tU}{1-tL}}\le1+\frac{99}{100}t .
+\]
+For the second inequality, square and divide the difference by \(t>0\). Its sign is that of
+\[
+ \frac1{10}-\frac{4811}{10000}t
+                   -\frac{460647}{500000}t^2,
+\]
+which is positive at \(t=67/500\), hence throughout the interval. The \(t=0\) case is trivial. The uniform first-step bound \eqref{Q} places all symmetric initial bodies in this region. This completes Theorem~\ref{ordinary}, including dimensions \(3,4,5\). In particular, in these dimensions there are no nonellipsoidal periodic affine classes for the ordinary iteration, since the geometric excess strictly contracts.
+
+\section{The polar iteration on the compact affine quotient}\label{polarproof}
+
+We now prove Theorem~\ref{polar}. All bodies in this section have volume one and are origin-symmetric. For a fixed \(d\ge3\) and \(1\le p<\infty\), consider
+\[
+ \mathcal E(K,L)=\int_K\int_L |x\cdot y|^p\,dy\,dx .
+\]
+This functional is symmetric in its two arguments. Given one fixed body \(K\), let \(f_K(y)=\int_K |x\cdot y|^p\,dx\). This is positive off the origin and homogeneous of degree \(p\); its \(p\)-th root is a norm, by Minkowski's inequality and full dimensionality of \(K\). Its sublevel sets are dilates of \(\Gamma_p^*K\). The unique volume-one minimizer of the integral \(\int_L f_K(y)\,dy\) is the sublevel set of \(f_K\) of volume one, namely \(T(K)\). This is the elementary bathtub principle: using the level value on the boundary of \(T(K)\), the difference of the integrals over \(L\setminus T(K)\) and \(T(K)\setminus L\) is nonnegative since the two volumes are equal, and equality implies these sets have measure zero. Level sets of a positive norm have volume zero. Equality up to null sets for full-dimensional convex bodies is equality of the bodies.
+
+Define the Lyapunov functional
+\[
+ J(K)=\mathcal E(K,TK).
+\]
+By symmetry and alternating minimization,
+\begin{equation}\label{decrease}
+ J(TK)=\mathcal E(TK,T^2K)\le\mathcal E(TK,K)=J(K),
+\end{equation}
+with equality if and only if \(T^2K=K\). Milman, Shabelman and Yehudayoff \cite[Section 9, equation (9.3)]{MSY} prove that the equality equation up to dilation for \((\Gamma_p^*)^2\) holds if and only if \(K\) is a centered ellipsoid. This is applicable here because positive dilations in the polar operator change only the overall scale, and volume normalization eliminates the dilation constant. Therefore equality in \eqref{decrease} is equivalent to \(K\) being a centered ellipsoid.
+
+If \(A\in GL(d)\) with \(|\det A|=1\), change of variables shows
+\[
+ \mathcal E(AK,A^{-T}L)=\mathcal E(K,L),\qquad
+ T(AK)=A^{-T}T(K).
+\]
+It follows that \(J(AK)=J(K)\). The functional \(J\) is continuous in the Hausdorff topology on full-dimensional volume-one bodies. Indeed, Hausdorff convergence of such convex bodies yields convergence of their indicators almost everywhere (their boundaries have measure zero) and all supported integrals on a common compact ball. The moment functions converge uniformly on the unit sphere, giving continuous polar centroid bodies and continuous volume normalization. This also proves continuity of the drop in \eqref{decrease}.
+
+Choose compact representatives of the linear orbits with determinant of absolute value one. By John's theorem \cite{John}, every origin-symmetric volume-one body \(K\) has a centered ellipsoid \(E\subset K\subset \sqrt d E\). Its volume lies between \(d^{-d/2}\) and one, and it can be sent to a Euclidean ball by a determinant-one map. After this change every representative has volume one, contains a fixed positive-radius ball, and is contained in a fixed finite-radius ball. The collection of all bodies with these properties is compact by the Blaschke selection theorem. On this collection \(q\) is continuous (the fixed positive inner radius makes a small Hausdorff error a small multiplicative error); \(J\), \(J\circ T\) and \(q\) are invariant under the determinant-one changes just used.
+
+The functional \(J\) therefore attains its minimum \(J_*\) on the affine classes. Every minimizing class has equality in \eqref{decrease}, and hence is the ellipsoid class by the fixed-two theorem of \cite{MSY}. Conversely all volume-one ellipsoids are determinant-one images of the volume-one ball, so comprise this same minimizing class.
+
+For \(\varepsilon>0\), if the set of classes with \(q\ge1+\varepsilon\) is nonempty, compactness gives a positive gap
+\[
+ \gamma_\varepsilon=\min_{q(K)\ge1+\varepsilon}(J(K)-J_*)>0 .
+\]
+(The empty case is trivial.) By continuity and compactness there is \(\eta>0\) such that \(q(K)<1+\eta\) implies \(J(K)-J_*<\gamma_\varepsilon\). Otherwise one could find a sequence of compact representatives converging to the ellipsoid class with gap at least \(\gamma_\varepsilon\), a contradiction. Likewise, on \(q\ge1+\eta\), if this set is nonempty, the continuous drop \(J(K)-J(TK)\) has a positive minimum \(\Delta_\eta\), again by the strict equality classification. Since \(J\) has bounded oscillation on the compact representative set, along every trajectory there can be at most \((\max J-J_*)/\Delta_\eta\) successive steps outside \(q<1+\eta\). After its first entry into that latter set, the gap bound and monotonicity of \(J\) keep the trajectory in \(q<1+\varepsilon\) permanently. The entry time is bounded independently of the starting affine class. This is the uniform convergence claimed in Theorem~\ref{polar}.
+
+\begin{remark}
+Actual volume-normalized trajectories need not converge to a single body in fixed coordinates. If \(B_v\) is the volume-one ball and \(E=A B_v\), with \(|\det A|=1\), then \(T(B_v)=B_v\) by symmetry and volume normalization, so
+\[
+ T(E)=A^{-T}B_v,\qquad T^2(E)=E.
+\]
+In particular, a nonspherical ellipsoid alternates exactly between \(E\) and its distinct normalized polar ellipsoid. Both represent the same Banach--Mazur class. Theorem~\ref{polar} does not assert that the even and odd subsequences for an arbitrary initial body have Hausdorff limits in a fixed coordinate system. If a nondegenerate Hausdorff subsequential limit exists in the volume-one trajectories, it must be an ellipsoid by the theorem, and the corresponding successor subsequence has limit its normalized polar ellipsoid by continuity. These observations do not identify a general unrenormalized limit.
+For \(p=\infty\), the polar centroid is the ordinary polar for symmetric bodies: its gauge is \(\sup_{x\in K}|x\cdot y|=h_K(y)\). The volume-normalized operation is then an involution. Hence even convergence in Banach--Mazur distance to the ball fails for a nonspherical, nonellipsoidal initial body. This explains the finite-\(p\) restriction.
+\end{remark}
+
+\section{Both projection--centroid compositions: global dynamics (version 2)}
+For $n\ge3$ and $1\le p<\infty$, use the unnormalized bodies
+\[
+ h_{\Gamma_p L}(u)^p=\int_L|\langle u,x\rangle|^pdx,\]
+\[
+h_{\Pi_p K}(u)^p=\int_{S^{n-1}}|\langle u,v\rangle|^p\,dS_p(K,v).\]
+\[
+dS_p(K,v)=h_K(v)^{1-p}dS(K,v).
+\]
+These conventions differ from Section 1 by dilations only. With $N(K)=|K|^{-1/n}K$, set $P(L)=N(\Gamma_pL)$, $Q(K)=N(\Pi_p^*K)$.
+\begin{theorem}
+Both compositions $PQ$ and $QP$ converge globally and uniformly over symmetric convex initial bodies to the ellipsoid class in Banach--Mazur distance. Every point periodic modulo $GL(n)$ is an ellipsoid class. For $PQ$ an arbitrary initial convex body containing zero in its interior is allowed, and for $QP$ any bounded measurable set of positive volume.
+\end{theorem}
+The fixed-point classifications used here are \cite[Section 9.1, Eq. (9.1)]{MSY} at $p=1$ and Dai--Wang \cite[Theorem 1.1]{DW} at $p>1$. Lin--Xing's revised independent proof \cite{LX} treats $1<p<n$. No priority for the fixed-point claims is asserted; our contribution is the dynamics.
+
+\begin{proof}
+On volume-one inputs define
+\[
+ \mathcal B(K,L)=\int_L\int_{S^{n-1}}|\langle x,v\rangle|^p\,dS_p(K,v)\,dx
+          =n V_p(K,\Gamma_p L).
+\]
+For fixed $K$ its unique volume-one minimizing $L$ is $QK$, up to null sets, by the bathtub principle applied to the positive homogeneous integrand, whose threshold boundaries are null. For fixed $L$ the $L_p$ Minkowski inequality gives $V_p(K,\Gamma_pL)\ge |K|^{(n-p)/n}|\Gamma_pL|^{p/n}$ and minimizing $K=PL$, uniquely among symmetric convex bodies at volume one (equality means dilates at $p>1$ and translates of a dilate at $p=1$). Both outputs are symmetric full-dimensional convex bodies.
+Define $E_T(K)=\mathcal B(K,QK)$ for $T=PQ$, and $E_U(L)=\mathcal B(PL,L)$ for $U=QP$. Alternating minimization gives
+\[
+ E_T(TK)\le\mathcal B(TK,QK)\le E_T(K),\qquad
+ E_U(UL)\le\mathcal B(PL,UL)\le E_U(L).
+\]
+For symmetric convex inputs equality forces $TK=K$ or $UL=L$, respectively, by uniqueness of the minimizing response. For $|\det A|=1$, $P,Q$ commute with $A$ and \(\mathcal B(AK,AL)=\mathcal B(K,L)\) by simultaneous affine covariance of $L_p$ mixed volumes. Arbitrary linear changes modulo dilation reduce to these. Hence a class-periodic return gives equality throughout and a genuine normalized fixed point, necessarily a centered ellipsoid for $T$ by the cited classifications. If $UL=L$ then $T(PL)=PL$, and $L=Q(PL)$ is also an ellipsoid.
+
+As in Section \ref{polarproof}, John normalization supplies a compact representative space with common positive inradius and bounded circumradius. Both maps and energies are continuous there: uniform support and weak surface area convergence give weak $S_p$ convergence as $h_K^{1-p}$ converges uniformly; joint continuity of the projection kernel on the product sphere gives uniform projection support convergence. Polarity is continuous at positive inradius. For either map $V=T,U$ its energy attains a minimum $e_0$ on this compact representative space, and every minimizer must be fixed. Thus the minimizing class is exactly the centered ellipsoid class. For any $\varepsilon>0$ the compact region $q\ge1+\varepsilon$ has an energy gap above $e_0$ (if empty there is nothing to prove). Choose $\eta>0$ smaller than that gap. On $E\ge e_0+\eta$ the dissipation $E(K)-E(VK)$ has a strictly positive minimum by strict equality. The bounded oscillation of $E$ implies a uniform entry time into $E<e_0+\eta$, where monotonicity keeps the trajectory permanently. Thus $q-1<\varepsilon$ uniformly thereafter. Every allowed initial input reaches the symmetric convex class after one step.
+\end{proof}
+\section{Sharp local ordinary $L_p$ centroid iteration (version 2)}
+\begin{theorem}
+Fix $n\ge2$, $1\le p<\infty$. If a symmetric convex body is sufficiently close to an ellipsoid in Banach--Mazur distance, the ordinary centroid iteration converges to the ellipsoid class and
+\[
+ \limsup_{m\to\infty}(q(\Gamma_p^mK)-1)^{1/m}
+ \le r=\frac{|p-2|}{n+p+2}.
+\]
+For each $\lambda\in(r,1)$ there is a sufficiently small neighborhood and constant $C$ giving $q(\Gamma_p^mK)-1\le C\lambda^m(q(K)-1)$. For $p\ne2$ the root rate is attained by arbitrarily small smooth positively curved perturbations of the ball; for $p=2$ every input maps to an ellipsoid in one step.
+\end{theorem}
+The eigenvalue computation below is due to the classical spherical cosine transform and is used by Reuter \cite[Sections 5.3, 5.5]{Reuter} in his local fixed-point theorem. The new part is the nonlinear iteration and optimal root rate. This is not a global ordinary iteration result beyond the dimensions covered earlier.
+
+\begin{proof}
+For ordinary centroid iteration use the volume-normalized integral convention, equivalent for shapes. Let $\sigma$ be spherical probability, $b=\int|u\cdot v|^p d\sigma(v)$, and $C_pf(u)=b^{-1}\int|u\cdot v|^pf(v)d\sigma(v)$.
+If $\rho_K=1+f$, $\varepsilon=\|f\|_\infty$ small, choose the constant dilation of the centroid $L$ for which the ball maps to itself. Polar integration gives
+\[
+ h_L(u)=\left(\frac{C_p((1+f)^{n+p})(u)}{\int(1+f)^n d\sigma}\right)^{1/p}
+       =1+g(u)+O(\varepsilon^2),
+ \]
+\[
+g=\frac{n+p}{p}C_pf-\frac np\int f\,d\sigma.
+\]
+All errors are uniform in supremum norm by Taylor expansion on a positive compact interval. The angular Lipschitz constant of $h_L$ is $O(\varepsilon)$ by subtracting the constant portion of the kernel integral and using
+$||u\cdot v|^p-|w\cdot v|^p|\le p|u-w|$. Also $\rho_L=h_L+O(\varepsilon^2)$: from the support formula $\rho_L(u)=\min_{\theta\cdot u>0}h_L(\theta)/(\theta\cdot u)$, the minimizing angle $\alpha$ is $O(\sqrt\varepsilon)$, and
+\[
+ h_L(\theta)/\cos\alpha\ge h_L(u)-C\varepsilon\alpha+c\alpha^2
+                         \ge h_L(u)-C'\varepsilon^2 .
+\]
+No differentiability of the input is assumed.
+
+Normalize a body $M$ via
+\[A(M)=((n+2)\Sigma(M))^{-1/2},\qquad \Sigma(M)=|M|^{-1}\int_Mxx^\top dx,\]
+followed by positive dilation to radial mean one; denote this normalization by $\mathcal N$. Put
+\[M_g=\int g(u)(uu^\top-I/n)d\sigma(u).\]
+Polar integration gives
+\[
+ (n+2)\Sigma(L)=I+2\bigl(\textstyle\int g\,d\sigma\bigr)I+n(n+2)M_g+O(\varepsilon^2).
+\]
+Thus $A(L)=I-(\int g\,d\sigma)I-n(n+2)M_g/2+O(\varepsilon^2)$. Applying the homogeneous support formula $h_{AL}(u)=h_L(A^\top u)$, the angular displacement is $O(\varepsilon)$ and angular Lipschitz constant $O(\varepsilon)$, giving
+\[
+ h_{A(L)L}(u)=1+g(u)-\int g\,d\sigma-n(n+2)u^\top M_g u/2+O(\varepsilon^2).
+\]
+The new support still has angular Lipschitz constant $O(\varepsilon)$ (the norm factor and angular change have these bounds), so radial-support difference is quadratic as before. The spherical fourth moment formula identifies the quadratic term with $P_2g$, the degree-two spherical harmonic projection. The radial mean dilation costs only $O(\varepsilon^2)$. For the exact normalized radial iteration $F(f)=\rho_{\mathcal N(\Gamma_pK)}-1$ this proves
+\begin{equation}\label{v2local}
+ F(f)=Df+O(\|f\|_\infty^2),\quad D=(I-P_0-P_2)(n+p)C_p/p.
+\end{equation}
+This estimate is on actual convex bodies and does not assume radial differentiability under arbitrary affine changes.
+The normalized cosine transform is self-adjoint on spherical $L^2$, diagonal on even harmonics. Its multipliers \cite[Sections 5.3, 5.5]{Reuter} satisfy
+\[
+ \mu_0=1,\quad\mu_2=p/(n+p),\qquad
+ \mu_{2j+2}=\mu_{2j}(p-2j)/(n+p+2j).
+\]
+For $n=2$ the same formula follows by the Fourier integral of $|\cos\theta|^p$ (integration by parts). For even integral $p$ the multipliers past degree $p$ vanish. The absolute ratios are strictly below one, hence $D$ has even-space $L^2$ norm $r=|p-2|/(n+p+2)$ and degree-four eigenvalue $\xi=(p-2)/(n+p+2)$. For $p=2$ the centroid already gives an ellipsoid by its quadratic support square. Otherwise, the bounded kernel and finite-rank projections give $D:L^2\to C$ bounded, thus $\|D^m\|_{\infty\to\infty}\le C r^{m-1}$ for $m\ge1$. For $r<\lambda_0<\lambda<1$ equip even continuous functions with the equivalent norm
+\[
+ \|f\|_*=\sup_{m\ge0}\lambda_0^{-m}\|D^mf\|_\infty .
+\]
+Then $\|Df\|_*\le\lambda_0\|f\|_*$. By \eqref{v2local}, $\|F(f)\|_*\le\lambda\|f\|_*$ for all sufficiently small actual convex inputs. This proves a genuine nonlinear invariant contraction neighborhood.
+
+By covariance transformation, $\mathcal N(AM)$ is a rotation of $\mathcal N(M)$ for invertible $A$, and the centroid is linearly covariant up to dilation. Near the ellipsoid class,
+\[
+ c(q(K)-1)\le\|\rho_{\mathcal N(K)}-1\|_\infty\le C(q(K)-1).
+\]
+The first inequality follows by containment from radial closeness; for the second take a linear sandwich $B\subset AK\subset qB$, compare its covariance by polar integration, and observe that the covariance normalization and radial mean dilation differ from identity by $O(q-1)$. Thus the contraction gives the uniform shape estimate and the upper root bound by allowing every $\lambda>r$, after the iterates enter its smaller neighborhood.
+
+For sharpness choose a nonzero even real quartic harmonic $Y$ and radial graph $1+tY$. For sufficiently small $t$ it is smooth and positively curved; its normalized radial perturbation is $f_0=tY+O(t^2)$ by orthogonality to degrees zero and two. Choose $r<\lambda<\sqrt r$. Then $\|f_m\|_\infty\le C|t|\lambda^m$. Writing the quadratic remainder in \eqref{v2local} as $R(f)$ and projecting onto quartic harmonics,
+\[
+ \xi^{-m}P_4 f_m=P_4 f_0+
+       \sum_{j=0}^{m-1}\xi^{-j-1}P_4 R(f_j).
+\]
+The norm of the series is bounded by $O(t^2)\sum_{j\ge0}(\lambda^2/r)^j$, so the limit is $tY+O(t^2)\ne0$ when $t$ is sufficiently small and nonzero. Thus $\|f_m\|_\infty\ge c_t r^m$ eventually; the affine comparison gives the lower root bound. This proves sharpness.
+\end{proof}
+\noindent\textbf{Version 2 note.} The new sections extend the established geometric iteration results by alternating $L_p$ mixed-volume minimization and by a sharp nonlinear local convergence theorem. AI systems substantially assisted the development, source verification, mathematical audit and drafting of these additions; external peer review is not claimed.
+
+\section*{Supplementary certificates and AI use declaration}
+The exact finite certificates used in Lemmas~\ref{d4certificate} and \ref{d5certificate} are the accompanying standalone JavaScript BigInt source files \texttt{certificates/d4.js} and \texttt{certificates/d5.js}; they can be executed with a standard Node.js runtime. The archive contains their output records and hashes. The mathematical conversion of their finitely many sign tests to the claimed inequalities is given in the text. No floating-point feasibility assumption is used, and no formal proof-assistant verification is claimed.
+
+Generative AI systems made substantive contributions to the research underlying this manuscript, including the contraction estimates, moment reduction, exact-arithmetic certificate design, proof development, literature checking, and drafting and revision. The present version incorporates an internal AI-assisted proof audit and independent replay of the exact arithmetic checkers. No external peer review of this manuscript is claimed. It is supplied for author review; the author must check the proofs and certificates and take responsibility for any subsequent submission.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AIM}
+American Institute of Mathematics, \emph{Mahler's conjecture and duality in convex geometry},
+workshop, August 9--13, 2010.
+\href{https://www.aimath.org/pastworkshops/mahlerduality.html}{Workshop record}.
+\href{https://aimath.org/WWN/mahlerduality/mahlerduality.pdf}{Problem list}
+(attributed Question 15; see the source-access qualification in Section 1).
+
+\bibitem{Berwald}
+L. Berwald,
+\emph{Verallgemeinerung eines Mittelwertsatzes von J. Favard f\"ur positive konkave Funktionen},
+Acta Math. \textbf{79} (1947), 17--37.
+
+\bibitem{Chen}
+S. Chen, \emph{Centroid-body fixed points and boundary reciprocity},
+preprint, November 2026.
+\href{https://hexagonmath.org/pdf/2611.00335v1}{Hexagon:2611.00335v1}.
+The preprint is cited for its stated prior fixed-point result and for the classical moment bound; the present contraction proof is independent of its classification.
+
+\bibitem{John}
+F. John, \emph{Extremum problems with inequalities as subsidiary conditions},
+in Studies and Essays Presented to R. Courant on His 60th Birthday,
+Interscience, New York, 1948, pp.~187--204.
+
+\bibitem{MSY}
+E. Milman, S. Shabelman and A. Yehudayoff,
+\emph{Fixed and periodic points of the intersection body operator},
+Invent. Math. \textbf{241} (2025), 509--558.
+\href{https://doi.org/10.1007/s00222-025-01342-z}{DOI:10.1007/s00222-025-01342-z};
+\href{https://arxiv.org/abs/2408.08171}{arXiv:2408.08171}.
+
+\bibitem{Reuter}
+C. Reuter, \emph{Local fixed point results for centroid body operators},
+preprint (2023; revised 2024).
+\href{https://arxiv.org/abs/2312.10574v2}{arXiv:2312.10574v2}.
+\bibitem{DW}
+J. Dai and T. Wang, \emph{A positive solution to the $L^p$ projection centroid conjecture}, arXiv:2605.20840, revision September 23, 2026.
+\bibitem{LX}
+Y. Lin and S. Xing, \emph{Fixed point rigidity of the operator $\Gamma_p\Pi_p^*$ and the LYZ conjecture}, arXiv:2605.25666v3.
+\end{thebibliography}
+\end{document}
+

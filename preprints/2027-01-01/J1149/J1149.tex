@@ -1,0 +1,247 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\title[The drift-jump particle process]{Explicit Young-diagram densities and sharp mixing for Aldous's drift-jump particle process}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{60K35,60J25,05E10}
+\begin{document}
+\sloppy
+\begin{abstract}
+We give positive convergent series for every finite-dimensional
+stationary joint density of Aldous's drift-jump process, including
+computable truncation bounds and joint Laplace transforms of the
+gaps. The series makes explicit the stationary representation
+already given in Aldous's 1993 unpublished notes, using
+Young-diagram growth. A direct coupling also proves that the
+total variation rate from every fixed deterministic finite
+initial configuration has sharp exponential order $e^{-t}$.
+\end{abstract}
+\maketitle
+\section{Process and statements}
+For $k\ge1$ consider particles $0<X_1<\cdots<X_k$ with
+drift $dX_i/dt=X_i$ between jumps. Space-time Poisson points
+of unit intensity cause the particle immediately to their
+right, if any, to jump to the point. The laws of the first
+$k$ particles are consistent. Aldous \cite{A18} asks for a
+fairly explicit description of the stationary law.
+His 1993 notes \cite[Section 4.1, equation (42)]{A93}
+already identify the stationary vector by an implicit
+representation using longest-increasing-subsequence hitting
+indices evaluated at an independent Poisson clock, and
+prove finite-time coupling in Lemma 33. We compute this
+law via standard tableaux and quantify the coupling, rather
+than claim a new underlying representation.
+
+For partitions $\lambda\subset\mu$ write $f^\lambda$ and
+$f^{\mu/\lambda}$ for the numbers of standard tableaux of
+the straight and skew shapes, with empty shapes counted as one.
+Fix a nonnegative integer tuple $\mathbf m=(m_1,\ldots,m_k)$,
+$n=k+\sum_i m_i$, and put $\lambda^0=\emptyset$.
+Sum over partitions $\mu^i\supseteq\lambda^{i-1}$ with
+$|\mu^i|-|\lambda^{i-1}|=m_i$, first row of length $i-1$,
+and $\lambda^i=\mu^i\cup\{(1,i)\}$, retaining only valid
+Young diagrams. Set
+\[
+ W(\mathbf m)=\frac1{n!}
+ \sum_{\text{valid }\mu^1,\ldots,\mu^k}
+ f^{\lambda^k}\prod_{i=1}^k f^{\mu^i/\lambda^{i-1}}.
+\]
+\begin{theorem}\label{main}
+For $0=x_0<x_1<\cdots<x_k$, $\Delta_i=x_i-x_{i-1}$,
+the stationary joint density is
+\begin{equation}\label{density}
+ p_k(x)=e^{-x_k}\sum_{\mathbf m\ge0}W(\mathbf m)
+ \prod_{i=1}^k\frac{\Delta_i^{m_i}}{m_i!}.
+\end{equation}
+The terms are nonnegative, $\sum_{\mathbf m}W(\mathbf m)=1$,
+and truncating to $\sum_i m_i\le M$ has pointwise error
+at most $\mathbb P(\Pois(x_k)>M)$. For $s_i\ge0$ the
+stationary joint gap Laplace transform is
+\[
+ \sum_{\mathbf m\ge0} W(\mathbf m)
+       \prod_i(1+s_i)^{-(m_i+1)}.
+\]
+Starting from every fixed deterministic configuration $x$,
+the law at time $t$ has TV distance $\Theta_{k,x}(e^{-t})$
+from stationarity as $t\to\infty$.
+\end{theorem}
+
+\section{Poisson construction and mixing}
+In a unit-rate Poisson process on $(0,\infty)^2$ let
+$Y_i(u)$ be the first horizontal position at which the
+longest increasing subsequence in the rectangle of height $u$
+reaches length $i$. The patience-sorting rule, applied to
+the marks in chronological order, identifies these with
+positions of the left-jump Hammersley process from empty
+initial configuration: inserting a point replaces the
+smallest pile top above its position, or creates the
+next top if there is none. The identity follows by induction
+in every bounded rectangle; each $Y_i(u)$ is finite a.s.,
+since an increasing sequence of $i$ points occurs a.s. as
+the width tends to infinity (for example via disjoint
+increasing boxes). Now let
+\[
+ X_i(t)=e^tY_i(e^t),\qquad t\in\mathbb R .
+\]
+Under the transformation $(x,u)\mapsto (e^t x,t)$ with
+$u=e^t$, the intensity $dx,du$ equals $d(e^t x),dt$.
+Order and nearest-right jump assignments are preserved
+and positions have the required drift. Area-preserving
+dilation of the Poisson rectangles shows the law at each
+time equals that of $Y_i(1)$; the future transformed marks
+are independent of the past. This gives stationarity.
+
+To couple two deterministic starts use ordinary evolution
+from physical time one with the same future Poisson points.
+Let $b>0$ be the minimum of their first initial positions.
+The pile tops below $b$ thereafter depend solely on points
+below $b$: initially there are none, and points above $b$
+cannot replace a top below $b$. Once an increasing
+subsequence of length $k$ occurs inside
+$(0,b)\times(1,e^t)$, the first $k$ tops coincide in
+the two processes. They henceforth remain equal.
+Divide the rectangle into $k$ disjoint increasing diagonal
+boxes of area $b(e^t-1)/k^2$ each. If all boxes contain a
+point there is such a sequence. The probability of not
+coupling by time $t$ is therefore bounded by
+$k\exp[-b(e^t-1)/k^2]$.
+
+In stationarity the first coordinate is $E\sim\operatorname{Exp}(1)$,
+the first point along the unit-height rectangle. Couple a
+fixed start to this stationary draw, taking $b=\min(x_1,E)$,
+and write $A=(e^t-1)/k^2$. Then
+\[
+ \mathbb E e^{-Ab}=
+ \int_0^{x_1}e^{-(A+1)s}ds+e^{-(A+1)x_1}
+ \le (1+A)^{-1}+e^{-(1+A)x_1}.
+\]
+This bound gives the desired TV upper estimate and
+uniqueness of the stationary law (for an arbitrary stationary
+initial law integrate the vanishing fixed-start bounds).
+For the lower estimate the first coordinate alone has law
+$\min(e^tx_1,\operatorname{Exp}(1-e^{-t}))$ at time $t$:
+in physical variables it is the minimum of its initial
+position and the first mark in the future time rectangle.
+For every fixed $h>0$, once $e^tx_1>h$, its tail
+difference from stationarity is
+\[
+ e^{-h}(e^{he^{-t}}-1)\sim he^{-h}e^{-t}.
+\]
+Projection cannot increase TV, so the asserted order holds
+in every finite dimension. No claim of uniformity over
+arbitrary starts or all coordinates simultaneously is made.
+
+\section{Explicit density and transforms}
+At height one, order the Poisson marks by their horizontal
+positions. Their vertical marks are iid continuous and
+independent of the rate-one horizontal Poisson clock.
+Robinson--Schensted--Knuth insertion of the first $n$ marks
+has a Young diagram with first row equal to the longest
+increasing subsequence length. For a fixed path of $n$
+box additions ending at $\lambda$, its probability equals
+$f^\lambda/n!$: the recording tableau is fixed by the path,
+while any of the $f^\lambda$ insertion tableaux is possible.
+This is the classical RSK bijection on relative-order permutations
+(see \cite{S}).
+
+Before the $i$th first-row hitting, the diagram stays at
+width $i-1$ for $m_i$ steps and then adds $(1,i)$.
+The possible intermediate growth paths from $\lambda^{i-1}$
+to $\mu^i$ number $f^{\mu^i/\lambda^{i-1}}$. No premature
+hitting occurs because intermediate diagrams are contained
+in $\mu^i$, and each contains the starting diagram of
+width $i-1$. (For $i=1$ the stretch is empty.)
+It follows that the probability of the first-row hitting
+indices $i+\sum_{a\le i}m_a$ is exactly $W(\mathbf m)$.
+All hits occur almost surely, so the weights sum to one.
+
+The horizontal interarrival times are iid rate-one
+exponentials independent of the shape path. Conditional on
+$\mathbf m$, the gaps are thus independent
+$\operatorname{Gamma}(m_i+1,1)$ random variables, giving
+\eqref{density} and the Laplace transform directly.
+Since $W\le1$, the multinomial formula bounds the tail
+over $\sum m_i>M$ by
+$e^{-x_k}\sum_{m>M}x_k^m/m!$; this gives a computable
+uniform truncation error on compact subsets and absolute
+convergence. A second truncation bound for the mixture
+mass is $\mathbb P(B_k>N)\le (k-1)^{2N}/N!$ for $k\ge2$,
+where $B_k$ is the $k$th first-row hitting index.
+Indeed if $B_k>N$, each of the two RSK tableaux after $N$
+steps has width at most $k-1$, and transposing both
+tableaux allows encoding by the row index of each label.
+There are at most $(k-1)^{2N}$ possible encodings.
+For $k=1$ the hitting index is one deterministically.
+
+All weights can be evaluated by finite recursion removing
+an outer corner in a skew diagram, or using the classical
+skew Jacobi--Trudi specialization
+\[
+ \frac{f^{\mu/\lambda}}{(|\mu|-|\lambda|)!}
+ =\det_{1\le a,b\le k}
+ \left[\frac{1}{(\mu'_a-\lambda'_b-a+b)!}\right],
+\]
+where primes denote transposition, rows are padded with zeros,
+and negative factorial reciprocals are zero.
+All shapes here have width at most $k$, so each displayed
+determinant has size at most $k$ after transposition.
+The identity follows by specializing complete symmetric
+functions to $h_j=1/j!$ in Jacobi--Trudi; the leading
+coefficient counts standard tableaux. Thus the formula
+has no unknown distribution or implicit PDE.
+
+For instance $m_1=0$, so the first gap is independent
+exponential, independent of all other gaps. At $k=2$ and
+$m=m_2$ the only final shape is $(2,1^m)$, with $m+1$
+standard tableaux. Hence $W(0,m)=1/((m+2)m!)$ and
+\[
+\begin{aligned} p_2(x,y)={}&e^{-y}\sum_{m\ge0}\frac{(y-x)^m}{(m+2)(m!)^2}\\
+ & =e^{-y}\int_0^1 v I_0(2\sqrt{v(y-x)})\,dv\quad(0<x<y),\end{aligned}
+\]
+where $I_0$ is the modified Bessel function, using its
+power series. The Laplace transform of the second gap
+is $(1+s)^{-1}\int_0^1 v e^{v/(1+s)}dv$.
+
+For completeness, the stationary forward equation from the
+generator is, with $x_{k+1}=\infty$,
+\[
+ \begin{aligned}x_kp_k={}&-kp_k-\sum_i x_i\partial_i p_k\\ &+
+ \sum_i\int_{x_i}^{x_{i+1}}p_k(x_1,\ldots,x_{i-1},v,x_{i+1},\ldots,x_k)dv .\end{aligned}
+\]
+The drift contributes $-kp_k$ rather than $-p_k$ as
+printed in the unpublished equation (43) of \cite{A93};
+the outward jump rate is $x_k$. This balance holds weakly
+by stationarity and integration against compact-interior tests.
+It holds pointwise from the density series: the above
+majorant gives analyticity locally (also in complex gaps).
+For integrability of the sole infinite inflow integral,
+one may bound $W(\mathbf m)\le k^n(k-1)^{\sum_i m_i}/n!$
+for $k\ge2$ by row-index encoding of the transposed
+final insertion tableau and the internal growth steps
+(which avoid the hitting first row). Therefore
+$p_k(x)\le k^k e^{-x_k}\sum_{M\ge0}
+[k(k-1)x_k]^M/(M!)^2\le k^k e^{-x_k+2\sqrt{k(k-1)x_k}}$,
+locally uniformly integrable in the last coordinate.
+This balance is not needed to derive the series.
+
+\paragraph{AI-use declaration.}
+Generative AI assisted substantially in deriving the formula and
+estimates, checking proofs, literature comparison and preparing
+this manuscript. No external peer review or formal verification
+is asserted.
+\begin{thebibliography}{9}
+\bibitem{A93} D.~Aldous, \emph{Unfinished notes on patience sorting},
+1993, Section 4.1, \url{https://www.stat.berkeley.edu/users/aldous/Research/OP/patience.pdf}.
+\bibitem{A18} D.~Aldous, \emph{A one-dimensional drift-jump particle
+process}, open problem, February 2018,
+\url{https://www.stat.berkeley.edu/~aldous/Research/OP/left_Hamm.html}.
+\bibitem{S} R.~P.~Stanley, \emph{Enumerative Combinatorics}, Vol.~2,
+Cambridge University Press, 1999.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,76 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,url}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\setlength{\emergencystretch}{3em}
+\addtolength{\textheight}{10mm}
+\title[MANY-COLOR SPERNER SUBDIVISIONS]{Mixed Jacobians and the many-color Sperner subdivision conjecture}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology\\ Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\begin{document}
+\begin{abstract}
+We prove the many-color conjecture of Mirzakhani and Vondr\'ak (SODA 2015) for the full regular simplicial subdivision. For any geometric triangulation of an $n$-simplex with mesh $h$, the number of top-dimensional simplices carrying at least $j$ colors is bounded below by a constant times $h^{-(n+1-j)}$. In their regular lattice subdivision we establish the finite bound $q^{k-j}$ and a matching-order first-choice construction. The proof uses all mixed coefficients of a signed Jacobian conservation identity.
+\end{abstract}
+\maketitle
+\section{Results}
+Mirzakhani and Vondr\'ak \cite[Section 8]{MV} ask whether in their regular subdivision of $\Delta_{k,q}=\{x_i\ge0:\sum_{i=1}^k x_i=q\}$ every Sperner labeling has $\Omega(q^{k-j})$ cells of at least $j$ colors, for fixed $j\le k$. They already explain the $j=k-1$ case, the $j=k$ case is classical, and recent work \cite{Calvo} addresses the $j=2$ order. Their separate partial simplex-lattice hypergraph problem does not concern the full subdivision; see \cite{PJ}. We prove the full claimed order, with explicit finite estimates.
+
+\begin{theorem}
+Let a convex $n$-polytope $D$ be triangulated geometrically, with vertices labeled by vertices of $D$ belonging to their smallest containing face. Write $M_j$ for the number of top-dimensional simplices with at least $j$ labels and $h$ for the maximal cell diameter. For $1\le j\le n+1$,
+\[
+ \sum_{\sigma:\,\#\text{labels}\ge j}\operatorname{diam}(\sigma)^{n+1-j}
+ \ge\frac{n!|D|}{\operatorname{diam}(D)^{j-1}},\qquad
+ M_j\ge\frac{n!|D|}{\operatorname{diam}(D)^{j-1}h^{n+1-j}} .
+\]
+\end{theorem}
+For $n=k-1$ and the regular subdivision in \cite[Section 6]{MV}, we obtain a sharper dimensionless estimate:
+\begin{theorem}
+Every Sperner-admissible labeling satisfies $M_j\ge q^{k-j}$ for integers $q\ge1$, $1\le j\le k$. The first-choice labeling, assigning the least positive-coordinate index, has exactly
+\[
+ U_j(k,q)=\sum_{r=j-1}^{k-1}\binom{k-1}{r}(q-1)^{k-1-r}
+\]
+such cells. Thus it realizes the conjectured order simultaneously for all $j$. No claim of exact minimality of $U_j$ is made.
+\end{theorem}
+
+\section{Signed mixed coefficients}
+Extend the vertex assignment to a continuous piecewise affine $f:D\to D$. Since every face is mapped into itself, $g_t=(1-t)\operatorname{id}+tf$ has degree one at every interior point for $0\le t\le1$, by homotopy of pairs. For fixed $t$, exclude the images of proper cell faces and singular top cells, a null set. At every remaining interior point the signed count of nonsingular inverse cell interiors is one. Integrating finite signed multiplicity by affine changes of variables yields
+\[
+ \int_D\det((1-t)I+tDf)\,dx=|D|.
+\]
+The moving-vertex signed-volume method is classical \cite{MT}; we extract its intermediate coefficients. Let $s_r(A)$ be the sum of principal minors of order $r$, $s_0=1$. Multilinearity gives $\det((1-t)I+tA)=\sum_{r=0}^n(1-t)^{n-r}t^r s_r(A)$. The indicated polynomials are independent (divide by $(1-t)^n$); comparison with the binomial expansion of $|D|$ yields
+\begin{equation}\label{cons}
+ \int_D s_r(Df)\,dx=\binom nr|D|.
+\end{equation}
+If a cell has fewer than $r+1$ labels then its image has dimension less than $r$, so $s_r(Df)=0$ there.
+
+On a simplex $\sigma$ with edge matrix $E$ based at one vertex and corresponding labeled edge matrix $T=Df E$, the $r$th mixed coefficient of $\det((1-t)E+tT)$ is $\det(E)s_r(Df)$. It is a sum of $\binom nr$ hybrid determinants, each bounded by $\operatorname{diam}(\sigma)^{n-r}\operatorname{diam}(D)^r$ by Hadamard. Since $|\sigma|=|\det(E)|/n!$,
+\[
+ |\int_\sigma s_r(Df)|\le
+ \binom nr\operatorname{diam}(\sigma)^{n-r}\operatorname{diam}(D)^r/n!.
+\]
+Summing using \eqref{cons} and setting $j=r+1$ proves the first theorem. No shape regularity is needed.
+
+\section{Regular triangulation and the exact lattice bound}
+Use cumulative coordinates $y_i=x_1+\cdots+x_i$, $1\le i\le n=k-1$, giving the region $0\le y_1\le\cdots\le y_n\le q$. The full subdivision of \cite[Section 6]{MV} consists of the intersections of this ordered region with the unit-cube Kuhn triangulation: for sorted integer anchor $w$ and an ordering of fractional coordinates, take the compatible cube-order simplex. At tied anchor coordinates the fractional order must agree with their coordinate order. This interpretation follows directly by sorting fractions, and the tie condition in index-list notation is $\pi^{-1}(i)<\pi^{-1}(i+1)$ when $w_i=w_{i+1}$, correcting the inverse-permutation notation in the original display. Each full cell is a chain starting at $w$ and adding one coordinate unit at a time until $w+(1,\ldots,1)$. Normalize by $q$ so the full region has volume $1/n!$. Its colors are the step vertices of zeros followed by ones.
+
+Use successive rather than base-vertex edge columns in the determinant computation, a simultaneous unimodular triangular change of columns. Each physical edge is $q^{-1}e_i$ with distinct $i$, and each labeled difference is zero or a signed interval indicator of coordinate rows. Expand any hybrid along the $n-r$ physical columns, leaving a square $r$-matrix of signed interval columns on the remaining naturally ordered rows, times $q^{-(n-r)}$. Its determinant is $0,\pm1$: flip column signs to make intervals nonnegative, subtract each row from its successor simultaneously, and each column has at most one $+1$ and one $-1$. Expand a column with at most one nonzero and induct, or if all columns have opposite pairs the row sum is zero. Hence every hybrid has absolute value at most $q^{-(n-r)}$. Equation \eqref{cons} becomes
+\[
+ \binom nr/n!\le M_{r+1}\binom nr q^{-(n-r)}/n!,
+\]
+which proves the claimed lower bound.
+
+For first-choice labeling, the number $m$ of initial zero coordinates of $w$ determines the colors along the chain. The starting color is $m+1$ (or $k$ if $m=n$). The coordinate additions within the tied initial block occur in descending index order, so the colors drop successively to $m,m-1,\ldots,1$; other additions leave the first positive coordinate unchanged. Thus at least $j$ colors occur exactly when $w_{j-1}=0$ for $j\ge2$, corresponding up to null boundaries to $y_{j-1}<1$. In the unsorted cube this event means at least $j-1$ coordinates in $[0,1)$, with volume $\sum_{r=j-1}^n\binom nr(q-1)^{n-r}$. Sorting divides volume by $n!$ and each simplex has volume $1/n!$. This yields the formula, also valid for $j=1$ and $q=1$ (with $0^0=1$).
+The resulting order is $q^{k-j}$ for fixed $k,j$. We do not address the continuous junction measure conjecture or the exact first-choice minimizer question.
+
+\begin{thebibliography}{9}
+\bibitem{MV} M. Mirzakhani and J. Vondr\'ak, Sperner's colorings, hypergraph labeling problems and fair division, Proc. SODA 2015, 873--886, DOI: 10.1137/1.9781611973730.60.
+\bibitem{Calvo} L. A. Calvo Pascual et al., On the minimum number of non-monochromatic simplices for Sperner labelings of a regular triangulation, PLOS ONE \textbf{21} (2026), e0356507.
+\bibitem{PJ} O. Papaz and D. Joji\'c, arXiv:2511.03036v2 (on the simplex-lattice hypergraph).
+\bibitem{MT} A. McLennan and R. Tourky, Using volume to prove Sperner's lemma, Economic Theory \textbf{35} (2008), 593--597.
+\end{thebibliography}
+
+\medskip
+\noindent\textbf{AI disclosure.} AI systems materially assisted in exploring the proof, checking intermediate arguments and drafting this manuscript. This is an independently reworked and internally audited version of an AI-assisted research note, not external peer review.
+\end{document}

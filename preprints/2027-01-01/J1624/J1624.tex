@@ -1,0 +1,100 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\setlength{\emergencystretch}{2em}
+\title[Preservers of regenerative $p$-functions]{Preservers of regenerative $p$-functions via convex quasi-arithmetic means: Kingman's half-mixture question}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}\date{January 1, 2027}
+\subjclass[2020]{60J25, 15B35, 26A51}
+\begin{document}
+\begin{abstract}
+We prove that $(p+p^2)/2$ is a standard $p$-function whenever $p$ is, answering the question in Kingman's 2006 survey, Section 6, equation (6.9). More generally, an increasing convex function with a convex quasi-arithmetic mean preserves regenerative $p$-functions. The proof is an entrywise preservation theorem for inverses of finite upper-triangular doubly substochastic return kernels.
+\end{abstract}
+\maketitle
+\section{Statement}
+Following Kingman \cite{kingman,old}, a regenerative $p$-function is a function $p:[0,\infty)\to[0,1]$ with $p(0)=1$ admitting a binary process $Z$ with
+\[
+\mathbb P(Z(t_1)=\cdots=Z(t_n)=1)=
+\prod_{j=1}^n p(t_j-t_{j-1}),\quad 0=t_0<t_1<\cdots<t_n.
+\]
+It is standard if $p(t)\to1$ as $t\downarrow0$. Write $\mathcal P$ for the standard class. Kingman's article \cite[\S6, (6.6)--(6.9)]{kingman}, first received in 2005 and published in 2006, explicitly asks whether any non-power function preserves $\mathcal P$, and in particular whether $x\mapsto (x+x^2)/2$ does. The real-power results reviewed there already give $x^r$ for $r\ge1$. We obtain the specified quadratic and a broader family by a finite-grid argument.
+
+\begin{theorem}\label{main}
+Let $\phi:[0,1]\to[0,1]$ be continuous, strictly increasing and convex, with $\phi(0)=0$, $\phi(1)=1$. Suppose for every finite probability vector $w$ the mean
+\[
+M_\phi(x)=\phi^{-1}\Big(\sum_l w_l\phi(x_l)\Big)
+\]
+is convex in $x\in[0,1]^m$. Then $\phi\circ p$ is regenerative whenever $p$ is regenerative, and is standard whenever $p$ is standard.
+\end{theorem}
+\begin{corollary}\label{examples}
+For $b\ge0$, $r\ge1$, every normalized shifted power
+\[
+\phi_{b,r}(x)=\frac{(x+b)^r-b^r}{(1+b)^r-b^r}
+\]
+preserves $\mathcal P$. In particular $(x+x^2)/2$ and every $a x+(1-a)x^2$, $0\le a\le1$, preserve $\mathcal P$. The transforms $(e^{cx}-1)/(e^c-1)$ ($c>0$), $((B-x)^{-r}-B^{-r})/((B-1)^{-r}-B^{-r})$ ($B>1,r>0$), and $\log(B/(B-x))/\log(B/(B-1))$ ($B>1$) also preserve $\mathcal P$.
+\end{corollary}
+We do not claim a full preserver classification, or make an assertion about the subclass of countable-state Markov $p$-functions. Related inverse $M$-matrix preservation theorems include \cite{dms1,dms2}; our claim is the explicit upper-triangular result with fixed diagonal and row and column mass constraints. A bounded literature search did not identify a direct earlier half-mixture result; this does not establish absolute priority.
+
+\section{Triangular return kernels}
+\begin{lemma}\label{matrix}
+Let $F$ be strictly upper triangular, nonnegative and with row and column sums at most one. Put $U=(I-F)^{-1}$ and apply $\phi$ entrywise, $V=\phi[U]$. Under the assumptions of Theorem~\ref{main}, $G=I-V^{-1}$ is likewise strictly upper triangular, nonnegative and doubly substochastic.
+\end{lemma}
+\begin{proof}
+The entries of $U$ are in $[0,1]$: for $i<j$, the finite sum $(F+F^2+\cdots)_{ij}$ is the hitting probability of $j$ from $i$ in an increasing killed chain with substochastic transition kernel $F$. Hence $V$ is unit upper triangular. We induct on the dimension, with dimension one immediate. In a contiguous proper principal interval the corresponding inverse and return entries agree with the full ones, since all increasing paths between two indices stay in that interval. Therefore only the entry $(i,j)=(1,m)$ of $G$ is not already known nonnegative.
+
+Choose random indices $L$ with weights $F_{il}$, $l>i$, and $K$ with weights $G_{kj}$, $i<k<j$, adding a dummy index with zero $U$ values to complete each to a probability distribution. The second weights are nonnegative and sum to at most one by induction on the trailing principal interval. For $i<l<j$, the equation $VG=V-I$ gives
+\[
+\sum_{i<k<j}G_{kj}\phi(U_{lk})=\phi(U_{lj}).
+\]
+For $l=j$ the left side vanishes while the right side is one, and all terms vanish for a dummy $l$. Accordingly, writing $X_l(K)=U_{lK}$, we have $M_\phi(X_l)\le U_{lj}$. Convexity in the vector of $K$-values implies
+\[
+M_\phi(\E_L X_L)\le\E_L M_\phi(X_L)
+\le\sum_{l>i}F_{il}U_{lj}=U_{ij}.
+\]
+Since $(I-F)U=I$, we have $\E_L X_L(k)=U_{ik}$ for $i<k<j$. Applying increasing $\phi$ yields
+\[
+\sum_{i<k<j}G_{kj}V_{ik}\le V_{ij}.
+\]
+The difference on the right, by $VG=V-I$, equals $G_{ij}$. This proves nonnegativity of the entire matrix.
+
+For the last column $j=m$ let $V_0$ be the leading proper principal block. Since $U(I-F)=I$, we have $U_{ij}=\sum_{l<j}U_{il}F_{lj}$ for $i<j$. Convexity of $\phi$ with a dummy zero gives $V_{ij}\le\sum_{l<j}V_{il}F_{lj}$. In vector notation, $v\le V_0 f$. Now $g=V_0^{-1}v$ by the equation for $VG$, and induction yields $\mathbf1^{\mathsf T}V_0^{-1}\ge0$ entrywise (the column deficits of $I-V_0^{-1}$). Thus
+\[
+\mathbf1^{\mathsf T}g\le \mathbf1^{\mathsf T}f\le1.
+\]
+All earlier columns belong to a proper interval. Transposition followed by index reversal gives the same argument for the rows.
+\end{proof}
+\section{Proof of the preservation theorem}
+For any finite ordered time grid $t_0<\cdots<t_m$ define the unit upper triangular matrix by $U_{ij}=p(t_j-t_i)$ for $i<j$. The first-hit inclusion-exclusion identities of the regenerative law give $F=I-U^{-1}$, nonnegative and row substochastic: the $(i,j)$ entry is the probability of observing a first subsequent $1$ at $t_j-t_i$, with no $1$ at the intervening mesh times. The identity $U=I+FU$ follows also by multiplying the regenerative inclusion-exclusion formula for this probability by the remaining factor $p(t_k-t_j)$ and summing over the first observed return $j\le k$. All shifted positive grids are permitted, so every row is covered. Reversal of the time grid, after replacing its times by $-t_m<\cdots<-t_0$, transposes $U$ and $F$ up to reversal of indices. Thus the columns are substochastic too.
+
+Conversely, if such grid matrices all have nonnegative row-substochastic $F$, start the killed increasing chain with transition kernel $F$ at index zero. Its hitting matrix is $U$; the Markov property gives exactly the specified products as probabilities of visiting all members of any subgrid. This determines all binary grid probabilities uniquely by inclusion-exclusion. Adding grid points does not change products at the old ones, so these grid laws are consistent. Kolmogorov extension constructs the binary process for all times. This is the finite-grid criterion for a regenerative $p$-function.
+
+Apply Lemma~\ref{matrix} on each grid. The new hitting matrix has entries $\phi(p(t_j-t_i))$. The converse criterion proves regeneration, and continuity at $1$ proves standardness.
+
+\section{Examples}
+For shifted powers the quasi-arithmetic mean is $(\sum w_l(x_l+b)^r)^{1/r}-b$, convex by Minkowski. For $b=1/2,r=2$ the normalized transform is the half mixture. More generally take $b=a/(2(1-a))$ for $a<1$, or the identity for $a=1$.
+
+For the other examples, if $\phi'>0$, $\phi''>0$ on the interior and
+\[
+R(y)=\frac{\phi'(\phi^{-1}(y))^2}{\phi''(\phi^{-1}(y))}
+\]
+is concave, then its quasi-arithmetic mean $M$ is convex. Indeed twice differentiating along any line with coordinate velocities $h_l$ yields
+\[
+\phi'(M) M''=\sum w_l\phi''(x_l)h_l^2-
+\frac{\phi''(M)}{\phi'(M)^2}
+\left(\sum w_l\phi'(x_l)h_l\right)^2.
+\]
+Weighted Cauchy--Schwarz bounds the squared sum by the first term times $\sum w_l R(\phi(x_l))\le R(\phi(M))$. Thus $M''\ge0$, and continuity extends convexity to the closed cube. For normalized exponential, negative shifted powers, and logarithmic transforms in Corollary~\ref{examples}, $R$ is affine in $y$ (constant for the logarithm), as is checked by differentiating each formula. They satisfy the hypotheses; compositions also preserve $\mathcal P$.
+
+\section*{Research disclosure}
+AI systems contributed substantively to the mathematical derivation, verification, literature search and manuscript preparation. This is an AI-assisted research preprint, not an externally refereed or formally verified result.
+\begin{thebibliography}{9}
+\bibitem{kingman} J. F. C. Kingman, \emph{Progress and problems in the theory of regenerative phenomena}, Bull. London Math. Soc. \textbf{38} (2006), 881--896, doi:10.1112/S0024609306019035. Author preprint NI05073, \url{https://api.newton.ac.uk/website/v0/events/preprints/NI05073}.
+\bibitem{old} J. F. C. Kingman, \emph{Regenerative phenomena and the characterization of Markov transition probabilities}, Proc. Sixth Berkeley Symposium on Mathematical Statistics and Probability, vol. III, 1972.
+\bibitem{dms1} C. Dellacherie, S. Mart\'inez and J. San Mart\'in, \emph{Hadamard functions of inverse $M$-matrices}, SIAM J. Matrix Anal. Appl. \textbf{31} (2009), doi:10.1137/060651082.
+\bibitem{dms2} C. Dellacherie, S. Mart\'inez and J. San Mart\'in, \emph{Hadamard functions that preserve inverse $M$-matrices}, SIAM J. Matrix Anal. Appl. \textbf{33} (2012), 501--522.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,278 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\E}{\mathbb E}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\norm}[2]{\left\lVert #1\right\rVert_{#2}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\title{Uniform higher-moment bounds for nearest-neighbor coverage}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{62G05, 60E15, 60G42}
+\keywords{Good--Turing estimator, coverage, nearest neighbors, missing mass, decoupling}
+\begin{document}
+\begin{abstract}
+For an i.i.d. sample of size $n$, we compare the empirical leave-one-out
+$h$-th-neighbor coverage with its conditional population coverage, simultaneously
+over all radii. The maximal discrepancy has $L^p$ norm at most an absolute
+constant times $\min\{1,\sqrt{p(h+p)/n}\}$ for $p\ge2$.
+The result is independent of the metric space and the sampling distribution.
+For $h=1$ this gives the uniform $L^2$ bound conjectured by Aldous, as quoted
+by Chatterjee, Diaconis and Holmes, and a universal exponential bound for the
+estimation error. The argument uses random pair partitions and a dyadic
+distance-rank decomposition.
+\end{abstract}
+\maketitle
+
+\section{Statement}
+Let $(S,d)$ be a measurable metric space endowed with a probability measure
+$\mu$. We assume that the distance is jointly measurable; all the random
+variables below are therefore measurable. Let $X_1,\ldots,X_n$ be independent
+with law $\mu$. For an integer $1\le h\le n$, put
+\[
+\begin{aligned}
+ U_h(r)&=\{x:\#\{j:d(x,X_j)\le r\}\ge h\},\\
+ W_h(r)&=\sum_{i=1}^n\1\{\#\{j\ne i:d(X_i,X_j)\le r\}\ge h\}.
+\end{aligned}
+\]
+Multiplicity is counted by sample labels, even if locations coincide.
+Define
+\[
+ D_{n,h}=\sup_{r\ge0}\abs{n^{-1}W_h(r)-\mu(U_h(r))}.
+\]
+Both functions of $r$ in this display are right continuous: the second
+assertion follows by continuity from above of a finite measure. Thus one
+may take the supremum over nonnegative rational radii.
+
+\begin{theorem}\label{main}
+There is an absolute constant $C$ such that for every such distribution,
+every $n\ge1$, every $1\le h\le n$, and every real $p\ge2$,
+\[
+ \norm{D_{n,h}}p\le C\min\left\{1,\sqrt{\frac{p(h+p)}n}\right\}.
+\]
+\end{theorem}
+
+\begin{corollary}\label{tail}
+There are absolute constants $C,c>0$ such that
+\[
+ \Pp\{D_{n,h}>C(\sqrt{hu/n}+u/\sqrt n)\}\le e^{-u}\qquad(u\ge2).
+\]
+In particular $\E\exp(c\sqrt n\,D_{n,1})\le C$, and
+$\E D_{n,1}^2\le C/n$.
+\end{corollary}
+
+Chatterjee, Diaconis and Holmes~\cite{CDH}, Theorem 2.14 and its following
+remark, give a universal fixed-radius mean-square estimate and record
+Aldous's conjecture that the same order holds for the supremum over all
+radii. Earlier, Maurer~\cite{Maurer}, Theorem 2.1(iv), proves the
+fixed-radius bound $\sqrt{7/n}$ for the Good--Turing estimation error and
+asks whether higher-moment or exponential estimates are available.
+Since the missing mass is $1-\mu(U_1(r))$ and its Good--Turing estimate
+is $1-W_1(r)/n$, Theorem~\ref{main} addresses both questions.
+The concentration here is of the \emph{difference}, not of either
+statistic around its own expectation. We assert neither sub-Gaussian
+tails in general nor optimal dependence on $h$ or $p$.
+
+\section{Independent ghost queries}
+Let $Y_1,\ldots,Y_n$ be an independent sample with law $\mu$. Conditional
+on $X=(X_1,\ldots,X_n)$, the empirical distribution of the distances of
+the $Y_i$ to their $h$-th nearest training label is an ordinary empirical
+distribution function. The Dvoretzky--Kiefer--Wolfowitz inequality gives
+\begin{equation}\label{ghost}
+ \left\lVert\sup_r\abs{\frac1n\sum_i\1\{Y_i\in U_h(r)\}
+                         -\mu(U_h(r))}\right\rVert_p
+ \le C\sqrt{p/n}.
+\end{equation}
+Here and below constants $C,c>0$ may change between occurrences.
+
+Omit training label $X_i$ when querying $Y_i$. If this omission changes
+the indicator for at least one radius, the omitted label is among the
+first $h$ labels ordered by distance from $Y_i$, with index order breaking
+ties. Indeed at any changing radius the complete count is exactly $h$
+and the omitted label belongs to it. Conditional on $X$, let $R$ be the
+number of indices for which this first-$h$ event occurs. Its summands
+are independent Bernoulli variables with total conditional mean $h$:
+for a common query point exactly $h$ indices have the property, so
+integrating over its law proves the mean identity. Consequently
+\[
+ \E(e^R\mid X)\le e^{(e-1)h},\qquad \norm Rp\le C(h+p).
+\]
+The latter inequality follows by bounding the tail above $(e-1)h$
+by $e^{-t}$ and integrating. This omission costs at most $R/n$
+uniformly over all radii.
+
+It remains to control the discrepancy between the training queries
+and ghost queries, both excluding their own training label. We represent
+each $(X_i,Y_i)$ by a pair of independent locations $(v_{i,0},v_{i,1})$,
+and choose independent fair signs $\varepsilon_i$. If $\varepsilon_i=1$
+take label 0 as training; if $\varepsilon_i=-1$ take label 1 as training.
+This construction has the required joint law. For either query $v=v_{i,a}$
+let $N_v(r)$ be the set of labels from pairs $j\ne i$ within distance
+$r$ of $v$, and let $Q_v(r)$ indicate that fewer than $h$ of those labels
+were chosen for training. Up to an overall sign (irrelevant to the
+absolute discrepancy), the remaining unnormalized difference is
+\[
+ H(r)=\sum_{i=1}^n\varepsilon_i
+               \bigl(Q_{v_{i,0}}(r)-Q_{v_{i,1}}(r)\bigr).
+\]
+We bound its maximal moment conditional on all paired locations.
+
+\section{Rank bands and a conditional maximal inequality}
+For $j\ge0$ let $M_j=8h\,2^j$. For each query, label its radii by the
+rank band containing $\#N_v(r)$: band 0 is $[0,M_0]$, band $j\ge1$
+is $(M_{j-1},M_j]$. Let $H_j$ denote the sum defining $H$ with each query
+term restricted to its own band $j$. Thus $H=\sum_jH_j$; only finitely
+many bands are nonempty.
+
+Fix a band, writing $M=M_j$. For each query $v_{i,a}$ make a deterministic
+list of the nearest $\min(M,2n-2)$ labels of pairs other than $i$,
+breaking ties by index. Every label at a radius in the band belongs
+to this list. Let $d_v$ be the number of distinct pairs in the list,
+which satisfies $d_v\le M$. Independently place each pair in $A$ with
+probability $a=1/(M+1)$, and in $B$ otherwise. Retain a query term if
+its own pair lies in $A$, every list pair lies in $B$, and an independent
+auxiliary coin of probability $(1-a)^{M-d_v}$ succeeds. Conditional
+on the locations, each query is retained with the exact probability
+\[
+ q=a(1-a)^M,\qquad c/(M+1)\le q\le 1/(M+1).
+\]
+The partition and coins are independent of all signs. Denote by $H_j^P$
+the retained sum. The pointwise identity $H_j=q^{-1}\E_P H_j^P$,
+with $\E_P$ averaging partitions and coins at fixed signs and
+locations, implies by Jensen
+\begin{equation}\label{jensen}
+ \norm{\sup_r|H_j(r)|}p\le q^{-1}
+                          \norm{\sup_r|H_j^P(r)|}p.
+\end{equation}
+
+Condition on the locations, partition, coins and all signs in $B$.
+For a retained query the intersection of its band with $\{r:Q_v(r)=1\}$
+is a fixed interval, possibly empty, because the total number and the
+training count are nondecreasing in $r$. The full list is in $B$,
+so this interval depends only on the conditioning variables. Let $L$
+be the number of nonempty retained intervals (among both query types).
+For each type $a=0,1$ there is at most one interval per own pair in $A$.
+The interval sum is therefore the difference of two signed prefix
+sums, ordered by the left and right endpoints. Infinite right endpoints
+may be omitted from the second sum. Ties at endpoints only restrict
+the prefixes considered, and arbitrary endpoint inclusion conventions
+give the same bound (here the intervals are half-open).
+
+Under the conditioning, the signs of pairs in $A$ remain independent
+and fair. For each prefix sum of $m$ such signs, Doob's maximal
+inequality and $\E e^{t\varepsilon}\le e^{t^2/2}$ give the bound
+$Cp^{1/2}m^{1/2}$ in $L^p$ for its maximum absolute partial sum.
+Adding the four prefix maxima, and using $\sqrt{L_0}+\sqrt{L_1}\le
+\sqrt{2L}$ for the two query types, yields
+\begin{equation}\label{prefix}
+ \norm{\sup_r|H_j^P(r)|}p\le C\sqrt p\,\norm{\sqrt L}p .
+\end{equation}
+No independence between the two query types is needed.
+
+\section{Decay in the higher rank bands}
+Since $L\le2|A|$ and $|A|$ is binomial with mean $na$, the argument used
+for $R$ gives
+\begin{equation}\label{maxN}
+ \norm Lp\le C(n/(M+1)+p).
+\end{equation}
+For $j\ge1$ a nonempty retained interval implies that fewer than $h$
+training labels were selected among the first $M_{j-1}$ labels
+of its query. If the list is too short to contain this prefix then the
+band is empty. This prefix contains at least $\lceil M_{j-1}/2\rceil$
+distinct pairs. A pair represented twice contributes exactly one
+training label, a pair represented once contributes an independent
+fair Bernoulli variable. Thus the training count stochastically
+dominates a binomial variable with these many trials and probability
+$1/2$. Its mean is at least $M_{j-1}/4\ge2h$,
+and a multiplicative Chernoff inequality bounds the probability of
+fewer than $h$ successes by $\exp(-M_{j-1}/32)$.
+This event depends only on signs, and the retention event only on the
+partition and coin. Summing the query probabilities,
+\begin{equation}\label{smallN}
+ \E L\le 2nq\exp(-M_{j-1}/32)\le
+ C\frac n{M+1}e^{-cM}.
+\end{equation}
+Independence between different survival events is not assumed.
+
+For $p>2$, interpolation between $L^1$ and $L^p$ gives
+\[
+ \norm L{p/2}\le(\E L)^{1/(p-1)}
+                  \norm Lp^{1-1/(p-1)}.
+\]
+For $p=2$ use $\E L$ directly. From \eqref{maxN}--\eqref{smallN}
+we obtain in either case
+\[
+ \norm{\sqrt L}p\le
+ C\sqrt{n/(M+1)+p}\,e^{-cM/p}\qquad(j\ge1).
+\]
+All bounds are uniform in the fixed locations, so they also hold
+unconditionally. Combining with \eqref{jensen}--\eqref{prefix},
+\begin{equation}\label{band}
+ \norm{\sup_r|H_j(r)|}p
+ \le C\bigl(\sqrt{npM_j}+pM_j\bigr)e^{-cM_j/p}
+ \quad(j\ge1).
+\end{equation}
+For the initial band the same argument without \eqref{smallN}
+gives $C(\sqrt{nph}+ph)$.
+
+For any fixed $b>0$,
+$\sum_{j\ge1}M_j^b e^{-cM_j/p}\le C_b p^b$:
+below $p$ sum the geometric progression, and above $p$ group
+the dyadically increasing ratios $M_j/p$. Applying this for $b=1/2,1$
+in \eqref{band}, and adding the first band, proves
+\[
+ \norm{\sup_r|H(r)|}p\le C(\sqrt{np(h+p)}+p(h+p)).
+\]
+
+\section{Conclusion}
+Divide the last bound by $n$, include the omission and \eqref{ghost},
+and write $x=p(h+p)/n$. This gives
+\[
+ \norm{D_{n,h}}p\le C(\sqrt x+x).
+\]
+If $x\le1$ the right hand side is at most $2C\sqrt x$; otherwise use
+the deterministic bound $D_{n,h}\le1$. This proves Theorem~\ref{main}.
+Markov's inequality at real moment order $p=u\ge2$ proves the
+tail in Corollary~\ref{tail} after enlarging $C$. For $h=1$ and $u\ge2$,
+$\sqrt{u}+u\le2u$, so the tail is bounded by $Ce^{-c\sqrt n t}$
+at threshold $t$. Integration yields the exponential moment.
+The $L^2$ result is immediate from the theorem. \qed
+
+\begin{remark}
+The argument uses only measurable nested threshold relations, with
+right continuity ensuring a measurable supremum, and not the triangle
+inequality. Atoms, tied distances and repeated observations are
+included throughout. There is no simultaneous maximization over $h$
+in Theorem~\ref{main}.
+\end{remark}
+
+\section*{Disclosure}
+AI systems materially assisted the development, proof checking,
+literature search and preparation of this manuscript. The result has
+received internal mathematical review but has not been externally
+peer reviewed or formally machine verified.
+
+\begin{thebibliography}{9}
+\bibitem{CDH} S.~Chatterjee, P.~Diaconis and S.~Holmes,
+\emph{Estimating the size of a set using cascading exclusion},
+arXiv:2508.05901v4, 27 April 2026,
+\href{https://arxiv.org/abs/2508.05901v4}{arXiv}.
+\bibitem{DKW} A.~Dvoretzky, J.~Kiefer and J.~Wolfowitz,
+Asymptotic minimax character of the sample distribution function
+and of the classical multinomial estimator,
+\emph{Ann. Math. Statist.} \textbf{27} (1956), 642--669.
+\bibitem{Massart} P.~Massart, The tight constant in the
+Dvoretzky--Kiefer--Wolfowitz inequality,
+\emph{Ann. Probab.} \textbf{18} (1990), 1269--1283.
+\bibitem{Maurer} A.~Maurer,
+\emph{Concentration of the missing mass in metric spaces},
+arXiv:2206.02012v4, 22 November 2022,
+\href{https://arxiv.org/abs/2206.02012v4}{arXiv}.
+\end{thebibliography}
+\end{document}

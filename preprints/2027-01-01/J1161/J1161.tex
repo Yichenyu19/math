@@ -1,0 +1,146 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\usepackage[hmargin=28mm,vmargin=27mm]{geometry}
+\newtheorem{theorem}{Theorem}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\one}{\mathbf 1}
+\title[A sharp geometric-time Metropolis bound]{A parameter-sharp relaxation bound for the geometric-time Metropolis chain}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\begin{document}
+\begin{abstract}
+For simple random walk on any finite connected simple $d$-regular
+graph, let the Metropolis target be the distribution at an independent
+geometric time of parameter $p$. We prove the decreasing relaxation
+upper bound $(d+1-p)/(1-\sqrt{1-p})^2$, sharp up to universal
+multipliers on sufficiently high-girth graphs. This addresses the
+third item of Aldous's 2009 question. Negative answers to his first
+two items and the endpoint $p\uparrow1$ were already reported by
+Ferudun in October 2026 and are not new claims here.
+\end{abstract}
+\maketitle
+\section{Statement}
+Fix a root $o$ in a finite connected simple $d$-regular graph
+with at least two vertices. Denote simple random walk by $P$.
+For $p\in(0,1)$ put $q=1-p$ and $\mu_p=p\sum_{n\geq0}q^n\delta_oP^n$.
+The Metropolis chain $M_p$ with proposal $P$ accepts a move from
+$x$ to $y$ with probability $\min(1,\mu_p(y)/\mu_p(x))$.
+Its ordinary (nonabsolute) relaxation time is
+$\tau(p)=1/(1-\lambda_2(M_p))$. Aldous \cite{Aldous} asks whether
+it decreases in $p$, whether a universal comparison with the
+unmodified chain holds, and for a decreasing parameter-dependent
+bound in terms of graph parameters. Ferudun \cite{Ferudun}
+already gives negative answers to the first two and more results
+on their endpoints, explicitly leaving the third unanswered.
+
+\begin{theorem}
+For all these graphs and $p\in(0,1)$,
+\[
+ \tau(p)\leq\frac{d+1-p}{(1-\sqrt{1-p})^2}.
+\]
+There is a universal $c>0$ such that if $d\geq3$, $p\leq1/100$
+and the girth is at least $64/p$, then $\tau(p)\geq cd/p^2$.
+For $p\geq1/100$, $\tau(p)\geq dp$ without any girth assumption.
+Thus the dependence on $d,p$ of the upper bound is sharp up to
+absolute multipliers on the stated graph families.
+\end{theorem}
+\begin{proof}
+The positive target satisfies the resolvent equation
+$\mu_p(y)=p\one_{y=o}+q\sum_x\mu_p(x)P(x,y)$.
+In particular, for neighbors, $\mu_p(y)\geq q\mu_p(x)/d$,
+and conversely. The Dirichlet form is
+\[
+ \mathcal E_M(f)=\sum_{\{x,y\}\in E}
+       \frac{\min(\mu_p(x),\mu_p(y))}{d}(f(x)-f(y))^2.
+\]
+For a real test subtract $f(o)$ so that $f(o)=0$ and
+$\operatorname{Var}_{\mu_p}f\leq\mu_p(f^2)$.
+Along a proposal trajectory $(X_n)$ from $o$, put
+$a_n=(\E f(X_n)^2)^{1/2}$ and
+$b_j=(\E(f(X_j)-f(X_{j-1}))^2)^{1/2}$.
+Minkowski gives $a_n\leq\sum_{j\leq n}b_j$. Multiplication by
+$q^{n/2}$ converts this to convolution with the summable
+one-sided sequence $(q^{k/2})_{k\geq0}$.
+Young's inequality and the geometric resolvent yield
+\[
+ \mu_p(f^2)\leq
+ \frac{p\sum_{j\geq1}q^jb_j^2}{(1-\sqrt q)^2}
+ =\frac{q}{(1-\sqrt q)^2}
+    \sum_{x,y}\mu_p(x)P(x,y)(f(x)-f(y))^2.
+\]
+For each undirected edge,
+$\mu_p(x)+\mu_p(y)\leq(1+d/q)\min(\mu_p(x),\mu_p(y))$.
+Thus the last bound is at most
+$(d+q)(1-\sqrt q)^{-2}\mathcal E_M(f)$, proving the claimed
+relaxation estimate, decreasing in $p$.
+
+For the lower bound let $g$ be girth, $R=\lfloor g/4\rfloor$,
+and take $f(x)=\min(\operatorname{dist}(o,x),R)$.
+Each vertex at distance $1\leq r\leq R$ has a unique neighbor
+at distance $r-1$, since two shortest paths would give a cycle
+of length at most $2R<g$. All edges contributing to the form
+are such parent edges, so $\mathcal E_M(f)\leq1/d$ by charging
+the corresponding vertex's mass.
+
+For $n\leq R$ the proposal radial distance has the law of the
+distance on the rooted $d$-regular tree: all neighbors explored
+before reaching layer $R$ meet its tree structure, since any
+extra edge would give a cycle of length at most $2R+1<g$.
+It dominates a sum of $n$ independent signs of mean $(d-2)/d
+\geq1/3$, by the coupling that replaces a negative step
+by a positive one at zero. For integer $n$ between $12/p$ and
+$13/p$, Chebyshev's inequality gives a uniform positive probability
+of distance at least $2/p$: the sign mean is at least $4/p$
+and variance at most $13/p$. These times are below $R$ under
+the girth assumption. For the independent geometric time $N$,
+the probabilities of $N\leq1/p$ and of $12/p\leq N\leq13/p$
+are bounded below by absolute constants for $p\leq1/100$
+(use $\Pp(N\geq k)=q^k$, with rounded integer endpoints).
+Hence $f(X_N)\leq1/p$ with fixed positive probability and
+$f(X_N)\geq2/p$ with another fixed positive probability.
+The independent-copy variance identity yields
+$\operatorname{Var}_{\mu_p}f\geq c/p^2$. Combined with the
+Dirichlet estimate this gives $\tau(p)\geq cd/p^2$.
+
+For $p\geq1/100$ use instead $f=\one_{x\ne o}$.
+Its variance is $\mu_p(o)(1-\mu_p(o))$ and its energy at most
+$(1-\mu_p(o))/d$, hence $\tau(p)\geq d\mu_p(o)\geq dp$.
+Since $(1-\sqrt{1-p})$ is comparable to $p$ uniformly on $(0,1)$,
+these estimates prove the stated sharpness.
+\end{proof}
+\begin{remark}
+There are finite Cayley graphs of every even degree at least four
+and arbitrarily large girth, by residual finiteness of free groups.
+For fixed degree six, the nonbipartite Lubotzky--Phillips--Sarnak
+Ramanujan Cayley families \cite{LPS} have arbitrarily large girth,
+so the sharp small-$p$ scale is witnessed even on genuine expanders.
+Ferudun's earlier work already gives diverging relaxation ratios
+for bounded-degree expanders. We claim here the sharp explicit
+uniform upper estimate and its matching degree--parameter scale,
+rather than priority for those counterexamples or an exact
+intermediate spectral gap.
+\end{remark}
+\section*{AI assistance}
+Generative AI contributed substantially to the discounted-path
+Hardy estimate, high-girth test-function calculation and their
+proof audit. AI assisted with source checking, including the
+earlier partial answer, and manuscript preparation. The author
+directs the research and is responsible for its review.
+No external peer review or formal verification is claimed.
+\begin{thebibliography}{9}
+\bibitem{Aldous} D. Aldous, \emph{Metropolis on Cayley graphs},
+open problem page, March 2009,
+\href{https://www.stat.berkeley.edu/~aldous/Research/OP/cayley.html}{author's problem page}.
+\bibitem{Ferudun} A. Ferudun, \emph{On Aldous's question about the Metropolis
+chain on Cayley graphs: non-monotonicity of the relaxation time},
+unrefereed preprint, 9 October 2026,
+\href{https://doi.org/10.5281/zenodo.23264844}{doi:10.5281/zenodo.23264844}.
+\bibitem{LPS} A. Lubotzky, R. Phillips and P. Sarnak,
+\emph{Ramanujan graphs}, Combinatorica \textbf{8} (1988), 261--277.
+\end{thebibliography}
+\end{document}

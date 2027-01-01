@@ -1,0 +1,111 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Id}{Id}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\newcommand{\aideclaration}{\section*{AI involvement} Generative AI contributed substantially to the development, checking, and drafting of the proof. This manuscript reports an internal mathematical review, not external peer review or formal verification.}
+
+\title[Six planar ends]{A complete minimal projective plane with six embedded planar ends}
+\subjclass[2020]{53A10,53C42}
+\emergencystretch=2em
+\begin{document}
+\begin{abstract}
+We construct a complete unbranched minimal immersion of a projective plane with six punctures into \(\R^3\), each of its six ends individually embedded and planar. This answers the even-end existence question of Hirsch, Kusner and M\"ader-Baumdicker. The recently reported numerical examples in Kusner's atlas are acknowledged. The proof gives an exact rational determinant sign certificate, exclusion of common spinor zeros, and a global rational Weierstrass primitive.
+\end{abstract}
+\maketitle
+\section{Statement}
+Hirsch, Kusner and M\"ader-Baumdicker \cite[Section 2 after Corollary 2.6]{HKM} ask whether a complete minimal projective plane can have an even number of embedded planar ends. Their Proposition 2.9 excludes two. The public Atlas \cite{Atlas} reports numerical candidates with six, eight, ten and twelve ends from December 17, 2026, explicitly pending and lacking error bounds. We furnish an exact proof in the six-ended three-rotation symmetry class, not first numerical evidence.
+\begin{theorem}
+There exists a complete unbranched minimal immersion of \(\mathbb{RP}^2\) minus six points into \(\R^3\) with every end embedded and planar, and finite total curvature.
+\end{theorem}
+This also yields existence in higher Euclidean ambient dimensions by inclusion. We do not claim global embeddedness or existence for every even number of ends.
+
+\section{Rational determinant}
+Take \(v=1/20\), \(u\in[a,b]=[804/1000,8041/10000]\), and put
+\[
+t_0=u,\quad t_1=v,\quad t_2=-1/u,\quad t_3=-1/v .
+\]
+The twelve punctures of the sphere are the cube roots of all \(t_j\). They are nonzero and distinct; \(Jz=-1/\bar z\) pairs the first with the third triple and second with the fourth. Define the real matrix and cofactors
+\[
+M_{ij}=\begin{cases}-1/t_i&i=j,\\3/(t_i-t_j)&i\ne j,\end{cases}\qquad
+B_j=(-1)^j\det M_{\{1,2,3\},\{0,1,2,3\}\setminus\{j\}}.
+\]
+Thus \(MB=(\det M)e_0\). Let
+\[
+\begin{gathered}
+Q(t)=\prod_{j=0}^3(t-t_j),\quad f(z)=\sum_j\frac{B_j}{z^3-t_j}=-\frac{P(z^3)}{Q(z^3)},\\
+P(t)=-\sum_jB_j\prod_{k\ne j}(t-t_k).
+\end{gathered}
+\]
+At \(p^3=t_i\), the finite Laurent part of the \(i\)-th summand is \(-B_i/(3p^3)\), and all other summands contribute \(\sum_{j\ne i}B_j/(t_i-t_j)\). These finite parts vanish precisely when \(MB=0\); the pole coefficient is \(B_i/(3p^2)\).
+
+Here are exact rational enclosures (terminating decimals mean the corresponding rationals):
+\[
+\begin{gathered}
+0.0002755<\det M(a)<0.0002756,\\
+-0.0001810<\det M(b)<-0.0001809 .
+\end{gathered}
+\]
+Over the entire bracket, interval arithmetic gives
+\begin{align*}
+-1.04<B_0<-1.02,\quad &0.09<B_1<0.10,\\
+-0.67<B_2<-0.64,\quad &-4.81<B_3<-4.75 .
+\end{align*}
+Writing \(P(t)=A_3t^3+A_2t^2+A_1t+A_0\), it also gives
+\[
+1.2<A_0<1.5,\quad 7.4<A_1<8.1,\quad 34<A_2<35,\quad 6.3<A_3<6.5.
+\]
+These certificates can be checked simply by forming the four intervals \(t_j\), then matrix intervals using exact endpoint addition, multiplication and reciprocal (no denominator crosses zero); evaluate the determinant by signed permutation products, cofactors by the three-by-three version, and coefficients by multiplying the three linear factors in each summand. Evaluate the two endpoints separately with degenerate intervals. An independent standard-library rational replay of these operations gives the narrower cofactor bounds \((-1.029,-1.028),(.0928,.0931),(-.656,-.654),(-4.786,-4.782)\) and coefficient bounds \((1.343,1.347),(7.715,7.735),(34.300,34.315),(6.373,6.376)\), using only rational endpoint containment. This finite calculation specifies the certificate without relying on numerical root finding.
+
+Continuity of the matrix entries now supplies a root \(u_*\) of \(\det M\) inside the bracket; take all functions at this value. Every \(B_j\ne0\), so all poles are genuine with zero finite part. Also \(A_2A_1>A_3A_0>0\) and all coefficients are positive. The cubic \(P\) has all roots in the open left half-plane: a nonnegative real root is impossible; for \(x+iy\) with \(x\ge0,y\ne0\) its imaginary equation gives \(y^2=3x^2+2A_2x/A_3+A_1/A_3\). Substituting in the real equation gives
+\[
+-8A_3x^3-8A_2x^2-2(A_1+A_2^2/A_3)x+A_0-A_2A_1/A_3<0,
+\]
+a contradiction.
+
+\section{Spinors and immersion}
+Set \(g(z)=z^{-1}\overline{f(-1/\bar z)}=z^{-1}f(-1/z)\). Away from zero and infinity, a common zero would make both \(t=z^3\) and \(-1/t\) roots of \(P\), impossible by the left-half-plane property. At zero, \(f(0)\ne0\) and \(g(z)=O(z^2)\) since \(f(z)=O(z^{-3})\) near infinity. In the chart \(w=1/z\), the spinors \(w^{-1}f(1/w),w^{-1}g(1/w)\) extend, the second tending to \(f(0)\ne0\). There is no common zero there.
+
+The meromorphic null one-form
+\[
+\Psi=i(f^2-g^2,\ i(f^2+g^2),\ 2fg)\,dz
+\]
+is holomorphic and nonzero off the punctures, including infinity by the preceding chart. At \(p\) paired with \(q=-1/\bar p\), if \(f(\zeta)=c/(\zeta-q)+O(\zeta-q)\), then \(\overline{Jz}-\bar q=(z-p)/(pz)\) gives
+\[
+g(z)=p\bar c/(z-p)+O(z-p).
+\]
+Thus both spinors have zero finite part, and their quadratic form gives a nonzero double-pole coefficient and zero residue in each component of \(\Psi\). Partial fractions provide a global rational primitive \(F\), with no periods. The identities \(z^{-1}\bar f(Jz)=g(z)\), \(z^{-1}\bar g(Jz)=-f(z)\), \(d\overline{Jz}=z^{-2}dz\) imply \(J^*\bar\Psi=\Psi\) by substitution. Hence \(X=\Re F\) satisfies \(X\circ J=X+c\) for a constant real vector, and applying the involution twice gives \(c=0\). The nonzero null derivative gives a conformal harmonic, thus minimal, immersion that descends to the projective quotient with six puncture pairs. The general spinor representation is classical \cite{KS}; here all residues and immersion conditions have been checked directly.
+
+\section{Embedded planar ends}
+At each puncture use \(w=(z-p)^{-1}\). The primitive has the form
+\[
+X(w)=\Re(Vw)+X_0+\Re H(1/w)
+\]
+with \(V\) a nonzero complex null vector, \(H\) holomorphic near zero and \(H(0)=0\). Real and imaginary parts of \(V\) are perpendicular nonzero vectors of equal length; the leading real linear map is a scaled isometry to a plane. For \(|w_i|>R\), bounded derivative of \(H\) on the reciprocal disk gives
+\[
+|\Re H(1/w_1)-\Re H(1/w_2)|\le C |w_1-w_2|/R^2.
+\]
+The projection to the leading affine plane is therefore globally injective and locally invertible on the exterior for large \(R\), with norm tending to infinity. Its image contains the exterior of a sufficiently large disk: after a slightly larger circular cut, any finite boundary of the image lies in the compact image of the cut, by properness. The exterior is connected and the image there nonempty, open and closed. Thus the end is a multiplicity-one embedded graph asymptotic to this plane. The paired puncture coordinates descend diffeomorphically to the quotient end, which remains embedded near infinity. The differential derivative bound gives a positive Euclidean metric comparison there, proving completeness together with compactness of the remaining core. The meromorphic projective spinor pair gives the Gauss map extending across the poles after clearing the common singular factor, so total curvature is finite. This completes the construction.
+\aideclaration
+\begin{thebibliography}{9}
+\bibitem{HKM} J. Hirsch, R. Kusner and E. M\"ader-Baumdicker, \emph{Geometry of complete minimal surfaces at infinity and the Willmore index of their inversions}, Calc. Var. Partial Differential Equations \textbf{63} (2024), article 190, doi:10.1007/s00526-024-02792-8; \href{https://arxiv.org/abs/2110.14367}{arXiv:2110.14367v5}.
+\bibitem{KS} R. Kusner and N. Schmitt, \emph{The spinor representation of surfaces in space}, \href{https://arxiv.org/abs/dg-ga/9610005}{arXiv:dg-ga/9610005}.
+\bibitem{Atlas} Atlas, \emph{Minimal projective planes with planar ends}, numerical candidates dated December 17, 2026. \url{https://wkusner.github.io/atlas/planar-ends/projective-planes/}.
+\end{thebibliography}
+\end{document}
