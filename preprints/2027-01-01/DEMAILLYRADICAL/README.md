@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [DEMAILLYRADICAL.pdf](DEMAILLYRADICAL.pdf) · [DEMAILLYRADICAL.tex](DEMAILLYRADICAL.tex)
 
-**Zenodo DOI pending verification.** This is the public GitHub preprint.
+[Zenodo DOI 10.5281/zenodo.25858904](https://doi.org/10.5281/zenodo.25858904)
 
 The generalized numerical Demailly inequality is proved for nonzero proper homogeneous radical ideals over perfect fields and over arbitrary fields with geometrically reduced quotient, using the big height even for non-equidimensional ideals. Earlier height-two and point results are credited, and the stronger ordinary-power containment is not claimed. Research preprint; internally reviewed, not externally peer reviewed or Lean verified.
 

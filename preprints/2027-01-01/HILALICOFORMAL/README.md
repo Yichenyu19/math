@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [HILALICOFORMAL.pdf](HILALICOFORMAL.pdf) · [HILALICOFORMAL.tex](HILALICOFORMAL.tex)
 
-**Zenodo DOI pending verification.** This is the public GitHub preprint.
+[Zenodo DOI 10.5281/zenodo.25858910](https://doi.org/10.5281/zenodo.25858910)
 
 A signed Euler polynomial establishes the Hilali inequality for simply connected elliptic minimal Sullivan algebras with purely quadratic differential, including mixed even and odd generators. The proof explicitly credits the earlier announced coformal claim and related partial results; no unrestricted Hilali conjecture result. Research preprint; internally reviewed, not externally peer reviewed or Lean verified.
 
