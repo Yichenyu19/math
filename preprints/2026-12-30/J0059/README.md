@@ -16,6 +16,6 @@ A solution to De Giorgi's Cartesian-area conjecture in arbitrary dimension and c
 
 [Manuscript](v2/J0059-v2.pdf) · [LaTeX source](v2/J0059-v2.tex)
 
-**Version 2 Zenodo DOI pending verification.** Version 1 and its DOI remain available above.
+[Version 2 Zenodo DOI 10.5281/zenodo.25859506](https://doi.org/10.5281/zenodo.25859506). Version 1 and its DOI remain available above.
 
 Version 2 of the December 30 all-dimensional, all-codimensional Cartesian-area attainment preprint. Proves the full vector-valued De Giorgi 1992 small-data C1 attainment conjecture on balls with radius-independent threshold. Adds quantitative gradient stability, regularity and same-gradient behavior of literal L1 sequential-relaxation minimizers, and the sharp one-dimensional vector threshold. Earlier scalar and one-dimensional results are credited. Research preprint; internally reviewed, not externally peer reviewed or Lean verified.
