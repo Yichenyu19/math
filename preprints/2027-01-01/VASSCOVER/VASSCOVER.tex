@@ -1,0 +1,150 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\GL}{GL}
+\newcommand{\N}{\mathbf N}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\Q}{\mathbf Q}
+\newcommand{\cl}{\overline}
+\title[Algebraic closure of VASS coverability traces]{Uniform finite-state approximation of VASS coverability traces for algebraic matrix closure}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 68Q45; Secondary 20M30, 14Q20}
+\keywords{Vector addition system with states, coverability, matrix semigroup, Zariski closure, pumping}
+\begin{document}
+\begin{abstract}
+We construct a finite regular overapproximation of the coverability language of an arbitrary-dimensional vector addition system with states (VASS) that preserves its matrix-image Zariski closure for every matrix morphism of a specified size over any field. It applies also to singular weights and is independent of the matrix entries. The key is to keep a finite chronological loop-erased history until sufficiently many coordinatewise monotone configurations with a common control state are present. A rank Ramsey argument selects a contiguous stable matrix factor between two of their occurrences, and nested pumping followed by algebraic erasure yields exact closure equality. For rational and algebraic weights this proves computability of the closure, extending the one-counter Cover Closure result to arbitrary counter dimension.
+\end{abstract}
+\maketitle
+\section{Problem and result}
+A vector addition system with states (VASS) has a finite control set \(Q\), a finite transition alphabet \(T\), and a dimension \(d\). Each transition \(t\) has source and target control states and counter displacement \(a(t)\in\Z^d\). A configuration is \((q,c)\) with \(c\in\N^d\), where \(\N\) includes zero. A transition out of \(q\) is enabled exactly if \(c+a(t)\in\N^d\). We fix an initial configuration and a finite family of accepting pairs \((q,b)\), \(b\in\N^d\), whose acceptance condition is reaching \(q\) with counters coordinatewise at least \(b\). Let \(L\subseteq T^*\) be the language of accepting traces. This includes acceptance by control alone (\(b=0\)).
+
+The problem of computing the closure of the images of coverability and reachability traces under a matrix monoid morphism was solved for one-counter systems by Ait El Manssour, Naraghi, Shirmohammadi and Worrell \cite{Ait}. Their Section 1.4 proposes the extension to higher-dimensional VASS. Here we prove the full coverability branch for ordinary additive VASS, in all counter and matrix dimensions, with arbitrary singular matrices allowed. Our automaton overapproximates the language; it need not preserve word membership or the reachability set.
+
+\begin{theorem}\label{th:main}
+From a VASS as above and a positive integer \(n\), one can effectively construct a finite automaton with language \(R_n\supseteq L\) such that for every field \(K\) and every monoid morphism \(\varphi:T^*\to M_n(K)\),
+\[
+      \cl{\varphi(R_n)}^{\,\rm Zar}
+      =\cl{\varphi(L)}^{\,\rm Zar}.
+\]
+The closures may be taken over an algebraic closure of \(K\). The construction of \(R_n\) uses neither \(K\) nor the matrix entries.
+\end{theorem}
+\begin{corollary}\label{cor:comp}
+For rational or algebraic matrix weights, the vanishing ideal of the image of the coverability language is effectively computable. Thus the higher-dimensional Cover Closure problem in \cite[Section 1.4]{Ait} is decidable.
+\end{corollary}
+Unlike coverability, exact reachability requires equality of final counter values, and it is not a consequence of this theorem. We make no claim for VASS with zero tests or reset transitions.
+
+\section{Two matrix lemmas}
+Call a square matrix \(M\) stable when \(\rank M=\rank M^2\), allowing rank zero. Equivalently \(\im M\cap\ker M=0\).
+\begin{lemma}[Anchored erasure]\label{lem:erase}
+For a stable \(M\), there is an idempotent \(E\) satisfying \(ME=EM=M\) that belongs to the Zariski closure of \(\{M^j:j\ge N\}\) for every \(N\ge1\). In particular, if a closed matrix set \(Z\) contains \(AM^{j+1}C\) for all sufficiently large \(j\), then \(AMC\in Z\).
+\end{lemma}
+\begin{proof}
+Use \(K^n=\im M\oplus\ker M\) to write \(M=\operatorname{diag}(B,0)\), \(B\) invertible on \(\im M\). The descending chain of closures of positive tails of \(B^j\) in \(\GL_r\) stabilizes by Noetherianity. Translation by \(B\) sends each closure to the next, so the stabilized closure is invariant under both \(B\) and \(B^{-1}\), and contains the identity. In the rank-zero case this is interpreted in the trivial rank-zero corner. The map \(B'\mapsto\operatorname{diag}(B',0)\) therefore puts the local identity \(E\) in every tail closure. Continuity of \(X\mapsto AMXC\) gives the last assertion.
+\end{proof}
+The local-group property for stable matrices is also used in \cite[Lemma 9]{Ait}. The anchor \(M\) cannot simply be removed if \(M\) is singular, since the ambient identity need not lie in its power closure.
+
+\begin{lemma}[Uniform stable interval]\label{lem:ramsey}
+For each \(n\) there exists a computable integer \(B(n)\ge2\) with the following property: given \(B(n)\) ordered distinct cuts of any word with \(n\times n\) weights, at least one nonempty contiguous interval between two of those cuts has stable matrix product.
+\end{lemma}
+\begin{proof}
+Let \(m=2^n+1\), and choose \(B(n)\) as a finite Ramsey bound for \(m+1\) vertices and \(n+1\) colors. Color each pair of cuts by the rank of its intervening product, and select a monochromatic ordered subsequence of \(m+1\) cuts. Let \(M_1,\ldots,M_m\) be the products of its successive blocks. Every contiguous product of these blocks has rank \(r\), the common color. When \(r=0\) or \(r=n\) every block is stable, so assume \(0<r<n\). For \(i\le j\), the product \(M_i\cdots M_j\) has image \(\im M_i\) and kernel \(\ker M_j\), by inclusion and equality of rank.
+
+Take \(v_i\ne0\) spanning \(\bigwedge^r\im M_i\) in \(\bigwedge^r K^n\), and define a functional \(\ell_j\) on that space by taking exterior product with a nonzero generator of \(\bigwedge^{n-r}\ker M_j\) (choose an identification \(\bigwedge^n K^n\simeq K\)). If no interval product is stable, then \(\ell_j(v_i)=0\) for \(i\le j\), by the nontrivial intersection of these subspaces. But \(\rank(M_jM_{j+1})=r\) implies \(\im M_{j+1}\cap\ker M_j=0\). Thus \(\ell_j(v_{j+1})\ne0\), and \(v_{j+1}\) is outside the span of \(v_1,\ldots,v_j\). This contradicts \(m>\binom nr=\dim\bigwedge^r K^n\).
+\end{proof}
+This argument uses the stable-rank idea of \cite{Ait}, but only its effective finite combinatorial bound, not any entrywise information about the morphism. No actual stability test will occur in the finite automaton.
+
+\section{An effective finite history system}
+A mask \(I\subseteq\{1,\ldots,d\}\) specifies the coordinates still tracked exactly. In a phase of the computation with this mask, a projected configuration is \((q,v)\) with \(v\in\N^I\). A transition is abstractly enabled when it has the specified source control and \(v+a(t)|_I\ge0\); it updates the projected configuration in the obvious way. Forgotten coordinates are not checked. The history \(H\) of the current phase is a simple path of distinct projected configurations, starting at the phase seed and ending at the current projected configuration. The initial mask has all coordinates and its history consists of the initial configuration.
+
+On reading an enabled transition, if the new configuration occurs in the history, truncate the list to its previous occurrence. Otherwise append it. This is ordinary chronological loop erasure on projected configurations. Its crucial interpretation is that each retained entry occurs at a cut of the actual input prefix in the current phase, and these occurrences can be chosen in strictly increasing order. On appending use the new endpoint; on truncating retain the earlier occurrence of the repeated configuration. Retained entries need not be adjacent cuts, and the intervening actual subwords, including erased loops, are used below.
+
+Let \(B=B(n)\). A witness consists of \(B\) entries of the updated history in chronological order, all with the same control, and such that on every coordinate still tracked their values are either all equal or strictly increasing. At least one coordinate must increase. If a witness exists choose one according to a fixed computable order, let \(S\subseteq I\) be its nonempty set of increasing coordinates, forget precisely those coordinates, and start a new phase with \(I\setminus S\) and the projected current configuration as its singleton history. This is a change of finite-control data after the just-read transition, not a new input symbol. There are at most \(d\) such promotions.
+
+A state \((I,H)\) accepts when its last projected configuration \((q,v)\) dominates \(b|_I\) for at least one prescribed accepting pair \((q,b)\).
+
+\begin{lemma}\label{lem:finite}
+Only finitely many states \((I,H)\) are reachable, and the automaton can be constructed effectively.
+\end{lemma}
+\begin{proof}
+Fix a phase seed and its mask. Witness-free simple paths starting there form a prefix-closed finitely branching tree. If it were infinite, K\"onig's lemma would provide an infinite simple path with no witness. Some control occurs infinitely often. On each of the finitely many tracked coordinates extract from these occurrences an infinite subsequence whose values are either constant or strictly increasing: if a value occurs infinitely often take those occurrences; otherwise each finite range occurs only finitely often and one can extract an increasing subsequence. Do so successively for all coordinates, maintaining the properties already obtained. The selected configurations have the same control and are distinct, so some coordinate strictly increases; the first \(B\) would form a witness, contradiction. When \(I=\varnothing\) a simple path is already bounded by the number of controls.
+
+Thus each fixed phase has finitely many possible witness-free histories, and finitely many possible successor seeds obtained after one transition. Loop erasure within that phase only returns to a witness-free history of the same tree. Induct on the remaining number of tracked coordinates to obtain finiteness across all successive phases. All operations use finite integer vectors and bounded witness selection on an explicitly stored finite list, so breadth-first exploration of reachable states terminates and computes the automaton.
+\end{proof}
+Let \(R_n\) be its language. A concrete legal trace remains abstractly enabled: by induction its actual values agree with the projected values on the tracked coordinates; erasure only changes histories, and a promotion only forgets coordinates. Concrete acceptance implies the defined abstract acceptance. Hence \(L\subseteq R_n\).
+
+\section{Pumping an abstractly accepted trace}
+Fix \(w\in R_n\), its accepting run in the history automaton, and an arbitrary evaluation \(\varphi\). Suppose the promotions are \(j=1,\ldots,k\); let \(S_j\) be the corresponding forgotten sets and \(I_j=I_{j-1}\setminus S_j\). They are pairwise disjoint. In the \(j\)-th phase, take the \(B\) witness entries and their actual chronological cut occurrences. By Lemma~\ref{lem:ramsey}, two of these cuts select a nonempty contiguous word \(u_j\) whose matrix product \(M_j=\varphi(u_j)\) is stable. The controls at these cuts agree, so \(u_j\) is a control loop. For its displacement \(\Delta_j\) the witness property gives
+\begin{equation}\label{eq:delta}
+ \Delta_{j,i}>0\quad(i\in S_j),\qquad
+ \Delta_{j,i}=0\quad(i\in I_j).
+\end{equation}
+The counter displacement on already forgotten coordinates can be arbitrary. On the old tracked coordinates \(I_{j-1}\), every prefix of \(u_j\) is feasible from its actual projected starting values, because the entire intervening subword lies in the same phase. From its endpoint these starting values have not decreased, so any number of repetitions there remain feasible on \(I_{j-1}\). Although the selected interval can end before the promotion, increased values on \(S_j\) cannot invalidate later checks.
+
+The chosen intervals lie in distinct phases and are disjoint. Thus write \(w=v_0u_1v_1\cdots u_kv_k\), where the intervening words \(v_j\) may be empty, and define
+\[
+ w(t_1,\ldots,t_k)=v_0 u_1^{1+t_1} v_1\cdots
+                         u_k^{1+t_k}v_k,\qquad t_j\in\N.
+\]
+Every such word is control-consistent. Some may fail on previously forgotten coordinates; we claim legality for a full nested tail of the exponent tuples.
+
+\begin{lemma}\label{lem:tail}
+There are nonnegative thresholds \(T_j(t_{j+1},\ldots,t_k)\), independent of earlier exponents, such that every choice
+\[
+ t_k\ge T_k,\quad t_{k-1}\ge T_{k-1}(t_k),\quad\ldots,\quad
+ t_1\ge T_1(t_2,\ldots,t_k)
+\]
+makes \(w(t_1,\ldots,t_k)\) a concrete accepting run.
+\end{lemma}
+\begin{proof}
+Fix the accepting bound \(b\) certified by the abstract run. An unpromoted coordinate is checked on all original letters, and each inserted pump has displacement zero there by \eqref{eq:delta} and feasible prefixes. Its final value stays unchanged and dominates \(b_i\).
+
+For a coordinate \(i\in S_j\), all earlier pumps have zero net displacement in \(i\) and feasible prefixes, because this coordinate was then still tracked. Consequently its starting value at the original \(u_j\) is exactly the old projected value, and repetitions of \(u_j\) are feasible and add \(t_j\Delta_{j,i}\) with \(\Delta_{j,i}>0\). For fixed later exponents, the remainder of the word is finite and its negative prefix displacements, as well as the final lower bound \(b_i\), require only a finite value at the end of the \(j\)-th pump. Increasing \(t_j\) supplies that value. Choose \(T_j\) large enough for all \(i\in S_j\). It depends on later exponents only, because all earlier pumps have net displacement zero in these coordinates. Choose these thresholds backwards through the phases. They guarantee feasibility in every coordinate along the entire original and inserted subword sequence, and final domination of \(b\), as asserted.
+\end{proof}
+
+\section{Algebraic erasure}
+Let \(Z=\cl{\varphi(L)}^{\rm Zar}\). Put \(A_j=\varphi(v_j)\) and \(M_j=\varphi(u_j)\). By Lemma~\ref{lem:tail},
+\[
+ A_0M_1^{1+t_1}A_1\cdots M_k^{1+t_k}A_k\in Z
+\]
+for all tuples in the nested domain. Fix admissible \(t_2,\ldots,t_k\); varying \(t_1\) over its full allowed tail and applying Lemma~\ref{lem:erase} shows
+\[
+ A_0M_1 A_1M_2^{1+t_2}\cdots M_k^{1+t_k}A_k\in Z.
+\]
+This statement holds for every admissible later tuple. Repeat with \(t_2,\ldots,t_k\) successively. Each step retains the original stable factor, so erasure uses its local identity, not an ambient identity. The nested order ensures that the next varied exponent still ranges over its complete tail with the later exponents fixed. We obtain \(\varphi(w)=A_0M_1 A_1\cdots M_k A_k\in Z\). When there are no promotions, the input itself was concrete and the conclusion is immediate. Thus \(R_n\) has the required closure equality, proving Theorem~\ref{th:main}.
+
+This is the reason for retaining a sufficiently long monotone witness rather than accelerating immediately at the first comparable configuration: a singular matrix loop may be nilpotent and then its unanchored identity cannot be inserted algebraically. Stable-interval selection finds a pump whose original appearance is anchored in the input, and the order of erasing additional copies is matched to the quantifier order of the resource inequalities.
+
+\section{Computability and compact group consequences}
+For rational matrices, the regular language closure algorithm described in \cite[Section 1.1 and after Proposition 10]{Ait}, based on Hrushovski--Ouaknine--Pouly--Worrell \cite{HOPW}, computes the vanishing ideal of \(\varphi(R_n)\). This applies to singular matrices. For algebraic weights in a number field \(E\), represent \(E\) by its rational regular representation, giving an injective rational matrix representation of \(M_n(E)\). Each original entry, at its specified embedding, is recovered by a fixed linear map with algebraic coefficients (read multiplication on the vector representing \(1\)). Applying that map to the rational representation closure and taking its Zariski closure by elimination gives the desired ideal: continuity and density ensure exact equality with the closure of the projected original set. This proves Corollary~\ref{cor:comp}. No complexity estimate is implied.
+
+Labels from another alphabet, including empty labels, are covered by composition of morphisms; finite-state trace constraints are included by taking a control product before constructing the history automaton.
+
+There is also a group version of the proof. If the morphism takes values in a compact Hausdorff group, one may use witnesses of size two instead of \(B(n)\). Every positive cyclic tail has the identity in its closure: for each identity neighborhood choose a smaller neighborhood whose difference set is contained in it, and use a finite translate cover of the compact group. Two sufficiently spaced positive powers lie in one cover set; their difference power, with arbitrarily large exponent, is in the prescribed neighborhood. Every selected control loop can thus be erased by continuity after nested pumping. Consequently the compact topological closure of the image is also preserved by an effective regular approximation.
+
+\begin{corollary}
+For arbitrary-dimensional VASS coverability languages and measure-once quantum finite automata with algebraic matrix entries, nonemptiness above a strict real-algebraic cutpoint is decidable.
+\end{corollary}
+\begin{proof}
+Use the size-two regular approximation for the unitary (or realified orthogonal) matrix group. Its image Euclidean closure is computable as a compact semialgebraic set, by regular-expression recursion: finite unions and products commute with compact closure; at a star the closed submonoid of a compact matrix group is a closed subgroup. Such a subgroup is real algebraic relative to the ambient orthogonal or unitary group. Indeed a point outside a closed subgroup is separated from it by a continuous invariant function on the compact group; approximate it uniformly by polynomials in real coordinates, then average over the subgroup to obtain an invariant polynomial that separates the two cosets. The polynomial degree is preserved under averaging because the group action on ambient coordinates is linear. Thus at a star compute the Zariski closure directly of the regular subexpression with that star, by the preceding regular-language algorithm \cite{Ait,HOPW}, and intersect with the compact ambient group. This gives exactly the subgroup, without treating an arbitrary semialgebraic set as constructible over the complex numbers. Realification and algebraic coefficients are handled by the real and complex elimination in the preceding construction.
+
+The acceptance probability is a continuous polynomial function of a unitary matrix in real coordinates. Existence of a value strictly exceeding the cutpoint on a dense set is equivalent to its existence on the compact closure. The resulting real algebraic existential formula is decidable. No assertion about a weak comparison at equality follows from density alone.
+\end{proof}
+
+\section*{Scope and AI disclosure}
+The contribution is the effective finite history rule and stable interval proof giving the uniform regular coverability approximation for arbitrary dimensions and arbitrary matrix ranks. The one-counter closure result and stable-matrix algebraic group mechanism are credited to \cite{Ait}; effective regular matrix closure is credited to \cite{HOPW}. The theorem does not solve general context-free matrix closure or exact final-counter equality for arbitrary singular weights. It does not apply to zero tests after a promotion or to reset VASS. Significant AI assistance was used in developing and auditing the proof and writing this manuscript. It is not externally refereed, Lean-formalized, or claimed to have exhaustive historical priority.
+
+\begin{thebibliography}{9}
+\bibitem{Ait} R. Ait El Manssour, M. Naraghi, M. Shirmohammadi, J. Worrell, Algebraic closure of matrix sets recognized by 1-VASS, SODA 2026, 5211--5240, \href{https://arxiv.org/abs/2507.09373v1}{arXiv:2507.09373v1}, Sections 1.4 and 5.
+\bibitem{HOPW} E. Hrushovski, J. Ouaknine, A. Pouly, J. Worrell, Polynomial invariants for affine programs, LICS 2018, \href{https://arxiv.org/abs/1802.01810}{arXiv:1802.01810}; expanded as On strongest algebraic program invariants, J. ACM \textbf{70} (2023).
+\end{thebibliography}
+\end{document}
+

@@ -2,7 +2,9 @@
 
 Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuzhou, China).
 
-**Version 2 (2027-01-01; Zenodo version DOI pending verification)**: [RIEMANN1855-v2.pdf](v2/RIEMANN1855-v2.pdf) · [RIEMANN1855-v2.tex](v2/RIEMANN1855-v2.tex)
+**Version 2 (2027-01-01; Zenodo version DOI 10.5281/zenodo.25858779)**: [RIEMANN1855-v2.pdf](v2/RIEMANN1855-v2.pdf) · [RIEMANN1855-v2.tex](v2/RIEMANN1855-v2.tex)
+
+[Version 2 Zenodo record](https://doi.org/10.5281/zenodo.25858779)
 
 **Version 1 retained**: [v1 PDF](RIEMANN1855.pdf) · [v1 TeX](RIEMANN1855.tex) · [Zenodo DOI 10.5281/zenodo.25825955](https://doi.org/10.5281/zenodo.25825955)
 

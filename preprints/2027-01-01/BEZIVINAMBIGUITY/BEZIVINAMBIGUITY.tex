@@ -1,0 +1,202 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype,xcolor}
+\usepackage[colorlinks=true,linkcolor=blue!55!black,citecolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\row}{row}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\End}{End}
+\newcommand{\Bz}{B\'ezivin}
+\newcommand{\Pol}{P\'olya}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Q}{\mathbf Q}
+\title[Finite ambiguity in all characteristics]{B\'ezivin rational series and finite ambiguity in all characteristics}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 68Q45; Secondary 20M30, 11D61}
+\keywords{Finite ambiguity, rational series, matrix semigroup, unit equations, factorization forest}
+\begin{document}
+\begin{abstract}
+A rational series over a field is recognized by a finitely ambiguous weighted automaton exactly when its values are bounded sums of elements of a fixed finitely generated multiplicative group. We prove this without requiring the transition matrices to be invertible and in arbitrary characteristic. The proof extracts stable-rank local groups and reconstructs the full representation using a bounded-height factorization forest. In positive characteristic a digit-contraction argument gives polynomial cardinality growth from the bounded-sum property; the converse holds with a power-splitting condition on the nonzero eigenvalues. We also obtain a decision procedure over effectively presented finitely generated fields.
+\end{abstract}
+\maketitle
+
+\section{Statements}
+Let \(X\) be a finite alphabet and \(K\) a field. A rational series is a map \(f:X^*\to K\) of the form \(f(w)=u\mu(w)v\) for a finite-dimensional matrix monoid representation \(\mu\). A weighted automaton is finitely ambiguous when its number of accepting paths using nonzero weights is bounded independently of the input word, whether or not the path weights cancel. A series is finitely ambigualisable if it has such a realization. For a finitely generated \(\Gamma\le K^\times\), write \(\Gamma_0=\Gamma\cup\{0\}\). A set is \Bz{} if contained in \(B\Gamma_0\) for some positive integer \(B\), where \(B\Gamma_0\) denotes the set of sums of \(B\) terms. Width one is the \Pol{} property.
+
+\begin{theorem}\label{th:main}
+A rational series over any field \(K\) is finitely ambigualisable if and only if its value set is \Bz.
+\end{theorem}
+This answers the finite-ambiguity aspect of the singular representation question in Puch--Smertnig \cite[Section 11]{PS}. They establish the characterization for invertible representations. The width-one theorem for arbitrary transition matrices is already due to Bell--Smertnig \cite[Theorem 1.2]{BS}. In contrast, our method must preserve a \emph{constant}, rather than polynomial, path bound while multiplying many singular matrices. Le's recent work \cite{Le} on polynomial ambiguity concerns the distinct eigenvalue conjectures; polynomial ambiguity, even of degree one, does not in general imply finite ambiguity.
+
+\begin{theorem}\label{th:positive}
+Let \(K\) have characteristic \(p>0\) and \(S=\mu(X^*)\subseteq M_d(K)\). All its matrix coefficient series are finitely ambigualisable if and only if:
+\begin{enumerate}
+\item the number of distinct products of length at most \(n\) is polynomially bounded in \(n\);
+\item every nonzero eigenvalue of every element of \(S\) has a positive power in \(K\).
+\end{enumerate}
+Under condition (1) alone they are finitely ambigualisable over one finite algebraic extension of \(K\).
+\end{theorem}
+Condition (2) is a field-descent requirement, not a constraint on ranks.
+
+\begin{theorem}\label{th:algorithm}
+Over an explicitly presented, effective finitely generated field \(K\), finite ambigualisability of rational weighted automata is decidable.
+\end{theorem}
+This last result uses the linear hull computation of Bell--Smertnig \cite{Hull}; no ordinary Zariski closure algorithm in positive characteristic is required.
+
+\section{Local groups and simple factors}
+Fixed finite sums and pointwise products of finitely ambiguous series remain finitely ambiguous by disjoint union and product automata, as do fixed scalar multiples and regular restrictions. Fixed prefixes and suffixes can be absorbed in initial and final weights: trim a finitely ambiguous automaton first, so every two states can independently be connected to initial and final states and every fixed state-to-state input has uniformly bounded path count. Changing initial and final weights therefore preserves finite ambiguity. A similar closure under fixed finite sums and products holds for \Bz{} sets, with enlarged group and width.
+
+In a minimal realization of \(f\), choose words \(a_i,b_j\) so that the rows \(u\mu(a_i)\) and columns \(\mu(b_j)v\) form respective bases. Every entry of \(\mu(w)\) is a fixed linear combination of values \(f(a_iwb_j)\). Consequently either property of \(f\) implies the corresponding property for all entries of the minimal representation. Conversely entries suffice to recover the series. Under a fixed basis change or passage to an invariant subquotient, matrix entries are fixed linear combinations of original entries, so the \Bz{} property is preserved.
+
+Call \(A\in S\) stable if \(\rank A=\rank A^2>0\). Put \(W=\im A\), so that \(K^d=W\oplus\ker A\). In a fixed basis of \(W\), consider
+\[
+ \begin{gathered}
+ T_A(w)=(A\mu(w)A)|_W,\\
+ J_A=\{T_A(w):\rank(A\mu(w)A)=\rank A\}\subseteq\GL(W),\\
+ G_A=\langle J_A\rangle_{\rm grp}.
+ \end{gathered}
+\]
+The set \(J_A\) is a nonempty semigroup: it contains \(A^2|_W\) and concatenating sandwiches inserts \(A^2\in S\). It is the restriction of a subsemigroup of the maximal matrix subgroup with image \(W\) and kernel \(\ker A\), because the rank-preserving sandwiches have precisely this image and kernel.
+
+\begin{theorem}[Local reconstruction criterion]\label{th:local}
+All coefficient series of \(\mu\) are finitely ambigualisable if and only if the following condition holds: for every stable \(A\) in \(\mu\) and in the simple factors of a fixed composition series, the corresponding \(G_A\) is finitely generated and has a finite-index simultaneously diagonalizable subgroup over \(K\).
+\end{theorem}
+
+We first prove sufficiency. For any corner satisfying the condition, pass to a normal finite-index subgroup \(D\) of \(G_A\) diagonal in some fixed basis. This subgroup is finitely generated; the group consists of finitely many translates \(C_i D\). In that basis every nonzero entry lies in a fixed finitely generated group, generated by the nonzero entries of the \(C_i\) and all diagonal coordinates of a finite generating set of \(D\). Consequently \(J_A\) has \Pol{} entries in this basis.
+
+We record the converse generation observation for later use. If \(G_A\) is virtually diagonal and the entries of \(J_A\) are \Pol{} in a diagonalizing basis, then \(G_A\) is finitely generated. Indeed \(J_A\cap D\) generates a subgroup of a finite Cartesian power of a finitely generated abelian multiplicative group. The image of \(J_A\) in the finite quotient \(G_A/D\) is the entire quotient. Choose a sandwich \(b_i\) in the inverse coset of each coset \(i\); thus for every \(a\in J_A\) in coset \(i\), \(ab_i\in J_A\cap D\). The group is generated by the subgroup just constructed and the finite collection of \(b_i\).
+
+Suppose now that the representation is simple. Choose \(B\in S\) of minimum positive rank \(r\). There exists \(C\in S\) with \(BCB\ne0\), since the span of the orbit of any nonzero vector in \(\im B\) is the entire space. Minimality makes \(\rank BCB=r\), with \(\ker BCB=\ker B\). Therefore \(A=BC\) has rank \(r\) and \(\ker A^2=\ker A\), so is stable. Each \(A\mu(w)A\) is either zero or rank \(r\). In the local basis above, its compressed entries are rational \Pol{} series; thus they are unambiguous by \cite{BS}. Transforming back by fixed linear maps establishes finite ambiguity for all ambient sandwich entries.
+
+The rows of \(A\mu(a)\), over all words \(a\), span the full dual space by simplicity of the dual, and the columns of \(\mu(b)A\) span the full primal space by simplicity. Pairing \(\mu(w)\) between fixed bases chosen from these rows and columns gives entries of \(A\mu(awb)A\). These are finitely ambiguous by fixed prefixes and suffixes. A basis change completes the simple-factor case, without any assumption of absolute irreducibility.
+
+\section{A finite control monoid}
+For each simple factor, take a direct sum of trimmed finitely ambiguous automata recognizing all its entry series. Take the direct sum \(\nu:X^*\to M_q(K)\) of the transition representations for all such automata. Every simple factor, possibly after using the dual row convention, is an invariant subquotient of this auxiliary representation. To see this explicitly, fix a nonzero row \(u\) in a simple factor, and recognize all coordinates of \(u\mu(w)\) by a direct sum of the chosen automata (fixed linear combinations suffice). If \(r_0\) denotes their combined initial row, then
+\[
+ \operatorname{span}\{r_0\nu(w)\}\longrightarrow
+ \operatorname{span}\{u\mu(w)\},\qquad r_0\nu(w)\longmapsto u\mu(w)
+\]
+is well-defined because the coordinate observations are linear outputs on the orbit; it is equivariant and onto the simple row factor. The same triangular flag conclusions for column factors follow by duality if rows are used. Alternatively one can combine the chosen coordinate automata for the fixed row as further direct summands of \(\nu\); these remain trimmed and finitely ambiguous.
+
+The Boolean transition-support morphism \(\phi:X^*\to F\) of \(\nu\) takes values in a finite monoid of Boolean relation matrices; support here ignores cancellations. Each trimmed block has a uniform bound on paths between any two states, so the whole direct sum does as well. Fix an idempotent \(e\in F\), and let \(L_e=\phi^{-1}(e)\). If the directed graph of \(e\) had a cycle through distinct states \(i,j\), transitivity of the idempotent relation would give the four loops and cross edges on \(i,j\). For any word with image \(e\), concatenating its copies would permit at least \(2^{n-1}\) paths from \(i\) to \(i\) in its \(n\)-th power. Thus all strongly connected components are singletons. In a fixed permuted basis all \(\nu(w)\), \(w\in L_e\), are upper triangular. At each diagonal position either the Boolean entry is zero, or every such word has exactly one path from that state to itself (two such paths would again grow exponentially under powers). Therefore the diagonal entries are either identically zero or always nonzero and in one fixed finitely generated group.
+
+The invariant flag of this triangular family restricts to an invariant subspace by intersection and passes to a quotient by taking images. After repetitions are removed, its successive one-dimensional quotients have the corresponding diagonal characters. Hence each simple factor of \(\mu\) has such a flag for \(L_e\). Combining the flags along the composition series gives, for each \(e\), a fixed basis of the original representation in which all \(\mu(w)\), \(w\in L_e\), are upper triangular, with a fixed set of live diagonal positions \(R_e\) and nonzero diagonal characters in a fixed finitely generated group. No uniform triangularization over all idempotents is required.
+
+\section{Reconstruction of a long idempotent product}
+Work in the just-described basis, \(R=R_e\), \(k=|R|\). If \(k<d\), each \(\bigwedge^{k+1}\mu(w)\) for \(w\in L_e\) is strictly upper triangular. Let
+\[
+ D_e=\binom d{k+1}\quad(k<d),\qquad D_e=1\quad(k=d).
+\]
+A product of at least \(D_e\) matrices from this class has rank at most \(k\), by multiplication in the strictly upper triangular exterior power; the live principal block is upper triangular with nonzero diagonal and gives the opposite bound. Thus its rank is exactly \(k\). If \(k=0\) this proves the product vanishes, and henceforth take \(k>0\).
+
+Choose \(v\in L_e\) nonempty whenever this class occurs in an internal forest node, and let \(E=\mu(v)^{D_e}\), which is stable of rank \(k\). For a word \(w=w_1\cdots w_m\) with \(w_i\in L_e\cap X^+\) and \(m\ge2D_e\), put
+\[
+ A=\mu(w_1\cdots w_{D_e}),\quad
+ B=\mu(w_{m-D_e+1}\cdots w_m),\quad
+ M=\mu(w).
+\]
+These have rank \(k\); since \(M=ACB\) for a middle product \(C\), its column and row spaces are respectively those of \(A,B\). The \(R\)-columns of \(A\) and \(R\)-rows of \(B\) are bases of these spaces, by invertibility of the live principal blocks. Thus \(M=A_{\bullet R}UB_{R\bullet}\) for a unique \(k\times k\) matrix \(U\). Multiplying by \(E\) on both sides and extracting the live principal block yields the reconstruction
+\begin{equation}\label{eq:sand}
+ M=A_{\bullet R}(EA)_{RR}^{-1}(EME)_{RR}
+      (BE)_{RR}^{-1}B_{R\bullet}.
+\end{equation}
+The inverses exist because the principal blocks of the triangular products \(EA,BE\) have live nonzero diagonal.
+
+We next exhibit the primitive finitely ambiguous subword evaluations in \eqref{eq:sand}. Let \(L=(L_e\cap X^+)^{D_e}(L_e\cap X^+)^*\). This is regular; on \(L\), \(E\mu(w)E\) has rank \(k\). The masked series \(1_L(w)T_E(w)\) has rational \Pol{} entries in the local diagonalizing basis by the local condition. Thus its entries are unambiguous, and those of \(1_L(w)E\mu(w)E\) are finitely ambiguous by a fixed linear reconstruction. This regular mask is explicitly supplied by the product language; no blanket assertion about regularity of rank strata is needed. The determinants \(\det(E\mu(a))_{RR}\) and \(\det(\mu(a)E)_{RR}\), restricted to \(a\in L_e\), are rational \Pol{} series with nonzero values there, because they are products of the live diagonal characters. Their pointwise reciprocals on this language, zero elsewhere, are unambiguous: take an unambiguous automaton and invert every nonzero path weight on initial states, edges and final states. Each supported word has one path. The adjugate formula now expresses \eqref{eq:sand} by a bounded number of additions and multiplications of entries of the first and last \(D_e\) child products, reciprocal determinant series on those prefix/suffix subwords, and the masked middle sandwich on the entire word.
+
+\section{Bounded-depth evaluation}
+Simon's theorem \cite{Simon} gives a height bound \(H\) for factorization forests over the finite monoid \(F\). Leaves are successive letters; internal nodes are either binary or have at least three children with equal idempotent \(\phi\)-values. At binary nodes multiply child matrices, and at a many-child node of arity below \(2D_e\) multiply all children. Otherwise use \eqref{eq:sand} or the zero rule for \(k=0\). Crucially only a bounded number of child subcalls are required at a large-arity node. The bounded height therefore gives a bounded-size arithmetic expression in subword evaluations, independently of the length of the word.
+
+Here are details ensuring that such an evaluation does not itself introduce unbounded ambiguity. Encode forest brackets and node types/monoid labels as finite metadata on letters. At most \(H\) nodes begin or end at any position. Validity is a regular language of these annotated words: a bounded stack checks nesting and nonempty children, their values and ordered products, and counts children up to a fixed threshold (the distinction between binary, short and long idempotent nodes). Lexicographically select one encoding per word. The selected language is still regular: the existence of a smaller valid encoding on the same projected letters is read by a synchronized automaton on pairs, followed by projection, and this regular set is subtracted from the valid set. Forest existence gives a unique selected encoding of each nonempty word.
+
+At each inspected node the recursive evaluation inspects only a bounded set of specified children: for large idempotent nodes these are its first and last \(D_e\) children. Thus there are uniformly boundedly many inspected nodes and primitive intervals, on a finite choice of expression skeletons. Mark the endpoints of the evaluated subwords, inspected nodes and summand choices by finite additional per-letter metadata. A finite-state automaton validates these marks using the same bounded stack and bounded child counters. In particular a guessed start of the last \(D_e\) children is validated by counting exactly \(D_e\) children before closing the node. It is unique for that node. For each fixed selected forest and fixed expression choice, the markers are uniquely placed by the evaluation rules; expansion of the bounded-size arithmetic expression has a bounded number of expression choices. Coincident interval endpoints can carry multiple marks, still a bounded number.
+
+For each skeleton and summand, run its bounded list of finitely ambiguous primitive automata in parallel over their marked intervals, with their appropriate initial and final weights at the boundaries. The regular validators contribute no ambiguity when deterministic. The product run weight implements the product in that summand, and finite disjoint union implements addition. Project away all metadata. Since the chosen forest is unique and the count of marker/expression choices is uniformly bounded, each word has a uniformly bounded number of accepting paths in the resulting automaton (even if overlapping paths after projection are merged). The weights sum to the exact matrix entry by the recursion. The empty word is handled separately by a fixed scalar. This proves sufficiency in Theorem~\ref{th:local} over any field.
+
+\section{An arithmetic bound in positive characteristic}
+\begin{lemma}\label{lem:digit}
+Let \(K\) be finitely generated of characteristic \(p>0\), \(\Gamma\leq K^\times\) finitely generated, and fix a bound \(B\). For a value \(x\) of a fixed matrix coefficient of products of finitely many matrices of word length at most \(n\), if \(x\in B\Gamma_0\), then \(x\) has such a sum representation with each exponent vector in any fixed generating list of \(\Gamma\) (with inverses adjoined) of size \(O(n+1)\).
+\end{lemma}
+\begin{proof}
+Write \(F=\F_q(t_1,\ldots,t_s)\) so that \(K/F\) is finite separable. There is an \(F\)-basis \(e_j\) of \(K\); the elements \(e_j^p\) are also a basis, since separability gives linear disjointness of \(K^p/F^p\) and \(F/F^p\). The monomials \(t^\alpha\) for \(0\le\alpha_i<p\) are a \(p\)-basis of \(K\), with unique Cartier decomposition
+\[
+ z=\sum_\alpha t^\alpha\Lambda_\alpha(z)^p,\qquad
+ \Lambda_\alpha(cz^p)=\Lambda_\alpha(c)z.
+\]
+Choose a fixed nonzero common denominator polynomial \(D\) over \(\F_q\) clearing all structure and basis-change constants, the generators and matrices in question, and multiplication by every digit monomial \(d=\prod_j\gamma_j^{a_j}\), \(0\le a_j<p\), for a fixed list \(\gamma_j\) including inverses. Use coordinates \(z=\sum_j e_j P_j/D^m\). Fixed-coefficient matrix multiplication gives such a representation of \(x\) with denominator exponent and maximum numerator degree both \(O(n+1)\). Indeed each further letter costs only a bounded increase in both, and common-denominator addition across the finitely many terms retains that bound.
+
+For any Cartier map applied to \(dz\), conversion to the \(e_j^p\) basis costs a bounded increase in the two measures. Write each rational coordinate as
+\[
+ \frac{P}{D^m}
+ =\frac{P D^{p\lceil m/p\rceil-m}}{(D^{\lceil m/p\rceil})^p}
+\]
+and split the numerator monomials by residue exponents modulo \(p\), taking coefficient roots in the finite field. The resulting numerator degrees and denominator exponent of \(\Lambda_\alpha(dz)\), or of \(\Lambda_\alpha(z)\), satisfy
+\[
+ m'\le m/p+C,\qquad
+ \max\deg P'_j\le (\max\deg P_j)/p+C
+\]
+for one constant \(C\) independent of \(z\) and the digits. This also covers the constant-field case, where the initial possible values are already finite.
+
+Write \(x=\sum_{i=1}^b g_i\), \(b\le B\), \(g_i=\prod_j\gamma_j^{n_{ij}}\), \(n_{ij}\ge0\), omitting zero terms. Read parallel base-\(p\) digits of these exponents from least significant to most significant in the equation \(\sum_i c_i g_i+c_0=0\), initially \(c_i=1,c_0=-x\). Substituting \(g_i=d_i(g'_i)^p\) gives the equivalent simultaneous equations
+\[
+ \sum_i\Lambda_\alpha(c_i d_i)g'_i+\Lambda_\alpha(c_0)=0
+ \quad\text{for every }\alpha.
+\]
+The state is the finite set of coefficient tuples of all simultaneous equations, duplicate tuples removed; the transformation is deterministic given the next digit vector. Acceptance means these equations hold with all remaining exponents zero. After \(h=\lceil\log_p(n+1)\rceil+C_1\) digit steps every coefficient has a representation with bounded denominator exponent and numerator degree, by the contraction estimate. Increase the bounds to make this finite set of possible coefficients invariant thereafter. Finiteness uses the finite constant field. Hence after \(h\) steps the coefficient-equation states belong to a fixed finite set independent of \(n,x\). An accepting continuation can be shortened to one of length at most the size of this finite state set by deleting loops. (If the original representation ends earlier, it is already short.) Each transition expresses an exact equivalence, so the resulting exponent vector is again a valid representation of \(x\), now with exponents \(\le p^{h+O(1)}=O(n+1)\). The zero value with no summands is immediate.
+\end{proof}
+In particular a finitely generated matrix semigroup with \Bz{} entries over a field of positive characteristic has polynomial cardinality growth: restrict to the finitely generated field of matrix entries and group generators. Each entry of a product of length \(\le n\) has only polynomially many possibilities by Lemma~\ref{lem:digit}, so the same holds for a fixed number of entries.
+
+\section{Necessity of the local group condition}
+Suppose the entries of \(S\) are \Bz{}. Subquotients preserve this condition. For the proof of Theorem~\ref{th:main}, we may first work over the finitely generated subfield containing matrix entries, all constants needed to express the input series, and the group generators. If necessary minimize over that subfield and use the \Bz{} hypothesis on entries already obtained from \(f\) by the fixed basis argument. Extending a finitely ambiguous realization back to the original field is immediate. For Theorem~\ref{th:local}, when \(K\) itself is not finitely generated, the following argument can be applied individually to a fixed stable corner: include the chosen bases of the representation/subquotient and corner, and the group generators, in a finitely generated subfield. The obtained group properties then persist after scalar extension to \(K\).
+
+In positive characteristic use the polynomial growth result and Okni\'nski's theorem \cite{Ok}: the intersection with the maximal subgroup associated to any stable \(A\) generates a finitely generated nilpotent-by-finite group of fractions. It contains \(G_A\), which is therefore finitely generated (subgroups of finitely generated virtually polycyclic groups are finitely generated). A finite list of elements of \(J_A\) already generates \(G_A\) as a group: collect the finitely many constituents of a finite group-generating list. The invertible semigroup generated by these sandwiches is \Bz{} in its compression basis, as it lies in \(J_A\). Puch--Smertnig \cite[Corollary 3.2]{PS} imply virtual simultaneous diagonalizability over the original field of its entries.
+
+For characteristic zero \(J_A\) need not be finitely generated. Let \(\Gamma\) contain the summands of its entries. For each eigenvalue \(\lambda\ne0\) of \(T\in J_A\), its powers \(\lambda^n\) are fixed linear combinations over a finite extension of entries of \(T^n\), by evaluating on an eigenvector. Lemma 5.3 of \cite{PS}, applied in that extension, gives \(\lambda^a\in\Gamma\) for some \(a>0\). All conjugates of \(\lambda\) therefore differ by roots of unity of degree at most \(r^2\) over the finitely generated field \(K\), \(r=\dim W\). Only finitely many roots of unity have degree at most \(r^2\) over \(K\): \(K\) is finite over a purely transcendental extension of \(\Q\), and a cyclotomic element retains its degree over a purely transcendental extension. Taking a common exponent for this finite set, separability gives a single exponent \(N\) with \(\lambda^N\in K\) for all these eigenvalues of all \(J_A\). Now \cite[Theorem 3.1 and Corollary 3.3]{PS}, which permit infinitely generated semigroups in this characteristic with uniform power-splitting, imply virtual diagonalizability over \(K\). In the normal finite-index diagonal subgroup \(D\), the coordinates of \(J_A\cap D\) are eigenvalues and lie in \(\sqrt{\Gamma}\cap K^\times\), a finitely generated multiplicative group (radical finiteness in finitely generated fields, also used in \cite[Lemma 5.4]{PS}). The coset argument from Section 2 proves finite generation of \(G_A\).
+
+In all cases the groups in Theorem~\ref{th:local} satisfy the condition. The converse from finite ambiguity to \Bz{} follows directly from the finitely many nonzero path weights and the bounded count of accepting paths. We obtain Theorems~\ref{th:main} and~\ref{th:local}.
+
+\section{The field-splitting and growth criterion}
+A finitely ambiguous realization bounds the number of group-generator factors in each path by \(n+O(1)\). Across finitely many coefficient series this gives a polynomial count of products. For a nonzero eigenvalue of any matrix product, restrict to its positive powers and apply the same argument using \cite[Lemma 5.3]{PS} over an algebraic extension, now considering infinitely many integers prime to \(p\). The eigenvalue has a positive power in \(K\).
+
+Conversely suppose polynomial cardinality growth. It persists upon scalar extension and on any invariant subquotient. Okni\'nski's theorem gives the required finite generation of all stable local groups, and they are virtually nilpotent. Finitely generated virtually nilpotent groups have bounded generation (use a polycyclic generating sequence in a finite-index subgroup and finitely many coset representatives). Puch--Smertnig \cite[Corollary 4.3]{PS} imply that they are virtually simultaneously diagonalizable over \(\overline K\). Apply local sufficiency over \(\overline K\), including its own simple factors; the finitely many automaton weights are all in one finite algebraic extension.
+
+If the nonzero eigenvalues of all original products have positive powers in \(K\), the property also holds for subquotients over \(K\) and the nonzero spectrum of every full-rank compressed sandwich. For each local group, take a finite list of elements of \(J_A\) generating it as a group, as in the previous section. Virtual diagonalizability over \(\overline K\) and finite generation imply \Bz{} entries over that field by the finite coset argument. The assumed power-splitting property holds over \(K\) for this finitely generated invertible semigroup, so \cite[Corollary 3.2(c)--(e)]{PS} gives virtual diagonalizability over \(K\) itself. Local sufficiency proves Theorem~\ref{th:positive}. Polynomial growth alone cannot be substituted for the eigenvalue condition: for example over \(\F_p(t)\), multiplication by an algebraic \(\lambda\) such that no positive power lies in \(\F_p(t)\) gives a single-letter cyclic matrix semigroup of at most linear growth; the eigenvalue necessity forbids finite ambiguity over the base in such a case. One explicit choice is a root of \(z^2-tz+1\): the conjugates are \(\lambda,\lambda^{-1}\) (the quadratic is irreducible, as \(t=\lambda+\lambda^{-1}\) has rational map of degree two), and their ratio is not a root of unity.
+
+\section{Deciding the local condition}
+Assume \(K\) is explicitly presented and effectively finitely generated; polynomial factoring and linear algebra over it are effective. If \(K\) is finite, store the matrix product in a deterministic automaton, so the claim is trivial. Assume \(K\) is infinite. For any stable \(A\) and \(T(w)=T_A(w)\), form the rational series
+\[
+ d(w)=\det T(w),\qquad M(w)=d(w)T(w).
+\]
+Their rationality follows from finite sums and pointwise products. The nonzero matrices \(M(w)\) are precisely scalar multiples of the full-rank sandwiches \(J_A\), so their linear hull (closure in the topology of finite unions of vector spaces) is the hull \(\mathcal W\) of \(J_A\). The linear hull of the vectorized \(M(w)\) is computable: take a combined rational realization of its coordinates, compute the linear hull of its reachable orbit by \cite[Theorem 3 and Appendix E]{Hull}, and apply the fixed linear output map, which maps finite unions of linear spaces to finite unions of linear spaces and commutes with linear closure.
+
+Write \(\mathcal W=\bigcup_i W_i\) as its irredundant union of maximal spaces. Each \(W_i\) contains an invertible point of \(J_A\), since otherwise \(\mathcal W\) was not its hull. The set \(\mathcal W\) is closed under multiplication: first fix \(a\in J_A\) and take linear closure in the other factor, then fix that other factor in \(\mathcal W\) and take closure in the first. Its invertible part is a group. In fact for \(a\) invertible in \(\mathcal W\), the positive powers of \(a\) lie there. Every defining polynomial of \(\mathcal W\) gives, on powers of \(a\), a linear recurrence with invertible transition (finite direct sum of tensor powers, including the constant term). Vanishing on all positive powers implies vanishing at \(a^{-1}\) and \(I\) by reversal of that recurrence.
+
+There is a unique maximal component \(W_0\) containing \(I\). Indeed the polynomial multiplication map on any two components has its image in one component, by Zariski irreducibility over an infinite field. For two components containing \(I\), the product contains both, forcing equality by maximality. It follows also that \(W_0\) is a unital subalgebra. Its invertible part \(W_0^\times\) contains the inverse of each of its invertible elements by Cayley--Hamilton. Translation by invertible \(g\in\mathcal W\) permutes the components, so every \(W_i\) is \(g_i W_0\) on choosing an invertible point \(g_i\in W_i\). Thus \(W_0^\times\) has finite index in \(\mathcal W\cap\GL(W)\).
+
+It follows that \(G_A\) is virtually simultaneously diagonalizable over \(K\) exactly when \(W_0\) is simultaneously diagonalizable over \(K\). One direction uses the finite-index subgroup obtained by intersecting with \(W_0^\times\). For the other, if a finite-index subgroup is diagonal in some basis, the group lies in finitely many left translates of the full diagonal linear space. Their union contains the hull. Its component \(W_0\) lies in one such translate containing \(I\), which is the diagonal space itself. We test this condition by computing a basis of \(W_0\), checking pairwise commutation and that each basis matrix has split square-free minimal polynomial, and then constructing a common eigenbasis.
+
+In that basis, test the scalar rational series \(d(w)\) and \(d(w)T_{ij}(w)\) for unambiguisability by \cite[Theorem 1 and Appendix E]{Hull}. If all pass, their nonzero values lie in one finitely generated group; taking ratios for \(d(w)\ne0\) shows all sandwich entries are \Pol{} in the chosen basis. The finite coset argument proves finite generation. Conversely if the local condition holds then \(G_A\cap W_0^\times\) is finitely generated and diagonal in this basis, and the finitely many cosets give \Pol{} entries and determinants. Thus all tests pass. This is a terminating exact test for one arbitrary stable corner, despite possible nonfinite generation of \(J_A\).
+
+\section{Termination of the decision procedure}
+Minimize the input automaton. Run two searches in parallel. In the first enumerate weighted automata over the effective field, keep those with finite structural ambiguity (a decidable property of the unweighted automaton), and check equivalence of rational series by linear algebra. This search halts on a YES instance. In the second enumerate invariant subquotients of the minimal representation by enumerating pairs of bases, checking inclusion and invariance under the generators. Include the input representation itself. Enumerate stable words in each of these representations and apply the above terminating local test; halt NO at a failure. If the input series has a finite-ambiguity realization, the entries of the minimal representation and all its invariant subquotients are \Bz{}, so no failure arises. If neither search halted, all stable corners of all subquotients would satisfy the condition. In particular a composition series, which exists by finite dimension even if not effectively chosen, has all simple factors satisfying it, so the local sufficiency theorem would yield a finitely ambiguous realization, contradiction. This proves Theorem~\ref{th:algorithm}.
+
+\section*{Scope and AI disclosure}
+The contribution is the removal of invertibility in the constant-ambiguity characterization, its local reconstruction criterion, and the unrestricted finite-ambiguity decision procedure. We do not claim a faithful monomial representation for every singular \Bz{} semigroup, minimal ambiguity degrees, or first proof of the distinct polynomial-ambiguity conjectures. This manuscript was developed, checked and written with substantial AI assistance, using the exact prior results attributed above. It is an ordinary mathematical proof, not a formal verification or expert-reviewed publication; absence of an identified predecessor in the checked sources is not an exhaustive priority determination.
+
+\begin{thebibliography}{9}
+\bibitem{PS} A. Puch and D. Smertnig, Factoring through monomial representations: arithmetic characterizations and ambiguity of weighted automata, \href{https://arxiv.org/abs/2410.03444v2}{arXiv:2410.03444v2} (2024).
+\bibitem{BS} J. P. Bell and D. Smertnig, Noncommutative rational P\'olya series, Selecta Math. \textbf{27} (2021), \href{https://arxiv.org/abs/1906.07271v3}{arXiv:1906.07271v3}.
+\bibitem{Hull} J. P. Bell and D. Smertnig, Computing the linear hull: Deciding Deterministic? and Unambiguous? for weighted automata over fields, LICS 2023, \href{https://arxiv.org/abs/2209.02260v2}{arXiv:2209.02260v2}.
+\bibitem{Ok} J. Okni\'nski, Linear semigroups of polynomial growth in positive characteristic, J. Pure Appl. Algebra \textbf{107} (1996), 253--261, \href{https://doi.org/10.1016/0022-4049(95)00067-4}{doi:10.1016/0022-4049(95)00067-4}.
+\bibitem{Simon} I. Simon, Factorization forests of finite height, Theoret. Comput. Sci. \textbf{72} (1990), 65--94.
+\bibitem{Le} L. V. H. Le, Polynomially ambiguous weighted automata over fields: a proof of the Mazowiecki--Puch--Smertnig eigenvalue conjectures, \href{https://hexagonmath.org/2612.06291v3}{Hexagon 2612.06291v3} (2026).
+\end{thebibliography}
+\end{document}
+

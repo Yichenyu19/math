@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [KSG0.pdf](KSG0.pdf) · [KSG0.tex](KSG0.tex)
 
-**Zenodo DOI pending verification.** This is the public GitHub preprint.
+[Zenodo DOI 10.5281/zenodo.25858874](https://doi.org/10.5281/zenodo.25858874)
 
 For fixed d at least four and every m, construct excellent factorial local hypersurface domains of dimension d with rational G0 completion kernel of dimension at least m. This addresses the normal rational variant posed by Kurano and Srinivas; Orlov's algebraic Knorrer periodicity and previous findings are credited. Research preprint; internally mathematically reviewed, not externally peer reviewed or formally verified.
 

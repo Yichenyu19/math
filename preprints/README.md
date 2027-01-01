@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**615 preprints / 615 篇预印本** · **597 Zenodo DOI links / 597 条 Zenodo DOI 链接** (2027-01-01).
+**622 preprints / 622 篇预印本** · **607 Zenodo DOI links / 607 条 Zenodo DOI 链接** (2027-01-01).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -12,6 +12,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | AMCRA-P2 | An l1 dichotomy for projective Banach lattices | [10.5281/zenodo.25778116](https://doi.org/10.5281/zenodo.25778116) | [Paper and sources](2026-12-29/AMCRA-P2/README.md) |
 | ARITHLIB | A multiplicity-weighted likely intersection bound for arithmetic tori | [10.5281/zenodo.25829901](https://doi.org/10.5281/zenodo.25829901) | [Paper and sources](2026-12-31/ARITHLIB/README.md) |
 | BEH5 | Individual Betti bounds for cyclic quotients in height five | [10.5281/zenodo.25825976](https://doi.org/10.5281/zenodo.25825976) | [Paper and sources](2026-12-31/BEH5/README.md) |
+| BEZIVINAMBIGUITY | Bézivin rational series and finite ambiguity in all characteristics | — | [Paper and sources](2027-01-01/BEZIVINAMBIGUITY/README.md) |
 | BICYCLERIGIDITY | Global near-half compactness and arithmetic rigidity for planar bicycle curves | — | [Paper and sources](2027-01-01/BICYCLERIGIDITY/README.md) |
 | BLLMAX | Positive local maxima of Rogers-Brascamp-Lieb-Luttinger functionals on convex bodies and confined stability | [10.5281/zenodo.25828938](https://doi.org/10.5281/zenodo.25828938) | [Paper and sources](2026-12-31/BLLMAX/README.md) |
 | BOYLEHANDELMAN | Primitive realizations with prescribed nonsingular structure over dense real subrings | [10.5281/zenodo.25857880](https://doi.org/10.5281/zenodo.25857880) | [Paper and sources](2027-01-01/BOYLEHANDELMAN/README.md) |
@@ -20,7 +21,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | CHRISTFOURIER | Ellipsoids are not local maximizers of Fourier indicator moments near exponent two | [10.5281/zenodo.25836923](https://doi.org/10.5281/zenodo.25836923) | [Paper and sources](2026-12-31/CHRISTFOURIER/README.md) |
 | COVARSIGN | Covariogram sign rigidity in arbitrary dimension and uniqueness under smoothness or strict convexity | [10.5281/zenodo.25831682](https://doi.org/10.5281/zenodo.25831682) | [Paper and sources](2026-12-31/COVARSIGN/README.md) |
 | CPLOG | Arithmetic in the full principal-unit logarithm on Cp | [10.5281/zenodo.25828898](https://doi.org/10.5281/zenodo.25828898) | [Paper and sources](2026-12-31/CPLOG/README.md) |
-| CUBICCOVER | Normal cubic covers with prescribed trace kernel and homological tests for local rings | — | [Paper and sources](2027-01-01/CUBICCOVER/README.md) |
+| CUBICCOVER | Normal cubic covers with prescribed trace kernel and homological tests for local rings | [10.5281/zenodo.25858835](https://doi.org/10.5281/zenodo.25858835) | [Paper and sources](2027-01-01/CUBICCOVER/README.md) |
 | DEMAILLYRADICAL | The generalized Demailly inequality for geometrically reduced homogeneous ideals | — | [Paper and sources](2027-01-01/DEMAILLYRADICAL/README.md) |
 | FALCONERNORM | The Falconer bound for curved and stratified convex norms | [10.5281/zenodo.25831777](https://doi.org/10.5281/zenodo.25831777) | [Paper and sources](2026-12-31/FALCONERNORM/README.md) |
 | FHKL | A quadratic counterexample to the sharp total L1 influence bound on the discrete cube | [10.5281/zenodo.25828894](https://doi.org/10.5281/zenodo.25828894) | [Paper and sources](2026-12-31/FHKL/README.md) |
@@ -28,11 +29,13 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | FP-Q5.5 | Failure of affine log-concavity for the first nonzero Neumann eigenvalue | [10.5281/zenodo.25739729](https://doi.org/10.5281/zenodo.25739729) | [Paper and sources](2026-12-29/FP-Q5.5/README.md) |
 | GAMMAEULER | An o-minimality-arithmetic dichotomy for complex Gamma, Dirichlet series, and L-functions | [10.5281/zenodo.25831963](https://doi.org/10.5281/zenodo.25831963) | [Paper and sources](2026-12-31/GAMMAEULER/README.md) |
 | GAUSS1801 | A sharp five-exponent window for Gauss's transformation of indefinite binary quadratic forms | [10.5281/zenodo.25826663](https://doi.org/10.5281/zenodo.25826663) | [Paper and sources](2026-12-31/GAUSS1801/README.md) |
+| GHGTDETECT | Uniform finite-power tests for the generalized Hodge and Tate conjectures | — | [Paper and sources](2027-01-01/GHGTDETECT/README.md) |
 | GOELQ75 | Genus-independent existential quantifier bounds for prime-field polynomials on curves | [10.5281/zenodo.25832459](https://doi.org/10.5281/zenodo.25832459) | [Paper and sources](2026-12-31/GOELQ75/README.md) |
 | GTKATO | Harmonic charts and weighted Ricci lower bounds for metrics with absolute Kato curvature measures | [10.5281/zenodo.25857891](https://doi.org/10.5281/zenodo.25857891) | [Paper and sources](2027-01-01/GTKATO/README.md) |
 | HEATSTAB | Sharp fixed-time stability for Brownian heat content and mass concentration | [10.5281/zenodo.25828942](https://doi.org/10.5281/zenodo.25828942) | [Paper and sources](2026-12-31/HEATSTAB/README.md) |
 | HILALICOFORMAL | A signed Euler polynomial and the Hilali inequality for coformal elliptic spaces | — | [Paper and sources](2027-01-01/HILALICOFORMAL/README.md) |
 | HUNEKEPRIME | Prime ideals realizing prescribed symbolic containments, with applications to Huneke's question and uniform resurgence | [10.5281/zenodo.25829883](https://doi.org/10.5281/zenodo.25829883) | [Paper and sources](2026-12-31/HUNEKEPRIME/README.md) |
+| HYPERGRAPHSPECTRUM | Minimum-cut faces of the ordinary tensor spectral profile and subrank of heterogeneous hypergraph sums | — | [Paper and sources](2027-01-01/HYPERGRAPHSPECTRUM/README.md) |
 | J0001 | Invariant pure states of amenable Bernoulli quantum shifts: sparse sentinels, local purification, and a prime-algebra criterion | [10.5281/zenodo.25742313](https://doi.org/10.5281/zenodo.25742313) | [Paper and sources](2026-12-29/J0001/README.md) |
 | J0002 | Nonergodic consistent flows with stationary Galton–Watson law | [10.5281/zenodo.25744711](https://doi.org/10.5281/zenodo.25744711) | [Paper and sources](2026-12-29/J0002/README.md) |
 | J0003 | Amenability of compact gauge groups in the uniform topology in covering dimension two | [10.5281/zenodo.25742323](https://doi.org/10.5281/zenodo.25742323) | [Paper and sources](2026-12-29/J0003/README.md) |
@@ -569,10 +572,10 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J2034 | Neves's singular tori and the literal Thomas–Yau volume condition | [10.5281/zenodo.25796074](https://doi.org/10.5281/zenodo.25796074) | [Paper and sources](2026-12-30/J2034/README.md) |
 | J2145 | A counterexample to Salkowski's reciprocal equal-arc chord rigidity | [10.5281/zenodo.25738089](https://doi.org/10.5281/zenodo.25738089) | [Paper and sources](2026-12-29/J2145/README.md) |
 | KLSLIFTS | Nonlinear convex lifts and the sharp KLS constants: lower bounds, nonattainment and a symmetric upper bound | [10.5281/zenodo.25832473](https://doi.org/10.5281/zenodo.25832473) | [Paper and sources](2026-12-31/KLSLIFTS/README.md) |
-| KSG0 | Arbitrarily large rational Grothendieck-group completion kernels in factorial hypersurfaces | — | [Paper and sources](2027-01-01/KSG0/README.md) |
+| KSG0 | Arbitrarily large rational Grothendieck-group completion kernels in factorial hypersurfaces | [10.5281/zenodo.25858874](https://doi.org/10.5281/zenodo.25858874) | [Paper and sources](2027-01-01/KSG0/README.md) |
 | KUGA | Interpreting number fields with a relative special-closure predicate on a mixed Shimura variety | [10.5281/zenodo.25826684](https://doi.org/10.5281/zenodo.25826684) | [Paper and sources](2026-12-31/KUGA/README.md) |
 | LPSTAB | Sharp stability for Lp Petty and centroid inequalities, finite-power Orlicz projections, and affine variational problems | [10.5281/zenodo.25826698](https://doi.org/10.5281/zenodo.25826698) | [Paper and sources](2026-12-31/LPSTAB/README.md) |
-| MATLISSIMON | Generic points of the associated-prime sets of complete modules and Matlis duals | — | [Paper and sources](2027-01-01/MATLISSIMON/README.md) |
+| MATLISSIMON | Generic points of the associated-prime sets of complete modules and Matlis duals | [10.5281/zenodo.25858830](https://doi.org/10.5281/zenodo.25858830) | [Paper and sources](2027-01-01/MATLISSIMON/README.md) |
 | MFX113 | Smooth counterexamples to Martini's question on projection and difference bodies | [10.5281/zenodo.25826009](https://doi.org/10.5281/zenodo.25826009) | [Paper and sources](2026-12-31/MFX113/README.md) |
 | MFX129 | Three closure operations for Turan densities of finite forbidden families | [10.5281/zenodo.25826016](https://doi.org/10.5281/zenodo.25826016) | [Paper and sources](2026-12-31/MFX129/README.md) |
 | MFX543 | Constant width and constant codimension-two brightness without regularity assumptions | [10.5281/zenodo.25821905](https://doi.org/10.5281/zenodo.25821905) | [Paper and sources](2026-12-31/MFX543/README.md) |
@@ -584,27 +587,29 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | MFX624 | An affine quermassintegral comparison between order one and codimension two | [10.5281/zenodo.25821914](https://doi.org/10.5281/zenodo.25821914) | [Paper and sources](2026-12-31/MFX624/README.md) |
 | MFX626 | Equality and strictness in stationary cover-time comparisons on weighted networks | [10.5281/zenodo.25826025](https://doi.org/10.5281/zenodo.25826025) | [Paper and sources](2026-12-31/MFX626/README.md) |
 | MFX834 | Sum-product estimates for algebraic numbers of bounded individual degree | [10.5281/zenodo.25825995](https://doi.org/10.5281/zenodo.25825995) | [Paper and sources](2026-12-31/MFX834/README.md) |
-| MOOREALLQ | Absolute irreducibility of generalized Moore quotients and fixed exponent sets over small finite fields | — | [Paper and sources](2027-01-01/MOOREALLQ/README.md) |
+| MOOREALLQ | Absolute irreducibility of generalized Moore quotients and fixed exponent sets over small finite fields | [10.5281/zenodo.25858851](https://doi.org/10.5281/zenodo.25858851) | [Paper and sources](2027-01-01/MOOREALLQ/README.md) |
 | MULTIVDC | A local criterion for power-saving signed van der Corput witnesses on multivariate polynomial spectra | [10.5281/zenodo.25825984](https://doi.org/10.5281/zenodo.25825984) | [Paper and sources](2026-12-31/MULTIVDC/README.md) |
 | NOETHER2 | Unramified differential forms in characteristic two and sparse Brauer-symbol criteria | [10.5281/zenodo.25826692](https://doi.org/10.5281/zenodo.25826692) | [Paper and sources](2026-12-31/NOETHER2/README.md) |
 | NPFK | Small concentric holes and the Faber-Krahn problem for the normalized p-Laplacian | [10.5281/zenodo.25826667](https://doi.org/10.5281/zenodo.25826667) | [Paper and sources](2026-12-31/NPFK/README.md) |
-| PATANKARCOHERENCE | When is the completed absolute integral closure coherent? | — | [Paper and sources](2027-01-01/PATANKARCOHERENCE/README.md) |
+| PATANKARCOHERENCE | When is the completed absolute integral closure coherent? | [10.5281/zenodo.25858847](https://doi.org/10.5281/zenodo.25858847) | [Paper and sources](2027-01-01/PATANKARCOHERENCE/README.md) |
 | PERFHK | Bounds, sharp small-dimensional minima, and flat extensions for perfectoid Hilbert-Kunz multiplicity | [10.5281/zenodo.25830973](https://doi.org/10.5281/zenodo.25830973) | [Paper and sources](2026-12-31/PERFHK/README.md) |
 | PERFHKCOEFF | The first perfectoid Hilbert-Kunz coefficient and a stability criterion in mixed characteristic | [10.5281/zenodo.25830804](https://doi.org/10.5281/zenodo.25830804) | [Paper and sources](2026-12-31/PERFHKCOEFF/README.md) |
+| PERLESNEIGHBORLY | Near-linear-dimensional neighborly embeddings of smooth manifolds | — | [Paper and sources](2027-01-01/PERLESNEIGHBORLY/README.md) |
 | PETTY2D | The exact exponent threshold for the planar direct Lp projection inequality | [10.5281/zenodo.25828910](https://doi.org/10.5281/zenodo.25828910) | [Paper and sources](2026-12-31/PETTY2D/README.md) |
-| PLANARSTOKES | A sharp planar Dirichlet–Stokes inequality without a topology assumption | — | [Paper and sources](2027-01-01/PLANARSTOKES/README.md) |
+| PLANARSTOKES | A sharp planar Dirichlet–Stokes inequality without a topology assumption | [10.5281/zenodo.25858841](https://doi.org/10.5281/zenodo.25858841) | [Paper and sources](2027-01-01/PLANARSTOKES/README.md) |
 | POLYLOG | Bounded-degree rigidity and power-saving level-set estimates for finite polylogarithms | [10.5281/zenodo.25827101](https://doi.org/10.5281/zenodo.25827101) | [Paper and sources](2026-12-31/POLYLOG/README.md) |
-| PROJECTIVERAMSEY | Sublinear colorings of finite projective spaces over every finite field | — | [Paper and sources](2027-01-01/PROJECTIVERAMSEY/README.md) |
+| POSITIVELATTICE | Exact contextual comparison and asymptotic separation for positive integral lattice tensors | — | [Paper and sources](2027-01-01/POSITIVELATTICE/README.md) |
+| PROJECTIVERAMSEY | Sublinear colorings of finite projective spaces over every finite field | [10.5281/zenodo.25858866](https://doi.org/10.5281/zenodo.25858866) | [Paper and sources](2027-01-01/PROJECTIVERAMSEY/README.md) |
 | PSNORMAL | Unbounded dimension excess for modules of finite projective dimension over normal local domains | — | [Paper and sources](2027-01-01/PSNORMAL/README.md) |
-| PUCCISERRIN | Cyclic sign variation and the critical dimensions of radial polyharmonic equations | — | [Paper and sources](2027-01-01/PUCCISERRIN/README.md) |
+| PUCCISERRIN | Cyclic sign variation and the critical dimensions of radial polyharmonic equations | [10.5281/zenodo.25858824](https://doi.org/10.5281/zenodo.25858824) | [Paper and sources](2027-01-01/PUCCISERRIN/README.md) |
 | QENT12 | A twelve-party lift of the first Matus family and nonpolyhedrality of the quantum entropy cone | [10.5281/zenodo.25828929](https://doi.org/10.5281/zenodo.25828929) | [Paper and sources](2026-12-31/QENT12/README.md) |
-| QKNESER | The chromatic number of q-Kneser graphs for fixed fields and large rank | — | [Paper and sources](2027-01-01/QKNESER/README.md) |
+| QKNESER | The chromatic number of q-Kneser graphs for fixed fields and large rank | [10.5281/zenodo.25858864](https://doi.org/10.5281/zenodo.25858864) | [Paper and sources](2027-01-01/QKNESER/README.md) |
 | QSEQ | Quasilength of parameter ideals via perfectoid normalized length | [10.5281/zenodo.25828891](https://doi.org/10.5281/zenodo.25828891) | [Paper and sources](2026-12-31/QSEQ/README.md) |
 | QUADRATICFALCONER | Sharp Falconer thresholds for real quadratic forms | [10.5281/zenodo.25831674](https://doi.org/10.5281/zenodo.25831674) | [Paper and sources](2026-12-31/QUADRATICFALCONER/README.md) |
 | QUDITRANK | Fixed-error stabilizer rank in finite Abelian quantum systems: product and thermodynamic criteria | [10.5281/zenodo.25838025](https://doi.org/10.5281/zenodo.25838025) | [Paper and sources](2026-12-31/QUDITRANK/README.md) |
 | RENYIFLOW | Sharp dimension-uniform concavity domains for Rényi entropy and its powers under Gaussian convolution | [10.5281/zenodo.25857895](https://doi.org/10.5281/zenodo.25857895) | [Paper and sources](2027-01-01/RENYIFLOW/README.md) |
-| RIEMANN1855 | Strict curvature of streamlines in Riemann's model of Nobili's rings | [10.5281/zenodo.25825955](https://doi.org/10.5281/zenodo.25825955) | [Paper and sources](2026-12-31/RIEMANN1855/README.md) |
-| RIEMANN1861 | A real-variable proof of uniqueness for Riemann's S-type ellipsoid energy | [10.5281/zenodo.25825966](https://doi.org/10.5281/zenodo.25825966) | [Paper and sources](2026-12-31/RIEMANN1861/README.md) |
+| RIEMANN1855 | Strict curvature of streamlines in Riemann's model of Nobili's rings | [10.5281/zenodo.25858779](https://doi.org/10.5281/zenodo.25858779) | [Paper and sources](2026-12-31/RIEMANN1855/README.md) |
+| RIEMANN1861 | A real-variable proof of uniqueness for Riemann's S-type ellipsoid energy | [10.5281/zenodo.25858800](https://doi.org/10.5281/zenodo.25858800) | [Paper and sources](2026-12-31/RIEMANN1861/README.md) |
 | ROBINEXTENSIONS | Planar cap limits and failure of positive-Robin spectral comparisons on convex domains | — | [Paper and sources](2027-01-01/ROBINEXTENSIONS/README.md) |
 | SAFFARIVAUGHAN | Two conjectural extensions of Saffari and Vaughan: paired Dickman limit laws at logarithmic-power cutoffs | [10.5281/zenodo.25829877](https://doi.org/10.5281/zenodo.25829877) | [Paper and sources](2026-12-31/SAFFARIVAUGHAN/README.md) |
 | SELFPOLAR | Symplectically self-polar polytopes: counterexamples to rigidity and rational approximation | [10.5281/zenodo.25836987](https://doi.org/10.5281/zenodo.25836987) | [Paper and sources](2026-12-31/SELFPOLAR/README.md) |
@@ -613,13 +618,15 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | SIMPLEXMOM | Sharp moments of random simplices under a second-moment constraint: the Eisenberg-Sullivan conjecture and a planar transition | [10.5281/zenodo.25830876](https://doi.org/10.5281/zenodo.25830876) | [Paper and sources](2026-12-31/SIMPLEXMOM/README.md) |
 | SPECTRALPMT | The sharp strong-spectral positive mass threshold with arbitrary ends and a rough compact core | [10.5281/zenodo.25857884](https://doi.org/10.5281/zenodo.25857884) | [Paper and sources](2027-01-01/SPECTRALPMT/README.md) |
 | TALAGRAND | Two sums suffice for solid-set convexification in Gaussian and product log-concave spaces | [10.5281/zenodo.25836911](https://doi.org/10.5281/zenodo.25836911) | [Paper and sources](2026-12-31/TALAGRAND/README.md) |
-| TOPCOHOM | Annihilators of highest local cohomology in domains | — | [Paper and sources](2027-01-01/TOPCOHOM/README.md) |
+| TOPCOHOM | Annihilators of highest local cohomology in domains | [10.5281/zenodo.25858833](https://doi.org/10.5281/zenodo.25858833) | [Paper and sources](2027-01-01/TOPCOHOM/README.md) |
 | TZEINERTIA | Weighted inertia, Shannon capacity and Lovász theta: separations in both directions | — | [Paper and sources](2027-01-01/TZEINERTIA/README.md) |
 | UNIFORMINJECTION | Optimal-order degree for uniform polynomial injections over number fields | [10.5281/zenodo.25837457](https://doi.org/10.5281/zenodo.25837457) | [Paper and sources](2026-12-31/UNIFORMINJECTION/README.md) |
 | UNIFORMIZATION | Tame and arithmetic restrictions of automorphic functions and compact convex uniformizations | [10.5281/zenodo.25832483](https://doi.org/10.5281/zenodo.25832483) | [Paper and sources](2026-12-31/UNIFORMIZATION/README.md) |
+| VASSCOVER | Uniform finite-state approximation of VASS coverability traces for algebraic matrix closure | — | [Paper and sources](2027-01-01/VASSCOVER/README.md) |
 | VITERBOPROD | The Ekeland-Hofer-Zehnder volume bound for affine products of Euclidean balls | [10.5281/zenodo.25829951](https://doi.org/10.5281/zenodo.25829951) | [Paper and sources](2026-12-31/VITERBOPROD/README.md) |
 | WEIGHTEDBP | The weighted Busemann–Petty problem for powers and radial densities | — | [Paper and sources](2027-01-01/WEIGHTEDBP/README.md) |
 | WEIGHTEDBUBBLES | Weighted multi-bubbles and curvature comparison for Euclidean surface tensions | [10.5281/zenodo.25832448](https://doi.org/10.5281/zenodo.25832448) | [Paper and sources](2026-12-31/WEIGHTEDBUBBLES/README.md) |
+| WEIGHTEDTOMOGRAPHY | Logarithmically many projections for weighted sparse measures, transport stability, and the exact three-atom problem | — | [Paper and sources](2027-01-01/WEIGHTEDTOMOGRAPHY/README.md) |
 | WHREAL | The exact two-copy maximum output norm of the Werner-Holevo channel at every real order | [10.5281/zenodo.25826678](https://doi.org/10.5281/zenodo.25826678) | [Paper and sources](2026-12-31/WHREAL/README.md) |
 | WIENERCHAOS | Sharp moments on Wiener chaos for large real exponents and neighborhoods of even integers | [10.5281/zenodo.25837941](https://doi.org/10.5281/zenodo.25837941) | [Paper and sources](2026-12-31/WIENERCHAOS/README.md) |
 | ZTOTALSEPARATION | When are all complete modules totally separated? A ring classification | — | [Paper and sources](2027-01-01/ZTOTALSEPARATION/README.md) |

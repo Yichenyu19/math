@@ -1,0 +1,128 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}\newcommand{\dd}{\mathrm d}
+\setlength{\emergencystretch}{2em}
+\title[Near-linear neighborly manifolds]{Near-linear-dimensional neighborly embeddings of smooth manifolds}
+\author{Zhen Wang}\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}\email{w1957474816@gmail.com}
+\date{January 1, 2027}\subjclass[2020]{Primary 52B05; Secondary 53A07, 44A12, 05C70}
+\keywords{Neighborly manifold, Perles problem, exposed simplex, ridge polynomials, discrete tomography}
+\begin{document}
+\begin{abstract}
+Every smooth second-countable \(n\)-manifold admits a \(k\)-neighborly embedding in dimension \(O(nk\log(nk)\log\log(nk))\), improving the quadratic dependence on \(k\) in the classical Kalai--Wigderson upper bound for Perles' problem. For Euclidean space the embedding is polynomial of degree \(2k\). Each selected set of at most \(k\) points is the zero set of a nonnegative coercive supporting polynomial in the feature coordinates, with positive-definite Hessian at those points, and spans an exposed simplex even in the closed convex hull. The construction uses weighted projection tomography with a finite-witness reduction, followed by derivative-corrected Hermite interpolation. We prove the exact inverse-measure ingredient within this article.
+\end{abstract}\maketitle
+\section{The classical question and theorem}
+A smooth embedding \(\Phi:M\to\R^N\) is \(k\)-neighborly if for every \(k\) distinct points there exists an affine hyperplane containing exactly their images and all other points lie in one open halfspace. Micha Perles asked in 1982 for the minimum \(N=d(k,n)\) in which an \(n\)-dimensional \(k\)-neighborly manifold exists. Kalai and Wigderson \cite{KW} proved \(d(k,n)\le2k(k-1)n\) for \(k\ge2\); their Problem 1 explains that for the minimum one may take \(M=\R^n\). The distinct notion of \emph{generally} neighborly embeddings is studied by Leroux and Rademacher \cite{LR}, which only requires neighborliness for generic configurations. The stronger \(C^2\)-stable notion of Vassiliev \cite{Vas} demands stability across perturbations of an embedding. We address ordinary neighborliness for all selected points, not either of these other formulations.
+\begin{theorem}\label{th:main}
+For \(d\ge1,\ k\ge2\), there is an explicitly describable polynomial embedding
+\[
+ \Phi:\R^d\longrightarrow\R^N,\qquad
+ N=O(dk\ln(16dk)\ln\ln(16dk)),
+\]
+of degree \(2k\) that is \(k\)-neighborly. Every nonempty selected set \(S\) of at most \(k\) points has a supporting affine functional \(L\) whose pullback \(F=L\circ\Phi\) is nonnegative, coercive, has zero set exactly \(S\), and has positive-definite Hessian at each member of \(S\). Its feature images are affinely independent and span an exposed simplex of both the convex hull and the closed convex hull.
+\end{theorem}
+\begin{theorem}\label{th:man}
+Every smooth second-countable \(n\)-manifold, \(n\ge1\), admits a smooth \(k\)-neighborly embedding with
+\[
+ N=O(nk\ln(16nk)\ln\ln(16nk)).
+\]
+At the selected points the supporting pullback has positive-definite tangent Hessian.
+\end{theorem}
+For fixed \(n\) and \(k\to\infty\) this improves the quadratic dependence in the published Perles upper bound. Taking the minimum with the older bound is of course allowed. For \(k=1\) the paraboloid suffices; in one Euclidean dimension the classical degree-\(2k\) moment curve already attains dimension \(2k\).
+The method uses an extension of the Hair--Sahai/Lester--S{\o}rensen \cite{HS,LS} colored pinning theorem from equal-weight multisets to weighted probability measures. Its finite-witness consequence gives the sparsity count needed for the geometric application; full transport estimates are not necessary here. We give the relevant proof independently of the companion inverse-problem manuscript.
+
+\section{A weighted sparse separation lemma}
+Let \(\mathcal M_P(\R^d)\) be the probabilities supported on at most \(P\) points with arbitrary real positive weights. For \(P\ge2, d\ge2\), set \(b=2P\), \(T=\lceil4\ln b\,\ln(2\log_2 b)\rceil\).
+\begin{lemma}\label{lem:sparse}
+A generic list of \(2dT\) scalar projection directions determines every \(\mu\in\mathcal M_P(\R^d)\) against every other member of that class. The genericity is certified by finitely many nonzero integer polynomials in the direction entries, of degree at most \(d(2P-1)\).
+\end{lemma}
+\begin{proof}
+If two different probabilities have the same projections, cancel their common mass and normalize the signed difference to have absolute mass one. On its at most \(b\) distinct sites, create vertices \(v\) with absolute masses \(p_v>0\), summing to one. Each projection supplies a bipartite transport plan on pairs of opposite signs with equal projected scalar. Regard positive entries as edges of that color. All colors have total edge weight \(1/2\) and per-vertex incident mass \(p_v\); they need not be matchings.
+
+For nonempty \(W\), put \(m(W)=\sum_{v\in W}p_v\) and
+\[
+ H(W)=m(W)\ln m(W)-\sum_{v\in W}p_v\ln p_v .
+\]
+Maximize the ratio of total internal edge weight over \(H(W)\) among subsets with at least two sites; call the maximum \(\rho\) and the maximizing subset \(W\), with \(w=m(W)\). If there are \(Q\) colors, then \(\rho\ge Q/(2\ln b)\). For any cut in \(W\) whose smaller side has mass \(a\), the entropy identity gives crossing weight at least
+\(\rho[a\ln(w/a)+(w-a)\ln(w/(w-a))]\).
+At most \(a\) of it uses any one color. Thus at least \(\rho\ln(2w/a)\) colors cross, by \((1-t)\ln(1/(1-t))/t\ge\ln2\) for \(0<t\le1/2\). For singletons the internal weight and entropy both vanish, so these cuts are included.
+
+Take colors in random order, without replacement; let \(X_j\) be the number of components in \(W\) after \(j\) colors. Given \(X_j=x\ge2\), each component \(C\) of mass at most \(w/2\) can be crossed only by unused colors, giving probability at least \(\rho\ln(2w/m(C))/(Q-j)\) of a crossing in the next color. Summing the logarithms gives at least \(x\ln x\) by Jensen if all components are small; if one is large the remaining sum is at least \((x-1)\ln(4(x-1))\ge x\ln x\). Let \(Y\) count the small components crossed. In the quotient graph of components, each nontrivial merged block of \(l\ge2\) vertices gives a decrease \(l-1\ge l/2\), so \(X_j-X_{j+1}\ge Y/2\). This implies
+\[
+ \mathbb E[\ln X_{j+1}\mid\text{first }j]\le
+ (1-1/(4\ln b))\ln X_j .
+\]
+It holds also for \(X_j=1\). Since \(X_0\le b\), the chance \(T\) random colors do not connect \(W\) is at most \((\log_2 b)\exp(-T/(4\ln b))\le1/2\). Partition \(2dT\) colors randomly into \(2d\) blocks. Some partition has at least \(d\) connected blocks, since expected number of failures is at most \(d\). A spanning tree in each of \(d\) such blocks yields trees on \(W\) with mutually disjoint color sets.
+
+Each tree edge of color \(i\) imposes \(a_i\cdot(x_v-x_{v'})=0\). Specialize each direction of the \(j\)-th tree to the \(j\)-th coordinate vector. This is consistent because the color sets are disjoint. With one vertex location fixed to zero, the \(d(|W|-1)\) equations have a nonzero determinant at this specialization by tree incidence independence. Its polynomial is nonzero and has degree \(d(|W|-1)\le d(2P-1)\). There are finitely many abstract support patterns and tree choices on at most \(b\) labeled sites. Hence simultaneous nonvanishing of the corresponding suitable determinants is generic. It forbids every unequal-position pinned set, proving the lemma.
+\end{proof}
+This entropy argument is the weighted adaptation of the matching pinning proof in \cite[Sections 4--5]{LS}, itself based on \cite{HS}. Its use of arbitrary real mass rather than multiplicity is important: the number of sites, not any common rational denominator, determines the list length.
+
+\section{Finite witnesses against arbitrary measures}
+\begin{lemma}\label{lem:witness}
+For \(Q\) Borel observation maps of a Polish space, fix a probability \(\mu\) supported on at most \(k\) sites. If its observed laws determine it against every probability of at most \(J=Q(k-1)+1\) sites, then they determine it against all Borel probabilities.
+\end{lemma}
+\begin{proof}
+Write \(\mu=\sum_{a=1}^k u_a\delta_{x_a}\), padding with zero weights. If an arbitrary \(\nu\) has exactly the observed laws of \(\mu\), choose for a point \(z\sim\nu\) in each observation a source label \(a_i\) with the same observed value, according to the weights \(u_a\) within its observation fiber. Combine these labels conditionally independently given \(z\). The tuple \(\mathbf a=(a_1,\ldots,a_Q)\) has a law \(\lambda_{\mathbf a}\) with every coordinate marginal \(u\); the conditional point laws \(\nu_{\mathbf a}\) are supported on all the selected observed-value fibers. And \(\nu=\sum_{\mathbf a}\lambda_{\mathbf a}\nu_{\mathbf a}\).
+
+The polytope of tuple laws with these marginals has constraint rank at most \(J\) (total mass one plus \(k-1\) marginal equations for each observation). Any vertex has at most \(J\) positive entries: otherwise a nonzero constraint-null vector on its active entries allows small perturbations in both signs. Decompose \(\lambda\) into these vertices \(\lambda^h\) with mixture weights \(\theta_h\). Vertices with positive mixture weights use only tuples with positive \(\lambda_{\mathbf a}\). For such a vertex draw one point \(z_{\mathbf a}\) from each active conditional law, giving the random measure \(\xi_h=\sum_{\mathbf a}\lambda_{\mathbf a}^h\delta_{z_{\mathbf a}}\). It has at most \(J\) atoms and exactly the observed laws of \(\mu\) almost surely. By hypothesis it equals \(\mu\) almost surely. Averaging over points and vertices recovers \(\nu\), so \(\nu=\mu\).
+\end{proof}
+\begin{proposition}\label{prop:dict}
+For \(d,k\ge2\), \(Q=O(d\ln(16kd)\ln\ln(16kd))\) scalar directions can simultaneously identify every measure on at most \(k\) sites against arbitrary Borel probabilities. There is an exact algebraic description of such a list.
+\end{proposition}
+\begin{proof}
+Choose \(L=\ln(16kd)\), \(H=\ln L\) and \(Q=\lceil512dLH\rceil\). Then \(J=Q(k-1)+1\le Qk\), \(\ln(2J)\le4L\), \(\ln(2\log_2(2J))\le3H\), using \(L\ge\ln64\). So \(Q\) exceeds the sufficient \(2d\lceil4\ln(2J)\ln(2\log_2(2J))\rceil\) of Lemma~\ref{lem:sparse}. By that lemma it works generically for \(\mathcal M_J\), and by Lemma~\ref{lem:witness} for our assertion.
+
+For an explicit choice, take a prime \(q>d(2J-1)\) and assign all \(Qd\) raw direction entries distinct positive radicals \(p_j^{1/q}\) with distinct primes \(p_j\ne q\). Monomials of individual degrees \(<q\) in these radicals are linearly independent over the rationals: in the successive adjunctions the preceding number field is unramified at the next prime (the discriminants of earlier binomial polynomials are supported only on their own prime and \(q\), and composita of unramified extensions remain unramified). Thus \(X^q-p_j\) is Eisenstein at a prime of valuation one over \(p_j\), and tower bases give the independence. Every needed minor in Lemma~\ref{lem:sparse} has total degree \(\le d(2J-1)\), so does not vanish at this tuple. This proves the assertion without a search over configurations. There is no claim about finite-precision conditioning.
+\end{proof}
+Unlike the original Heppes bound for arbitrary competitors (and its quantitative version \cite{FMR}), which uses \(k+1\) subspaces with pairwise-trivial intersections of their perpendiculars, this is a deliberately selected uniform dictionary of scalar observations. It is also a different quantifier from determining one fixed measure almost surely.
+
+\section{Exposed faces from ridge moments}
+Take the dictionary \(a_1,\ldots,a_Q\) of Proposition~\ref{prop:dict}. The directions jointly span because they identify singleton measures. Set
+\[
+ \Phi(x)=\big((a_i\cdot x)^j:1\le i\le Q,\ 1\le j\le2k\big).
+\]
+The linear coordinates give an injective linear left inverse; hence this is a smooth proper polynomial embedding with \(2kQ\) coordinates. Equality of its mean between a probability of at most \(k\) sites and another finitely supported probability gives equality of all projected laws. Indeed for any direction, if the target projected sites are \(t_1,\ldots,t_m\), \(m\le k\), the nonnegative polynomial \(\prod_j(t-t_j)^2\) has degree at most \(2k\), is zero in mean for the target, and therefore forces the competing projected law to be supported on the same sites. Moments up to \(m-1\) then identify all weights. Proposition~\ref{prop:dict} gives equality of the original probability measures.
+
+Fix any nonempty \(S\subset\R^d\) with \(|S|\le k\). Put \(T_i=\{a_i\cdot x:x\in S\}\), \(m_i=|T_i|\). The possible spurious site set
+\[
+ Z=\{z:a_i\cdot z\in T_i\text{ for all }i\}
+\]
+is finite and contains \(S\) because the stacked linear map is injective. Then the feature points \(\Phi(S)\) are affinely independent: a nontrivial affine dependence would give two different positive probabilities on \(S\) with the same mean. Moreover \(K_S=\operatorname{conv}\Phi(S)\) is a face of \(K_Z=\operatorname{conv}\Phi(Z)\), and contains no other feature point from \(Z\): any convex decomposition of a point of \(K_S\) involving sites of \(Z\setminus S\) with positive mass contradicts the same mean identification. Every face of a finite polytope is exposed, so choose an affine functional \(B\) which vanishes on \(\Phi(S)\) and is positive on \(\Phi(Z\setminus S)\); if \(Z=S\) take \(B=0\). Its pullback is
+\[
+ b(x)=c+\sum_{i=1}^Q b_i(a_i\cdot x)
+\]
+for univariate polynomials \(b_i\) of degree at most \(2k\). It need not be nonnegative away from \(Z\).
+
+Correct first derivatives at all relevant projection values: for each \(i\), choose the degree-\((2m_i-1)\) Hermite interpolant \(h_i\) with \(h_i(t)=b_i(t)\) and \(h_i'(t)=0\) on \(T_i\). Then \(h(x)=c+\sum_i h_i(a_i\cdot x)\) agrees with \(b\) on \(Z\) and \(\nabla h=0\) there. Define
+\[
+ A(x)=\sum_i A_i(a_i\cdot x),\qquad
+ A_i(t)=\left(\prod_{u\in T_i}(t-u)^2\right)(1+t^2)^{k-m_i}.
+\]
+Thus \(A\ge0\) has zero set exactly \(Z\), degree \(2k\), and each Hessian at \(z\in Z\) is
+\[
+ D^2A(z)=2\sum_i
+ (1+(a_i\cdot z)^2)^{k-m_i}
+ \left(\prod_{\substack{u\in T_i\\u\ne a_i\cdot z}}(a_i\cdot z-u)^2\right)a_i a_i^T>0.
+\]
+All scalar coefficients are positive and the directions span. Since all \(A_i\) are monic of even degree \(2k\) and the stacked linear map is injective, \(A(x)\ge c_1\|x\|^{2k}\) for large \(\|x\|\). Each \(h_i\) has degree strictly below \(2k\), hence \(|h_i|\le C_i+A_i\), yielding \(h\ge-C-A\) globally.
+
+Choose \(K\ge2\) sufficiently large and set \(F=h+KA\). Near each \(z\in S\), \(h\) vanishes to second order and \(A\ge c_z\|x-z\|^2\), so large \(K\) gives strict positivity away from \(z\) there and \(D^2F(z)>0\). Near each \(z\in Z\setminus S\), already \(h(z)>0\). On large-radius tails \(F\ge A-C\), so it is positive and grows at least as \(\|x\|^{2k}\). The remaining compact set outside these neighborhoods has \(A\) bounded below by a positive constant, so further enlarging \(K\) makes \(F>0\) there too. Thus the zero set is exactly \(S\). Each summand has degree at most \(2k\) in its own scalar projection; \(F=L\circ\Phi\) for an affine functional with no extra coordinates.
+
+The exposed face in the ordinary convex hull is exactly the simplex \(\operatorname{conv}\Phi(S)\). For the closed convex hull consider any finite convex combinations \(y_j=\int\Phi\,\dd\nu_j\to y\) with \(L(y)=0\). Thus \(\int F\,\dd\nu_j\to0\). On sufficiently large-radius tails \(F\ge c\|x\|^{2k}\), so all moments of degree at most \(2k\) there contribute vanishingly. On the remaining compact ball \(F\) is bounded below positively outside any neighborhood of \(S\); hence the measures concentrate near the selected sites. After extracting limiting neighborhood masses, by continuity of \(\Phi\) the limit \(y\) is a convex combination of \(\Phi(S)\). The strengthened degree-\(2k\) annihilator is vital here: coercivity alone need not rule out recession contributions to the highest feature coordinates. This completes Theorem~\ref{th:main} for \(d\ge2\); for \(d=1\) take the ordinary moment curve and \(\prod_{s\in S}(x-s)^2(1+x^2)^{k-|S|}\) as certificate.
+
+\section{Manifolds and scope}
+Embed any smooth second-countable \(n\)-manifold smoothly into \(\R^{2n+1}\) by the Whitney embedding theorem, and compose with the Euclidean construction. A chosen set of points in the image has the described supporting functional \(F\). At each contact point the tangent Hessian of its restriction is the ambient Hessian on the immersed tangent vectors, because \(\nabla F=0\) there. It is positive definite. The ordinary and closed convex hull of the composed image are subsets of the corresponding ambient feature hulls, and both contain the exposed simplex of any chosen point set. Thus the exposed face remains exactly that simplex even if the original manifold embedding is not proper. This proves Theorem~\ref{th:man}.
+
+The pointwise nondegeneracy of these supporting polynomials for each fixed selected configuration is not a claim of uniform \(C^2\) stability for arbitrarily colliding configurations. We do not settle Vassiliev's stable problem, the optimal dimension for Perles' ordinary problem, or the removal of logarithmic factors.
+\subsection*{AI use and verification status}
+AI systems contributed substantially to the mathematical design of the weighted projection argument, finite-witness reduction, derivative-corrected polynomial certificates, noncompact face proof, literature comparison, proof checking and drafting. The colored pinning mechanism extends the cited earlier method. No external peer review, formal verification, or global priority guarantee is claimed.
+\begin{thebibliography}{9}
+\bibitem{FMR} R. Fraiman, L. Moreno, T. Ransford, A quantitative Heppes theorem and multivariate Bernoulli distributions, \href{https://arxiv.org/abs/2201.07628v3}{arXiv:2201.07628v3}.
+\bibitem{HS} I. M. Hair, A. Sahai, List recovery for random low-rate linear codes, \href{https://arxiv.org/abs/2605.30101}{arXiv:2605.30101} (2026).
+\bibitem{KW} G. Kalai, A. Wigderson, Neighborly embedded manifolds, Discrete Comput. Geom. \textbf{40} (2008), 319--324. \href{https://doi.org/10.1007/s00454-008-9065-y}{DOI}.
+\bibitem{LR} A. Leroux, L. Rademacher, Algebraic \(k\)-sets and generally neighborly embeddings, \href{https://www.math.ucdavis.edu/~lrademac/algebraicksets.pdf}{author manuscript}, Section 4.
+\bibitem{LS} C. G. Lester, R. H. S{\o}rensen, How many sorted projections determine any \(n\) points in \(k\) dimensions?, \href{https://arxiv.org/abs/2611.06470v4}{arXiv:2611.06470v4} (2026).
+\bibitem{Vas} V. A. Vassiliev, On \(r\)-neighborly submanifolds in \(\R^N\), Topol. Methods Nonlinear Anal. \textbf{11} (1998), 273--281. \href{https://arxiv.org/abs/1407.7240}{arXiv:1407.7240}.
+\end{thebibliography}\end{document}

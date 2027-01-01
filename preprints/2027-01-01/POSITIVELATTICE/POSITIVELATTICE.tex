@@ -1,0 +1,284 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=1.5em
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\cone}{\operatorname{cone}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ri}{\operatorname{relint}}
+\newcommand{\eps}{\varepsilon}
+\title[Contextual comparison of positive lattice tensors]{Exact contextual comparison and asymptotic separation for positive integral lattice tensors}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{15A69, 52B20, 90C10, 06F25}
+\keywords{Integral lattice tensors, strict positivity, contextual order, linear programming, asymptotic spectrum}
+\begin{document}
+\begin{abstract}
+We study the minimum coordinate sum of a strictly positive integer vector in an embedded lattice and its tensor powers. Comparison against every saturated positive integer tensor context is equivalent to a finite rational linear program on strict positive integral maps. The key converse uses saturated dual-lattice identity testers and compactness of bounded integer maps; thus the comparison concerns actual integral tensors rather than a relaxation. We obtain an exact contextual subrank formula and apply Strassen's classical spectral theorem to the relative asymptotic rates. Separately we identify the asymptotic completely separable cost with a weighted support-cover linear program. A fixed lattice in eight coordinates has unrestricted asymptotic cost at most $140/9$, strictly below its separable cost $33/2$. We also give a signed-frame rounding bound for heterogeneous weighted tensor products. No evaluation of the unrestricted capacity for general lattices is claimed.
+\end{abstract}
+\maketitle
+
+\section{Positive lattice costs}
+Let $L\subset\Z^m$ be a lattice, i.e. a free abelian subgroup, and let
+$V_L=\Span_\R L$. We say that $L$ is positive if it contains a vector with every coordinate strictly positive. It is saturated if $L=V_L\cap\Z^m$. Unless otherwise stated the lattices are nonzero, positive and saturated. Put
+\[
+ C_L=V_L\cap\R_{\ge0}^m,\qquad \ell_L(x)=\sum_i x_i,\qquad
+ \tau(L)=\min\{\ell_L(x):x\in L,\ x_i\ge1\ (1\le i\le m)\}.
+\]
+The minimum exists by positivity and discreteness. The cone $C_L$ is pointed and spans $V_L$, and its relative interior is the set of vectors with strictly positive ambient coordinates. Indeed an interior point cannot have a zero coordinate since a sufficiently small subtraction of a fixed strictly positive vector would leave the cone.
+
+Tensor products below are the ordinary integral tensor products embedded in the product coordinate space; they are saturated for saturated factors. To see this, extend an integral basis of each saturated lattice to a unimodular ambient basis. Products of the selected basis vectors constitute a direct summand of the product of the ambient lattices; equivalently they are the full intersection of their real span with the ambient integer lattice. This also gives the usual identification of a matrix with an integral tensor when its rows and columns satisfy the respective saturated lattice equations. All products here use coordinatewise positivity, not positivity of a quadratic form as in the lattice theory of Kitaoka \cite{Kitaoka}.
+
+Coordinate permutation gives a natural isomorphism relation, under which these lattices with the zero lattice in $\Z^0$ form a commutative semiring under direct sum and tensor product. Define $\tau(0)=0$. Denote the scalar lattice $\Z^n$ by $n$. Then
+\begin{equation}\label{basic}
+ \begin{gathered}
+ \tau(L\oplus M)=\tau(L)+\tau(M),\qquad
+ \tau(L\otimes M)\le\tau(L)\tau(M),\qquad
+ \tau(n\otimes L)=n\tau(L).
+ \end{gathered}
+\end{equation}
+The first is the independent block decomposition, the second follows by tensoring minimizers, and the third follows from the first. Moreover, every positive integral tensor in $L\otimes K$ has $m_L$ positive integral slices in $K$, where $m_L$ is the ambient coordinate count of $L$. Therefore
+\begin{equation}\label{slices}
+ \tau(L\otimes K)\ge m_L\tau(K).
+\end{equation}
+For nonzero $L,M$ define
+\[
+ \gamma(L,M)=\sup_{K\ne0}\frac{\tau(L\otimes K)}{\tau(M\otimes K)},\qquad
+ L\preceq M\ \Longleftrightarrow\ \tau(L\otimes K)\le\tau(M\otimes K)
+ \text{ for every }K.
+\]
+The contexts $K$ range over the same saturated positive integer lattices; $\gamma$ is finite by \eqref{basic}--\eqref{slices}. Our aim is an exact finite procedure for this universal comparison. The asymptotic-spectrum perspective follows Strassen \cite{Strassen,Zuiddam}; the arithmetic tensor geometry of \cite{OAI} is a conceptual motivation, but concerns geometric shared-index costs and adelic approximation, not the coordinatewise lattice mass considered here.
+
+\section{Exact contextual comparison by integral maps}
+Let $\mathcal P(L,M)$ be the set of integral linear maps $F:M\to L$ whose real extensions satisfy $F(C_M)\subset C_L$ and $F(\ri C_M)\subset\ri C_L$. Such maps will be called strict positive integral maps. For a cone-preserving map the second condition is equivalent to each output coordinate functional being nonzero on $V_M$, since it is nonnegative on a spanning cone; it is also equivalent to having strictly positive value at any one fixed interior point. For example if $u\in L$ is strictly positive and $p$ is a coordinate functional on $M$, then $F(x)=p(x)u$ belongs to $\mathcal P$.
+
+\begin{theorem}\label{compare}
+For nonzero saturated positive $L,M$,
+\begin{equation}\label{gamma}
+ \gamma(L,M)=\sup_{x\in\ri C_M}
+ \frac{\min_{F\in\mathcal P(L,M)}\ell_L(Fx)}{\ell_M(x)}.
+\end{equation}
+A finite set $\mathcal G\subset\mathcal P(L,M)$ suffices for the minimum, simultaneously for all $x\in C_M$. In particular
+\begin{equation}\label{lp}
+ \begin{array}{ll}
+ \gamma(L,M)=\max & t\\
+ \text{subject to}& x\in C_M,\quad \ell_M(x)=1,\\
+ & t\le\ell_L(Fx)\quad(F\in\mathcal G).
+ \end{array}
+\end{equation}
+This is a finite rational linear program. Equivalently, $\gamma(L,M)$ is the least real $c$ for which a finite probability distribution on strict positive integral maps satisfies
+\[
+ \mathbb E\,\ell_L(Fx)\le c\ell_M(x)\qquad(x\in C_M).
+\]
+An optimal distribution can be chosen rational.
+\end{theorem}
+
+\subsection{One integral map suffices in a fixed context}
+Fix $K$ and a positive minimizer $T\in M\otimes K$. Regard it as an array with columns in $M$. The columns are strictly positive, and their sum $H$ is strictly positive. For any $F\in\mathcal P(L,M)$, $(F\otimes\mathrm{id})T$ is an actual positive integer tensor; its cost is $\ell_L(FH)$. The denominator is $\ell_M(H)=\tau(M\otimes K)$. Taking the infimum over $F$ and then the supremum over contexts proves the at-most direction of \eqref{gamma}. The existence of the minimum follows either from the argument below or from the finite reduction in Section~\ref{finite}.
+
+\subsection{Dual identity contexts for the reverse inequality}
+Fix $x\in\ri C_M$. If $r_1,\dots,r_t$ are the primitive integral generators of the extreme rays of $C_M$, there exist $\alpha_j>0$ with $x=\sum_j\alpha_j r_j$. Indeed subtract a sufficiently small positive multiple of $\sum_j r_j$ from the interior point and take a conic representation of the residual point.
+
+Choose a strictly positive $x_0\in M$ and a finite generating list $g_1,\ldots,g_b$ of $M$ consisting of strictly positive vectors and containing $x_0$. Such a list exists: add sufficiently large integer multiples of $x_0$ to each member of an integral basis, and include $x_0$. For $N\ge1$ let
+\[
+ h_{j,N}=\lfloor N\alpha_j\rfloor r_j+x_0,qquad
+ H_N=\sum_{j=1}^t h_{j,N}+\sum_{i=1}^b g_i.
+\]
+All these vectors are integral and strictly positive, and $H_N/N\to x$.
+
+Write $M^*=\Hom_\Z(M,\Z)$. Define the evaluation map
+\[
+ \iota_N:M^*\longrightarrow\Z^{t+b},\qquad
+ p\longmapsto(p(h_{1,N}),\dots,p(h_{t,N}),p(g_1),\dots,p(g_b)).
+\]
+Its image $K_N$ is saturated: because the list generates $M$, the corresponding map $\Z^{t+b}\to M$ is a surjection onto a free abelian group and splits; dualizing yields a split injection. Each ambient coordinate functional of $M$ evaluates strictly positively on all the listed vectors, so $K_N$ is positive. The integral identity tensor in $M\otimes M^*\simeq\Hom_\Z(M,M)$ maps to a strictly positive tensor in $M\otimes K_N$ with precisely the listed vectors as columns. Hence
+\begin{equation}\label{den}
+ \tau(M\otimes K_N)\le\ell_M(H_N).
+\end{equation}
+On the other side $L\otimes K_N\simeq L\otimes M^*\simeq\Hom_\Z(M,L)$ and positivity means exactly that each of the finitely many listed vectors is mapped to a strictly positive integer vector. Therefore
+\begin{equation}\label{num}
+ \tau(L\otimes K_N)=\min_F\ell_L(FH_N),
+\end{equation}
+where $F$ ranges over integral maps with those column conditions, not necessarily globally cone preserving.
+
+We show $\lim_{N\to\infty}\tau(L\otimes K_N)/N=
+\min_{F\in\mathcal P(L,M)}\ell_L(Fx)$. The upper bound follows by testing any fixed strict positive map. To see the minimum is attained, note that a strict positive map with cost bounded at $x$ has nonnegative values on each $r_j$ with bounded sums, because every $\alpha_j>0$. As the $r_j$ span $V_M$, the map is bounded, and only finitely many integral maps have that bound. For the lower bound choose minimizers $F_N$ of \eqref{num}; their costs are $O(N)$ by a fixed strict map. Every coordinate of each $F_N h_{j,N}$ is positive and bounded by this total. Choose a fixed subset of the ray generators forming a basis of $V_M$. The corresponding $h_{j,N}/N$ tend to nonzero scalar multiples of that basis, so for all sufficiently large $N$ their basis inverse matrices are uniformly bounded. The vectors $F_N h_{j,N}/N$ are uniformly bounded, hence so are the maps $F_N$ themselves. Integrality again leaves only finitely many possibilities.
+
+For each map recurring on an infinite subsequence, passing to the limit in the positive column values divided by $N$ shows $F(r_j)\in C_L$ for all $j$. The fixed column $x_0$ forces $F(x_0)$ strictly positive. For every interior $y\in C_M$ take $\eps>0$ sufficiently small that $y-\eps x_0\in C_M$; positivity of the map implies $F(y)\ge\eps F(x_0)$, coordinatewise. Thus every recurrent map lies in $\mathcal P(L,M)$. Along a subsequence realizing the lower limit one can select a single recurring map, and its cost divided by $N$ converges to $\ell_L(Fx)$, proving the asserted equality. Now \eqref{den} gives
+\[
+ \gamma(L,M)\ge\liminf_N\frac{\tau(L\otimes K_N)}{\ell_M(H_N)}
+ =\frac{\min_{F\in\mathcal P(L,M)}\ell_L(Fx)}{\ell_M(x)}.
+\]
+This proves the reverse inequality. In particular no passage to fractional tensors or nonsaturated testers was needed.
+
+\subsection{Finite generation and the LP}\label{finite}
+The cone of real maps sending $C_M$ into $C_L$ is rational polyhedral in the real map space with lattice $\Hom_\Z(M,L)$: impose the output-coordinate inequalities for the finitely many extreme-ray generators of $C_M$. It is pointed, since both $F$ and $-F$ can belong only if $F$ vanishes on the spanning cone. Gordan's lemma gives a finite generating set $\mathcal H$ of its integral monoid (the zero generator can be dropped). One direct proof triangulates the cone into finitely many rational simplicial cones; in each such cone subtract the integral multiples of its integral ray vectors given by the integer parts of the coefficients, leaving a lattice point in a bounded half-open parallelepiped. The finitely many ray vectors and residual lattice points generate.
+
+Write any strict map as a sum of generators and discard repeated copies, retaining one of each generator used. The resulting map is still strict: all output coordinate functionals of the summands are nonnegative on $C_M$, and each output coordinate must be nonzero for at least one retained generator. Its cost is no greater on any $x\in C_M$. Therefore the nonempty finite set $\mathcal G$ of all strict subset sums suffices. The section $\{x\in C_M:\ell_M(x)=1\}$ is compact rational polyhedral, and its interior part is dense. The finite minimum of linear functions is continuous, so \eqref{gamma} equals the maximum on this entire section, as expressed by \eqref{lp}. Finite rational LP duality, or the finite minimax theorem applied to its extreme vertices and the simplex of distributions on $\mathcal G$, gives the randomized-map formula and rational optimum. The distribution is a certificate for a universal inequality, not a claim that a single globally mass-nonincreasing map always exists. A maximizing context itself need not be attained. This completes the proof of Theorem~\ref{compare}.
+
+\section{Contextual subrank and the asymptotic spectrum}
+The dual cone $C_L^*$ consists of real functionals nonnegative on $C_L$. Define
+\begin{equation}\label{sigmadef}
+ \sigma(L)=\min\{\ell_L(x):x\in V_L,\quad
+ p(x)\ge1\text{ for every nonzero }p\in C_L^*\cap L^*\}.
+\end{equation}
+Every coordinate restriction is among these functionals, so the constraint implies $x\ge\mathbf1$. A strictly positive integral $x$ satisfies the constraints, by integrality and positivity of every nonzero dual cone functional in the relative interior. Hence the minimum exists and $1\le\sigma(L)\le\tau(L)$. Gordan's lemma on the pointed rational dual cone gives a finite nonzero integral generating set $p_i$: its constraints imply those of all nonzero integral dual functionals. This is again a rational LP, with dual
+\[
+ \sigma(L)=\max\Bigl\{\sum_i b_i:b_i\ge0,\ \sum_i b_ip_i=\ell_L\Bigr\}.
+\]
+For a scalar target $n$, the strict maps $L\to\Z^n$ are tuples of nonzero nonnegative integral dual functionals. For an interior vector $x$ the minimum cost is $n\min_{p\ne0} p(x)$; the minimum exists by finite generation. Scaling $x$ by the reciprocal of this positive minimum, and using \eqref{gamma}, gives
+\[
+ \gamma(n,L)=\frac{n}{\sigma(L)},\qquad
+ \inf_{K\ne0}\frac{\tau(L\otimes K)}{\tau(K)}=\sigma(L).
+\]
+Thus the largest integer $n$ with $n\preceq L$ is $\lfloor\sigma(L)\rfloor$. The least integer $n$ with $L\preceq n$ is exactly $\tau(L)$ by testing context $1$ and using \eqref{basic}. Direct sum gives $\sigma(L\oplus M)=\sigma(L)+\sigma(M)$: the nonzero integral positive dual functionals split over the two summands, and restrictions to each summand force exactly the separate inequalities. Tensoring dual LP packings gives $\sigma(L\otimes M)\ge\sigma(L)\sigma(M)$, since products of the dual integral functionals are nonnegative on coordinatewise nonnegative tensors. Indeed each nonnegative functional on $C_L$ is a nonnegative linear combination of the ambient coordinate restrictions by duality of the defining inequalities; products preserve that property.
+
+For clarity, the relation $\preceq$ is a Strassen preorder on the commutative semiring just described. It is compatible with direct sum by additivity of the costs and with product by absorbing the extra factor into the context. On the scalars it is the ordinary order. Finally $1\preceq M$ for every nonzero $M$ by \eqref{slices}, and $L\preceq\tau(L)$ by submultiplicativity; hence $L\preceq \tau(L)M$, the Archimedean bound (the case of zero is immediate).
+
+Let $\Delta_+$ be the set of normalized $\preceq$-monotone semiring homomorphisms into $\R_{\ge0}$. By Strassen's asymptotic theorem \cite{Strassen,Zuiddam} this is a nonempty compact spectrum with the topology of pointwise convergence; asymptotic preorder is equivalent to pointwise spectral order. In the precise formulation of \cite[Corollary 2.4, Remark 2.7 and Corollary 3.1]{Zuiddam}, rank and subrank endpoints are respectively the maximum and minimum spectral values. The hypotheses for the endpoints hold here: a nonscalar nonzero lattice has at least two coordinates, so it dominates $2$ by \eqref{slices}; its square dominates $4$. The remaining nonzero one-coordinate saturated positive lattice is scalar $1$. We obtain
+\begin{align*}
+ \max_{\phi\in\Delta_+}\phi(L)&=\lim_{k\to\infty}\tau(L^{\otimes k})^{1/k},\\
+ \min_{\phi\in\Delta_+}\phi(L)&=\lim_{k\to\infty}\sigma(L^{\otimes k})^{1/k}.
+\end{align*}
+The two limits exist by submultiplicativity of $\tau$ and supermultiplicativity of $\sigma$; replacing $\sigma$ by its floor does not affect the second limit because $\sigma\ge1$.
+
+For a pair $L,M\ne0$, $\gamma(L^{\otimes k},M^{\otimes k})$ is submultiplicative in $k$ (insert the intermediate tensor product with one factor changed at a time in each fixed context). It is bounded below by an exponential in $k$, e.g. $\tau(L^{\otimes k})/\tau(M^{\otimes k})\ge (m_L/\tau(M))^k$. Its root limit exists. Then
+\begin{equation}\label{relative}
+ \lim_{k\to\infty}\gamma(L^{\otimes k},M^{\otimes k})^{1/k}
+ =\max_{\phi\in\Delta_+}\frac{\phi(L)}{\phi(M)}.
+\end{equation}
+Indeed if $\gamma(L,M)\le a/b$ for positive integers $a,b$, then $bL\preceq aM$, where scalar multiplications are direct-sum multiples. Every spectral ratio is at most $a/b$. Applying this to tensor powers and approximating rational numbers proves the lower bound on the root limit. Conversely if $a/b$ strictly exceeds the maximum spectral ratio, spectral order and \cite[Corollary 2.4]{Zuiddam} give $(bL)^{\otimes k}\preceq c_k(aM)^{\otimes k}$ with integers $c_k\ge1$ and $c_k^{1/k}\to1$. Integer homogeneity of the contextual ratio gives $\gamma(L^{\otimes k},M^{\otimes k})\le c_k(a/b)^k$. Taking roots and letting $a/b$ decrease proves \eqref{relative}. This uses the classical spectral theorem, not an explicit classification of the spectral characters.
+
+\section{Separable costs and a strict asymptotic gap}
+\subsection{The support-cover program}
+We call an integral tensor completely separable if it is a finite sum of products with each factor in its nonnegative integral local lattice; the factors may have zero coordinates. Only the final sum is required to be strictly positive. Let $\tau_{\rm sep}(L_1,\ldots,L_n)$ be the minimum mass of such a strictly positive sum.
+
+For every nonempty support $S$ of a nonnegative integral vector in $L$, let $c_L(S)$ be the minimum mass of a vector with exactly that support. These costs are attained by the well-ordering of positive integers. Define the fractional cover program
+\[
+ \kappa(L)=\min\Bigl\{\sum_S c_L(S)z_S:z_S\ge0, \sum_{S\ni i}z_S\ge1\ \text{for all }i\Bigr\}.
+\]
+Its dual maximizes $\sum_i y_i$ over $y_i\ge0$ with $\sum_{i\in S}y_i\le c_L(S)$. The one-site integral cover cost is $\tau(L)$, because the sum of its vectors is positive and any positive minimizer itself covers all coordinates. On multiple sites the complete separable cost is the integral weighted cover optimum with all product rectangles $S_1\times\cdots\times S_n$ of cost $\prod_j c_{L_j}(S_j)$. Replacing any local factor by its minimum support representative lowers cost without changing support; positivity of the sum is exactly the covering condition.
+
+The fractional rectangle-cover optimum is $\prod_j\kappa(L_j)$ by product primal and dual solutions. Indeed product dual weights satisfy the required inequality on every rectangle, and the dual objective factors. The greedy weighted set cover bound \cite{Chvatal} relative to a fractional cover of value $B$ is $B H_N$, where $N=\prod_j m_j$ is the number of coordinates and $H_N=\sum_{i=1}^N1/i$. To recall the argument, on an uncovered set of size $u$, the fractional coverage implies $\sum_S z_S|S\cap U|\ge u$. Some set meeting $U$ has cost per uncovered point at most $B/u$. Choose such a set, charge its cost evenly to newly covered points, and repeat. Indexing the points by the number remaining just before deletion bounds the total charge by $B H_N$.
+
+We conclude
+\begin{equation}\label{sep}
+ \prod_j\kappa(L_j)\le\tau_{\rm sep}(L_1,\ldots,L_n)
+ \le(1+\log N)\prod_j\kappa(L_j).
+\end{equation}
+In particular the $n$-th root limit of the repeated separable cost is $\kappa(L)$. The unrestricted root limit $\tau_\infty(L)$ is at most $\kappa(L)$, and $\kappa(L\oplus M)=\kappa(L)+\kappa(M)$ by primal covers on the separate coordinate blocks and concatenation of dual weights (all nonnegative lattice vectors in a direct sum split into those blocks). The unrestricted limit exists by \eqref{basic}.
+
+\subsection{An explicit integral separation}
+Consider the saturated hyperplane lattices
+\[
+ A=\{x\in\Z^4:7x_1+2x_2+4x_3=9x_4\},\quad
+ B=\{x\in\Z^4:16x_2+x_3+3x_4=17x_1\}.
+\]
+The supports of nonzero nonnegative vectors in $A$ are $S\cup\{4\}$ with nonempty $S\subset\{1,2,3\}$; those in $B$ are $S\cup\{1\}$ with nonempty $S\subset\{2,3,4\}$. The following tables give their minimum costs and attaining vectors, all checked by integer arithmetic.
+\[
+\begin{array}{c|r|c@{\qquad}c|r|c}
+ S_A&c_A&x_A&S_B&c_B&x_B\\\hline
+ 1&16&(9,0,0,7)&2&33&(16,17,0,0)\\
+ 2&11&(0,9,0,2)&3&18&(1,0,17,0)\\
+ 3&13&(0,0,9,4)&4&20&(3,0,0,17)\\
+ 12&3&(1,1,0,1)&23&3&(1,1,1,0)\\
+ 13&5&(2,0,1,2)&24&7&(3,3,0,1)\\
+ 23&7&(0,1,4,2)&34&8&(1,0,2,5)\\
+ 123&8&(3,1,1,3)&234&10&(4,4,1,1)
+\end{array}
+\]
+For a fully finite proof of each minimum, enumerate the nonnegative integer vectors with sum at most the stated attainable value; the attached short integer checker uses all such compositions and excludes every smaller value in the given support. This is a bounded exact certificate, not a numerical integer-programming assertion. Alternatively singleton entries follow from coprimality, and the small pair and full supports can be checked directly in the same finite range. It follows that $\tau(A)=8$, $\tau(B)=10$. In each cover LP put weights $1/2$ on its three pair supports. The respective dual vectors $(1/2,5/2,9/2,0)$ and $(0,1,2,6)$ satisfy every inequality of the tables. Thus
+\[
+ \kappa(A)=15/2,\qquad\kappa(B)=9.
+\]
+However the following strictly positive integer matrix has mass $59$:
+\[
+ C=\begin{pmatrix}3&4&4&5\\2&3&4&4\\1&8&1&3\\6&4&1&6\end{pmatrix}.
+\]
+Its rows satisfy the equation of $A$ and its columns that of $B$, so $C\in B\otimes A$ by saturation. Hence $\tau(B\otimes A)\le59$, whereas \eqref{sep} gives $\tau_{\rm sep}(B,A)\ge135/2$. In particular the matrix cannot be the sum of nonnegative integral product vectors from those local lattices. Tensoring the same witness $n$ times gives a cost at most $59^n$ for $n$ copies of the pair; the separable cost across all $2n$ original sites is at least $(135/2)^n$. This proves an exponential separation.
+
+\begin{theorem}\label{homog}
+The single fixed lattice $W=A\oplus B\subset\Z^8$ satisfies
+\[
+ \tau_\infty(W)\le\frac{140}{9}<\frac{33}{2}=\kappa(W).
+\]
+\end{theorem}
+\begin{proof}
+Set $a=\kappa(A),b=\kappa(B)$ and $\eta=59/(ab)<1$. Each coordinate-disjoint word block in $W^{\otimes n}$ with $k$ factors of type $A$ and $n-k$ of type $B$ can pair $\min(k,n-k)$ unlike sites using $C$, with the remaining identical sites filled by \eqref{sep}. With $P(n)=1+n\log4$ (the empty remainder costs one), the total cost bound by direct sums and tensor products is
+\[
+ P(n)\sum_{k=0}^n\binom nk a^k b^{n-k}\eta^{\min(k,n-k)}
+ \le P(n)\bigl[(\eta a+b)^n+(a+\eta b)^n\bigr].
+\]
+For the displayed inequality split at $k=n/2$ and bound each partial sum by the full binomial sum. Taking roots gives $\tau_\infty(W)\le\max(\eta a+b,a+\eta b)=\max(140/9,461/30)=140/9$. The separable value is $a+b=33/2$ by additivity and \eqref{sep}.
+\end{proof}
+
+\subsection{An exact two-sided matrix formulation}
+Let $u=(-7,-2,-4,9)^\mathsf T$, $v=(-17,16,1,3)^\mathsf T$ and set $D=uv^\mathsf T$. Then $DC=CD=0$. Define strictly positive integer matrices $X=\mathbf1+ D_+$ and $Y=\mathbf1+D_-$ using entrywise positive and negative parts, with $\mathbf1$ the all-ones matrix. The same strictly positive matrix $C$ is returned unchanged in the two-sided identities $XC=YC$ and $CX=CY$. If a strictly positive integral rank-one matrix $Z=pq^\mathsf T$ satisfies both identities, choose a primitive positive integer column direction $p$; integrality forces all column multipliers $q_i$ to be integers by B\'ezout. The equalities then force $p\in B$, $q\in A$, so the mass is at least $\tau(B)\tau(A)=80$.
+
+For each $n$, put $s=4^n$ and choose an integral $s\times s$ matrix $D_n$ with right kernel $V_{B^{\otimes n}}$ and left kernel $V_{A^{\otimes n}}$. Such a matrix exists because both spaces are rational of dimension $3^n$: take the product of a full-column-rank basis matrix for the annihilator of the left kernel and a full-row-rank basis matrix for the annihilator of the right kernel, then clear denominators. As before $X_n=\mathbf1+(D_n)_+$ and $Y_n=\mathbf1+(D_n)_-$ are strictly positive integer matrices. Every strictly positive integral simultaneous solution $Z$ of $X_nZ=Y_nZ$ and $ZX_n=ZY_n$ lies in $B^{\otimes n}\otimes A^{\otimes n}$ by saturation. The actual solution $C^{\otimes n}$ costs $59^n$, whereas any solution completely separable across the $2n$ original local sites costs at least $(135/2)^n$. This is an exact returned-matrix identity construction. It does not assert the same exponential separation for arbitrary grouped bipartite rank-one solutions or imply general catalytic tensor convertibility in other resource theories.
+
+\section{A weighted signed-frame rounding bound}
+For this section factors need not be saturated. Let $q_j,w_j\in\R_{>0}^{m_j}$ be prescribed demands and prices, and let
+\[
+ T=\min\{\langle\otimes_j w_j,t\rangle: t\in\otimes_\Z L_j,\ t\ge\otimes_jq_j\}.
+\]
+Finite feasibility follows from integer positive vectors scaled and tensored, and attainment by positivity of prices. The fractional relaxation for the real span $V$ of any factor has value
+\[
+ \lambda(V;q,w)=\min\{w\cdot x:x\in V,\ x\ge q\}
+ =\max\{q\cdot y:y\ge0,\ y-w\in V^\perp\}.
+\]
+The equality is standard LP duality (positive vectors give strict feasibility and compact sublevels give attainment). For the real tensor product span the fractional value is exactly the product of the local ones: product primal minimizers give one inequality; product dual maximizers give the other, because $\otimes y_j$ and $\otimes w_j$ agree as linear functionals on every pure tensor from the spans and hence throughout their product span. Thus $T\ge\prod_j\lambda(V_{L_j};q_j,w_j)$.
+
+Let $B_j$ be any finite list of integer columns in $L_j$ whose real span $U_j$ contains a strictly positive vector. No generation of the full lattice is required. Put
+\[
+ s_{ji}=\Bigl(\sum_a (B_j)_{ia}^2\Bigr)^{1/2},
+ \quad d_{ji}=\max(q_{ji},s_{ji}),\quad
+ \chi_j=\lambda(U_j;d_j,w_j).
+\]
+Every row norm is positive. Choose minimizers $x_j=B_jc_j\ge d_j$ where the coefficients $c_j$ may have either sign.
+\begin{theorem}\label{round}
+With $N=\prod_j m_j$ one has
+\[
+ \prod_j\lambda(V_{L_j};q_j,w_j)\le T
+ \le\bigl(1+\sqrt{2\log(4N)}\bigr)\prod_j\chi_j.
+\]
+In particular for repeated identical factors with fixed demand and price, the root capacity is bounded above by the infimum of the signed-frame prices $\chi$ (or their root prices for fixed finite blocks).
+\end{theorem}
+\begin{proof}
+Put $H=1+\sqrt{\log(4N)/2}$ and $B=\otimes_j B_j$. Independently round each coordinate of $H\otimes_j c_j$ to an adjacent integer, selecting the upper one with probability its fractional part, including for negative coefficients. Calling the resulting integer vector $z$, the tensor $t=Bz$ is in the actual integral tensor lattice, with expected entry $H\prod_j x_{ji_j}$. Its error in a fixed row $i=(i_1,\dots,i_n)$ is a sum of independent mean-zero variables, each in an interval of length $|B_{i,a}|$; the sum of squared lengths is $\prod_j s_{ji_j}^2$ by Kronecker factorization. The classical Hoeffding inequality \cite{Hoeffding}, in the randomized rounding spirit of \cite{RT}, gives
+\[
+ \Pr\Bigl(\big|t_i-H\prod_j x_{ji_j}\big|>
+ (H-1)\prod_j s_{ji_j}\Bigr)\le 2e^{-2(H-1)^2}=\frac1{2N}.
+\]
+The union bound gives a simultaneous choice. Because $x_{ji_j}\ge s_{ji_j},q_{ji_j}$,
+\[
+ \otimes_j q_j\le\otimes_j x_j\le t\le(2H-1)\otimes_j x_j.
+\]
+Taking the positive product prices proves the result. For repeated factors the prefactor is subexponential, and tensoring admissible minimizers establishes the submultiplicativity giving the root limit. The same argument applies to any fixed block of copies treated as a new factor.
+\end{proof}
+For rational inputs a fixed signed-frame gauge is exactly computable by finite LP basis enumeration with real algebraic row norms. Actual witnesses can also be obtained by finite search of the rounding choices (or enumeration of integral lattice points with the certified mass bound); no polynomial-in-number-of-factors algorithm or generic equality with the fractional relaxation is claimed. When a frame has $s_i\le q_i$ and its span contains a fractional primal minimizer for the original $V$, these lower and upper root bounds coincide.
+
+\section*{Scope and AI-use declaration}
+The principal mathematical claims are the exact contextual LP with actual integer dual testers, the resulting subrank and relative spectral formulas, and the explicit asymptotic gap between the unrestricted and completely sitewise separable positivity costs. These are statements in the defined coordinatewise integral resource, rather than the classical spectrum of arbitrary tensors, quantum entanglement, positive-definite quadratic lattices, or a computation of a general matrix multiplication exponent. The Strassen theorem, Gordan's lemma, linear programming, greedy set-cover estimate, and classical probabilistic rounding are standard and credited; their application and the concrete lattice construction are the content of this work. General unrestricted capacity and the set of individual spectral characters remain unevaluated. The preliminary literature comparison does not establish absolute priority.
+
+Generative AI contributed substantially to mathematical development, including the saturated identity tester, finite map reduction, explicit integer lattice example, and signed-frame estimates, as well as to proof and literature auditing and manuscript preparation. There has been no independent human referee review or proof-assistant verification. Any submission requires the named author's review and responsibility.
+
+\begin{thebibliography}{99}
+\bibitem{Chvatal} V. Chv\'atal, A greedy heuristic for the set-covering problem, Math. Oper. Res. \textbf{4} (1979), 233--235; \href{https://doi.org/10.1287/moor.4.3.233}{doi:10.1287/moor.4.3.233}.
+\bibitem{Hoeffding} W. Hoeffding, Probability inequalities for sums of bounded random variables, J. Amer. Statist. Assoc. \textbf{58} (1963), 13--30.
+\bibitem{Kitaoka} Y. Kitaoka, Tensor products of positive definite quadratic forms. II, J. Reine Angew. Math. \textbf{299/300} (1978), 161--170; \href{https://doi.org/10.1515/crll.1978.299-300.161}{doi:10.1515/crll.1978.299-300.161}.
+\bibitem{OAI} OpenAI, Arithmetic tensor geometry, preprint, December 11, 2026 edition; \href{https://github.com/openai/math/tree/main/preprints/Arithmetic-tensor-geometry-December-11-2026}{repository manuscript}.
+\bibitem{RT} P. Raghavan and C. D. Tompson, Randomized rounding: a technique for provably good algorithms and algorithmic proofs, Combinatorica \textbf{7} (1987), 365--374; \href{https://doi.org/10.1007/BF02579324}{doi:10.1007/BF02579324}.
+\bibitem{Strassen} V. Strassen, The asymptotic spectrum of tensors, J. Reine Angew. Math. \textbf{384} (1988), 102--152.
+\bibitem{Zuiddam} J. Zuiddam, The asymptotic spectrum of graphs and the Shannon capacity, Combinatorica \textbf{39} (2019), 1173--1184; \href{https://arxiv.org/abs/1807.00169v2}{arXiv:1807.00169v2}, Corollary 2.4, Remark 2.7 and Corollary 3.1.
+\end{thebibliography}
+\end{document}
