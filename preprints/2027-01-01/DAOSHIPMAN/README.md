@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [DAOSHIPMAN.pdf](DAOSHIPMAN.pdf) · [DAOSHIPMAN.tex](DAOSHIPMAN.tex)
 
-**Zenodo DOI pending verification.** This is the public GitHub preprint.
+[Zenodo DOI 10.5281/zenodo.25859543](https://doi.org/10.5281/zenodo.25859543)
 
 Proves the Dao–Shipman bounded-multiplicity finiteness conjecture in the isolated singularity case in arbitrary characteristics and residue fields; establishes their original class-group finiteness conjecture and stronger bounded-rank modifying maximal Cohen–Macaulay module finiteness under Serre R2. The unrestricted nonisolated rigid-module conjecture is not claimed. Research preprint; internally reviewed, not externally peer reviewed or Lean verified.
 

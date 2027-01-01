@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [WEIGHTEDEKR.pdf](WEIGHTEDEKR.pdf) · [WEIGHTEDEKR.tex](WEIGHTEDEKR.tex)
 
-**Zenodo DOI pending verification.** This is the public GitHub preprint.
+[Zenodo DOI 10.5281/zenodo.25859591](https://doi.org/10.5281/zenodo.25859591)
 
 For fixed q,t and sufficiently large dimension, exact maximum and extremizers for every positive bias in the Tanaka–Tokushige subspace measure, a unique transition and asymptotic critical threshold. Proves/extends their first conjecture and disproves their second. The t=1 branch is a corollary of the older profile theorem; the new contribution is fixed t≥2. Research preprint; internally reviewed, not externally peer reviewed or Lean verified.
 

@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [SYLOWCLOSURE.pdf](SYLOWCLOSURE.pdf) · [SYLOWCLOSURE.tex](SYLOWCLOSURE.tex)
 
-**Zenodo DOI pending verification.** This is the public GitHub preprint.
+[Zenodo DOI 10.5281/zenodo.25859593](https://doi.org/10.5281/zenodo.25859593)
 
 For excellent local domains in positive residue characteristic, including mixed characteristic and p=2,3, positive-degree Tor vanishing for the prime-to-p Sylow closure detects regularity, with exact flat dimension in the regular case and coherence classification. Explicit low-degree normal covers give the key mechanism; no general ordinary absolute-closure claim. Research preprint; internally reviewed, not externally peer reviewed or Lean verified.
 
