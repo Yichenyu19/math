@@ -1,0 +1,211 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[margin=1.08in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}
+\newcommand{\I}{\mathbf{I}}\newcommand{\dom}{\operatorname{dom}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\cothh}{\operatorname{coth}}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\dd}{\,\mathrm{d}}
+\title[Sharp exponential distortion in Wills' inequality]{Sharp exponential distortion and a critical weight in Wills' lattice-point inequality}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\date{Private manuscript, January 2027}
+\subjclass[2020]{Primary 52C07; Secondary 52A39, 52B20}
+\keywords{Lattice points, intrinsic volumes, Wills functional, convex functions, Moreau envelope, crosspolytope}
+\begin{document}
+\begin{abstract}
+We determine the exponential growth rate, as the dimension tends to infinity, of the largest ratio between the number of integer points in a compact convex set and the sum of its intrinsic volumes. The rate has an explicit one-variable variational formula; its value lies between $1.0095812920858$ and $1.0095812920859$. Integer dilates of the regular crosspolytope attain this rate. If the intrinsic volume of codimension $j$ is weighted by $r^j$, the resulting sum bounds the lattice-point count in every dimension if and only if $r\ge\sqrt{\pi/3}$. Both results follow from a sharp comparison between the lattice sum of a log-concave function and the integral of its Gaussian supremal convolution. We identify all functional extremizers in the supercritical Gaussian regime.
+\end{abstract}
+\maketitle
+
+\section{The two geometric questions}
+For a nonempty compact convex set $K\subset\R^n$, let
+\[
+ G(K)=\#(K\cap\Z^n),\qquad W_r(K)=\sum_{i=0}^n r^{n-i}V_i(K)
+ \quad(r>0).
+\]
+Our normalization is Steiner's formula
+\[
+ |K+tB_2^n|=\sum_{i=0}^n\kappa_{n-i}t^{n-i}V_i(K),\qquad
+ \kappa_j=\pi^{j/2}/\Gamma(1+j/2).
+\]
+In particular $V_0(K)=1$ and $V_n$ is ordinary volume. Wills asked whether $G(K)\le W_1(K)$ \cite[p.~60, (6)]{Wills}. Hadwiger disproved that inequality with high-dimensional simplices \cite{HadCounter}; Betke and Henk \cite{BetkeHenk} showed that it fails in every dimension $n\ge207$ and exhibited a violation on $14B_1^{207}$, where $B_1^n=\{x:\sum_j|x_j|\le1\}$. This leaves two distinct quantitative questions: how rapidly can $G/W_1$ grow, and how much uniform inflation of the lower-order coefficients is necessary to keep the leading coefficient equal to one?
+
+For $\gamma>0$ and $s>0$ put
+\begin{equation}\label{eq:F}
+ F_\gamma(s)=\int_0^{s/(2\gamma)}\e^{-\gamma t^2}\dd t
+             +\frac{\e^{-s^2/(4\gamma)}}{s},\qquad
+ R_\gamma(s)=\frac{\cothh(s/2)}{2F_\gamma(s)},\qquad
+ C_\gamma=\sup_{s>0}R_\gamma(s).
+\end{equation}
+The limits of $R_\gamma$ at zero and infinity are $1$ and $\sqrt{\gamma/\pi}$ respectively.
+
+\begin{theorem}[Geometric distortion and threshold]\label{thm:main}
+Fix $r>0$, let $\gamma=\pi/r^2$, and write $D_n(r)=\sup_K G(K)/W_r(K)$, where $K$ ranges over all nonempty compact convex sets in $\R^n$.
+\begin{enumerate}
+\item $D_n(r)\le C_\gamma^n$ for every $n$, and $\lim_{n\to\infty}D_n(r)^{1/n}=C_\gamma$. The limit is the same if only full-dimensional origin-symmetric lattice polytopes are used.
+\item The inequality $G(K)\le W_r(K)$ holds for every $n,K$ if and only if $r\ge\sqrt{\pi/3}$. It is strict for every such fixed compact $K$ when $r\ge\sqrt{\pi/3}$, yet $D_n(r)=1$ in each fixed dimension in that range.
+\item When $r<\sqrt{\pi/3}$, one has $C_\gamma>1$. For all sufficiently large $n$ there is an integer $k_n\ge1$ for which
+\[
+ \frac{G(k_nB_1^n)}{W_r(k_nB_1^n)}
+ \ \ge\ c_\gamma\,\frac{C_\gamma^n}{\sqrt n}
+\]
+with $c_\gamma>0$ independent of $n$.
+\end{enumerate}
+\end{theorem}
+For $r=1$ the exact rate is $C_\pi$; its unique scalar maximizer is characterized and enclosed by rational intervals in Sections~\ref{sec:scalar} and~\ref{sec:certificate}. The theorem does not determine the exact geometric extremum in fixed dimensions below the threshold, or the smallest dimension of failure of Wills' original inequality. A different proposed correction keeps \emph{both} leading coefficients equal to one, allowing dimension-dependent lower coefficients. This is Henk's question \cite{Henk}; Liu \cite[Corollary~B.5]{Liu} reports an affirmative answer. Our critical family instead fixes every coefficient to be a power of one common number.
+
+\section{The functional comparison}
+For a proper lower semicontinuous convex potential $V:\R^n\to(-\infty,+\infty]$, write
+\[
+ Q_\gamma V(x)=\inf_y\{V(y)+\gamma|x-y|^2\},\quad
+ Z(V)=\sum_{z\in\Z^n}\e^{-V(z)},\quad
+ I_\gamma(V)=\int_{\R^n}\e^{-Q_\gamma V(x)}\dd x,
+\]
+with $\e^{-\infty}=0$ for the exponential of minus an infinite potential.
+
+\begin{theorem}\label{thm:function}
+If $I_\gamma(V)<\infty$, then $Z(V)\le C_\gamma^n I_\gamma(V)$, and in every $n$ this constant is sharp in the functional class. For $\gamma>3$, equality holds precisely at
+\begin{equation}\label{eq:equality}
+ V(x)=b+s_\gamma\sum_{j=1}^n |x_j-m_j|,\qquad b\in\R,\quad m\in\Z^n ,
+\end{equation}
+where $s_\gamma$ is the unique maximizer of $R_\gamma$. For $0<\gamma\le3$ no equality occurs.
+\end{theorem}
+
+\subsection{Interpolation on one lattice line}
+The interval computation below is the step that controls all convex shapes rather than just products. Suppose first that $V$ is finite at the consecutive integers $p,\ldots,q$ with $p<q$. Interpolate their values by an affine function on each unit interval and set the interpolant $U$ to $+\infty$ off $[p,q]$. Convexity gives $U\ge V$. Put $w_j=\e^{-U(j)}$, $d_j=U(j+1)-U(j)$. The slopes increase weakly, and $w_{j+1}=\e^{-d_j}w_j$. Append the exterior values $w_{p-1}=w_{q+1}=0$, $d_{p-1}=-\infty$, $d_q=+\infty$.
+
+At a point $x$ the unique proximal minimizer $y$ of $U(y)+\gamma(x-y)^2$ satisfies $2\gamma(x-y)\in\partial U(y)$. If $j<y<j+1$, then $x=y+d_j/(2\gamma)$ and the contribution to $I_\gamma(U)$ on this interval of $x$ is
+\[
+ (w_j-w_{j+1})\frac{\e^{-d_j^2/(4\gamma)}}{d_j},
+\]
+interpreted as $w_j$ when $d_j=0$. When $y=j$ the contribution is
+\[
+ w_j\int_{d_{j-1}/(2\gamma)}^{d_j/(2\gamma)}\e^{-\gamma t^2}\dd t.
+\]
+These intervals cover $\R$ up to endpoints. Sum the knot integrals by parts, extend $F_\gamma$ oddly to negative slopes, and set $F_\gamma(\pm\infty)=\pm\sqrt{\pi/\gamma}/2$. Thus
+\begin{align}
+ I_\gamma(U)&=\sum_{j=p-1}^q(w_j-w_{j+1})F_\gamma(d_j), \label{eq:tel}\\
+ Z(U)&=\sum_{j=p-1}^q(w_j+w_{j+1})/2. \label{eq:disc}
+\end{align}
+For $d_j=0$ the full summand in \eqref{eq:tel} means $w_j$ by continuity. All summands in \eqref{eq:tel} are positive. At a finite nonzero slope the ratio of corresponding summands in \eqref{eq:disc} and \eqref{eq:tel} is $R_\gamma(|d_j|)$. The ratios at zero and at the two boundary rays are the two endpoint limits in \eqref{eq:F}. Hence $Z(U)\le C_\gamma I_\gamma(U)\le C_\gamma I_\gamma(V)$. For a domain with a single integer $j$ the envelope of the restriction to that point integrates to $\sqrt{\pi/\gamma}\,\e^{-V(j)}$, giving the same bound. A domain containing no integer contributes zero.
+
+Exhausting the consecutive integer domain gives the claim for arbitrary $V$ in dimension one. More precisely the finite interpolants decrease to the full interpolant on the interval spanned by those integers; the envelopes decrease too, since the infimum is over the increasing union of intervals. Monotone convergence applies to the exponentials. Where an artificial endpoint escapes to infinity its boundary term vanishes: $Z(V)$ is finite by the bound just proved and hence its integer weights tend to zero. Consequently \eqref{eq:tel}--\eqref{eq:disc} give an exact termwise comparison also for the full interpolant.
+
+Suppose $\gamma>3$. Section~\ref{sec:scalar} shows that both endpoint ratios are strictly smaller than $C_\gamma$ and that its positive maximizing slope $s_\gamma$ is unique. For equality, therefore, neither endpoint can be finite and all slopes must be $\pm s_\gamma$. Convexity makes the signs nondecreasing, and summability forces exactly one change. Thus $U(t)=b+s_\gamma |t-m|$ for some $m\in\Z$. Moreover $V=U$: if $V(y)<U(y)$ at a noninteger point, the inequality persists on an open subinterval, since $V$ is finite convex on $\R$. Translating that subinterval by the slope divided by $2\gamma$ gives a set where $Q_\gamma V<Q_\gamma U$, contradicting equality of the integrals. Conversely every such cusp attains equality by \eqref{eq:tel}. For $\gamma\le3$ only the zero-slope limit can give ratio one. Equality is impossible: with finite endpoints the boundary ratio is strictly smaller than one, while a constant sequence on the entire integer line is not summable.
+
+\subsection{Tensorization and strictness}
+For a coordinate set $J$ let
+\[
+ Q_J V(x)=\inf_{\substack{y_i=x_i\\i\notin J}}
+ \{V(y)+\gamma |x-y|^2\}.
+\]
+The one-coordinate operations commute and composing all gives $Q_\gamma V$. For clarity about domains, a proper closed convex function has an affine minorant; hence its full quadratic envelope is everywhere finite and continuous. If its exponential is integrable, every sublevel has finite volume. A sublevel at a level strictly above $Q_\gamma V(0)$ contains a ball and is bounded: an unbounded convex set containing a ball has infinite volume by taking convex hulls of the ball and faraway points. Comparing values on rays with a sphere outside such a sublevel gives $Q_\gamma V(x)\ge c|x|-b$ for a common $c>0$. Since $V\ge Q_\gamma V$, it follows that
+\[
+ Q_J V(x)\ge c|x|-b-c^2/(4\gamma).
+\]
+Partial envelopes are proper convex and lower semicontinuous: a bounded sequence of arguments and bounded-above competitor costs force the competitors to remain bounded, and passage to the limit gives closed sublevels. Their one-dimensional sections are thus proper closed convex functions or identically $+\infty$.
+
+Apply the one-dimensional inequality along one integer coordinate with all others fixed and integrate or sum the remaining variables. The preceding linear lower bound controls integrability at each stage; nonnegative integrands allow Tonelli. Iteration gives, in any coordinate order,
+\[
+ Z(V)\le C_\gamma\int_\R\sum_{z'\in\Z^{n-1}}
+      \e^{-Q_{\{1\}}V(x_1,z')}\dd x_1
+ \le\cdots\le C_\gamma^n I_\gamma(V).
+\]
+In particular all terms are finite. In the last step every slice has a strictly positive right side since the full envelope is finite. For $\gamma\le3$ the strict one-dimensional inequality therefore gives strictness in dimension $n$. For sharpness in that regime one can take indicators of integer cubes of side length tending to infinity (Section~\ref{sec:bodies}).
+
+\subsection{Rigidity in every coordinate}
+For $\gamma>3$ the potentials \eqref{eq:equality} attain equality by separation of variables. Conversely, if the end terms agree, equality must hold in the final step of the chain for any ordering of coordinates. Fix a coordinate $j$ and take it last. With $x'$ denoting the remaining variables and $U_j=Q_{\{1,\ldots,n\}\setminus\{j\}}V$, the nonnegative slice deficit vanishes almost everywhere. One-dimensional rigidity gives
+\[
+ U_j(t,x')=a_j(x')+s_\gamma|t-m_j(x')|,\qquad m_j(x')\in\Z
+\]
+for almost every $x'$ and every $t$. The existence of one such slice shows that for each real $t$ there is a $y'$ with $V(t,y')<\infty$. Thus $U_j$ is finite everywhere, hence continuous. On compact sets of $x'$, coercivity in $t$ and the upper bound $U_j(m_j(x'),x')\le U_j(0,x')$ show that the centers stay bounded on good slices. Approximating any $x'$ by good slices and taking a constant-center subsequence therefore gives a cusp on the limiting slice, with center determined uniquely. This extends the formula everywhere. The same compactness argument now proves continuity of the integer-valued center, which must be constant on the connected domain $\R^{n-1}$. Denote it by $m_j$.
+
+Direct expansion of the conjugate gives $U_j^*(u)=V^*(u)+|u_{-j}|^2/(4\gamma)$. Separation now gives
+\[
+ V^*(u)=m_ju_j+\I_{[-s_\gamma,s_\gamma]}(u_j)+b_j(u_{-j}),
+\]
+where $\I_A$ is zero on $A$ and infinite off $A$ and the finite quadratic has been subtracted in $b_j$. This identity holds for each $j$. Starting at a finite point of $V^*$, one can change each coordinate freely within $[-s_\gamma,s_\gamma]$ while staying in the domain, whereas no coordinate can lie outside this interval. On the resulting cube $V^*(u)-m\cdot u$ is unchanged by any individual coordinate replacement and is therefore constant. Biconjugacy proves \eqref{eq:equality}.
+
+\section{Lattice crosspolytopes and matching sharpness}\label{sec:bodies}
+The full envelope of $\I_K$ is $\gamma\dist(x,K)^2$. Layer cake and Steiner's formula give
+\begin{equation}\label{eq:distance}
+ \int_{\R^n}\e^{-\gamma\dist(x,K)^2}\dd x
+ =\int_0^\infty 2\gamma t\,\e^{-\gamma t^2}|K+tB_2^n|\dd t=W_r(K).
+\end{equation}
+Indeed the integral of $2\gamma t\,\e^{-\gamma t^2}\kappa_j t^j$ is $(\pi/\gamma)^{j/2}$. The unweighted distance identity is Hadwiger's \cite{HadWills}; see also the generalized integral and functional representations in \cite{Alonso,Kampf}. It is valid even if $K$ has empty interior. Theorem~\ref{thm:function} gives the required upper bound. For the integer cube $[0,L]^n$ separation in \eqref{eq:distance} gives $W_r=(L+r)^n$ while $G=(L+1)^n$; centered integer cubes have the same limit of the ratio, namely one as $L\to\infty$ for fixed $n$.
+
+Fix $s>0$. One lattice cusp has partition function $Z_s=\sum_{k\in\Z}\e^{-s|k|}=\cothh(s/2)$, and its envelope has mass $I_s=2F_\gamma(s)$. Indeed the proximal point for $x\ge0$ is $(x-s/(2\gamma))_+$, which gives these two terms on splitting the half-line at $s/(2\gamma)$. Give independent integers $J_i$ the law $\Pr(J_i=k)=\e^{-s|k|}/Z_s$. Then $S_n=\sum_i|J_i|$ has mean $n\mu_s$ and variance $n\sigma_s^2$ for fixed positive $\mu_s,\sigma_s^2$. Chebyshev puts at least $3/4$ of its mass in an interval of length $4\sigma_s\sqrt n$. Thus some integer $k_n=n\mu_s+O_s(\sqrt n)$ has $\Pr(S_n=k_n)\ge c_s/\sqrt n$, with $k_n\ge1$ for large $n$. On this shell every point has the same mass, so
+\[
+ G(k_n B_1^n)\ge \e^{s k_n}Z_s^n\Pr(S_n=k_n).
+\]
+For $x\in k_nB_1^n$, we have
+$\gamma|y-x|^2\ge\gamma|y-x|^2+s\sum_i|x_i|-sk_n$. Taking the infimum on the left over the body and on the right over all $\R^n$ proves
+\[
+ \gamma\dist(y,k_nB_1^n)^2
+ \ge\sum_{i=1}^n Q_\gamma(s|\cdot|)(y_i)-sk_n.
+\]
+Thus $W_r(k_nB_1^n)\le\e^{sk_n}I_s^n$ and the ratio is at least $c_s R_\gamma(s)^n/\sqrt n$. This lower bound holds for each fixed $s$; first take the lower limit of the $n$th roots and then the supremum over $s$. For $\gamma>3$ one can choose the actual maximizing slope. This proves the geometric claims once the scalar behavior is established below. In particular an integer crosspolytope, not merely a functional extremizer, witnesses sharpness at exponential order.
+
+\section{Analysis of the scalar maximum}\label{sec:scalar}
+For $s>0$, differentiation cancels the moving-endpoint contribution:
+\[
+ F_\gamma'(s)=-\e^{-s^2/(4\gamma)}/s^2 .
+\]
+Since $(\log\cothh(s/2))'=-1/\sinh s$, the sign of $R_\gamma'$ is that of
+\[
+ B_\gamma(s)=\e^{-s^2/(4\gamma)}\frac{\sinh s}{s^2}-F_\gamma(s).
+\]
+A second differentiation gives
+\[
+ B_\gamma'(s)=\e^{-s^2/(4\gamma)}\frac{\sinh s}{s^3}
+ \left(s\cothh(s/2)-2-\frac{s^2}{2\gamma}\right).
+\]
+By logarithmic differentiation of Euler's product for $\sinh$, the bracket divided by $s^2$ is
+\[
+ \sum_{k\ge1}\frac{1}{s^2/4+\pi^2 k^2}-\frac1{2\gamma}.
+\]
+This is strictly decreasing from $1/6-1/(2\gamma)$ to $-1/(2\gamma)$, by termwise monotonicity and dominated convergence. Moreover $B_\gamma(s)=(1/6-1/(2\gamma))s+O(s^3)$ at zero and $B_\gamma(s)\to-\sqrt{\pi/\gamma}/2$ at infinity.
+
+If $\gamma\le3$, then $B_\gamma$ is strictly decreasing from zero, including at the critical parameter. Hence $R_\gamma$ decreases strictly from one and $C_\gamma=1$. If $\gamma>3$, $B_\gamma$ first rises and then falls, with precisely one positive zero $s_\gamma$. The function $R_\gamma$ therefore increases to a strict maximum exceeding both endpoint limits and decreases thereafter. This specifies the rate without numerical input:
+\begin{equation}\label{eq:exact}
+ F_\gamma(s_\gamma)=\e^{-s_\gamma^2/(4\gamma)}\frac{\sinh(s_\gamma)}{s_\gamma^2},
+ \qquad
+ C_\gamma=\frac{s_\gamma^2\e^{s_\gamma^2/(4\gamma)}}{2(\cosh s_\gamma-1)} .
+\end{equation}
+For $\gamma=\pi/r^2$, $\gamma\le3$ is exactly $r\ge\sqrt{\pi/3}$. In the complementary regime the ratio on $k_nB_1^n$ eventually exceeds one. This completes the proofs of both theorems.
+
+\section{A rational certificate for the unweighted case}\label{sec:certificate}
+Let $\gamma=\pi$. Set $L=2.83008358278248$ and $U=2.83008358278249$, both exact rational numbers. The accompanying Python certificate proves
+\[
+ L<s_\pi<U,\qquad 1.0095812920858<C_\pi<1.0095812920859 .
+\]
+We describe the certificate so that it can be reproduced without the script. Enclose $\pi$ by
+$P=3.14159265358979323846264338327950288$ and $T=P+10^{-35}$ using Machin's identity and successive alternating arctangent sums of lengths $40$ and $41$. With $a=s^2/(4\pi)$,
+\[
+ \e^a B_\pi(s)=\frac{\sinh s-s}{s^2}
+ -\frac{s}{2\pi}\int_0^1\e^{a(1-t^2)}\dd t.
+\]
+Both terms in this difference have positive series. The first starts at $s/6$ with successive ratio $s^2/((2k+4)(2k+5))$ from index $k=0$. The integral series starts at $1$ with ratio $2a/(2k+3)$; this follows by integrating $(1-t^2)^k$ by parts. Truncate after indices $0,\ldots,28$. For a positive series with decreasing term ratios, if $v_N$ is the final included term and $\rho=v_{N+1}/v_N<1$, the omitted tail is at most $v_N\rho/(1-\rho)$. Upper and lower evaluations of the integral use $a=s^2/(4P)$ and $s^2/(4T)$, respectively. These rational bounds give $\e^{L^2/(4\pi)} B_\pi(L)>0$ and $\e^{U^2/(4\pi)}B_\pi(U)<0$. The second interval follows from \eqref{eq:exact}, using the same positive-series bound for $\cosh s-1$ (through index 28, starting at $s^2/2$) and $\exp(a)$ (through index 38). All comparisons in the certificate use rational arithmetic. The brackets merely illustrate the exact optimizer theorem; they do not enter its proof.
+
+\section*{AI assistance and verification}
+AI systems were used substantially in developing the arguments in the underlying research notes, preparing this exposition, checking the proof steps, and implementing and testing the rational certificate. This private manuscript records those arguments and checks. No independent human referee assessment or formal proof-assistant verification is claimed.
+
+\begin{thebibliography}{10}
+\bibitem{Alonso} D. Alonso-Guti\'errez, M.~A. Hern\'andez Cifre, and J. Yepes Nicol\'as, \emph{Further inequalities for the (generalized) Wills functional}, \href{https://arxiv.org/abs/1912.07993}{arXiv:1912.07993}.
+\bibitem{BetkeHenk} U. Betke and M. Henk, \emph{Intrinsic volumes and lattice points of crosspolytopes}, Monatsh. Math. \textbf{115} (1993), 27--33.
+\bibitem{HadWills} H. Hadwiger, \emph{Das Wills'sche Funktional}, Monatsh. Math. \textbf{79} (1975), 213--221.
+\bibitem{HadCounter} H. Hadwiger, \emph{Gitterpunktanzahl im Simplex und Wills'sche Vermutung}, Math. Ann. \textbf{239} (1979), 271--288.
+\bibitem{Henk} M. Henk, \emph{Bounds on the lattice point enumerator of convex bodies}, Oberwolfach Rep. \textbf{1} (2004), 2089--2091, \href{https://doi.org/10.4171/OWR/2004/39}{collection DOI}.
+\bibitem{Kampf} J. Kampf, \emph{On weighted parallel volumes}, Beitr. Algebra Geom. \textbf{50} (2009), 495--519.
+\bibitem{Liu} Z. Liu, \emph{Two conjectures on the exact Oler inequality in three dimensions and sharp Oler inequalities in higher dimensions}, \href{https://hexagonmath.org/2612.13266v1}{Hexagon preprint 2612.13266v1} (31 December 2026), Appendix~B.3.
+\bibitem{Wills} J.~M. Wills, \emph{Zur Gitterpunktanzahl konvexer Mengen}, Elem. Math. \textbf{28} (1973), 57--63.
+\end{thebibliography}
+\end{document}

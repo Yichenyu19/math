@@ -1,0 +1,165 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools,microtype}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}\newtheorem{rem}[thm]{Remark}
+\DeclareMathOperator{\PSL}{PSL}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\vol}{vol}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}\newcommand{\Q}{\mathbb Q}
+\newcommand{\cc}{\mathfrak c}\newcommand{\Hb}{\overline H_b}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\title[Field-volume classes for discrete projective groups]{Field-volume classes in the third bounded cohomology of the discrete real and complex projective groups of degree two}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\date{January 1, 2027. Private research manuscript.}
+\subjclass[2020]{Primary 20J06; Secondary 22E41, 46B20}
+\keywords{reduced bounded cohomology, volume class, lattice transfer, field embeddings}
+\begin{document}
+\begin{abstract}
+For $K=\R,\C$, the reduced third bounded cohomology of the abstract group $\PSL_2(K)$ has real dimension $2^{|\R|}$ in ZFC. More precisely, the normalized hyperbolic volume classes associated with embeddings $K\hookrightarrow\C$ span, after closure, a norm-one complemented isometric copy of $\ell^1(2^{|\R|})$. The zero class and the sign identifications can be described exactly, and the algebraic span is proper even if one allows arbitrary abstract representations. The proof combines simultaneous approximation in the field, a dense-image adaptation of the convex splitting of Monod and Zhou, and a signed-diagonal argument in continuous cohomology. In Solovay's model the corresponding dimensions are instead zero and one, respectively.
+\end{abstract}
+\maketitle
+
+\section{The dimension question}
+Let $L=\PSL_2(\C)=\operatorname{Isom}^+(\mathbb H^3)$ and write $G_K=\PSL_2(K)_d$, where $d$ denotes the discrete topology. All coefficients are trivial and real. For a discrete group $G$, $\Hb^n(G)$ is the Banach quotient of bounded cocycles by the norm closure of bounded coboundaries. Write $u\in H^3_{cb}(L)$ for the hyperbolic volume class, and $v_3$ for the volume of a regular ideal tetrahedron; $\norm{u}=v_3$. For each field embedding $\sigma:K\hookrightarrow\C$, let $\rho_\sigma:G_K\to L$ be its entrywise representation, and set $w_\sigma=\rho_\sigma^*u/v_3$ in reduced cohomology. Complex conjugation on the target is denoted by $c$.
+
+Farr\'e constructed $\cc=|\R|$ linearly independent volume classes and asked whether the cardinal upper bound $2^\cc$ is attained, whether the full family of field embeddings gives a discrete independent set, and whether the volume classes span \cite[Theorem 6.5 and Question 6.6]{Farre}. A field embedding and its postcomposition with $c$ pull volume back with opposite signs. For $K=\R$, the inclusion in $\C$ also has zero volume. These exceptions affect the literal formulation of the independence question.
+
+\begin{thm}\label{main}
+Assume ZFC. For each $K=\R,\C$, discard the real inclusion if $K=\R$, and choose a set $I$ of representatives of all remaining embeddings $K\hookrightarrow\C$ modulo postcomposition with $c$. Then $|I|=2^\cc$, and
+\[
+ J:\ell^1(I)\longrightarrow \Hb^3(G_K),\qquad e_\sigma\longmapsto w_\sigma
+\]
+is a linear isometry whose range is the image of a projection of norm one. In particular $\dim_{\R}\Hb^3(G_K)=2^\cc$.
+\end{thm}
+
+For $K=\C$, distinct embeddings give classes at distance $2$ in this normalization, including conjugate embeddings. For $K=\R$, one must distinguish a field map on $\R$ from either of its two extensions across $i$: those extensions induce the same representation of $G_\R$. The only restriction with zero volume is the real inclusion. Apart from these identifications and the sign from $c$, there are no finite linear relations. Section~\ref{span} proves that even the volume pullbacks from all abstract representations do not span algebraically. We do not decide whether their \emph{closed} span is the entire space. Section~\ref{choice} gives a relative-consistency contrast rather than a classification of arbitrary choice-free models.
+
+A companion preprint \cite{Wang} concerns Farr\'e's Question~6.8 and Conjecture~6.9 for arbitrary discrete sources. Its finite-family separation theorem gives a lower bound by the \emph{largest} coefficient, after dividing by $v_3$, and thus already gives linear independence for inequivalent dense representations. In combination with the field count and pairwise inequivalence below, it also implies the dimension statement alone: a jointly dense pair cannot lie in the graph of an isometry-induced automorphism. The earlier theorem does not give the \emph{sum} of coefficients in absolute value, the norm-one projection, or the contrast without choice. We prove these statements without using the companion theorem. Its observation about infinite series outside the algebraic span of dense volumes also applies once the nondense representations have been accounted for in Section~\ref{span}.
+
+Our starting point for the analytic part is Monod and Zhou's convex splitting of a \emph{surjective} group homomorphism \cite[Theorems 2.1 and 3.1]{MZ}. What is needed here is a homomorphism with dense image in a possibly uncountable product; it need not be onto. Our map back will take values in cochains on that product regarded as \emph{discrete}. Continuity is recovered only on a finite product where a lattice transfer is available.
+
+\section{Averaging along a dense homomorphism}
+Use inhomogeneous cochains, so $C_b^n(G)$ consists of bounded functions on $G^n$. For a topological group $H$, $C_{cb}^n(H)$ denotes the bounded continuous cochains. Write $\mathcal M(G)$ for the weak-star compact convex set of positive unital functionals on $\ell^\infty(G)$. Equip it with the first Arens product
+\[
+ (\mu*\nu)(f)=\mu\bigl(x\mapsto \nu(y\mapsto f(xy))\bigr).
+\]
+This is associative, affine in both entries and continuous in the first entry with the second fixed. The order of the two means is essential.
+
+\begin{lem}\label{defl}
+For a homomorphism $\phi:G\to H$ of dense image in a Hausdorff topological group there is a contractive cochain map
+$D:C_b^\bullet(G)\to C_b^\bullet(H_d)$ such that $D(\phi^*f)=f$ for $f\in C_{cb}^\bullet(H)$, with the right side regarded as a discrete cochain.
+\end{lem}
+\begin{proof}
+For $h\in H$, let $S_h$ consist of means assigning mass one to $\phi^{-1}(U)$ for every open neighborhood $U$ of $h$. These are closed convex conditions; the finite intersection property follows by evaluating at a point mapping into the intersection of finitely many neighborhoods. Thus $S_h$ is nonempty and compact. If $U\ni h$, $V\ni k$ and $UV\subset W$, means in $S_h,S_k$ give their product mass one on $\phi^{-1}(W)$. Indeed, for the outer variable in $\phi^{-1}(U)$ the inner mean gives mass one to the required set. Consequently $S_h*S_k\subset S_{hk}$.
+
+In the compact convex right semitopological semigroup $S_1$ choose a minimal idempotent $p$. The compact convex semigroup lemma recalled and proved before \cite[Theorem 2.1]{MZ} gives $p*S_1*p=\{p\}$. In brief, a minimal idempotent has a group corner $p*S_1*p$; right multiplication by any member of this corner has a fixed point on the compact convex set $S_1*p$, hence, after left multiplication by $p$, a fixed point in the group. Only the group identity can act this way.
+
+Put $B_h=p*S_h*p$. The product of its elements with those in $B_k$ lies in $B_{hk}$. For $x,x'\in B_h$ and $y\in B_{h^{-1}}$, one has $x*y=p=y*x'$, whence $x=(x*y)*x'=x'$. The unique element $s_h$ thus satisfies $s_h*s_k=s_{hk}$. Set
+\[
+ (D_nf)(h_1,\ldots,h_n)
+  =s_{h_1}\bigl(x_1\mapsto s_{h_2}(\cdots s_{h_n}
+      (x_n\mapsto f(x_1,\ldots,x_n))\cdots)\bigr),
+\]
+with $D_0=\id$. Boundary terms deleting an end variable commute with this formula because the means are unital. A face multiplying neighbors commutes by the displayed Arens product and $s_{h_j}*s_{h_{j+1}}=s_{h_jh_{j+1}}$. This proves the cochain identity without interchanging any two means.
+
+For continuous bounded $f$ on $H^n$, choose neighborhoods $U_j\ni h_j$ on whose product the oscillation from $f(h_1,\ldots,h_n)$ is less than $\varepsilon$. The iterated means give mass one to the inverse-image box, by the separate mass-one conditions; boundedness controls the complement, of mass zero. Let $\varepsilon\downarrow0$. This gives the assertion. No regularity of $h\mapsto s_h$ is required.
+\end{proof}
+
+\section{Finite-product transfer and signs}
+Fix a torsion-free uniform lattice $\Lambda$ in $L$, for instance a closed oriented hyperbolic three-manifold group. For any finite nonempty $F$, the usual normalized transfer
+\[
+ T_F:H_b^\bullet(\Lambda^F)\longrightarrow H_{cb}^\bullet(L^F)
+\]
+has norm at most one and is left inverse to restriction. We recall details to specify precisely the coordinate compatibility being used. In the equivalent homogeneous model cochains are invariant under simultaneous left translation and the differential deletes vertices. Choose a measurable left-equivariant rounding $r:L\to\Lambda$ by a fundamental domain. It may be chosen locally constant off a Haar-null set: lift a Dirichlet domain in $\mathbb H^3$ to $L$, assigning its boundary equivariantly. The union of translates of its boundary has Haar measure zero. Take the product rounding $r_F$ and the normalized quotient probability $dx$ on $\Lambda^F\backslash L^F$. The transfer is represented by
+\begin{equation}\label{transfer}
+ f\longmapsto \int f(r_F(xg_0),\ldots,r_F(xg_n))\,dx .
+\end{equation}
+The integrand is independent of the representative $x$ by equivariance and homogeneity. Right invariance of the quotient measure gives homogeneity on $L^F$. Dominated convergence gives continuity: for fixed vertices, almost every $xg_j$ is a point of local constancy. This cochain map has norm at most one. On restrictions of a continuous bounded homogeneous cochain, interpolate between the vertices $xg_j$ and $r_F(xg_j)$ by the ordinary prism homotopy and average over $x$. Each mixed term is bounded, invariant and continuous by the same argument. The two vertex maps give respectively the original cochain by left invariance and its restriction followed by \eqref{transfer}. This gives the asserted left inverse in cohomology.
+
+If the $g_j$ all lie in the $i$th coordinate subgroup, the rounded vertices in every other coordinate are constant in $j$. Simultaneous left translation clears these coordinates in $f$; the product of the other quotient probabilities is one. Thus \eqref{transfer} followed by restriction to the $i$th factor agrees with single-factor transfer after coordinate restriction to $\Lambda$. These assertions apply first before passing to the separated quotient.
+
+The Bloch volume class is a generator of $H^3_{cb}(L)$, has norm $v_3$, and maps to a nonzero class in ordinary continuous cohomology; see \cite[Theorem 2, $n=2$]{BBI}. Nonvanishing of its comparison can also be seen by pairing with the oriented fundamental class of $\Lambda\backslash\mathbb H^3$. In particular the comparison for \emph{one} factor is injective. Complex conjugation reverses orientation, hence $c^*u=-u$. The class has a bounded continuous homogeneous representative: evaluate the signed volume on four translates of a point \emph{inside} $\mathbb H^3$. Its sup norm is at most $v_3$.
+
+\begin{lem}\label{estimate}
+For $\alpha\in H_{cb}^3(L^F)$, write $\iota_i^*\alpha=b_i u/v_3$ on each coordinate subgroup. Then $\sum_{i\in F}|b_i|\le\norm{\alpha}$. Moreover $\norm{\sum_{i\in F} b_i\,\pr_i^*(u/v_3)}=\sum_{i\in F}|b_i|$.
+\end{lem}
+\begin{proof}
+The van Est identification and the ordinary K\"unneth formula give $H_c^3(L^F)\simeq H^3((S^3)^F;\R)$, the direct sum of the coordinate degree-three groups: the compact dual of $L/\operatorname{PSU}(2)$ is $S^3$. Hence the comparison of $\alpha$ is determined by its coordinate restrictions. Let $\delta:L\to L^F$ be the diagonal with $i$th component $\id$ if $b_i\ge0$ and $c$ otherwise. By naturality the comparison of $\delta^*\alpha$ equals that of $(\sum_i|b_i|)u/v_3$. Injectivity in a single factor gives equality already in bounded cohomology. Contractivity of pullback proves the estimate. The last assertion follows by the triangle inequality and the estimate. No bounded K\"unneth formula or comparison injectivity on the product is assumed.
+\end{proof}
+
+\section{Field approximation and the projection}
+A field embedding of $\C$ into $\C$ has dense image because its image contains $\Q(i)$. An embedding $\R\to\C$ with real image is order preserving (positive elements are nonzero squares), so fixes $\R$ by rational approximation. Otherwise its closure contains $1$ and a nonreal number and is a real linear space, hence equals $\C$. Each real embedding extends in exactly two ways to $\R(i)=\C$: its image is formally real, so $X^2+1$ is irreducible there.
+
+\begin{lem}\label{crt}
+For finitely many of the chosen representatives in $I$, the joint entrywise representation has dense image in the corresponding product of copies of $L$.
+\end{lem}
+\begin{proof}
+The closure $A$ of the image of $K$ under $t\mapsto(\sigma_i(t))_{i\in F}$ is a unital real subalgebra of $\C^F$: real scalar closure follows by approximation by rationals. As a finite-dimensional real vector space it projects onto each coordinate, since the projections are linear subspaces containing dense sets. Their kernels are maximal ideals. Equality of two kernels would identify the two coordinate maps up to a real algebra automorphism of $\C$, i.e.\ identity or conjugation. The kernels are therefore distinct and pairwise comaximal. The finite Chinese remainder theorem makes $A\to\C^F$ onto. This is the finite archimedean weak approximation principle in the form needed here (compare \cite[Theorem 1.1]{AW}).
+
+The image of the entrywise group map consequently has in its closure the full product of the upper elementary unipotent groups, and likewise for the lower ones. Each individual upper or lower root group in each coordinate is then contained in the closure, by putting zero parameters in all other coordinates. Elementary row operations show these generate each $\PSL_2(\C)$, proving the lemma.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+A transcendence basis of $\C/\Q$ has cardinal $\cc$ (the algebraic closure of $\Q(B)$ has cardinal $\max(\aleph_0,|B|)$). Independent swaps on $\cc$ disjoint pairs give $2^\cc$ permutations, all extending to automorphisms of $\C$. The upper bound $\cc^\cc=2^\cc$ counts even all functions. Restriction to $\R$ has fibers of size two, and postconjugation orbits have size at most two. Removing the single real inclusion thus leaves $|I|=2^\cc$ in both cases.
+
+Write $P=L^I$ with its product topology. Lemma~\ref{crt} and the finite-coordinate neighborhood basis show that the joint map $\rho:G_K\to P$ is dense. Apply Lemma~\ref{defl} to this single map, obtaining $D$ on the whole product. On finite sums $\sum_i a_iw_i$ the sup norm of the defining sum of normalized volume cocycles gives the upper bound $\sum_i|a_i|$.
+
+For any $\xi\in H_b^3(G_K)$ and any $i\in I$, define $b_i(\xi)$ by applying $D$, restricting to the embedded copy of $\Lambda$ in coordinate $i$, and transferring to $L$; the result is $b_i(\xi)u/v_3$. For finite $F$ apply the same construction to $\Lambda^F$ and $T_F$. Its restrictions to individual factors are precisely those same classes by \eqref{transfer}. Lemma~\ref{estimate} gives
+\[
+ \sum_{i\in F}|b_i(\xi)|\le\norm{\xi}.
+\]
+Hence $B:\xi\mapsto (b_i(\xi))_{i\in I}$ is contractive into $\ell^1(I)$. In particular it factors through $\Hb^3(G_K)$; this procedure does not require a comparison map from reduced bounded cohomology to unreduced continuous cohomology.
+
+Each normalized coordinate cocycle is a continuous cochain on $P$; Lemma~\ref{defl} returns it exactly. The lattice left inverse then gives $B(w_i)=e_i$. The inequalities in opposite directions give an isometry on finitely supported vectors, extending by completeness to $J:\ell^1(I)\hookrightarrow\Hb^3(G_K)$ with $BJ=\id$. Thus $JB$ is a projection of norm exactly one. The unit vectors give $2^\cc$ linearly independent reduced classes; the set of all real cochains in degree three on $G_K$, of cardinal at most $\cc^\cc$, bounds the possible real dimension from above.
+\end{proof}
+
+\section{Algebraic span}\label{span}
+Every nontrivial abstract homomorphism $r:G_K\to L$ is given, up to conjugation in $L$, by a field embedding. This is a classical rank-one rigidity phenomenon; here is a direct argument in just the cases at issue. Since $\PSL_2(K)$ is simple, $r$ is injective. Write $x(t),y(t)$ for the standard upper and lower elementary unipotents. Their upper subgroup has abelian, torsion-free image. The centralizer in $L$ of an infinite-order semisimple element is a torus, and that of a nontrivial unipotent is its root group, by inspecting the eigenlines. If the upper image met a torus in an infinite-order semisimple element, it would lie in that torus and determine it by centralization. But $\operatorname{diag}(2,1/2)$ acts by $t\mapsto4t$ on the source root group, whereas any element normalizing the target torus acts on it by identity or inversion, a contradiction. The upper and lower images are thus unipotent, with different fixed points because they do not commute.
+
+Conjugate to put those fixed points at $\infty,0$, and scale so that $r(x(t))=x(f(t))$, $r(y(t))=y(g(t))$, with $f(1)=1$ and $f,g$ additive and injective. The element $w=x(1)y(-1)x(1)$ interchanges the two root groups. Its image is anti-diagonal, and its diagonal entries in the displayed decomposition are $1-g(1)$. Thus $g(1)=1$ and $r(w)=w$. Conjugating $x(t)$ by $w$ gives $y(-t)$, so $f=g$. Applying the same anti-diagonal observation to $x(t)y(-1/t)x(t)$ gives $f(1/t)=1/f(t)$ for $t\ne 0$. For $t\ne0,-1$, the identity $[t^{-1}-(t+1)^{-1}]^{-1}=t(t+1)$ gives $f(t^2)=f(t)^2$ by additivity and reciprocal preservation. This also holds at $0,-1$; polarizing yields multiplicativity. Since the two root groups generate, $r$ is the entrywise map of this field embedding. The trivial homomorphism contributes zero.
+
+Conjugation in $L$ leaves $u$ unchanged. Therefore the algebraic span of the pullbacks from all abstract homomorphisms is exactly $J(c_{00}(I))$, after the harmless normalization by $v_3$. An infinite summable series on distinct unit vectors, for instance with coefficients $2^{-n}$, has image outside this algebraic span by the isometry. This proves properness and distinguishes algebraic from closed span.
+
+\section{A relative-consistency contrast}\label{choice}
+The dimension assertion of Theorem~\ref{main} uses choice. In the Solovay inner model of an appropriate forcing extension, obtained from the usual inaccessible-cardinal hypothesis \cite{Solovay}, dependent choice holds, all subsets of $\R$ are Lebesgue measurable, and the inner and ambient models have the same reals. In this model
+\[
+ \dim_\R \Hb^3(G_\R)=0,\qquad \dim_\R \Hb^3(G_\C)=1 .
+\]
+Here is the argument, which avoids using arbitrary choice to identify measurable and continuous resolutions in that model.
+
+Let $H$ be either of the two Lie groups with its usual topology. Every real function on a finite power of $H$ is measurable for completed Haar measure: countably many coordinate charts reduce this to the finite-dimensional Lebesgue assertion (standard atomless Euclidean probability spaces are Borel isomorphic modulo null sets). In particular all integrals below, including ones with some coordinates fixed, are defined. Fix a compactly supported nonnegative continuous probability density $\eta$ on $H$ for left Haar measure. For homogeneous invariant bounded $f:H^{n+1}\to\R$ set
+\[
+ (S_nf)(g_0,\ldots,g_n)
+ =\int f(g_0 x_0,\ldots,g_n x_n)\prod_{j=0}^n\eta(x_j)\,dx_j .
+\]
+This is invariant, bounded in norm by $\norm{f}_\infty$, and commutes with the face differential since each omitted variable integrates to one. Left translation is continuous in $L^1$, so the product densities translated by the $g_j$ vary continuously in $L^1$; hence $S_nf$ is continuous.
+
+For $n\ge1$ use the usual alternating prism from the unchanged to the averaged vertices. Its $j$th integrand, $0\le j<n$, at $(g_0,\ldots,g_{n-1})$ is
+\[
+ (-1)^j f(g_0,\ldots,g_j,g_j x_j,g_{j+1}x_{j+1},\ldots,g_{n-1}x_{n-1}).
+\]
+Integrate the independent jitters with the same probabilities and sum over $j$. This yields an invariant homotopy of norm at most $n$ in degree $n$. The prism boundary identity survives integration by integrating unused variables to one; its endpoints are $S$ and the identity. For continuous $f$, each mixed term is continuous by dominated convergence. Thus inclusion of continuous bounded invariant cochains is a cohomology isomorphism with inverse induced by $S$; both induced maps have norm at most one, also after reduction.
+
+The continuous calculation in degree three is zero for $\PSL_2(\R)$ by Burger--Monod \cite{BM}, and the volume line for $\PSL_2(\C)$ by \cite{BBI}. These calculations hold in the indicated inner model: continuous cochains on these separable manifolds are coded by reals via values on fixed countable dense sets. The two models have the same such codes, the same continuous cochain identities and bounds, and the same continuous primitives. This proves the two asserted dimensions. No universal dimension in arbitrary models of ZF, nor an unconditional consistency claim, follows or is asserted.
+
+\section*{AI-use disclosure}
+OpenAI language models contributed substantially to the development and checking of the arguments, the literature search, and preparation of this English text. The present manuscript is a private AI-assisted research draft. It has not undergone external mathematical peer review or proof-assistant verification.
+
+\begin{thebibliography}{9}
+\bibitem{AW} S. Anscombe, P. Dittmann and A. Fehm, \emph{Approximation theorems for spaces of localities}, Math. Z. \textbf{296} (2020), 1471--1499. \href{https://doi.org/10.1007/s00209-020-02516-6}{doi:10.1007/s00209-020-02516-6}.
+\bibitem{BBI} M. Bucher, M. Burger and A. Iozzi, \emph{The bounded Borel class and complex representations of 3-manifold groups}, \href{https://arxiv.org/abs/1412.3428}{arXiv:1412.3428}.
+\bibitem{BM} M. Burger and N. Monod, \emph{Continuous bounded cohomology and applications to rigidity theory}, Geom. Funct. Anal. \textbf{12} (2002), 219--280.
+\bibitem{Farre} J. Farr\'e, \emph{Borel and volume classes for dense representations of discrete groups}, Int. Math. Res. Not. IMRN \textbf{2022}, no.~15, 11891--11956. \href{https://doi.org/10.1093/imrn/rnab078}{doi:10.1093/imrn/rnab078}.
+\bibitem{MZ} N. Monod and Z. Zhou, \emph{Johnson's dimension problem, bounded cohomology of free groups, and a convex splitting}, preprint (2026), \href{https://arxiv.org/abs/2612.34396v1}{arXiv:2612.34396v1}.
+\bibitem{Solovay} R. M. Solovay, \emph{A model of set-theory in which every set of reals is Lebesgue measurable}, Ann. of Math. (2) \textbf{92} (1970), 1--56.
+\bibitem{Wang} Z. Wang, \emph{Dense-subgroup profiles and sharp separation of bounded volume classes in hyperbolic three-space}, preprint (2026). \href{https://doi.org/10.5281/zenodo.25795218}{doi:10.5281/zenodo.25795218}.
+\end{thebibliography}
+\end{document}
+
