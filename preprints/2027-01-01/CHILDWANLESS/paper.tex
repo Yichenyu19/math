@@ -1,0 +1,153 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,mathtools,microtype,booktabs}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}[section]\newtheorem{lemma}[theorem]{Lemma}\newtheorem{proposition}[theorem]{Proposition}
+\DeclareMathOperator{\per}{per}\newcommand{\E}{\mathbb E}\newcommand{\Pp}{\mathbb P}
+\title[Uniform-minimum inequality for polystochastic arrays]{The uniform-minimum inequality for line-stochastic arrays: a counterexample at every remaining order}
+\author{Zhen Wang}\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\hypersetup{pdfauthor={Zhen Wang},pdftitle={The uniform-minimum inequality for line-stochastic arrays}}\emergencystretch=1.2em
+\date{}\subjclass[2020]{15A15, 05B15, 05D40}
+\keywords{multidimensional permanent, polystochastic matrix, permutation sums, entropy}
+\begin{document}
+\begin{abstract}
+Taranenko's cyclic half-sum array has permanent strictly below the uniform value in every even dimension $d\ge4$ and every order $n\ge3$. The construction, the odd-dimensional obstruction, and asymptotic counterexamples were known. We give an all-order estimate for a four-permutation collision count, using entropy and mixed factorial moments for $n\ge12$ and an exact finite calculation below that threshold. Together with the classical and order-two cases, this classifies the admissible parameters of the uniform-minimum inequality in Conjecture 1.4 of Child and Wanless. We neither determine the true minima for $n\ge4$ nor address strict positivity.
+\end{abstract}
+\maketitle
+\section{Statement and previous results}
+An order-$n$, dimension-$d$ array $A=(A(x))_{x\in[n]^d}$ is \emph{line-stochastic} if $A\ge0$ and the sum over each axis-parallel line is one. A diagonal is an unordered set of $n$ positions using every value once in each coordinate. The permanent $\per A$ is the sum of the products of entries on diagonals; for the constant array $U(x)=1/n$ it is
+\[
+ u_{n,d}=(n!)^{d-1}/n^n.
+\]
+The question in \cite[Conjecture 1.4]{CW} concerns $\per A\ge u_{n,d}$, with equality only for $U$, when $d$ is even or $n$ is odd. This is not the convex-hull conjecture of Dow and Gibson \cite[Conjecture 1.3]{CW}. Taranenko \cite{T15,T16} showed that the odd-dimensional uniform point is a local maximum, found counterexamples in order three, and obtained asymptotic counterexamples as $n\to\infty$; see \cite[Theorems 1.5 and 1.7]{CW}. Moreover, in order three the exact extremizers have since been characterized \cite{T26}. The cyclic example used here and its half-sum identity below are both already in Taranenko's work \cite[proof of Proposition 4]{T16}; see also \cite[\S1]{T26}.
+\begin{theorem}\label{t:main}
+On $G=\mathbb Z/n\mathbb Z$ put $H(x_1,\ldots,x_d)=\tfrac12\mathbf1_{\{\sum x_j\in\{0,1\}\}}$ for $n\ge3$. For all even $d\ge4$ and all $n\ge3$ one has $\per H<u_{n,d}$. Consequently, on the admissible parameter set $d\ge2,n\ge1$ with $d$ even or $n$ odd, the stated inequality and uniqueness hold exactly when $d=2$ or $n\le2$.
+\end{theorem}
+The assertion is a strict comparison for a specific existing array rather than a claim that this array minimizes the permanent for $n\ge4$.
+
+\section{Reduction to four permutations}
+Write $M(x)=\mathbf1_{\{\sum x_j=0\}}$. Moving a coordinate proves that $H$ and $M$ are line-stochastic. On a full diagonal the sum of all coordinate sums is $dn(n-1)/2\equiv0\bmod n$ for even $d$ or odd $n$. If a diagonal contributes to $\per H$, the number of its coordinate sums equal to one is therefore $0$ or $n$. Translating one coordinate gives equally many of the two types. Thus
+\begin{equation}\label{e:half}
+ \per H=2^{1-n}\per M .
+\end{equation}
+
+Let $\mu$ be the probability measure on $G^n$ uniform on all permutations of $G$ written as vectors. Ordering a diagonal gives $n!$ ordered $d$-tuples of permutations. For independent $\pi_j$ with this law,
+\[
+ R_{n,d}:=\frac{\per M}{u_{n,d}}
+ =n^n\Pp(\pi_1+\cdots+\pi_d=0)
+ =\sum_{\chi\in\widehat{G^n}}\widehat\mu(\chi)^d .
+\]
+The last identity is finite Fourier inversion with $\widehat\mu(\chi)=\E\chi(\pi)$. These coefficients are real since the law is invariant under negation; they lie in $[-1,1]$. Hence $R_{n,d}\le R_{n,4}$ for even $d\ge4$. It suffices to prove
+\begin{equation}\label{e:goal}
+ R_{n,4}<2^{n-1}\qquad(n\ge3).
+\end{equation}
+Eberhard's asymptotic results on sums of several bijections \cite{E} give much stronger large-order estimates for fixed dimension; an explicit inequality for the entire order range is the issue here.
+
+\section{Entropy bound conditional on the sum}
+For $t\in G^n$ let $N(t)$ denote the number of ordered permutation pairs $(r,s)$ with $r+s=t$, and $m_a=\#\{i:t_i=a\}$. Take a uniform solution when $N(t)>0$. Its entropy, or equivalently that of $r$, is $\log N(t)$. Reveal coordinates in decreasing order of independent uniform priorities $U_i\in[0,1]$, independent of the pair.
+
+Given the revealed coordinates, the candidates for $r_i=b$ must have both $b$ unused in $r$ and $t_i-b$ unused in $s$. To compute the expected number of candidates fix a complete solution and condition on $U_i=u$. Let $j,k$ be the positions at which the two values occur. The true choice gives $j=k=i$. There are $m_{t_i}-1$ choices with $j=k\ne i$ and the other $n-m_{t_i}$ choices have $i,j,k$ distinct, since if one of $j,k$ equals $i$ the other must equal $i$. They survive with probabilities $1,u,u^2$, respectively. By the chain rule conditional on the priorities, the entropy of each revealed entry is bounded by the expected log of its candidate count. Jensen's inequality applied conditional on a fixed complete solution and $U_i=u$ therefore yields
+\[
+ \log N(t)\le \sum_i\int_0^1\log\!\bigl(1+(m_{t_i}-1)u+(n-m_{t_i})u^2\bigr)\,du .
+\]
+Taking the tangent to the logarithm at $1+(n-1)u^2$ gives
+\begin{align}
+ \log N(t)&\le n F_n+C_n\sum_a m_a(m_a-1),\label{e:entropy}\\
+ F_n&=\log n-2+2a_n,\quad
+ C_n=\frac{\tfrac12\log n-1+a_n}{n-1},\quad
+ a_n=\frac{\arctan\sqrt{n-1}}{\sqrt{n-1}}. \notag
+\end{align}
+Indeed $F_n=\int_0^1\log(1+(n-1)u^2)\,du$ by integration by parts, and $C_n=\int_0^1 u(1-u)/(1+(n-1)u^2)\,du$; the latter is positive and decreases in $n$.
+
+\section{A factorial-moment envelope}
+With $t=\pi+\sigma$ from independent uniform permutations, reordering positions by $\pi$ does not change the histogram; thus we may count with $t_i=i+\sigma(i)$ for uniform $\sigma$. Write $(m)_k=m(m-1)\cdots(m-k+1)$, including $(m)_0=1$. For any nonnegative $k_a$,
+\[
+ \E\prod_a(m_a)_{k_a}\le1 .
+\]
+Indeed, if $K=\sum k_a>n$ the product vanishes. Otherwise the expansion chooses disjoint positions for all labels (terms with overlapping different labels have zero probability). There are at most $(n)_K$ choices; they prescribe the $\sigma$-values, with probability zero if these collide and $1/(n)_K$ otherwise.
+
+For $C=C_n$ let $f(m)=\exp(C(m)_2)$ and let $\Delta$ denote the forward difference. The Newton coefficients $\Delta^k f(0)$ are nonnegative: each power of $(m)_2$ has nonnegative falling-factorial coefficients by
+\[
+ (m)_a(m)_b=\sum_j\binom aj\binom bj j!\,(m)_{a+b-j}.
+\]
+The exponential series permits termwise finite differences at zero, which involve just finitely many arguments for each $k$. Since $f(0)=f(1)=1$, one has $\Delta f(0)=0$, and Newton expansion at $k$ shows $\Delta^k f(0)\le f(k)-1$ for $k\ge2$. Expand $f(m_a)$ in the Newton basis and use the mixed moment bound, obtaining
+\begin{align*}
+ \E\exp\Big(C_n\sum_a(m_a)_2\Big)&\le(1+S_n)^n,\\
+ S_n&=\sum_{k=2}^n\frac{\exp(C_n k(k-1))-1}{k!}.
+\end{align*}
+By symmetry $N(-t)=N(t)$. Conditioning two of the four permutations on their sum and using \eqref{e:entropy} gives
+\begin{equation}\label{e:large}
+ R_{n,4}=\frac{n^n}{(n!)^2}\E N(\pi+\sigma)
+ \le \frac{\exp(2na_n)}{2\pi n}(1+S_n)^n .
+\end{equation}
+Here the symbol $\pi$ in $2\pi n$ is the circle constant; the displayed estimate uses $n!\ge\sqrt{2\pi n}(n/e)^n$.
+
+\section{An explicit bound for all \texorpdfstring{$n\ge12$}{larger orders}}
+First $a_{12}<0.386$ and $C_{12}<29/500$. For example
+$\arctan u/u\le\pi/(2u)-1/u^2+1/(3u^4)$ at $u=\sqrt{11}$; use $3.316<\sqrt{11}<3.317$, $\pi<22/7$ and $\log12<2.485$. For $2\le k\le12$, the following integers $b_k$ bound each term of $S_n$ by $10^{-6}b_k$ since $C_n\le C_{12}$:
+\[
+ (b_k)=(61499,69374,41906,18251,6525,2070,614,177,51,15,5).
+\]
+To verify use the rational upper bound for $x=(29/500)k(k-1)<42$,
+\[
+ e^x\le \sum_{\ell=0}^{40}\frac{x^\ell}{\ell!}
+       +\frac{x^{41}}{41!(1-x/42)} .
+\]
+Their sum is $200487$ millionths. For $13\le k\le n$, $C_n\le C_k$ and $k!\ge(k/e)^k$ yield
+\[
+ \frac{\exp(C_nk(k-1))-1}{k!}\le
+ \left(\frac{e^{a_k}}{\sqrt{k}}\right)^k <(0.44)^k,
+\]
+since $a_k\le\pi/(2\sqrt{12})<0.454$, $e^{0.454}<1.58$ and $\sqrt{13}>3.6$. The remaining geometric series sums to less than $0.00005$. Thus $S_n<0.202$ and $\log(1+S_n)<0.185$.
+
+Set $h(x)=2a_x-\log(2\pi x)/x$, where $a_x=\arctan\sqrt{x-1}/\sqrt{x-1}$. Writing $u=\sqrt{x-1}$,
+\[
+ h'(x)=-\frac{\arctan u-u/x}{u^3}+\frac{\log(2\pi x)-1}{x^2}.
+\]
+On $x\ge12$ the numerator $\arctan u-u/(1+u^2)$ increases, and its value at $12$ is $>0.989$ by $\arctan u\ge\pi/2-1/u$. Meanwhile $(\log(2\pi x)-1)u^3/x^2\le(\log(2\pi x)-1)/\sqrt{x}$; the latter decreases for $x\ge12$ and is $<0.960$ at $12$. Thus $h(x)\le h(12)<0.772-4.27/12<0.417$. Equation \eqref{e:large} gives
+\[
+ (\log R_{n,4})/n <0.417+0.185=0.602
+ <(11/12)\log2\le(1-1/n)\log 2 .
+\]
+These decimal inequalities use rational endpoints; an exact interval check is included with the finite verification.
+
+\section{Finite orders}
+For a permutation $\sigma$ let $m$ be the histogram of $i+\sigma(i)$ modulo $n$, and $L_m$ the number of permutations with this histogram. Reordering the positions of a pair of permutations shows that exactly $n!L_m$ pairs have histogram $m$, equally divided among the $n!/\prod_a m_a!$ exact sum vectors of that type. Thus $N(t)=L_m\prod_a m_a!$ and
+\[
+ P_n:=\per M_n^4=\frac1{n!}\sum_t N(t)^2
+    =\sum_m L_m^2\prod_a m_a!.
+\]
+Table~\ref{tab:t} lists exact values, each of which satisfies $n^nP_n<2^{n-1}(n!)^3$, as required in \eqref{e:goal}.
+
+\begin{table}[ht]\centering
+\caption{Histograms and full cyclic diagonal counts in dimension four.}\label{tab:t}
+\begin{tabular}{r@{\qquad}r@{\qquad}r}
+\toprule $n$ & Distinct histograms & $P_n$ \\\midrule
+3 & 4 & 27\\4 & 10 & 256\\5 & 26 & 3325\\6 & 80 & 57024\\7 & 246 & 1252783\\8 & 810 & 35061760\\9 & 2704 & 1216835865\\10 & 9252 & 51558016000\\11 & 32066 & 2612630771971\\\bottomrule
+\end{tabular}\end{table}
+
+For reproducibility here is the entire recurrence for $L_m$. Start with $B(\varnothing,\mathbf0)=1$. From a state $(S,m)$ at level $i=|S|$ and for each $j\notin S$, add $B(S,m)$ to $B(S\cup\{j\},m+\mathbf e_{i+j\bmod n})$. The states count exactly the partial assignments of the first $i$ rows using symbol set $S$; their terminal counts are $L_m$. A separate direct enumeration fixes $\sigma(0)=0$, accumulates the histogram, and adds all $n$ cyclic rotations (even when a histogram is periodic): translating $\sigma$ by a constant partitions all permutations into such free orbits. Both verifications are supplied; the finite calculation is carried out only for $3\le n\le11$. Together with the preceding section it proves the even-dimensional assertion.
+
+\section{Odd dimensions and exact truth cases}
+For clarity, the known failure in odd dimension also has a short direct witness. Fix $f$ on $[n]$ with values $1,-1,0,\ldots,0$. For $0<c<1$ set
+\[
+ A(x)=n^{-1}\bigl(1+c\textstyle\prod_{j=1}^d f(x_j)\bigr).
+\]
+Every line sums to one. To compute the permanent divided by the uniform value, fix the first coordinate and choose independent uniform permutations in the other coordinates. Only the factors at $i=1,2$ can differ from one. Their linear terms have mean zero, and the two distinct coordinates sampled from one permutation have mean product $-2/[n(n-1)]$. Hence for odd $d\ge3$,
+\[
+ \per A/u_{n,d}=1-c^2\bigl(2/[n(n-1)]\bigr)^{d-1}<1.
+\]
+For $d=2$ the statement is the van der Waerden theorem, including its equality characterization \cite{EG,FA}. In order $2$ a line condition forces entries to alternate between $s$ and $1-s$ according to parity. For even $d$ a diagonal pairs complementary positions of the same parity and the permanent is $2^{d-2}(s^2+(1-s)^2)$, uniquely minimized at $s=1/2$. Order $1$ is trivial. These exhaust the admissible cases, proving Theorem~\ref{t:main}.
+
+\section*{Scope and AI contribution}
+This is not an all-order theorem on zero permanents, on diagonal decompositions, or on the exact minimizer. AI systems substantially assisted with the entropy argument, mixed factorial-moment estimate, numerical inequalities, finite enumeration and English exposition. The finite counts were checked with a second implementation based on the subset recurrence. No external peer review or formalization of the continuous argument is asserted.
+\begin{thebibliography}{99}
+\bibitem{CW} B. Child and I. M. Wanless, Multidimensional permanents of polystochastic matrices, Linear Algebra Appl. \textbf{586} (2020), \href{https://arxiv.org/abs/2004.14148}{arXiv:2004.14148}.
+\bibitem{E} S. Eberhard, More on additive triples of bijections, \href{https://arxiv.org/abs/1704.02407}{arXiv:1704.02407} (2017).
+\bibitem{EG} G. P. Egorychev, The solution of van der Waerden's problem for permanents, Adv. Math. \textbf{42} (1981), 299--305.
+\bibitem{FA} D. I. Falikman, A proof of the van der Waerden conjecture on the permanent of a doubly stochastic matrix, Mat. Zametki \textbf{29} (1981), 931--938.
+\bibitem{T15} A. A. Taranenko, Multidimensional permanents and an upper bound on the number of transversals in Latin squares, J. Combin. Des. \textbf{23} (2015), 305--320.
+\bibitem{T16} A. A. Taranenko, Permanents of multidimensional matrices: properties and applications, J. Appl. Ind. Math. \textbf{10} (2016), 567--604.
+\bibitem{T26} A. A. Taranenko, Minimum and maximum of the permanent of polystochastic matrices of order $3$, \href{https://arxiv.org/abs/2612.38702}{arXiv:2612.38702} (2026).
+\end{thebibliography}
+\end{document}
+
