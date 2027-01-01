@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**801 preprints / 801 篇预印本** · **642 Zenodo DOI links / 642 条 Zenodo DOI 链接** (2027-01-01).
+**805 preprints / 805 篇预印本** · **642 Zenodo DOI links / 642 条 Zenodo DOI 链接** (2027-01-01).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -20,6 +20,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | BLLMAX | Positive local maxima of Rogers-Brascamp-Lieb-Luttinger functionals on convex bodies and confined stability | [10.5281/zenodo.25828938](https://doi.org/10.5281/zenodo.25828938) | [Paper and sources](2026-12-31/BLLMAX/README.md) |
 | BOYLEHANDELMAN | Primitive realizations with prescribed nonsingular structure over dense real subrings | [10.5281/zenodo.25857880](https://doi.org/10.5281/zenodo.25857880) | [Paper and sources](2027-01-01/BOYLEHANDELMAN/README.md) |
 | BSINTEGRATED | Integrated Brézis–Strauss truncations, sharp interval multipliers and quantitative Dirichlet-space Riesz bounds | [10.5281/zenodo.25862149](https://doi.org/10.5281/zenodo.25862149) | [Paper and sources](2027-01-01/BSINTEGRATED/README.md) |
+| BSVYGAPS | Strict upper bounds for the cell constants of weak-type nonlocal Sobolev and variation energies | — | [Paper and sources](2027-01-01/BSVYGAPS/README.md) |
 | BUSERALLP | Sharp reverse Cheeger inequalities for log-concave probabilities and higher Neumann p-variational levels | [10.5281/zenodo.25825990](https://doi.org/10.5281/zenodo.25825990) | [Paper and sources](2026-12-31/BUSERALLP/README.md) |
 | BVSTAB | From sharp Petty projection stability to affine Sobolev stability on BV | [10.5281/zenodo.25827107](https://doi.org/10.5281/zenodo.25827107) | [Paper and sources](2026-12-31/BVSTAB/README.md) |
 | CAPFRACTION | Failure of the fractional spherical cap covering inequality in dimensions at least four | [10.5281/zenodo.25862181](https://doi.org/10.5281/zenodo.25862181) | [Paper and sources](2027-01-01/CAPFRACTION/README.md) |
@@ -30,6 +31,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | CORDIAL | Exact histogram correction for tree labellings and bounded-degree linear hypergraphs | [10.5281/zenodo.25862159](https://doi.org/10.5281/zenodo.25862159) | [Paper and sources](2027-01-01/CORDIAL/README.md) |
 | COVARSIGN | Covariogram sign rigidity in arbitrary dimension and uniqueness under smoothness or strict convexity | [10.5281/zenodo.25831682](https://doi.org/10.5281/zenodo.25831682) | [Paper and sources](2026-12-31/COVARSIGN/README.md) |
 | CPLOG | Arithmetic in the full principal-unit logarithm on Cp | [10.5281/zenodo.25828898](https://doi.org/10.5281/zenodo.25828898) | [Paper and sources](2026-12-31/CPLOG/README.md) |
+| CTQ42 | A rigid periodic ideal on an isolated Gorenstein threefold that is not a complete intersection | — | [Paper and sources](2027-01-01/CTQ42/README.md) |
 | CTSHIFTREDUCED | Counterexamples to the shift-reduced inhomogeneous Duffin–Schaeffer dichotomy | [10.5281/zenodo.25859325](https://doi.org/10.5281/zenodo.25859325) | [Paper and sources](2027-01-01/CTSHIFTREDUCED/README.md) |
 | CUBICCOVER | Normal cubic covers with prescribed trace kernel and homological tests for local rings | [10.5281/zenodo.25858835](https://doi.org/10.5281/zenodo.25858835) | [Paper and sources](2027-01-01/CUBICCOVER/README.md) |
 | CYCLICHODGE | The rational Hodge conjecture for powers of Hodge-generic prime cyclic hypersurface covers | [10.5281/zenodo.25864303](https://doi.org/10.5281/zenodo.25864303) | [Paper and sources](2027-01-01/CYCLICHODGE/README.md) |
@@ -46,6 +48,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | FONTENESTEINITZ | The Fontené–Steinitz exception for quadrilateral tori and a rank repair by quadrilateral refinement | [10.5281/zenodo.25859961](https://doi.org/10.5281/zenodo.25859961) | [Paper and sources](2027-01-01/FONTENESTEINITZ/README.md) |
 | FP-Q5.5 | Failure of affine log-concavity for the first nonzero Neumann eigenvalue | [10.5281/zenodo.25739729](https://doi.org/10.5281/zenodo.25739729) | [Paper and sources](2026-12-29/FP-Q5.5/README.md) |
 | FPQCSEPARABLE | Separable absolute integral closures and fpqc tests for regularity in positive characteristic | [10.5281/zenodo.25859560](https://doi.org/10.5281/zenodo.25859560) | [Paper and sources](2027-01-01/FPQCSEPARABLE/README.md) |
+| FRACBESSEL | Fractional spectral means and transport between the signs of a ground-state weighted eigenfunction | — | [Paper and sources](2027-01-01/FRACBESSEL/README.md) |
 | FSIGGAP | A dimension-uniform exponential gap for F-signature and the fourfold bound in characteristic two | [10.5281/zenodo.25862135](https://doi.org/10.5281/zenodo.25862135) | [Paper and sources](2027-01-01/FSIGGAP/README.md) |
 | GAMMAEULER | An o-minimality-arithmetic dichotomy for complex Gamma, Dirichlet series, and L-functions | [10.5281/zenodo.25831963](https://doi.org/10.5281/zenodo.25831963) | [Paper and sources](2026-12-31/GAMMAEULER/README.md) |
 | GAUSS1801 | A sharp five-exponent window for Gauss's transformation of indefinite binary quadratic forms | [10.5281/zenodo.25826663](https://doi.org/10.5281/zenodo.25826663) | [Paper and sources](2026-12-31/GAUSS1801/README.md) |
@@ -723,6 +726,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J2027 | The exact critical parameter and discontinuous transition of rainbow percolation | [10.5281/zenodo.25861051](https://doi.org/10.5281/zenodo.25861051) | [Paper and sources](2027-01-01/J2027/README.md) |
 | J2034 | Neves's singular tori and the literal Thomas–Yau volume condition | [10.5281/zenodo.25796074](https://doi.org/10.5281/zenodo.25796074) | [Paper and sources](2026-12-30/J2034/README.md) |
 | J2145 | A counterexample to Salkowski's reciprocal equal-arc chord rigidity | [10.5281/zenodo.25738089](https://doi.org/10.5281/zenodo.25738089) | [Paper and sources](2026-12-29/J2145/README.md) |
+| JACOBIONE | Eventual irreducibility of Jacobi polynomials with one integral parameter | — | [Paper and sources](2027-01-01/JACOBIONE/README.md) |
 | K3PARITY | Hodge classes on all powers of free threefold quotients of a K3 double plane times a curve | [10.5281/zenodo.25864351](https://doi.org/10.5281/zenodo.25864351) | [Paper and sources](2027-01-01/K3PARITY/README.md) |
 | KLSLIFTS | Nonlinear convex lifts and the sharp KLS constants: lower bounds, nonattainment and a symmetric upper bound | [10.5281/zenodo.25832473](https://doi.org/10.5281/zenodo.25832473) | [Paper and sources](2026-12-31/KLSLIFTS/README.md) |
 | KORNSHARP | Exact skew, trace-free and full-gradient Korn constants in every dimension | [10.5281/zenodo.25862122](https://doi.org/10.5281/zenodo.25862122) | [Paper and sources](2027-01-01/KORNSHARP/README.md) |
