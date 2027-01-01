@@ -1,0 +1,866 @@
+\documentclass[10pt,reqno]{amsart}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amsthm,mathtools,booktabs,fontspec,unicode-math}
+\setmainfont{DejaVu Serif}
+\setmathfont{Latin Modern Math}
+\usepackage{xcolor}
+\usepackage[unicode,colorlinks=true,allcolors=blue!40!black]{hyperref}
+\AtBeginDocument{\renewcommand{\fint}{\mathop{\mathpalette\Katoavgint\relax}\nolimits}}
+\newcommand{\Katoavgint}[2]{\ooalign{$#1\int$\cr\hidewidth$#1-$\hidewidth\cr}}
+\providecommand{\tightlist}{}
+\setlength\emergencystretch{3em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem*{remark}{Remark}
+\setcounter{tocdepth}{1}
+\title[Absolute Kato curvature and measurable weights]{Harmonic charts and weighted Ricci lower bounds for metrics with absolute Kato curvature measures}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology (Xuzhou, China)}
+\email{w1957474816@gmail.com}
+\hypersetup{pdftitle={Harmonic charts and weighted Ricci lower bounds for metrics with absolute Kato curvature measures},pdfauthor={Zhen Wang}}
+\date{January 1, 2027. Research preprint; not externally peer reviewed.}
+\subjclass[2020]{Primary 53C21; Secondary 35J15, 31B15, 53C23}
+\keywords{Geroch--Traschen metric, Kato measure, harmonic coordinates, synthetic Ricci curvature, Bakry--Émery curvature}
+\begin{document}
+\begin{abstract}
+Let a locally uniformly elliptic, measurable \(W^{1,2}_{\rm loc}\) metric have full distributional Riemann curvature given by a Radon measure whose total variation has vanishing local Newton potentials (logarithmic potentials in dimension two). We study harmonic coordinates of Sobolev class \(W^{2,2}\) in which the metric is continuous and its first-derivative energy has the same Kato smallness. For the complete intrinsic distance we identify the weighted distributional and synthetic Ricci lower bounds, allowing locally bounded measurable potentials \(V\in W^{1,2}_{\rm loc}\). The lower bound forces a continuous representative for \(V\). A separate scalar result derives continuity from a distributional Hessian bounded below by a negative Kato measure. No conclusion for a general rough metric subject only to a one-sided Ricci lower bound is asserted.
+\end{abstract}
+\maketitle
+\section*{Formulation and logical dependencies}
+For an a.e.-defined tensor \(g\), use the dual distance
+\[
+d_g(x,y)=\sup\{f(x)-f(y): f\in{\rm Lip}_{\rm loc}(M),\
+ g^{-1}(df,df)\le1\ \text{a.e.}\}.
+\]
+Here local Lipschitz regularity is relative to the given smooth atlas. One cannot compute lengths of exceptional curves by choosing arbitrary values of the measurable tensor. In the coordinates constructed below the dual distance agrees with the length metric of a continuous Riemannian tensor. Tensor-valued measures in a chart are coefficient measures relative to Euclidean coordinate volume; all singular coefficient products use Sobolev quasi-continuous representatives. The scope throughout is \(n\ge2\) on connected manifolds without boundary.
+\begin{theorem}[Metric and weight]
+Assume local uniform ellipticity, \(g\in W^{1,2}_{\rm loc}\), and that the total variation of the full connection-curvature measure is locally Kato in the precise sense of Part I, (1). There is a covering by bi-Lipschitz harmonic charts, both directions \(W_{\rm loc}^{2,2}\), in which the metric \(h\) is continuous and \(|Dh|^2dx\) is locally Kato. The full curvature and its lower tensor inequalities transform without a defect measure. Suppose in addition that \(d_g\) is complete and \(V\in L^\infty_{\rm loc}\cap W^{1,2}_{\rm loc}\). For \(n<N\le\infty\), \(K\in\mathbb R\), the distributional inequality
+\[
+{\rm Ric}_g+{\rm Hess}_g V-\frac{dV\otimes dV}{N-n}\ge Kg
+\]
+is equivalent to \({\rm RCD}^*(K,N)\) for the measure \(e^{-V}{\rm vol}_g\) (drop the last tensor and use \({\rm RCD}(K,\infty)\) at infinity). Either condition forces \(V\) continuous up to null sets, with \(|dV|^2dx\) and \(|{\rm Hess}_h V|\) locally Kato in harmonic coordinates. At \(N=n\) the synthetic condition forces the weight to be constant a.e.; the unweighted equivalence then applies.
+\end{theorem}
+The curvature assumption concerns the \emph{absolute full tensor}, not its Ricci trace, its negative part alone, or an unverified approximation by smooth metrics. A hypersurface-supported part of curvature is permitted. Bounds on just the negative Ricci part in a sequence of smooth spaces are a different class of assumptions.
+\begin{lemma}[Scalar result independent of geometry]
+A locally bounded function \(u\) in a Euclidean domain in dimension \(n\ge2\) has a continuous representative if \(D^2u+QI\) is a positive semidefinite matrix distribution and \(Q\ge0\) is locally Kato. No a priori \(W^{1,2}\) regularity of \(u\) is required.
+\end{lemma}
+The proof of the lemma is in Part III, §4. The upper bound on the spherical average uses the full Hessian inequality against radial directions and a one-dimensional chord estimate; the lower bound uses only the trace. Subharmonicity alone would not give both bounds.
+
+\subsection*{Proof map}
+Part I first establishes the Kato trace inequality and a rough orthonormal gauge, and justifies the resulting changes of variables on measure support. In dimensions at least three, the new connection and the critical component estimates yield genuine harmonic charts; the plane instead uses a Beltrami chart and a scalar logarithmic potential. Part II first assumes a continuous weight and proves both directions of the weighted theorem. Part III removes this continuity assumption. The reverse implication in Part III reuses only the synthetic-to-distributional argument of Part II before continuity is established. Appendices A--D give the underlying calculations referred to by the three parts. Historic identifiers are supplied to disambiguate references to companion proofs; they are not citations to published results. For equations and section references internal to a part, the numbering from that part is retained.
+
+\subsection*{Literature and scope}
+Mondino--Ryborz, Theorem 7.2 and Remark 7.4 \cite{MR}, prove an equivalence for a continuous metric and continuous weight under their growth condition and pose a question for the measurable GT class. The tensor examined here is less regular initially but satisfies an independent, stronger absolute curvature assumption. The two theorems are not ordered in generality. Ryborz, Theorem 2 and Remarks 4.14--4.16 \cite{Ry}, constructs rough metrics which are not infinitesimally Hilbertian, including GT examples for \(d\ge4\). Those examples have neither distributional lower Ricci bounds nor a synthetic curvature-dimension bound and are not counterexamples to the equivalence stated here. In particular one cannot insert infinitesimal Hilbertianity for an arbitrary GT tensor at the start of this proof.
+
+The aligned transports and averaging have a geometric precedent in Tao--Tian \cite{TT}; their admissible Yang--Mills regularity result is not a gauge theorem for arbitrary \(L^2\) initial connections and Kato Radon curvature. We use the homotopy and Sobolev gain of Costabel--McIntosh \cite{CM}, the \(W^{2,2}\) no-branch theorem for BLD maps of Heinonen--Kilpeläinen \cite{HK}, and the planar logarithmic derivative assertion in the proof of Proposition 5 (Proposition 6 in the arXiv version) of \cite{CF}. For a Lipschitz developing map the a.e. lower singular-value bound plus positive determinant gives the analytical BLD criterion. The inverse derivative is bounded a.e. and hence the local inverse is Lipschitz. The elliptic Green estimate \cite{GW} is used for scalar divergence equations in \(n\ge3\); pointwise control of its gradient is derived from harmonic estimates here and is not attributed to a general arbitrary-coefficient Green-gradient bound. For the global implication, the finite-dimensional step is \cite{EKS}, Theorem 7 and Assumption 4.2, after proving the requisite growth and Sobolev-to-Lipschitz properties; the infinite-dimensional counterpart is \cite{AGS}. No priority over all earlier literature is claimed.
+
+\subsection*{AI use and verification}
+This private study consolidates an AI-assisted research dossier. AI contributed substantively to the proposed proof strategy, potential estimates, rough gauge and chart arguments, weighted calculations, drafting, literature checks, and this consolidation. This is an ordinary mathematical proof document, not a Lean verification, external referee report, or journal publication. Human approval, external review and independent priority certification are not represented by this version.
+
+\clearpage
+\section*{I. Full curvature measures and harmonic regularization}
+\addcontentsline{toc}{section}{I. Full curvature measures and harmonic regularization}
+\subsection*{1. Main theorem and precise hypotheses}
+
+Let \(n\ge2\), and let g be a locally uniformly elliptic positive-definite measurable Riemannian metric on a connected smooth n-manifold, with \(g,g^{-1}\in L^\infty_{\rm loc}\) and \(g\in W^{1,2}_{\rm loc}\), the genuine GT class. Suppose the actual connection curvature on every precompact chart is a matrix-valued 2-form Radon measure F with locally finite total variation \(|F|\), and its absolute measure satisfies the local Kato condition \[
+ \lim_{r\downarrow0}\sup_x \int_{B_r(x)} k_n(|x-y|)\,d|F|(y)=0,\quad
+ k_n(t)=
+ \begin{cases}
+    t^{2-n},&n\ge3,\\
+    \log(C/t),&n=2 ,
+ \end{cases}                                                       \tag{1}
+\] on precompact inner coordinate sets, with any fixed sufficiently large local C in dimension two. The connection may be expressed in the positive square-root orthonormal frame, so initially it is merely L². Equivalently the actual GT coordinate Riemann tensor is a measure with (1): multiplication by locally bounded W\textsuperscript{1,2} frame matrices and inverses is legitimate using their capacity-quasicontinuous representatives, proved below. We require the entire tensor's absolute total variation, not only its negative Ricci part.
+
+Then every point admits locally bi-Lipschitz W\textsuperscript{2,2} harmonic coordinate maps (inverse W\textsuperscript{2,2}) with continuous locally uniformly elliptic metric \(h\in C^0\cap W^{1,2}_{\rm loc}\), whose first-derivative square satisfies the corresponding local Kato condition \[
+             \lim_{r\downarrow0}\sup_x
+                 \int_{B_r(x)} k_n(|x-y|)|Dh(y)|²dy=0.            \tag{2}
+\] Its harmonic charts have C\textsuperscript{1,α} (each α\textless1) and W\textsuperscript{2,s} (every finite s) transitions and inverses; planar harmonic charts may moreover be chosen isothermal with smooth conformal/anticonformal transitions. Its actual curvature remains a Radon measure satisfying (1), and its distributional tensor and metric lower-bound comparisons agree exactly with their original counterparts. In particular no extra singular curvature defect is introduced at any coordinate change. The original intrinsic/dual metric and Riemannian measure are exactly recovered by the continuous metric charts. The metric is a length space with exact quadratic Riemannian Cheeger energy, Sobolev-to-Lipschitz and pointwise Euclidean normalized measured tangents at every point; in the unweighted case its volume is normalized n-dimensional Hausdorff measure and every-point small-ball volume ratios tend to 1.
+
+If the intrinsic metric d is complete, for every K∈R and any \(N\in[n,\infty]\), \[
+       \operatorname{Ric}_g\ge Kg\quad\text{distributionally}
+        \quad\Longleftrightarrow\quad
+       (M,d,\operatorname{vol}_g)\text{ is RCD}^*(K,N)              \tag{3}
+\] (with RCD(K,∞) at infinity). The forward condition gives N=n and hence every allowed larger N. On the left the measure-valued Ricci tensor has positive-semidefinite singular part and its absolutely continuous part is ≥Kg a.e. in every local coordinate chart (relative to chart Lebesgue measure). No separate volume-growth bound is assumed. We prove the exact measure transformation including this positivity below, rather than silently treating arbitrary distributions as tensor densities.
+
+This includes genuine singular curvature measures, e.g.~hypersurface-supported curvature from a metric with a corner, as shown in §9. It does not follow simply from the already proved L¹ Kato curvature theorem by naive approximation: there need not be any strong L¹ curvature approximation of a singular measure, and curvature tests must be well-defined on its support. The mechanism below handles both.
+
+\subsection*{2. Measure Kato form bound and quasicontinuity}
+
+Consider a compactly supported nonnegative finite Radon measure μ in Euclidean n-space whose Newton (n≥3) or local logarithmic (n=2) potential is uniformly bounded on the relevant compact chart. By the earlier scalar Schur form bound, applied first to smooth convolution densities \(\mu*\eta_j\), then weak measure limit for a smooth scalar z, \[
+ \int |z|²d\mu\le
+ \begin{cases}
+ C\|I_2\mu\|_\infty \int|Dz|²,&n\ge3,\\
+ C\|J\mu\|_\infty \int (|Dz|²+|z|²),&n=2
+ \end{cases}                                                       \tag{4}
+\] for compact support in the chart. Here \(I_2\mu(x)=\int |x-y|^{2-n}d\mu(y)\) and \(J\mu(x)=\int\log(C/|x-y|)d\mu(y)\) on a bounded chart. The mollified bounds are uniform because positive convolution commutes with the full Newton potential or, in dimension 2, its local log kernel on a fixed enlarged bounded support range. For the planar estimate one may use the Bessel kernel \((1-\Delta)^{-1}\), bounded by C log(C/r) on the support range, with Schur. This proves (4) for measure μ against smooth z; H¹ extension follows by density. Restricting μ to small balls makes the displayed form constant uniformly small under (1): nearby test points use a ball of at most three times the radius, far-away test points bound the kernel by its value at that radius and use the original small local potential. All constants and capacity statements transfer under locally uniformly bi-Lipschitz maps.
+
+In particular μ vanishes on H¹-capacity-zero sets, since by definition one can cover compact subsets of such sets by smooth functions ≥1 on neighborhoods with arbitrarily small H¹ norm, then use (4) and Radon regularity. The continuous trace \(H¹\to L²(\mu)\) obtained by (4) agrees with Sobolev quasicontinuous representatives: a strongly H¹-convergent smooth subsequence converges pointwise off a capacity-zero set, and the same sequence converges strongly in L²(μ). Thus all bounded W\textsuperscript{1,2} functions used as multipliers have μ-a.e uniquely defined quasicontinuous versions; boundedness, algebraic equalities and inequalities holding Lebesgue-a.e. for such functions hold quasi-everywhere (Sobolev uniqueness), hence μ-a.e. The trace pairing is continuous under strong H¹ convergence, even though μ may be singular relative Lebesgue. A bounded quasicontinuous test coefficient has a bounded measurable representative μ-a.e.; its product with μ is a Radon measure with the expected variation bound. For vector/matrix-valued measures use their total variation and polar decomposition, then this same argument.
+
+When a curvature distribution is given by derivative of an L² connection plus L¹ quadratics, it acts canonically against bounded compact H¹ coefficient tests by \(L²\times L²\) and bounded L¹ pairing. If it is an absolute-Kato measure, this action equals its measure pairing against the quasicontinuous test coefficient: approximate bounded H¹ tests by uniformly bounded smooth compact tests strongly in H¹ and Lebesgue-a.e. (truncate then mollify); the derivative and quadratic pairings converge, and (4) gives strong L²(\textbar F\textbar) trace convergence. The same reasoning works for products of finitely many bounded H¹ coefficient fields (strong H¹ and a.e. bounded convergence makes their products strong H¹). This supplies precisely the missing weak multipliers at singular curvature support.
+
+We will repeatedly use that a compact signed Kato measure ν is an H\textsuperscript{-1} distribution: by (4), \(|\int z\,d\nu|\le|\nu|(\Omega)^{1/2}(\int z²d|\nu|)^{1/2}\). Its smooth convolutions converge strongly in H\textsuperscript{-1} in a local containing Euclidean domain, by Fourier translation continuity of Sobolev distributions after compact extension. If ψ∈H¹ and \(\psi\in L²(|\nu|)\) through the trace, the product ψν has a locally finite measure representative, and on compact support defines an H\textsuperscript{-1} functional by Cauchy--Schwarz trace pairing.
+
+The potential square estimates from the two preceding Kato-function manuscripts hold unchanged for nonnegative compact μ satisfying (1): \[
+           I_2[(I_1\mu)^2]\le C\|I_2\mu\|_\infty I_2\mu
+                      \quad(n\ge3),                              \tag{5}
+\] and the planar local analogue \(\int_B\log(C/|x-y|)(I_1\mu(y))²dy\le C\|J\mu\|_\infty J\mu(x)\). Indeed their triple-kernel estimates are pointwise inequalities in the two source locations z,w away from z=w. Expand the square and use Tonelli against μ(dz)μ(dw). There are no atoms by (1), so the exceptional diagonal in the pair has zero product measure. In particular \(I_1\mu\in L²_{\rm loc}\), its square is uniformly locally Kato, and its own local I₁ potential tends uniformly to zero. The proof of that last statement and of the local square-potential modulus splits μ into a near B\textsubscript{R} part whose full local Newton/log potential is bounded by the small (1) modulus, and a far part with \(I_1\) uniformly bounded for y within r\textless R/2; exactly the kernel estimates already derived in the preceding manuscripts, now applied to a measure by Tonelli. In n≥3 use \(I_1I_1=C I_2\); in dimension two the corresponding local convolution is bounded by C log(C/r), by elementary split of the integral of two inverse-distance factors on a bounded chart. We will only need the planar square conclusion, not the planar nonabelian gauge.
+
+\subsection*{3. Aligned holonomy gauge with actual measure curvature, n≥3}
+
+The matrix-gauge product identity already used in the L¹ results remains exact for a bounded W\textsuperscript{1,2} gauge P with bounded inverse when actual F is an absolute-Kato measure. Indeed define \(F P^{-1}\) and \(P F P^{-1}\) using the multiplier of §2. For distributional dω use testing against compact bounded H¹ forms and the weak Leibniz rule \(d(P\omega)=dP\wedge\omega+P d\omega\); this follows directly by integration by parts, dP·ω∈L¹, and the preceding trace identity. Similarly \(d(dP\,P^{-1})=-dP\wedge d(P^{-1})\) since d²P=0 even on compact H¹ tests (distribution derivative of an L² form). The usual algebra, valid almost everywhere for products of L² derivatives and quasi-everywhere for bounded H¹ multipliers, gives \[
+             d\omega'+\omega'\wedge\omega'=PFP^{-1},
+             \quad\omega'=P\omega P^{-1}-dP P^{-1}.               \tag{6}
+\] This proof also works for nonorthogonal bounded invertible frame S, with its W\textsuperscript{1,2} bounded inverse. In particular it identifies coordinate Riemann curvature and actual orthonormal curvature form as mutually boundedly equivalent measures when either has absolute-Kato total variation, preserving that property. All products on measure support use the well-defined reps of §2, not arbitrary values of discontinuous metrics.
+
+We now avoid evaluating a measure along any individual segment or triangle. Work on a small Euclidean ball B with collar in the original chart, and let \(\omega_j=\omega*\eta_j\) be smooth skew connections. Their actual smooth curvatures satisfy \[
+                F_j=F*\eta_j+r_j,\qquad
+       r_j=\omega_j\wedge\omega_j-(\omega\wedge\omega)*\eta_j,
+                         \quad\|r_j\|_{L¹(B)}\to0.               \tag{7}
+\] The first term is a smooth density convolved from the signed matrix measure, dominated in norm by \(|F|*\eta_j\). We never assume \(F_j\to F\) in L¹. Choose all smoothings within the collar; truncate F to that larger ball before convolution, harmless on B.
+
+The pair-averaged straight-segment estimate for scalar f∈L¹, \[
+ \int_{B²}|x-y|\int_0^1 f(y+t(x-y))\,dt\,dx\,dy
+                   \le C r|B|\|f\|_1,
+\] proved in the earlier aligned-gauge manuscript MFX1362, applies to \(|\omega_j-\omega|\). Choose a summable subsequence; for almost every (a,b) the smooth transports \(U_j(a,b)\) converge to actual L¹-connection ODE transports. Fubini yields a generic fixed base b₀ with \(U_j(b₀,y)\to U(b₀,y)\) for a.e. y. There is no analogous measure-valued curvature along a segment to be defined.
+
+For smooth connection j define the genuine aligned average \[
+       Q_{j,y}(x)=U_j(b₀,y)U_j(y,x),\qquad
+                 M_j(x)=|B|^{-1}\int_B Q_{j,y}(x)\,dy .
+\] It has exact derivative \(dM_j=M_j\omega_j-E_j\) by the smooth radial connection formula and averaging. The smooth transported-curvature expression for \(E_j\) is linear in \(F_j\) for fixed transports. Split \(E_j=E_j^{\rm good}+E_j^{\rm err}\) accordingly in (7). The first-potential averaging estimate of MFX1362, derived by changing variables \(w=x+s(y-x)\) and \(s\ge|x-w|/(2r)\), gives \[
+   |E_j^{\rm good}(x)|\le C I_1(|F|*\eta_j)(x),\quad
+   |E_j^{\rm err}(x)|\le C I_1(|r_j|1_B)(x).                     \tag{8}
+\] The good bound is uniformly L² on B and converges strongly L² as a scalar bound to \(C I_1|F|\) (possibly with the fixed larger collar measure), by (5), convolution and local L² approximation. The error tends strongly L¹ by Fubini and integrability of the first-potential kernel over bounded x. Extract \(E_j^{\rm good}\rightharpoonup E\) weakly L², with \(|E|\le C I_1|F|\) a.e.; this last bound follows, for example, testing against arbitrary bounded vector fields and using strong convergence of the scalar upper bound. By dominated convergence of aligned transports \(M_j\to M\) a.e. x and strongly in every finite local L\textsuperscript{p}, with M bounded. Thus the actual distributional identity \[
+                              dM=M\omega-E                     \tag{9}
+\] holds with L² derivative, and the error terms have vanished in L¹. This passage never uses pointwise convergence of μ-convolved curvature along paths.
+
+For invertibility of M, the smooth triangle holonomy area estimate and exact average variance identity of MFX1362 give \[
+ \|I-M_j^TM_j\|
+  \le C\bigl[I_2(|F|*\eta_j)(b₀)+I_2(|F|*\eta_j)(x)
+             +I_2(|r_j|1_B)(b₀)+I_2(|r_j|1_B)(x)\bigr].          \tag{10}
+\] Indeed for smooth j only, average squared difference of \(Q_{j,y}(x)\) and \(Q_{j,z}(x)\), bound by C times their norm difference, then by the two actual smooth triangle curvature fluxes. The triangle average is dominated by I₂ at its fixed vertex, proved by barycentric change of variables in the earlier manuscript. Since μ is local Kato, choose the original ball and collar so the first two terms are uniformly arbitrarily small (full potential bound of the restricted measure, preserved after convolution). The two error potentials have \(L¹(B)\) norms tending to zero by Fubini. Pass to a subsequence with a.e. convergence to zero, taking b₀ also from the full-measure good set for that convergence as well as pair transport convergence. This is a single fixed b₀; for the other term convergence holds a.e. x. Consequently \(I-M^TM\) has uniformly small essential norm, and dist(M,SO(n)) is small by the variance expression (for each smooth j the average of squared distance of rotations to their mean is the trace variance). At the limit the singular values are uniformly bounded away from zero and determinant positive. No triangle comparison is needed for a singular F itself.
+
+Apply the ordinary polar map P(M), smooth with bounded derivatives on the resulting matrix range, to (9). Its right-equivariance under SO(n) exactly cancels \(M\omega\), giving the genuine W\textsuperscript{1,2} rotation gauge \[
+                  A=P\omega P^{-1}-dP P^{-1}
+                      =D\mathcal{P}(M)[E]P^{-1},
+                 \qquad |A|\le C I_1|F|.                        \tag{11}
+\] By (5), A∈L², \(|A|²\) locally Kato, its first potentials vanish, and (6) gives actual transformed curvature with measure variation dominated by \textbar F\textbar. This is the essential new singular-curvature gauge theorem: it works directly from arbitrary starting L² coefficient connection and Kato curvature measure, with no Yang--Mills, smooth-off-singular-set assumptions, and no ill-defined integration of curvature measure over an individual path. The smooth triangle areas were only intermediate averaged estimates. The method has the same geometric aligned-average precursor Tao--Tian JAMS2004; our measure passage is as above.
+
+\subsection*{4. Exact measure curvature transport under rough bi-Lipschitz coordinate maps}
+
+The rotated orthonormal coframe θ' from (11) is bounded W\textsuperscript{1,2}, satisfies \(d\theta'=-A\wedge\theta'\). The regularized Poincaré coframe correction E (closed form homotopy) has \(dE=d\theta'\), E∈W\textsuperscript{1,2} and \(\|E\|_\infty\le C\|I_2|F|\|_\infty\) by (11) and the first-potential convolution. Thus θ'−E integrates to a genuine W\textsuperscript{2,2} local Lipschitz map Z with determinant uniformly positive and differential uniformly nondegenerate when the chart is small. The exact W\textsuperscript{2,2} BLD no-branching theorem of Heinonen--Kilpeläinen makes it locally bi-Lipschitz at every point. This gives the same initial near-I W\textsuperscript{1,2} bounded developing coframe β, with \(d\beta=-A_{\rm new}\wedge\beta\) and A\textsubscript{new}∈L² square Kato, after coordinate transformation. We now justify carefully that the curvature measure transforms through this chart and all subsequent W\textsuperscript{2,2} bi-Lipschitz charts, including its contraction and positivity.
+
+Let \(\Psi:U\to V\) be a locally bi-Lipschitz orientation-preserving W\textsuperscript{2,2} map, inverse W\textsuperscript{2,2}, with bounded derivatives and inverses on a suitable smaller domain. A bi-Lipschitz map and its inverse preserve H¹ polar sets: capacity test functions compose with it and obey the Dirichlet-energy bound by bi-Lipschitz derivative/area formula. They also take first-order Sobolev quasicontinuous representatives to the corresponding quasicontinuous compositions; approximate outside small-capacity open exceptional sets or use this capacity preservation for the Sobolev approximants. Both DΨ and the composed \(D\Psi^{-1}\circ\Psi\) are bounded H¹ matrices in the original chart; their inverse relation and positive determinant bounds hold quasi-everywhere because they hold Lebesgue-a.e. All such coefficients therefore have well-defined bounded values on the support of an absolute-Kato curvature measure, modulo that measure's null sets.
+
+For any L² 1-form A with actual \(dA\) a Radon measure of absolute Kato total variation, define the new 1-form \(\bar A=(\Psi^{-1})^*A\) by ordinary a.e. pullback. For smooth compactly supported test (n−2)-form η on V, \(\Psi^*\eta\) is bounded H¹ compactly supported in U (weak derivative product of DΨ bounded H¹ and smooth composition), and \(d(\Psi^*\eta)=\Psi^*(d\eta)\) distributionally. The latter identity follows by mollifying the Lipschitz W\textsuperscript{2,2} map locally, with derivative convergence W\textsuperscript{1,2} and bounded first derivatives, and applying the smooth exterior pullback identity; on compact subsets the products converge in H¹. No measure pairing is used in this proof of the weak exterior identity. Bi-Lipschitz change of variables and product identity yield, with the same orientation convention on both charts, \[
+       \langle d\bar A,\eta\rangle
+        =\pm\int_V \bar A\wedge d\eta
+        =\pm\int_U A\wedge d(\Psi^*\eta)
+        =\langle dA,\Psi^*\eta\rangle .                          \tag{12}
+\] The last pairing is well-defined by §2 as measure evaluation on the bounded quasicontinuous coefficient product of DΨ and η∘Ψ. Hence \(d\bar A\) is a genuine Radon measure, bounded in total variation by C times \(\Psi_*|dA|\). This is the exact form transformation, not an assertion of arbitrary distributional pullback. If dA=F−A∧A, the second measure on the right is an L¹ density and ordinary a.e pullback formula applies to it; we can instead pair dA as difference of F and the L¹ density against the same bounded H¹ tests. Adding back \(\bar A\wedge\bar A\) thus gives exactly the pullback of F, regardless whether the variation of A∧A had been proven Kato (in this construction it is). Kato property of the measure is preserved by bi-Lipschitz kernel comparison and pushforward, uniformly locally.
+
+For clarity, in ordinary 2-form coefficient notation (12) says the new coefficient measure is the pushforward of the old coefficient measure multiplied by \(\det D\Psi\) and the usual inverse-derivative two-form factors: this is precisely the wedge test change-of-basis identity, using the quasi-everywhere inverse relation \(D\Psi^{-1}(\Psi(x))=(D\Psi(x))^{-1}\). The same formula for curvature as an endomorphism-valued 2-form includes its frame matrix conjugations from (6). The orthonormal coframe and its inverse have bounded H¹ representatives; all frame identities and their coordinate transformation formulas hold quasi-everywhere because their terms belong to bounded H¹ and are equal a.e. Thus algebraic contractions with this coframe and metric to obtain the Ricci tensor are exact on F support. In particular coordinate lower covariant Ricci tensor measure transforms under Ψ by \[
+       \operatorname{Ric}_{\rm new}
+         =\Psi_*\bigl[(\det D\Psi)
+                   (D\Psi)^{-T}\operatorname{Ric}_{\rm old}
+                   (D\Psi)^{-1}\bigr]                           \tag{13}
+\] as coefficient measures relative to coordinate Lebesgue, where the matrices on the right are their bounded quasicontinuous values. This follows by the ordinary tensor contraction identity on the form coefficients just computed; the determinant is the measure-density conversion, not a further curvature factor. For the Lebesgue tensor \(K g\) the area formula gives exactly the same expression with \(K h\) in the new chart. Congruence by an invertible matrix and positive determinant preserve positive-semidefinite matrix-measure inequalities, and inverse transformation gives the converse. Thus distributional Ric≥K is invariant, including the singular part. This justifies every curvature contraction on the singular support required below.
+
+Torsion identities and the transformed coframe's usual a.e. W\textsuperscript{1,2} derivative calculus follow by the same pullback argument for dθ', which has L² coefficients. The new coframe \(\beta=\theta'(DZ)^{-1}\) remains bounded W\textsuperscript{1,2} and uniformly close to I. All small-potential and square-Kato bounds of A transfer with fixed ellipticity constants. This establishes every developing-chart input of the previous Kato curvature-function theorem with the \textbf{measure} replacing its scalar curvature density.
+
+\subsection*{5. The local analytic estimates with a measure curvature term}
+
+We give all needed replacements of the earlier Kato-only function proof. The geometric developing chart now satisfies (11) and §4, with φ the orthonormal components of a weak harmonic differential du. The previous smooth coframe approximation and Euclidean div--curl absorption is unchanged, using only dβ∈L² and its pointwise bound by \textbar A\textbar. In detail mollify β smoothly, \(|d\beta_j|²\le C(|A|²*\eta_j)\), solve harmonic scalar equations with matching H¹ boundary data, and use strong H¹ energy convergence (bounded elliptic coefficients converge a.e.). The standard smooth div--curl estimate gives \[
+ \|D(\chi\varphi_j)\|_2
+ \le C\delta\|D(\chi\varphi_j)\|_2
+        +C\||d\beta_j|\chi\varphi_j\|_2+C\||D\chi|\varphi_j\|_2.
+\] Form-smallness from (4),(5),(11) of the middle term absorbs it, along with δ. Thus φ∈H¹\textsubscript{loc}, \(D^A\varphi\in L²_{\rm loc}\), and the actual Euclidean curl--div system has near-constant principal coefficients with lower term bounded by \(C|A||\varphi|\).
+
+The bilinear Weitzenböck identity for bounded H¹ 1-forms follows by original metric/1-form mollification as before: Christoffels converge L², quadratic terms converge L¹, and test metric/form products converge boundedly in H¹ with their derivatives. The curvature distributional pairing therefore converges by integration by parts to the actual measure paired with the limiting bounded quasicontinuous product, justified by §2. In particular there is no restriction to smooth measure densities. In the orthonormal β frame (bounded H¹), extend to arbitrary H¹ component vectors by H¹ approximation: multiplying by A converges in L² from the \(|A|²\) form bound, and pairing Ricci measure against products of component functions converges by (4) for its total variation. The exterior derivative/codifferential in the coframe follows torsion and Hodge-star cofactor-form derivatives, converging in L² by the same form estimate, even if full coordinate derivative of β is only L². Thus for harmonic α=du, \[
+        0=\int\langle D^A\varphi,D^A\zeta\rangle\,d\mu_g
+                                  +\int {\rm Ric}(\varphi,\zeta)  \tag{14}
+\] for compact H¹ frame test vectors ζ. In the second term notation includes the exact volume/orthonormal coefficient convention of (13) (the Ricci measure bilinear paired against the quasi-continuous vectors); its absolute variation is bounded by C\textbar F\textbar. Integration of the first term remains against ordinary metric volume. This equality follows from the full bilinear Hodge identity, with \(d\alpha=\delta\alpha=0\).
+
+For the normalized norm \(w_\epsilon=\sqrt{|\varphi|²+\epsilon²}\), test \(\zeta=\eta\varphi/w_\epsilon\) with compact smooth nonnegative η in (14). It is bounded H¹, all curvature pairing terms finite by the measure form trace. Expansion gives the same nonnegative derivative excess and scalar subsolution \[
+                    -\Delta_m w_\epsilon\le V w_\epsilon
+\] where V is a positive measure bounded by C\textbar F\textbar, and equality of the Laplacian and measure term is in the distributional/dual-energy sense. Here \(\eta w_\epsilon\) is evaluated by its H¹ trace on V and not arbitrary values. Let ε→0 by H¹ chain convergence and (4) to obtain norm w=\textbar φ\textbar∈H¹ satisfying the same subsolution.
+
+Here is the scalar Dirichlet potential justification for a Kato measure V. The ordinary positive symmetric uniformly elliptic Green kernel on a ball exists, continuous separately off diagonal, with \(G_B(x,y)\le C |x-y|^{2-n}\). For any bounded signed multiplier b of V, the Green integral \(G_B(bV)(x)=\int G_B(x,y)b(y)dV(y)\) is well-defined and locally continuous: its near-pole tails are uniformly small under Kato, and away from the pole the ordinary Green continuity and dominated bound give continuity (compact localization of the source; if approaching the artificial boundary, only interior continuity is claimed). It is the actual Dirichlet energy solution because bV∈H\textsuperscript{-1}; smooth convolutions converge strongly H\textsuperscript{-1} and weakly as measures, and their near-pole tails are uniformly small by convolution of the local Kato modulus. More explicitly for the near potential of the convolution at scale ε, split \(|x-y|<r\) and use the shifted kernel centered at points within ε with effective radius r+ε; the original uniform modulus at r+ε controls it. Away from the pole weak measure convergence tests the continuous Green kernel with suitable cutoffs. The energy limit therefore matches this integral. One may localize first a compactly supported source in the ball, then let the support approach boundary: missing measure mass tends to zero, with H\textsuperscript{-1} convergence controlled by the trace form and L¹(total mass), and Green far-tail domination for fixed interior points. This establishes the claimed representation generally in the balls used.
+
+For a sufficiently small ball, \(G_B(V\,\cdot)\) has norm\textless1/2 on bounded measurable functions evaluated V-a.e. by uniform Newton bound and Kato smallness. The positive fixed point \(h_0=1+G_B(Vh_0)\) satisfies \(1\le h_0\le2\), with continuous interior representative and \(h_0-1\in H¹_0\) by the energy representation. Its V-a.e. values equal the H¹ quasicontinuous trace (continuity inside, and capacity control). Divide the scalar subsolution by h₀ via the exact ground-state argument of the prior Kato-only proof: test h₀ equation with \(\chi²(\min(w,k))² h_0\), use (4) to control \(\int(\chi w)^2 dV\); then \(wDh_0\in L²_{\rm loc}\) and \(w/h_0\in H¹_{\rm loc}\). Test the subsolution against h₀η and the h₀ equation against wη, subtract (measure terms cancel by trace) to obtain ordinary subharmonicity for conductivity \(h_0² \sqrt{\det m}\,m^{-1}\). Moser yields harmonic gradient local boundedness and the Caccioppoli-scale bound \[
+                   \|Du\|_{L^\infty(B_{\rho/4})}
+                        \le C\rho^{-1}(\fint_{B_\rho}|u|²)^{1/2}.
+                                                                    \tag{15}
+\] Thus the interior derivative estimate \(|D_yG_B(x,y)|\le C|x-y|^{1-n}\) follows by applying (15) to the Green function away from the pole; it is needed only Lebesgue-a.e. y because the vector divergence sources below are L² functions.
+
+Now \(\varphi\) is locally bounded. Testing (14) against \(\eta(\varphi-e)\) for a constant bounded vector e gives \[
+       -\Delta_m|\varphi-e|²\le V_e+\operatorname{div}_m J_e,
+       \qquad 0\le V_e\le C M²(|F|+|A|² dx),\quad
+                      |J_e|\le C M²|A|,                          \tag{16}
+\] where M bounds \textbar φ\textbar,\textbar e\textbar{} and bounded metric factors are included. The term V\textsubscript{e} is a positive Kato measure, J\textsubscript{e} an L² ordinary vector. Test and integration by parts use their trace or L² energy pairing. Localizing with χ supported in an inner ball and equal one on a smaller ball, solve the Dirichlet problem with scalar measure θV\textsubscript{e} plus divergence of θJ\textsubscript{e}. Its Green representation on inner points is the measure integral \(\int G_B(x,y)d(\theta V_e)(y)\) plus the vector integral against \(D_yG_B\). The measure part is justified above; vector L² part via bounded truncations, H\textsuperscript{-1} energy convergence and integrable potential domination. The resulting local bound is the same as previously: \[
+       |W(x)|\le CM²\left[
+          I_2((|F|+|A|²dx)1_{\rm inner})(x)
+                 +I_1(|A|1_{\rm inner})(x)\right].
+\] The near suppression modulus tends uniformly to zero on compact subsets by (1),(5),(11). Subtract W from \(|\varphi-e|²\) and use ordinary positive-part subharmonic mean estimate, yielding on nested balls \[
+       \operatorname*{ess\,sup}_{B_r}|\varphi-e|²
+       \le C\fint_{B_{2r}}|\varphi-e|²+CM²\mathcal K(5r),
+                               \qquad\mathcal K(s)\to0.           \tag{17}
+\] This is exactly the previous oscillation estimate, now valid with singular scalar source.
+
+The remainder of the local harmonic-chart construction uses no curvature function evaluation. For harmonic Dirichlet solutions with affine coordinate boundary values, near-I conductivity gives small L² component mean difference from constants e\textsubscript{i}, and (15),(17) imply \(\|DY-I\|_\infty<1/4\) on an inner convex ball, hence genuine bi-Lipschitz local harmonic coordinates. To gain continuity, for the underlying near-I curl-div system write \(\mathcal{D}\varphi=B D\varphi+J\), \(\|B\|_\infty\le C\delta,\ |J|\le C M|A|\). Solve Euclidean zero-Dirichlet Poisson \(-\Delta v=\mathcal{D}^*(BD\varphi+J)\) on B\textsubscript{r}; φ−v harmonic. The energy comparison gives \[
+ \int_{B_{\theta r}}|D\varphi|²\le
+       C(\theta^n+\delta²)\int_{B_r}|D\varphi|²+CM²\int_{B_r}|A|² .
+\] After normalizing by \(r^{2-n}\), choose fixed θ then δ so the homogeneous coefficient ≤1/2; forcing tends uniformly to zero since \(|A|²\) Kato. Iterate to get uniformly vanishing normalized energy, Poincaré gives VMO, and (17) makes the actual components continuous. This argument is unchanged, since A is an L² function even though curvature is a measure. Therefore Y∈W\textsuperscript{2,2} by the bounded H¹ component/coframe product, its inverse W\textsuperscript{2,2}, and \(h^{ij}=\varphi_i\cdot\varphi_j\) in Y coordinates is continuous W\textsuperscript{1,2}, uniformly elliptic. The exact measure tensor transformation through Y is proved in §4, not presumed.
+
+Finally \(|D\varphi|²\) is itself Kato. Since b=\textbar φ\textbar² is now bounded continuous H¹, (14) with ηφ gives actual measure-valued identity \[
+            \Delta b=2|D^A\varphi|²\,d\mu_g
+                              +2{\rm Ric}(\varphi,\varphi).       \tag{18}
+\] On \(B_{2r}(x)\), let \(\widehat b\) be the ordinary harmonic extension of b's boundary trace, so it is bounded between min/max of b there. Test (18) with the bounded zero-boundary averaged-pole Green solution \(G_{\epsilon,x}\) (smooth averaging pole). The bounded H¹\_0 test is legitimate by bounded strong H¹ approximation and the measure trace (4), which identifies the nonnegative Green function values on measure support by continuity. We get \[
+        2\int G_{\epsilon,x}|D^A\varphi|²\,d\mu_g
+             \le \operatorname{osc}_{B_{2r}} b+CM² k_{|F|}(4r).
+\] Indeed the first source equals \(-\int(b-\widehat b)\rho_{\epsilon,x}\) after integration by parts, the Ricci measure contribution is bounded by the ordinary Green upper estimate and uniform Kato of its total variation. Fatou and the standard scalar Green lower bound on the center-half-ball give uniformly vanishing local I₂ potential of \(|D^A\varphi|²\) as r→0, by continuity of b. Adding the already Kato \(|A|²\) gives \(|D\varphi|²\) Kato. The Gram inverse metric derivative and bi-Lipschitz transfer yield (2).
+
+This proves the entire local \(n\ge3\) continuous harmonic representative theorem for absolute-Kato measures. It does not assert that harmonic h is second-order Sobolev at an L¹ curvature endpoint, now even allowing singular curvature.
+
+\subsection*{6. Dimension two with actual logarithmic Kato curvature measure}
+
+The proof of the planar logarithmic Kato function theorem applies directly to a signed curvature Radon measure, with no L¹ target density required, as follows. The bounded W\textsuperscript{1,2} Beltrami coefficient gives an actual principal quasiconformal isothermal map Φ with \(\lambda=\log\Phi_z\in W\textsuperscript{1,2}_{\rm loc}\) by Clop--Faraco--Mateu--Orobitg--Zhong arXiv:math/0703680 Eq.(5)/Prop.6, and \(v\circ\Phi=u_0-\Re\lambda\). Scalar QC energy composition gives v∈W\textsuperscript{1,2}\textsubscript{loc}, including local L² values from QC Jacobian higher integrability. The bounded weak rotated Cartan coframe identity, with exponential truncation, gives the exact signed curvature distribution \[
+                   -\Delta v=\Phi_*(K_g\,d\mathrm{vol}_g).
+\] This pushforward is an actual signed Radon measure; we do not assert absolute continuity. The test pullbacks \(\eta\circ\Phi\) of smooth compact target tests are continuous bounded H¹, so their curvature pairing is their actual integral against the measure, either by uniform bounded smooth approximation or §2. Curvature comparison follows without any need to pull back arbitrary discontinuous coordinate tensors through a merely QC map: this is the scalar Gauss curvature \emph{density} identity by Cartan, and the area measure transforms exactly by the QC determinant formula.
+
+The two-sided Hölder bounds of Φ and inverse preserve uniform local logarithmic Kato of the absolute pushed measure by kernel and small-preimage-ball comparison. Its logarithmic Newton potential is bounded continuous in the target. Thus v is bounded continuous (potential plus harmonic). The original ellipticity and a.e. conformal identity now imply \(D\Phi\) and \(D\Phi^{-1}\) locally bounded, making Φ genuinely bi-Lipschitz, and \(\Phi_z=e^\lambda\) bounded W\textsuperscript{1,2} by truncated chain rule, \(\Phi_{\bar z}=\mu e^\lambda\) also W\textsuperscript{1,2}. So the charts and inverses are W\textsuperscript{2,2}, and h=e\textsuperscript{2v}I is continuous W\textsuperscript{1,2} in isothermal harmonic coordinates. Their transitions are weak conformal and therefore smooth holomorphic/antiholomorphic. The planar triple-log kernel estimate (5)'s analogue and its near/far Kato modulus proof with Tonelli against nonatomic measure give the derivative-square property (2): \(Dv\) is bounded by C I₁ of the local absolute measure plus a smooth term in the distributional potential formula. This proves all local conclusions; after the bi-Lipschitz upgrade the full tensor transport from §4 applies as well, and agrees with the scalar Cartan identity. No ill-defined pointwise contraction of a curvature measure in the temporary QC chart is necessary.
+
+\subsection*{7. Global intrinsic compatibility and forward Ricci lower bound}
+
+The continuous positive-definite harmonic metrics, exact bi-Lipschitz chain rule and area formula identify the same original intrinsic length/dual metric and original volume everywhere; local continuous tensor norms give exact pointwise slopes on differentiability sets and every-point tangent convergence. The transition \(u\) between such charts is weak harmonic, W\textsuperscript{2,2} and Lipschitz, and in n≥3 satisfies \(A:D²u=0\) in distributions since \(\operatorname{div}(\sqrt{\det h}\,A)=0\), \(A=h^{-1}\). Continuous A and frozen-coefficient small-scale CZ contraction in any finite L\textsuperscript{s} and L² gives W\textsuperscript{2,s} all finite and C\textsuperscript{1,α} α\textless1. The same proved in the previous Kato-only theorem (no curvature term is needed). Chain transformation of Hessians is valid for W\textsuperscript{2,2} u, since transition D² lies in L\textsuperscript{n} (or any large s) and first differential of u lies in the needed local Sobolev class. In the plane isothermal transitions are already smooth. These charts yield a continuous Riemannian metric on a C¹ atlas, exact quadratic Cheeger energy and Sobolev-to-Lipschitz via local approximation, Euclidean normalized measured tangents and normalized Hausdorff measure equality. Completeness implies proper geodesic length space. None of these first-order statements use absolute continuity of curvature.
+
+The local scalar graph core is unchanged: for u∈H¹\textsubscript{loc} with \(Lu=\Delta_h u\in L²_{\rm loc}\), cut off in a small harmonic chart to get \(A:D²v=H\in L²\) (test original divergence equation against smooth test divided by \(\sqrt{\det h}\), and use contracted Christoffels zero). Freeze continuous A and use Laplace Dirichlet W\textsuperscript{2,2} small-oscillation contraction. This strong solution also satisfies the original divergence equation by \(\mathrm{div}(\sqrt{\det h}\,A)=0\); energy uniqueness with zero trace identifies it with the preexisting v. Thus actual u∈W\textsuperscript{2,2}. In dimension two use directly \(Lu=e^{-2v}\Delta_{\rm Eucl}u\). The Kato form bound (4) and (2) imply \(H_u\in L²_{\rm loc}\), while actual Ric measure pairs continuously against products of H¹ differential components; the full weak bilinear Weitzenböck formula is therefore valid for scalar du and arbitrary supported H¹ test 1-forms, as justified in §5, now in the harmonic metric coordinates too. The distributional \({\rm Ric}\ge K h\) hypothesis is precisely positivity of the weighted curvature-measure pairing against its nonnegative quasicontinuous products (trace and coordinate transport already established). In particular the lower bound remains valid for squares of H¹ differential components and compact nonnegative Lipschitz scalar weights, by measure positivity, not solely for smooth tests.
+
+We now explicitly describe why the full previous global Kato Bochner/semigroup proof carries over to measures. For \(u\in D_{\rm loc}(L)\) graph core gives du∈H¹ locally. Test the Hodge formula with η du for compact Lipschitz η≥0, and use the actual measure lower bound to \emph{drop} the nonnegative excess Ricci contribution. We obtain exactly the ordinary integral inequality \[
+ -\tfrac12\int\langle d\eta,d|du|²\rangle
+ \ge\int\eta[|H_u|²+K|du|²-(Lu)^2]
+                  -\int Lu\langle d\eta,du\rangle                \tag{19}
+\] against Riemannian volume only. All terms in the discarded nonnegative curvature measure integral were well-defined by (4). Summing partitions of unity on compact chart covers (local Lipschitz cutoffs, derivative-of-partition cancellation) gives this globally. Complete proper length cutoffs \(\eta=\chi_R²\), \(|d\chi_R|\le C/R\), and Young's absorption give the global Hessian estimate for u∈D(L). Then use the local Hodge test \(\eta du/\sqrt{|du|²+\epsilon²}\), which belongs to bounded H¹ orthonormal components; the Ricci measure term is again bounded below by \(K\int\eta |du|²/\sqrt{|du|²+\epsilon²}\) using positivity and exact quasicontinuous values. The rest of the expansion yields exactly the normalized scalar weak Bochner subsolution (equation (21) of the previous Kato-only proof), with all final terms ordinary volume L² under \(Lu\in H¹\): \[
+ -\int\langle d\eta,d w_\epsilon\rangle
+   \ge\int\eta\left(
+            K|du|²/w_\epsilon+\langle dLu,du\rangle/w_\epsilon
+              \right),\qquad w_\epsilon=\sqrt{|du|²+\epsilon²}.
+                                                                    \tag{20}
+\] As before the discarded Hessian square excess is nonnegative, and the compact divergence integration of Lu is justified by \(H_u,du,dLu\) in their stated L² spaces and normalized covector boundedness. This passes to global nonnegative H¹ tests by cutoff/density. Thus the entire heat proof now no longer even contains curvature measures: spectral smoothing and weak heat comparison yield \(|dP_t f|\le e^{2\max(-K,0)t}P_t|df|\); variance gives bounded-data Lipschitz smoothing; the continuous-representative semigroup Harnack along geodesics yields Gaussian volume growth automatically. The full integrated BE(K,n) follows from (19) after bounded-gradient heat approximation, integration by parts using \(Lu\in H¹\), and trace Cauchy--Schwarz; spectral approximation and continuity cover the whole integrated BE domain. All these explicit calculations are in §§9--10 of the preceding Kato-only theorem and depend exclusively on the ordinary integral inequalities (19),(20), just established under the measure assumptions. Hence AGS/EKS complete energy-measure equivalence yields RCD*(K,n), forward all higher N. There is no synthetic prior or density assumption hidden in the discarded curvature term, and no assumption of a compatible C² harmonic atlas.
+
+\subsection*{8. The reverse implication includes singular Ricci positivity}
+
+Suppose actual \((M,d,\mu_g)\) is RCD*(K,N), \(N\ge n\), or RCD(K,∞). In a fixed harmonic chart choose any compactly supported smooth scalar u, extended by zero away from the chart. It is globally bounded Lipschitz and in \(D(L)\), with \(Lu=A:D²u\) compact bounded H¹ because A continuous W\textsuperscript{1,2}. Same for a nonnegative compact smooth scalar test η in the chart. Thus synthetic integrated BE applies to them. Subtract the full equality from the weak Weitzenböck formula (without discarding curvature), yielding the signed measure inequality \[
+        \operatorname{Ric}(du,du)
+           \ \ge\
+        \bigl[K|du|²+(Lu)^2/N-|H_u|²\bigr]\,d\mu_g,              \tag{21}
+\] where \(1/\infty=0\), and notation for Ric pairing includes the volume/metric contraction as before. This is a measure inequality because it holds against every nonnegative compact smooth η, and the other terms are L¹ functions by graph core/form estimate. In harmonic coordinates h is continuous and du smooth, so their contracted values on the singular Ricci support are precisely the usual pointwise values, not arbitrary Lebesgue representatives.
+
+Decompose the local Ric coefficient measure into its absolutely continuous matrix part and singular matrix part relative to coordinate Lebesgue (equivalently \(\mu_g\)). The singular part of (21) gives that the singular curvature contraction against du is nonnegative as a measure for each such u, since the right side is absolutely continuous. Use a countable family of rational affine / quadratic coordinate polynomials times fixed smooth cutoffs equal one on a countable exhaustion of inner chart balls. For the singular part choose the affine polynomials: their covectors span a countable dense set at every point of the corresponding inner ball. With matrix singular measure polar density relative to its positive total variation, all these nonnegative scalar measure tests give all quadratic forms nonnegative on a common full-singular-measure set by continuity in the finite-dimensional vector. Hence the Ricci singular matrix is positive semidefinite. There is no need to define its Christoffels at singular points for this deduction.
+
+For the absolutely continuous part, the common full-Lebesgue-measure set of (21) for the countable polynomial family allows arbitrary first and second ordinary jet at any such point by density of rational coefficients. Choose arbitrary first derivative and second jet to make the covariant Hessian \(H_u\) zero at the point using the a.e. values of the Christoffels; then \(Lu=0\), and (21) gives Ric\textsubscript{ac}≥K h as quadratic forms there. Thus both the singular and absolutely continuous conditions of the measure-valued distributional Ricci lower bound hold. The exact tensor transport and positivity under inverse coordinate transform (13), with q.c multiplier justification, gives the original Ricci≥Kg bound. This proves (3) for the genuine measure-tensor, including, not ignoring, its possible singular part.
+
+\subsection*{9. Genuine singular curvature example and established-source scope}
+
+Let \(v(x)=a\,\chi(x)|x_1|\) for a nonzero constant a and smooth compactly supported real cutoff χ equal one on a neighborhood of the origin in Euclidean R\textsuperscript{n}, \(n\ge2\). Put \(g=e^{2v}I\). This is a complete uniformly elliptic globally Lipschitz GT metric, smooth off the hypersurface x₁=0 except for harmless cutoff transitions. The actual weak second derivative \(D_{11}v\) contains \(2a\chi\,\mathcal H^{n-1}\lfloor\{x_1=0\}\), while other singular terms vanish and gradients are bounded. The exact conformal curvature identity (mollify bounded Lipschitz v; Hessian measures converge and Christoffel products strongly L¹) gives a genuine nonzero curvature-measure component supported on this hypersurface, e.g.~the coordinate (1,2) sectional-curvature component in the inner neighborhood includes the negative \(D_{11}v\) term with positive bounded conformal coefficient. In dimension two this is simply the Gauss curvature density \(-\Delta v\). Thus actual Rm is \textbf{not} represented by an L¹ function anywhere around that corner. Its absolute variation is bounded by a finite bounded-density surface measure plus bounded compactly supported Lebesgue density; for that surface, the uniform local potential bound is \(C r\) for n≥3 (radial surface integration of \(t^{2-n}\) against t\textsuperscript{n-2}dt), and \(C r\log(C/r)\) for n=2. Hence it is in the absolute Kato curvature \emph{measure} hypothesis, a genuine enlargement over both preceding Kato-function theorems. The example serves only to demonstrate scope, not a new curvature sign classification.
+
+The standard measure-form trace/capacity facts in §2 follow from the explicitly proved Schur bound and classical Sobolev quasicontinuity (smooth approximation, quasi-everywhere convergent subsequence, uniqueness). The source of the geometric aligned averaging idea is Tao--Tian JAMS2004 arXiv:math/0209352; §3's actual measure limit is a new one-scale weak connection argument. Costabel--McIntosh regularized Poincaré homotopy, Heinonen--Kilpeläinen W\textsuperscript{2,2} BLD inverse, Grüter--Widman Green bounds/De Giorgi--Nash--Moser, and the prior planar weak Beltrami/Cartan source apply as stated in the preceding manuscripts. AGS/EKS energy-measure equivalence arXiv:1209.5786 and 1303.4382 is the final synthetic donor. Compare Mondino--Ryborz JFA2025 arXiv:2402.06486 Remark7.4 for arbitrary measurable GT extension; our theorem proves it for the absolute Kato-curvature-measure subclass, with automatic growth and no original continuity. Already continuous metrics with weak curvature measures are widely studied; neither the existence of Kato measures nor ordinary distributional curvature calculus is a new concept. Pillars of the present result are the arbitrary measurable GT starting tensor, exact measure support capacity-correct regularization, and full global synthetic comparison. The small Kato curvature assumption is not just an \(L^{n/2}\) technical replacement: it includes actual nonfunction tensor curvature. Focused priority remains provisional and no claim is made for arbitrary measurable one-sided Ricci without full absolute Kato curvature.
+
+\clearpage
+\section*{II. Weighted equivalence for continuous potentials}
+\addcontentsline{toc}{section}{II. Weighted equivalence for continuous potentials}
+\subsection*{1. Statement}
+
+Let n≥2, let g be an arbitrary positive-definite locally uniformly elliptic GT measurable Riemannian metric on a connected smooth manifold, \(g,g^{-1}\in L^\infty_{\rm loc}\), \(g\in W^{1,2}_{\rm loc}\), with actual full Riemann tensor an absolute local Kato Radon measure (the Newton kernel in n≥3, logarithmic kernel in n=2, as in MFX1382). Let \(V\in C^0\cap W^{1,2}_{\rm loc}\) be any real continuous potential, and put \(d\mu=e^{-V}d\mathrm{vol}_g\). Write \[
+ {\rm Ric}_{V,N}
+    ={\rm Ric}_g+\mathrm{Hess}_g V-\frac{1}{N-n}\,dV\otimes dV
+       \quad(n<N<\infty),
+\] and omit the last term for \(N=\infty\). The Hessian is the actual distribution given by the derivative-L² plus L¹ connection product, precisely \(\partial_i\partial_j V-\Gamma^k_{ij}\partial_k V\) in original smooth coordinates. For N=n the standard finite-dimensional convention requires V constant and uses ordinary Ricci.
+
+Assume the original intrinsic metric d is complete. Then for every \(K\in\mathbb R\) and \(N\in(n,\infty]\), \[
+           {\rm Ric}_{V,N}\ge Kg\ \text{as distributions}
+                 \quad\Longleftrightarrow\quad
+                   (M,d,\mu)\text{ is RCD}^*(K,N),               \tag{1}
+\] using RCD(K,∞) at infinity. No a priori volume-growth assumption, weight-gradient integrability beyond W\textsuperscript{1,2}, weight Kato bound, smooth approximation or globally bounded derivatives are assumed. For N=n the same equivalence holds with V constant, and if the metric space with an arbitrary continuous W\textsuperscript{1,2} V satisfies RCD*(K,n), then V is necessarily constant, as shown by our own rational-jet argument.
+
+Moreover either side of (1) forces the following local regularity in the recovered genuine harmonic charts of MFX1382: \[
+        {\rm Hess}_h V\text{ is an absolute local Kato Radon measure},
+           \qquad |dV|_h^2\,d\mathrm{vol}_h
+                     \text{ is a local Kato measure}.             \tag{2}
+\] Here V denotes its transported continuous W\textsuperscript{1,2} representative. In particular the weighted Laplacian has an actual local scalar W\textsuperscript{2,2} graph core in these charts, and both weighted Hessian and curvature Bochner pairings are well-defined for H¹ differentials via capacity traces. The key novelty of (2) is that these derivative controls follow from the \textbf{one-sided Bakry--Émery distributional lower bound itself}, for completely arbitrary continuous W\textsuperscript{1,2} weight. We do not assume a bound on the positive Hessian in advance. The theorem includes singular metric and/or weight Hessian measures, with exact positivity of their singular parts through the weak coordinate changes.
+
+\subsection*{2. Diffuse measures and weak Hessian transport for arbitrary weights}
+
+We first address the coordinate issue before assuming derivatives of V are Kato. By MFX1382 there are genuine W\textsuperscript{2,2} local bi-Lipschitz harmonic charts with continuous \(h\in W^{1,2}\), \(|Dh|²\) locally Kato and actual Rm absolute-Kato measure, including exact curvature and metric transformation with capacity-controlled representatives. The continuous W\textsuperscript{1,2} V composes to the same class under these maps. At this stage its Hessian need not be a function or a measure until a lower bound is used.
+
+A basic additional weak multiplier observation is needed: a signed Radon measure T which locally represents a derivative of L² functions plus an L¹ function is \textbf{diffuse} with respect to H¹ capacity, even if not a Kato measure. To prove this, let E be a compact set of capacity zero. Pick smooth cutoffs \(0\le z_j\le1\), equal to one in a neighborhood of E, with supports in shrinking neighborhoods of E and \(\|z_j\|_{H¹}\to0\). Such cutoffs follow from the definition of capacity, truncation/smoothing, and multiplication by each chosen neighborhood cutoff after making the initial norm sufficiently small for its derivative. Since T is finite locally, dominated convergence yields \(T(z_j)\to T(E)\); the derivative-L²+L¹ distribution pairing tends to zero (E also Lebesgue null and the supports shrink), so T(E)=0. The argument for every compact subset in the positive and negative polar parts, by Radon regularity, shows \(|T|\) vanishes on all capacity-zero sets. The same applies componentwise to a matrix measure. Hence its value on any bounded H¹ product is its integral using the uniquely determined quasi-continuous representatives: approximate uniformly bounded and strongly H¹ by smooth functions with a subsequence converging quasi-everywhere and Lebesgue-a.e., and use dominated convergence on both actual measure and distribution pairings. We have not claimed a continuous H¹ trace in L²(T) at this stage; bounded multipliers and bounded convergence suffice.
+
+Suppose the original Hess V is a finite measure (we will obtain it immediately from a distributional lower bound). Its representation is derivative-L² plus L¹, so the preceding diffuse statement applies. We prove its exact tensor coordinate transformation through a local W\textsuperscript{2,2} bi-Lipschitz map \(y=\Psi(x)\), inverse W\textsuperscript{2,2}, with orientation chosen positive (use \(|\det D\Psi|\) in general). Put \(J=D\Psi\), \(B=J^{-1}\), \(W=V\circ\Psi^{-1}\). These matrix coefficient fields and inverses are bounded H¹; composition and capacity-preserving bi-Lipschitz maps give well-defined q.c. identities and positive determinant bounds quasi-everywhere. The elementary weak Piola identity \(\partial_k C^k_j=0\), \(C^k_j=(\det J)B^k_j\), follows by smoothing the Lipschitz W\textsuperscript{2,2} map on local interiors, applying the smooth cofactor divergence identity, and passing its bounded first derivatives and strongly W\textsuperscript{1,2} cofactor matrices in distributions.
+
+For smooth compact test η in the y-chart, \(d_y W_i=B^a_i\,\partial_a V\) a.e. Changing variables in the distributional derivative pairing gives \[
+\begin{split}
+ -\int (B^a_i\partial_a V) C^k_j\partial_k(\eta\circ\Psi)\,dx
+ &=\langle \partial_k\partial_a V,\,
+                   B_i^a C_j^k(\eta\circ\Psi)\rangle\\
+ &\quad+\int\partial_a V\,(\partial_k B^a_i) C^k_j(\eta\circ\Psi)\,dx .
+\end{split}                                                       \tag{3}
+\] This uses the Piola identity to remove the derivative of C; all remaining ordinary products are L¹. The derivative-L² test on the right is compact bounded H¹, hence its measure component uses exactly the q.c. pairing just established. The weak Christoffel coordinate transformation is \[
+   \bar\Gamma^m_{ji}
+        =J^m_l B^k_j B^a_i\Gamma^l_{ka}
+                     +J^m_l B^k_j\partial_k B^l_i,
+\] composed with the inverse chart. It follows by the connection product rule (or weak metric derivative and ordinary Christoffel formula; derivative products L² and inverse bounded). Subtract its contraction with \(d_yW_m\) from (3): the derivative-B term cancels, and the Christoffel-old term subtracts the original connection contribution in \(\partial²V\). Therefore \[
+             \mathrm{Hess}_{\rm new}W
+             =\Psi_*\big[(\det J)\,B^T
+                                  \mathrm{Hess}_{\rm old}V\,B\big] \tag{4}
+\] as coefficient measures. In this formula the matrix multipliers are their q.c. values, and the measure-density conversion factor is exactly det J, as for the Ricci measure formula MFX1382. The product of dV⊗dV is an ordinary L¹ density and transforms by the a.e. rule and area formula. Positive-semidefinite measure congruence and the Lebesgue area identity preserve Bakry--Émery lower bounds. Thus the weighted distributional lower bound is transported exactly once Hess V is identified as a measure; the same reverse argument transports it back if the measure was obtained in new charts.
+
+For the nonmeasured Hessian, the distribution itself is always derivative-L² plus L¹, and contractions against bounded H¹ coefficients are defined by the canonical integration pairing. Multiplying such a distribution T by a bounded W\textsuperscript{1,2} factor b yields another derivative-L² plus L¹ distribution: \(b(\partial A+F)=\partial(bA)-(\partial b)A+bF\). This will justify the measure-identification step in the synthetic reverse, without a priori Hessian curvature measure assumption.
+
+\subsection*{3. Forward lower bound automatically controls the entire weight Hessian and gradient square}
+
+Suppose \({\rm Ric}_{V,N}\ge Kg\) distributionally for N\textgreater n or N=∞. The distribution \({\rm Ric}_{V,N}-Kg\) is a PSD tensor measure: its contraction with each constant-covector test direction is a positive distribution, hence a Radon measure, and polarization via coordinate basis and sums gives signed Radon components. Since original Ric is already a measure and \(dV\otimes dV\in L^1\), this also makes Hess V a signed Radon measure with the diffuse property in §2. Thus transfer to genuine harmonic charts is valid by (4). We work locally in one such chart, write h for metric, W for continuous transported potential, ordinary Riemannian volume \(d\nu=\sqrt{\det h}\,dx\), and \(c=1/(N-n)\) or 0 at infinity. The Hessian measure has the decomposition \[
+     \mathrm{Hess}_h W=P-Q,
+\quad P=({\rm Ric}_{W,N}-Kh)+c\,dW\otimes dW
+                                   +K_+h,\quad
+     Q={\rm Ric}_h+K_-h,                                        \tag{5}
+\] with \(K_+=\max(K,0)\), \(K_-=\max(-K,0)\). Function tensors here denote their Lebesgue measure densities. Then P is a positive-semidefinite matrix measure (diffuse), and Q is an absolute-Kato signed matrix measure by the metric condition, since bounded local densities are Kato. We take the trace with the continuous h\textsuperscript{-1} and multiply by \(\sqrt{\det h}\). This gives the actual scalar distributional volume Laplacian \[
+              (\Delta_h W)\,d\nu=\tau-q,\qquad
+       \tau=\sqrt{\det h}\operatorname{tr}_h P\ge0,\quad
+       q=\sqrt{\det h}\operatorname{tr}_h Q\text{ absolute Kato}. \tag{6}
+\] The equality with the weak form \(-\int\langle dW,d\eta\rangle_h\,d\nu\) follows directly by the Christoffel integration identity, valid for bounded H¹ metric/inverse/volume coefficients and derivative-L² plus L¹ Hessian; or by approximating metric and W strongly W\textsuperscript{1,2} and pairing as in §2. The measure τ is diffuse also by this formula. The variation of P is bounded by a constant times τ on compact charts: diagonalize its PSD Radon--Nikodym matrix relative to its variation, and use the uniformly positive continuous h and determinant. Thus proving τ Kato proves the entire Hess V absolute Kato via (5), not merely its trace.
+
+\subsubsection*{3.1. Positive measure extraction for n≥3}
+
+We give a general elementary lemma used twice. Suppose a bounded \textbf{continuous} H¹ scalar b on a locally uniformly elliptic coordinate domain has distributional Laplace-volume measure \(\Delta_h b\,d\nu=\tau-q\), with τ positive finite locally and q absolute Kato. Then τ is locally absolute Kato. For any \(B_{2r}(x)\) compactly inside the domain choose the harmonic extension \(\widehat b\) of b's boundary trace (energy solution), bounded between its inf and sup on the ball by the weak maximum principle. Let \(G_{\epsilon,x}\) be the zero-boundary Green solution of a smooth nonnegative normalized averaging pole density supported in \(B_\epsilon(x)\). It is bounded H¹\_0 and admits a continuous representative on the interior. Its use against τ is legitimate: \(\Delta_h b\) is derivative-L², and τ is diffuse by §2 and the displayed equation; bounded H¹\_0 tests can be uniformly bounded strongly H¹ approximated by smooth tests, with q.e. convergence, hence their actual measure pairings pass by dominated convergence. Green testing and the energy equation of G give \[
+\begin{split}
+  \int G_{\epsilon,x}\,d\tau
+    &=-\int\langle db,dG_{\epsilon,x}\rangle_h\,d\nu
+                                             +\int G_{\epsilon,x}\,dq\\
+    &=-\int(b-\widehat b)\rho_{\epsilon,x}\,d\nu
+                                             +\int G_{\epsilon,x}\,dq\\
+    &\le \operatorname{osc}_{B_{2r}(x)} b +C k_{|q|}(4r).
+\end{split}                                                       \tag{7}
+\] The last bound is uniform by the ordinary uniformly elliptic Green upper bound and the Kato modulus of q at the averaged poles. Fatou as ε→0 on the positive τ term, using the ordinary Green continuity off pole, gives the same bound for \(\int G_{B_{2r}(x)}(x,y)d\tau(y)\) (τ has no atoms since points have H¹ capacity zero in n≥2). The scalar Green lower bound in the center-half-ball dominates \(c|x-y|^{2-n}\). Thus the local Newton potential of τ on B\textsubscript{r}(x) is at most a constant times the right side. It tends uniformly to zero on compact subcharts since b continuous and q Kato. This proves the lemma and specifically τ in (6) is Kato in n≥3.
+
+\subsubsection*{3.2. Positive measure extraction in dimension two}
+
+Here use the actual harmonic isothermal charts \(h=e^{2v}I\) of MFX1382. The scalar volume Laplacian of W is exactly the Euclidean \(\Delta W\,dx\) distribution (conformal invariance). Thus the same lemma becomes \(\Delta b=\tau-q\) with b continuous H¹, τ positive measure, q logarithmic Kato. Localize on a fixed smaller disk, cutting source measures off in a larger disk so that inside the smaller disk the Newton logarithmic potential of τ differs from a constant multiple of \(-b\), the continuous log potential of q, and a smooth harmonic function. In particular it equals a finite continuous function a.e. there.
+
+Write \(J\tau(x)=\int\log(C/|x-y|)\,d\tau(y)\) for these compactly supported positive source measures, C large. This potential has the same actual continuous representative \textbf{at every point} of the inner disk: convolve in x by a positive radial mollifier of radius ε, and use the exact spherical mean of the logarithmic kernel, \(\log(C/\max(|x-y|,s))\) at averaging radius s. As ε decreases, each averaged kernel increases monotonically to the logarithmic kernel. Monotone convergence thus gives \(J\tau*\rho_\epsilon(x)\uparrow J\tau(x)\) pointwise. Since the underlying function equals a finite continuous one a.e. in the inner disk, its mollifications converge locally uniformly to that continuous representative; hence they coincide everywhere. On a compact inner disk the truncated potentials \(J_s\tau(x)=\int\min(\log(C/|x-y|),\log(C/s))\,d\tau(y)\) are continuous and increase to the continuous \(J\tau\). Dini's theorem gives uniform convergence. For small r choose \(s=\sqrt{Cr}\); then when \(|x-y|\le r\), the truncation remainder \(L(|x-y|)-L(s)\) is at least \(\tfrac12 L(|x-y|)\). Thus \(\int_{B_r(x)}L(|x-y|)d\tau(y)\le2(J\tau-J_s\tau)(x)\to0\) uniformly. This proves the local log-Kato lemma; it avoids confusing the shifted local Green logarithm \(\log(r/d)\) with the absolute Kato logarithm at dimension two. Apply it to (6).
+
+\subsubsection*{3.3. The first derivative square}
+
+We have proved that the entire Hess h W is absolute Kato from (5)--(6). For finite N the PSD decomposition already bounds \(c|dW|_h²\,d\nu\) by τ, but we give a unified argument including infinity. The bounded continuous H¹ scalar \(b=e^W\) satisfies the exact weak chain rule \[
+            \Delta_h b\,d\nu
+                = e^W\,\Delta_h W\,d\nu
+                         +e^W |dW|_h²\,d\nu.                   \tag{8}
+\] Indeed test the signed measure Laplacian of W against \(e^W\eta\), bounded compact H¹, and expand the weak gradient product; this bounds every measure pairing by the diffuse/quasi-continuous trace as above (now the Hess/trace even Kato). The first measure on right is absolute Kato by bounded W, the second positive finite. Apply the positive-measure extraction lemma (n≥3 or planar) to b and these terms. Since e\textsuperscript{W} bounded below on compact sets, \(|dW|² d\nu\) itself is absolute Kato. This proves (2), with no previous weight-gradient form hypothesis.
+
+\subsection*{4. The actual weighted analytic graph core and weak Bochner}
+
+The exact first-order energy, Sobolev-to-Lipschitz, covering by genuine C¹ harmonic charts and proper complete intrinsic metric follow from MFX1382, unaffected by multiplying the volume by locally bounded positive continuous \(e^{-W}\). Denote weighted generator \(L_W=\Delta_h-\langle dW,d\,\cdot\rangle_h\). We show the required scalar local graph core in these charts: if \(u\in H¹_{\rm loc}\), \(L_Wu=f\in L²_{\rm loc}\) weakly, then actual u∈W\textsuperscript{2,2}\textsubscript{loc}.
+
+In genuine harmonic coordinates \(A=h^{-1}\in C^0\cap W^{1,2}\) and \({\rm div}(\sqrt{\det h}\,A)=0\). Test the original weighted divergence equation against a smooth test divided by \(e^{-W}\sqrt{\det h}\) (bounded H¹ denominator), and expand first-order products in distributions. This yields the exact nondivergence equation \(A:D²u+B\cdot Du=f\), \(B=-A\,DW\), defining \(A:D²u={\rm div}(A Du)-(DA)Du\) (ordinary derivative products L¹). All weak products justified since u∈H¹. For small smooth compact cutoff χ, \(v=\chi u\in H^1_0(B)\) solves the same equation with H∈L²: lower terms \(D\chi Du\), \(uA:D²\chi\), and \(uB D\chi\), the last in L² by the \(|DW|²\) Kato form bound (2) applied to cutoff u.
+
+Freeze continuous A at the center by linear normalization and shrink so A close I. The zero-Dirichlet Laplace W\textsuperscript{2,2} inverse on \(W^{2,2}\cap H^1_0(B)\) solves the fixed-coefficient perturbation with drift B by contraction. For clarity, the drift norm is small \textbf{even without B∈L\textsuperscript{n}}: extend \(Dv\) from B to compactly supported H¹ in \(B_{2r}\) by the standard scaled Sobolev extension operator, bounding its derivative by \(C(\|D²v\|_2+r^{-1}\|Dv\|_2)\) and its L² value by \(C\|Dv\|_2\). Apply the Newton/log Kato form estimate to \(|B|²1_B\) and this extension. For \(v\in W\textsuperscript{2,2}\cap H^1_0(B)\), \(\|Dv\|_2\le Cr\|D²v\|_2\) by integration by parts and Poincaré, so \[
+                   \|B\cdot Dv\|_2
+                      \le C\sqrt{k_{|B|²}(Cr)}\|D²v\|_2.        \tag{9}
+\] The Bessel L² term in n2 is harmless by the same scaled Poincaré. Thus the drift contracts along with the uniformly small oscillation of A. The constructed strong solution satisfies the original weighted divergence-form equation by \({\rm div}(\sqrt{\det h} A)=0\), ordinary product rule and the form bound (all first-order products valid). Its difference from the preexisting zero-trace v is weakly weighted harmonic, so energy uniqueness identifies the two. This proves the actual graph core. The covariant Hessian \(H_u=D²u-\Gamma_h Du\) is locally L² by metric first-derivative-square Kato form bound, as in MFX1382. Also \(\langle dW,du\rangle\in L²_{\rm loc}\). Chart transformations are exact as previously by C¹ W\textsuperscript{2,s} harmonic transition maps.
+
+The weighted Weitzenböck identity for compact H¹ 1-form components is \[
+ \int \big(\langle d\alpha,d\zeta\rangle
+                   +\delta_W\alpha\,\delta_W\zeta\big)\,d\mu
+   =\int\langle\nabla\alpha,\nabla\zeta\rangle\,d\mu
+                 +\int {\rm Ric}_{W,\infty}(\alpha,\zeta),       \tag{10}
+\] where \(\delta_W=\delta+\langle dW,\,\cdot\,\rangle\), and the last signed measure tensor pairing includes the weighted volume and metric contractions. For bounded H¹ form components it follows by smooth metric, form, and weight mollification: each distributional Ric/Hess-W pairing is derivative-L² plus L¹, applied to bounded strongly H¹ product tests of metric/inverse/volume, \(e^{-W}\), and components; all converge strongly in H¹ and bounded a.e. Weighted first-order terms converge L². Thus smooth identities pass exactly to the actual measure pairings, using §2 and Kato form trace. Extend to arbitrary H¹ components by approximation: Γ² and \textbar dW\textbar² are Kato, controlling connection and weighted codifferential products in L²; Ric\_\{\textbackslash infty\} total variation is Kato by metric Ric and weight Hess established (2); hence its weighted \textbar measure\textbar\textsuperscript{1/2} pairings are continuous H¹→L². This is an actual weak Hodge identity on these charts, not a presumed synthetic formula.
+
+\subsection*{5. Forward global BE(K,N), without assumed volume growth}
+
+Use (10) with \(\alpha=du\), \(d\alpha=0,\ \delta_W\alpha=-L_Wu\) and compact nonnegative Lipschitz η times du. The graph core gives du∈H¹\textsubscript{loc}. By distributional Bakry--Émery lower bound, the curvature measure term against these products is at least \(K\int\eta|du|²+c\int\eta\langle dW,du\rangle²\) with weighted volume. Positivity transfers through the q.c. test products by the form trace. Therefore \[
+  -\tfrac12\int\langle d\eta,d|du|²\rangle
+      \ge\int\eta[|H_u|²+K|du|²+c|\langle dW,du\rangle|²-(L_Wu)^2]
+                   -\int L_Wu\langle d\eta,du\rangle.            \tag{11}
+\] All integrals on the right and left are against \(d\mu\). Sum local chart partitions of unity as earlier, cancel derivative-of-partition terms. For global \(u\in D(L_W)\), compact proper distance cutoffs η=χ\textsubscript{R}² and Young absorb the Hessian cross term to give global \(H_u\in L²\) and bound \[
+       \|H_u\|_2²+c\|\langle dW,du\rangle\|_2²
+                   \le C[\|L_Wu\|_2²+(1+|K|)\|du\|_2²].
+\] When c=0 the second term is simply absent, so no global weight derivative norm is required. The trace of H always agrees with unweighted Laplacian locally, and \(L_Wu=\mathrm{tr}_h H_u-\langle dW,du\rangle\) pointwise a.e. by the graph core.
+
+Now for \(u\in D(L_W)\), \(L_Wu\in H¹\), use the compact normalized test \(\eta\,du/w_\epsilon\), \(w_\epsilon=\sqrt{|du|²+\epsilon²}\), in (10). As in the unweighted proof, \(|dw_\epsilon|\le|H_u|\), \(w_\epsilon-\epsilon\in H¹\cap L²\) globally, and the compact normalized divergence pair against \(L_Wu\) is legitimate (normalized gradient bounded, \(H_u,L_Wu\in L²\)). Drop the nonnegative Hessian norm excess and the c term. This yields \[
+         -\int\langle d\eta,dw_\epsilon\rangle
+             \ge\int\eta\left[
+                 K|du|²/w_\epsilon+
+                           \langle dL_Wu,du\rangle/w_\epsilon\right].
+                                                                    \tag{12}
+\] The curvature measure lower pairing is valid by (10); all terms in (12) now involve only ordinary volume. Local compact partition and bounded cutoff density extend to all nonnegative H¹ tests. The analytic heat semigroup of the weighted quadratic form then has the normalized subsolution/energy comparison exactly as in the previous Kato-only proofs: spectral smoothing for \(u_t=P_t u_0\), weak L² time derivative of \(w_\epsilon-\epsilon\), and (12) give \((\partial_t-L_W)(w_\epsilon-\epsilon)\le c_K(w_\epsilon-\epsilon)\), \(c_K=2\max(-K,0)\). Positive-part energy comparison and limits s↓0, ε↓0 yield \[
+                         |dP_tu_0|\le e^{c_Kt}P_t|du_0|.         \tag{13}
+\] The form remains symmetric, sub-Markov and exact weighted Cheeger by continuous local weight; no conservativity is assumed. The variance identity \(P_t(f²)-(P_t f)²=2\int_0^t P_s|dP_{t-s} f|²ds\) follows by spectral differentiation of the weighted generator product rule for bounded compact Lipschitz f, whose heat gradients are bounded by (13). Hence bounded-data heat Lipschitz smoothing follows as before. The pointwise continuous representatives and geodesic Harnack calculation use the continuous h and exact intrinsic d, not a weight derivative bound: apply (13) to \(u_s²\), Cauchy--Schwarz for sub-Markov \(P_s\), and along constant-speed γ complete the square in \(2P_s|du_s|²-2e^{c_Ks}|\dot\gamma|\sqrt{P_su_s²\,P_s|du_s|²}\). Integrating gives the same dimension-free Harnack \((P_tf(x))²\le P_t(f²)(y)e^{C_t d(x,y)^2}\). Joint local uniform time continuity follows from L² continuity and uniform Lipschitz bounds as in the complete preceding proofs. Nonzero nonnegative f, injectivity of P\textsubscript{t}, and L¹ contractivity then give \(\mu(B_R)\le Ce^{C R²}\). Thus Gaussian volume-growth integrability of the weighted measure is derived, not added.
+
+For bounded-gradient heat tests \(u=P_tf\) use (11) and integrate the \(L_Wu\)-terms by parts against bounded H¹ tests (global cutoff and local bounded H¹ approximation now justified by Hess and gradient bounds). In the finite-dimensional case the exact algebra \[
+        |H|²+\frac{|\langle dW,du\rangle|²}{N-n}
+                 \ge \frac{(\mathrm{tr}_h H-\langle dW,du\rangle)^2}{N}
+                 = (L_Wu)^2/N                                  \tag{14}
+\] is weighted Cauchy--Schwarz; N=∞ omit the right and c term. The global estimate above controls the c term when present. Thus we obtain full integrated BE(K,N) on heat-regularized tests. Spectral approximation by compact Lipschitz initial data in L², smoothing at positive times and then t↓0 gives the full integrated domain \(u\in D(L_W),L_Wu\in H¹\), with tests \(\eta\in D(L_W)\cap L^\infty,\ L_W\eta\in L^\infty,\eta\ge0\). Every integrated term passes by H¹ convergence of u and Lu and boundedness of these tests. The complete length space, locally finite full-support weighted measure, quadratic energy, Sobolev-to-Lipschitz and growth just proved verify the AGS/EKS energy-measure equivalence. Thus RCD*(K,N) (RCD(K,∞) at infinity) follows without an assumed volume-growth condition. All steps in this global analytic derivation are the same as the previous rigorous full Kato--Ricci proof after the explicitly established weighted graph/form/Bochner input; reference those derivations for the routine semigroup time-continuity and cutoff details. No use is made of the potentially circular proof of forward comparison in a source assuming RCD to obtain graph core.
+
+\subsection*{6. Reverse: distributional lower bound and the automatically Kato weight}
+
+Now assume the actual weighted measured metric of §1 is RCD*(K,N), or RCD(K,∞). We have the continuous harmonic metric h of MFX1382 and W continuous W\textsuperscript{1,2}, but \textbf{no} Kato-square derivative or Hess measure of W yet. We prove the distributional lower bound without supposing those estimates or using the forward graph-core conclusion.
+
+Fix one harmonic chart and choose u and η compactly supported smooth functions in that chart, η≥0. Extended by zero they are bounded globally Lipschitz functions. They belong to \(D(L_W)\) even before weight regularity, because \(L_W u=A:D²u-A DW\cdot Du\in L²\) and the same for η, by continuous bounded A and \(DW\in L²\). Their weighted weak generator identity follows by the local divergence coefficient and harmonic-coordinate contracted-Christoffel condition. This alone does not assert \(Lu\in H¹\).
+
+Use the actual synthetic RCD gradient regularization on \(u_t=P_tu\): they are standard test functions, with bounded gradients uniformly as t↓0 since u Lipschitz, and their Laplacians lie in H¹ at positive time by spectral smoothing. Integrated synthetic BE on u\textsubscript{t} may be tested against the nonnegative compact Lipschitz η (the Γ₂ measure formulation, \(|du_t|²\in H¹\)); even though \(L_W\eta\) is only L², integrate the first gradient term by parts with \(L_W\eta\). Integrate the \(d L_W u_t\) term by parts with the bounded-gradient field \(\eta\nabla u_t\). This gives \[
+ \tfrac12\int |du_t|² L_W\eta
+   +\int\eta(L_W u_t)^2+\int L_Wu_t\langle d\eta,du_t\rangle
+       \ge\int\eta\left(K|du_t|²+\frac{(L_Wu_t)^2}{N}\right).
+                                                                    \tag{15}
+\] Here \(1/\infty=0\). Heat gradient contraction and spectral graph continuity \(du_t\to du\) in L², \(L_Wu_t\to L_Wu\) in L² give \(|du_t|²\to|du|²\) in L² by the uniform gradient bound. Since \(L_W\eta\in L²\), all terms pass as t↓0; the mixed term uses bounded dη and the two L² convergences. Thus (15) holds for original \textbf{smooth} u and η, with no derivative control of \(L_Wu\) in H¹ required. This avoids a graph-core circularity in reverse.
+
+For these smooth-in-chart u,η, the actual weighted weak Bochner identity is an equality of distributions even if Hess W is not initially a measure: \[
+ \tfrac12\int |du|² L_W\eta+\int\eta(L_Wu)^2
+          +\int L_Wu\langle d\eta,du\rangle
+      =\int\eta |H_u|²+
+          \langle {\rm Ric}_{W,\infty},\,
+                         \eta\,\nabla u\otimes\nabla u\,d\mu/dx\rangle .
+                                                                    \tag{16}
+\] It follows by mollifying h,W preserving uniform local bounds and strong W\textsuperscript{1,2} convergence, using the smooth identity, and passing all terms. Indeed h is continuous uniformly elliptic, W continuous bounded locally; \(H_u,L_Wu,L_W\eta\) converge L²; \(|du|²\) converges uniformly (continuous coefficients and smooth u). The Ric∞ distribution derivative-L² plus L¹ pairs against compact bounded strongly H¹ tests from the metric/inverse/volume, e\textsuperscript{-W} and the smooth du, so curvature pairing converges. No weight form estimate or Hess measure was needed for this equality for smooth u. This precise distributional pairing is essential.
+
+Subtract (15) from (16), then for N\textgreater n finite subtract \(c|\langle dW,du\rangle|²\) from Ric∞, giving \[
+ {\rm Ric}_{W,N}(du,du)\ \ge\
+   \left[K|du|²+(L_Wu)^2/N-|H_u|²
+                         -c|\langle dW,du\rangle|²\right]d\mu. \tag{17}
+\] For N=∞ use c=0, \(1/N=0\); for N=n first keep Ric∞ on the left and omit the c term, since Ric\textsubscript{N} is only defined with constant W. The left notation includes the raising and weighted density distributional multiplier of (16). All displayed right terms are L¹ functions.
+
+Choose rational-coefficient affine coordinate polynomials times a compact cutoff equal one on an inner chart ball, and test with arbitrary nonnegative compact smooth η in that inner ball. The distribution matrix \(T\) representing the raised weighted Ric\_\{W,N\} (or Ric∞ when N=n) contracted with constant covector ξ then satisfies \(\xi^T T\xi\ge H_\xi dx\) for an L¹ function \(H_\xi\), by (17). For each such ξ this is a signed Radon measure because a positive distribution is a Radon measure. Polarization with basis vectors and their pairwise sums shows all T\textsubscript{ij} components are signed Radon measures. Each is derivative-L² plus L¹ by the multiplier rule in §2, hence diffuse. Multiplication by inverse bounded H¹ metric/volume factors recovers the actual lower Ricci tensor distribution as a signed Radon measure (as proved in §2; coefficient identities are q.e.). Consequently Hess W is itself a diffuse measure by subtracting the existing metric Ric and dW² density. No circular measure assumption has been made. Inequality (17) is now a measure inequality against smooth compact tests.
+
+On overlap, decompose this measure into its absolutely continuous and singular parts relative to the weighted volume (equivalent to Lebesgue locally). For singular part, (17) for the rational affine family gives immediately positivity of every rational quadratic form of its matrix polar density, because the RHS is ordinary L¹ volume. Thus its singular part is PSD. This uses no Christoffel or Hess W point values at singular locations. For the absolutely continuous part, include also countable rational quadratic polynomials times cutoffs on an exhaustion of smaller chart balls. There is a common full-volume-measure set where (17) holds for all of them and all needed a.e. coefficient values. At any such point, ordinary first/second jets of those polynomials are dense in all jets; use continuity of the finite-dimensional expression in these jets at fixed point. For arbitrary first differential, write \(B_0=\langle dW,du\rangle\) at that point. If \(N>n\) finite, choose the ordinary second jet to attain the covariant Hessian \[
+                   H_u=-\frac{B_0}{N-n}\,h.
+\] Such a choice is possible by adding back the known Christoffel contribution at the point. Then trace (14) is equality: \(\mathrm{tr}H_u=-nB_0/(N-n)\), \(L_Wu=-NB_0/(N-n)\), and \((L_Wu)^2/N=|H_u|²+cB_0²\). Equation (17) yields precisely the pointwise Ric\_\{W,N\} ac lower bound \(K|du|²\). For N=∞ choose H\textsubscript{u}=0, yielding the corresponding Ric∞ lower bound. Together with the PSD singular measure part this is the full distributional Bakry--Émery lower bound in the harmonic charts. Exact measure tensor Hess transport (4), metric Ric transport from MFX1382 and dW⊗dW ordinary transport give the original lower bound (1). Applying the already proved forward regularity (2) now shows that the weight Hessian has absolute Kato variation and gradient square Kato; these were not assumed in reverse.
+
+If synthetic N=n with arbitrary V, use (17) for Ric∞ and allow \(H_u=t h\) at the point with arbitrary t∈R (same countable dense jets). Then \(L_Wu=nt-B_0\), and the extra RHS equals \((nt-B_0)^2/n-nt²=-2tB_0+B_0²/n\). Finite a.e. Ric∞ density lower bounded by this for every t forces \(B_0=0\) for every first differential. Thus dW=0 a.e., so W constant on connected charts, and the original continuous V is globally constant on connected M. The remaining Ric curvature inequality is the unweighted one. This proves the standard dimensional rigidity directly without a separate noncollapsed-space theorem.
+
+\subsection*{7. Sources, comparison and precise novelty}
+
+The new argument uses the absolute-Kato Radon curvature regularization MFX1382 for the \textbf{metric only}. The weight Hess transport (3)--(4) is direct weak derivative calculus and Piola identity, with measure q.c. representatives justified by the derivative-L²+L¹ diffuse lemma. The positive-measure extraction lemmas (7) and planar logarithmic Dini argument convert the one-sided Hess bound into absolute Kato of the trace and full Hess, and the exponential rule extracts gradient-square Kato even at \(N=\infty\). Thus the weighted class is not obtained merely by imposing extra potential assumptions on both metric and weight.
+
+Classical Green bounds (Grüter--Widman), measure form estimates (Schur, as in MFX1382), standard weak Hodge/Bochner identity, Euclidean CZ/Poincaré and Sobolev extension on balls supply the explicitly stated tools. AGS/EKS arXiv:1209.5786 and 1303.4382 yield the final energy-measure equivalence; synthetic heat/test and integrated Γ₂ identities in the reverse are standard properties of actual assumed RCD, not used in forward before proving it.
+
+Mondino--Ryborz, JFA2025 arXiv:2402.06486v2 (https://arxiv.org/html/2402.06486v2), Theorem 7.2 studies continuous metrics with L² Christoffels and continuous W\textsuperscript{1,2} weights, with distributional→synthetic assuming Gaussian growth; their discussion Remark7.4 asks about merely measurable GT, and Prop.7.5--7.6 handles growth under stronger coefficient hypotheses. Our metric starting class is genuinely measurable GT and includes actual singular absolute-Kato curvature measures; the continuous weight here is arbitrary within W\textsuperscript{1,2}, automatic Kato Hess/derivative follows from the actual lower Bakry--Émery bound, and the full forward equivalence has no growth hypothesis. The reverse derivation is independent of MR's proof and avoids needing to import any synthetic second-order density to establish the forward graph core. We do not claim MR's general continuous metric theorem false or its arbitrary measurable question solved: the present metric hypothesis of absolute full curvature Kato remains a substantial restriction. Nor does this prove arbitrary bounded measurable W\textsuperscript{1,2} weight regularization without continuous representative. The countable-jet singular/AC reverse and one-sided scalar extraction are novel proof components; no exact result covering this full metric subclass, weight generality and forced Hess Kato conclusion was found in focused literature check, with priority provisional. All results remain private research manuscripts.
+
+\clearpage
+\section*{III. Removing continuity of the weight}
+\addcontentsline{toc}{section}{III. Removing continuity of the weight}
+\subsection*{1. Stronger theorem}
+
+Let n≥2, let g be a locally uniformly elliptic positive-definite GT measurable metric \(g\in W^{1,2}_{\rm loc}\), \(g,g^{-1}\in L^\infty_{\rm loc}\) on a connected smooth manifold, with its actual full curvature an absolute local Kato Radon measure (Newton \(r^{2-n}\) in n≥3, absolute logarithmic \(\log(C/r)\) in n=2), as in MFX1382. Let \(V\in W^{1,2}_{\rm loc}\cap L^\infty_{\rm loc}\) be \textbf{any locally bounded measurable real weight potential}, initially with no continuous representative assumption. Put \(d\mu=e^{-V}d\mathrm{vol}_g\), and define distributional Bakry--Émery curvature by \({\rm Ric}_{V,N}={\rm Ric}_g+{\rm Hess}_g V-dV\otimes dV/(N-n)\) for N\textgreater n finite, omitting the last term for N=∞. Assume the intrinsic metric d is complete. Then for every K∈R and \(N\in(n,\infty]\), \[
+                  {\rm Ric}_{V,N}\ge Kg
+                    \quad\Longleftrightarrow\quad
+           (M,d,\mu)\text{ is RCD}^*(K,N),                       \tag{1}
+\] with RCD(K,∞) for infinity. No additional volume-growth hypothesis. Either side forces V to have an actual \textbf{continuous representative on the underlying manifold}, and in genuine harmonic charts the full distributional Hess V is an absolute Kato Radon measure and \(|dV|^2\,d\mathrm{vol}_g\) is a local Kato measure. For N=n the usual constant-weight convention applies: synthetic RCD*(K,n) forces this measurable V to be constant a.e., hence in its continuous representative, and the ordinary Ricci equivalence holds.
+
+This strictly broadens the previous weighted theorem's hypotheses (arbitrary locally bounded W\textsuperscript{1,2} potential instead of continuous potential). Its proof does not require constructing a new weight-modified harmonic coordinate map: the absolute metric-curvature-Kato theorem first gives actual continuous harmonic metric h, and the one-sided Bakry--Émery inequality regularizes the previously measurable weight itself.
+
+\subsection*{2. Bounded-weight preliminary: finite but not yet vanishing potentials}
+
+Assume first distributional Ric\_\{V,N\}≥K. The signed PSD-measure and diffuse-capacity argument in the previous weighted manuscript §2 requires V merely locally bounded W\textsuperscript{1,2}, not continuous: Hess V is derivative-L² plus L¹, becomes a Radon measure by polarization of the positive distribution \({\rm Ric}_{V,N}-Kg\), and is capacity-diffuse because any such derivative-L²+L¹ finite measure vanishes on polar sets (compact polar cutoffs). Its exact Piola-based Hess transport through W\textsuperscript{2,2} bi-Lipschitz harmonic coordinates holds for V∈W\textsuperscript{1,2}, by the weak derivative identity and bounded quasi-continuous test products. Thus the lower bound is transported to the actual continuous \(h\in W^{1,2}\) harmonic chart of MFX1382. The new weight W=V∘(chart inverse) is locally bounded W\textsuperscript{1,2}, not presumed continuous.
+
+As in the previous weighted proof, write \(c=1/(N-n)\ge0\) or zero at infinity. The Hess measure decomposes as \[
+         \mathrm{Hess}_h W=P-Q_0,\quad
+    P=({\rm Ric}_{W,N}-Kh)+c\,dW\otimes dW+K_+h\ \text{PSD},\quad
+    Q_0={\rm Ric}_h+K_-h\ \text{absolute Kato}.
+\] Consequently the scalar volume Laplacian is \[
+                \Delta_h W\,d\nu=\tau-q,\quad
+               d\nu=d\mathrm{vol}_h,\quad
+               \tau=\sqrt{\det h}\operatorname{tr}_h P\ge0,
+                      \quad q \text{ absolute Kato}.             \tag{2}
+\] This identity and trace positivity use the same bounded H¹/q.c. coefficient pairing and exact divergence integration. At present τ need not be a Kato measure. It is diffuse and locally finite.
+
+We prove first a \textbf{locally uniformly bounded absolute Newton/log potential} for \(|DW|²\,dx\). This is weaker than vanishing Kato and will be enough to control the connection-gradient product. Let \(b=e^W\), bounded above and below H¹ locally. The exact weak chain rule (pair \(\Delta_h W\,d\nu\) against \(e^W\eta\), bounded H¹ diffuse trace) gives \[
+         \Delta_h b\,d\nu
+               = e^W \tau+e^W |dW|_h²\,d\nu-e^W q
+                          =T-S,                                  \tag{3}
+\] where T≥0 is a finite diffuse measure dominating a positive local multiple of \(|DW|² dx\), and \textbar S\textbar{} is Kato by bounded W. This chain rule uses q.c. representatives of W on τ support; the exponential is bounded on the local essential range outside capacity-zero sets, and no pointwise continuity is needed.
+
+For n≥3 fix a sufficiently small radius R\textgreater0 uniformly on a compact subchart so every \(B_{2R}(x)\) is contained in a larger chart. Let \(\widehat b\) be the ordinary weak h-harmonic extension of b's boundary data. Its essential bounds lie between those of b by the weak maximum principle; b need not have continuous boundary values. Test (3) against the bounded H¹\_0 Dirichlet averaged-pole Green solution \(G_{\epsilon,x}\). Diffuse measure pairing against this bounded test is legitimate by the cutoff/approximation lemma. The same integration by parts as before gives \[
+      \int G_{\epsilon,x}\,dT
+       =-\int (b-\widehat b)\rho_{\epsilon,x}\,d\nu
+                     +\int G_{\epsilon,x}\,dS
+       \le 2\|b\|_\infty+C k_{|S|}(4R).
+\] Fatou and the ordinary center-half-ball Green lower bound now give a \textbf{finite uniform} bound on \(I_2(T1_{B_R(x)})(x)\), independent of x in the compact subchart. We do not assert this bound tends to zero with R because b is only bounded. Since T controls \(|DW|² dx\), this yields the needed finite uniform potential on a fixed small radius (and hence all smaller radii).
+
+For n=2 use the actual isothermal harmonic chart: \(\Delta_h b\,d\nu=\Delta_{\rm Eucl} b\) as distributions. The log Newton potential of a compact localization of T differs a.e. on an inner disk from a bounded multiple of b, the continuous log potential of S, and a smooth harmonic correction, by (3). It is thus essentially bounded on an inner disk. It is in fact uniformly bounded at \textbf{every} point of a smaller disk: radial mollification of the log potential increases pointwise to that potential as mollifier radius shrinks, by the exact spherical log mean \(\log(C/\max(|x-y|,s))\) and monotone convergence on the positive measure. But mollification of the bounded a.e. representative is uniformly bounded there. Hence \(J(T1_{B_R(x)})(x)\) is uniformly finite on compact subsets with fixed small R, so \(|DW|² dx\) has the same finite absolute logarithmic potential bound. This argument needs neither continuity of b nor a false identification of relative log(R/r) with the absolute local Kato modulus.
+
+\subsection*{3. From the covariant lower bound to ordinary Euclidean Hessian lower bound by a Kato measure}
+
+In the recovered h charts the metric theorem gives \(|\Gamma_h|²\) locally absolute Kato. By §2 the weight gradient squared has \textbf{uniformly finite} local absolute potential. Therefore the ordinary L¹ function \(|\Gamma_h||DW|\) is a local Kato density. Indeed kernel-weighted Cauchy--Schwarz on each small ball gives, for Newton or absolute log kernel k, \[
+ \int_{B_r(x)} k(|x-y|)|\Gamma_h(y)||DW(y)|\,dy
+  \le
+  \left(\int_{B_r(x)} k|\Gamma_h|²\,dy\right)^{1/2}
+  \left(\int_{B_r(x)} k|DW|²\,dy\right)^{1/2}
+                           \longrightarrow0                      \tag{4}
+\] uniformly on compact subsets: the first factor vanishes by the metric's Kato-square theorem and the second is uniformly bounded. This elementary cross-potential estimate is the step that permits a merely measurable weight.
+
+The ordinary coordinate Hessian has signed measure components \[
+                        D²W=\mathrm{Hess}_h W+\Gamma_h DW.
+\] From (2)'s parent PSD decomposition, \(\mathrm{Hess}_h W\ge-Q_0\), and uniformly elliptic coefficient equivalence and (4) give the \emph{Euclidean} matrix distribution inequality \[
+                              D²W\ \ge\ -Q I,                    \tag{5}
+\] where Q is a positive local Kato Radon measure, for example a fixed local multiple of \(|Q_0|+|\Gamma_h||DW|\,dx\). This signed tensor inequality means that \(D²W+Q I\) is a PSD matrix measure. All products in (5) are actual measure/density products, no ambiguous multiplication at singular support is used. We next prove a purely Euclidean continuity theorem using only boundedness and (5).
+
+\subsection*{4. Euclidean lower-Hessian Kato continuity theorem}
+
+\textbf{Lemma.} Let \(u\in L^\infty_{\rm loc}(\Omega)\) be a scalar distribution on Ω⊂R\textsuperscript{n}, n≥2, and assume \(D²u\ge-Q I\) distributionally for a nonnegative locally finite Radon measure Q satisfying the local Newton Kato condition for n≥3 or the absolute log Kato condition for n=2. Then u has a continuous representative. The proof works even without separately requiring u∈W\textsuperscript{1,2}.
+
+Proof. Fix a compact subdomain inside a larger compact coordinate ball, use smooth nonnegative compact mollifier \(u_j=u*\eta_j\), \(Q_j=Q*\eta_j\) at scale ε\textsubscript{j}→0, with original cutoffs only outside the region of interest. On intermediate interiors these are smooth, \(|u_j|\le M\), and \(D²u_j\ge-Q_j I\). The uniform local Kato potential of Q\textsubscript{j} at small radius R is bounded by the original Q modulus at the same (or harmless enlarged) radius on a slightly larger compact set, by changing variables \(y\mapsto y-z\) under convolution and using the shifted center. We may thus write a uniform modulus \(k(R)\to0\) for all sufficiently large j and all relevant centers.
+
+At any such center x define the spherical mean \(m_j(t)=\fint_{S^{n-1}}u_j(x+t\theta)\,d\sigma(\theta)\), and \(\bar Q_j(t)=\fint_{S^{n-1}}Q_j(x+t\theta)\,d\sigma(\theta)\). The Hess lower bound gives \(m_j''(t)\ge-\bar Q_j(t)\). On interval {[}0,R{]} comparison with the linear chord and the positive one-dimensional zero-boundary Green kernel of \(-d²/dt²\) gives for 0\textless r\textless R, \[
+    m_j(r)-m_j(0)
+         \le \frac rR(m_j(R)-m_j(0))
+                +\int_0^R G_{[0,R]}(r,t)\bar Q_j(t)\,dt .
+\] Indeed the difference from the chord has zero endpoints and its negative second derivative is ≤\(\bar Q_j\), so the ordinary one-dimensional maximum principle applies. The exact Green kernel satisfies \(0\le G_{[0,R]}(r,t)\le\min(r,t)\le t\): for t≤r it is \(t(R-r)/R\), and for t≥r it is \(r(R-t)/R\). Crucially the weight t near zero matches the Newton rather than first-potential singularity. Thus \[
+  m_j(r)-u_j(x)
+       \le 2M\frac rR+C_n\int_0^R t\bar Q_j(t)\,dt
+       =2M\frac rR+C'_n\int_{B_R(x)}
+                                  |x-y|^{2-n}Q_j(y)\,dy.         \tag{6}
+\] In n≥3 the integral is ≤k(R); in n=2 its weight is simply 1 and it is also bounded by the absolute log Kato modulus since the log kernel is≥1 on these small distances. This is an effective upper chord bound; it does not integrate a Kato measure along an individual line or claim a first-potential bound.
+
+For the opposite inequality use the trace Hess lower bound \(\Delta u_j\ge-n Q_j\). The exact radial spherical-mean derivative is \(m_j'(t)=\frac{1}{|S^{n-1}|t^{n-1}}\int_{B_t(x)}\Delta u_j\). Integrate from zero to r, interchange integrals for nonnegative Q\textsubscript{j}, and use \[
+    \int_{|x-y|}^{r}t^{1-n}dt
+      \le
+        \begin{cases}
+             C_n |x-y|^{2-n},&n\ge3,\\
+             \log(r/|x-y|)\le\log(C/|x-y|),&n=2 .
+        \end{cases}
+\] Therefore \(m_j(r)-u_j(x)\ge-C k(r)\). Combining with (6) and averaging spherical means over 0\textless s≤r yields \[
+    \left|u_j(x)-\fint_{B_r(x)}u_j(y)\,dy\right|
+                     \le 2M\,r/R+C k(R),\qquad 0<r<R.           \tag{7}
+\] This estimate is uniform in x on the compact subdomain and all sufficiently large j. Given any desired error, first choose R small enough that \(C k(R)\) is tiny, then choose fixed r much smaller than R. For this fixed r, the ball averages of u\textsubscript{j} are uniformly Cauchy on the compact set because \(u_j\to u\) in L¹ on the containing chart and \(\sup_x|\fint_{B_r(x)}(u_j-u_\ell)|\le |B_r|^{-1}\|u_j-u_\ell\|_{L¹}\). By (7) the functions u\textsubscript{j} themselves are uniformly Cauchy there. Their local uniform limit is continuous and agrees a.e. with u. Exhaust the chart to obtain the unique continuous representative. This proves the lemma, and all distinctions between the Newton and logarithmic kernels were included.
+
+Apply the lemma to W and Q from (5). Thus W has an actual continuous representative in each harmonic chart, and these agree globally by continuity on overlaps and a.e. equality. Since the harmonic charts are original bi-Lipschitz homeomorphisms, this also gives a continuous representative of the original V on its underlying topological manifold.
+
+\subsection*{5. Complete forward and reverse equivalence}
+
+Once the previous step has forced V continuous, all hypotheses of the preceding complete weighted Kato-curvature theorem hold: from the same already-given distributional lower bound, its positive-Hessian trace extraction now with continuous W proves the \textbf{vanishing} Kato modulus of the entire weight Hess and gradient square, not merely the uniform finite bound used in §2. In n≥3 use averaged-pole Green with the actual vanishing oscillation of W and \(e^W\); in n=2 use continuous logarithmic potential and Dini to recover the full absolute log modulus. The weighted actual scalar W\textsuperscript{2,2} graph core then follows from the continuous-coefficient elliptic Laplace perturbation and form-small drift, and the exact global weighted Bochner, heat gradient/Harnack, automatic volume growth and integrated BE prove RCD*(K,N). Those arguments are all supplied in the previous weighted manuscript and require no new continuity of the original metric. Thus the implication from distribution to synthetic in (1) is established including the new measurable weights.
+
+For the reverse, assume actual synthetic RCD*(K,N) and leave V merely locally bounded W\textsuperscript{1,2}, with no continuous representative. The reverse argument of the preceding weighted theorem uses no continuity of V until after deriving the distributional lower bound: in genuine continuous h harmonic charts, compact smooth-in-chart u,η are bounded Lipschitz and both generator Laplacians \(L_Wu=A:D²u-A DW\cdot Du\) and \(L_W\eta\) are L² because DW∈L² and gradients bounded. Heat regularization of u in the assumed RCD space gives bounded-gradient test functions \(u_t=P_tu\); test integrated BE against η and integrate the Laplacian-gradient term by parts. The graph convergence \(L_Wu_t\to L_Wu\), \(du_t\to du\) in L² and uniform bounded gradients yield the exact integrated inequality for original smooth u,η, as before. This requires only local positive lower and upper bounds on \(e^{-W}\), not continuity: the intrinsic metric and Lipschitz functions are independent of weight, and locally equivalent volume density gives the same exact first-order quadratic energy by local slope equality of continuous h, closure/density and change of variables.
+
+In computing the weighted weak smooth-function Bochner identity, mollify W (locally bounded W\textsuperscript{1,2}) preserving the bounds and strong W\textsuperscript{1,2}, a.e. convergence. Its bounded exponential \(e^{-W}\) converges strongly W\textsuperscript{1,2} and a.e.; uniform convergence of the \emph{weight} is not needed. All generator/Hessian factors converge in L², their squares/products in L¹, and uniformly bounded weights converge a.e. continuously against those products. Curvature distribution terms are derivative-L² plus L¹ tested against bounded strongly H¹ products, exactly as previously. The continuous h still mollifies uniformly. Thus the same equality remains valid with this measurable W. Subtracting gives the same distributional inequality (17 of the prior weighted theorem) for the Bakry--Émery tensor on arbitrary compact smooth polynomial jets. Rational affine first jets make the coefficient tensor Radon measure by lower L¹ distribution bounds, so all measure components are diffuse; positivity of the singular Ricci part follows as previously, while rational quadratic jets choosing \(H=-(\langle dW,du\rangle/(N-n))h\) force the exact a.e. lower bound at N\textgreater n, and H=0 for infinity. The N=n argument using \(H=t h\) for every t forces dW=0 a.e. and hence V constant on connected M. Exact weak Hess/tensor measure transport (prior weighted §2) gives the original distributional lower bound, irrespective of V continuity.
+
+Having thus obtained the lower bound without that assumption, apply §§2--4 of this supplement to force the actual continuous weight. Then use the full derivative Kato conclusion of the preceding theorem. Therefore both directions and all conclusions of (1) are proved for arbitrary locally bounded measurable W\textsuperscript{1,2} weights.
+
+The decisive new steps are the finite potential estimate (3) without continuity, cross-Kato bound (4), and the elementary spherical-mean chord proof (6)--(7), rather than an unlicensed inference that a bounded subharmonic function is continuous. In particular mere \(\Delta W\) lower bound would not by itself give the used radial second-derivative comparison; the full lower Hessian tensor obtained from the Bakry--Émery inequality is essential.
+
+\subsection*{6. Source context}
+
+The complete metric regularization and weighted analytic comparison inputs are the earlier full absolute-Kato Radon-curvature and continuous-weight Bakry--Émery manuscripts. Green estimates are the standard scalar uniformly elliptic Grüter--Widman bounds; the planar logarithmic radial mean identity is elementary Newton potential theory. The Hessian lower-bound comparison is elementary one-dimensional Green maximum principle averaged over spheres, proved in full above, and does not assume a published semiconvexity theorem for singular curvature measures. The synthetic reverse uses actual assumed RCD heat gradient/test regularization, and not the reverse MR proof. Mondino--Ryborz JFA2025 arXiv:2402.06486v2 treats already continuous weights under their continuous-metric setup; our stronger continuity conclusion arises from the lower-curvature equation itself within the absolute full metric-curvature-Kato class. No assertion is made for an arbitrary merely measurable metric without that curvature hypothesis. Priority audit provisional; no exact full prior statement with both this metric and arbitrary bounded local measurable W\textsuperscript{1,2} weight and forced continuous/Kato derivative regularity found in focused source checks.
+
+\clearpage
+\section*{A. Geometric transport and averaging estimates (MFX1362)}
+\addcontentsline{toc}{section}{A. Geometric transport and averaging estimates (MFX1362)}
+These appendices reproduce supporting calculations with their original local numbering. Function-valued inputs in an earlier derivation are used only where Part I proves the required measure-valued passage; no function-density approximation in total variation is asserted. The references in each appendix refer to its original proof identifier.\par
+\subsection*{2. Setup and standard curvature transport on actual smooth paths}
+
+On a relatively compact Euclidean coordinate ball B=B\textsubscript{r} entirely inside a larger original chart, form the oriented orthonormal coframe θ=S dx, S=g\textsuperscript{1/2}. In the established GT weak product calculus, θ and its inverse are bounded W1², and the connection ω is skew L² with \[
+                       d\theta+\omega\wedge\theta=0,\qquad
+                       F=d\omega+\omega\wedge\omega\in T.
+\tag{2}
+\] Every occurrence of curvature here is the actual distributional tensor, now represented by the specified integrable function. Weak matrix gauge product identities are those proved in the companion space-form and bounded-curvature manuscripts; multiplying a derivative-L² plus L¹ curvature distribution is done against bounded W1² tests, not by naive arbitrary multipliers.
+
+Smooth ω entrywise on a collar of B, with skew values, \(\omega_j\to\omega\) strongly L² and a.e. Its smooth curvatures obey \[
+F_j=F*\varphi_j+\omega_j\wedge\omega_j-(\omega\wedge\omega)*\varphi_j
+                      \to F\quad\text{strongly }L^1(B).
+\tag{3}
+\] No stronger Lp or uniform pointwise smooth-curvature control is assumed.
+
+For a smooth skew connection, denote by U(a,b) the oriented group transport on the straight segment a→b, with row convention \(\dot U=U\,\omega(\dot\gamma)\), initial identity. It lies in SO(n), U(b,a)=U(a,b)\textsuperscript{-1}, and path concatenation multiplies the successive matrices in that order. For fixed a, set P\textsubscript{a}(x)=U(a,x). In this radial gauge the transformed connection \(\widetilde\omega_a=P_a\omega P_a^{-1}-dP_a P_a^{-1}\) has zero radial component and exact formula \[
+ (\widetilde\omega_a)_i(x)
+ =\int_0^1 t(x-a)^k
+       P_a(a+t(x-a)) F_{ki}(a+t(x-a)) P_a(a+t(x-a))^{-1}\,dt.
+\tag{4}
+\] To verify it, contract the transformed curvature equation with \((x-a)^k\); the radial contraction of the connection is zero, so \(v^k\widetilde F_{ki}=v^k\partial_k\widetilde A_i+\widetilde A_i\). Integrating along the radius gives (4).
+
+We need a precise quantitative version of the nonabelian triangle holonomy comparison: \[
+ \big|U(a,b)U(b,c)-U(a,c)\big|
+                         \le C_n\int_{\triangle(a,b,c)} |F|\,d\mathcal H^2 .
+\tag{5}
+\] Here the right-hand integral is over the ordinary Euclidean triangular face; degenerate triangles have bound zero, and the connection's skew group makes the matrix norm invariant under left/right orthogonal multiplication. In the radial gauge P\textsubscript{a}, the transport on the side b→c is \(P_a(b)U(b,c)P_a(c)^{-1}\). Its distance to identity is bounded by the integral of the norm of the transformed connection evaluated on the tangent side vector, by integrating the ODE and boundedness of SO(n). Write the side as γ(s)=b+s(c-b), 0≤s≤1. Formula (4) contracted against \(\dot\gamma\) involves \(tF(a+t(\gamma-a))(\gamma-a,\dot\gamma)\). The parameter map \((t,s)\mapsto a+t(\gamma(s)-a)\) has 2-Jacobian \(t|(\gamma-a)\wedge\dot\gamma|\), parametrizes the triangular face once off its boundary/vertex, and this Jacobian cancels exactly the side integrand estimate. Thus the whole integral is bounded by the displayed area integral, proving (5), not a nonrigorous loop-size estimate. The comparison is unchanged for any orientation.
+
+Fix a base b₀∈B (later a generic basepoint ensuring all limits). For each intermediate y∈B, define the aligned transport to x \[
+                    Q_y(x)=U(b_0,y)\,U(y,x).
+\tag{6}
+\] Compare through the common transport y→z: \[
+ |Q_y(x)-Q_z(x)|
+   \le C_n (J_F(b_0,y,z)+J_F(x,y,z)),
+ \qquad J_F(a,b,c)=\int_{\triangle(a,b,c)}|F|\,d\mathcal H^2 .
+\tag{7}
+\] Indeed replace U(y,x) by U(y,z)U(z,x) using the triangle (y,z,x), then replace U(b₀,y)U(y,z) by U(b₀,z) using (b₀,y,z); left/right factors are rotations. This is ordinary triangle inequality plus (5). All Q\textsubscript{y} are rotations and have a uniform matrix norm.
+
+\subsection*{4. Averaged triangle flux and noncommutative polar gauge}
+
+We establish the two integrable kernel bounds that replace the single-center X-ray estimate.
+
+\subsubsection*{4.1. Triangle average: second potential}
+
+For every fixed x∈B and f≥0 locally integrable, the barycentric calculation gives \[
+ \frac1{|B|^2}\int_{B^2} J_f(x,y,z)\,dy\,dz
+ \le
+ \begin{cases}
+ C_n\displaystyle\int_B |x-w|^{2-n}f(w)\,dw,&n>2,\\[3pt]
+ C\displaystyle\int_B \log(Cr/|x-w|)f(w)\,dw,&n=2.
+ \end{cases}                                             \tag{14}
+\] Choose C\textgreater2 so the logarithm nonnegative on B². Here are all scaling details. Parameterize the face by w=x+s(y−x)+t(z−x), s,t≥0,s+t≤1, area Jacobian≤C r². Set u=s+t and s/u∈{[}0,1{]}; simplex Jacobian is u. The larger of s,t is at least u/2, so integrate in that vertex first, changing variables to w with Jacobian ≥(u/2)\textsuperscript{n}; integrate the other vertex over B. Also \textbar w−x\textbar≤2ru. The normalized averages are at most \(C (ru)^{-n}\int_{|w-x|≤2ru} f(w)\,dw\). Multiply by r²u du and change order; the resulting kernel is \(C r^{2-n}\int_{|w-x|/(2r)}^1 u^{1-n}du\). For n\textgreater2 this is bounded by \(C |w-x|^{2-n}\), and for n=2 is C log(2r/\textbar w−x\textbar). This proves (14) and explains why it gains \emph{two} powers of scale rather than a single line power.
+
+If n\textgreater2 and p\textgreater n/2, Hölder gives a uniform bound \(C r^{2-n/p}\|F\|_{L^p(B)}\) for the right side. At the critical Lorentz \(L^{n/2,1}\), the truncated kernel \(|x-w|^{2-n}\) is uniformly in \(L^{n/(n-2),\infty}\) in w, and Lorentz Hölder gives uniform \(C\|F\|_{L^{n/2,1}(B)}\). In dimension two and p\textgreater1, ordinary Hölder with the log kernel gives \(C r^{2-2/p}\|F\|_p\). Denote the bound δ\textsubscript{r}. In all stated cases δ\textsubscript{r} tends to zero as the original ball radius r tends to zero about the designated point, by local integrability and absolute continuity of the Lorentz norm. The bound also holds for the fixed good b₀.
+
+Integrate (7) over y,z and use the boundedness of rotations: since \(|Q_y-Q_z|\le C_n\), the average of the squared norm is bounded by C\textsubscript{n} times the average of its norm, hence by Cδ\textsubscript{r}. At a.e. x, compute the exact matrix variance identity using \(Q_y^TQ_y=I\): \[
+             I-M^T M
+               =\frac12\,\frac1{|B|^2}\int_{B^2}
+                      (Q_y-Q_z)^T(Q_y-Q_z)\,dy\,dz.        \tag{16}
+\] The right side is positive semidefinite and has norm ≤Cδ\textsubscript{r}. For sufficiently small r, all singular values of M lie between (1−Cδ\textsubscript{r})\textsuperscript{1/2} and 1. Moreover \(\operatorname{dist}(M,SO(n))\le C\delta_r^{1/2}\): the average squared distance of Q\textsubscript{y} to their mean is the trace variance, so some Q\textsubscript{y} lies this near M at each relevant x. Thus M has a positive determinant (a matrix within operator distance \textless1 of a rotation has positive determinant), though its polar map would also be valid with either orientation. These estimates are uniform essential bounds.
+
+\subsubsection*{4.2. Average of radial connections: first potential}
+
+From (10),(13), \[
+ |E(x)|\le C\,\frac1{|B|}\int_B |x-y|
+                         \int_0^1 |F(y+t(x-y))|dt\,dy .
+\] For s=1−t and w=x+s(y−x), change variables at fixed s. The factor \textbar x−y\textbar=\textbar x−w\textbar/s and Jacobian s\textsuperscript{-n}. The range implies \(s\ge |x-w|/(2r)\). Hence \[
+                |E(x)|\le C_n\int_B |x-w|^{1-n}|F(w)|\,dw .
+\tag{17}
+\] Unlike the single radial estimate, this is an isotropic first Riesz potential. For p\textless n, p\textgreater n/2, Hardy--Littlewood--Sobolev yields E∈L\textsuperscript{q} with \(q=np/(n-p)>n\), \(\|E\|_q\le C\|F\|_p\). For critical F∈L\textsuperscript{n/2,1}, n≥3, real interpolation of strong HLS exponents on either side gives the endpoint Lorentz bound \(\|E\|_{L^{n,1}}\le C\|F\|_{L^{n/2,1}}\). These are standard linear fractional-integral bounds, used on F extended by zero. They give E∈L² in every case. For p=n one can choose p'\textless n arbitrarily close to n within the same argument, using finite-volume Hölder, and get q\textgreater n as large as needed; p\textgreater n was already closed by simple axial gauges in our earlier manuscript (or use p'\textless n similarly). Thus no borderline HLS \(p=n\to L^\infty\) claim is made.
+
+\subsubsection*{4.3. The actual rotation}
+
+Equation (13) now gives M∈W1²∩L∞. On its uniform nonsingular range define the ordinary polar map \[
+                       P=\mathcal P(M)=M(M^T M)^{-1/2}.
+\] It is a smooth map of matrices with bounded differential on this range; hence P∈W1²(SO(n)). The exact right-orthogonal equivariance \(\mathcal P(MQ)=\mathcal P(M)Q,\ Q\in SO(n)\) implies \(D\mathcal P(M)[MA]=\mathcal P(M)A\) for each skew A, by differentiating \(Q=e^{tA}\). Apply the ordinary Sobolev chain rule to (13): \[
+                dP=P\omega-D\mathcal P(M)[E].
+\] Therefore the genuine transformed orthonormal connection is \[
+               \omega'=P\omega P^{-1}-dP P^{-1}
+                         =D\mathcal P(M)[E]P^{-1}.       \tag{18}
+\] It is controlled in norm by C\textbar E\textbar, is actually skew (P rotation), and its curvature is exactly \(PFP^{-1}\) by the GT weak gauge formula. In particular we obtain \[
+\|\omega'\|_{L^q(B)}
+   \le C\|F\|_{L^p(B)},\quad q=\frac{np}{n-p}>n,
+\qquad
+\|\omega'\|_{L^{n,1}(B)}
+   \le C\|F\|_{L^{n/2,1}(B)}                            \tag{19}
+\] in the supercritical sub-n and Lorentz cases respectively. These estimates follow directly from a rotation gauge, not from averaging transformed connections disregarding gauge covariance. Right-equivariance is exactly what cancels the original possibly very rough ω in the polar derivative.
+
+\clearpage
+\section*{B. Newton kernels and singular forcing estimates (MFX1371)}
+\addcontentsline{toc}{section}{B. Newton kernels and singular forcing estimates (MFX1371)}
+\subsection*{2. The potential estimates needed beyond the Lorentz scale}
+
+Here write \(f\ge0\) compactly supported, and \(I_k f(x)=\int |x-y|^{k-n}f(y)\,dy\) for 0\textless k\textless n, with dimensional normalizing factors absorbed. We use \[
+                    I_1(I_1 f)=C_n I_2f, \qquad
+          I_2[(I_1f)^2](x)\le C_n\|I_2f\|_\infty I_2 f(x).            \tag{3}
+\] The first identity is the usual Riesz-potential convolution identity. For the second, expand the square and apply the following elementary kernel bound, for z≠w and a.e. x: \[
+ \int |x-y|^{2-n}|y-z|^{1-n}|y-w|^{1-n}\,dy
+ \le C_n |z-w|^{2-n}\bigl(|x-z|^{2-n}+|x-w|^{2-n}\bigr).              \tag{4}
+\] Put \(D=|z-w|\). In \(|y-z|<D/3\) the w factor is at most \(C D^{1-n}\). If \(d=|x-z|\ge 2D/3\), the remaining integral is at most \(C d^{2-n}D\). If 0\textless d\textless2D/3, split \(|y-z|<2d\) from its complement: the first piece scales as \(C d^{3-n}\), with finite integral around each distinct pole; the second is bounded by \(C\int_{2d}^{D/3}r^{2-n}dr\), using zero if interval empty. Both are at most \(C D d^{2-n}\), including the logarithm in n=3. This proves the desired bound on the near-z region, and symmetrically near w. In the remaining region both distances are ≥D/3 and comparable up to fixed numerical factors. Bound the product by \(C |y-z|^{2-2n}\) and integrate over \(|y-z|\ge D/3\). If d≤2D, scale D, obtaining \(C D^{4-2n}\le C D^{2-n}d^{2-n}\): the scaled integral has one integrable pole, bounded uniformly for x in the scaled ball, and integrable tails. If d\textgreater2D, split at \(|y-z|=d/2\); the inside integral is at most \(C d^{2-n}D^{2-n}\), while the outside scales as \(C d^{4-2n}\le C d^{2-n}D^{2-n}\). This proves (4). Integrating (4) against f(z)f(w), Tonelli gives (3).
+
+Under (1) for compactly supported f, \(I_2 f\) is bounded: split near distance 1 from its complement (or a smaller fixed radius). Moreover, for \(a(x)\le C I_1 f(x)\), one has \[
+ \lim_{r\downarrow0}\sup_x\left[
+       I_1(a\,1_{B_r(x)})(x)+I_2(a^2\,1_{B_r(x)})(x)\right]=0.       \tag{5}
+\] For any 0\textless r\textless R/2, decompose f into its near part supported in \(B_R(x)\) and far part. The far first potential on \(B_r(x)\) is at most \(C_R\|f\|_1\). For the near part the uniform second-potential norm tends to zero as R→0: if the test point is in \(B_{2R}(x)\) use its \(B_{3R}\) Kato integral; otherwise \(|X-y|\gtrsim R\) and the same estimate follows from \(\int_{B_R(x)}f\le R^{n-2}k(R)\). Thus (3) bounds the near contributions by \(C k(3R)\) and \(C k(3R)^2\). The far contributions are bounded by \(C_R r\) and \(C_R r^2\). First let r→0, then R→0. The same claims hold uniformly on smaller charts and for integration over a ball centered elsewhere of radius r but within O(r) of x. Bi-Lipschitz maps preserve these estimates and (1) by change of variables and two-sided distance comparisons.
+
+\clearpage
+\section*{C. Endpoint div--curl, oscillation, and globalization (MFX1372)}
+\addcontentsline{toc}{section}{C. Endpoint div--curl, oscillation, and globalization (MFX1372)}
+\subsection*{4. Get H¹ harmonic component regularity by form absorption}
+
+Let u weakly harmonic on a developing chart and write \(du=\varphi\cdot\beta\). We prove \(\varphi\in H^1_{\rm loc}\), without having a priori any L\textsuperscript{P} gradient exponent beyond 2.
+
+Mollify β on an inner coordinate ball preserving the L∞ closeness and ellipticity, with β\textsubscript{j}→β strongly W\textsuperscript{1,2} and a.e. Solve the corresponding smooth Dirichlet harmonic problem on a smaller ball using the boundary data of u; solutions u\textsubscript{j} converge strongly H¹ by uniformly elliptic energy testing and a.e. coefficient convergence. Smooth orthonormal components φ\textsubscript{j} converge strongly L² on that ball. Their Euclidean curl--div system is obtained from \(d(\varphi_j\cdot\beta_j)=0,\ d(*_{m_j}(\varphi_j\cdot\beta_j))=0\). Its principal terms differ from constant Euclidean curl--div by coefficient matrix of size O(δ). Its lower terms have absolute value ≤\(C|d\beta_j||\varphi_j|\), by the cofactor wedge formula in (7). For any fixed smooth compact cutoff χ in the ball, the standard Euclidean \(L^2\) curl--div estimate yields \[
+    \|D(\chi\varphi_j)\|_2
+        \le C\delta\|D(\chi\varphi_j)\|_2
+             +C\||d\beta_j|\chi\varphi_j\|_2
+             +C\||D\chi|\varphi_j\|_2 .                          \tag{8}
+\] The constants depend only on dimension and fixed ellipticity. On the mollification interior, \[
+            |d\beta_j|^2\le C (|A|^2*\eta_j)
+\] by Jensen. The global sup I₂ norm of a convolution with a nonnegative unit mollifier is at most that of the original truncated potential, since the two convolve. Apply (4) to the compactly supported components of χφ\textsubscript{j}, giving a bound for the middle term in (8) by \(C\sqrt{\|I_2(|A|^2)\|_\infty}\|D(\chi\varphi_j)\|_2\), which is absorbably small. The principal δ term is independently small. The final term is uniformly controlled by the harmonic energy. Therefore φ\textsubscript{j} are uniformly H¹ on inner balls. Passage to weak H¹ and strong L² proves the claim. We also obtain the actual weak coframe formula, \(D^A\varphi=d\varphi+A\varphi\in L²_{\rm loc}\): multiplication by A is continuous H¹→L² by (4) and (7). Its antisymmetric and trace components are respectively zero (closedness and coclosedness of du), via the exterior equations.
+
+The corresponding ordinary Euclidean curl--div equation has the distributional form \[
+          \mathcal{D}\varphi=B(x)D\varphi+J,\qquad
+           \|B\|_\infty\le C\delta,\quad |J|\le C|A||\varphi| .     \tag{9}
+\] Here \(\mathcal{D}\) denotes Euclidean divergence and exterior derivative on a one-form; the sign on its divergence component is fixed so \(\mathcal{D}^*\mathcal{D}=-\Delta\). Formula (9) follows by weak product rule, given φ H¹ and Aφ L². It also follows from the smooth approximations: \(B_j\to B\) a.e. boundedly and \(D\varphi_j\rightharpoonup D\varphi\) in L² on inner balls; \(d\beta_j\,\varphi_j\to d\beta\,\varphi\) in L¹ since both factors converge strongly L² and are uniformly bounded in L². The lower terms therefore converge as distributions with precisely the displayed representative. This is the first-order system used below.
+
+\subsection*{5. Genuine weak Weitzenböck, Kato norm subsolution, scalar Green derivative}
+
+For bounded W\textsuperscript{1,2} compactly supported 1-forms, the bilinear weak Weitzenböck identity holds as proved in Companion K §4 by mollifying metric, forms, and curvature pairing products. That argument only needed Rm represented by an L¹ function for bounded test products: the derivative of Γ pairs against converging W\textsuperscript{1,2} products, quadratics converge L¹, and curvature function pairings pass by bounded a.e. convergence. On coframe components the connection belongs to L² and its square is Kato; actual Ric is a locally Kato function. By (4), the identity therefore extends to arbitrary H¹ frame component vectors with compact support for the tested slot. Approximate in H¹ by bounded smooth component functions; convergence in the covariant derivative L² and in the \(|{\rm Ric}|^{1/2}\)-weighted L² norm is guaranteed by (4), not presumed high integrability. All antisymmetric and trace terms converge in L² by the torsion identities. Thus for harmonic α=du with frame vector φ and H¹ compact test vector ζ, \[
+          0=\int \{\langle D^A\varphi,D^A\zeta\rangle+
+                        {\rm Ric}(\varphi,\zeta)\}\,d\mu.        \tag{10}
+\] The measure μ and metric pairing use m. Constants in (4) transfer locally by ellipticity.
+
+We cannot test a squared unbounded norm without justification. Instead let \(w_\epsilon=(|\varphi|^2+\epsilon^2)^{1/2}\). It is H¹ locally and \(|Dw_\epsilon|\le|D^A\varphi|\), since A is skew, by chain rule. Take the admissible test \(\zeta=\eta\varphi/w_\epsilon\) in (10) for a nonnegative smooth compact η. It is bounded H¹ by the Lipschitz normalized-vector map. Expand: \[
+  0=\int \left\{
+       \langle Dw_\epsilon,D\eta\rangle_m+
+       \frac{\eta}{w_\epsilon}(|D^A\varphi|^2-|Dw_\epsilon|^2)
+       +\frac{\eta}{w_\epsilon}{\rm Ric}(\varphi,\varphi)
+                      \right\}\,d\mu .
+\] The middle integrand is nonnegative; hence \[
+                  -\Delta_m w_\epsilon\le V w_\epsilon,\qquad
+                  V=C|F|\text{ locally Kato}.                    \tag{11}
+\] Let ε→0 using H¹ norm-chain convergence and form estimate (4) for the potential term (constant cutoffs control the small difference). Thus \(w=|\varphi|\in H¹\) is a nonnegative weak subsolution \(-\Delta_m w\le Vw\).
+
+We recall the scalar ground-state proof, verifying it works for mere Kato L¹ potentials. On a ball B the positive ordinary uniformly elliptic Dirichlet Green kernel obeys \(G_B(x,y)\le C|x-y|^{2-n}\). Small sup I₂ potential of V on B implies \(h_0=1+G_B(Vh_0)\) has a bounded fixed point by L∞ positive Neumann series, \(1\le h_0\le2\). Since V∈L¹ and form estimate (4) holds, \(Vh_0\) defines an H\textsuperscript{-1} right-hand side: \(|\int Vh_0 z|\le2\|V\|_1^{1/2}(\int V z²)^{1/2}\). Its bounded truncated approximations converge H\textsuperscript{-1} by the same estimate on the L¹ tail; positivity and Green dominance also give the Green representation. Therefore \(h_0-1\in H^1_0(B)\) and \(-\Delta_m h_0=Vh_0\) weakly. For w∈H¹\textsubscript{loc}, Vw defines an admissible local dual form by (4). Test h₀ equation with \(\chi²(\min(w,k))² h_0\), absorbing derivative cross terms, to obtain \[
+       \int \chi²(\min(w,k))²|Dh_0|²
+             \le C\int V(\chi w)^2+C\int |D(\chi w)|² .
+\] Thus \(wh_0^{-1}\in H¹_{\rm loc}\) by monotone passage. Test subsolution with h₀η and h₀ equation with wη and subtract, giving the ordinary weak subharmonic inequality \(\mathrm{div}(h_0²\mathcal{A}D(w/h_0))\ge0\), where \(\mathcal{A}=\sqrt{\det m}\,m^{-1}\). Uniform ellipticity and Moser yield \(\operatorname*{ess\,sup}_{B_{\rho/2}} w\le C\fint_{B_\rho}w\) on local balls. Therefore every local weak harmonic u has the same scale-invariant local gradient estimate as Companion K, including the standard Caccioppoli consequence \[
+                      \|Du\|_{L^\infty(B_{\rho/4})}
+                            \le C\rho^{-1}\big(\fint_{B_\rho}|u|²\big)^{1/2}.
+                                                                    \tag{12}
+\] All this is on the original measurable near-I developing chart, not a synthetic/continuous chart hypothesis.
+
+Consequently the ordinary Dirichlet Green kernel on any local ball satisfies \[
+           |D_y G_B(x,y)|\le C |x-y|^{1-n}                         \tag{13}
+\] on fixed interior fractions x,y of B, for a.e. y≠x: apply (12) to the Green function, harmonic on balls away from its pole, using the ordinary scalar Green upper bound. Thus we have the special derivative estimate unavailable for general measurable coefficients. It is proved here from actual Kato curvature, with no need to assume independent Green regularity.
+
+\subsection*{6. Oscillation and continuity, via critical energy decay rather than false embedding}
+
+Now φ is locally bounded. For any bounded constant vector e, test (10) with \(\eta(\varphi-e)\). Expanding as Companion K equation (18) and absorbing \(|A e||D^A(\varphi-e)|\) by Young gives \[
+     -\Delta_m |\varphi-e|²\le V_e+\operatorname{div}_m J_e,\quad
+     |V_e|\le C M²(|F|+|A|²),\quad |J_e|\le CM²|A|,              \tag{14}
+\] where M bounds \textbar φ\textbar{} and \textbar e\textbar{} and one may take \(V_e\ge0\). The scalar term is locally H\textsuperscript{-1} by L¹ Kato form, vector L² by (5), so this is an energy subsolution. The same local Green localization proof as Companion K §6 applies: on \(B_{4r}\) with \textbar φ\textbar≤M take χ supported \(B_{3r}\) and equal one on \(B_{2r}\), solve Dirichlet for the localized scalar/divergence source, and use scalar Green upper and (13). The resulting energy solution is bounded on \(B_{2r}\) by CM² times uniform local I₂ potential of F+A² plus I₁ of \textbar A\textbar{} up to radius 5r, denoted \(\mathcal K(5r)\). Green representation with these rough sources is justified by bounded truncations: scalar H\textsuperscript{-1} convergence follows from (4) and vanishing L¹ tail norm, vector convergence in L²; pointwise integrals converge by their kernel domination as in Companion K. Subtract the solution from \(|\varphi-e|²\), which is then subharmonic on \(B_{2r}\), and apply the positive-part mean estimate: \[
+          \operatorname*{ess\,sup}_{B_r}|\varphi-e|²
+              \le C\fint_{B_{2r}}|\varphi-e|²
+                       +C M²\mathcal K(5r),\qquad
+                \mathcal K(s)\to0.                              \tag{15}
+\] The uniform vanishing of potentials follows from (1), (5), (6).
+
+One must not infer that \(H^1\) functions have uniform VMO in n≥3. Instead use (9) and componentwise harmonic comparison. On B\textsubscript{r} solve a Euclidean zero-boundary Poisson problem \[
+                -\Delta v=\mathcal{D}^*(B D\varphi+J).
+\] Since RHS is a divergence of L², v∈H¹\_0 and \(\|Dv\|_2^2\le C\delta²\|D\varphi\|_2² + C M²\|A\|_2²\). The identity \(\mathcal{D}^*\mathcal{D}=-\Delta\) and (9) say \(\varphi-v\) is an ordinary vector-valued Euclidean harmonic function. Its interior gradient mean estimate yields for \(0<\theta<1/4\), \[
+    \int_{B_{\theta r}}|D\varphi|²
+        \le C(\theta^n+\delta²)\int_{B_r}|D\varphi|²
+                        +CM²\int_{B_r}|A|² .                    \tag{16}
+\] Indeed apply the scalar harmonic gradient estimate to every component and sum, bounding the harmonic part's full energy by twice the energies of φ and v. Let \(E(x,r)=r^{2-n}\int_{B_r(x)}|D\varphi|²\). Choose θ first small enough that \(C\theta^2\le1/4\), then shrink original chart so \(C\theta^{2-n}\delta²\le1/4\). The normalized inequality becomes \[
+                    E(x,\theta r)\le \tfrac12 E(x,r)
+                               +C_{\theta,M} k_{|A|²}(r),        \tag{17}
+\] where \(k_{|A|²}(r)\to0\) is the uniform local Kato modulus. We used \(r^{2-n}\int_{B_r(x)}|A|²\le I_2(|A|²1_{B_r(x)})(x)\). On compact smaller charts, the initial energy at a fixed radius is uniformly bounded. Iterate (17): the geometric factor makes the initial term vanish, the convolution of the geometric weights with the tail forcing tends uniformly to zero as well; intermediate radii are bounded by monotonicity of unnormalized energy and a constant power of θ. Hence \(E(x,r)\to0\) uniformly locally. Poincaré proves uniformly vanishing local L² mean oscillation of φ. Choosing e to be the mean of φ on \(B_{2r}\), bounded by M, (15) now gives uniformly vanishing \emph{essential supremum oscillation} on \(B_r\). The limiting essential average defines its continuous representative on every point of the chart. This proves genuine continuity and is the replacement for the \(W^{1,n}\) mechanism of Companion K.
+
+For the harmonic coordinate construction, solve scalar harmonic Dirichlet equations with boundary data x\textsuperscript{i} on a developing ball. Uniform ellipticity close to I gives \(\fint|DY^i-e_i|²\le C\delta²\) by energy testing the affine difference. The component φ\textsubscript{i} differs from e\textsubscript{i} in the same small L² mean. Estimate (12) yields a uniform M on a smaller concentric ball, independent of small δ and Kato norm. Formula (15), with e\textsubscript{i} constant and fixed scaled radii, makes \(\|DY-I\|_\infty<1/4\) on a smaller convex ball by choosing the initial original cube sufficiently small. Therefore Y−id has Lipschitz constant 1/4, and Y is a genuine bi-Lipschitz chart. The previous argument proves continuity of each φ\textsubscript{i} there. The differential \(DY^i=\varphi_i\cdot\beta\) is W\textsuperscript{1,2} by boundedness and the product rule, so Y and its inverse are W\textsuperscript{2,2}. Composing with Z gives the same original-to-harmonic regularity; bi-Lipschitz change of variables controls all products of first and second derivatives. The recovered inverse metric consists exactly of the scalar products \(\varphi_i\cdot\varphi_j\) composed with the local inverse. It and h are continuous and W\textsuperscript{1,2}, everywhere elliptic.
+
+\subsection*{8. Exact metric and coordinate calculus; strong local scalar graph core}
+
+The local intrinsic metric identity follows from the a.e. tensor identity under bi-Lipschitz chart maps and the weak chain rule for admissible scalar Lipschitz functions. The continuous positive-definite representative h has exact usual length metric equal to the local dual definition by local comparison with its pointwise constant metric, as in Companion K. On overlaps weak harmonic transition components u are W\textsuperscript{2,2} with bounded derivatives, by change of variables in the energy and W\textsuperscript{2,2} maps. They solve \(A^{ij}D_{ij}u=0\), \(A=h^{-1}\), because \(\operatorname{div}(\sqrt{\det h}\,A)=0\) in these harmonic coordinates. This is an exact weak identity: starting with the divergence equation one may test against \(\zeta/\sqrt{\det h}\) for smooth compact ζ, since the determinant is bounded W\textsuperscript{1,2}, to get the nondivergence distribution \(A:D²u=\operatorname{div}(A Du)-(DA)Du=0\). Continuous A and local small coefficient perturbation of the constant Laplace operator then yield W\textsuperscript{2,s} for every finite s: local cutoff gives bounded source terms from u,Du, and solve the zero-boundary strong equation in L² and L\textsuperscript{s} by simultaneous CZ contraction on a small ball. Uniqueness in L² (or the original energy uniqueness) identifies the same solution. Thus all transitions and inverses are C\textsuperscript{1,α} α\textless1. Their exact metric transform equality a.e. is then everywhere by continuity. These form a genuine C¹ coordinate atlas with a continuous Riemannian tensor (not a C² atlas claim).
+
+The global metric obtained by gluing these local length structures is the original dual metric: every globally admissible scalar function obeys the corresponding local length Lipschitz bound and hence the global length bound by path subdivision, while the length-distance functions are locally Lipschitz in the original charts by the bi-Lipschitz change and have metric differential norm≤1 a.e., hence are dual admissible. The underlying space is locally bi-Lipschitz Euclidean, and continuous local h gives a.e. exact pointwise slope for locally Lipschitz functions by differentiability and local constant-tensor approximation. The measure is the exact local density \(d\mu=\sqrt{\det h}\,dx\) by area formula. Closure/approximation by partitioned local mollifications gives the quadratic Cheeger energy equal to the coordinate W\textsuperscript{1,2} energy \(\frac12\int|du|_h²d\mu\); the usual proof uses the a.e. slope equality, density of smooth-in-chart Lipschitz functions, and energy lower-semicontinuity. Sobolev-to-Lipschitz follows by Euclidean local Sobolev derivatives bounded under ellipticity, local Lipschitz representative, and local metric norm bound integrated via continuity of h, then path subdivision. In complete case the locally compact length space is proper and geodesic. The standard local constant-tensor scaling now yields pointed Euclidean normalized measured tangents at \emph{every} point: uniform continuity at that point yields convergence to the constant-norm metric and constant volume density, hence exact small-ball ratio and, by metric area formula in these charts, normalized Hausdorff measure equality. No first-order threshold for the original rough scalar coefficients is used.
+
+We prove the local graph core for scalar Laplace operator L=Δ\textsubscript{h}. Suppose \(u\in H^1_{\rm loc}\), Lu=f∈L²\textsubscript{loc} weakly. In a harmonic chart this again gives the distribution \(A:D²u=f\) as above, defining products via \(DA\in L²\), Du∈L², hence L¹. Choose smooth compact cutoff χ within a small ball, so \(v=\chi u\in H^1_0\) solves \(Lv=\chi f+2 A^{ij}D_i\chi D_j u+u A^{ij}D_{ij}\chi=:H\in L²\). Here \(L\chi=A:D²\chi\) is bounded, a consequence of the harmonic-coordinate condition. Solve \(A:D²\bar v=H\) in \(W^{2,2}\cap H^1_0\) by Laplace Dirichlet CZ inversion and small uniform oscillation of the continuous A, after freezing and linear normalization at center. This solution also satisfies the original divergence-form weak equation: multiply by \(\sqrt{\det h}\) and use \(\operatorname{div}(\sqrt{\det h}\,A)=0\), product with its derivative and Du valid in L¹. Smooth approximation and product rule justify it. The difference \(v-\bar v\in H^1_0\) is weakly L-harmonic, so energy uniqueness forces equality. Hence actual u is W\textsuperscript{2,2} locally. This uses no \(L^n\) drift assumption, since harmonic coordinates exactly eliminate it.
+
+By (2) and (4), the covariant Hessian \(H_u=D²u-\Gamma_h Du\) has locally L² representatives: Du∈H¹ and Γ\textsubscript{h}² is Kato, so \(\Gamma_h Du\in L²\). Curvature contractions with Du² are locally integrable and strongly continuous under W\textsuperscript{2,2} approximation for the same reason (Ric absolute Kato). Hessians agree on chart overlaps: transitions have bounded first derivatives and W\textsuperscript{2,s} all finite, use s≥n and local Sobolev \(Du\in L^{2n/(n-2)}\) to justify the second product chain rule in L². Connection transformation product is valid by standard weak Christoffel rule under these chart maps. Thus Hessian is a well-defined L²\textsubscript{loc} tensor, \(Lu=\operatorname{tr}_h H_u\). This local graph core and form control are precisely the ingredients missing from a naive continuous GT application.
+
+\subsection*{9. Global weak Bochner inequality, normalized subsolution and heat gradient bound}
+
+Assume now actual \({\rm Ric}_g\ge Kg\), equivalently the same tensor function inequality a.e. in the harmonic charts. We give the full globalization without assuming a priori C² charts, global derivative bounds, volume growth or any synthetic estimate.
+
+On each harmonic chart, the bilinear Hodge/Weitzenböck identity (11 of Companion K) extends to arbitrary coordinate H¹ 1-form components with one compact slot: start with bounded W\textsuperscript{1,2} components and smooth metric mollification, then approximate the arbitrary components in H¹. Multiplication by Γ\textsubscript{h} is continuous H¹→L² by (2),(4), while the \(|{\rm Ric}|^{1/2}\) weighted L² pairing is likewise continuous. Thus covariant derivative, d, δ and curvature terms all converge. For \(u\in D_{\rm loc}(L)\), the exact graph core in §8 gives du∈H¹\textsubscript{loc}, \(ddu=0,\ \delta du=-Lu\). Taking a nonnegative compact Lipschitz scalar η and test 1-form η du yields \[
+ -\tfrac12\int \langle d\eta,d|du|²\rangle_h
+   \ge \int\eta\big(|H_u|²+K|du|²-(Lu)^2\big)
+                 -\int Lu\langle d\eta,du\rangle_h.               \tag{20}
+\] Integrals are with μ. The weak derivative \(d|du|²=2H_u(\nabla u,\cdot)\) is L¹\textsubscript{loc} by H¹ coordinate approximation and the same form bounds (metric compatibility; can also work in a W\textsuperscript{1,2} orthonormal frame with Kato connection, since \(D\sqrt h\) inherits Kato square). Signs follow from \(\delta(\eta du)=-\eta Lu-\langle d\eta,du\rangle\). Crucially (20) is valid for weak u and arbitrary compact Lipschitz η. On compact sets one can choose a finite nonnegative Lipschitz partition of unity subordinate to harmonic chart domains: use smooth coordinate cutoffs and divide by their positive sum. These are globally Lipschitz on their supports and vanish off the chart; transition regularity more than suffices. Replace η locally by its products with the partition, then sum, using exact cancellation of derivative-of-partition contributions. This proves (20) globally for every compact Lipschitz η without a smooth atlas. The same procedure handles the normalized weak identities below.
+
+For global \(u\in D(L)\), use properness and intrinsic distance cutoffs \(\eta=\chi_R²\), with χ\textsubscript{R} equal one on \(B_R\), compactly supported \(B_{2R}\) and \textbar dχ\textsubscript{R}\textbar≤C/R. Substituting (20), use \(|d|du|²|\le2|H_u||du|\) and Young: \[
+ \int\chi_R²|H_u|²
+ \le 2\int\chi_R|d\chi_R||H_u||du|
+      +\|Lu\|_2²+2\int\chi_R|Lu||d\chi_R||du|+|K|\|du\|_2² .
+\] Absorb half the Hessian term, then R→∞ gives \(\|H_u\|_2²\le C(\|Lu\|_2²+(1+|K|)\|du\|_2²)\). No global connection/curvature norm is required.
+
+Now suppose also Lu∈H¹. For ε\textgreater0 set \(w_\epsilon=(|du|²+\epsilon²)^{1/2}\), \(z_\epsilon=w_\epsilon-\epsilon\). The local norm-chain identity gives \(dw_\epsilon=H_u(\nabla u,\cdot)/w_\epsilon\), and \(|dw_\epsilon|\le|H_u|\). By the global estimate \(z_\epsilon\in H¹\cap L²\). Directly use the bilinear Hodge identity with test \(\eta\,du/w_\epsilon\), for nonnegative compact Lipschitz η. In each coframe the normalized vector is bounded H¹, so this test is admissible. Expanding the Hodge trace term, integrating \(Lu\) against the divergence of the compact \(L²\) vector field \(X=\eta\nabla u/w_\epsilon\) (its divergence is in L² by bounded normalized gradient, \(Lu\in L²\), and \(dw_\epsilon\in L²\)) gives the exact inequality \[
+       -\int\langle d\eta,dw_\epsilon\rangle
+            \ge\int\eta\left(
+                  K\frac{|du|²}{w_\epsilon}
+                  +\frac{\langle dLu,du\rangle}{w_\epsilon}
+                          \right).                              \tag{21}
+\] Indeed the other Hessian term is \(\eta (|H_u|²-|dw_\epsilon|²)/w_\epsilon\ge0\). This is the same normalized-bochner expansion as the earlier critical-metric §7; the Kato pairing bounds provide the H¹ approximation justification in these charts. All products now are globally integrable against compact tests and, for the displayed right side, bounded in L² by \(2|K|z_\epsilon+|dLu|\). Partition summation and density of compact Lipschitz nonnegative functions in the global H¹ space extend (21) to all nonnegative H¹ tests; density follows by proper distance cutoffs and local coordinate smoothing, respecting signs. All signs and covariant normalizations are valid at smooth approximants and pass by the form and local H¹ controls.
+
+Let P\textsubscript{t} be the analytic symmetric sub-Markov semigroup of the exact closed energy form. For \(u_t=P_t u_0\), \(u_0\in H¹\), spectral smoothing gives \(u_t\in D(L)\), \(Lu_t\in H¹\), differentiability in H¹ on positive time intervals. The norm-chain derivative of \(z_\epsilon(t)\) in L² is \(\langle du_t,dLu_t\rangle/w_\epsilon\). Subtracting (21), and using \(|du_t|²/w_\epsilon\le2z_\epsilon\), gives weak parabolic subsolution \[
+          (\partial_t-L)z_\epsilon\le c_K z_\epsilon,\qquad
+                          c_K=2\max(-K,0).
+\] The global Hessian estimate gives parabolic energy-class regularity away from t=0. Compare with \(e^{c_K(t-s)}P_{t-s}z_\epsilon(s)\) by positive-part energy testing and Gronwall, for \(0<s<t\). Let s↓0 by spectral H¹ continuity and the Lipschitz norm map on L²; then ε↓0 by dominated L² convergence. We obtain \[
+                   |dP_t u_0|\le e^{c_K t} P_t|du_0|.            \tag{22}
+\] This derivation includes the analytic regularization, so no synthetic test density or prior gradient estimate is used globally.
+
+\subsection*{10. Automatic volume growth and full BE, hence forward (3)}
+
+We include the global growth mechanism to avoid assuming a prerequisite for the synthetic implication. For bounded compactly supported Lipschitz f and \(u_s=P_{t-s}f\), set \(F(s)=P_s(u_s²)\), \(B(s)=P_s|du_s|²\). Equation (22) gives uniformly bounded gradient of u\textsubscript{s}. Spectral time differentiation and the energy/product chain rule give \(F'(s)=2B(s)\) in L², integrated from 0 to t. (The product \(u_s²\) has generator \(2u_sLu_s+2|du_s|²\), all L².) Sub-Markov Cauchy--Schwarz and (22) also give \(|dP_t f|²\le e^{2c_K s}B(s)\). Hence \[
+       |dP_t f|²\le
+       \frac{\|f\|_\infty²}{2\int_0^t e^{-2c_K s}\,ds}.           \tag{23}
+\] Approximation by bounded compact Lipschitz functions in L² and spectral H¹ smoothing extend to arbitrary L∞∩L² data. Sobolev-to-Lipschitz gives global representatives with precisely this Lipschitz bound. This is the same variance mechanism as the automatic-growth supplement to MFX1317.
+
+For nonnegative nonzero compact Lipschitz f, fix t. On compact positive-time intervals B(s),F(s) are jointly continuous in (s,x): H¹ continuity and uniformly bounded gradients give continuity in L²; the Lipschitz estimates (22),(23) give equi-Lipschitz representatives, thus local uniform convergence follows from full support and compactness. The L² differentiated identity consequently holds pointwise by integrating the continuous representatives. Furthermore \[
+          |dF(s)|\le2 e^{c_K s}\sqrt{F(s) B(s)}.                 \tag{24}
+\] The right side is continuous, so it is a pointwise local-slope bound, not only a.e.: locally in continuous metric charts the fundamental Lipschitz bound for a scalar with continuous upper norm gradient follows by comparing its gradient to the pointwise constant tensor on sufficiently small balls, then taking the local scale limit. Thus it applies along every intrinsic length path, not just almost every coordinate line. The endpoint continuity of F follows similarly from L² and equi-Lipschitz continuity. Along constant-speed geodesic γ from x to y on {[}0,t{]}, the joint continuity and (24) give \[
+       \frac d{ds}F(s,\gamma(s))
+         \ge 2 B-2e^{c_Ks}|\gamma'|\sqrt{FB}
+         \ge -\tfrac12e^{2c_Ks}|\gamma'|² F .
+\] The time derivative is pointwise continuous on compact interior subintervals as noted; the slope bound controls the spatial increment, hence the chain inequality holds a.e. without exceptional-path ambiguity. Integrate and let endpoints approach 0,t, obtaining \[
+    (P_t f(x))²\le P_t(f²)(y)\exp\!\left[
+              \frac{d(x,y)^2}{2t²}\int_0^t e^{2c_Ks}\,ds\right].   \tag{25}
+\] P\textsubscript{t} is injective on L², so for nonzero f some x has \(P_t f(x)>0\). Integrate (25) over B\textsubscript{R}(x) and use L¹ sub-Markov contractivity to obtain \(\mu(B_R)\le C e^{C R²}\). Thus the required Gaussian volume-growth integrability is a consequence, no heat kernel nor conservativity or synthetic hypothesis having been assumed.
+
+For global u=P\textsubscript{t} f with compact Lipschitz f, the gradient is bounded by (22), and \(U=|du|²\in H¹\) globally by the Hessian estimate. The weak Bochner formula (20) extends to bounded nonnegative H¹ tests η by compact cutoffs and bounded nonnegative local H¹ approximation: all right terms excluding the dropped nonnegative excess Ricci are controlled by \(H_u,Lu,du\) in L², bounded du, and dη in L². The identity of the first-order Lu terms by integration by parts gives \[
+                 -\tfrac12\int\langle d\eta,dU\rangle
+                    -\int\eta\langle dLu,du\rangle
+                  \ge\int\eta\,[|H_u|²+K U].
+\] For \(\eta\in D(L)\cap L^\infty\), Lη∈L∞, nonnegative, substitute the integrated left generator and use trace Cauchy--Schwarz \(|H_u|²\ge(Lu)^2/n\). This is exactly the full weak BE(K,n) inequality on these heat-regularized tests. Extend it to arbitrary \(u\in D(L)\) with \(Lu\in H¹\) by approximating initial data in L², applying fixed positive-time spectral smoothing, and then taking heat time to zero. The convergence is in H¹ for u and Lu, and bounded η,Lη control each integrated term; thus there is no issue of test-domain density.
+
+All hypotheses of the Ambrosio--Gigli--Savaré / Erbar--Kuwada--Sturm energy-measure equivalence now hold: complete separable length space, full-support locally finite measure with Gaussian growth from (25), exact quadratic Cheeger energy and Sobolev-to-Lipschitz from §8, and integrated BE(K,n). Hence RCD\emph{(K,n) (or RCD(K,n) under the now equivalent convention) follows, and in particular RCD}(K,N) for all stated N.
+
+\clearpage
+\section*{D. Planar Cartan identities and logarithmic kernels (MFX1376)}
+\addcontentsline{toc}{section}{D. Planar Cartan identities and logarithmic kernels (MFX1376)}
+\subsection*{2. Weak isothermal coordinates and signed curvature transport}
+
+We work locally with an oriented chart z=x+iy. Every uniformly elliptic bounded \(W^{1,2}\) metric admits the standard bounded weak Beltrami decomposition \[
+              g=e^{2u_0}|dz+\mu\,d\bar z|²,\qquad
+              u_0,\mu\in W^{1,2}\cap L^\infty,\quad
+                             |\mu|\le k_0<1.
+\] This follows by the explicit smoothly elliptic matrix formulas. Extend μ by smooth cutoff inside a slightly larger disk preserving the strict supremum bound. Let \(\Phi\) be the principal quasiconformal solution of \(\Phi_{\bar z}=\mu\Phi_z\). The weak logarithmic derivative theorem in Clop--Faraco--Mateu--Orobitg--Zhong, arXiv:math/0703680, Eq.(5)/Proposition 6, gives a branch \(\lambda=\log\Phi_z\in W^{1,2}_{\rm loc}\). One may derive the gradient estimate directly by the L² Beurling invertibility of \(I-\mu \mathcal{B}\) in the logarithmic derivative equation (norm μ strictly \textless1), with mollified Beltrami coefficients converging strongly W\textsuperscript{1,2} and a.e.; the difference resolvent identity passes in L². This is the same isothermal donor used in the earlier planar GT proof.
+
+Define \(v\circ\Phi=u_0-\Re\lambda\in W^{1,2}\); by quasiconformal conformal-energy comparison for scalar Sobolev composition, \(v\in W^{1,2}_{\rm loc}\) in the target: the gradient estimate is the QC Dirichlet-energy composition bound; local L² of the values follows from \(v\circ\Phi\in L^p\) for every finite p, local \(J\Phi\in L^{1+\epsilon}\) and Hölder after change of variables. The a.e. identity \(g=\Phi^*(e^{2v}|dw|²)\) holds by the Beltrami equation. Initially v may be unbounded, and Φ is only quasiconformal. We cannot presume bi-Lipschitz behavior before proving v continuous.
+
+We recall the weak Cartan proof for the signed curvature identity, without any sign or synthetic assumption. Let \(\alpha=e^{u_0}(dz+\mu\,d\bar z)\) be the bounded W\textsuperscript{1,2} complex orthonormal coframe. Write real connection ωα∈L² with \(d\alpha=i\omega_\alpha\wedge\alpha\). Its distributional \(d\omega_\alpha\) is exactly the actual Gauss curvature density \(\mathcal F\), by the smooth curvature identity and bounded W\textsuperscript{1,2} orthonormal-frame mollification/metric weak-product passage. Put \(\chi=\Im\lambda\). The bounded W\textsuperscript{1,2} coframe \(\beta'=e^{i\chi}\alpha=e^{v\circ\Phi}d\Phi\) has connection \(\omega_{\beta'}=\omega_\alpha+d\chi\). This product rule is valid in W\textsuperscript{1,2} since \(e^{i\chi}\) is bounded Lipschitz in the scalar phase. Thus \(d\omega_{\beta'}=d\omega_\alpha\).
+
+Also \(\omega_{\beta'}=\Phi^*(-*\,dv)\), with Euclidean star in the oriented target. Indeed let \(\tilde v=v\circ\Phi,\ \tilde v_M=\min(\tilde v,M)\). Then \(e^{\tilde v_M}\) is bounded W\textsuperscript{1,2}; weak exterior product differentiation of \(e^{\tilde v_M}d\Phi\) gives \(e^{\tilde v_M} d\tilde v_M\wedge d\Phi\). This identity follows by smooth approximation of \(\Phi\) in W¹,p for some p\textgreater2 (classical QC higher integrability), so the derivative product belongs to L\textsuperscript{s}, s\textgreater1. As M→∞ the forms converge in L² to the bounded β', and their exterior derivatives converge in L² to \(d\tilde v\wedge\beta'\), dominated by the bounded coframe times \(|d\tilde v|\); indeed the exponential ratio is ≤1 and truncation of the derivative is exact. This proves the unbounded exponential product differentiation without presupposing v bounded. Quasiconformal pullback of L² one-forms and of weak W\textsuperscript{1,2} scalar differentials is exact by the distortion energy bound, chain rule and area formula, hence the conformal Cartan connection (−*dv) pulls back to the unique orthonormal connection of β'. The conformal sign agrees: for \(e^v(dx+i\,dy)\) one has \(\omega=v_y dx-v_xdy\), so \(d\omega=-\Delta v\,dx\wedge dy\).
+
+For any smooth compactly supported target test η, \(\eta\circ\Phi\) is bounded H¹ compactly supported in the original chart. Approximate by bounded smooth tests strongly H¹ and a.e., so the connection derivative pairing passes through L² derivatives and the actual curvature function pairing by L¹ dominated convergence. Then \(\int\Phi^*(-*dv)\wedge d(\eta\circ\Phi)=\int(-*dv)\wedge d\eta\) by quasiconformal change of variables, both products being L¹. We conclude the exact distributional identity \[
+                   -\Delta v=\Phi_* \mathcal F                  \tag{2}
+\] as signed measures in the target chart. The pushforward is absolutely continuous L¹ locally by the Lusin N and inverse N properties of planar quasiconformal homeomorphisms. This is not merely a curvature statement for a formal conformal factor.
+
+\subsection*{3. Logarithmic Kato condition is preserved through the temporary QC chart}
+
+Quasiconformal Φ and its inverse are uniformly Hölder on compact subsets of their respective charts, with some exponent \(\gamma>0\). Therefore if x=Φ(x₀), w=Φ(y₀), a target ball of radius r around x pulls back into an original ball of radius \(C r^\gamma\) around x₀. The inverse Hölder estimate also implies the logarithmic-kernel comparison \[
+             \log(C'/|x-w|)\le C''+\gamma^{-1}
+                                      \log(C/|x_0-y_0|).
+\] The extra constant causes no difficulty since (1) gives vanishing local mass moduli too. Apply this to the positive pushforward of \(|\mathcal F|\), which dominates the absolute signed pushforward. Thus the target measure \(|\Phi_*\mathcal F|\) is logarithmic Kato locally. This uses two-sided Hölder only, so no circular use of the bi-Lipschitz conclusion.
+
+In each smaller target disk cut off the signed density f of \(\Phi_*\mathcal F\) in a larger disk. The Newton logarithmic potential of f is bounded and continuous on the smaller disk: integrals over \(|x-y|<r\) are uniformly small by (1) in target coordinates; the complementary kernel is continuous with uniformly controlled integrals away from the moving pole by cutoff or the usual near/far splitting. The distributional difference between v and the signed potential is harmonic and thus smooth by Weyl's lemma, by (2). Consequently v has a continuous bounded representative locally. The a.e. metric identity \(g=e^{2v\circ\Phi}(D\Phi)^T D\Phi\) now gives both upper and lower bounds on the singular values of DΦ from original uniform ellipticity and bounded v. Quasiconformal derivative/inverse chain rule and the area formula yield the same upper derivative bounds on Φ\textsuperscript{-1}; hence Φ and its inverse are W\textsuperscript{1,∞} locally and bi-Lipschitz on suitable smaller neighborhoods. The argument collects every point, not almost every point, since these continuous maps have local Lipschitz representatives everywhere.
+
+Moreover \(\Phi_z=e^\lambda\) is now bounded, and its weak derivative is \(e^\lambda d\lambda\in L²\) by truncated exponential chain rule (real part upper bounded). \(\Phi_{\bar z}=\mu e^\lambda\) is also W\textsuperscript{1,2}. Thus Φ is W\textsuperscript{2,2}; the bi-Lipschitz inverse is W\textsuperscript{2,2} by the inverse derivative formula. These are genuine isothermal charts with continuous metric. Their coordinate functions are weak harmonic for original g by the conformal two-dimensional energy invariance under Φ; no regularity of original coefficients beyond given is used. Transitions between oriented such charts are conformal a.e. by the tensor identity and bi-Lipschitz chain rule, thus satisfy \(\bar\partial u=0\) weakly, and are holomorphic by Weyl's lemma. If changing orientation they are antiholomorphic. They give an ordinary compatible smooth atlas while preserving the original continuous W\textsuperscript{1,2} metric in these charts. All local lengths, exact Sobolev-to-Lipschitz, energy and volume assertions follow from the continuous metric identity, and the same argument as §8 of the n≥3 Kato-only theorem gives their global intrinsic and tangent interpretations.
+
+\subsection*{4. Square-gradient logarithmic potential estimate}
+
+We prove the needed form control of the whole first derivative despite only logarithmic Kato curvature. On a fixed bounded chart choose \(L(r)=\log(C/r)\ge1\) for its entire distance range, and write \(Jf(x)=\int L(|x-y|)f(y)dy\), \(I_1f(x)=\int |x-y|^{-1}f(y)dy\) for nonnegative f supported in that bounded chart. The planar counterpart of the n≥3 potential lemma is \[
+       \int_B L(|x-y|)\,(I_1f(y))²\,dy
+                        \le C\|J f\|_\infty Jf(x).               \tag{3}
+\] Here B is any fixed bounded subchart and the uniform sup may be taken on a fixed larger bounded chart. Expand the square, and for z≠w in the support prove \[
+   \int_B L(|x-y|)|y-z|^{-1}|y-w|^{-1}dy
+     \le C L(|z-w|)
+              [L(|x-z|)+L(|x-w|)].                              \tag{4}
+\] Let \(D=|z-w|\), \(d=|x-z|\). On \(|y-z|<D/3\), \(|y-w|^{-1}\le C/D\). If \(d\ge2D/3\), the remaining integral is ≤\(C D L(d)\). If 0\textless d\textless2D/3, split at \(|y-z|=2d\); the first part scales to ≤\(C d L(d)\) by log and first-pole integrability, the second is ≤\(C\int_{2d}^{D/3} L(r)dr\le C D L(D)\); both are ≤\(C D L(d)\). Multiplying by C/D proves the desired bound on this region, and likewise near w. On the complement both distances to z,w are ≥D/3 and comparable, bound the product by \(C|y-z|^{-2}\). If \(d\le2D\), split between radii D/3 and 4D, scaling to obtain ≤\(C L(D)\), and larger radii (where x distance is comparable) integrating \(C\int_D^{O(1)}L(r)dr/r\le C L(D)^2\). Because d≤2D this is ≤\(C L(D)L(d)\). If d\textgreater2D, the part with \(|y-z|<d/2\) yields \(C L(d)\int_{D/3}^{d/2}dr/r\le C L(d)L(D)\); the rest, radii comparable to d then farther, yields ≤\(C L(d)^2\le C L(d)L(D)\). These estimates prove (4), including the integrable logarithm at x; cases d=0 give an infinite RHS and are irrelevant. Tonelli against f(z)f(w) proves (3).
+
+If f is locally logarithmic Kato, the local logarithmic potential of \((I_1f)^2\) tends to zero uniformly on compact sets. To see this, for x fixed split f into the portion inside \(B_R(x)\) and its complement, and integrate the square only on \(B_r(x)\), r\textless R/2. The near portion has uniformly small J norm as R→0: test points near x use the \(B_{3R}\) Kato bound, far test points use the inequality \(L(R)\int_{B_R} f\le k(R)\). Then (3) bounds its square potential by \(C k(3R)^2\). The far first potential on \(B_r(x)\) is bounded by \(C_R\|f\|_1\), giving square logarithmic potential ≤\(C_R r² L(r)\). First take r→0, then R→0. In particular the gradient of the local signed logarithmic potential of f obeys \(|Dv|\le C I_1|f|+C'\) off a null set (distributional gradient and local smooth harmonic correction), and its square is logarithmic Kato by these estimates. Gradient square is also L¹, as already follows from W\textsuperscript{1,2}. The metric h and inverse first derivatives are bounded multipliers of Dv on compact charts, so \(|Dh|²\) and Christoffel square are logarithmic Kato as claimed.
+
+For later form-boundedness the exact planar analogue of (4) in the n≥3 manuscript is \[
+                 \int V |z|² \le C\|J V\|_\infty
+                                    \int (|Dz|²+|z|²)            \tag{5}
+\] for compactly supported local nonnegative potentials V, and z∈H¹, restricted to a containing bounded chart. To verify, the positive kernel of \((1-\Delta)^{-1}\) in R² (heat kernel resolvent integral) is bounded by \(C\log(C/r)\) on the bounded support distance range. The same Schur test with weight \(\sqrt V\) controls \(V^{1/2}(1-\Delta)^{-1}V^{1/2}\) by \(C\|J V\|_\infty\); factor through the positive Fourier multiplier \((1-\Delta)^{-1/2}\), whose inverse norm is the H¹ norm. Truncate V and pass monotonically. Local multiplication by \(\sqrt V\) is therefore H¹→L² continuous; its compactly supported small-ball form norm tends to zero by the logarithmic Kato condition, just as before. With zero boundary on small balls the extra L² term may be absorbed by ordinary Poincaré if desired.
+\begin{thebibliography}{99}
+\bibitem{AGS} L. Ambrosio, N. Gigli, and G. Savaré, \emph{Bakry--Émery curvature-dimension condition and Riemannian Ricci curvature bounds}, Ann. Probab. 43 (2015), 339--404. \url{https://arxiv.org/abs/1209.5786}.
+\bibitem{CF} A. Clop, D. Faraco, J. Mateu, J. Orobitg, and X. Zhong, \emph{Beltrami equations with coefficient in the Sobolev space \(W^{1,p}\)}, Publ. Mat. 53 (2009), 197--230. Published equation (6) and proof of Proposition 5; preprint equation (5) and proof of Proposition 6. \url{https://arxiv.org/abs/math/0703680}.
+\bibitem{CM} M. Costabel and A. McIntosh, \emph{On Bogovskiĭ and regularized Poincaré integral operators for de Rham complexes on Lipschitz domains}, Math. Z. 265 (2010), 297--320. \url{https://arxiv.org/abs/0808.2614}.
+\bibitem{EKS} M. Erbar, K. Kuwada, and K.-T. Sturm, \emph{On the equivalence of the entropic curvature-dimension condition and Bochner's inequality on metric measure spaces}, Invent. Math. 201 (2015), 993--1071. \url{https://arxiv.org/abs/1303.4382}.
+\bibitem{GW} M. Grüter and K.-O. Widman, \emph{The Green function for uniformly elliptic equations}, Manuscripta Math. 37 (1982), 303--342. \url{https://doi.org/10.1007/BF01166225}.
+\bibitem{HK} J. Heinonen and T. Kilpeläinen, \emph{BLD-mappings in \(W^{2,2}\) are locally invertible}, Math. Ann. 318 (2000), 391--396. \url{https://doi.org/10.1007/s002080000129}.
+\bibitem{MR} A. Mondino and V. Ryborz, \emph{On the equivalence of distributional and synthetic Ricci curvature lower bounds}, J. Funct. Anal. (2025), Theorems 7.1--7.2 and Remark 7.4. \url{https://arxiv.org/abs/2402.06486}.
+\bibitem{Ry} V. Ryborz, \emph{The infinitesimal structure of manifolds with non-continuous Riemannian metrics}, J. Geom. Anal. (2026), Theorem 2 and Remarks 4.14--4.16. \url{https://doi.org/10.1007/s12220-026-02556-0}.
+\bibitem{TT} T. Tao and G. Tian, \emph{A singularity removal theorem for Yang--Mills fields in higher dimensions}, J. Amer. Math. Soc. 17 (2004), 557--593, esp. §§5--7. \url{https://arxiv.org/abs/math/0209352}.
+\end{thebibliography}
+\end{document}

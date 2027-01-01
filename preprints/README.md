@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**591 preprints / 591 篇预印本** · **591 Zenodo DOI links / 591 条 Zenodo DOI 链接** (2026-12-31).
+**597 preprints / 597 篇预印本** · **597 Zenodo DOI links / 597 条 Zenodo DOI 链接** (2026-12-31).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -13,6 +13,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | ARITHLIB | A multiplicity-weighted likely intersection bound for arithmetic tori | [10.5281/zenodo.25829901](https://doi.org/10.5281/zenodo.25829901) | [Paper and sources](2026-12-31/ARITHLIB/README.md) |
 | BEH5 | Individual Betti bounds for cyclic quotients in height five | [10.5281/zenodo.25825976](https://doi.org/10.5281/zenodo.25825976) | [Paper and sources](2026-12-31/BEH5/README.md) |
 | BLLMAX | Positive local maxima of Rogers-Brascamp-Lieb-Luttinger functionals on convex bodies and confined stability | [10.5281/zenodo.25828938](https://doi.org/10.5281/zenodo.25828938) | [Paper and sources](2026-12-31/BLLMAX/README.md) |
+| BOYLEHANDELMAN | Primitive realizations with prescribed nonsingular structure over dense real subrings | [10.5281/zenodo.25857880](https://doi.org/10.5281/zenodo.25857880) | [Paper and sources](2027-01-01/BOYLEHANDELMAN/README.md) |
 | BUSERALLP | Sharp reverse Cheeger inequalities for log-concave probabilities and higher Neumann p-variational levels | [10.5281/zenodo.25825990](https://doi.org/10.5281/zenodo.25825990) | [Paper and sources](2026-12-31/BUSERALLP/README.md) |
 | BVSTAB | From sharp Petty projection stability to affine Sobolev stability on BV | [10.5281/zenodo.25827107](https://doi.org/10.5281/zenodo.25827107) | [Paper and sources](2026-12-31/BVSTAB/README.md) |
 | CHRISTFOURIER | Ellipsoids are not local maximizers of Fourier indicator moments near exponent two | [10.5281/zenodo.25836923](https://doi.org/10.5281/zenodo.25836923) | [Paper and sources](2026-12-31/CHRISTFOURIER/README.md) |
@@ -25,6 +26,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | GAMMAEULER | An o-minimality-arithmetic dichotomy for complex Gamma, Dirichlet series, and L-functions | [10.5281/zenodo.25831963](https://doi.org/10.5281/zenodo.25831963) | [Paper and sources](2026-12-31/GAMMAEULER/README.md) |
 | GAUSS1801 | A sharp five-exponent window for Gauss's transformation of indefinite binary quadratic forms | [10.5281/zenodo.25826663](https://doi.org/10.5281/zenodo.25826663) | [Paper and sources](2026-12-31/GAUSS1801/README.md) |
 | GOELQ75 | Genus-independent existential quantifier bounds for prime-field polynomials on curves | [10.5281/zenodo.25832459](https://doi.org/10.5281/zenodo.25832459) | [Paper and sources](2026-12-31/GOELQ75/README.md) |
+| GTKATO | Harmonic charts and weighted Ricci lower bounds for metrics with absolute Kato curvature measures | [10.5281/zenodo.25857891](https://doi.org/10.5281/zenodo.25857891) | [Paper and sources](2027-01-01/GTKATO/README.md) |
 | HEATSTAB | Sharp fixed-time stability for Brownian heat content and mass concentration | [10.5281/zenodo.25828942](https://doi.org/10.5281/zenodo.25828942) | [Paper and sources](2026-12-31/HEATSTAB/README.md) |
 | HUNEKEPRIME | Prime ideals realizing prescribed symbolic containments, with applications to Huneke's question and uniform resurgence | [10.5281/zenodo.25829883](https://doi.org/10.5281/zenodo.25829883) | [Paper and sources](2026-12-31/HUNEKEPRIME/README.md) |
 | J0001 | Invariant pure states of amenable Bernoulli quantum shifts: sparse sentinels, local purification, and a prime-algebra criterion | [10.5281/zenodo.25742313](https://doi.org/10.5281/zenodo.25742313) | [Paper and sources](2026-12-29/J0001/README.md) |
@@ -587,11 +589,15 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | QSEQ | Quasilength of parameter ideals via perfectoid normalized length | [10.5281/zenodo.25828891](https://doi.org/10.5281/zenodo.25828891) | [Paper and sources](2026-12-31/QSEQ/README.md) |
 | QUADRATICFALCONER | Sharp Falconer thresholds for real quadratic forms | [10.5281/zenodo.25831674](https://doi.org/10.5281/zenodo.25831674) | [Paper and sources](2026-12-31/QUADRATICFALCONER/README.md) |
 | QUDITRANK | Fixed-error stabilizer rank in finite Abelian quantum systems: product and thermodynamic criteria | [10.5281/zenodo.25838025](https://doi.org/10.5281/zenodo.25838025) | [Paper and sources](2026-12-31/QUDITRANK/README.md) |
+| RENYIFLOW | Sharp dimension-uniform concavity domains for Rényi entropy and its powers under Gaussian convolution | [10.5281/zenodo.25857895](https://doi.org/10.5281/zenodo.25857895) | [Paper and sources](2027-01-01/RENYIFLOW/README.md) |
 | RIEMANN1855 | Strict curvature of streamlines in Riemann's model of Nobili's rings | [10.5281/zenodo.25825955](https://doi.org/10.5281/zenodo.25825955) | [Paper and sources](2026-12-31/RIEMANN1855/README.md) |
 | RIEMANN1861 | A real-variable proof of uniqueness for Riemann's S-type ellipsoid energy | [10.5281/zenodo.25825966](https://doi.org/10.5281/zenodo.25825966) | [Paper and sources](2026-12-31/RIEMANN1861/README.md) |
 | SAFFARIVAUGHAN | Two conjectural extensions of Saffari and Vaughan: paired Dickman limit laws at logarithmic-power cutoffs | [10.5281/zenodo.25829877](https://doi.org/10.5281/zenodo.25829877) | [Paper and sources](2026-12-31/SAFFARIVAUGHAN/README.md) |
 | SELFPOLAR | Symplectically self-polar polytopes: counterexamples to rigidity and rational approximation | [10.5281/zenodo.25836987](https://doi.org/10.5281/zenodo.25836987) | [Paper and sources](2026-12-31/SELFPOLAR/README.md) |
+| SHANNON45 | Fourth and fifth derivatives of Shannon entropy power under log-concavity | [10.5281/zenodo.25857902](https://doi.org/10.5281/zenodo.25857902) | [Paper and sources](2027-01-01/SHANNON45/README.md) |
+| SHANNONDISCRETE | Sign changes of every higher entropy-power derivative for uniformly separated discrete inputs | [10.5281/zenodo.25857908](https://doi.org/10.5281/zenodo.25857908) | [Paper and sources](2027-01-01/SHANNONDISCRETE/README.md) |
 | SIMPLEXMOM | Sharp moments of random simplices under a second-moment constraint: the Eisenberg-Sullivan conjecture and a planar transition | [10.5281/zenodo.25830876](https://doi.org/10.5281/zenodo.25830876) | [Paper and sources](2026-12-31/SIMPLEXMOM/README.md) |
+| SPECTRALPMT | The sharp strong-spectral positive mass threshold with arbitrary ends and a rough compact core | [10.5281/zenodo.25857884](https://doi.org/10.5281/zenodo.25857884) | [Paper and sources](2027-01-01/SPECTRALPMT/README.md) |
 | TALAGRAND | Two sums suffice for solid-set convexification in Gaussian and product log-concave spaces | [10.5281/zenodo.25836911](https://doi.org/10.5281/zenodo.25836911) | [Paper and sources](2026-12-31/TALAGRAND/README.md) |
 | UNIFORMINJECTION | Optimal-order degree for uniform polynomial injections over number fields | [10.5281/zenodo.25837457](https://doi.org/10.5281/zenodo.25837457) | [Paper and sources](2026-12-31/UNIFORMINJECTION/README.md) |
 | UNIFORMIZATION | Tame and arithmetic restrictions of automorphic functions and compact convex uniformizations | [10.5281/zenodo.25832483](https://doi.org/10.5281/zenodo.25832483) | [Paper and sources](2026-12-31/UNIFORMIZATION/README.md) |

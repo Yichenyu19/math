@@ -1,0 +1,110 @@
+\documentclass[11pt]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathtools,microtype,hyperref}
+\usepackage[letterpaper,textwidth=6.4in,textheight=8.65in]{geometry}
+\setlength{\emergencystretch}{2em}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newcommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027. Research preprint; not externally peer reviewed.}
+\title[Higher derivatives for discrete inputs]{Sign changes of every higher entropy-power derivative for uniformly separated discrete inputs}
+\begin{document}
+\begin{abstract}For any nonconstant random vector of finite second moment supported on a uniformly separated subset of Euclidean space, the same law exhibits both signs for every derivative of Shannon entropy power of order at least three along Gaussian heat flow. This includes countably supported laws and all finite constellations. The proof uses a flat correction at zero, linear growth at infinity and divided differences. The first general obstruction is thus at order three; the conclusion is not about log-concave initial laws.\end{abstract}
+\maketitle
+\section{Statement}\label{statement}
+
+Let \(X\) be any nonconstant random vector on \(\mathbb R^d\), \(d\ge1\), with a finite or countable uniformly separated support \(S\) and finite second moment. Uniform separation means that some \(\delta>0\) satisfies \(|x-y|\ge\delta\) for all distinct \(x,y\in S\). Let \(Z\) be independent standard Gaussian, \(Y_t=X+\sqrt t Z\), and \(N(t)=\exp(2h(Y_t)/d)\) with ordinary differential entropy \(h\), for \(t>0\).
+
+\textbf{Theorem.} For every fixed integer \(m\ge3\) there are positive times \(s_m,t_m\) such that \[
+ N^{(m)}(s_m)>0,\qquad N^{(m)}(t_m)<0 .
+\] The same single discrete law works for all orders, with times allowed to depend on the order and sign. In particular for every nontrivial finite discrete law and every \(m\ge3\), the alternating entropy-power sign \((-1)^{m-1}N^{(m)}\ge0\) fails at a positive time. Since Costa's entropy-power concavity gives signs at orders one and two for arbitrary input, order three is the exact smallest failure order of the \textbf{unrestricted} entropy-power hierarchy in every dimension. Each strict sign failure can be transferred to a smooth, positive input by convolving the initial law with a sufficiently small Gaussian.
+
+This is distinct from failure of the signed derivatives of differential entropy itself; it is compatible with the known arbitrary-input one-dimensional differential-entropy signs through order four, and with the log-concave entropy-power signs through order five. For a countable separated support the theorem only asserts finite second moment, not moments of all orders or finite support.
+
+\section{Exponentially flat initial correction}\label{exponentially-flat-initial-correction}
+
+Write \(H(X)\) for the discrete Shannon entropy, with natural logarithms. It is finite: by packing, the number of points of \(S\) in a ball of radius \(R\) is \(O_d((1+R/\delta)^d)\). Thus \(q_x\propto (1+|x|^2)^{-p}\), \(p>d/2\), defines a reference distribution on \(S\). The entropy comparison with \(q\), by nonnegativity of relative entropy, bounds \(H(X)\le C+pE\log(1+|X|^2)<\infty\).
+
+For every \(t>0\), the Gaussian mixture entropy identity gives \[
+ h(Y_t)=\frac d2\log(2\pi e t)+H(X)-H(X\mid Y_t).
+\tag{1}
+\] In particular \(H(X\mid Y_t)>0\): all atoms of positive prior mass have strictly positive Gaussian likelihood, so the posterior is nonconstant for every \(y\), and its entropy is positive. By \(H(X)<\infty\) the conditional expectation is finite. Identity (1) follows from the conditional differential entropy \(h(Y_t|X)=h(\sqrt t Z)\) and \(I(X;Y_t)=H(X)-H(X|Y_t)\); both differential entropies are finite by the Gaussian lower envelope and the bounded density with a finite second moment.
+
+We now prove a uniform-separation estimate \[
+ H(X\mid Y_t)=O(t^{-1}e^{-c_0/t})\quad(t\downarrow0)
+\tag{2}
+\] for some \(c_0>0\). This elementary estimate is weaker than exact high-SNR scalar finite-constellation asymptotics but suffices here; we give it for countable supports in all dimensions.
+
+Let \(\hat X=\hat X(Y_t)\) be a nearest support point, with ties broken using a fixed enumeration. It exists and is measurable because the separated support is closed and locally finite. Define \(R=\lfloor|X-\hat X|/\delta\rfloor\), a nonnegative integer. Then \(R=0\) if and only if \(\hat X=X\), since distinct support points have distance at least \(\delta\), and \(|X-\hat X|\le 2\sqrt t\,|Z|\) by nearest-point decoding. Thus for \(r\ge1\), \[
+ \Pr(R\ge r)\le\Pr\big(|Z|\ge r\delta/(2\sqrt t)\big)
+               \le C_d e^{-r^2\delta^2/(16t)}.
+\tag{3}
+\] The Gaussian tail bound follows, for example, by applying Markov's inequality to \(e^{|Z|^2/4}\). Put \(c_0=\delta^2/16\) and \(q_t=e^{-c_0/t}\). Equation (3) gives \(ER\le C_d\sum_{r\ge1}q_t^{r^2}=O(q_t)\). Comparing the law of \(R\) to the geometric law \((1-q_t)q_t^r\) by relative entropy, \[
+ H(R)\le-\log(1-q_t)-(\log q_t)ER=O(t^{-1}q_t).
+\tag{4}
+\] Here the finite first moment also ensures the reference cross entropy is finite.
+
+For every fixed decoded point and bin \(r\ge1\), packing gives at most \(C'_d(r+2)^d\) possible \(X\)'s, by disjoint balls of radius \(\delta/2\) around points in a ball of radius \((r+1)\delta\). Hence \[
+ H(X\mid \hat X,R)
+ \le E[1_{\{R\ge1\}}\log(C'_d(R+2)^d)]
+ \le C''_d(\Pr(R\ge1)+ER)=O(q_t).
+\] Because \(\hat X\) is a function of \(Y_t\) and \(R\) a function of \((X,\hat X)\), \[
+ H(X\mid Y_t)\le H(X\mid\hat X)
+       =H(R\mid\hat X)+H(X\mid\hat X,R)\le H(R)+O(q_t).
+\] Together with (4) this proves (2).
+
+Let \[
+ c=2\pi e\,e^{2H(X)/d}, \qquad F(t)=N(t)-ct.
+\] Equations (1)--(2) show \[
+ N(t)=ct\,e^{-2H(X|Y_t)/d},\qquad F(t)<0,\qquad
+ F(t)=o(t^k)\quad(t\downarrow0)\ \text{for every fixed }k\ge0.
+\tag{5}
+\] Also \(N(t)\le 2\pi e(t+\operatorname{tr}\operatorname{Cov}(X)/d)\) by the maximum-entropy Gaussian bound with a specified mean squared radius, so \[
+ F(t)=O(t)\qquad(t\to\infty).
+\tag{6}
+\]
+
+\section{Smoothness at strictly positive times}\label{smoothness-at-strictly-positive-times}
+
+For finite supports this is the usual differentiation of a finite Gaussian mixture. We give a justification for countably many atoms and only a finite second moment.
+
+Fix a compact interval \(J=[\tau,T]\subset(0,\infty)\), and let \(p_t\) be the density of \(Y_t\). The Gaussian mixture is smooth and positive. On all \(x\), \(p_t(x)\le C_J\) and \(p_t(x)\ge c_J e^{-C_J(1+|x|^2)}\) from any one positive-weight atom. Thus \(|\log p_t(x)|\le C_J(1+|x|^2)\). Differentiation of the Gaussian kernel gives \[
+ \frac{\partial_t^j p_t(y)}{p_t(y)}
+ = t^{-j} E[P_j(Z)\mid Y_t=y],
+\] where \(P_j\) is a polynomial in the standardized Gaussian \(Z\) of degree \(2j\) (from the heat equation or direct Gaussian differentiation). The derivatives of \(p_t\log p_t\) of any fixed order are \(p_t\) times a finite sum of products of these ratios, with at most one extra factor \(\log p_t\). Conditional Hölder and Jensen bound these products by constants times \(E[(1+|Z|)^M\mid Y_t=y]\) for a sufficiently large finite exponent \(M\) depending on the derivative order. Therefore, for any fixed derivative order \(j\), the absolute integrals over \(|y|>A\) are bounded uniformly in \(t\in J\) by \[
+ C_J E\big[(1+|Y_t|^2)(1+|Z|)^M 1_{\{|Y_t|>A\}}\big].
+\] Using \(|Y_t|\le |X|+\sqrt T |Z|\), this tends to zero uniformly as \(A\to\infty\) by independence of \(X,Z\), the finite second moment of \(X\), and finite Gaussian moments. Derivatives on compact spatial regions are continuous in \(t\) by differentiation of Gaussian integrals and positivity of \(p_t\). The compact cutoff integrals and all their derivatives thus converge uniformly on \(J\), giving \(h(Y_t)\) and \(N(t)\) smooth on positive times. No derivatives at \(t=0\) are claimed or needed.
+
+\section{An elementary flatness divided-difference principle}\label{an-elementary-flatness-divided-difference-principle}
+
+The following calculus lemma isolates the argument.
+
+\textbf{Lemma.} Let \(F:(0,\infty)\to\mathbb R\) be \(C^\infty\), \(F(t)<0\) for all \(t>0\), \(F(t)=o(t^k)\) as \(t\downarrow0\) for each fixed \(k\), and \(F(t)=O(t)\) as \(t\to\infty\). Then for every integer \(m\ge3\), \(F^{(m)}\) takes both positive and negative values.
+
+\textbf{Proof.} For \(m+1\) distinct ordered knots, the ordinary divided difference of order \(m\) is \[
+ F[x_0,\ldots,x_m]=\sum_{i=0}^m\frac{F(x_i)}{\prod_{j\ne i}(x_i-x_j)}.
+\] Its sign is the sign of \(F^{(m)}(\xi)\) for some intermediate \(\xi\), by the generalized interpolation mean-value theorem (subtract the interpolation polynomial and apply Rolle repeatedly).
+
+If \(F^{(m)}\ge0\) everywhere, choose the \(m\) small knots \(\epsilon,2\epsilon,\ldots,m\epsilon\), plus one fixed knot \(s>0\). Let \(\epsilon\downarrow0\): terms from the small knots vanish by flatness (their mutual denominator factors have order \(\epsilon^{m-1}\)), while the fixed-knot term tends to \(F(s)/s^m<0\), a contradiction.
+
+If \(F^{(m)}\le0\) everywhere, choose \(m-1\) small knots \(\epsilon,\ldots,(m-1)\epsilon\) and two fixed knots \(0<s<T\). The same limit gives \[
+ \frac{F(T)/T^{m-1}-F(s)/s^{m-1}}{T-s}\le0.
+\] Therefore \(F(T)\le F(s)T^{m-1}/s^{m-1}\). Since \(F(s)<0\) and \(m-1\ge2\), this contradicts \(F(T)=O(T)\) as \(T\to\infty\). Neither one-sided sign is possible. This proves the lemma. Notice that no Taylor derivatives at zero, or derivatives of a small-time error estimate, were taken.
+
+Apply the lemma to (5)--(6); for \(m\ge3\), \(F^{(m)}=N^{(m)}\). The theorem follows.
+
+For smoothing a chosen strict failure time \(t_0>0\), replace \(X\) by \(X+\sqrt\epsilon Z'\) with \(Z'\) an independent standard Gaussian and \(0<\epsilon<t_0\). The new entropy power at physical time \(t\) is the original \(N(t+\epsilon)\), so the same strict derivative sign occurs at \(t_0-\epsilon>0\). The initial smoothed density is positive and \(C^\infty\). For any finite discrete support it is additionally Gaussian-decaying. This proves the sharpness claim for smooth positive densities too. There is no assertion that one fixed smoothing preserves all infinitely many choices of failing orders.
+
+\section{Relation to prior results}\label{relation-to-prior-results}
+
+\href{https://doi.org/10.1109/TIT.1985.1057105}{Costa} proves entropy-power concavity for general input. \href{https://arxiv.org/abs/1410.2722}{Toscani} proves the nonnegative third derivative under log-concavity. Nontrivial separated initial measures need not be log-concave; the theorem above concerns unrestricted input. \href{https://arxiv.org/abs/2605.11656}{Gu and Sellke} already disprove the unrestricted all-orders conjecture; their explicit order-five bound concerns the derivative of entropy itself. \href{https://arxiv.org/abs/2605.18081v3}{Zou, Fan, Gao and Wang} give another disproof in dimensions at least two via Fisher information. The conclusion here is a simultaneous per-law result and forces order three to be the first possible failing order for general input. The times depend on the derivative order and sign. We do not claim a determination of the first failing order in the log-concave class.
+
+\href{https://arxiv.org/abs/1212.6526}{Alvarado, Brännström, Agrell and Koch} prove sharper high-signal-to-noise conditional entropy asymptotics for scalar finite constellations; this prior result already implies the flat remainder in that class. Here only an elementary upper bound is needed; the packing argument includes countably many atoms in every dimension. No absolute priority claim is made.
+
+\section{AI use and review status}\label{ai-use-and-review-status}
+
+The supplied private research note was developed with substantive AI assistance. Its translation to an English AMS manuscript and audit included the countable-support entropy bounds, positive-time derivative justifications, signs of divided differences, and checking the distinction from known entropy counterexamples. This is not an externally peer-reviewed or formally verified proof.
+
+\end{document}
