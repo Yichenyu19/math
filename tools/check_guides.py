@@ -1,5 +1,7 @@
 """检查 Git 跟踪文件、双语导航、图像、引用元数据和校验清单。"""
+import gzip
 import hashlib
+import io
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -94,6 +96,19 @@ def main():
         blob = (ROOT / path).read_bytes()
         require(not PRIVATE.search(path) and not PRIVATE.search(blob.decode("latin1")), f"Review: {path}")
         if path.endswith(".pdf"):
+            continue
+        # This one published certificate is a compressed integer table. Validate
+        # both its bounded canonical decompression and schema; the full tracked
+        # bytes are still checked by PUBLIC_SHA256SUMS.txt below.
+        if path == "preprints/2026-12-30/J1080/v3/certificates/d9/slopes.txt.gz":
+            with gzip.GzipFile(fileobj=io.BytesIO(blob)) as gz:
+                decoded = gz.read(9_911_971)
+            require(len(decoded) == 9_911_970 and decoded.endswith(b"\n"), path)
+            require(hashlib.sha256(decoded).hexdigest() ==
+                    "811ab0e9c18e70480561f62a61ced2158ad45d10723f143aa0f1224161ee6839", path)
+            rows = decoded.splitlines()
+            require(len(rows) == 341930 and all(re.fullmatch(rb"-?\d+( -?\d+){2,3}", row)
+                    for row in rows), f"Invalid integer certificate table: {path}")
             continue
         require(b"\0" not in blob, f"Unexpected binary: {path}")
         text = blob.decode("utf-8-sig")
