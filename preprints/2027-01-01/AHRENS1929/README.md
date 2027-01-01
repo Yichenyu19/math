@@ -2,7 +2,7 @@
 
 Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuzhou, China).
 
-[AHRENS1929.pdf](AHRENS1929.pdf) · [AHRENS1929.tex](AHRENS1929.tex) · [ahrens-certificates.zip](ahrens-certificates.zip)
+[AHRENS1929.pdf](AHRENS1929.pdf) · [AHRENS1929.tex](AHRENS1929.tex) · [Exact certificate verifier](verify.py) · [Certificate data](certificates/)
 
 **Zenodo DOI pending verification.** This is the public GitHub preprint.
 
