@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [FONTENESTEINITZ.pdf](FONTENESTEINITZ.pdf) · [FONTENESTEINITZ.tex](FONTENESTEINITZ.tex)
 
-**Zenodo DOI pending verification.** This is the public GitHub preprint.
+[Zenodo DOI 10.5281/zenodo.25859961](https://doi.org/10.5281/zenodo.25859961)
 
 Classifies maximal face-planarity ranks for rectangular quadrilateral tori, including all p,q≥3 with unique 3×3 exception of rank eight. Also gives full-rank one-step quadrilateral refinement preserving original vertices for stated embedded strictly convex-faced surfaces. Distinguishes historical exception from modern all-grid question and does not classify all arbitrary cellulations. Research preprint; internally reviewed, not externally peer reviewed or Lean verified.
 
