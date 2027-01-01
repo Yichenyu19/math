@@ -1,0 +1,274 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,amsthm,hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\Id}{Id}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\newcommand{\aideclaration}{\section*{AI involvement} Generative AI contributed substantially to the development, checking, and drafting of the proof. This manuscript reports an internal mathematical review, not external peer review or formal verification.}
+
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\norm}[1]{\lVert #1\rVert_1}
+\title[Exact histograms in graph labellings]{Exact histogram correction for tree labellings and bounded-degree linear hypergraphs}
+\begin{document}
+\begin{abstract}
+We show that every tree on at least $10^{12}|A|^{14}$ vertices is $A$-cordial for every finite abelian group $A$, resolving the weak cordiality conjecture of Erickson et al. More generally, for any finite group we prescribe paired nearly uniform vertex and edge histograms on all sufficiently large trees, with edges labelled by directed quotients or ordered products. The quotient case includes modular gracious labellings for every fixed modulus. For large bounded-degree, bounded-rank linear hypergraphs over a finite abelian group, we also characterize the realizability of arbitrary prescribed histograms within a constant of uniformity by a single group congruence. The method corrects a random labelling using an integer lattice of local changes.
+\end{abstract}
+\maketitle
+
+\section{Results}
+For a labelling of vertices and edges by a finite group, the respective histograms are the vectors counting occurrences of each group element. A histogram is balanced if its coordinates differ by at most one. Given an abelian group $A$ in additive notation, an $A$-cordial labelling assigns elements of $A$ to vertices and assigns to each edge the sum of the labels of its endpoints, with both histograms balanced. Hovey \cite{hovey} introduced this generalization of cordiality; his original conjecture for every tree and every cyclic group is stronger than an eventual existence statement. The all-orders cyclic results for $k=2,3,4,5$ were established by Cahit and Hovey, and those for $k=6,7$ by Driscoll and collaborators \cite{six,seven}. More recently Erickson et al. \cite{erickson} established cordiality for the Klein four group with precisely two exceptional paths and posed Conjecture 5.6 (Conjecture 6.3 in the arXiv version): for every finite abelian group, the family of trees is weakly $A$-cordial, meaning that only finitely many trees up to isomorphism are exceptions. The conjecture is restated as Conjecture 1.5 in the 2025 preprint \cite{rainbow}, which discusses obstructions to rainbow labellings with $|A|=|V(T)|$. Such examples, with the group varying along a family of tree orders, do not contradict eventual cordiality for each fixed group: a fixed group has only finitely many tree types with $|V(T)|=|A|$. We prove the fixed-group conjecture with a uniform explicit bound, via the following stronger paired-histogram result.
+
+\begin{theorem}\label{t:tree}
+Let $G$ be a finite group of order $K\ge2$, with identity $1$. Let $T$ be any tree on $n\ge10^{12}K^{14}$ vertices and put $m=n-1$. Let $(E_g)_{g\in G}$ be nonnegative integers summing to $m$ with $|E_g-m/K|\le1$ for all $g$. Put $V_g=E_g+\mathbf1_{g=1}$. For each of the following two edge rules there exist a bipartition $(D,U)$ of $T$ and a labelling $f:V(T)\to G$ whose vertex histogram is $V$ and edge histogram is $E$:
+\[
+ f(d)^{-1}f(u),\qquad f(d)f(u)\qquad(d\in D,\ u\in U).
+\]
+The labellings may depend on the rule.
+\end{theorem}
+
+\begin{corollary}\label{c:tree}
+For every finite abelian group $A$, every tree on at least $10^{12}|A|^{14}$ vertices is $A$-cordial. For each $k\ge2$, every tree on at least $10^{12}k^{14}$ vertices admits a gracious $k$-labelling in the sense of Grannell, Griggs and Holroyd \cite{grannell}.
+\end{corollary}
+\begin{proof}
+The trivial group is immediate. For the first assertion choose $E$ balanced, with the identity coordinate equal to $\lfloor m/K\rfloor$ if $K\nmid m$. Then $V=E+e_1$ is balanced, and apply the product rule. For the modular gracious assertion choose $G=\mathbb Z/k\mathbb Z$, set $E$ to the counts of the residues of $1,\dots,m$, and use the directed quotient rule, which in additive notation labels an edge by $f(u)-f(d)$. The vertex counts are exactly those of $0,\dots,m$ as required.
+\end{proof}
+For gracious $k$-labellings, \cite{grannell} proves the all-orders statement for $k=2,3,4,5$ and for caterpillars at all moduli. Corollary \ref{c:tree} treats every modulus in the large-tree range. Neither the integer gracious conjecture nor Hovey's all-orders cyclic conjecture is asserted here. For a nonabelian group the two edge rules in Theorem \ref{t:tree} are ordered variants, not the classical abelian definition of cordiality.
+
+We next consider simple linear hypergraphs: any two distinct edges intersect in at most one vertex. The edge labels are sums of the vertex labels in the edges. In particular, every simple graph is a linear hypergraph with edges of size two. For an abelian group $A$ write $M(z)=\sum_{a\in A}z_a a$ for the moment of an integer vector indexed by $A$.
+
+\begin{theorem}\label{t:hyper}
+Fix a finite abelian group $A$ of order $K\ge2$, integers $\Delta\ge1$, $R\ge2$, and a real number $C\ge1$. There exists $N_0=N_0(A,\Delta,R,C)$ with the following property. Let $H=(X,F)$ be a simple linear hypergraph on $n\ge N_0$ vertices and $m$ edges, with no isolated vertices, maximum vertex degree at most $\Delta$, and edge sizes between $2$ and $R$. Suppose that integer histograms $V,E\ge0$ of sums $n,m$ satisfy
+\[
+ |V_a-n/K|,\ |E_a-m/K|\le C\qquad(a\in A).
+\]
+Let $d$ be a degree of at least $n/\Delta$ vertices and set
+\[
+ B=\sum_{x\in X}(\deg(x)-d)A\le A.
+\]
+Then these histograms are realizable by an $A$-labelling if and only if
+\begin{equation}\label{eq:cong}
+ M(E)-dM(V)\in B.
+\end{equation}
+\end{theorem}
+
+Earlier work studies cordiality for particular graph and hypertree families (see, e.g., \cite{hypertree,hypertree2}, with all hypertrees known to be $k$-cordial for $k=2,3$). Theorem \ref{t:hyper} allows arbitrary linear hypergraphs of fixed rank and maximum degree, with no tree or connectedness assumption. Its cyclic specializations are given in Section \ref{s:cyclic}. In particular the theorem proves eventual $3$-cordiality for connected graphs of each fixed maximum degree, a restricted-range conclusion for Hovey's connected-graph question. No unbounded-degree graph conclusion follows from Theorem \ref{t:hyper}.
+
+\section{The integer lattice of switches}
+Let $G$ be any finite group and write $A=G/[G,G]$ additively, denoting the image of $g\in G$ by $[g]$. Let $e_g$ be the standard coordinate vectors, and set
+\[
+ I=\{z\in\mathbb Z^G:\sum_g z_g=0\},\quad
+ t_g=e_g-e_1,\quad M(z)=\sum_g z_g[g].
+\]
+For $x,\delta\in G$ put
+\[
+ u(x,\delta)=e_{x\delta}-e_x,\qquad
+ R(x,\delta)=u(1,\delta)-u(x,\delta)
+ =t_x+t_\delta-t_{x\delta}.
+\]
+Thus each $R(x,\delta)$ has zero moment.
+
+\begin{lemma}\label{l:kernel}
+Every $z\in I$ of moment zero is a sum of at most $2\norm z+6K$ signed vectors $R(x,\delta)$. When $G$ is abelian the term $6K$ can be omitted.
+\end{lemma}
+\begin{proof}
+Write $z=\sum_{g\ne1} z_g t_g$, involving at most $\norm z$ signed terms. Replace negative terms using
+\[
+ -t_g=t_{g^{-1}}-R(g,g^{-1}).
+\]
+Successively combine positive terms using $t_g+t_h=t_{gh}+R(g,h)$. The cost of these two operations is at most $2\norm z$ signed $R$'s. What remains is $t_w$ with $[w]=0$, which is already zero when $G$ is abelian.
+
+In general every $w\in[G,G]$ is a product of at most $K-1$ commutators: the symmetric generating set of all commutators gives a connected Cayley graph on $[G,G]$, and a shortest path is simple. The vector $t_{aba^{-1}b^{-1}}$ is a signed sum of at most five $R$'s, by combining the four factors and cancelling the two inverse pairs. Combining the commutator factors costs at most one further $R$ per factor. Hence $t_w$ is a signed sum of at most $6K$ such vectors.
+\end{proof}
+
+A switch at an up leaf, changing its label from $x$ to $x\delta$, changes its vertex and edge histograms by
+\begin{equation}\label{eq:leafswitch}
+ (u(x,\delta),u(y,\delta)),
+\end{equation}
+where $y$ is the initial edge label. For either edge rule the parent label can be chosen to realize any pair $x,y$. A negative switch is realized by reversing the transition.
+
+\begin{lemma}\label{l:leaf}
+The integer span of \eqref{eq:leafswitch} consists of the pairs $(v,w)\in I^2$ with $M(v)=M(w)$. Every such pair is a sum of at most
+\[
+ 1+4(\norm v+\norm w+4)+24K
+\]
+leaf switches.
+\end{lemma}
+\begin{proof}
+The moments of a switch are $([\delta],[\delta])$. Subtract one switch representing the common moment; this raises the sum of the norms by at most four. Both residual moments vanish. Differences of two switches with one coordinate held fixed and the other changed from $u(1,\delta)$ to $u(x,\delta)$ give $(R(x,\delta),0)$ and $(0,R(x,\delta))$. Apply Lemma \ref{l:kernel} to each residual vector, with two switches per signed $R$.
+\end{proof}
+
+Consider a path $a-x-y-b$ with $a,y\in D$, $x,b\in U$, whose two internal vertices have degree two in the tree. For either edge rule, changing $x$ to $x\delta$ gives the switch
+\begin{equation}\label{eq:upswitch}
+ (u(x,\delta),u(p,\delta)+u(q,\delta)),
+\end{equation}
+with $p,q$ the initial edge values adjacent to $x$. Here we use vertex names also for their labels. For each $x,p,q$ one can choose the labels of $a,y$ to realize them; the label of $b$ is arbitrary. For the quotient rule, changing $y$ to $y\delta$ multiplies its two adjacent edge labels on the left by $\delta^{-1}$ and hence yields moments $([\delta],-2[\delta])$.
+
+\begin{lemma}\label{l:path}
+The lattice of switches \eqref{eq:upswitch} consists of all pairs in $I^2$ satisfying $M(w)=2M(v)$. For the quotient rule, allowing also the down switch at $y$, the lattice is instead $M(w)-2M(v)\in4A$. In the respective lattices every pair is a sum of at most
+\[
+ 2+4(\norm v+\norm w+12)+24K
+\]
+switches on paths of the indicated type.
+\end{lemma}
+\begin{proof}
+The up switch gives moments $([\delta],2[\delta])$. In the quotient case the additional down switch gives $([\delta],-2[\delta])$. Their combined moment image is precisely the stated congruence: if $M(w)-2M(v)=-4s$, choose the down switch of first moment $s$ and up switch of first moment $M(v)-s$. For only up switches, subtract one with first moment $M(v)$. In either case at most two switches remove both moments and add at most twelve to the sum of the norms. Varying $x$ alone or one of $p,q$ alone in two up switches gives $(R,0)$ or $(0,R)$, respectively. Lemma \ref{l:kernel} finishes both the lattice and length assertions. Each signed switch has a realization on one path with a specified starting four-tuple: a negative switch simply reverses the transition at its internal vertex.
+\end{proof}
+
+\section{Structure of a tree}
+We use the following three alternatives for trees in Theorem \ref{t:tree}.
+\begin{lemma}\label{l:structure}
+Let $n\ge10^{12}K^{14}$. Then at least one of the following holds:
+\begin{itemize}
+\item[(i)] The number $c$ of non-leaves is at most $n/(4K)$.
+\item[(ii)] There is a bipartition $(D,U)$ and a family of at least $n/(200K)$ leaves in $U$ with distinct parents.
+\item[(iii)] There are at least $n/(200K)$ vertex-disjoint paths of length three with internal vertices of degree two.
+\end{itemize}
+\end{lemma}
+\begin{proof}
+Let $p$ be the number of distinct parents of leaves. If $c>n/(4K)$ and $p\ge n/(100K)$, take one leaf for each parent, and choose the majority part as $U$. Otherwise assume $c>n/(4K)$ and $p<n/(100K)$. The induced graph on non-leaves is a tree $H$ on $c\ge2$ vertices. Each leaf of $H$ is a parent of a leaf of $T$, so $H$ has at most $p$ leaves. It has at most $p-2$ vertices of degree at least three, of total degree at most $3p$ by the tree degree identity. Delete from $H$ all vertices of degree other than two, and all parents of leaves of $T$. At most $3p$ vertices are deleted, of total degree in $H$ at most $6p$. The remaining graph has at most $6p+1$ components, each a path; every remaining vertex has degree two in $T$. Partition each path into disjoint consecutive four-vertex subpaths, losing at most three vertices per component. The number of subpaths is at least
+\[
+ (c-3p-3(6p+1))/4=(c-21p-3)/4
+ \ge n/(200K).
+\]
+The last inequality follows from the assumed inequalities on $c,p,n$. Orient each subpath to list its vertices in parts $D,U,D,U$.
+\end{proof}
+
+\section{Proof of the tree theorem}
+Use the three alternatives in Lemma \ref{l:structure}, and fix the edge rule.
+
+\subsection{A small core}
+Give every non-leaf the identity label. The core has $c-1$ edges. The required remaining vertex and edge histograms therefore coincide, namely $F=V-ce_1$, of sum $L=n-c$. In particular $F_1\ge3n/(4K)-1>0$. Under the ordered product rule all leaves may simply be labelled according to $F$.
+
+For the quotient rule choose the bipartition so that the number $L_D$ of down leaves is at most $L/2$. An up leaf contributes its label to the edge histogram, a down leaf contributes its inverse. For every pair $g\ne g^{-1}$, the counts $F_g,F_{g^{-1}}$ differ by at most two; thus the maximum inversion-invariant subhistogram of $F$ has size at least $L-K$. Among the self-inverse elements there is at least one available copy of the identity. Any size between zero and this maximum is attainable by an inversion-invariant subhistogram: non-self-inverse pairs provide all even sizes up to their total capacity, and self-inverse labels provide all integer sizes up to their own positive capacity. Since $L_D\le L/2\le L-K$, take such a subhistogram of size $L_D$ for down leaves and its complement in $F$ for up leaves. Inversion leaves the former unchanged, yielding both target histograms.
+
+\subsection{Many reserve leaves}
+Take $t\ge n/(200K)$ up leaves with distinct parents as in (ii). Leave these leaves unlabelled and give all remaining vertices independent uniform random labels. Let $V^r,E^r$ be the histograms still required on the reserve leaves and their associated edges, and $L_a$ the number of reserve leaves whose parent has label $a$. Put $b=20K\sqrt n$. With probability at least $1-3Kn/(b-2)^2$,
+\begin{equation}\label{eq:lconcentration}
+ |V^r_g-t/K|,\ |E^r_g-t/K|,\ |L_g-t/K|\le b\quad(g\in G).
+\end{equation}
+Indeed the initial counts have means $(n-t)/K,(m-t)/K,t/K$, respectively. Each variance is at most $n$: edge labels are pairwise independent uniform, even for two edges sharing an endpoint, by conditioning on that endpoint and using the independent uniform labels of their other endpoints. The vertex and parent counts are sums of independent indicators, and the targets are within two of their means before subtraction. Chebyshev's inequality and a union bound give \eqref{eq:lconcentration}.
+
+We can furthermore arrange a finite invariant. Regard all moments in the abelianization $A$. For the quotient rule write $s_v=+1$ on $U$ and $s_v=-1$ on $D$; for the product rule take $s_v=1$ everywhere. For any completion of the labelling,
+\begin{equation}\label{eq:invariant}
+ M(\text{edge histogram})-M(\text{vertex histogram})
+ =\sum_v(s_v\deg(v)-1)[f(v)].
+\end{equation}
+The coefficient of each reserve leaf is zero. The right side on the nonreserve vertices is uniform on a subgroup of $A$, because the projected labels are independent uniform in $A$ and the sum is a homomorphism of their direct product. Its probability of being zero is at least $1/K$. Since $3Kn/(b-2)^2<1/(2K)$, fix nonreserve labels satisfying \eqref{eq:lconcentration} and making \eqref{eq:invariant} zero.
+
+In each parent row $a$, assign its $L_a$ reserve leaves labels as evenly as possible. Every row accounts for a permuted version of its label histogram in the edge histogram, for either edge rule. Consequently both initial reserve histograms are within $K$ of $t/K$ in each coordinate. For their differences $(v,w)$ from the desired reserve histograms we have
+\[
+ \norm v+\norm w\le 2K(b+K),\qquad M(v)=M(w).
+\]
+The last equality holds because \eqref{eq:invariant} is zero for every completion, and the target moments agree by $V=E+e_1$. Lemma \ref{l:leaf} expresses the correction as at most $171K^2\sqrt n$ leaf switches. A specified switch needs a leaf with one specified parent label and initial leaf label; every such row-label category has at least
+\[
+ L_a/K-1\ge n/(400K^3)-1>171K^2\sqrt n
+\]
+members. Here $t\ge n/(200K)$ and $\sqrt n\ge10^6K^7$ imply $t/K-b\ge n/(400K^2)$; the same bound on $\sqrt n$ gives both the stated move-count and the supply inequalities. Assign each switch a distinct leaf of the necessary original category. These switches do not affect parent labels or other edges, so their histogram changes add exactly.
+
+\subsection{Many reserve paths}
+Take $N\ge n/(200K)$ disjoint four-vertex paths as in (iii) and label all vertices independently uniformly in $G$. With probability at least
+\[
+ 1-2Kn/(b-2)^2,\qquad b=20K\sqrt n,
+\]
+all vertex and edge counts differ from their targets by at most $b$, by the same variance calculation. In addition the ordered label quadruples of the selected paths are independent uniform among $K^4$ patterns. The count of each pattern has mean $\mu=N/K^4\ge n/(200K^5)$ and variance at most $\mu$. The probability that some pattern occurs fewer than $\mu/2$ times is at most $4K^4/\mu\le800K^9/n$.
+
+For the quotient rule we require
+\[
+ M(E^0)-2M(V^0)=M(E)-2M(V)\quad\text{in }A/4A,
+\]
+where $V^0,E^0$ are the initial histograms. The left side is $\sum_v(s_v\deg(v)-2)[f(v)]$ in that quotient. At any leaf the coefficient is $-1$ or $-3$, both automorphisms on $A/4A$ (of exponent dividing four). Conditionally on all other labels the invariant is uniform on $A/4A$. Thus the target is attained with probability at least $1/K$. For the product rule use the same invariant in $A$ itself, with every $s_v=1$; the leaf coefficient $-1$ again ensures probability at least $1/K$. The two bad-event probabilities above sum to less than $1/K$ under the threshold on $n$. Fix a labelling attaining the target invariant, all histogram bounds and all pattern supplies.
+
+The desired differences $(v,w)=(V-V^0,E-E^0)$ belong to the appropriate lattice in Lemma \ref{l:path} and satisfy $\norm v+\norm w\le2Kb$. Thus at most $161K^2\sqrt n$ path switches correct them. Each required starting quadruple occurs at least
+\[
+ n/(400K^5)\ge161K^2\sqrt n
+\]
+times. Realize the switches in distinct matching paths. The switched vertices have degree two in $T$ and both of their edges lie in the corresponding path. Since the paths are vertex-disjoint, no other starting pattern or switched edge is affected. Their changes sum to the desired correction. This completes the proof of Theorem \ref{t:tree}.
+
+\section{Proof of the linear hypergraph theorem}
+Necessity of \eqref{eq:cong} follows from the identity
+\[
+ M(E)-dM(V)=\sum_{x\in X}(\deg(x)-d)f(x).
+\]
+To show sufficiency we use switches at vertices of a frequent degree $d$. In this section $A$ is abelian and $u(x,\delta)=e_{x+\delta}-e_x$. A local change of a vertex label by $\delta$ changes its own and the $d$ incident edge labels by $\delta$. Consider the abstract switches
+\begin{equation}\label{eq:star}
+ S(x;p_1,\dots,p_d;\delta)
+ =\left(u(x,\delta),\sum_{j=1}^d u(p_j,\delta)\right)
+\end{equation}
+with the parameters arbitrary in $A$. Their integer span is precisely
+\begin{equation}\label{eq:lattice}
+ L_d=\{(v,w)\in I^2:M(w)=dM(v)\}.
+\end{equation}
+Indeed the moments of each switch are $(\delta,d\delta)$. Given a pair in \eqref{eq:lattice}, subtract one switch with $\delta=M(v)$; the residual moments vanish. A difference of two switches changing only $x$ produces $(R,0)$, and a difference changing only $p_1$ produces $(0,R)$. The abelian case of Lemma \ref{l:kernel} therefore realizes the correction with at most
+\begin{equation}\label{eq:starbound}
+ 1+4(\norm v+\norm w+2(d+1))
+\end{equation}
+switches. Negatives are again ordinary reverse switches.
+
+Form the $2$-section graph of the hypergraph, in which vertices are adjacent when they lie in a common hyperedge. It has maximum degree at most $D_0=\Delta(R-1)$. Greedily pack a set $Q$ of degree-$d$ vertices at pairwise distance at least three in this graph. There are at least $n/\Delta$ candidates, and each closed radius-two ball contains at most $D_0^2+1$ vertices; hence
+\[
+ |Q|\ge \frac{n}{\Delta(D_0^2+1)}.
+\]
+The closed neighbourhoods of the chosen vertices are disjoint. At a center $x\in Q$ order its incident edges arbitrarily. Their petals (the edges minus $x$) are nonempty and pairwise disjoint by linearity. Label all vertices independently uniformly in $A$. The center label and ordered incident edge sums are jointly uniform on $A^{d+1}$, since conditionally on the center label the petal sums are independent uniform. These patterns are independent across centers.
+
+Put $P=K^{d+1}$. For every pattern the reservoir count has mean $|Q|/P$ and variance at most that mean. Chebyshev's inequality and a union bound show that every pattern occurs at least $|Q|/(2P)$ times except with probability at most $4P^2/|Q|$, tending to zero uniformly for the allowed degrees $d$.
+
+Let $V^0,E^0$ be the random histograms. Distinct edge sums are pairwise independent uniform: each of two distinct edges has an exclusive vertex, and conditional on the other labels the two sums depend on independent uniform exclusive labels. Thus $\operatorname{Var}(V^0_a)\le n$ and $\operatorname{Var}(E^0_a)\le m\le\Delta n/2$. For
+\[
+ t=10K\sqrt{(\Delta+1)n}
+\]
+the probability that some coordinate differs from its uniform mean by more than $t$ is at most $K(n+m)/t^2\le1/(100K)$.
+
+Finally the random invariant
+\[
+ M(E^0)-dM(V^0)=\sum_x(\deg(x)-d)f(x)
+\]
+is uniform on $B$, since this is the image of the uniform measure on the direct product $A^X$ under a group homomorphism. If \eqref{eq:cong} holds, the required value has probability $1/|B|\ge1/K$. For sufficiently large $n$ the sum of both bad-event probabilities is less than $1/K$. Choose a labelling simultaneously attaining the desired invariant, histogram bounds and reservoir supplies.
+
+Now $(v,w)=(V-V^0,E-E^0)$ lies in $L_d$, with sum of norms at most $2K(t+C)$. By \eqref{eq:starbound} at most $O_{A,\Delta,R,C}(\sqrt n)$ switches correct the histograms. Each required starting pattern occurs at least $|Q|/(2P)$ times, which is at least a positive constant times $n$. For sufficiently large $n$ this exceeds the total number of switches. Assign each a distinct matching center and change only its label. The disjoint closed neighbourhoods ensure that no other center's pattern or affected edge is changed. The resulting histograms are exactly $V,E$. This proves Theorem \ref{t:hyper}. The argument applies uniformly to the finitely many choices of $d$.
+
+\section{Cyclic groups}\label{s:cyclic}
+Here $A=\mathbb Z/k\mathbb Z$, $k\ge2$. Write $n=kq_v+r_v$ and $m=kq_e+r_e$, $0\le r_v,r_e<k$, and $s=\sum_{a\in A}a$ (zero for odd $k$, $k/2$ for even $k$).
+
+\begin{corollary}\label{c:cyclic}
+Under the hypotheses of Theorem \ref{t:hyper}, for fixed $k,\Delta,R$ and sufficiently large $n$, $H$ is $k$-cordial exactly in the following cases:
+\begin{itemize}
+\item $r_e\ne0$;
+\item $r_e=0$, $r_v\ne0$, and $q_e s\in dA+B$;
+\item $r_e=r_v=0$ and $(q_e-dq_v)s\in B$.
+\end{itemize}
+In particular every sufficiently large such hypergraph is $k$-cordial for each fixed odd $k$.
+\end{corollary}
+\begin{proof}
+A balanced histogram of total $kq+r$ has moment $qs+\sum_{a\in U}a$ for some subset $U\subseteq A$ of size $r$. If $1\le r\le k-1$, the sums of such subsets attain all residues modulo $k$. Indeed over the integers their sums exhaust the interval between $r(r-1)/2$ and $r(2k-r-1)/2$. Subtract $(0,1,\dots,r-1)$ from any increasing tuple; all totals from $0$ to $r(k-r)$ can be expressed by a nondecreasing $r$-tuple in $[0,k-r]$, using quotient and remainder on division by $r$. The interval has length $r(k-r)\ge k-1$.
+
+When $r_e\ne0$, the edge moment may be chosen arbitrarily and \eqref{eq:cong} holds for some balanced pair. When $r_e=0$ and $r_v\ne0$, the edge moment is fixed and the vertex moment arbitrary, so \eqref{eq:cong} is equivalent to $q_es\in dA+B$. When both remainders vanish, both moments are fixed, giving the last condition. Apply Theorem \ref{t:hyper} with $C=1$. For odd $k$ all three alternatives meet the respective conditions because $s=0$.
+\end{proof}
+For example, for a regular graph both remainders zero require equality of the indicated edge and vertex moments, since $B=0$. The conditions concern actual balanced histograms, not injective graph labellings. The results therefore do not give the graceful tree conjecture, integer gracious labelling, or unconditional cordiality for all orders.
+
+\aideclaration
+\begin{thebibliography}{99}
+\bibitem{hovey} M. Hovey, A-cordial graphs, \emph{Discrete Math.} \textbf{93} (1991), 183--194. \href{https://doi.org/10.1016/0012-365X(91)90254-Y}{doi:10.1016/0012-365X(91)90254-Y}.
+\bibitem{erickson} W. Q. Erickson, D. Herden, J. Meddaugh, M. R. Sepanski, I. Echols, C. Hammon, J. Marchena-Menendez, J. Mohn, B. Radillo-Murguia and I. Ruiz-Bolanos, Klein cordial trees and odd cyclic cordial friendship graphs, \emph{Discrete Math.} \textbf{346} (2023), 113488. \href{https://doi.org/10.1016/j.disc.2023.113488}{doi:10.1016/j.disc.2023.113488}; \href{https://arxiv.org/abs/2211.10044}{arXiv:2211.10044}.
+\bibitem{grannell} M. J. Grannell, T. S. Griggs and F. C. Holroyd, Modular gracious labellings of trees, \emph{Discrete Math.} \textbf{231} (2001), 199--219. \href{https://doi.org/10.1016/S0012-365X(00)00318-6}{doi:10.1016/S0012-365X(00)00318-6}.
+\bibitem{hypertree} S. Cichacz, A. G\"orlich and Z. Tuza, Cordial labeling of hypertrees, \emph{Discrete Math.} \textbf{313} (2013), 2518--2524. \href{https://doi.org/10.1016/j.disc.2013.07.025}{doi:10.1016/j.disc.2013.07.025}.
+\bibitem{six} K. Driscoll, E. Krop and M. Nguyen, All trees are six-cordial, \emph{Electron. J. Graph Theory Appl.} \textbf{5} (2017), 21--35. \href{https://arxiv.org/abs/1604.02105}{arXiv:1604.02105}.
+\bibitem{seven} K. Driscoll, All trees are seven-cordial, \href{https://arxiv.org/abs/1909.12351}{arXiv:1909.12351}, 2019.
+\bibitem{rainbow} S. Cichacz, B. Krupi\'nska and M. Wo\'zniak, On rainbow caterpillars in elementary $p$-groups, \href{https://arxiv.org/abs/2507.15083}{arXiv:2507.15083}, 2025.
+\bibitem{hypertree2} M. Tuczy\'nski, P. Wenus and K. Wesek, On cordial labeling of hypertrees, \emph{Discrete Math. Theor. Comput. Sci.} \textbf{21} (2019), no. 4, article 1. \href{https://doi.org/10.23638/DMTCS-21-4-1}{doi:10.23638/DMTCS-21-4-1}.
+\end{thebibliography}
+\end{document}

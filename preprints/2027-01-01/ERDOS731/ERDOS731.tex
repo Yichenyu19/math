@@ -1,0 +1,377 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\fracp}[1]{\left\{#1\right\}}
+\title[No scalar limit law for least nondivisors]{No scalar limit law for the least nondivisor in Erd\H{o}s problem 731 and balanced integral factorial ratios}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 11B65; Secondary 11A63, 11L07, 11N36}
+\keywords{Least nondivisor, central binomial coefficient, factorial ratio, digit restrictions, large sieve, limiting distribution}
+\begin{document}
+\begin{abstract}
+Let \(R(n)\) be any fixed nontrivial balanced factorial ratio satisfying Landau's integrality criterion, and let \(A_R(n)\) be its least positive nondivisor. We compute the first two factorial moments of the count of missing primes at its critical scale. The cumulative intensity has an explicit nonconstant periodic dependence on the fractional digit depth. By isolating the dominant Fourier packets and excluding near coincidences between their frequencies at different prime bases, we obtain an asymptotic diagonal energy identity. This implies that no choice of positive scalar normalization, even varying arbitrarily between dyadic blocks, gives a proper weak limit on \((0,\infty)\). For \(R(n)=\binom{2n}{n}\) this answers negatively the limiting-distribution question left open in Li's work on Erd\H{o}s problem 731, and in particular disproves a previously proposed Rayleigh law. The exact first and second mixed moments do not assert a phase-conditioned Poisson law.
+\end{abstract}
+\maketitle
+
+\section{Introduction and statements}
+In their 1975 paper \cite[p.~91, (8)]{egrs}, Erd\H{o}s, Graham, Ruzsa and Straus introduced the least positive nondivisor \(A(n)\) of \(\binom{2n}{n}\). They recorded the almost-all estimate
+\[
+ \exp((\log n)^{1/2-\epsilon})<A(n)<\exp((\log n)^{1/2+\epsilon})
+\]
+for every \(\epsilon>0\), and pointed out the difficulty of finding an asymptotic formula. The problem is now catalogued as Erd\H{o}s problem 731 \cite{ep}. Li \cite[Theorems 1.3 and 1.10]{li} proved mesoscopic two-sided lower-tail order bounds, an upper-tail estimate and the failure of an asymptotic equivalent within an explicit dyadically regular class. Pomerance's recent result on the divisibility of \(\binom{m+k}{k}\) into \(\binom{2m}{m}\) on a density-one set \cite{pomerance} concerns a related critical scale but does not give a law for the least nondivisor. Li's introduction also discusses Zeraoulia Rafik's April 26, 2026 heuristic predicting a Rayleigh survival law, and explicitly leaves a bounded-window limiting distribution and exact Poisson moments open. Our point of departure is that the integer part of the critical digit depth cannot be replaced by that depth to relative error \(o(1)\). Li's moving-base Fourier packet method \cite[Section 5]{li} motivates the proof of our new asymptotic diagonal estimate. We give the needed packet estimates below; we do not take Li's variance theorem as an assumption.
+
+We work throughout with fixed positive integers \(a_1,\ldots,a_A,b_1,\ldots,b_B\) with equal sums and suppose the Landau step function
+\[
+ \Delta(t)=\sum_{i=1}^A\lfloor a_it\rfloor-\sum_{j=1}^B\lfloor b_jt\rfloor.
+\]
+is nonnegative for all real \(t\) and not identically zero. Then
+\[
+ R(n)=\frac{\prod_{i=1}^A(a_in)!}{\prod_{j=1}^B(b_jn)!}
+\]
+is a positive integer by Legendre's formula (the classical Landau criterion \cite{landau}). Set \(J(t)=1_{\{\Delta(t)=0\}}\), a periodic indicator of a finite union of intervals, and define
+\[
+ q=\int_0^1J(t)\,\dd t,\qquad b=q^{-1},\qquad c=\log b.
+\]
+We have \(0<q<1\), since \(\Delta\) vanishes near zero and is nonzero on an interval. For integers \(X\to\infty\) let \(\E_X,\PP_X\) denote expectation and probability on the integers \(X\le n<2X\). Put
+\[
+ L=\log(2X),\quad s=\sqrt{cL},\quad F_X=\sqrt{2s}\,\e^s,\quad
+ \theta_X(r)=\fracp{\frac{L}{\log(rF_X)}}.
+\]
+For \(0\le\theta\le1\) set
+\[
+ H_b(\theta)=2b^\theta-\frac{2}{b+1}b^{2\theta};
+\]
+its continuous periodic extension has minimum \(2b/(b+1)\) and a unique maximum \((b+1)/2\) on the phase circle.
+
+\begin{theorem}\label{thm:main}
+Let \(N_R(n;y)=\#\{p\le y:p\text{ prime},\ p\nmid R(n)\}\). As \(X\to\infty\), uniformly for \(r\) in any fixed compact subset of \((0,\infty)\), with \(\mu_X(r)=r^2H_b(\theta_X(r))\), we have
+\begin{align}
+ \E_X N_R(n;rF_X)&=\mu_X(r)+o(1),\\
+ \E_X[N_R(n;rF_X)(N_R(n;rF_X)-1)]&=\mu_X(r)^2+o(1).
+\end{align}
+Moreover, for disjoint bounded windows \(W_1,W_2\subset[0,\infty)\), each a fixed finite union of intervals, let \(N_i\) count the missing primes with \(p/F_X\in W_i\). With \(\mu_X(W_i)\) the corresponding differences of \(\mu_X\) at endpoints (set \(\mu_X(0)=0\)),
+\begin{align*}
+ \E_X N_i&=\mu_X(W_i)+o(1),\\
+ \E_X[N_i(N_i-1)]&=\mu_X(W_i)^2+o(1),\\
+ \E_X N_1N_2&=\mu_X(W_1)\mu_X(W_2)+o(1).
+\end{align*}
+Uniformly on the same compact ranges of \(r\), the probability that some higher prime power \(p^k\le rF_X\), \(k\ge2\), fails to divide \(R(n)\) tends to zero.
+\end{theorem}
+
+\begin{theorem}\label{thm:law}
+Let \(A_R(n)=\min\{m\ge1:m\nmid R(n)\}\). The variables \(A_R/F_X\) on dyadic blocks are asymptotically tight and bounded away from zero in probability. On any sequence with \(\theta_X(r)\to\theta\) on the circle, writing \(\mu=r^2H_b(\theta)\),
+\[
+ \mu-\tfrac12\mu^2
+ \le\liminf_X\PP_X(A_R\le rF_X)
+ \le\limsup_X\PP_X(A_R\le rF_X)\le\mu.
+\]
+There is no positive scalar sequence \(G_j\) such that the law of \(A_R(n)/G_j\) under the uniform measure on \([2^j,2^{j+1})\cap\Z\) converges weakly to a probability measure on \((0,\infty)\).
+Consequently no positive function \(f\) satisfying
+\[
+ \sup_{X\le m,n<2X}|\log f(m)-\log f(n)|\longrightarrow0
+\]
+can make \(A_R(n)/f(n)\), with \(n\le M\) uniformly sampled, converge weakly to a probability on \((0,\infty)\) as \(M\to\infty\).
+\end{theorem}
+
+\begin{corollary}\label{cor:731}
+For the central binomial coefficient, \(b=2\) and
+\(H_2(\theta)=2\cdot 2^\theta-\frac23\cdot2^{2\theta}\).
+For every fixed \(0<r<\sqrt{4/27}\), the block probabilities satisfy
+\[
+ \liminf_{j\to\infty}\PP_{2^j}(A\le rF_{2^j})\le \tfrac43r^2,
+ \qquad
+ \limsup_{j\to\infty}\PP_{2^j}(A\le rF_{2^j})\ge
+ \tfrac32r^2-\tfrac98r^4>\tfrac43r^2 .
+\]
+In particular the normalization \(\sqrt{2\sqrt{(\log2)\log n}}\exp\sqrt{(\log2)\log n}\) has no limiting distribution in natural density. The failure persists for any normalization by a positive scalar on each dyadic block.
+\end{corollary}
+All proportional binomial coefficients \(\binom{an}{hn}\), \(a>h\ge1\), have this same phase function: their step function takes values 0 and 1 and, except at finitely many points per period, \(\Delta(t)+\Delta(1-t)=1\). For \(R(n)=(kn)!/(n!)^k\) with \(k\ge2\), the zero set has measure \(1/k\), so the parameter \(b\) above equals \(k\).
+
+\section{Arithmetic reductions and the first moment}
+Fix a compact range of \(r>0\), write \(Y=rF_X\), \(u=\log Y\), and let \(d=d(p)=\lfloor L/\log p\rfloor\). Balance gives, exactly,
+\begin{equation}\label{eq:legendre}
+ v_p(R(n))=\sum_{j\ge1}\Delta(n/p^j),\qquad
+ I_p(n):=1_{\{p\nmid R(n)\}}=\prod_{j\ge1}J(n/p^j).
+\end{equation}
+All terms in the sum are nonnegative integers. For uniform residue modulo \(p^d\), disclose digits from least to most significant. Given the first \(j-1\) digits, the fractional part of \(n/p^j\) runs through \(p\) equally spaced points when digit \(j\) varies. Since \(J\) is the indicator of a fixed union of finitely many intervals, the fraction of these points where \(J=1\) is \(q+O(1/p)\), uniformly in the translation and endpoint conventions. Consequently, for large \(p\), the mean of the first \(d\) factors in \eqref{eq:legendre} lies between \((q-C/p)^d\) and \((q+C/p)^d\).
+
+If a nonnegative periodic function of integer period \(Q\) has mean \(m\) over a period, its expectation on our block differs from \(m\) by at most \(2Qm/X\), by splitting into complete periods and at most two end fragments. In particular its expectation is at most \(5m\) when \(Q\le2X\). For \(p\ge Y^\epsilon\), with fixed \(\epsilon>0\), we have \(d=O_\epsilon(\log Y)\), and thus
+\begin{equation}\label{eq:crude}
+ \E_X I_p\ll q^d.
+\end{equation}
+Call a prime safe when \(Ye^{-T}\le p\le Y\) and \(\alpha\le\{L/\log p\}\le1-\alpha\), for fixed \(T>0\) and \(0<\alpha<1/2\). Then \(p^d/X\le2p^{-\alpha}\) and \(p^{d+1}\ge2Xp^\alpha\). For large \(X\), all the factors after depth \(d\) are 1 on the block, since \(\Delta\) vanishes on a fixed neighborhood to the right of zero. Uniformly on the safe primes,
+\begin{equation}\label{eq:safemean}
+ \E_X I_p=(1+o(1))q^d.
+\end{equation}
+
+We record bounds for the smaller primes and higher powers. Choose an integer \(m_0\) so large that the average of \(J\) over any translation of the \(p^{m_0}\)-point grid is at most \(\rho=(1+q)/2<1\), for every prime \(p\). Testing at positions \(m_0,2m_0,\ldots\) gives, by the same conditional argument,
+\[
+ \E_X I_p\le 5\rho^{\lfloor d/m_0\rfloor}\ll \exp(-c_*d),
+ \qquad c_*=-\frac{\log\rho}{m_0}>0 .
+\]
+Fix \(0<\epsilon<1/4\) sufficiently small that \(2\epsilon-c_*/(2c\epsilon)<0\).
+Since \(L/u^2\to1/c\), and the number \(N_{\rm small}\) of missing primes below \(Y^\epsilon\) is at most \(Y^\epsilon\), we obtain
+\begin{equation}\label{eq:small}
+ \E_X N_{\rm small}^2\le Y^\epsilon\E_X N_{\rm small}
+ \ll\exp(2\epsilon u-c_* L/(\epsilon u))=o(1).
+\end{equation}
+
+If \(p^k\le Y\) with \(k\ge2\) and \(v_p(R(n))<k\), at most \(k-1\) of the first \(d\) terms in \eqref{eq:legendre} can be positive. For \(p\ge Y^\epsilon\), prescribing the possible nonzero positions gives the period mean bound
+\[
+ (q+C/p)^{d-k+1}\sum_{h=0}^{k-1}\binom dh
+ =\exp(-(c-o(1))d).
+\]
+Here \(k/d=O(1/u)\) uniformly, since \(d\ge kL/u-1\), so the binomial sum is \(\exp(o(d))\). Multiplying by the block averaging constant and summing over \(p\le Y^{1/k}\) gives
+\[
+ \ll \sum_{2\le k\le u/\log 2}\exp\{u/k-(c-o(1))(kL/u-1)\}=o(1).
+\]
+For \(p<Y^\epsilon\), apply the identical argument to the sampled positions spaced by \(m_0\). Their number \(D=\lfloor d/m_0\rfloor\) satisfies \(k/D=O(m_0/u)\); the resulting mean is \(\exp(-(c_*-o(1))d)\). Summing over at most \(Y^\epsilon\) primes and \(O(u)\) values of \(k\) gives \(o(1)\) by our choice of \(\epsilon\). This proves the higher-power assertion of Theorem~\ref{thm:main}. Since the least nondivisor of a positive integer is a prime power (otherwise all of its smaller coprime prime-power factors divide the integer), we have
+\begin{equation}\label{eq:reduce}
+ \PP_X(A_R\le Y)=\PP_X(N_R(n;Y)>0)+o(1).
+\end{equation}
+
+For \(p\) near \(Y\), put \(t=u-\log p\). Uniformly on fixed bounded \(t\)-intervals,
+\begin{align*}
+ \frac{\exp(u-cL/u)}u&=2r^2+o(1),\\
+ \frac{\exp(u-t-cL/(u-t))}{u-t}&=(2r^2+o(1))e^{-2t},\\
+ \frac{L}{u-t}&=\frac Lu+\frac tc+o(1).
+\end{align*}
+Since \(q^d=e^{-cL/(u-t)}b^{\{L/(u-t)\}}\), the prime number theorem on fixed multiplicative intervals gives
+\begin{equation}\label{eq:integral}
+ \sum_{Ye^{-T}\le p\le Y}q^{d(p)}
+ =2r^2\int_0^T e^{-2t}b^{\{\theta_X(r)+t/c\}}\,\dd t+o(1).
+\end{equation}
+For rigor at the jumps of the fractional part, use a fixed fine partition of \([0,T]\), omitting its cells that contain or are within one cell of any moving jump. The number of omitted cells is bounded in terms of \(T,c\), and their mass is bounded by a constant times the mesh, by the prime number theorem on the fixed cells. On the other cells the integrand has uniformly bounded derivative; the same theorem and Riemann sums apply. Sending the mesh to zero proves \eqref{eq:integral} uniformly in the phase and the compact range of \(r\). The omitted unsafe primes in this bounded window have total \(q^d\)-mass \(O_T(\alpha)+o(1)\), since the derivative of \(L/(u-t)\) is bounded above and away from zero; their expected count obeys the same bound by \eqref{eq:crude}.
+
+For \(Y^\epsilon\le p<Ye^{-T}\), partition the logarithmic variable into intervals of length 1 and use \(\pi(e^v)\ll e^v/v\). The derivative of \(v-cL/v\) is at least \(1.9\) for \(v\le u\) when \(X\) is large. It follows, using \eqref{eq:crude}, that their expected count and \(q^d\)-mass are \(O_\epsilon(r^2e^{-1.9T})\). The remaining small primes are negligible by \eqref{eq:small}. Thus \eqref{eq:safemean}, followed by \(\alpha\downarrow0\) and \(T\uparrow\infty\), proves
+\[
+ \E_XN_R(n;Y)=2r^2\int_0^\infty e^{-2t}b^{\{\theta_X(r)+t/c\}}\,\dd t+o(1).
+\]
+On the first period \(0\le t<c\) the factor \(b^{\{\theta+t/c\}}\) is \(b^\theta e^t\) up to \(t=c(1-\theta)\), and \(b^{\theta-1}e^t\) thereafter. Summing a geometric series gives \(2\int_0^\infty e^{-2t}b^{\{\theta+t/c\}}\dd t=H_b(\theta)\). This proves the first moment.
+
+\section{Fourier packet energy}\label{sec:energy}
+We first work on the whole range \(Y^\epsilon\le p\le Y\). Throughout, the ratio and \(\epsilon\) remain fixed. Split \(\log p\) into intervals of width at most \(c\epsilon^2/20\), additionally cutting where \(d(p)\) changes. The number of resulting strips meeting any interval of length 1 is bounded in terms of \(c,\epsilon\). For a strip with endpoints \(P_-,P_+\) and fixed depth \(d\), we have, for large \(X\),
+\begin{equation}\label{eq:strip}
+ (P_+/P_-)^d\le P_-^{1/10},\qquad P_+^d\le2X .
+\end{equation}
+The first inequality follows from \(d\le L/(\epsilon u)\), \(L/u^2\to1/c\) and \(\log P_-\ge\epsilon u\). If we additionally cut strips at the boundaries of the safe condition, strips within it satisfy \(P_+^d/X\le2P_+^{-\alpha}\). Only boundedly many such strips meet the fixed window \([Ye^{-T},Y]\).
+
+For \(0<\eta\) sufficiently small, put \(\epsilon_j=\eta/(j+1)^2\). Smooth upper and lower envelopes \(\phi_j^+,\phi_j^-\) of \(J\) are obtained by widening and narrowing its interval components and convolving with a nonnegative smooth bump supported in an \(\epsilon_j\)-neighborhood of zero on the circle. They take values in \([0,1]\), including at the assigned endpoints, and satisfy \(\phi_j^-\le J\le\phi_j^+\). For either envelope, suppress the sign and write
+\[
+ a_j=\int_0^1\phi_j,\quad a'_j=\int_0^1\phi_j^2,\quad
+ B_{j,m}=\int_0^1\phi_j(t)e(-mt)\,\dd t,\qquad e(t)=e^{2\pi it}.
+\]
+Both \(a_j,a'_j\) equal \(q+O(\epsilon_j)\), and
+\begin{equation}\label{eq:coeff}
+ |B_{j,m}|\ll_D(1+|m|)^{-1}(1+\epsilon_j|m|)^{-D},
+ \quad D\ge1.
+\end{equation}
+Here the factor \((1+|m|)^{-1}\) is the interval-indicator coefficient bound and the remaining factor is smooth bump decay. Let \(A_d=\prod_{j=1}^d a_j\), \(A'_d=\prod_{j=1}^d a'_j\), \(Q_j=\prod_{i<j}a_i\). Then
+\begin{equation}\label{eq:masses}
+ A_d,A'_d=(1+O(\eta))q^d,\qquad Q_j\ll q^{j-1}.
+\end{equation}
+Constants here and below can depend on the fixed ratio.
+
+Put \(w_p(n)=\prod_{j\le d}\phi_j(n/p^j)\). On each strip truncate all Fourier series at \(K=\lfloor P_-^{1/20}\rfloor\) and denote the product by \(W_p\). From \eqref{eq:coeff} and \(d=O_\epsilon(\log P_-)\), for fixed \(\eta\) and any fixed desired \(C_0\) the uniform error is \(O(P_-^{-C_0})\), by choosing a sufficiently large fixed \(D\). Indeed, each individual omitted Fourier tail is bounded by an arbitrarily high inverse power of \(P_-\), and telescoping the product costs at most \(d(1+o(1/d))^d\). We choose \(C_0>10/\epsilon\), so all errors summed over the primes are \(o(1)\). The retained frequencies and coefficients are
+\[
+ f_{p,\mathbf m}=\sum_{j=1}^d m_jp^{-j},\qquad
+ C_{p,\mathbf m}=\prod_{j=1}^d B_{j,m_j},\quad |m_j|\le K .
+\]
+All lie in \((-1/8,1/8)\) for large \(X\). Distinct vectors at a fixed prime give distinct frequencies modulo 1: multiply a putative congruence by \(p^d\) and reduce successively modulo \(p\), using \(2K<p\). Their circular spacing is at least \(p^{-d}\). The unique zero vector has coefficient \(A_d\). The nonconstant coefficient energy at a prime is
+\begin{equation}\label{eq:single}
+ E_p:=\sum_{\mathbf m\ne0}|C_{p,\mathbf m}|^2
+ = A'_d-A_d^2+O(P_-^{-C_0})
+ =(1+O(\eta))q^d+O(q^{2d}+P_-^{-C_0}),
+\end{equation}
+by Parseval and coefficient-tail bounds.
+
+\subsection{Uniform upper bound and truncation of dominant packets}
+We use the additive large sieve in this elementary form: if a finite multiset of frequencies on the circle has at most \(M\) members in any arc of length \(1/X\), the squared \(L^2(\PP_X)\) norm of their exponential sum is at most \(CM\) times the sum of their squared coefficients. This follows by splitting into \(O(M)\) families with spacing \(\ge1/X\) (greedy coloring the proximity graph, of degree \(O(M)\)), applying the usual large sieve (see \cite{montgomery}) on each family, and Cauchy--Schwarz. Repeated frequencies across primes are counted with multiplicity.
+
+For a prime in a fixed strip let \(j\) be the first nonzero digit of a nonconstant vector. If \(j<d\), set \(a=m_j\ne0\) and \(a'=m_{j+1}\), and split into packets by \(j\), dyadic size ranges \(M\le|a|<2M\), \(N\le|a'|<2N\), with a separate packet for \(a'=0\). For fixed \(a,a'\),
+\[
+ f_{p,\mathbf m}=a/p^j+a'/p^{j+1}+O(Kp^{-j-2}).
+\]
+The derivative of \(a/z^j+a'/z^{j+1}\) has magnitude \(\gg j|a|/P_+^{j+1}\) throughout the strip, since \(K/P_-\to0\). If frequencies at different primes \(p,p'\) belong to an interval of length \(1/X\), the mean value theorem gives
+\begin{equation}\label{eq:local}
+ |p-p'|\ll \frac1{j|a|}\left(\frac{P_+^{j+1}}X+
+ \frac{KP_+^{j+1}}{P_-^{j+2}}\right).
+\end{equation}
+The first term is \(O(1)\) by \eqref{eq:strip}, and is \(o(1)\) on a safe strip. The second is \(O(P_-^{1/20+1/10-1})=o(1)\). Thus for fixed \(a,a'\) only \(O(1)\) different primes, and at most three frequencies per prime by same-prime spacing, can occur in one arc of length \(1/X\). The packet has multiplicity \(O(MN)\), or \(O(M)\) when \(a'=0\).
+
+For terminal packets \(j=d\) the frequency is \(a/p^d\). For fixed \(a\) the mean value theorem bounds the number of contributing primes in an arc by
+\(O(1+P_+^{d+1}/(d|a|X))\). Summing over \(M\le |a|<2M\) bounds terminal multiplicity by
+\[
+ O\left(M+\frac{P_+^{d+1}}{dX}\right).
+\]
+
+Let \(\mathcal P\) be any subset of the primes in the strip, with mass \(\mu_{\mathcal P}=\#\mathcal P\,q^d\). For the Fourier coefficients define
+\[
+ U_j(M)=a_j^{-1}\sum_{M\le |h|<2M,\ |h|\le K}|B_{j,h}|^2 .
+\]
+By \eqref{eq:coeff}, \(U_j(M)\ll_D M^{-1}(1+\epsilon_j M)^{-2D}\), so
+\begin{equation}\label{eq:Usum}
+  \sum_{M\ {\rm dyadic}}\sqrt{M U_j(M)}\ll_\eta1+\log(j+2),
+  \qquad \sum_{M\ {\rm dyadic}}\sqrt{U_j(M)}\ll1 .
+\end{equation}
+By \(\sum_h|B_{i,h}|^2=a'_i\le a_i\), the coefficient energy of a nonterminal packet is bounded by
+\[
+ \#\mathcal P\,A_d Q_j U_j(M)U_{j+1}(N)
+\]
+(with the last factor omitted for \(a'=0\)). The multiplicity large sieve bounds its norm by a constant times
+\[
+ \sqrt{\#\mathcal P\,A_d Q_j}\,
+ \sqrt{M U_j(M)}\sqrt{N U_{j+1}(N)} .
+\]
+The analogous norm for terminal packets, summed over \(M\), is bounded by
+\begin{equation}\label{eq:term}
+ \ll_\eta\sqrt{\#\mathcal P\,A_d Q_d}
+ \left(1+\log(d+2)+\sqrt{\frac{P_+^{d+1}}{dX}}\right).
+\end{equation}
+These bounds are all uniform over subsets \(\mathcal P\). In \eqref{eq:term}, \(Q_d\ll q^d\), and
+\[
+ q^d\frac{P_+^{d+1}}{dX}\le 2q^d P_+/d\ll r^2
+\]
+uniformly on the whole range: at \(v=\log P_+\), \(q^d P_+\ll\exp(v-cL/v)\le\exp(u-cL/u)\ll r^2u\) and \(d\ge L/u-1\asymp u\). On safe strips in the fixed window the left-hand side is \(o(1)\), since it is \(\ll q^d P_+^{1-\alpha}/d\) and \(q^d\asymp u/Y\). Also \(Q_d\log^2(d+2)=o(1)\).
+
+Minkowski's inequality, \eqref{eq:masses} and \eqref{eq:Usum} now show, on a whole strip,
+\begin{equation}\label{eq:upper}
+ \left\|\sum_{p\in\mathcal P}(W_p-A_d)\right\|_{2,X}
+ \ll_\eta \sqrt{\mu_{\mathcal P}},
+\end{equation}
+because \(\sum_{j\ge1}q^{(j-1)/2}(1+\log(j+2))^2<\infty\); the compact range of \(r\) is fixed. On a safe strip we obtain in addition the following approximation: after discarding all terminal packets and nonterminal packets with \(j>R_0\) or \(\max(|a|,|a'|)>B_0\), the norm of the discarded sum is arbitrarily small times \(\sqrt{\mu_{\mathcal P}}\), for large \(X\), first choosing \(R_0\) large, then \(B_0\) large with \(\eta,R_0\) fixed. This follows from the summable \(j\)-tail, rapid coefficient decay for each fixed \(j\), and the vanishing terminal bound. The discarded sum of coefficient squares is also arbitrarily small times \(\mu_{\mathcal P}\), by the same packet energy bounds without the multiplicity factors.
+
+\subsection{Excluding cross-prime near coincidences}
+Fix \(R_0,B_0\) and a positive constant \(D_0\). We now restrict to the safe window, so \(p\asymp_T Y\), and to the retained leading coordinates of the preceding paragraph. Suppose two modes at distinct primes \(p,p'\) satisfy
+\[
+ |f_{p,\mathbf m}-f_{p',\mathbf m'}|\le D_0/X.
+\]
+(The ordinary difference equals the circular distance here.) Write the leading two coordinates as \((a,h)\) and \((\widetilde a,\widetilde h)\); their first nonzero indices are bounded by \(R_0\). The leading terms, of size comparable to \(Y^{-j}\), dominate their tails; hence the indices agree, say \(j\), and \(a,\widetilde a\) have the same sign. Solving first for the leading ratio gives \(p'=\lambda p+O(1)\), where \(\lambda=(\widetilde a/a)^{1/j}>0\). Expanding the two leading terms to the next order then gives
+\begin{equation}\label{eq:affine}
+ p'=\lambda p+\delta+O(K_{\max}/Y+D_0Y^{R_0+1}/X),\qquad
+ \delta=\frac{\lambda}{aj}\bigl(\widetilde h\lambda^{-j-1}-h\bigr).
+\end{equation}
+Here \(K_{\max}\le Y^{1/20}\); the error tends to zero uniformly for the finite collection of leading integers. For clarity, in the expansion \(p'=\lambda p+z\) with \(z=O(1)\), the coefficient of \(p^{-j-1}\) on the primed side is \(\widetilde h\lambda^{-j-1}-ajz/\lambda\); the remaining terms are \(O(K_{\max}Y^{-j-2})\).
+
+If \(\lambda\) is irrational, uniform distribution of \(\lambda p\) modulo 1 over primes (Vinogradov's theorem; see \cite[Corollary 2.2]{vaughan}) implies that \(o(Y/\log Y)\) primes can satisfy \(\|\lambda p+\delta\|=o(1)\). Indeed, first impose any fixed tolerance \(\zeta>0\), use equidistribution, and then send \(\zeta\downarrow0\). No estimate for a moving interval is needed. In the present application all irrational \(\lambda\) are algebraic; the fixed-interval consequence also follows directly from the error bound in \cite[Corollary 2.2]{vaughan}: use Dirichlet approximation with denominator at most \(Y^{1/2}\), and the elementary algebraic irrationality lower bound forces that denominator to grow as a positive power of \(Y\).
+
+If \(\lambda\) is rational, so is \(\delta\), and the bounded denominator of \(p'-\lambda p-\delta\) forces exact equality for all large \(X\). For \(\delta=0\), the relation between distinct large primes is impossible: the reduced numerator and denominator of \(\lambda\) would divide the corresponding primes (or both are 1, giving the same prime). Otherwise, after solving fixed congruences, the solutions can be parametrized by two integer affine forms in one integer variable, with positive fixed slopes and nonzero determinant. The classical Selberg upper bound sieve gives \(O(Y/(\log Y)^2)\) simultaneous prime values of such fixed forms in the relevant interval of length \(O(Y)\); see \cite[(1.8)]{greentao}. A local obstruction allows at most finitely many exceptions where one form equals the obstructing prime. Thus this case, too, contributes only \(o(Y/\log Y)\) primes.
+
+There are finitely many choices of \(j,a,h,\widetilde a,\widetilde h\). Removing all primes participating in any such coincidence (both sides, by the same argument with their roles exchanged) therefore removes \(o(Y/\log Y)\) primes. Since \(q^{d(p)}\asymp u/Y\) on the fixed window, their mass is \(o(1)\). The norm of their retained sum is \(o(1)\) by \eqref{eq:upper} applied to these subsets, and their discarded coefficient energy is \(o(1)\). The retained frequencies at remaining primes now have spacing greater than \(D_0/X\) modulo 1. Same-prime spacing also exceeds this for large \(X\), by safety.
+
+\subsection{Asymptotic diagonal energy on safe subsets}
+For any finite family of retained, remaining frequencies with spacing \(D_0/X\), smooth upper and lower approximations \(\psi_+,\psi_-\) to the indicator of \([1,2)\) can be chosen nonnegative, compactly supported and smooth, with integrals \(1+O(\zeta)\) for any fixed \(\zeta>0\). The majorant can equal 1 throughout the closed interval; the minorant is supported in the open interval. By Poisson summation,
+\[
+ \frac1X\sum_{n\in\Z}\psi(n/X)e(n(f-g))
+ =\sum_{k\in\Z}\widehat\psi(X(k-f+g)).
+\]
+The diagonal entry is \(\int\psi+O_{D}(X^{-D})\). Off-diagonal entries are bounded by \(C_{\psi,D}(1+X\|f-g\|)^{-D}+O_{\psi,D}(X^{-D})\). The sum of their absolute values in each row is \(O_{\psi,D}(D_0^{-D})+o(1)\) for \(D>1\): ordered neighbors on either arc are spaced by \(D_0/X\), and the family contains at most \(O(X/D_0+1)\) frequencies, controlling the alias error. The quadratic form differs from the diagonal term by at most the row-sum bound times the coefficient energy, by \(2|z_1z_2|\le |z_1|^2+|z_2|^2\). The sharp block norm is squeezed between the two smooth sums.
+
+For any subset \(\mathcal P\) of the safe primes, the mass \(\mu_{\mathcal P}=\sum_{p\in\mathcal P}q^{d(p)}\) is bounded. With \(\eta,T,\alpha\) fixed, choose \(R_0,B_0\) to make the tails of both the norm and coefficient energy small; choose \(\zeta\) small, then \(D_0\) large for its fixed envelopes; finally let \(X\to\infty\). Removed-prime contributions vanish for each of these fixed choices. Using the triangle inequality in the Hilbert norm and bounded energies, and making each preliminary error arbitrarily small, yields the uniform identity
+\begin{equation}\label{eq:energy}
+ \left\|\sum_{p\in\mathcal P}(W_p-A_{d(p)})\right\|_{2,X}^2
+ =\sum_{p\in\mathcal P}E_p+o_\eta(1).
+\end{equation}
+All bounds used a fixed window, fixed safety parameter and a compact range of \(r\), and hold uniformly over its arbitrary prime subsets. This is the crucial asymptotic identity rather than a constant-factor upper bound.
+
+\section{Second moments and removal of safety cutoffs}
+For a safe prime \(p\), \(w_p\) is periodic on the integers with period \(p^d\). The period mean is \(A_d+O(P_-^{-C_0})\) by frequency injectivity for \(W_p\) and uniform truncation. As \(w_p\) is nonnegative and \(p^d/X=o(1)\), block averaging gives
+\[
+ \E_X w_p=A_d(1+o(1))+O(P_-^{-C_0})
+\]
+uniformly. Thus the mean of \(\sum_{p\in\mathcal P} w_p\) differs from \(\sum_{p\in\mathcal P}A_{d(p)}\) by \(o(1)\) on any safe subset, and \eqref{eq:single}, \eqref{eq:energy} imply that its variance is \((1+O(\eta))\mu_{\mathcal P}+o_\eta(1)\). Here \(\sum_{p\in\mathcal P}q^{2d(p)}=o(1)\). Apply this separately to the upper and lower envelopes. On safe primes, all tests after \(d\) equal 1, hence pointwise the exact count \(N_{\mathcal P}=\sum_{p\in\mathcal P} I_p\) is squeezed between the two nonnegative smoothed sums. Their second moments are
+\[
+ \mu_{\mathcal P}+\mu_{\mathcal P}^2+
+ O(\eta(\mu_{\mathcal P}+\mu_{\mathcal P}^2))+o_\eta(1).
+\]
+Sending \(\eta\downarrow0\) after \(X\to\infty\), and using \eqref{eq:safemean}, proves
+\begin{equation}\label{eq:safesecond}
+ \E_X N_{\mathcal P}^2=\mu_{\mathcal P}+\mu_{\mathcal P}^2+o(1)
+\end{equation}
+uniformly over safe subsets.
+
+It is important to upgrade this to the full count in \(L^2\), rather than just in expectation. On the range \([Y^\epsilon,Y]\), use the general strip decomposition \eqref{eq:strip} without the safety assumption, with any fixed small \(\eta>0\). The smooth majorants over the first \(d\) tests still dominate \(I_p\) pointwise, regardless of higher tests. From \eqref{eq:upper}, their constant terms, and truncation, for any subset in one strip,
+\begin{equation}\label{eq:normstrip}
+ \|N_{\mathcal P}\|_{2,X}\ll \sqrt{\mu_{\mathcal P}}+\mu_{\mathcal P}
+       +\#\mathcal P\,O(P_-^{-C_0}).
+\end{equation}
+For a strip whose upper endpoint has log \(v=u-t\), the prime number theorem upper bound gives
+\[
+ \mu_{\mathcal P}\le C\frac{\exp(v-cL/v)}{v}
+ \ll_\epsilon r^2 e^{-1.9t}.
+\]
+Since there are boundedly many strips per unit logarithmic range, summing \eqref{eq:normstrip} over the strips below \(Ye^{-T}\) (split at this endpoint if necessary) gives
+\[
+ \|N_{[Y^\epsilon,Ye^{-T})}\|_{2,X}\ll_\epsilon(r+r^2)e^{-.95T}+o(1).
+\]
+The smaller primes have negligible norm by \eqref{eq:small}. For unsafe boundary primes within the fixed window \([Ye^{-T},Y]\), the total mass is \(O_T(\alpha)+o(1)\) by the first-moment estimate for the omitted neighborhoods of depth jumps. There are boundedly many strips in this window. Applying \eqref{eq:normstrip} and summing gives a norm \(O_T(\sqrt\alpha+\alpha)+o(1)\). The full count and safe count have uniformly bounded norms by the same estimates. Thus by Cauchy--Schwarz the difference of their second moments is bounded by their norm difference times the sum of their norms. Taking \(X\to\infty\), then \(\alpha\downarrow0\) for fixed \(T\), and finally \(T\uparrow\infty\), proves the second factorial moment of Theorem~\ref{thm:main} from \eqref{eq:safesecond} and the exact first moment. The same cutoff estimates apply to arbitrary subsets of primes; hence the first and second moment identities hold uniformly for arbitrary subsets of \(p\le Y\) with mass equal to the sum of \(q^{d(p)}\) over that subset in \([Y^\epsilon,Y]\), up to additive \(o(1)\). Polarizing the identity for the second moments of two disjoint windows and their union proves the mixed-moment claim, using \eqref{eq:integral} and the first-moment estimates at their endpoints. This completes Theorem~\ref{thm:main}.
+
+\section{Distributional consequences and arbitrary block scalars}
+For an integer-valued nonnegative count \(N\), the first two Bonferroni inequalities give
+\[
+ \E N-\tfrac12\E[N(N-1)]\le\PP(N>0)\le\E N.
+\]
+Combined with Theorem~\ref{thm:main} and \eqref{eq:reduce}, this gives the claimed bounds of Theorem~\ref{thm:law}. In particular
+\[
+ \limsup_X\PP_X(A_R\le rF_X)\le r^2\max H_b.
+\]
+For a fixed large \(R\), \(\E_XN_R(n;RF_X)=R^2 H_b(\theta_X(R))+o(1)\) and its variance equals its mean up to \(o(1)\). If \(A_R>RF_X\), there is no missing prime at most \(RF_X\), so Chebyshev's inequality gives
+\[
+ \limsup_X\PP_X(A_R>RF_X)\le\frac1{R^2\min H_b}.
+\]
+Hence the distributions on the canonical scale are asymptotically tight inside \((0,\infty)\).
+
+Set \(u_0=\log F_X=s+\tfrac12\log(2s)\). On \(X=2^j\), the function \(L/(u_0+\log r)\), \(L=(j+1)\log2\), is eventually increasing and unbounded with successive increments tending to zero. This follows by differentiating the expression, whose leading term is \(\sqrt{L/c}\) and whose derivative is asymptotic to \(1/(2\sqrt{cL})\). Every phase is consequently a subsequential limit. For \(H_{\min}=\min H_b\), \(H_{\max}=\max H_b\), the limiting probability bounds on the minimum and maximum phases are separated whenever
+\[
+ 0<r^2<2(H_{\max}-H_{\min})/H_{\max}^2.
+\]
+In particular \(b=2\) gives Corollary~\ref{cor:731}'s explicit inequality.
+
+We now prove the stronger statement allowing arbitrary block scalars. Suppose, to the contrary, that \(A_R/G_j\) converges weakly to a probability measure on \((0,\infty)\) as \(j\to\infty\), with CDF \(D(r)\). The canonical tightness and lower bound away from zero imply that \(h_j=G_j/F_{2^j}\) is bounded above and away from zero eventually: if \(h_j\to\infty\) along a subsequence the normalized variables converge to zero in probability, while if \(h_j\to0\) they escape to infinity in probability. Neither is compatible with the supposed probability limit on \((0,\infty)\).
+
+Choose two distinct limits \(\theta_1,\theta_2\) modulo 1 of the base phase \(\{L/u_0\}\) along dyadic subsequences. Passing to further subsequences we may suppose \(h_j\to h_i>0\) on subsequence \(i\). The cutoff for the proposed normalized variable is \(r h_j F_X\), and
+\[
+ \frac{L}{u_0+\log(rh_j)}-\frac{L}{u_0}\longrightarrow
+ -\frac{\log(rh_i)}{c}.
+\]
+The compact-range uniformity of the first and second moments and continuity of \(H_b\) on the phase circle therefore give at every continuity point of the CDF \(D\),
+\[
+ r^2 K_i(r)-\tfrac12 r^4 K_i(r)^2\le D(r)\le r^2 K_i(r),
+ \qquad K_i(r)=h_i^2 H_b\left(\theta_i-\frac{\log(rh_i)}c\right).
+\]
+In particular \(|K_1(r)-K_2(r)|\le C r^2\) for all sufficiently small continuity points. Both \(K_i\) are continuous and exactly periodic in \(\log r\) with period \(c\). The discontinuities of \(D\) form a countable set, so there is a dense set of \(r_0>0\) such that all \(r_0e^{-kc}\), \(k\ge1\), are continuity points. Applying the preceding estimate to those points and sending \(k\to\infty\) gives \(K_1(r_0)=K_2(r_0)\). By continuity these functions agree everywhere. Integrate with respect to \(\dd r/r\) over a multiplicative period. Since the positive mean of \(H_b\) is invariant under shifts, this gives \(h_1^2=h_2^2\), and hence \(h_1=h_2\). Equality of the two translates now implies \(\theta_1=\theta_2\) modulo 1, because \(H_b\) has a unique maximum on the circle. This contradiction proves the block normalization statement.
+
+If the empirical distributions of \(A_R(n)/f(n)\) on \(1\le n\le M\) converged, subtracting the counts at \(M=2^{j+1}-1\) and \(M=2^j-1\) would yield the same convergence on dyadic blocks. Dyadic regularity ensures \(f(n)/f(2^j)=1+o(1)\) uniformly on the block, so the same weak limit would hold with \(G_j=f(2^j)\). This is impossible. The particular smooth normalization in Corollary~\ref{cor:731} is dyadically regular and differs from \(F_X\) uniformly by a factor \(1+o(1)\) on each block. This completes Theorem~\ref{thm:law} and the corollary.
+
+\section*{Scope and disclosure}
+The no-limit result concerns a proper probability measure on the strictly positive finite real line. It does not exclude convergence to zero or escape to infinity under grossly changed scales, or a nonlinear phase-dependent transformation. It also does not exclude pointwise arbitrary deterministic functions of \(n\) without the stated regularity; that would be false (take \(f(n)=A_R(n)\)). Higher factorial moments and phase-conditioned distributions remain open in this work. The earliest question and Li's existing nonconcentration and dyadic-regularity result are credited above; no claim of absolute publication priority or independent resolution of an unspecified meaning of reasonable is made.
+
+The manuscript, proof ideas and detailed derivations were developed with substantial generative-AI assistance. AI was also used for adversarial proof checking, literature comparison, and manuscript preparation. These checks are internal and do not constitute external peer review or formal verification. The author is responsible for evaluating the argument and its citations before submission.
+
+\enlargethispage{3\baselineskip}
+\begin{thebibliography}{99}
+\bibitem{egrs} P. Erd\H{o}s, R. L. Graham, I. Z. Ruzsa, and E. G. Straus, \emph{On the prime factors of \(\binom{2n}{n}\)}, Math. Comp. \textbf{29} (1975), 83--92. \href{https://doi.org/10.1090/S0025-5718-1975-0369288-3}{DOI: 10.1090/S0025-5718-1975-0369288-3}.
+\bibitem{ep} T. F. Bloom, \emph{Erd\H{o}s Problems}, Problem 731, \url{https://www.erdosproblems.com/731}.
+\bibitem{greentao} B. Green and T. Tao, \emph{Restriction theory of the Selberg sieve, with applications}, J. Th\'eor. Nombres Bordeaux \textbf{18} (2006), 147--182. \href{https://doi.org/10.5802/jtnb.538}{DOI: 10.5802/jtnb.538}.
+\bibitem{landau} E. Landau, \emph{Sur les conditions de divisibilit\'e d'un produit de factorielles par un autre}, Nouv. Ann. Math., 3e s\'er. \textbf{19} (1900), 344--362. \href{https://www.numdam.org/item/NAM_1900_3_19__344_1/}{Numdam record}.
+\bibitem{li} E. Li, \emph{A resolution of Erd\H{o}s problem 731 under dyadic regularity}, arXiv:2606.29062v2 (26 July 2026), \url{https://arxiv.org/abs/2606.29062v2}.
+\bibitem{montgomery} H. L. Montgomery, \emph{Topics in Multiplicative Number Theory}, Lecture Notes in Mathematics, vol. 227, Springer, Berlin, 1971.
+\bibitem{pomerance} C. Pomerance, \emph{Remarks on the middle binomial coefficient}, Integers \textbf{26} (2026), A47. \href{https://doi.org/10.5281/zenodo.19403814}{DOI: 10.5281/zenodo.19403814}.
+\bibitem{vaughan} R. C. Vaughan, \emph{On the distribution of \(\alpha p\) modulo 1}, Mathematika \textbf{24} (1977), 135--141. \href{https://doi.org/10.1112/S0025579300009025}{DOI: 10.1112/S0025579300009025}.
+\end{thebibliography}
+\sloppy
+\end{document}
