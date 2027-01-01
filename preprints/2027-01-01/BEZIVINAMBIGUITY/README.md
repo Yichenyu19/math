@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [BEZIVINAMBIGUITY.pdf](BEZIVINAMBIGUITY.pdf) · [BEZIVINAMBIGUITY.tex](BEZIVINAMBIGUITY.tex)
 
-**Zenodo DOI pending verification.** This is the public GitHub preprint.
+[Zenodo DOI 10.5281/zenodo.25859126](https://doi.org/10.5281/zenodo.25859126)
 
 A characterization of finite ambiguity of weighted rational series in terms of bounded sums from a finitely generated multiplicative group, without invertibility of transition matrices and in arbitrary characteristic. Also stated positive-characteristic growth and decision results with their exact hypotheses. Earlier invertible and polynomial ambiguity results are credited. Research preprint; internally reviewed, not externally peer reviewed or Lean verified.
 

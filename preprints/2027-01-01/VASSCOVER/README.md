@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [VASSCOVER.pdf](VASSCOVER.pdf) · [VASSCOVER.tex](VASSCOVER.tex)
 
-**Zenodo DOI pending verification.** This is the public GitHub preprint.
+[Zenodo DOI 10.5281/zenodo.25859134](https://doi.org/10.5281/zenodo.25859134)
 
 An arbitrary ordinary additive VASS has a finite regular overapproximation of its coverability language preserving matrix-image Zariski closure for fixed matrix size over any field, including singular weights. Effective rational or algebraic matrix closure and the stated compact-group consequences follow. This addresses the coverability branch, not general exact reachability. Research preprint, internally reviewed, not externally peer reviewed or Lean verified.
 

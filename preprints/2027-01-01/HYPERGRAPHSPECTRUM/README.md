@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [HYPERGRAPHSPECTRUM.pdf](HYPERGRAPHSPECTRUM.pdf) · [HYPERGRAPHSPECTRUM.tex](HYPERGRAPHSPECTRUM.tex)
 
-**Zenodo DOI pending verification.** This is the public GitHub preprint.
+[Zenodo DOI 10.5281/zenodo.25859144](https://doi.org/10.5281/zenodo.25859144)
 
 For the specified hypergraph tensor resources, the upward closure of the ordinary joint spectral profile equals the upward closure of the cut polytope, with every strictly positive-weight minimum-cut face realized by an ordinary spectral point. A heterogeneous direct-sum subrank formula follows. The proof explicitly uses Grenfell's and Zhou's identified preprints and credits Le Blanc's equal-base three-party predecessor. It does not claim the full ordinary joint spectrum is convex. Research preprint, internally reviewed, not externally peer reviewed or Lean verified.
 

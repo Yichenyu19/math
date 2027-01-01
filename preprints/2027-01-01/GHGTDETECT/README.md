@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [GHGTDETECT.pdf](GHGTDETECT.pdf) · [GHGTDETECT.tex](GHGTDETECT.tex)
 
-**Zenodo DOI pending verification.** This is the public GitHub preprint.
+[Zenodo DOI 10.5281/zenodo.25859124](https://doi.org/10.5281/zenodo.25859124)
 
 Finite-power detection of generalized Hodge and generalized Tate on all powers of a fixed arbitrary smooth projective variety, including a computable complex-side bound and explicit finite-field exponent and effective-weight cutoff. These are reductions, not proofs of either conjecture. The classical Tannakian and Frobenius lattice predecessors are credited. Research preprint; internally reviewed, not externally peer reviewed or Lean verified.
 
