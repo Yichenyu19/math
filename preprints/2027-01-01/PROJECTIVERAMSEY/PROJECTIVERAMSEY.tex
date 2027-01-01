@@ -1,0 +1,134 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\addtolength{\textheight}{0.25in}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PG}{\operatorname{PG}}
+\newcommand{\col}{\chi_q}
+\title[Sublinear colorings of projective spaces]{Sublinear colorings of finite projective spaces over every finite field}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{05D10,51E20}
+\begin{document}
+\begin{abstract}
+For every fixed prime power \(q\), the points of \(\PG(n-1,q)\) can be colored with at most \((2+o(1))n/\sqrt{\log_q n}\) colors without a monochromatic projective line. We extend the recursive binary routing construction of Korsky (December 2026) to arbitrary finite fields. The extension uses homogeneous coloring rules, normalized vector labels for affine-plane directions, and the geometry of all \(q+1\) points of a projective line. In particular the chromatic number is sublinear for every fixed odd \(q\), resolving the linear-versus-sublinear question of Bishnoi, Cames van Batenburg and Ravi. We also obtain superlinear lower bounds for all fixed-field multicolor vector-space Ramsey numbers forbidding a monochromatic subspace of dimension at least two.
+\end{abstract}
+\maketitle
+\section{Introduction}
+For a prime power \(q\) and integers \(t\ge2\), let \(\chi_q(t;n)\) be the minimum number of colors on the one-dimensional subspaces of \(\F_q^n\) avoiding a monochromatic \(t\)-dimensional vector subspace (the corresponding projective dimension is \(t-1\)). We write \(\chi_q(n)=\chi_q(2;n)\). The vector-space Ramsey number \(R_q(t;k)\) is the least vector-space dimension in which every \(k\)-coloring of the points has such a monochromatic subspace.
+
+Bishnoi, Cames van Batenburg and Ravi \cite{BCR} proved improved linear upper bounds and raised the question of linear growth for fixed nonbinary \(q\) (Problem~2), and for fixed \(t\ge3\) (Problem~3). Small-dimensional constructions and improved linear constants have subsequently been given by Tomar \cite{Tomar}. In characteristic two, Korsky \cite[Theorem~1.2]{Korsky} established
+\(\chi_2(n)\le(2+o(1))n/\sqrt{\log_2 n}\) as part of his work on Schur numbers. We generalize his routing construction and do not claim the binary result as new.
+\begin{theorem}\label{main}
+Fix a prime power \(q\) and an integer \(t\ge2\). As \(n\to\infty\),
+\[
+ \chi_q(t;n)\le\chi_q(n)\le(2+o(1))\frac{n}{\sqrt{\log_q n}} .
+\]
+In particular, as \(k\to\infty\),
+\[
+ R_q(t;k)>\left(\frac12-o(1)\right)k\sqrt{\log_q k}.
+\]
+\end{theorem}
+A line-free coloring avoids every larger monochromatic projective subspace, so it suffices to treat lines. This result excludes a linear asymptotic order for the parameters of Problems 2 and 3 in \cite{BCR}; it does not establish their exact asymptotic growth.
+
+Sublinearity for even \(q=2^e\) already follows qualitatively from the binary theorem: choose representatives of projective points with first nonzero coordinate \(1\), and color these representatives as vectors over \(\F_2\) of dimension \(en\). On every projective line, there exist independent representatives \(A,B\) whose first nonzero positions are distinct; then \(A,B,A+B\) are normalized and form a binary line. This reduction is unavailable in odd characteristic. The argument below proves the displayed base-\(q\) estimate uniformly in fixed \(q\); its principal new case is odd \(q\).
+
+\section{A routing lemma over arbitrary finite fields}
+Set \(F=\F_q\). A coloring \(f:F^m\setminus\{0\}\to[k]\) is homogeneous if \(f(cv)=f(v)\) for every nonzero \(c\in F\). A linear witness to a color \(a\) is a linear map \(\pi_a:F^m\to F^r\) with \(\pi_a(v)\ne0\) whenever \(f(v)=a\).
+\begin{lemma}\label{routing}
+Suppose a homogeneous line-free coloring of \(F^m\setminus0\) has \(k\) available colors, of which \(g\) have linear witnesses to \(F^r\), where \(1\le g\le k\) and \(r\ge1\). For any integer \(s\ge0\), put \(L=q^{r+s}\) and \(M=L^2\). There is a homogeneous line-free coloring with parameters
+\[
+ m'=M(2m+g),\quad
+ k'=2Mk+q^{-s}Mg,\quad
+ g'=2Mg,\quad
+ r'=r+1,
+\]
+in the same sense. Available colors need not all be used.
+\end{lemma}
+\begin{proof}
+Number the witnessed colors \(1,\ldots,g\); for \(a>g\) put \(\pi_a=0\). Use the points \(P=\F_L^2\) of an affine plane, with a fixed total order. For each nonzero \(w\in F^r\) assign a distinct finite slope \(d_w\in\F_L\). This is possible since \(q^r-1<L\). Let \(\ell(p,w)\) be the line of slope \(d_w\) through \(p\). A pair of distinct points \(p,q_0\) on such a line determines \(w\) uniquely; this follows from injective slope assignment and uniqueness of the geometric line. The number of lines in all used directions is \((q^r-1)L\le q^{-s}M\).
+
+A vector in the new space has components \(u,x,y\), with \(u=(u_p)_{p\in P}\) and \(x=(x_p)_{p\in P}\) each having \(F^m\) blocks, and \(y=(y_{p,a})_{p\in P,\,a\le g}\) scalar coordinates in \(F\). Extend by \(y_{p,a}=0\) for \(a>g\). Order indices \(i=(p,a)\) lexicographically by point and then color. Use disjoint color palettes \(U_i,X_i\) for \(p\in P\), \(a\in[k]\), and \(E_{\ell,a}\) for the used lines and \(a\le g\); the number of available colors is at most \(k'\).
+
+\smallskip\noindent\emph{Coloring rule.}
+\begin{itemize}
+\item If \(u=x=0\), give the vector color \(U_i\) for the last nonzero \(y_i\).
+\item If \(u=0\) and \(x\ne0\), let \(p\) be the first nonzero \(x\)-block and use \(X_{(p,f(x_p))}\). This is a regular use of an \(X\)-color.
+\item If \(u\ne0\), let \(p\) be the first nonzero \(u\)-block, \(a=f(u_p)\), \(i=(p,a)\). If there is any \(j=(q_0,b)\le i\) with
+\begin{equation}\label{early}
+ \pi_b(x_{q_0})=0,\qquad y_j\ne0,
+\end{equation}
+give the vector the color \(X_j\) for the earliest such index. Call this an early use.
+\item Otherwise, if \(\pi_a(x_p)=0\), use \(U_i\). In this case \(y_i=0\).
+\item In the remaining case \(\pi_a(x_p)\ne0\). Let \(h(u_p)\) be the first nonzero coordinate of the vector \(u_p\) within its block. Set
+\[
+ w=\frac{\pi_a(x_p)}{h(u_p)},\quad \ell=\ell(p,w).
+\]
+Let \(q_0\) be the last point on \(\ell\) with \(x_{q_0}\ne0\); then \(q_0\ge p\). If \(q_0=p\), use \(E_{\ell,a}\). If \(q_0>p\), put \(j=(q_0,f(x_{q_0}))\). Use \(U_i\) when \(y_i=y_j\), and otherwise use \(X_j\). The latter is also a regular use of an \(X\)-color.
+\end{itemize}
+These rules are homogeneous. In particular division by \(h(u_p)\) makes the direction label \(w\) itself invariant under simultaneous scalar multiplication; using only a projective class of \(w\) would not suffice later.
+
+The claimed number of new linear witnesses follows immediately. For \(i=(p,a)\), \(a\le g\), the maps for \(U_i\) and \(X_i\) are respectively \((u,x,y)\mapsto(\pi_a(u_p),y_i)\) and \((u,x,y)\mapsto(\pi_a(x_p),y_i)\). A pure \(y\) use and an early use guarantee the last coordinate is nonzero. The remaining uses guarantee nonzero first component by the old witness, because the corresponding block has old color \(a\). These are \(2Mg\) specified witnessed colors; reindex these first and pad with unused colors as needed.
+
+\smallskip\noindent\emph{Checking all projective lines.}
+Let \(T\) be a two-dimensional subspace. For any independent \(A,B\in T\) its points are represented by \(B\) and \(A+\lambda B\), \(\lambda\in F\). We use two elementary observations. A linear map nonzero on every nonzero vector of \(T\) is injective on \(T\), and its projective images form a line. A scalar affine function of \(\lambda\in F\) never taking zero has zero linear coefficient. We may echelonize a basis so the first nonzero coordinate of \(B\) is later than that of \(A\), in the order \(u\) first, then \(x\), then \(y\).
+
+\medskip\noindent Case 1: the whole line has color \(U_i\), where \(i=(p,a)\).
+If all its points have \(u\ne0\), their first \(u\)-block is \(p\) and has old color \(a\); projection to this block yields an old monochromatic line. If every point has \(u=0\), then the \(U\)-rules require \(x=0\) and \(y_i\ne0\) on the whole line, impossible for a scalar linear functional. In the remaining case the linear projection to the \(u\) array has rank one. Its unique projective kernel point is represented by \(B\); it has \(x(B)=0\) and \(y_i(B)\ne0\), with all later \(y_j(B)=0\). Every other point has representative \(A+\lambda B\), with the same \(u,x\) arrays. Thus its use of \(U_i\) requires one fixed type of equality: either \(y_i=0\) when the relevant \(\pi_a(x_p)\) is zero, or \(y_i=y_j\) for the fixed later \(j\) determined by the unchanged arrays. Since \(y_i(A+\lambda B)\) has nonzero slope in \(\lambda\) and later \(y_j\)'s are constant, neither equality holds for all \(\lambda\). This is a contradiction.
+
+\medskip\noindent Case 2: color \(E_{\ell,a}\).
+All points have \(u\ne0\). Choose an echelon basis \(A,B\), and denote their first nonzero \(u\)-blocks by \(p,p'\) with \(p'\ge p\). Every \(A+\lambda B\) has first block \(p\). If \(p'=p\), projection to that block is injective since the two pivots inside it are distinct. All images have old color \(a\), impossible. If \(p'>p\), every affine representative has its last nonzero \(x\)-block on \(\ell\) at \(p\). The representative \(B\), using the same \(E\)-color, must have \(p'\in\ell\) and \(x_{p'}(B)\ne0\). But \(x_{p'}(A+\lambda B)=0\) for every \(\lambda\), a contradiction using \(\lambda=0,1\).
+
+\medskip\noindent Case 3: color \(X_j\), where \(j=(q_0,b)\).
+Each regular point has \(x_{q_0}\ne0\) with old color \(b\). Not all points can be regular, by projecting to the \(x_{q_0}\) block. An early point has \(b\le g\), since \(y_j\ne0\), and its first \(u\)-index is at least \(j\). Thus all early points belong to the subspace \(K\) where the \(u\)-blocks strictly before \(q_0\) vanish. A late regular point has nonzero \(u\) with first \(u\)-block strictly before \(q_0\); the remaining regular points have \(u=0\).
+
+Suppose \(T\) is not contained in \(K\). There is exactly one projective point \(B\) in \(T\cap K\), and it is early. All affine representatives \(A+\lambda B\) lie outside \(K\), and hence have late regular color \(X_j\). Their first \(u\)-block \(p<q_0\) and the vector \(u_p\), old color \(a\) and pivot \(h(u_p)\) are constant, since all blocks before \(q_0\) vanish in \(B\). Write \(i=(p,a)\). All lines used by the late rule must contain the two distinct points \(p,q_0\). Unique slope decoding therefore implies that all normalized values
+\(\pi_a(x_p(A+\lambda B))/h(u_p)\) coincide. Hence \(\pi_a(x_p(B))=0\). Further, the late rule requires \(y_i(A+\lambda B)-y_j(A+\lambda B)\ne0\) for every \(\lambda\). Its linear coefficient is zero, so \(y_i(B)=y_j(B)\ne0\). But \(i<j\), and \(j\) was an admissible early index for \(B\), hence so is \(i\) by \eqref{early}. The choice of the earliest index is contradicted. This is the step where arbitrary-field affine-line geometry replaces the binary sum cancellation.
+
+Suppose instead \(T\subset K\). No late regular point is possible, and the regular points are exactly those with \(u=0\). Not all points are early, since that would require \(y_j\ne0\) everywhere. There are both types, so the projection to \(u\) has rank one and its one projective kernel point is regular. The remaining \(q\ge2\) points are early, satisfying \(\pi_b(x_{q_0})=0\). Two distinct early points span \(T\), so this linear map vanishes also at the regular point, contradicting its old color \(b\) and the witness for \(b\).
+
+These cases exhaust the palettes, proving the lemma.
+\end{proof}
+
+\section{Iteration and the Ramsey consequence}
+Start with \(m=k=g=r=1\), the unique projective point in \(F^1\), and identity witness. For an integer \(R\ge2\) fix \(s=\lceil 2\log_q R\rceil\) and run Lemma~\ref{routing} \(R\) times using the same \(s\). The ratio recurrences are
+\[
+ \frac{m'}{g'}=\frac{m}{g}+\frac12,\qquad
+ \frac{k'}{g'}=\frac{k}{g}+\frac{q^{-s}}2 .
+\]
+Write \(m_R,k_R,g_R\) for the outputs, so
+\[
+ m_R/g_R=1+R/2,\quad
+ k_R/g_R=1+R/(2q^s)\le1+1/(2R).
+ \]
+\[
+ g_R=2^Rq^{R(R+1)+2sR}.
+\]
+In particular \(m_R/k_R\ge R/2\) and
+\[
+ \log_q m_R=R^2+4R\log_q R+O_q(R+\log R).
+\]
+For large \(n\) take \(R\) maximal with \(Rm_R\le n\); note that each \(m_R\) uses its own \(s\). The explicit formula shows \(Rm_R\) strictly increases, and maximality gives
+\(R^2\le\log_q n<R^2+O_q(R\log R)\), hence \(R\sim\sqrt{\log_q n}\).
+
+Divide \(F^n\) into successive blocks of length \(m_R\) (zero-pad the last), and color a vector by its first nonzero block position and its color in the constructed coloring. Homogeneity is preserved. A monochromatic projective line would project injectively into that block, which would then contain an old monochromatic line. This gives
+\[
+ \chi_q(n)\le\lceil n/m_R\rceil k_R
+ \le (1+1/R)n\,k_R/m_R
+ \le (2+o(1))n/\sqrt{\log_q n}.
+\]
+Finally, for a fixed \(\varepsilon>0\) less than \(1/2\), take \(n=\lfloor(1/2-\varepsilon)k\sqrt{\log_q k}\rfloor\). Since \(\log_q n\sim\log_q k\), the constructed coloring uses fewer than \(k\) colors for all sufficiently large \(k\), avoiding even lines and hence any \(t\)-dimensional forbidden subspace. Thus \(R_q(t;k)>n\), proving the stated asymptotic lower bound by letting \(\varepsilon\) tend to zero. This completes the proof of Theorem~\ref{main}.
+
+\section*{Disclosure}
+The source research, arbitrary-field adaptation of the binary routing, proof development and critical independent audit, and English text preparation involved substantive generative AI assistance. The binary routing and iteration are explicitly due to Korsky's earlier work; the contribution here is their extension and verification for general finite fields, principally odd characteristic. No claim is made to a matching asymptotic bound, an independently new binary theorem, formal verification, external peer review, or absolute priority.
+\begin{thebibliography}{99}
+\bibitem{BCR} A. Bishnoi, W. Cames van Batenburg and A. Ravi, \emph{The chromatic number of finite projective spaces}, \href{https://arxiv.org/abs/2512.01760v3}{arXiv:2512.01760v3}, May 24, 2026.
+\bibitem{Korsky} S. Korsky, \emph{A super-exponential lower bound for Schur numbers}, \href{https://hexagonmath.org/2612.08575v1}{hexagon:2612.08575v1}, December 26, 2026, especially Theorem 1.2 and Lemma 3.1.
+\bibitem{Tomar} T. S. Tomar, \emph{New small values and recursive bounds for colourings of finite projective spaces}, \href{https://hexagonmath.org/2612.06318v1}{hexagon:2612.06318v1}, December 23, 2026.
+\end{thebibliography}
+\end{document}

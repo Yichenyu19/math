@@ -1,0 +1,193 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage[hidelinks]{hyperref}
+\addtolength{\textheight}{0.25in}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\KG}{KG}
+\DeclareMathOperator{\Homg}{Hom}
+\newcommand{\R}{\mathbb R}\newcommand{\C}{\mathbb C}
+\title[Weighted inertia and capacity are incomparable]{Weighted inertia, Shannon capacity and Lov\'asz theta: separations in both directions}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology,\newline Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{05C50,05C35,05C48,94A40}
+\begin{document}
+\begin{abstract}
+For arbitrarily large finite graphs, the optimal weighted inertia and the independence number can both equal two while the Shannon capacity tends to infinity. Conversely the Lov\'asz theta number can be held at any fixed rational value greater than two while optimal Hermitian weighted inertia tends to infinity. The first result uses a two-positive-coordinate indefinite Gram extension for the recursive palette coloring of OpenAI (2026). The second follows from a continuous map on complete-bipartite-support distributions and the Borsuk--Ulam theorem for Kneser graphs. Together these answer all four parts of Question 4.1, and Question 4.6, of Tang, Zhang and Elphick negatively.
+\end{abstract}
+\maketitle
+
+\section{Definitions and main results}
+Graphs are finite, simple and loopless. For a Hermitian matrix \(A\) write \(n_{\ge0}(A)\) for its number of nonnegative eigenvalues with multiplicity. The weighted inertia of \(G\) is
+\[
+ I(G)=\min\{n_{\ge0}(A): A=A^*,\ A_{vv}=0,\ 
+ A_{uv}=0\text{ for }u\ne v,\ uv\notin E(G)\}.
+\]
+We use \(I_{\R}(G)\) for the corresponding real symmetric minimum. The zero entry condition is one-sided: zero entries on edges are allowed. This is the convention of \cite{TZE}. Restriction to an independent set and eigenvalue interlacing give
+\(\alpha(G)\le I(G)\le I_{\R}(G)\).
+Let \(\Theta(G)\) be the Shannon capacity \(\sup_{m\ge1}\alpha(G^{\boxtimes m})^{1/m}\), where the strong power tests equality or adjacency in every coordinate. Let \(\vartheta(G)\) denote the Lov\'asz theta number. The known inequalities \(\alpha\le\Theta\le\vartheta\) do not order \(\Theta\) and weighted inertia.
+
+\begin{theorem}\label{forward}
+There is a sequence of finite graphs \(G_j\) such that
+\[
+ \alpha(G_j)=I(G_j)=I_{\R}(G_j)=2,\qquad
+ \Theta(G_j)\longrightarrow\infty .
+\]
+In particular, \(\vartheta(G_j)\) and the real Haemers bound of \(G_j\) both tend to infinity.
+\end{theorem}
+For \(n\ge2k\), write \(\KG(n,k)\) for the graph of \(k\)-subsets of \(\{1,\ldots,n\}\) with disjointness adjacency.
+\begin{theorem}\label{reverse}
+For \(n\ge2k\ge2\),
+\[
+ I(\overline{\KG(n,k)})^2\ge n-2k+2,\qquad
+ \frac{I_{\R}(\overline{\KG(n,k)})(I_{\R}(\overline{\KG(n,k)})+1)}2
+ \ge n-2k+2.
+\]
+Moreover \(\vartheta(\overline{\KG(n,k)})=n/k\).
+Thus, at each fixed rational \(\tau>2\), weighted inertia is unbounded among graphs with \(\vartheta=\tau\).
+\end{theorem}
+The questions posed in \cite[Question~4.1]{TZE} concern both directions between inertia and these two capacity bounds. The first theorem rules out \emph{every} function of inertia bounding \(\Theta\) or \(\vartheta\). The second rules out every function of \(\vartheta\) bounding inertia, not just a power law, and is valid with complex weights. Question~4.6 of \cite{TZE} asks for a lower bound on inertia by a function tending to infinity with real minrank; the first theorem also rules this out.
+
+The known results being extended should be distinguished carefully. In \cite[Theorems~1.8 and~1.9]{TZE} inertia is unbounded at \(\Theta\le 3\), and theta can be exponentially larger than inertia; neither result fixes theta in the converse direction or fixes inertia in the forward one. Chen and Zhang \cite{CZ} improved quantitative lower bounds on inertia for random graphs and for capacity-three examples. OpenAI \cite[Chapter~9]{OAI} established unbounded Shannon capacity at independence number two. The additional point in our first theorem is that \emph{optimal weighted inertia} stays exactly two throughout.
+
+\section{An indefinite Gram extension}
+\begin{lemma}\label{criterion}
+Suppose \(H\) is a graph and there are vectors \(x_v\in\R^2\) and \(y_v\) in a finite-dimensional real inner product space, with
+\[
+ d_v=\|x_v\|^2-\|y_v\|^2>0,\qquad
+ \langle x_u,x_v\rangle=\langle y_u,y_v\rangle
+ \quad(uv\in E(H)).
+\]
+Then \(I_{\R}(\overline H)\le2\).
+\end{lemma}
+\begin{proof}
+Make matrices \(X,Y\) with the indicated vectors as rows. The matrix
+\[
+ A=XX^\top-YY^\top-\operatorname{diag}(d_v)
+\]
+has zero diagonal and zero entries on edges of \(H\), so is admissible for \(\overline H\). It is strictly negative on the nonzero vectors in \(\ker X^\top\), which has codimension at most two. Hence it has at most two nonnegative eigenvalues.
+\end{proof}
+
+\begin{lemma}\label{extension}
+Consider finitely many graphs on disjoint active blocks, with labels in \(\{1,\ldots,r\}\), and representations as in Lemma~\ref{criterion}. Suppose the positive vector depends only on the label, with the same nonzero table \(x_1,\ldots,x_r\) for all blocks. Add an independent set of new vertices, each labeled \(r+1\), with neighbors in each active block all having one old label (possibly a different label for different blocks). Do not introduce any edges between active blocks. Then the resulting graph has a representation as in Lemma~\ref{criterion}, with an enlarged common table depending only on the old table and an upper bound \(B\) for the number of active blocks.
+\end{lemma}
+\begin{proof}
+Rotate the table once so that \(x_l=(a_l,b_l)\) has \(a_l\ne0\) for every old label. Choose \(t>0\) with
+\(t^2>B\max_l |b_l/a_l|^2\), and put \(c=\sqrt{1+t^2}\). Take mutually orthogonal negative spaces for the active blocks, with an additional fresh unit vector \(e_h\) in block \(h\), orthogonal to every old space and other fresh vector. For a vertex of label \(l\) in active block \(h\), replace
+\[
+ x_l\ \text{by }(ca_l,b_l),\qquad
+ y_v\ \text{by }y_v+t a_l e_h .
+\]
+Because \(c^2-t^2=1\), the indefinite pairings inside the block and their positive diagonal differences are unchanged. For a newly added vertex \(w\), take \(x_w=(0,1)\); in the negative coordinates use \(b_l/(t a_l)\) along \(e_h\) if its nonempty neighbor set in block \(h\) lies in class \(l\), and zero on \(e_h\) if the neighbor set is empty. Use zero in the old negative spaces. Then \(\|y_w\|^2\le B\max_l|b_l/a_l|^2/t^2<1\). On each required new edge the positive pairing and negative pairing both equal \(b_l\). All remaining edges lie within the active blocks. This proves the assertion, with table \((ca_l,b_l)\) and \((0,1)\).
+\end{proof}
+The common-table conclusion is essential: having separate positive coordinates that differ between the previous color graphs would not suffice for simultaneous induction.
+
+\section{Keeping two positive coordinates in a Ramsey construction}
+We specify the prior input from \cite[Chapter~9, Sections~1.1 and~3]{OAI}, updated August 6, 2026. It supplies recursively colored complete graphs, starting with a singleton, and having at the last stage \(K_j\asymp j^3(\log j)^3\) available colors and \(N_j\ge(c_0j)^{K_j}\) vertices for a positive absolute constant \(c_0\), with \(j\) the final stage parameter. We do not need to reprove these bounds. We need a further feature of that construction beyond triangle-freeness or the size estimate.
+
+For every stage and every chosen edge color, some blocks have the color active internally and the others omit it. The active blocks are copies of previous colored graphs, with a relabeling of edge colors, and their color subgraphs have proper vertex labels from the preceding stage. In the color under consideration:
+\begin{enumerate}
+\item there are no colored edges between two active blocks, nor between two missing blocks;
+\item all vertices in the missing blocks have the new vertex label;
+\item for each missing vertex, its neighbors in each active block in this color all have the same old vertex label.
+\end{enumerate}
+Here is why the specific input meets (3). In the palette notation of \cite{OAI}, a block with palette \(P\) omits the colors in \(P\). Between \(P<Q\) the permitted edge colors are in the symmetric difference of the two palettes. Colors in \(Q\setminus P\) are assigned distinct coordinate indices for testing the label on the \(P\) side against a function of the vertex on the \(Q\) side; those in \(P\setminus Q\) work in reverse. Equations (14)--(16) of the source are precisely these requirements. A fixed edge color, a fixed pair of blocks and a fixed missing endpoint therefore determine a single permitted old label for all neighbors of that color, even after the least-index tie breaking. The labels at the active vertices are carried over to the new stage; missing vertices receive the next label. This verifies all three features for the actual construction used to obtain the numerical bound.
+
+At the singleton choose a nonzero positive label vector and zero negative vectors. At each stage apply Lemma~\ref{extension} to every color graph, using the same rotation and \(t\) based on a bound for the total number of blocks of that stage. Colors with no active block cause no difficulty. This produces the common positive table for the next stage, while the negative spaces may depend on the color. By induction every final color graph \(H_1,\ldots,H_{K_j}\) has a representation with just two positive coordinates.
+
+Now take one graph \(G_j\), the complement of the disjoint union of copies of all \(H_d\). Combining their representations requires no additional positive coordinates: embed their negative spaces into disjoint orthogonal summands and identify the two-dimensional positive space. There are no new edges in the disjoint union. Lemma~\ref{criterion} proves \(I_{\R}(G_j)\le2\); some color graph has an edge when \(N_j\ge2\), so \(\alpha(G_j)\ge2\). Interlacing gives equality for all three parameters.
+
+For each vertex \(v\) of the original complete graph, the tuple
+\[
+ ((1,v),(2,v),\ldots,(K_j,v))
+\]
+belongs to \(V(G_j^{\boxtimes K_j})\). Any two distinct such tuples differ in a coordinate whose index is the original color of the edge between their vertices. Entries in that coordinate are distinct and nonadjacent in \(G_j\). Thus the tuples form an independent set of size \(N_j\). It follows that
+\[
+ \Theta(G_j)\ \ge\ N_j^{1/K_j}\ \ge\ c_0j.
+\]
+This capacity amplification is the one in \cite{OAI}; the new part is preservation of the optimal weighted inertia at two. The standard Haemers upper bound on Shannon capacity and Lov\'asz's upper bound complete the proof of Theorem~\ref{forward}. Fractional Haemers bounds over any field also upper-bound Shannon capacity \cite{BC}, so the same sequence answers the fractional variant of Question~4.6.
+
+\section{A topological lower bound for Hermitian inertia}
+For a graph \(H\) let \(\mathcal B(H)\) consist of pairs \((\lambda,\mu)\) of probability distributions on \(V(H)\) such that every vertex in the support of \(\lambda\) is adjacent in \(H\) to every vertex in the support of \(\mu\). This is the product-simplex realization of the usual \(\Homg(K_2,H)\) complex, with the involution exchanging the two distributions. A map between spaces with involutions is called equivariant if it intertwines their involutions. We use the antipodal map on spheres.
+\begin{theorem}\label{map}
+If \(H\) has an edge and \(p=I(\overline H)\), then there is a continuous equivariant map
+\[
+ \mathcal B(H)\ \longrightarrow\ S^{p^2-2}.
+\]
+For \(p=I_{\R}(\overline H)\) the corresponding sphere is \(S^{p(p+1)/2-2}\).
+\end{theorem}
+\begin{proof}
+Take an admissible matrix \(A\) attaining the minimum. Choose a positive \(\epsilon\) smaller than the absolute value of every negative eigenvalue (arbitrary positive if there are none). Thus \(B=A+\epsilon I\) has \(p\) positive and all other eigenvalues negative. Write \(B_{uv}=z_u^*Jz_v\) using its spectral decomposition, with
+\[
+ z_v\in\C^p\oplus\C^{N-p},\quad
+ J=\operatorname{diag}(I_p,-I_{N-p}),\quad z_v^*Jz_v=\epsilon.
+\]
+For every \(H\)-edge the corresponding \(J\)-pairing vanishes.
+
+For any probability distribution \(\lambda\), put
+\[
+ P_\lambda=\sum_v\lambda_vz_vz_v^*,\quad
+ C_\lambda=P_\lambda^{1/2}JP_\lambda^{1/2},
+ \quad F_\lambda=P_\lambda^{1/2}(C_\lambda)_+P_\lambda^{1/2},
+\]
+where the subscript \(+\) denotes the positive spectral part (zero on nonpositive eigenvalues). We have \(\tr C_\lambda=\epsilon>0\), so its positive spectral subspace \(E_+(C_\lambda)\) is nonzero. The range \(L_\lambda\) of \(F_\lambda\) equals \(P_\lambda^{1/2}E_+(C_\lambda)\), by \(\ran(TT^*)=\ran T\). It is nonzero and \(J\)-positive definite: for \(w\ne0\) in that spectral subspace,
+\[
+ (P_\lambda^{1/2}w)^*J(P_\lambda^{1/2}w)=w^*C_\lambda w>0.
+\]
+It lies in the span of the \(z_v\)'s in the support of \(\lambda\).
+
+Let \(\pi\) be projection onto the \(p\) positive coordinates. Set \(U_\lambda=\pi F_\lambda\pi^*\), a positive semidefinite matrix of range \(\pi L_\lambda\). Projection is injective on \(L_\lambda\) by its \(J\)-positivity, so \(\tr U_\lambda>0\). Define \(R_\lambda=U_\lambda/\tr U_\lambda\). These matrices depend continuously on \(\lambda\): the square root on the positive semidefinite cone is continuous and \(C_+=(C+(C^2)^{1/2})/2\). No continuous selection of a positive eigenbasis is needed.
+
+For \((\lambda,\mu)\in\mathcal B(H)\), the subspaces \(L_\lambda,L_\mu\) are \(J\)-orthogonal by their support spans. Their projected ranges have zero intersection: if \(\pi v=\pi w\ne0\) for \(v\in L_\lambda,w\in L_\mu\), then
+\[
+ (v-w)^*J(v-w)=v^*Jv+w^*Jw>0,
+\]
+impossible since \(v-w\) has zero positive coordinates. The projected ranges are both nonzero, and hence \(R_\lambda\ne R_\mu\). It follows that
+\[
+ (\lambda,\mu)\longmapsto
+ \frac{R_\lambda-R_\mu}{\|R_\lambda-R_\mu\|_{\mathrm F}}
+\]
+is a well-defined continuous equivariant map into the unit sphere in the real vector space of traceless Hermitian \(p\times p\) matrices. Its dimension as a sphere is \(p^2-2\); the existence of an edge gives \(p\ge2\). The same proof over \(\R\) replaces the dimension before taking trace zero by \(p(p+1)/2\).
+\end{proof}
+
+\section{Application to complements of Kneser graphs}
+We give the sphere map explicitly. Let \(D=n-2k\ge0\), take \(n\) increasing distinct real numbers \(t_i\), and put
+\[
+ b_i=\frac{(-1)^i(1,t_i,\ldots,t_i^D)}{\|(1,t_i,\ldots,t_i^D)\|}
+ \in S^D .
+\]
+Every open hemisphere contains at least \(k\) of the labeled points. In fact, for \(x\in S^D\), the polynomial \(Q(t)=\sum_{a=0}^D x_a t^a\) is nonzero. If none of its samples vanishes, their signs change at most \(D\) times, so after alternating multiplication there are at least \(n-1-D=2k-1\) sign changes. There are at least \(k\) signs of each kind. If \(Q\) vanishes at \(r\le D\) samples, interpolate a polynomial of degree at most \(r-1\) with arbitrary prescribed signs at those samples and add a sufficiently small positive multiple. Assign all the alternating signs at the zero positions to be negative: the number of original positive signs is unchanged and is at least \(k\). Assigning the zero signs to be positive proves the analogous negative count. This is the signed moment-curve proof of the classical Gale hemisphere arrangement.
+
+For each vertex \(S\) of \(\KG(n,k)\) put
+\[
+ w_S(x)=\prod_{i\in S}\max(0,x\cdot b_i),\qquad
+ \lambda_S(x)=\frac{w_S(x)}{\sum_Tw_T(x)} .
+\]
+The denominator is positive by the hemisphere property. The support of \(\lambda(x)\) consists of \(k\)-sets in the open hemisphere about \(x\), and that of \(\lambda(-x)\) consists of sets in the opposite one. These are cross-disjoint. Thus \(x\mapsto(\lambda(x),\lambda(-x))\) is a continuous equivariant map from \(S^D\) to \(\mathcal B(\KG(n,k))\).
+Theorem~\ref{map} and the Borsuk--Ulam theorem prohibit \(D>p^2-2\), yielding the first inequality of Theorem~\ref{reverse}; the real version gives the second.
+
+For completeness we verify theta exactly. Write \(N=\binom nk\). The unit vectors \(u_S={\bf1}_S/\sqrt{k}\) are orthogonal on disjoint sets, hence on distinct nonedges of \(G=\overline{\KG(n,k)}\). Their common unit handle \(c={\bf1}/\sqrt n\) gives \((c\cdot u_S)^2=k/n\). By the orthonormal representation form of theta \cite{L}, \(\vartheta(G)\le n/k\).
+
+Let \(K\) be the adjacency matrix of \(\KG(n,k)\). On the \(k\)-sets define \(f_T(S)={\bf1}_{T\subseteq S}\) and let \(U_h=\operatorname{span}\{f_T:|T|=h\}\), \(0\le h\le k\). These are nested (sum over supersets of a smaller \(T\)) and \(U_k\) is the full space. Counting sets disjoint from \(S\) and containing \(T\), then using inclusion-exclusion, gives
+\[
+ K f_T=\binom{n-k-h}{k-h}\sum_{W\subseteq T}(-1)^{|W|} f_W .
+\]
+Thus the eigenvalue on each successive quotient is
+\((-1)^h\binom{n-k-h}{k-h}\). The magnitudes decrease weakly with \(h\), and \(U_1/U_0\ne0\). The smallest eigenvalue is \(-b\) with \(b=\binom{n-k-1}{k-1}>0\), and the degree is \(a=\binom{n-k}{k}\). The matrix \((I+K/b)/N\) is positive semidefinite with trace one and vanishes on all edges of \(G\). It is feasible for the primal theta program and has sum of entries \(1+a/b=n/k\). Hence equality. Taking \(n/k=\tau>2\) fixed rational, and \(k\to\infty\) through suitable multiples, proves the final claim.
+
+\section*{Disclosure}
+The research notes, new indefinite Gram extension and topological approach, proof development, critical mathematical review, source comparison, and English manuscript preparation involved substantive generative AI assistance. The OpenAI palette construction and capacity amplification, classical theta facts, and Borsuk--Ulam theorem are prior inputs. No formal verification, external refereeing or absolute priority claim is made.
+\begin{thebibliography}{99}
+\bibitem{BC} B. Bukh and C. Cox, \emph{On a fractional version of Haemers' bound}, IEEE Trans. Inform. Theory \textbf{65} (2019), 3340--3348.
+\bibitem{CZ} Z. Chen and X.-D. Zhang, \emph{The order of the inertia bound for random graphs}, \href{https://arxiv.org/abs/2611.27000v1}{arXiv:2611.27000v1}, November 2026.
+\bibitem{L} L. Lov\'asz, \emph{On the Shannon capacity of a graph}, IEEE Trans. Inform. Theory \textbf{25} (1979), 1--7.
+\bibitem{OAI} OpenAI, \emph{Ten advances in mathematics and theoretical computer science}, updated August 6, 2026, Chapter 9, \href{https://cdn.openai.com/pdf/ten-proofs-oai.pdf}{Multicolor Ramsey numbers}, printed pp. 229--235.
+\bibitem{TZE} Q. Tang, S. Zhang and C. Elphick, \emph{Inertia, independence and expanders}, Bull. Lond. Math. Soc. \textbf{57} (2025), 4076--4095; \href{https://arxiv.org/abs/2505.07305v2}{arXiv:2505.07305v2}.
+\end{thebibliography}
+\end{document}
