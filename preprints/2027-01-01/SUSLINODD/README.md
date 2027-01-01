@@ -1,11 +1,13 @@
-# Suslin cancellation in odd characteristic without a factorial hypothesis
+# Corank-one splitting and cancellation over algebraically closed fields in all characteristics
 
 Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuzhou, China).
 
-[SUSLINODD.pdf](SUSLINODD.pdf) · [SUSLINODD.tex](SUSLINODD.tex)
+[Latest full-characteristics manuscript (PDF)](v2/SUSLINMURTHY.pdf) · [TeX source](v2/SUSLINMURTHY.tex)
 
 Zenodo DOI: pending independent verification.
 
-We remove the factorial restriction from Fasel's smooth corank-one cancellation theorem in characteristic different from two. If \(k\) is algebraically closed of odd characteristic and \(X\) is smooth affine of dimension \(d\geq 2\) over \(k\), stably isomorphic rank \(d-1\) vector bundles on \(X\) are isomorphic. We also remove the factorial restriction from the Fasel--Rao--Swan theorem on stably free rank \(d-1\) modules over normal affine \(k\)-algebras of dimension \(d\geq4\). The additional input is a finite-level logarithmic Hodge--Witt argument for divisibility of the top Milnor \(K\)-cohomology groups by the characteristic. It supplies the missing prime in the existing motivic obstruction and unimodular-row methods. No characteristic-two or arbitrary singular cancellation assertion is made. Research preprint; generative AI substantially assisted the research and manuscript preparation; internally reviewed and not externally peer reviewed or certified by Lean.
+We prove corank-one cancellation and the top-Chern-class splitting criterion on smooth affine schemes over algebraically closed fields in arbitrary characteristic. These extend Fasel’s cancellation theorem beyond its factorial hypothesis and the Asok–Bachmann–Hopkins splitting theorem beyond characteristic zero. The common argument establishes the vanishing of top Nisnevich cohomology of the first unstable homotopy sheaf of punctured affine space in the two relevant dimensions. It uses top-cohomological divisibility, stable duality in algebraic K-theory, and the simplicial EHP sequence at the boundary of the suspension range. Finite-level logarithmic Hodge–Witt cohomology supplies divisibility by the characteristic in Milnor K-cohomology. We also obtain the corresponding stably free theorem over normal affine algebras of dimension at least four. No arbitrary singular cancellation is claimed. Research preprint; generative AI substantially assisted the research and manuscript preparation; internally reviewed and not externally peer reviewed or certified by Lean.
 
-See the manuscript for precise mathematical scope, proof dependencies, prior work and substantive AI-use disclosure. The files in this directory are licensed under [CC BY 4.0](LICENSE.md).
+Earlier odd-characteristics manuscript: [PDF](SUSLINODD.pdf) and [TeX](SUSLINODD.tex); preserved as the previous research snapshot. The latest unified manuscript is intended as the initial Zenodo deposit of this family.
+
+The files are licensed under [CC BY 4.0](LICENSE.md).

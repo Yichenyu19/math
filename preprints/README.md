@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**788 preprints / 788 篇预印本** · **642 Zenodo DOI links / 642 条 Zenodo DOI 链接** (2027-01-01).
+**790 preprints / 790 篇预印本** · **642 Zenodo DOI links / 642 条 Zenodo DOI 链接** (2027-01-01).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -24,6 +24,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | BVSTAB | From sharp Petty projection stability to affine Sobolev stability on BV | [10.5281/zenodo.25827107](https://doi.org/10.5281/zenodo.25827107) | [Paper and sources](2026-12-31/BVSTAB/README.md) |
 | CAPFRACTION | Failure of the fractional spherical cap covering inequality in dimensions at least four | [10.5281/zenodo.25862181](https://doi.org/10.5281/zenodo.25862181) | [Paper and sources](2027-01-01/CAPFRACTION/README.md) |
 | CHRISTFOURIER | Ellipsoids are not local maximizers of Fourier indicator moments near exponent two | [10.5281/zenodo.25836923](https://doi.org/10.5281/zenodo.25836923) | [Paper and sources](2026-12-31/CHRISTFOURIER/README.md) |
+| CONIVEAUPOWER | Support-preserving coniveau contraction on powers of a single generic elliptic curve | — | [Paper and sources](2027-01-01/CONIVEAUPOWER/README.md) |
 | CORDIAL | Exact histogram correction for tree labellings and bounded-degree linear hypergraphs | [10.5281/zenodo.25862159](https://doi.org/10.5281/zenodo.25862159) | [Paper and sources](2027-01-01/CORDIAL/README.md) |
 | COVARSIGN | Covariogram sign rigidity in arbitrary dimension and uniqueness under smoothness or strict convexity | [10.5281/zenodo.25831682](https://doi.org/10.5281/zenodo.25831682) | [Paper and sources](2026-12-31/COVARSIGN/README.md) |
 | CPLOG | Arithmetic in the full principal-unit logarithm on Cp | [10.5281/zenodo.25828898](https://doi.org/10.5281/zenodo.25828898) | [Paper and sources](2026-12-31/CPLOG/README.md) |
@@ -153,7 +154,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0145 | High lower spherical rank rigidity via focal winding | [10.5281/zenodo.25861039](https://doi.org/10.5281/zenodo.25861039) | [Paper and sources](2027-01-01/J0145/README.md) |
 | J0146 | Constant Dirichlet heat flow and isoparametric tubes on smooth manifolds | [10.5281/zenodo.25777396](https://doi.org/10.5281/zenodo.25777396) | [Paper and sources](2026-12-29/J0146/README.md) |
 | J0147 | A uniform exponential lower bound for the contact process on general finite connected graphs | [10.5281/zenodo.25741641](https://doi.org/10.5281/zenodo.25741641) | [Paper and sources](2026-12-29/J0147/README.md) |
-| J0148 | Counterexamples to Schäffer's girth conjecture near the Euclidean sphere | [10.5281/zenodo.25794997](https://doi.org/10.5281/zenodo.25794997) | [Paper and sources](2026-12-30/J0148/README.md) |
+| J0148 | Counterexamples to Schäffer's girth conjecture near the Euclidean sphere | [10.5281/zenodo.25862516](https://doi.org/10.5281/zenodo.25862516) | [Paper and sources](2026-12-30/J0148/README.md) |
 | J0149 | Entire realization of radial slit stars and a negative answer to Scottish Book Problem 189 | [10.5281/zenodo.25741464](https://doi.org/10.5281/zenodo.25741464) | [Paper and sources](2026-12-29/J0149/README.md) |
 | J0150 | Universal blow-up of rational-line polynomials: the Mazur-Orlicz problem in the Scottish Book | [10.5281/zenodo.25741466](https://doi.org/10.5281/zenodo.25741466) | [Paper and sources](2026-12-29/J0150/README.md) |
 | J0151 | A sharp Brownian favourite-site tail and the upper functions of simple random walk | [10.5281/zenodo.25777409](https://doi.org/10.5281/zenodo.25777409) | [Paper and sources](2026-12-29/J0151/README.md) |
@@ -201,7 +202,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0213 | A complemented l1 obstruction to projectivity of free Banach lattices and the separable Schur question | [10.5281/zenodo.25778045](https://doi.org/10.5281/zenodo.25778045) | [Paper and sources](2026-12-29/J0213/README.md) |
 | J0214 | Distant hitting asymptotics for sums of invariant branching random walks | [10.5281/zenodo.25778498](https://doi.org/10.5281/zenodo.25778498) | [Paper and sources](2026-12-29/J0214/README.md) |
 | J0215 | Stretched-exponential tails and factorial-moment limits for transient additive random walks | [10.5281/zenodo.25778514](https://doi.org/10.5281/zenodo.25778514) | [Paper and sources](2026-12-29/J0215/README.md) |
-| J0217 | Projective Finsler rigidity on compact higher-rank symmetric spaces | [10.5281/zenodo.25777848](https://doi.org/10.5281/zenodo.25777848) | [Paper and sources](2026-12-29/J0217/README.md) |
+| J0217 | Projective Finsler rigidity on compact and local higher-rank symmetric spaces | [10.5281/zenodo.25862624](https://doi.org/10.5281/zenodo.25862624) | [Paper and sources](2026-12-29/J0217/README.md) |
 | J0219 | Discrimination of abelian groups: an endomorphism criterion and the failure of Ulm–Szmielew invariants | [10.5281/zenodo.25777866](https://doi.org/10.5281/zenodo.25777866) | [Paper and sources](2026-12-29/J0219/README.md) |
 | J0221 | Spanning-tree local limits do not transfer between locally equivalent regular expanders | [10.5281/zenodo.25777873](https://doi.org/10.5281/zenodo.25777873) | [Paper and sources](2026-12-29/J0221/README.md) |
 | J0222 | Approximate versus exact measurable colouring of expanding graphings | [10.5281/zenodo.25777947](https://doi.org/10.5281/zenodo.25777947) | [Paper and sources](2026-12-29/J0222/README.md) |
@@ -211,7 +212,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0227 | Failure of the exact neighborhood waist for scalar maps and compact radial measures | [10.5281/zenodo.25740902](https://doi.org/10.5281/zenodo.25740902) | [Paper and sources](2026-12-29/J0227/README.md) |
 | J0228 | The least one-dimensional waist of an isotropic convex body | [10.5281/zenodo.25777989](https://doi.org/10.5281/zenodo.25777989) | [Paper and sources](2026-12-29/J0228/README.md) |
 | J0229 | Prescribing rational point lifting for Albanese morphisms of degree two | [10.5281/zenodo.25795010](https://doi.org/10.5281/zenodo.25795010) | [Paper and sources](2026-12-30/J0229/README.md) |
-| J0230 | Nonendogeny of max-type recursive tree processes under a positive shift | [10.5281/zenodo.25740829](https://doi.org/10.5281/zenodo.25740829) | [Paper and sources](2026-12-29/J0230/README.md) |
+| J0230 | Nonendogeny of max-type recursive tree processes under a positive shift | [10.5281/zenodo.25862601](https://doi.org/10.5281/zenodo.25862601) | [Paper and sources](2026-12-29/J0230/README.md) |
 | J0231 | A two-class instability example and expected-average optimality for Poisson batch scheduling | [10.5281/zenodo.25778568](https://doi.org/10.5281/zenodo.25778568) | [Paper and sources](2026-12-29/J0231/README.md) |
 | J0234 | Separation profiles of the Aldous cladogram chain and diffusion | [10.5281/zenodo.25778576](https://doi.org/10.5281/zenodo.25778576) | [Paper and sources](2026-12-29/J0234/README.md) |
 | J0235 | A Polish strong-Feller realization of pseudofinite reversible Markov chains | [10.5281/zenodo.25778586](https://doi.org/10.5281/zenodo.25778586) | [Paper and sources](2026-12-29/J0235/README.md) |
@@ -261,7 +262,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0286 | A simplex bound and near-equality obstructions for the mean-to-inradius ratio | [10.5281/zenodo.25780089](https://doi.org/10.5281/zenodo.25780089) | [Paper and sources](2026-12-29/J0286/README.md) |
 | J0287 | Diffusive random conductances with no nonconstant linear-growth harmonic functions | [10.5281/zenodo.25781601](https://doi.org/10.5281/zenodo.25781601) | [Paper and sources](2026-12-29/J0287/README.md) |
 | J0289 | Algebraic recurrence of countable abelian, nilpotent and virtually abelian groups | [10.5281/zenodo.25780107](https://doi.org/10.5281/zenodo.25780107) | [Paper and sources](2026-12-29/J0289/README.md) |
-| J0290 | Renorming non-strongly regular Banach spaces with the strong diameter two property | [10.5281/zenodo.25780247](https://doi.org/10.5281/zenodo.25780247) | [Paper and sources](2026-12-29/J0290/README.md) |
+| J0290 | Renorming for the diameter two and strong diameter two properties | [10.5281/zenodo.25862546](https://doi.org/10.5281/zenodo.25862546) | [Paper and sources](2026-12-29/J0290/README.md) |
 | J0291 | Irreducible values of inseparable quadratics over fixed finite fields of characteristic two | [10.5281/zenodo.25795443](https://doi.org/10.5281/zenodo.25795443) | [Original PDF](https://github.com/Yichenyu19/math/blob/0a87274564e38348ef891e2ba07ce5528e1f380d/finite-field-prime-values/paper/inseparable-quadratics.pdf) |
 | J0293 | Persistence of Landau levels under curve interactions: circle rigidity and exceptional couplings | [10.5281/zenodo.25780129](https://doi.org/10.5281/zenodo.25780129) | [Paper and sources](2026-12-29/J0293/README.md) |
 | J0294 | Arbitrarily high finite valency of harmonic maps onto prescribed strictly convex domains | [10.5281/zenodo.25780270](https://doi.org/10.5281/zenodo.25780270) | [Paper and sources](2026-12-29/J0294/README.md) |
@@ -283,7 +284,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0311 | Sharp directional Bernstein inequalities on real convex bodies | [10.5281/zenodo.25796130](https://doi.org/10.5281/zenodo.25796130) | [Paper and sources](2026-12-30/J0311/README.md) |
 | J0312A | Nonuniqueness of supporting section volumes for a variable inner body | [10.5281/zenodo.25781397](https://doi.org/10.5281/zenodo.25781397) | [Paper and sources](2026-12-29/J0312A/README.md) |
 | J0312B | Global and quantitative local ellipsoid rigidity from centrally symmetric supporting sections | [10.5281/zenodo.25781408](https://doi.org/10.5281/zenodo.25781408) | [Paper and sources](2026-12-29/J0312B/README.md) |
-| J0313 | Finite modification invariance of collisions on recurrent graphs | [10.5281/zenodo.25781063](https://doi.org/10.5281/zenodo.25781063) | [Paper and sources](2026-12-29/J0313/README.md) |
+| J0313 | Finite modification invariance of multiple random-walk collisions and time-kernel powers | [10.5281/zenodo.25862464](https://doi.org/10.5281/zenodo.25862464) | [Paper and sources](2026-12-29/J0313/README.md) |
 | J0314 | A pathwise criterion for multiplicative cascades and tree trail detection | [10.5281/zenodo.25781116](https://doi.org/10.5281/zenodo.25781116) | [Paper and sources](2026-12-29/J0314/README.md) |
 | J0315 | Critical ergodic inputs and an active-ray criterion for dependent-sibling multiplicative cascades | [10.5281/zenodo.25781360](https://doi.org/10.5281/zenodo.25781360) | [Paper and sources](2026-12-29/J0315/README.md) |
 | J0316 | A global obstruction to unique stationary Bartnik extension with prescribed time and boundary marking | [10.5281/zenodo.25794804](https://doi.org/10.5281/zenodo.25794804) | [Paper and sources](2026-12-30/J0316/README.md) |
@@ -315,7 +316,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0345 | Global regularity of strictly positive periodic solutions of dissipative scalar stretching equations | [10.5281/zenodo.25741516](https://doi.org/10.5281/zenodo.25741516) | [Paper and sources](2026-12-29/J0345/README.md) |
 | J0346 | Failure of the capacitary Wiener sufficiency test for the biharmonic Dirichlet problem in dimension eight | [10.5281/zenodo.25795028](https://doi.org/10.5281/zenodo.25795028) | [Paper and sources](2026-12-30/J0346/README.md) |
 | J0347 | Weak cone points and capacitary angular differentiation of Green functions | [10.5281/zenodo.25795034](https://doi.org/10.5281/zenodo.25795034) | [Paper and sources](2026-12-30/J0347/README.md) |
-| J0354 | Bergman kernel zeros under small C¹ perturbations of the ball | [10.5281/zenodo.25795036](https://doi.org/10.5281/zenodo.25795036) | [Paper and sources](2026-12-30/J0354/README.md) |
+| J0354 | Bergman kernel zeros under small C¹ perturbations and generic failure of the Lu Qi-Keng property | [10.5281/zenodo.25862313](https://doi.org/10.5281/zenodo.25862313) | [Paper and sources](2026-12-30/J0354/README.md) |
 | J0357 | A counterexample to a mixed-hypergraph partition conjecture of Bollobás and Scott | [10.5281/zenodo.25741096](https://doi.org/10.5281/zenodo.25741096) | [Paper and sources](2026-12-29/J0357/README.md) |
 | J0359 | Nonzero inner indices and asymmetric continuation for smooth first-order elliptic systems | [10.5281/zenodo.25795044](https://doi.org/10.5281/zenodo.25795044) | [Paper and sources](2026-12-30/J0359/README.md) |
 | J0361 | Sharp polytopal approximation of arbitrary convex bodies: covering and volume asymptotics | [10.5281/zenodo.25795047](https://doi.org/10.5281/zenodo.25795047) | [Paper and sources](2026-12-30/J0361/README.md) |
@@ -345,7 +346,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0412 | Contractibility and Hilbert-space topology of rank-completed special linear groups | [10.5281/zenodo.25795116](https://doi.org/10.5281/zenodo.25795116) | [Paper and sources](2026-12-30/J0412/README.md) |
 | J0413 | The sharp odd area of concyclic unit disks and its equality cases | [10.5281/zenodo.25741221](https://doi.org/10.5281/zenodo.25741221) | [Paper and sources](2026-12-29/J0413/README.md) |
 | J0416 | Sharp gaps and low spectra for central amenability constants of finite groups | [10.5281/zenodo.25795118](https://doi.org/10.5281/zenodo.25795118) | [Paper and sources](2026-12-30/J0416/README.md) |
-| J0417 | Geometric convergence of centroid iterations in dimensions three, four and five and a polar iteration theorem | [10.5281/zenodo.25795124](https://doi.org/10.5281/zenodo.25795124) | [Paper and sources](2026-12-30/J0417/README.md) |
+| J0417 | Geometric convergence of centroid iterations in dimensions three, four and five and a polar iteration theorem | [10.5281/zenodo.25862385](https://doi.org/10.5281/zenodo.25862385) | [Paper and sources](2026-12-30/J0417/README.md) |
 | J0419 | Sharp quadratic stability of the free-plate isoperimetric inequality for admissible Poisson ratios | [10.5281/zenodo.25795126](https://doi.org/10.5281/zenodo.25795126) | [Paper and sources](2026-12-30/J0419/README.md) |
 | J0423 | The sharp shadow-covering constant for a simplex and a counterexample to a three-dimensional conjecture | [10.5281/zenodo.25738491](https://doi.org/10.5281/zenodo.25738491) | [Paper and sources](2026-12-29/J0423/README.md) |
 | J0427 | Sharp logarithmic mixing-time gain by reversible lifting | [10.5281/zenodo.25795132](https://doi.org/10.5281/zenodo.25795132) | [Paper and sources](2026-12-30/J0427/README.md) |
@@ -389,7 +390,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J0519A | A universal deterministic probability update for random access with success–nonsuccess feedback | [10.5281/zenodo.25795869](https://doi.org/10.5281/zenodo.25795869) | [Paper and sources](2026-12-30/J0519A/README.md) |
 | J0519B | A sharp load boundary for total-variation convergence in stationary-ergodic multiserver queues | [10.5281/zenodo.25795880](https://doi.org/10.5281/zenodo.25795880) | [Paper and sources](2026-12-30/J0519B/README.md) |
 | J0520 | Exact recovery of convex bodies from a few sparse Fourier lattices | [10.5281/zenodo.25795239](https://doi.org/10.5281/zenodo.25795239) | [Paper and sources](2026-12-30/J0520/README.md) |
-| J0523 | A sharp comparison of an even s-concave function with its double s-polar | [10.5281/zenodo.25827870](https://doi.org/10.5281/zenodo.25827870) | [Paper and sources](2026-12-29/J0523/README.md) |
+| J0523 | A sharp comparison of an even s-concave function with its double s-polar | [10.5281/zenodo.25862279](https://doi.org/10.5281/zenodo.25862279) | [Paper and sources](2026-12-29/J0523/README.md) |
 | J0524 | Polychromatic infinite configurations in finite-dimensional analytic normed spaces | [10.5281/zenodo.25738671](https://doi.org/10.5281/zenodo.25738671) | [Paper and sources](2026-12-29/J0524/README.md) |
 | J0526 | An Alternative Proof of the Equal-Dimension Frankl–Tokushige Product Bound for Vector Spaces | [10.5281/zenodo.25796328](https://doi.org/10.5281/zenodo.25796328) | [Paper and sources](2026-12-30/J0526/README.md) |
 | J0529 | Universal scalar measurable selectors: finite simplex obstructions and a density dichotomy | [10.5281/zenodo.25795243](https://doi.org/10.5281/zenodo.25795243) | [Paper and sources](2026-12-30/J0529/README.md) |
@@ -713,6 +714,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | J2027 | The exact critical parameter and discontinuous transition of rainbow percolation | [10.5281/zenodo.25861051](https://doi.org/10.5281/zenodo.25861051) | [Paper and sources](2027-01-01/J2027/README.md) |
 | J2034 | Neves's singular tori and the literal Thomas–Yau volume condition | [10.5281/zenodo.25796074](https://doi.org/10.5281/zenodo.25796074) | [Paper and sources](2026-12-30/J2034/README.md) |
 | J2145 | A counterexample to Salkowski's reciprocal equal-arc chord rigidity | [10.5281/zenodo.25738089](https://doi.org/10.5281/zenodo.25738089) | [Paper and sources](2026-12-29/J2145/README.md) |
+| K3PARITY | Hodge classes on all powers of free threefold quotients of a K3 double plane times a curve | — | [Paper and sources](2027-01-01/K3PARITY/README.md) |
 | KLSLIFTS | Nonlinear convex lifts and the sharp KLS constants: lower bounds, nonattainment and a symmetric upper bound | [10.5281/zenodo.25832473](https://doi.org/10.5281/zenodo.25832473) | [Paper and sources](2026-12-31/KLSLIFTS/README.md) |
 | KORNSHARP | Exact skew, trace-free and full-gradient Korn constants in every dimension | [10.5281/zenodo.25862122](https://doi.org/10.5281/zenodo.25862122) | [Paper and sources](2027-01-01/KORNSHARP/README.md) |
 | KSG0 | Arbitrarily large rational Grothendieck-group completion kernels in factorial hypersurfaces | [10.5281/zenodo.25858874](https://doi.org/10.5281/zenodo.25858874) | [Paper and sources](2027-01-01/KSG0/README.md) |
@@ -776,7 +778,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | SIMPLEXMOM | Sharp moments of random simplices under a second-moment constraint: the Eisenberg-Sullivan conjecture and a planar transition | [10.5281/zenodo.25830876](https://doi.org/10.5281/zenodo.25830876) | [Paper and sources](2026-12-31/SIMPLEXMOM/README.md) |
 | SOLAMORALES | Counterexamples to the one-dimensional classification and periodic unimodality conjectures for the fractional Laplacian | [10.5281/zenodo.25859549](https://doi.org/10.5281/zenodo.25859549) | [Paper and sources](2027-01-01/SOLAMORALES/README.md) |
 | SPECTRALPMT | The sharp strong-spectral positive mass threshold with arbitrary ends and a rough compact core | [10.5281/zenodo.25857884](https://doi.org/10.5281/zenodo.25857884) | [Paper and sources](2027-01-01/SPECTRALPMT/README.md) |
-| SUSLINODD | Suslin cancellation in odd characteristic without a factorial hypothesis | — | [Paper and sources](2027-01-01/SUSLINODD/README.md) |
+| SUSLINODD | Corank-one splitting and cancellation over algebraically closed fields in all characteristics | — | [Paper and sources](2027-01-01/SUSLINODD/README.md) |
 | SYLOWCLOSURE | Normal covers of low degree and homological rigidity of prime-to-p Sylow closures | [10.5281/zenodo.25859593](https://doi.org/10.5281/zenodo.25859593) | [Paper and sources](2027-01-01/SYLOWCLOSURE/README.md) |
 | TALAGRAND | Two sums suffice for solid-set convexification in Gaussian and product log-concave spaces | [10.5281/zenodo.25836911](https://doi.org/10.5281/zenodo.25836911) | [Paper and sources](2026-12-31/TALAGRAND/README.md) |
 | TOPCOHOM | Annihilators of highest local cohomology in domains | [10.5281/zenodo.25858833](https://doi.org/10.5281/zenodo.25858833) | [Paper and sources](2027-01-01/TOPCOHOM/README.md) |
