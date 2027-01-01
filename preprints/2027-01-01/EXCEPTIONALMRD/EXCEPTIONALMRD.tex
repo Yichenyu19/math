@@ -1,0 +1,988 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amssymb,mathtools}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=blue]{hyperref}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\theoremstyle{remark}\newtheorem{rem}[thm]{Remark}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathbb A}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\Gal}{\operatorname{Gal}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Hom}{\operatorname{Hom}}
+\newcommand{\semilin}{\Gamma\mathrm L}
+\title[Classification of exceptional linear MRD codes]{Classification of exceptional linear maximum rank-distance codes}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{Primary 94B05, 11T06; Secondary 12F10, 14G15, 20H30}
+\keywords{Exceptional MRD code, linearized polynomial, Gabidulin code, monodromy, wild inertia}
+\begin{document}
+\begin{abstract}
+We classify fixed polynomial spaces of dimension at least two
+over finite fields which give linear maximum rank-distance codes
+on infinitely many scalar extensions. After removal of the common
+right composition factor and a common Frobenius power, the only
+possibilities are generalized Gabidulin and generalized twisted
+Gabidulin spaces, with the standard coprimality and norm
+conditions. In particular this answers the positive-index
+conjecture of Bartoli, Zini and Zullo without field-size
+restrictions, and dispenses with the assumption that the space
+contains a monomial. For dimensions at least three, differentiation
+of projective evaluation fibers yields double transitivity and
+the classical Cameron--Kantor theorem applies. For dimension two
+we use wild inertia for an arbitrary pencil and the classification
+of transitive linear groups, including explicitly identified
+subdegree information from recent work of Bartoli, Giannoni
+and Zini. The classification holds at every sufficiently large
+extension degree with a uniform effective bound.
+\end{abstract}
+\maketitle
+
+\section{Introduction and statement}
+Write $K=\F_{q^n}$, where $q$ is a prime power. A
+$q$-linearized polynomial is a polynomial
+$\sum_i a_i X^{q^i}$. The $q$-degree of a nonzero such
+polynomial is the largest occurring index $i$.
+Let $\mathcal C$ be a $k$-dimensional $K$-linear space of
+$q$-linearized polynomials of $q$-degree less than $n$,
+with $k\ge2$. Over $K$ these are $K$-linearly independent
+as functions whenever they are independent as polynomials.
+For a positive integer $\ell$ put $N=n\ell$ and
+\[
+ \mathcal C_N=\Span_{\F_{q^N}}\mathcal C
+       \subset\F_{q^N}[X].
+\]
+The polynomials defining $\mathcal C$ are fixed; we do not
+reduce them modulo a different polynomial when varying $N$.
+We call $\mathcal C_N$ MRD if every nonzero member has
+kernel dimension at most $k-1$ over $\F_q$ on $\F_{q^N}$.
+By the rank-metric Singleton bound this is the maximum
+rank-distance property. Call $\mathcal C$ \emph{exceptional}
+if $\mathcal C_N$ is MRD for infinitely many $\ell$.
+
+We use a canonical preliminary normalization. In an algebraic
+closure of $K$, let $U$ be the common kernel of all members
+of $\mathcal C$, and put
+\[
+ R(X)=\prod_{u\in U}(X-u).
+\]
+This is a monic separable $q$-linearized polynomial over $K$.
+Right composition by $R$ expresses $\mathcal C=\mathcal C'\circ R$.
+Let $a$ be the smallest support index occurring in $\mathcal C'$,
+and put $S(X)=R(X)^{q^a}$. Write
+$\mathcal C=\mathcal C_0\circ S$, where $\mathcal C_0$ has a
+separable member and no common nonzero root. Finally let $g$
+be the greatest common divisor of all positive support indices
+of $\mathcal C_0$, let $Q=q^g$, let $m_0$ be its largest
+$q$-degree, and put $M=m_0/g$. The integer $g$ is well-defined
+since $k\ge2$.
+
+\begin{thm}\label{main}
+The space $\mathcal C$ is exceptional if and only if $S$
+permutes $K$, $\gcd(g,n)=1$, and $\mathcal C_0$ has one of
+the following two forms:
+\begin{align}
+ \mathcal C_0&=\Span_K\{X,X^Q,\ldots,X^{Q^{k-1}}\}, \tag{G}\\
+ \mathcal C_0&=\Span_K\{X^Q,\ldots,X^{Q^{k-1}},
+                                      X+\delta X^{Q^k}\}, \tag{T}
+\end{align}
+where $\delta\in K^*$ in case (T) satisfies
+$\Norm_{K/\F_q}(\delta)\ne(-1)^{kn}$.
+These are literal polynomial-space equalities.
+
+More precisely, for every $N=n\ell$ with
+\begin{equation}
+                   N\ge\left\lceil13m_0/3\right\rceil+8.
+                   \label{eq:bound}
+\end{equation}
+the code $\mathcal C_N$ is MRD if and only if the analogous
+conditions hold with $K$ replaced by $\F_{q^N}$ (and the
+two polynomial spaces extended to that field).
+\end{thm}
+
+Generalized Gabidulin codes and their twisted analogues are
+classical \cite{Gab,Sheekey}. In \cite{BZZ}, Bartoli--Zini--Zullo
+studied exceptional spaces with a monomial of a prescribed
+index. In particular, in their Section 6 they conjectured
+nonexistence, for sufficiently large $n$, of positive-index
+Moore polynomial sets under the degree ordering in
+Proposition 4.13 or Theorem 4.15: the smallest monomial
+index is positive, there is a separable basis polynomial,
+and the remaining basis polynomials have degrees exceeding
+both its degree and the monomial index. Bartoli and Ghiandoni
+\cite{BG} gave further nonexistence results for
+three-dimensional spaces of a specified binomial type.
+The recent classification by Bartoli--Giannoni--Zini
+\cite{BGZ} concerns exceptional scattered polynomials of
+all indices, that is, the two-dimensional case with a
+monomial among the generators. Its main classification
+theorem is not used here. For dimension two our proof does
+use the classical group classification in the formulation
+of their Theorem 2.2 and the group-theoretic subdegrees
+in their Proposition 6.4. Our arbitrary-pair statement
+requires the additional treatment of a general rational
+function of two linearized polynomials.
+
+For fixed monomial supports the asymptotic Moore exponent
+problem of Bartoli--Zhou \cite{BZ} is a special case. We
+have also considered the monomial-support problem in the
+companion work \cite{WangMoore}, using a different inertia
+argument, and make no separate originality claim here for
+its consequences on exponent sets. The present result
+concerns arbitrary spaces of polynomials, including those
+without a monomial, and uses a projective evaluation
+argument when $k\ge3$.
+
+\begin{cor}\label{BZZ}
+The positive-index conjecture in Section 6 of \cite{BZZ}
+holds for all prime powers, also without the restriction
+$q>5$ in its higher-dimensional formulation. More generally,
+if a $k$-dimensional space, $k\ge3$, has an interior monomial
+and a separable polynomial, it is exceptional only if its
+normalized space is of type (G) or (T).
+\end{cor}
+Indeed, if the space contains a monomial its common kernel
+is zero, and the presence of a separable member makes the
+common Frobenius shift zero. The space (G) contains $X$,
+while in (T) \emph{every} separable member has highest
+$Q$-degree $k$. Neither possibility meets the stated
+positive-index degree ordering. In particular, in the
+finite-field version such codes fail to be MRD whenever
+$n$ exceeds the uniform bound of Theorem \ref{main}.
+
+\section{Normalization, incidence, and arithmetic descent}
+
+The normalization used in Theorem \ref{main} involves only
+polynomial composition. The common root space $U$ is
+stable under the arithmetic Frobenius. The subspace
+polynomial $R$ is therefore defined over $K$ and is
+$q$-linearized (this follows also by induction on
+$\dim_{\F_q}U$). Right divide each $f\in\mathcal C$ by $R$:
+successively cancel leading terms by multiples of
+$R(X)^{q^j}$. The $q$-linearized remainder has ordinary
+degree less than $|U|$ and vanishes on $U$, hence vanishes
+identically. The quotients define an injective linear map
+$\mathcal C\to\mathcal C'$. They have no common nonzero
+root since each such root has a preimage under $R$ in the
+algebraic closure, contradicting the definition of $U$.
+Removing the common minimum support $a$ yields the asserted
+$\mathcal C_0$ and $S$.
+
+If $S$ has a nonzero kernel element $x_1$ in a candidate
+field $\F_{q^N}$, extend it to $k$ independent vectors
+$x_1,\ldots,x_k$. The $k-1$ homogeneous evaluation
+conditions at $x_2,\ldots,x_k$ on $\mathcal C_N$ have a
+nonzero solution, which already vanishes at $x_1$.
+Thus every successful field requires $S$ to be a permutation.
+When it is a permutation, composing with it preserves
+kernel dimensions. Furthermore if $\gcd(g,N)>1$, then
+$\mathcal C_0$ consists of maps linear over
+$\F_{q^{\gcd(g,N)}}$. Evaluations at $1$ and at a non-$\F_q$
+scalar of this subfield are proportional; extend this pair
+to $k$ independent $\F_q$-vectors and again find a nonzero
+polynomial killing them. Consequently every successful
+field has $\gcd(g,N)=1$.
+
+We henceforth work with the normalized space $\mathcal C_0$.
+Over the algebraic closure $A$ of $K$ it consists of
+$Q$-linearized polynomials. Let $f_1,\ldots,f_k$ be a
+basis, and set $L=\sum_i b_i f_i$ for projective coefficient
+parameters $[b_1:\cdots:b_k]$. On the nonempty open subset
+$T\subset\PP^{k-1}$ where the coefficients of $X$ and
+$X^{Q^M}$ are nonzero, the universal root scheme is finite
+\'etale of rank $Q^M$: locally make the leading coefficient
+one and note that the derivative is a unit. Its geometric
+generic root space $V$ is an $M$-dimensional $\F_Q$-space,
+on which the geometric Galois group $G$ acts in $\GL_M(Q)$.
+In particular the finite \'etale cover of ordered independent
+$r$-frames has geometric components indexed by the $G$-orbits
+of such frames. This identification follows from equivalence
+of finite \'etale covers with finite sets carrying the
+fundamental group action, or, equivalently, from the generic
+finite separable algebra over the function field.
+
+For clarity we record the implication from a stable orbit
+to a bad finite-field code. Set
+\[
+ \Delta(X_1,\ldots,X_k)=\det(f_j(X_i))_{i,j=1}^k,\qquad
+ D(X_1,\ldots,X_k)=\det(X_i^{Q^{j-1}})_{i,j=1}^k.
+\]
+The nonzero polynomial $D$ is, up to a constant, the product
+of the distinct linear dependence equations over $\F_Q$.
+The polynomial $\Delta$ is nonzero, for one can echelonize
+the basis to distinct largest indices and inspect the
+leading determinant monomials. Every dependence hyperplane
+divides $\Delta$ by $Q$-linearity, and does so with
+multiplicity one: choose a basis whose first polynomial
+has nonzero derivative and the others have derivative
+zero. At $X_1=0$ the coefficient of $X_1$ in its determinant
+is the nonzero derivative times the nonzero
+$(k-1)$-variable evaluation determinant of the remaining
+independent basis polynomials. Linear changes in $\GL_k(Q)$
+send this hyperplane to every dependence hyperplane and
+multiply $\Delta$ by a nonzero scalar.
+
+If $M\ge k$, then
+$\deg\Delta>\deg D$, by a highest-degree echelon basis, so
+there is a residual hypersurface outside the dependence
+locus. The incidence of ordered independent $k$-tuples of
+roots with coefficient parameters in $\PP^{k-1}\setminus T$
+has dimension at most $k-2$: its fibers over parameters
+are finite since a nonzero polynomial has finitely many
+roots. Every tuple in $V(\Delta)\setminus V(D)$ arises
+from some projective parameter. Hence the good incidence
+over $T$ must dominate each residual hypersurface component.
+In particular at least one of its geometric components
+has dense image in such a component. In situations where
+the good incidence is geometrically irreducible there is
+one residual component, and it is defined over the field
+of coefficients. More generally, a good incidence component
+which dominates a hypersurface and is stable under arithmetic
+Frobenius has geometrically irreducible image closure
+defined over the same field.
+
+Arithmetic Frobenius on roots need only be semilinear
+over $\F_Q$, not linear when $Q$ is not a subfield of the
+coefficient field. Nevertheless it preserves independence,
+normalizes the geometric group, and permutes its frame
+orbits. Thus a unique orbit is stable. The determinants
+$\Delta,D$ themselves are defined over the coefficient
+field, including when $Q$ is not contained in it.
+When $k=2$, the projection of good incidence to tuple
+space is generically one-to-one on its image: a nonzero
+evaluation row has a unique projective kernel in a
+two-dimensional coefficient space, since there are no
+common nonzero roots. Thus every good independent-pair
+component dominates a curve off $D$.
+
+\section{Geometric monodromy in dimension at least three}
+
+\begin{lem}[Projective evaluation]\label{evaluation}
+Suppose $k\ge3$. The projective map
+$\psi(x)=[f_1(x):\cdots:f_k(x)]$, on nonzero $x\in A$,
+has generic fiber precisely $\F_Q^*x$. In particular
+there are only finitely many ordered pairs of nonzero
+nonproportional (over $\F_Q$) elements with the same image.
+\end{lem}
+\begin{proof}
+All positive support indices, when expressed in powers
+of $Q$, have greatest common divisor one. Echelonize
+by lowest support index, so that the first three basis
+elements have minima $0<s_2<s_3$ (the first minimum
+is zero). The polynomial $f_1$ has nonzero derivative;
+$f_2,f_3$ are respectively $Q^{s_2}$-th and
+$Q^{s_3}$-th powers of separable linearized polynomials.
+The projective rational map extends on $\PP^1$
+(by cancellation of common factors and homogenization).
+It is nonconstant and generically separable since
+$(f_1/f_3)'=f_1'/f_3\ne0$.
+
+Let $x$ be transcendental and $y$ a point in the geometric
+generic fiber. It is separably algebraic over $A(x)$,
+and for some $\lambda\ne0$,
+\[
+                        f_i(y)=\lambda f_i(x)\quad(1\le i\le k).
+\]
+Using the third equation, $\lambda$ is a $Q^{s_3}$-th power
+in $A(x,y)$. Extend $d/dx$ uniquely to this separable field.
+Then $\lambda'=0$ and also
+$(\lambda^{1/Q^{s_2}})'=0$. Differentiate the first equation
+to obtain $y'=\lambda$. Taking $Q^{s_2}$-th roots of the second
+equation before differentiating gives $y'=\lambda^{1/Q^{s_2}}$.
+Hence $\lambda^{Q^{s_2}}=\lambda$, so $\lambda\in A$.
+
+For a fixed $\lambda$ there is at most one $y$ solving all
+the equations, as the difference of any two is a common
+root of the basis. Its conjugates over $A(x)$ solve the
+same equations, and separability forces $y\in A(x)$.
+One of these equations is monic in $y$ after division
+by a nonzero leading constant; thus $y$ is integral
+over $A[x]$ and belongs to $A[x]$. Comparing degrees
+gives $y=b x+c$ with $b\ne0$. The constant term $c$ is a
+common root, hence zero. The coefficient relations over
+the support yield $b^{Q^j}=\lambda$ at every occurring
+index $j$. Index zero gives $b=\lambda$, and the support
+gcd gives $b\in\F_Q^*$. Conversely these scalars preserve
+$\psi$. Finally the fiber product of the finite morphism
+$\PP^1\to\psi(\PP^1)$ with itself is finite over each
+factor. Its components dominating the first factor are
+exactly the scalar graphs, by the generic-fiber conclusion.
+Any other components have dimension zero. This proves the
+finiteness assertion.
+\end{proof}
+
+Assume $M\ge k\ge3$; $M=k-1$ is already the entire space
+of $Q$-linearized polynomials of degree at most $k-1$,
+which is (G). Over the irreducible open set of
+pairs $(x,y)\in\A^2$ with $\psi(x)\ne\psi(y)$ and both
+coordinates nonzero, the equations $L(x)=L(y)=0$ define a
+projective $\PP^{k-3}$-bundle. By Lemma \ref{evaluation},
+the remaining nonproportional equal-image pairs are finite.
+Remove from parameter space the hyperplanes of parameters
+killing any of those finitely many points; these are proper
+because the basis has no common nonzero root. The generic
+root space contains independent pairs, none among the
+exceptional pairs. Hence the finite \'etale incidence of
+ordered independent pairs over this restricted $T$ is
+a nonempty open subset of that irreducible bundle. This
+proves geometric transitivity on independent pairs, and
+in particular double transitivity on the projective points
+of $V$.
+
+Theorem I of Cameron--Kantor \cite{CK} now states that a
+subgroup of $\semilin(M,Q)$ with $M\ge3$ acting doubly
+transitively on projective points contains $\SL_M(Q)$ or
+is $A_7$ in $\SL_4(2)$. We are in precisely this situation,
+with $G\le\GL_M(Q)$.
+
+Let $a_0,a_M$ be the constant-index and largest-index
+coefficient forms on parameter space, respectively.
+For a basis $v_1,\ldots,v_M$ of the universal root space
+write
+$\theta=\det(v_i^{Q^{j-1}})_{i,j=1}^M$.
+Shifting columns by the $Q$-Frobenius and substituting
+$L(v_i)=0$ gives
+\begin{equation}
+          \theta^{Q-1}=(-1)^M a_0/a_M. \label{det}
+\end{equation}
+The root group acts on $\theta$ by determinant. If the
+endpoint forms are independent, the quotient $a_0/a_M$
+has valuation one along its zero hyperplane, and the
+Kummer polynomial in \eqref{det} is irreducible over the
+geometric function field (Eisenstein at that divisor).
+When $G$ contains $\SL_M(Q)$ its determinant image
+is therefore full, so it equals $\GL_M(Q)$. If the
+endpoint forms are proportional, equation \eqref{det}
+instead makes $\theta$ a constant and $G=\SL_M(Q)$
+in the special-linear alternative.
+
+If $M>k$, $\SL_M(Q)$ is transitive on ordered independent
+$k$-frames, by extending frames to bases and adjusting
+a spare vector's scalar to give determinant one. If $M=k$
+and endpoints are independent, the same holds for $\GL_M(Q)$.
+Consequently in either case geometric transitivity gives
+a stable residual hypersurface component by Section 2.
+
+In the exceptional $A_7$ case, $Q=2$ and the arithmetic
+group is contained in $\GL_4(2)\cong A_8$. It normalizes
+the geometric $A_7$, which is self-normalizing: a proper
+larger subgroup would have index two or four in the
+simple group $A_8$, impossible by the coset action.
+Thus the arithmetic group is already $A_7$. Every geometric
+frame component is arithmetic-stable, and, by the incidence
+dimension argument, at least one dominates a residual
+hypersurface. This works also for $k=4$; transitivity of
+$A_7$ on full frames is not needed.
+
+If $M=k$ and the endpoints are proportional, write
+$a_0=c a_M$ for $c\ne0$. The $k$-dimensional space is
+the entire hyperplane given by this equation among the
+$Q$-linearized polynomials of degree at most $k$. It is
+therefore (T), with $\delta=1/c$. This completes the
+geometric alternatives in dimension at least three.
+
+\section{The two-dimensional pencil: inertia and relative fields}
+In this section, abbreviate the normalized scalar field size
+$Q$ by $u$, and assume $k=2$. Denote a basis of
+$\mathcal C_0$ by $f,h$ with $f$ separable and $h'=0$.
+Write $s\ge1$ and $r\le M$ for the least and largest
+$u$-support index of $h$. First dispose of the case
+$s=M>1$, in which $h=cX^{u^M}$ is a monomial.
+Subtracting a multiple of $h$ makes the highest index
+of $f$ less than $M$. For any finite extension
+$\F_{q^N}$, the trace-adjoint of a $q$-linear map,
+followed by the output Frobenius power $u^M$, preserves
+rank and sends each polynomial
+\[
+ L(X)=\sum_{i=0}^M a_i X^{u^i}
+ \quad\hbox{to}\quad
+ L^*(X)=\sum_{i=0}^M a_i^{u^{M-i}} X^{u^{M-i}} .
+\]
+Indeed for the nondegenerate trace pairing over $\F_q$,
+the adjoint of a term $a_iX^{q^{gi}}$ is
+$(a_iX)^{q^{-gi}}$ as a map on the field, and applying
+the output $q^{gM}$-power gives the stated formula.
+Every member outside the monomial direction is,
+up to a nonzero output scalar, $f-th$ with $t$ in the
+field; its reverse is $f^*-tcX$. The monomial direction
+is a permutation on every field. Hence the entire pencil
+is MRD on a candidate field if and only if
+the pencil spanned by $f^*,cX$ is MRD there.
+This new pencil contains $X$, has no common nonzero
+root, and still has maximum $u$-index $M$ and support gcd
+one: the supports have been reflected about $M$,
+and both endpoints occur. Its derivative-zero generator
+has minimum $<M$, since otherwise the original $f$
+would be a multiple of $X$ and the normalized gcd
+would force $M=1$. Thus the analysis below applies
+to the reversed pencil, with $cX$ as its separable basis
+member and $f^*$ as its derivative-zero member. Because it contains $X$ it
+cannot be of type (T), or of type (G) with $M>1$.
+This reduction preserves the degree bound for the
+finite-field argument. We may henceforth assume $s<M$
+whenever $M>1$.
+
+Since the polynomials have no
+common nonzero root, the rational function $\phi=f/h$
+(after the common factor $X$ is canceled) has degree
+$u^M-1$. Its derivative is $f'/h\ne0$. Thus the
+geometric group of $f(X)-t h(X)$ is transitive on
+the nonzero roots, which form $V\setminus\{0\}$.
+For $M\ge3$, our aim is to find one arithmetic-stable orbit
+on ordered independent pairs, or to exclude the relevant
+group alternative.
+
+\begin{lem}[Wild inertia]\label{wild}
+Place $z=1/t$ and work over $A((z))$ with the equation
+$z f(X)-h(X)=0$. There are inertia-stable subspaces
+$W\subset U\subset V$ of dimensions $s,r$ respectively,
+with $U=V$ if $r=M$. For the wild $p$-subgroup $P$ of
+inertia $I$ ($p=\operatorname{char}A$), we have
+\[
+ \Fix(P)=W,\quad (P-1)V\subset U,\quad
+ (I-1)U\subset W,\quad (P-1)W=0.
+\]
+Here the notation $(P-1)V\subset U$ means that
+$(\rho-1)V\subset U$ for every $\rho\in P$.
+Inertia $I$ is transitive on $W\setminus\{0\}$, and $P$
+is transitive on each nonzero residue fiber of $U/W$.
+If $r<M$, $P$ is also transitive on each nonzero coset
+of $U$ in $V$. In particular $|P|\ge u^r$ if $r<M$,
+and $|P|\ge u^s$ if $r=M$. Each $\rho\in P$ has
+$(\rho-1)^3=0$; when $r=M$ it has $(\rho-1)^2=0$.
+\end{lem}
+\begin{proof}
+The lower Newton polygon for the local equation has
+the following nonzero root valuations:
+\[
+       \frac1{u^s-1},\quad 0,\quad
+          -\frac1{u^M-u^r}
+\]
+with the last group absent when $r=M$ and the middle
+group absent if $r=s$. Their respective counts are
+$u^s-1$, $u^r-u^s$, $u^M-u^r$. Indeed the coefficients
+at indices $0,s,r$ have valuations $1,0,0$ and,
+when $r<M$, the one at index $M$ has valuation $1$.
+The other coefficients lie on or above the indicated
+edges. The small-root space $W$ and the space $U$ of
+integral roots (both including zero) are subspaces by
+additivity and the valuation inequality. Small roots
+split in the tame extension obtained by adjoining
+$z^{1/(u^s-1)}$: substitute $X=z^{1/(u^s-1)}Y$ and
+use Hensel's lemma on the polynomial of the nonzero
+residues, of the form $cY^{u^s-1}+c'$ with nonzero
+constants. Their valuation denominator proves
+transitivity of inertia on the nonzero small roots.
+In particular $P$ fixes $W$ pointwise.
+
+Each nonzero root $\beta$ of the reduction $h$ gives an
+integral residue fiber of $u^s$ roots. Indeed, shifting
+$X=\beta+Y$, the constant term of $z f(X)-h(X)$ has
+valuation one, because $f(\beta)\ne0$, and the first
+Newton edge gives $u^s$ roots of valuation $1/u^s$.
+The inertia orbit of each is divisible by $u^s$ by the
+valuation denominator, and stays within this fiber.
+It is the whole fiber. Its wild orbit is also the
+whole fiber, as the tame quotient has order prime to $p$.
+As the residue field is algebraically closed, inertia
+acts trivially after reduction of integral roots.
+
+For a large root $v$, wild inertia fixes its leading
+term: in the splitting field its action on a uniformizer
+is the identity modulo the next valuation level, and
+it acts trivially on residue units. Thus $\rho(v)-v$
+has larger valuation than $v$. Being another root, it is
+integral. So wild inertia acts trivially on $V/U$.
+When $r<M$, the denominator of the large-root valuation
+equals the number $u^r(u^{M-r}-1)$ of large roots.
+Inertia is transitive on them. Its wild orbit has the
+$p$-part $u^r$ of this size and stays within a coset of $U$,
+so it fills that coset. These statements give precisely
+the fixed-space, nilpotence and order assertions.
+\end{proof}
+
+Use the classical Hering classification for a
+nonzero-vector-transitive subgroup of $\GL_M(u)$,
+in the relative-field form of \cite[Theorem 2.2]{BGZ}
+and the more detailed sporadic list of
+\cite[Lemma 3.1]{LPS}. Apart from the sporadic possibilities
+below, $G$ normalizes an extension-field structure
+$E=\F_{u^d}$, with $M=e d$, and is semilinear over it.
+It contains respectively a normal $\SL_e(E)$,
+a normal $\Sp_e(E)'$ when $e\ge4$ is even,
+or a normal $G_2(E)'$ with $e=6$ in even characteristic;
+the case $e=1$ is a subgroup of $\semilin_1(u^M)$.
+The field structure contains the original scalar
+$\F_u$. We first treat the small relative dimensions.
+
+Put $P_0=P\cap\GL_e(E)$. It is normal in $I$ since
+the latter acts semilinearly for this field structure.
+The quotient $P/P_0$ is cyclic and, by Lemma \ref{wild},
+its order is at most $p$ if $p$ is odd and at most four
+if $p=2$; if $r=M$, at most $p$ in either characteristic.
+Indeed the unipotent exponent follows from
+$(\rho-1)^3=0$ (or square zero when $r=M$).
+
+\subsection*{Relative dimension one}
+More generally assume $P_0=1$. Then $P$ is cyclic,
+generated by $\rho$, and $\Fix(\rho)=W$. When $r=M$,
+$u^s\le|P|\le p$ forces $u=p$, $s=1$, and the
+rank $M-1$ of $\rho-1$ exceeds its image space $W$.
+For $r<M$, the bounds $u^r\le|P|$ and $M-s\le r$
+exclude odd $p$, since they require $r=s=1$.
+In characteristic two they leave only $(u,r)=(2,1),
+(4,1),(2,2)$. The first two contradict the rank bound;
+in the last, $s=2$ would imply $U=W$, so $P$ has exponent
+two and cannot be cyclic of order at least four.
+If $s=1$, the rank bound forces $M=3$. An order-four
+field automorphism would require $4\mid d\mid M$,
+impossible. Thus when $M\ge3$ the group $P_0$ is
+nontrivial in all semilinear cases. Relative dimension
+one is excluded, since $\GL_1(E)$ has order prime to $p$.
+
+\subsection*{Relative dimension two: lower-degree denominator}
+Here $M=2d$, $d\ge2$. A nontrivial $p$-subgroup of
+$\GL_2(E)$ is conjugate into the upper unitriangular
+group and fixes a unique $E$-line $W_E$. Every nonidentity
+element has image $W_E$ after subtracting the identity.
+It follows from Lemma \ref{wild} that
+$W\subset W_E\subset U$; also $|P_0|\le u^d$.
+Write $a=|P/P_0|$. The order bound gives
+\begin{equation*}
+                         r-d\le\log_u a.
+\end{equation*}
+If $s=d$, then $P$ fixes $W_E$ pointwise and hence
+has trivial field action; thus $a=1$ and $r=s=d$.
+Otherwise $s<d$. Choose $\rho\in P$ generating the
+field quotient, which acts by a field automorphism of
+order $a$. The subgroup $P_0$ acts trivially on $W_E$
+and on $V/W_E$. The space $W$ is the fixed space of
+$\rho$ on $W_E$, and is nonzero. Scaling by a fixed vector
+identifies its fixed field as having dimension $d/a$
+over $\F_u$, so $s=d/a$. On the quotient $E$-line
+$V/W_E$, the induced $\rho$ has order $a$
+(the field action has order $a$, and $\rho^a\in P_0$).
+It has a nonzero fixed vector because it is a $p$-group
+acting on the $|E|-1$ nonzero vectors. Its fixed
+dimension is similarly $d/a$. The rank on the quotient
+is at most $r-d$. Hence
+\begin{equation}
+          d(1-1/a)\le r-d\le\log_u a,\qquad a\mid d.
+          \label{eq:rank}
+\end{equation}
+For $a>1$ in odd characteristic we have $a=p$ and
+$d\ge p$, impossible since $p-1>1$.
+For $p=2$, $a=4$ is impossible since $d\ge4$,
+and $a=2$ forces $u=2$, $d=2$, $r=3$, $s=1$.
+
+In this last exceptional case $G$ contains $\SL_2(4)$
+and a nontrivial field automorphism. The ordered
+$E$-independent pairs divide under $\SL_2(4)$ into
+three determinant classes of size $60$; the semilinear
+element acts on their labels by $\lambda\mapsto
+c\lambda^2$ on $\F_4^*$ for some $c\ne0$. This
+permutation has exactly one fixed label and a transposition.
+Under $G$, the combined orbits therefore have a unique
+largest one, of size $180$ or $120$. It is larger than
+the set of all $E$-dependent nonzero pairs, of size $45$.
+It is thus arithmetic-stable and consists of independent
+pairs over $\F_u$, as required.
+
+It remains in this case to exclude $r=s=d$, where
+$h$ is a single monomial $cX^{u^d}$. Because $G$ preserves
+the $E$-lines in $V\setminus\{0\}$, these give a system of
+blocks of size $u^d-1$ for the cover $\phi$. The
+block--intermediate-field correspondence and L\"uroth's
+theorem yield $\phi=A_1\circ B$ with
+$\deg B=u^d-1$ and $\deg A_1=u^d+1$. Its only poles are
+at $0,\infty$, of orders $u^d-1$ and $u^{2d}-u^d$.
+They cannot lie over the same outer pole, since then
+its multiplicity $u^d+1$ divides both orders.
+They lie over distinct outer poles, so $B$ is totally
+ramified at $0$ and at $\infty$. After a change of target
+coordinate, $B=X^{u^d-1}$. Thus $\phi$ is invariant
+under multiplication of its input by $\F_{u^d}^*$.
+Since $h$ is $E$-linear, so is $f$. This contradicts
+the normalized support gcd one.
+
+\subsection*{Relative dimension two: full-degree denominator}
+Here the nonzero sum of images $(\rho-1)V$ over
+$\rho\in P_0$ is an $E$-linear subspace contained in $W$.
+It is $I$-stable, because $P_0$ is normal and $I$ is
+semilinear. Inertia is transitive on $W\setminus\{0\}$,
+so the sum equals $W$. Consequently $d\mid s$, hence
+$s=d$ since $s<M=2d$ by the reversal reduction.
+The poles of $\phi$ are a pole at zero of
+order $u^d-1$ and $u^d-1$ nonzero poles of order $u^d$,
+with no pole at infinity. Use the decomposition
+$\phi=A_1\circ B$ from the $E$-line blocks as before.
+The zero pole cannot share a fiber with another pole:
+then its outer multiplicity divides the two coprime
+orders, and its inner multiplicity would already be
+$\deg B=u^d-1$. Thus $B$ is total at zero, over a simple
+outer pole. For any other outer pole the inner
+multiplicities sum to $u^d-1$ and are all equal to
+a power of $p$, since all the $\phi$-multiplicities
+there are $u^d$. This forces inner multiplicity one.
+Hence there is exactly one other outer pole, with
+multiplicity $u^d$.
+
+The generic fibers of $B$ are $E$-lines of roots
+with zero removed, hence are $\F_u$-subspaces without
+zero. Write $B=b/c$ in relatively prime polynomials
+over $A$. The generic-fiber polynomial $X(b-vc)$
+is a scalar multiple of a subspace polynomial over
+$A(v)$, where $v$ is a transcendental target parameter.
+Comparing coefficients in $v$ shows $Xb$ and $Xc$ are
+$u$-linearized. Change the target so that $B(0)=\infty$.
+Total ramification there allows us to write
+$B=b_1(X)/X^{u^d}$ with $b_1$ separable and
+$u$-linearized: the reduced denominator is a scalar
+multiple of $X^{u^d-1}$, and multiplying numerator and
+denominator by $X$ gives the asserted form. Let $v_0$
+be the finite target value of the other outer pole.
+The roots and multiplicities of $h$ now give
+\[
+                  h=C(b_1-v_0X^{u^d})^{u^d}
+\]
+for a nonzero scalar $C$. Since $\phi'=f'/h$ and
+$B'=b_1'/X^{u^d}$, the chain rule yields
+\[
+ A_1'(B(X))=\text{const}\cdot X^{-u^d(u^d-1)}
+                                   (B(X)-v_0)^{-u^d}.
+\]
+Therefore $X^{u^d(u^d-1)}\in A(B(X))$.
+The extension $A(X)/A(B(X))$ is separable, since its
+degree is prime to $p$. The unique $u^d$-th root of
+this element, namely $X^{u^d-1}$, belongs to the
+intermediate field. Equality of degrees gives
+$A(B(X))=A(X^{u^d-1})$. Hence $B$ is a M\"obius
+transform of $X^{u^d-1}$; its sole pole at zero
+forces $b_1$ supported at indices $0,d$.
+It follows that $h$ and $f$ are $E$-linear, again
+contradicting the normalized support gcd.
+
+\section{The remaining two-dimensional pencil groups}
+
+Continue to assume $M\ge3$ in the normalized pencil.
+In the large relative dimensions and the sporadic cases
+we use orbit sizes. The arithmetic group sends each
+geometric pair orbit to one of the same size and preserves
+$\F_u$-independence. Thus it suffices to find an orbit
+of some size which is unique among all nonzero pair
+orbits and consists of independent pairs.
+
+For the normal subgroup $H=\SL_e(E)$ with $e\ge3$,
+the $E$-independent ordered pairs form a single $H$-orbit,
+of size $(|V|-1)(|V|-|E|)$, larger than the total
+number of $E$-dependent nonzero pairs. It is already
+a $G$-orbit because the semilinear group preserves
+$E$-independence, and is uniquely largest.
+
+In the symplectic case with $e\ge4$, except for
+$(e,|E|)=(4,2)$, we have $H=\Sp_e(E)'=\Sp_e(E)$.
+For a nonzero vector $v$, Witt's extension theorem
+gives the following suborbits on nonzero vectors for
+its stabilizer: $|E|-1$ singletons proportional to $v$;
+one orbit of size $L=|E|^{e-1}-|E|$ of independent
+vectors orthogonal to $v$; and $|E|-1$ orbits of size
+$|E|^{e-1}$ corresponding to the nonzero pairing
+values. The independent orthogonal orbit has unique
+size $L$, and no union of the other suborbits has that
+size, since the singleton total is smaller and every
+other nonsingleton is larger. As $H$ is normal in $G$,
+the $G$-stabilizer permutes the $H$-stabilizer suborbits,
+hence this orbit is unchanged and remains uniquely of
+its size among $G$-suborbits. Since $G$ is transitive
+on nonzero vectors, the corresponding full ordered-pair
+orbit is unique of size $(|V|-1)L$.
+
+For $H=G_2(E)'$ in even characteristic we use the
+subdegrees specified in \cite[proof of Proposition 6.4]{BGZ}.
+For $|E|=2$, $H\cong\operatorname{PSU}_3(3)$ and the
+subdegrees are $1,6,16,16,24$; the cited paper obtains this
+small finite list by MAGMA. We rely on that reported
+group computation. For $|E|>2$, Wilson's split-octonion
+description, as worked out in the cited proof, gives
+$|E|-1$ singletons proportional to $v$, an orbit of size
+$|E|^3-|E|$, another of size $L=|E|^5-|E|^3$, and
+remaining orbits of size at least $|E|^5$.
+In either case the indicated suborbit (size $24$ or $L$)
+is not proportional and its size is not a sum of the
+sizes of other suborbits. The same normality and
+orbit-size argument produces an arithmetic-stable
+independent pair component. This uses only the
+group-theoretic subdegrees, not a classification of
+polynomial pencils imported from that work.
+
+For the odd-characteristic sporadic groups with $M\ge3$,
+\cite[Lemma 3.1]{LPS} gives $u=3$, $M=4$ or $6$:
+either an extraspecial normal $2^{1+4}$ with quotient
+in $S_5$, a subgroup normalizing $\SL_2(5)$ in
+dimension four, or $\SL_2(13)$ in dimension six.
+In all these cases the $3$-part of the group order is
+at most three. This is immediate for the first case
+and for $\SL_2(13)$ of order $2184$. In the $\SL_2(5)$
+case its four-dimensional representation over $\F_3$
+is irreducible: any proper composition series would
+have factors of dimensions at most three, on which the
+group acts trivially since $\GL_j(3)$ has no factor
+five for $j\le3$ and the normal closure of an order-five
+element is $\SL_2(5)$. The remaining action would be
+unipotent, impossible for a nontrivial perfect group.
+The centralizer thus has order prime to three by
+Schur's lemma and the finite division-ring theorem.
+The automorphism group of $\SL_2(5)$ injects into
+$\operatorname{Aut}(A_5)=S_5$ (the group is perfect),
+so its normalizer also has $3$-part at most three.
+Lemma \ref{wild} excludes these groups except possibly
+$r<M$, $r=s=1$, or $r=M$, $s=1$. In either exception
+$P$ fixes $W$ pointwise, maps $V$ into $W$ after
+subtracting the identity, and has fixed space $W$.
+As $u=3$ is prime, $P$ is identified with an $\F_3$-linear
+subspace of $\Hom_{\F_3}(V/W,W)$, whose common
+annihilator is zero. Since $W$ is one-dimensional, this
+requires the full $(M-1)$-dimensional dual space,
+contradicting $|P|\le3$.
+
+The even-characteristic sporadic cases are $u=2,M=4$,
+$G=A_7$ or $A_6$. For $A_7$, the self-normalizer
+argument in Section 3 applies. For $A_6$, including the
+case $\Sp_4(2)'$, the natural $\F_2^4$-module can be
+modeled as the even subsets of six letters modulo
+complement. Its nonzero vectors correspond to the
+fifteen two-element subsets. The stabilizer of such a
+subset has suborbits of sizes $1,8,6$ determined by
+intersection size; transitivity follows by permuting
+the two pairs, and adjusting parity by a permutation
+fixing both pairs if necessary. This gives independent
+suborbits of distinct sizes and so arithmetic-stable
+pair orbits. To see that any $A_6$ in
+$\GL_4(2)\cong A_8$ has the same action up to conjugacy,
+consider its permutation action on eight letters. By
+simplicity any nontrivial orbit has size at least six;
+size seven does not divide its order. Size eight would
+give a subgroup of order $45$, with normal Sylow
+five-subgroup by Sylow's congruence and divisibility
+conditions. The normalizer of a cyclic order-five
+subgroup in $A_6$ has order at most $20$, contradiction.
+Thus the subgroup is alternating on six letters and
+fixes the other two, hence conjugate to the stated
+model. This completes the cases $M\ge3$ for a
+two-dimensional pencil.
+
+If $M=1$, the two-dimensional space is (G).
+If $M=2$, by the reversal reduction we can take $s=1$.
+Lemma \ref{wild} gives the full unipotent translation
+group $\Hom_{\F_u}(V/W,W)$, of order $u$: in this
+dimension it acts on a nonzero fiber with $u$ points
+and is contained in that group. Conjugating by
+transitive $G$ gives the corresponding full unipotent
+groups for every image line. They generate $\SL_2(u)$.
+The determinant identity \eqref{det}, now for a
+two-element frame, applies. If the endpoint forms are
+independent, then precisely as in Section 3 the
+determinant image is full, so $G=\GL_2(u)$, and the
+unique orbit of independent pairs is arithmetic-stable.
+If endpoints are proportional, the space is (T),
+as in Section 3. This completes the geometric
+classification for all $k\ge2$.
+
+\section{Norm conditions and the effective bound}
+
+Return to the notation $Q=q^g$. On a candidate
+field $K_N=\F_{q^N}$ with $\gcd(g,N)=1$, the powers
+of the automorphism $\sigma:x\mapsto x^Q$ run through
+the Galois group of $K_N/\F_q$. For any nonzero
+polynomial in $\sigma$ of degree $r$, its kernel as an
+$\F_q$-linear map has dimension at most $r$.
+For example, induct on $r$ by factoring on the right
+an operator $\sigma-\alpha$ after finding a nonzero
+root; this operator has one-dimensional kernel over
+the fixed field, and reduces degree by one. Equivalently,
+one has the generalized Moore determinant criterion.
+Consequently (G) is MRD on every field with the gcd
+condition.
+
+For (T), suppose a nonzero member vanishes on $k$
+independent vectors in $K_N$ over $\F_q$. The generalized
+Moore criterion for $\sigma$ implies their $Q$-Moore
+determinant $\theta$ is nonzero, and the polynomial
+has $Q$-degree exactly $k$. Equation \eqref{det}
+with $a_0/a_k=1/\delta$ gives
+\[
+             \theta^{Q-1}=(-1)^k/\delta .
+\]
+The image of $x\mapsto x^{Q-1}$ on $K_N^*$ is the
+norm-one subgroup to $\F_q$ when $\gcd(g,N)=1$.
+Thus $\Norm_{K_N/\F_q}(\delta)=(-1)^{kN}$ is necessary
+for such a bad kernel. If the norm equality fails,
+the code is MRD.
+
+Conversely suppose there is norm equality and the gcd
+condition holds. The equation for $\theta$ has a nonzero
+solution in $K_N$. When $Q>2$, the geometric group for
+the full-degree twisted space was shown to be $\SL_k(Q)$;
+for $k\ge3$ the exceptional $A_7$ has $Q=2$, and the
+dimension-two calculation is direct. Its orbits on
+full independent frames are indexed by the determinant
+values, each a root of the displayed equation. The
+orbit with value in $K_N$ is stable under Frobenius,
+even if $\F_Q$ is not contained in $K_N$, since the
+determinant polynomial has coefficients defined over
+$\F_q$. For $Q=2$ there is only one determinant value;
+if the exceptional $A_7$ occurs, each frame orbit is
+stable as already shown. The incidence component for
+the chosen frame orbit maps onto a hypersurface
+component: every such independent $k$-frame uniquely
+determines a monic $Q$-linearized subspace polynomial
+of degree $k$, hence its coefficient line is unique.
+The result is an absolutely irreducible hypersurface
+defined over $K_N$, outside the dependence locus.
+This argument and the geometric alternatives of
+Sections 3--5 give such a hypersurface for every
+obstructed normalized space or forbidden twist norm.
+For the reverse-pencils of Section 4, apply the
+obstruction to the reversed space; rank equivalence
+then suffices.
+
+We now prove the uniform effective threshold. Each absolutely irreducible
+residual component obtained above has degree
+$d<2q^{m_0}$, since the degree of $\Delta$ is bounded
+by the sum of the $q$-powers of the distinct largest
+support indices of an echelon basis. The dependence
+polynomial also has degree $h<2q^{m_0}$, using
+$k-1\le M$. For an absolutely irreducible affine
+hypersurface of degree $d$ over a field of size $B$,
+the point bound of Cafure--Matera \cite[Theorem 5.2]{CM}
+and the degree bound on intersection with the second
+hypersurface give, as in the proof of Zahid
+\cite[Theorem 2]{Zahid}, at least
+\[
+ B^{k-1}-(d-1)(d-2)B^{k-3/2}
+             -\big(5d^{13/3}+d(d+h-1)\big)B^{k-2}
+\]
+nonsingular rational points outside the dependence
+hypersurface. The proof uses an intersection bound
+$d(d-1)B^{k-2}$ for the singular locus and
+$dhB^{k-2}$ for intersection with the dependence
+hypersurface; these work equally for the nonhomogeneous
+determinants here. Put $B=q^N$ and assume \eqref{eq:bound}.
+The three error ratios satisfy
+\[
+ \frac{d^2}{\sqrt B}\le\frac14,\qquad
+ \frac{5d^{13/3}}B< \frac12,\qquad
+ \frac{d(d+h-1)}B\le\frac1{32}.
+\]
+Indeed the first bound uses
+$4q^{-m_0/6-4}\le1/4$, the second
+$5\cdot2^{13/3}q^{-8}<1/2$, and the third
+$8q^{-7m_0/3-8}\le1/32$. Their sum is less than one.
+Thus the indicated rational point exists. Its coordinates
+are independent over $\F_Q$ and hence over $\F_q$, and
+their evaluation determinant vanishes in $K_N$.
+This gives a codeword with kernel dimension at least $k$,
+so the space is not MRD. If $S$ is not a permutation or
+the gcd condition fails, Section 2 already gave direct
+obstructions. This proves the effective statement.
+
+Finally, if infinitely many extensions succeed, then
+$S$ is a permutation on the base field (a base-field
+kernel persists on every extension) and $\gcd(g,n)=1$.
+The classification for a sufficiently large successful
+extension forces the literal normalized (G) or (T)
+space already over $K$ by descent of linear coefficient
+relations. In case (T) the scalar $\delta$ lies in $K$:
+the endpoint forms are proportional over an extension,
+hence their ratio lies in the original field. If the
+base norm of $\delta$ equals $(-1)^{kn}$, the forbidden
+norm equality persists on all extensions, as norms
+of elements from $K$ are raised to the power $\ell$.
+So a successful infinite sequence requires the stated
+base norm condition.
+
+Conversely, if the base conditions hold, choose extension
+multipliers $\ell\equiv1$ modulo the least common
+multiple of the degrees over $K$ of all nonzero roots of
+$S$ (each degree greater than one), the integer $g$,
+and, in case (T), the order of
+$\Norm_{K/\F_q}((-1)^k/\delta)$ in $\F_q^*$. The
+resulting infinite progression preserves permutation,
+gcd, and nontrivial norm conditions. Thus each extension
+is MRD, by the sufficiency already proved. This completes
+Theorem \ref{main}.
+
+\section*{Scope and AI-use statement}
+The classification concerns coefficient-linear spaces of
+fixed polynomials under scalar extension. It does not
+classify arbitrary finite-field MRD codes with degree
+varying with the field, nor codes that are only
+$\F_q$-linear rather than coefficient-field-linear.
+It includes dimension two without a prescribed monomial;
+the dimension-at-least-three argument is independent of
+the recent two-dimensional group-subdegree input.
+
+AI contributed substantially to formulation of the proofs,
+monodromy analysis, identifying and repairing technical
+cases, literature checks, and preparation of the manuscript.
+The arguments are given in conventional mathematical form
+for independent verification. In dimension two one
+small-group subdegree computation is cited rather than
+reproduced, as identified in Section 5.
+The work has not been externally peer reviewed or formally
+verified.
+
+\begin{thebibliography}{99}
+\bibitem{BG} D.~Bartoli and F.~Ghiandoni,
+\emph{On 3-dimensional MRD codes of type
+$\langle X^{q^t},X+\delta X^{q^{2t}},G(X)\rangle$},
+Des. Codes Cryptogr. \textbf{93} (2025), 1217--1236,
+\href{https://arxiv.org/abs/2403.01887}{arXiv:2403.01887}.
+\bibitem{BGZ} D.~Bartoli, A.~Giannoni and G.~Zini,
+\emph{The classification of exceptional scattered polynomials},
+preprint, December 15, 2026,
+\href{https://arxiv.org/abs/2612.25629v1}{arXiv:2612.25629v1}.
+\bibitem{BZZ} D.~Bartoli, G.~Zini and F.~Zullo,
+\emph{Linear maximum rank distance codes of exceptional type},
+IEEE Trans. Inform. Theory \textbf{69} (2023), 3627--3636,
+\href{https://arxiv.org/abs/2110.08102}{arXiv:2110.08102}.
+\bibitem{BZ} D.~Bartoli and Y.~Zhou,
+\emph{Asymptotics of Moore exponent sets},
+J. Combin. Theory Ser. A \textbf{175} (2020), 105281,
+\href{https://arxiv.org/abs/1907.11100v2}{arXiv:1907.11100v2}.
+\bibitem{CK} P.~J.~Cameron and W.~M.~Kantor,
+\emph{2-transitive and antiflag transitive collineation groups
+of finite projective spaces}, J. Algebra \textbf{60}
+(1979), 384--422.
+\bibitem{CM} A.~Cafure and G.~Matera,
+\emph{Improved explicit estimates on the number of solutions
+of equations over a finite field}, Finite Fields Appl.
+\textbf{12} (2006), 155--185.
+\bibitem{Gab} E.~M.~Gabidulin,
+\emph{Theory of codes with maximum rank distance},
+Problems Inform. Transmission \textbf{21} (1985), 1--12.
+\bibitem{LPS} M.~W.~Liebeck, C.~E.~Praeger and J.~Saxl,
+\emph{Regular subgroups of primitive permutation groups},
+Mem. Amer. Math. Soc. \textbf{203} (2010), no.~952.
+\bibitem{Sheekey} J.~Sheekey,
+\emph{A new family of linear maximum rank distance codes},
+Adv. Math. Commun. \textbf{10} (2016), 475--488.
+\bibitem{WangMoore} Z.~Wang,
+\emph{Absolute irreducibility of generalized Moore quotients
+and fixed exponent sets over small finite fields},
+companion manuscript, January 1, 2027.
+\bibitem{Zahid} J.~Zahid,
+\emph{Non-singular points on hypersurfaces over $\F_q$},
+J. Math. Sci. \textbf{171} (2010), 731--735,
+\href{https://arxiv.org/abs/1001.0684}{arXiv:1001.0684}.
+\end{thebibliography}
+\end{document}

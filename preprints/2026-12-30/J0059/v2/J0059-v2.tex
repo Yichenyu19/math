@@ -1,0 +1,290 @@
+\documentclass[11pt]{amsart}
+\usepackage{amsmath,amssymb,mathtools,hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\divv}{\operatorname{div}}
+\newcommand{\Lip}{\operatorname{Lip}}
+\title[De Giorgi's Cartesian-area conjecture]{A solution to De Giorgi's Cartesian-area conjecture in arbitrary dimension and codimension}
+\author{Zhen Wang}
+\address{School of Mathematics, China University of Mining and Technology, Xuzhou, China}
+\email{w1957474816@gmail.com}
+\date{January 1, 2027}
+\subjclass[2020]{49J45, 49N60, 35J57, 49Q20}
+\keywords{Cartesian area, De Giorgi conjecture, Neumann problem, quantitative calibration}
+\setlength{\emergencystretch}{2em}
+\addtolength{\textheight}{0.25in}
+\begin{document}
+\begin{abstract}
+We prove De Giorgi's 1992 Cartesian-area conjecture in its full vector-valued formulation: for every domain dimension and target dimension, sufficiently small bounded data, with amplitude threshold independent of the radius of the ball, guarantee attainment of the Cartesian graph area with $L^1$ fidelity over $C^1$. This is a strengthened presentation of the all-dimension, all-codimension result in our December 30, 2026 preprint. The proof uses a uniformly convex modification near zero slope, a linear Neumann iteration, and a radius-independent gradient estimate. A quantitative global supporting-plane inequality controls the gradients of minimizing sequences and shows that every minimizer of the literal $L^1$ sequential relaxation is a translate of a regular minimizer, without any representation theorem for high-codimension relaxed area. On intervals with arbitrary vector targets, a flux argument gives the exact universal threshold $\|g\|_\infty<1$, the sharp slope bound $\sqrt{2a-a^2}/(1-a)$ for $a=\|g\|_\infty$, and the sharp Lipschitz derivative bound $(1-a)^{-3}$. A scalar step datum embedded in a target line at $a=1$ shows nonattainment in $C^1$. We distinguish these conclusions from earlier scalar results and the previously known small-data one-dimensional vector result.
+\end{abstract}
+\maketitle
+
+\section{Statement and historical scope}
+For positive integers $n,k$, write $\mathbb M=\R^{k\times n}$ with the Frobenius norm. On a ball $B=B_R\subset\R^n$, let
+\[
+ A(P)=\sqrt{\det(I_n+P^TP)},\qquad
+ J(v)=\int_B A(Dv)\,\dd x+\int_B|v-g|\,\dd x,
+\]
+where $g\in L^\infty(B;\R^k)$ and $a=\|g\|_\infty$. All nonempty minors of $P$ occur squared in the determinant expansion. There are no prescribed boundary values. Regard $J$ as an extended-real functional on $W^{1,1}(B;\R^k)$, allowing $+\infty$ if the area integral diverges. Let
+\begin{equation}\label{relaxdef}
+ \overline J(v)=\inf\left\{\liminf_{j\to\infty}J(v_j):
+ v_j\in C^1(B;\R^k),\ v_j\longrightarrow v\text{ in }L^1\right\}
+\end{equation}
+on $L^1(B;\R^k)$, where approximants are integrable. This is the literal sequential relaxation from the original admissible class; we neither assume nor assert a general integral representation of this functional in higher codimension.
+
+De Giorgi's 1992 chapter \cite{DG} proposed the radius-independent small-data attainment statement reproduced as Conjecture 1.1 in \cite{BK}. The latter proves the scalar one-dimensional case with a threshold depending on interval length. The subsequent paper \cite{CLSS} already establishes a length-independent small-data theorem on intervals for vector-valued convex functionals of linear growth, including the length functional, and also treats small $L^1$ data. The scalar conjecture in arbitrary dimension was addressed in \cite{BKM}; the alternative proof in \cite{BM} gives the dimension-free threshold $a<1$, the sharp scalar gradient bound and rigidity of relaxed minimizers. Both scalar projects explicitly disclose substantial AI involvement.
+
+The cited results cover $n=1$ or $k=1$, but not the genuinely higher-codimension case $n,k\ge2$. Our earlier preprint \cite{W} proves the attainment theorem in arbitrary $n,k$ with a uniform small threshold. We have not located another proof covering the complete original quantifier range in the literature checked; we present this as a candidate full solution, without claiming absolute priority or external verification. The principal existence conclusion below is already contained in our earlier preprint. The present version quantifies the global calibration deficit, proves rigidity of all minimizers of \eqref{relaxdef}, and supplies the exact threshold and derivative bounds for arbitrary vector targets on intervals. We do not claim priority for the scalar results or a sharp threshold in higher-dimensional vector-valued problems.
+
+\begin{theorem}\label{main}
+For every $n,k\ge1$ and fixed finite $q>\max\{n,2\}$ there exist positive $\sigma,C,c$, depending only on $n,k,q$, such that for every $R>0$ and $a\le\sigma$:
+\begin{enumerate}
+\item There exists $u\in W^{2,q}(B;\R^k)\subset C^{1,\alpha}(\overline B;\R^k)$, $0<\alpha<1-n/q$, with
+\[
+ \|u\|_\infty\le a,\quad \|Du\|_\infty\le C\sqrt a,\quad
+ Du\,\nu=0\text{ on }\partial B,
+\]
+which minimizes $J$ over $W^{1,1}(B;\R^k)$, and hence over $C^1(B;\R^k)$.
+\item For every finite-energy $v\in W^{1,1}(B;\R^k)$,
+\begin{equation}\label{deficit}
+ J(v)-J(u)\ge c\int_B\min\{|Dv-Du|^2,|Dv-Du|\}\,\dd x.
+\end{equation}
+Every finite-energy minimizer is therefore $u+d$ for a constant vector $d$.
+\item The minimum of $\overline J$ equals $J(u)$, and every minimizer $v$ of $\overline J$ belongs to $W^{2,q}$, has the same derivative as $u$, and is itself a minimizer of $J$.
+\end{enumerate}
+\end{theorem}
+\begin{theorem}\label{oneD}
+Let $I$ be any bounded open interval, $k\ge1$, and $g\in L^\infty(I;\R^k)$ with $a<1$. Then $J$ has a minimizer $u\in C^{1,1}(\overline I;\R^k)$ with
+\begin{equation}\label{sharp}
+ \|u\|_\infty\le a,\quad
+ \|u'\|_\infty\le\frac{\sqrt{2a-a^2}}{1-a},\quad
+ \Lip(u')\le (1-a)^{-3},\quad u'|_{\partial I}=0.
+\end{equation}
+The minimization is over $W^{1,1}(I;\R^k)$; estimate \eqref{deficit} holds for a positive constant depending on $a$, and the rigidity conclusion for \eqref{relaxdef} remains valid. Both derivative bounds are sharp for $0<a<1$. For every $k$ the universal threshold has supremum $1$, but the closed condition $a\le1$ does not guarantee attainment over $C^1(I;\R^k)$.
+\end{theorem}
+
+\section{Convex modification and the global deficit}
+The determinant expansion gives $A(Q)\ge\sqrt{1+|Q|^2}$. The smooth function $A$ is invariant under independent left and right orthogonal transformations. Its Taylor expansion at zero starts with $1+|P|^2/2$; the remainder and its first and second derivatives are respectively $O(|P|^4)$, $O(|P|^3)$, $O(|P|^2)$. For a smooth radial cutoff $\chi$, equal to one on $|P|\le2\rho$ and zero for $|P|\ge4\rho$, put
+\[
+ F(P)=1+\tfrac12|P|^2+\chi(P)(A(P)-1-\tfrac12|P|^2).
+\]
+Then
+\[
+ \eta:=\sup_P\|D^2F(P)-\mathrm{Id}\|\le C_{n,k}\rho^2,\qquad DF(0)=0.
+\]
+We may reduce $\rho\le1/4$, depending only on $n,k,q$, so that $\eta\le1/4$ and the later linear estimates absorb the perturbation. The resulting $F$ is uniformly strongly convex, of quadratic growth, and orthogonally invariant on both sides.
+
+\begin{lemma}\label{support}
+There is $c_\rho>0$ such that for all $|P|\le\rho/4$ and all $Q\in\mathbb M$,
+\[
+ A(Q)-A(P)-DA(P):(Q-P)
+ \ge c_\rho\min\{|Q-P|^2,|Q-P|\}.
+\]
+\end{lemma}
+\begin{proof}
+If $|Q|\le2\rho$, both values and the derivative at $P$ agree with $F$, whose Hessian is bounded below by $(1-\eta)\mathrm{Id}$. This gives a quadratic lower bound. Otherwise,
+\[
+ A(P)-DA(P):P\le F(0)=1,\qquad |DA(P)|\le \rho/2.
+\]
+The first inequality follows from convexity of $F$ and the second from its Hessian bound. Since $A(Q)\ge\sqrt{1+|Q|^2}$,
+\[
+ A(Q)-1\ge \frac{2\rho}{\sqrt{1+4\rho^2}+1}|Q|.
+\]
+This coefficient is greater than $\rho/2$, and $|Q-P|\le(9/8)|Q|$. Their positive difference gives the requisite linear lower bound.
+\end{proof}
+
+\section{A convex variational problem and its regularity}
+Consider $I_F(v)=\int_B(F(Dv)+|v-g|)\,\dd x$ on $W^{1,2}(B;\R^k)$. For a fixed ball the gradient term bounds $\|Dv\|_2$, the fidelity term bounds $\|v\|_1$, and Poincar\'e's inequality after subtracting the mean gives boundedness in $W^{1,2}$ on a minimizing sequence. Lower semicontinuity and compactness in $L^2$ give a minimizer $u$.
+
+\subsection{Clipping and the bounded source}
+Projection $\pi$ onto the target ball of radius $a$ satisfies the gradient contraction inequality. Indeed any linear contraction $M$ on $\R^k$ is a convex combination of orthogonal maps: use singular value decomposition and express its diagonal singular-value matrix as a convex average of diagonal sign matrices. Thus $F(MP)\le F(P)$. Apply this to smooth convolutions of $\pi$ (whose derivatives are contractions) and their compositions with $u$. Their compositions converge uniformly to $\pi(u)$, are bounded in $W^{1,2}$, and lower semicontinuity gives
+\[
+ \int_B F(D\pi(u))\le\int_B F(Du).
+\]
+Moreover $|\pi(u)-g|\le |u-g|$, strictly wherever $|u|>a$: if $u=t e$, $t>a$, $|e|=1$, the difference of squared distances is $(t-a)(t+a-2e\cdot g)\ge(t-a)^2$. Minimality yields $|u|\le a$ almost everywhere.
+
+Directional variation and the $1$-Lipschitz fidelity yield
+\[
+ \left|\int_B DF(Du):D\phi\right|\le\int_B|\phi|,
+ \qquad \phi\in W^{1,2}(B;\R^k).
+\]
+The negative first variation extends to a bounded linear functional on $L^1$, represented by $h\in L^\infty(B;\R^k)$ with $|h|\le1$. In particular
+\begin{equation}\label{weak}
+ \int_B DF(Du):D\phi+\int_B h\cdot\phi=0
+ \quad(\phi\in W^{1,2}(B;\R^k)).
+\end{equation}
+Minimality and convexity of the fidelity also give
+\[
+ \int_B(|u+\phi-g|-|u-g|)\ge\int_B h\cdot\phi.
+\]
+For example, apply minimality to $u+t\phi$ for $t>0$, take the directional derivative at $t=0$ and bound the convex directional derivative by the finite increment. This inequality extends by $L^1$ continuity to every $\phi\in L^1$. Testing vectors from a countable dense set on measurable subsets gives
+\begin{equation}\label{subgrad}
+ h(x)\in\partial|u(x)-g(x)|\quad\text{a.e.}
+\end{equation}
+Taking constants in \eqref{weak} gives $\int_Bh=0$. If $a=0$, take $u=0$; henceforth $a>0$.
+
+\subsection{Linear Neumann iteration}
+Put $G(P)=DF(P)-P$, so $G(0)=0$ and $\Lip(G)\le\eta$. If $P\nu=0$ for a unit vector $\nu$, the reflection $S=I_n-2\nu\nu^T$ satisfies $PS=P$. Right orthogonal invariance implies $DF(P)=DF(P)S$, hence
+\begin{equation}\label{zero}
+ DF(P)\nu=G(P)\nu=0.
+\end{equation}
+This permits use of a linear homogeneous Neumann inverse while producing the correct natural flux.
+
+Use the classical $L^q$ theory for the scalar Laplacian with homogeneous Neumann condition on smooth balls, componentwise for vectors (see the linear boundary estimates of \cite{ADN}). If $\int_B f=0$, the unique zero-mean solution $w=N_R f$ of $\Delta w=f$, $Dw\nu=0$, for $f\in L^q$, satisfies
+\begin{equation}\label{neumann}
+ \|D^2w\|_q\le C_0\|f\|_q,\qquad
+ \|Dw\|_\infty\le C_0 R^{1-n/q}\|f\|_q.
+\end{equation}
+The constants are independent of $R$ by scaling the unit-ball estimates; the full $W^{2,q}$ norm is controlled on each fixed ball.
+
+Set $w_0=0$ and $w_{j+1}=N_R(h-\divv G(Dw_j))$. Inductively the argument has zero mean because $G(Dw_j)\in W^{1,q}$ and its boundary flux vanishes by \eqref{zero}. The chain rule gives
+$|\divv G(Dw_j)|\le C_{n,k}\eta|D^2w_j|$.
+With $C_0C_{n,k}\eta\le1/2$, \eqref{neumann} gives $\|D^2w_j\|_q\le2C_0\|h\|_q$ inductively. The difference of consecutive weak iteration equations, tested by $w_{j+1}-w_j$, gives
+\[
+ \|D(w_{j+1}-w_j)\|_2\le\eta\|D(w_j-w_{j-1})\|_2,\quad j\ge1.
+\]
+All means vanish, so the iteration converges in $W^{1,2}$. The uniform $W^{2,q}$ bound on the fixed ball follows from the linear estimate applied to the uniformly bounded right-hand sides. Weak compactness and continuity of the normal trace yield the limit $w\in W^{2,q}$ with $Dw\nu=0$. The $L^2$ convergence of $G(Dw_j)$ allows passage to the weak equation \eqref{weak}, with the same $h$ as for $u$. Subtract the equations and test with $u-w$:
+\[
+ (1-\eta)\int_B|Du-Dw|^2
+ \le\int_B(DF(Du)-DF(Dw)):(Du-Dw)=0.
+\]
+Thus $u=w+d$ for a constant $d$. This establishes regularity without appealing to a nonlinear regularity theorem for systems. In particular
+\begin{equation}\label{strong}
+ \Delta u=h-\divv G(Du),\quad Du\nu=0,\quad
+ \|D^2u\|_q\le2C_0\|h\|_q.
+\end{equation}
+By the chain rule and \eqref{neumann}, applied to $u$ minus its mean, $\|Du\|_\infty\le C_1R$, since $\|h\|_\infty\le1$.
+
+\section{The radius-independent estimate}
+Write $U_t(x)=B\cap B_t(x)$ for $x\in\overline B$. The standard local homogeneous-Neumann estimates and local Sobolev interpolation are, for a fixed sufficiently large $L$ and $0<r\le R/(100L)$,
+\begin{align}
+ \|D^2v\|_{L^q(U_r(x))}
+ &\le C_2(\|\Delta v\|_{L^q(U_{Lr}(x))}
+ +r^{-2}\|v\|_{L^q(U_{Lr}(x))}),\label{loc1}\\
+ |Dv(x)|&\le C_2(r^{1-n/q}\|D^2v\|_{L^q(U_{Lr}(x))}
+ +r^{-1-n/q}\|v\|_{L^q(U_{Lr}(x))}),\label{loc2}
+\end{align}
+where $v\in W^{2,q}(B;\R^k)$, $Dv\nu=0$, and constants are independent of $R,r,x$. Here is the uniformity argument. Rescale lengths by $r$. Interior estimates follow from the interior linear $W^{2,q}$ estimate and Sobolev interpolation. Near the boundary use fixed-size normal-coordinate charts. The rescaled sphere has radius at least $100L$, so the charts and their inverses have uniformly bounded derivatives through order two, uniformly bounded positive Jacobians and uniformly elliptic metric coefficients. The normal coordinate is orthogonal to the tangential coordinates, so the mixed second-order coefficients vanish. The vanishing normal derivative permits even reflection of the function across the flat boundary in $W^{2,q}$. The leading tangential and normal coefficients reflect evenly as Lipschitz coefficients, and the lower-order normal coefficient reflects oddly as a bounded coefficient. Apply the ordinary interior linear estimate for these coefficients. Standard first-derivative interpolation on nested charts absorbs the first-order terms from changing coordinates. The same uniformly smooth charts, local Sobolev embedding and interpolation yield \eqref{loc2}; equivalently one can use the usual local homogeneous Neumann boundary estimates. A bounded number of charts cover the smaller set inside the enlargement. Scaling back gives the stated powers of $r$. For $n=1$ the chart is reflection at an endpoint.
+
+For fixed $r$ in this range put
+\[
+ M_r=\sup_{x\in\overline B}\|D^2u\|_{L^q(U_r(x))}<\infty.
+\]
+Finiteness follows from \eqref{strong}. A packing argument using an $r/2$-separated set covers every $U_{Lr}(x)$ by at most $N(n,L)$ balls $U_r(y)$ centered in $\overline B$. From \eqref{strong}, $\|h\|_\infty\le1$, $\|u\|_\infty\le a$, estimate \eqref{loc1} implies
+\[
+ M_r\le C_3(\eta M_r+r^{n/q}+a r^{n/q-2}).
+\]
+Choose $\rho$ to ensure also $C_3\eta\le1/2$. Estimate \eqref{loc2}, the absorbed bound and the same covering give $\|Du\|_\infty\le C_4(r+a/r)$. If $R\ge100L\sqrt a$, take $r=\sqrt a$; otherwise use $\|Du\|_\infty\le C_1R$. Thus in either case
+\begin{equation}\label{uniform}
+ \|Du\|_\infty\le C_5\sqrt a,
+\end{equation}
+uniformly in $R$. Choose $\sigma>0$ with $C_5\sqrt\sigma\le\rho/4$. In this order, $q$ is fixed, $\rho$ chosen for the linear estimates, and finally $\sigma$ for the global supporting inequality. No uniformity as $q\to\infty$ is asserted.
+
+\section{Calibration, stability, and relaxation}
+By \eqref{uniform}, $A(Du)=F(Du)$ and $DA(Du)=DF(Du)$. Lemma \ref{support} and \eqref{subgrad}, integrated for any finite-energy $v\in W^{1,1}$, give
+\begin{align*}
+ J(v)-J(u) \ge {}&
+ c_\rho\int_B\min\{|Dv-Du|^2,|Dv-Du|\}\\
+ &+\int_B DF(Du):(Dv-Du)+\int_B h\cdot(v-u).
+\end{align*}
+The last two terms sum to zero: $DF(Du)$ and $h$ are bounded, so \eqref{weak} extends by smooth density to every $W^{1,1}$ test. This gives \eqref{deficit}. A finite-energy $C^1(B)$ competitor belongs to $W^{1,1}$ by $A(Dv)\ge|Dv|$ and the fidelity term, even without boundary regularity. Hence $u$ attains the infimum over the exact original class; no boundary condition has been imposed on competitors. Equality forces equality of derivatives. The following consequence requires no representation theorem for relaxed area.
+\begin{lemma}\label{relax}
+Suppose $u\in C^1(\overline B;\R^k)$ minimizes $J$ over $W^{1,1}$ and satisfies \eqref{deficit}. Every minimizer $v$ of \eqref{relaxdef} is in $W^{1,1}$, satisfies $Dv=Du$ a.e., and $J(v)=J(u)$. In particular $v=u+d$ for a constant vector $d$.
+\end{lemma}
+\begin{proof}
+By admissibility of $u$ and minimality over finite-energy approximants, $\min\overline J=J(u)$. For any relaxation minimizer the definition and diagonal selection supply $v_j\in C^1(B)\cap W^{1,1}$ with $v_j\to v$ in $L^1$ and $J(v_j)\to J(u)$: for each $j$ select a sequence with energy lower limit at most $J(u)+1/j$, then a sufficiently late term within $1/j$ of $v$ and of energy at most $J(u)+2/j$. Write $D_j=Dv_j-Du$ and $E_j=\int_B\min(|D_j|^2,|D_j|)$. Then $E_j\to0$ by \eqref{deficit}. Splitting at $|D_j|=1$ gives
+\[
+ \|D_j\|_1\le |B|^{1/2}E_j^{1/2}+E_j\longrightarrow0.
+\]
+Passing to distributional derivatives gives $Dv=Du$ and $v\in W^{1,1}$, with strong $W^{1,1}$ convergence. Selecting an a.e. convergent derivative subsequence, Fatou's lemma for the continuous nonnegative density and continuity of the fidelity yield $J(v)\le J(u)$, with equality by minimality. Connectedness gives $v-u$ constant.
+\end{proof}
+This completes Theorem \ref{main}. In particular all minimizers of the specifically defined relaxation have regular representatives. The additive constant need not be unique, because the $L^1$ fidelity can be affine on a segment of translations.
+
+\section{Exact one-dimensional vector threshold}
+Let $n=1$, $I=(\ell,r)$ bounded, and $0<a<1$. For $a=0$, the map $u=0$ is minimizing and the deficit follows directly from $\sqrt{1+|p|^2}-1\ge c\min(|p|^2,|p|)$; Lemma \ref{relax} applies. Now $A(p)=\sqrt{1+|p|^2}$ is globally strictly convex. For $\epsilon>0$ minimize
+\[
+ J_\epsilon(v)=\int_I\left(\sqrt{1+|v'|^2}+\tfrac\epsilon2|v'|^2+|v-g|\right)\dd x
+\]
+over $W^{1,2}$. The preceding coercivity, clipping and subgradient argument apply to the strongly convex radial gradient term. Thus $|u_\epsilon|\le a$ and
+\[
+ z_\epsilon=\frac{u_\epsilon'}{\sqrt{1+|u_\epsilon'|^2}}+\epsilon u_\epsilon',
+ \qquad z_\epsilon'=h_\epsilon,
+\]
+where $|h_\epsilon|\le1$, $h_\epsilon(x)\in\partial|u_\epsilon(x)-g(x)|$ a.e. and $z_\epsilon(\ell)=z_\epsilon(r)=0$ by the free-endpoint weak equation. The flux has a $1$-Lipschitz representative. Write $\phi_\epsilon$ for the increasing inverse on $[0,\infty)$ of $s_\epsilon(t)=t/\sqrt{1+t^2}+\epsilon t$. The derivative is recovered by radial inversion and admits a continuous representative.
+
+Set $m=\max|z_\epsilon|$, and if $m>0$ choose $x_0$ attaining it and $e=z_\epsilon(x_0)/m$. The Lipschitz estimate and endpoints show $[x_0-m,x_0+m]\subset\overline I$. For $|t|\le m$,
+\[
+ z_\epsilon(x_0+t)\cdot e\ge m-|t|,\qquad
+ |z_\epsilon(x_0+t)|\ge m-|t|.
+\]
+The ratio $\phi_\epsilon(b)/b$ is nondecreasing for $b>0$, since $s_\epsilon(t)/t=(1+t^2)^{-1/2}+\epsilon$ decreases in $t$. Applying radial inversion gives
+$u_\epsilon'(x_0+t)\cdot e\ge\phi_\epsilon(m-|t|)$, interpreted continuously at zero. Integrating and using $|u_\epsilon|\le a$, the endpoint difference in direction $e$ is at most $2a$, whence
+\begin{equation}\label{flux}
+ a\ge\int_0^m\phi_\epsilon(b)\,\dd b .
+\end{equation}
+This also holds at $m=0$. Notice that the argument uses a single direction at the maximum flux and does not require a sign or ordering of vector values.
+
+For $0\le b<1$, $\phi_\epsilon(b)\uparrow b/\sqrt{1-b^2}$ as $\epsilon\downarrow0$. Fix $\sqrt{2a-a^2}<m_0<1$. If $m\ge m_0$, \eqref{flux} implies
+\[
+ a\ge\int_0^{m_0}\phi_\epsilon(b)\,\dd b
+ \longrightarrow 1-\sqrt{1-m_0^2}>a.
+\]
+Hence $m<m_0$ eventually and $\|u_\epsilon'\|_\infty\le m_0/\sqrt{1-m_0^2}$. The radial map $p\mapsto p/\sqrt{1+|p|^2}+\epsilon p$ has derivative eigenvalues $(1+|p|^2)^{-1/2}+\epsilon$ tangentially and $(1+|p|^2)^{-3/2}+\epsilon$ radially. On $|z|\le m_0$ the inverse therefore has derivative norm at most $(1-m_0^2)^{-3/2}$. This flux ball is convex, so $\Lip(u_\epsilon')\le(1-m_0^2)^{-3/2}$. Arzel\`{a}--Ascoli compactness gives, along a sequence $\epsilon\downarrow0$, convergence in $C^1(\overline I)$ to $u$. Select a further subsequence with $h_\epsilon$ converging weakly star in $L^\infty$ to $h$. The integrated fidelity subgradient persists by uniform convergence. The flux $z=u'/\sqrt{1+|u'|^2}$ has derivative $h$ and zero endpoint values. The convex support inequality for $A$ and the fidelity subgradient, integrated against any $W^{1,1}$ competitor, thus prove $J(v)\ge J(u)$. Zero endpoint flux implies zero endpoint derivatives. Letting $m_0$ decrease to $\sqrt{2a-a^2}$ gives \eqref{sharp}.
+
+For any finite $M$, the supporting-plane deficit of $A$ for $|P|\le M$ is bounded below by $c_M\min(|Q-P|^2,|Q-P|)$ with $c_M>0$. On a fixed sufficiently large ball the Hessian is uniformly positive. Outside it, $A(P)-DA(P)\cdot P\le1$ and $\sup_{|P|\le M}|DA(P)|=M/\sqrt{1+M^2}<1$, whereas $(A(Q)-1)/|Q|\to1$ as $|Q|\to\infty$. Enlarging the ball to include $|Q|\le2M$ gives the positive linear deficit outside. Taking $M=\|u'\|_\infty$ yields \eqref{deficit} and Lemma \ref{relax} applies.
+
+To see sharpness let $I=(-1,1)$, $e$ a target unit vector, $g(x)=a\,\operatorname{sgn}(x)e$, and $m=\sqrt{2a-a^2}$. The map
+\[
+ u(x)=
+ \begin{cases}
+ \operatorname{sgn}(x)(\sqrt{1-(m-|x|)^2}-(1-a))e,& |x|\le m,\\
+ a\operatorname{sgn}(x)e,&|x|>m
+ \end{cases}
+\]
+lies in $C^{1,1}(\overline I)$. Its flux is $(m-|x|)_+e$, whose derivative is a fidelity subgradient on the two half-intervals and vanishes outside $[-m,m]$. Convex calibration proves minimality. Its slope at zero is $m/\sqrt{1-m^2}$ and the limiting magnitude of its second derivative from either side is $(1-m^2)^{-3/2}$. These equal the two derivative bounds in \eqref{sharp}.
+
+At $a=1$, take $g(x)=\operatorname{sgn}(x)e$ and
+\[
+ u(x)=\operatorname{sgn}(x)\sqrt{2|x|-x^2}\,e .
+\]
+Then $u\in W^{1,1}(I;\R^k)$ and its slope blows up at zero. The flux is $(1-|x|)e$ with the requisite derivative and zero endpoints. Convex calibration makes $u$ a $W^{1,1}$ minimizer, and strict convexity forces every $W^{1,1}$ minimizer to have the same derivative. Smooth $W^{1,1}$ approximants of $u$ converge in energy (the density is $1$-Lipschitz), so the $C^1$ infimum is the same but cannot be attained. These scalar step profiles, as in \cite{BK,BM}, embedded in a target line prove sharpness in every target dimension. This completes Theorem \ref{oneD}.
+
+\section*{AI-use and verification statement}
+The December 30 preprint and the present extension were developed with substantial generative-AI assistance, including mathematical ideas, derivations, counterexample checks, comparison with primary sources, and manuscript drafting. The present version also uses an independent AI-assisted proof audit. This is a research preprint, not an externally peer-reviewed or formally verified proof. The author has not asserted independent human verification here.
+
+\begin{thebibliography}{99}
+\bibitem{ADN} S. Agmon, A. Douglis and L. Nirenberg,
+Estimates near the boundary for solutions of elliptic partial differential equations satisfying general boundary conditions. I,
+\emph{Comm. Pure Appl. Math.} \textbf{12} (1959), 623--727.
+\bibitem{BM} M. Barchiesi and C. Mantegazza,
+A short and dimension-free proof of the scalar De Giorgi conjecture for Cartesian area,
+preprint, November 28--30, 2026.
+\url{https://cvgmt.sns.it/paper/8297/}.
+\bibitem{BK} G. Bellettini and S. Kholmatov,
+A De Giorgi conjecture on the regularity of minimizers of Cartesian area in 1D,
+\emph{Ann. Univ. Ferrara} \textbf{72} (2026), Article 115.
+\href{https://doi.org/10.1007/s11565-026-00732-2}{doi:10.1007/s11565-026-00732-2};
+arXiv:2505.15586.
+\bibitem{BKM} G. Bellettini, S. Kholmatov and C. Mantegazza,
+The scalar case of a De Giorgi conjecture for Cartesian area,
+draft, November 23, 2026, updated December 5, 2026.
+\url{https://cvgmt.sns.it/paper/8276/}.
+\bibitem{CLSS} R. Continolo, V. Lorenzini, R. Scala and G. Scianna,
+Regularity of minimizers of convex functionals with linear growth and small fidelity term,
+preprint, June 27, 2026.
+\url{https://cvgmt.sns.it/paper/7826/}.
+\bibitem{DG} E. De Giorgi,
+On the relaxation of functionals defined on Cartesian manifolds,
+in \emph{Developments in Partial Differential Equations and Applications to Mathematical Physics} (Ferrara, 1991),
+Plenum Press, New York, 1992, pp. 33--38.
+\href{https://doi.org/10.1007/978-1-4615-3032-9_4}{doi:10.1007/978-1-4615-3032-9\_4}.
+The modern conjecture statement is \cite[Conjecture 1.1]{BK}.
+\bibitem{W} Z. Wang,
+Small-data attainment for Cartesian graph area with $L^1$ fidelity,
+preprint J0059, December 30, 2026.
+\href{https://doi.org/10.5281/zenodo.25796282}{doi:10.5281/zenodo.25796282}.
+\end{thebibliography}
+\end{document}

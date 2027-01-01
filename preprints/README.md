@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**626 preprints / 626 篇预印本** · **626 Zenodo DOI links / 626 条 Zenodo DOI 链接** (2027-01-01).
+**632 preprints / 632 篇预印本** · **626 Zenodo DOI links / 626 条 Zenodo DOI 链接** (2027-01-01).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -24,11 +24,14 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | CPLOG | Arithmetic in the full principal-unit logarithm on Cp | [10.5281/zenodo.25828898](https://doi.org/10.5281/zenodo.25828898) | [Paper and sources](2026-12-31/CPLOG/README.md) |
 | CTSHIFTREDUCED | Counterexamples to the shift-reduced inhomogeneous Duffin–Schaeffer dichotomy | [10.5281/zenodo.25859325](https://doi.org/10.5281/zenodo.25859325) | [Paper and sources](2027-01-01/CTSHIFTREDUCED/README.md) |
 | CUBICCOVER | Normal cubic covers with prescribed trace kernel and homological tests for local rings | [10.5281/zenodo.25858835](https://doi.org/10.5281/zenodo.25858835) | [Paper and sources](2027-01-01/CUBICCOVER/README.md) |
+| DAOSHIPMAN | Finiteness of rigid maximal Cohen–Macaulay modules on isolated singularities and of modifying modules over rings regular in codimension two | — | [Paper and sources](2027-01-01/DAOSHIPMAN/README.md) |
 | DEMAILLYRADICAL | The generalized Demailly inequality for geometrically reduced homogeneous ideals | [10.5281/zenodo.25858904](https://doi.org/10.5281/zenodo.25858904) | [Paper and sources](2027-01-01/DEMAILLYRADICAL/README.md) |
+| EXCEPTIONALMRD | Classification of exceptional linear maximum rank-distance codes | — | [Paper and sources](2027-01-01/EXCEPTIONALMRD/README.md) |
 | FALCONERNORM | The Falconer bound for curved and stratified convex norms | [10.5281/zenodo.25831777](https://doi.org/10.5281/zenodo.25831777) | [Paper and sources](2026-12-31/FALCONERNORM/README.md) |
 | FHKL | A quadratic counterexample to the sharp total L1 influence bound on the discrete cube | [10.5281/zenodo.25828894](https://doi.org/10.5281/zenodo.25828894) | [Paper and sources](2026-12-31/FHKL/README.md) |
 | FINSLERFALCONER | The Falconer distance theorem on smooth strongly convex Finsler manifolds | [10.5281/zenodo.25831648](https://doi.org/10.5281/zenodo.25831648) | [Paper and sources](2026-12-31/FINSLERFALCONER/README.md) |
 | FP-Q5.5 | Failure of affine log-concavity for the first nonzero Neumann eigenvalue | [10.5281/zenodo.25739729](https://doi.org/10.5281/zenodo.25739729) | [Paper and sources](2026-12-29/FP-Q5.5/README.md) |
+| FPQCSEPARABLE | Separable absolute integral closures and fpqc tests for regularity in positive characteristic | — | [Paper and sources](2027-01-01/FPQCSEPARABLE/README.md) |
 | GAMMAEULER | An o-minimality-arithmetic dichotomy for complex Gamma, Dirichlet series, and L-functions | [10.5281/zenodo.25831963](https://doi.org/10.5281/zenodo.25831963) | [Paper and sources](2026-12-31/GAMMAEULER/README.md) |
 | GAUSS1801 | A sharp five-exponent window for Gauss's transformation of indefinite binary quadratic forms | [10.5281/zenodo.25826663](https://doi.org/10.5281/zenodo.25826663) | [Paper and sources](2026-12-31/GAUSS1801/README.md) |
 | GHGTDETECT | Uniform finite-power tests for the generalized Hodge and Tate conjectures | [10.5281/zenodo.25859124](https://doi.org/10.5281/zenodo.25859124) | [Paper and sources](2027-01-01/GHGTDETECT/README.md) |
@@ -576,6 +579,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | KLSLIFTS | Nonlinear convex lifts and the sharp KLS constants: lower bounds, nonattainment and a symmetric upper bound | [10.5281/zenodo.25832473](https://doi.org/10.5281/zenodo.25832473) | [Paper and sources](2026-12-31/KLSLIFTS/README.md) |
 | KSG0 | Arbitrarily large rational Grothendieck-group completion kernels in factorial hypersurfaces | [10.5281/zenodo.25858874](https://doi.org/10.5281/zenodo.25858874) | [Paper and sources](2027-01-01/KSG0/README.md) |
 | KUGA | Interpreting number fields with a relative special-closure predicate on a mixed Shimura variety | [10.5281/zenodo.25826684](https://doi.org/10.5281/zenodo.25826684) | [Paper and sources](2026-12-31/KUGA/README.md) |
+| LICCIFSIG | Maximal F-signature in dimension three and in the complete-intersection liaison class | — | [Paper and sources](2027-01-01/LICCIFSIG/README.md) |
 | LPSTAB | Sharp stability for Lp Petty and centroid inequalities, finite-power Orlicz projections, and affine variational problems | [10.5281/zenodo.25826698](https://doi.org/10.5281/zenodo.25826698) | [Paper and sources](2026-12-31/LPSTAB/README.md) |
 | MATLISSIMON | Generic points of the associated-prime sets of complete modules and Matlis duals | [10.5281/zenodo.25858830](https://doi.org/10.5281/zenodo.25858830) | [Paper and sources](2027-01-01/MATLISSIMON/README.md) |
 | MFX113 | Smooth counterexamples to Martini's question on projection and difference bodies | [10.5281/zenodo.25826009](https://doi.org/10.5281/zenodo.25826009) | [Paper and sources](2026-12-31/MFX113/README.md) |
@@ -599,6 +603,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | PERLESNEIGHBORLY | Near-linear-dimensional neighborly embeddings of smooth manifolds | [10.5281/zenodo.25859141](https://doi.org/10.5281/zenodo.25859141) | [Paper and sources](2027-01-01/PERLESNEIGHBORLY/README.md) |
 | PETTY2D | The exact exponent threshold for the planar direct Lp projection inequality | [10.5281/zenodo.25828910](https://doi.org/10.5281/zenodo.25828910) | [Paper and sources](2026-12-31/PETTY2D/README.md) |
 | PLANARSTOKES | A sharp planar Dirichlet–Stokes inequality without a topology assumption | [10.5281/zenodo.25858841](https://doi.org/10.5281/zenodo.25858841) | [Paper and sources](2027-01-01/PLANARSTOKES/README.md) |
+| PLANEJC9 | The geometric-degree-nine case of the plane Jacobian problem | — | [Paper and sources](2027-01-01/PLANEJC9/README.md) |
 | POLYLOG | Bounded-degree rigidity and power-saving level-set estimates for finite polylogarithms | [10.5281/zenodo.25827101](https://doi.org/10.5281/zenodo.25827101) | [Paper and sources](2026-12-31/POLYLOG/README.md) |
 | POSITIVELATTICE | Exact contextual comparison and asymptotic separation for positive integral lattice tensors | [10.5281/zenodo.25859132](https://doi.org/10.5281/zenodo.25859132) | [Paper and sources](2027-01-01/POSITIVELATTICE/README.md) |
 | PROJECTIVERAMSEY | Sublinear colorings of finite projective spaces over every finite field | [10.5281/zenodo.25858866](https://doi.org/10.5281/zenodo.25858866) | [Paper and sources](2027-01-01/PROJECTIVERAMSEY/README.md) |
@@ -619,6 +624,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | SHANNON45 | Fourth and fifth derivatives of Shannon entropy power under log-concavity | [10.5281/zenodo.25857902](https://doi.org/10.5281/zenodo.25857902) | [Paper and sources](2027-01-01/SHANNON45/README.md) |
 | SHANNONDISCRETE | Sign changes of every higher entropy-power derivative for uniformly separated discrete inputs | [10.5281/zenodo.25857908](https://doi.org/10.5281/zenodo.25857908) | [Paper and sources](2027-01-01/SHANNONDISCRETE/README.md) |
 | SIMPLEXMOM | Sharp moments of random simplices under a second-moment constraint: the Eisenberg-Sullivan conjecture and a planar transition | [10.5281/zenodo.25830876](https://doi.org/10.5281/zenodo.25830876) | [Paper and sources](2026-12-31/SIMPLEXMOM/README.md) |
+| SOLAMORALES | Counterexamples to the one-dimensional classification and periodic unimodality conjectures for the fractional Laplacian | — | [Paper and sources](2027-01-01/SOLAMORALES/README.md) |
 | SPECTRALPMT | The sharp strong-spectral positive mass threshold with arbitrary ends and a rough compact core | [10.5281/zenodo.25857884](https://doi.org/10.5281/zenodo.25857884) | [Paper and sources](2027-01-01/SPECTRALPMT/README.md) |
 | TALAGRAND | Two sums suffice for solid-set convexification in Gaussian and product log-concave spaces | [10.5281/zenodo.25836911](https://doi.org/10.5281/zenodo.25836911) | [Paper and sources](2026-12-31/TALAGRAND/README.md) |
 | TOPCOHOM | Annihilators of highest local cohomology in domains | [10.5281/zenodo.25858833](https://doi.org/10.5281/zenodo.25858833) | [Paper and sources](2027-01-01/TOPCOHOM/README.md) |
