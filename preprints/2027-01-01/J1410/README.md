@@ -4,7 +4,7 @@ Zhen Wang, School of Mathematics, China University of Mining and Technology (Xuz
 
 [J1410-aperiodic-circles.pdf](J1410-aperiodic-circles.pdf) · [J1410-aperiodic-circles.tex](J1410-aperiodic-circles.tex)
 
-Zenodo DOI: pending independent verification.
+Zenodo DOI: [10.5281/zenodo.25866424](https://doi.org/10.5281/zenodo.25866424).
 
 A degree-at-least-two rational map acting homeomorphically and aperiodically on a regular real-analytic invariant Jordan curve contained in a real algebraic curve forces the curve to be a generalized circle. For an injective rational semiconjugacy on the corresponding circle its primitive part is Möbius. The nonalgebraic case of Eremenko’s question is not settled. Research preprint; generative AI substantially assisted research and manuscript preparation; internally reviewed, not externally peer reviewed or Lean certified.
 
