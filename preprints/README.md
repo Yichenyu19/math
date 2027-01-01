@@ -4,7 +4,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 
 本目录收录王震的数学预印本。单独补录的五篇原版 PDF 仅对 Zenodo 存档的 PDF 适用该记录所列许可。已核验的 Zenodo 记录附 DOI，尚未核验的以破折号标明。各稿未经期刊同行评审，结论范围、证明依赖与 AI 使用说明见正文。论文篇数与已解决猜想数分别统计。
 
-**805 preprints / 805 篇预印本** · **642 Zenodo DOI links / 642 条 Zenodo DOI 链接** (2027-01-01).
+**806 preprints / 806 篇预印本** · **642 Zenodo DOI links / 642 条 Zenodo DOI 链接** (2027-01-01).
 
 | ID | Title | DOI | Materials |
 |---|---|---|---|
@@ -18,6 +18,7 @@ Research preprints by Zhen Wang. Each entry links to the manuscript or its origi
 | BEZIVINAMBIGUITY | Bézivin rational series and finite ambiguity in all characteristics | [10.5281/zenodo.25859126](https://doi.org/10.5281/zenodo.25859126) | [Paper and sources](2027-01-01/BEZIVINAMBIGUITY/README.md) |
 | BICYCLERIGIDITY | Global near-half compactness and arithmetic rigidity for planar bicycle curves | [10.5281/zenodo.25858897](https://doi.org/10.5281/zenodo.25858897) | [Paper and sources](2027-01-01/BICYCLERIGIDITY/README.md) |
 | BLLMAX | Positive local maxima of Rogers-Brascamp-Lieb-Luttinger functionals on convex bodies and confined stability | [10.5281/zenodo.25828938](https://doi.org/10.5281/zenodo.25828938) | [Paper and sources](2026-12-31/BLLMAX/README.md) |
+| BLOCHPOSCHAR | Bloch's zero-cycle conjecture for surfaces in positive characteristic | — | [Paper and sources](2027-01-01/BLOCHPOSCHAR/README.md) |
 | BOYLEHANDELMAN | Primitive realizations with prescribed nonsingular structure over dense real subrings | [10.5281/zenodo.25857880](https://doi.org/10.5281/zenodo.25857880) | [Paper and sources](2027-01-01/BOYLEHANDELMAN/README.md) |
 | BSINTEGRATED | Integrated Brézis–Strauss truncations, sharp interval multipliers and quantitative Dirichlet-space Riesz bounds | [10.5281/zenodo.25862149](https://doi.org/10.5281/zenodo.25862149) | [Paper and sources](2027-01-01/BSINTEGRATED/README.md) |
 | BSVYGAPS | Strict upper bounds for the cell constants of weak-type nonlocal Sobolev and variation energies | — | [Paper and sources](2027-01-01/BSVYGAPS/README.md) |
